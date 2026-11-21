@@ -1,0 +1,19 @@
+{
+  "task_id": "26b66aa8c37b419a92b70957492f4d25",
+  "revision_id": 2,
+  "kind": "read_existing_task_and_build_model_payload_only",
+  "excluded_document_ids": [
+    "bilibili:BV1cMVE6oEf8"
+  ],
+  "model_payload_document_ids": [
+    "bilibili:BV1cMVE6oEf8",
+    "arxiv:2104.02271v1"
+  ],
+  "excluded_still_in_payload": [
+    "bilibili:BV1cMVE6oEf8"
+  ],
+  "payload_has_per_document_exclusion_status": false,
+  "source_calls_added": 0,
+  "model_calls": 0,
+  "claim_limit": "Payload admission only; no actual model report generated."
+}
