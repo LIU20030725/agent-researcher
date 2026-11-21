@@ -1,0 +1,34 @@
+{
+  "scope": "Actual original UI display-only CUA walkthrough; no task submitted",
+  "health_after": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
+    "ui_build_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "ui_sha256": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+  "checks": {
+    "served_ui_hash_matches_disk_after_observation": true,
+    "collapsed_settings_button": true,
+    "zero_budget_summary_retained": true,
+    "condition_summary_retained": true,
+    "model_off_summary": true,
+    "original_report_control_preserved": true
+  },
+  "steps": [
+    "Open main service fresh tab; initial enhanced settings collapsed",
+    "Expand settings using displayed button",
+    "Set synthetic hard condition and source call budget 0",
+    "Collapse; observe both values and model-off in visible summary"
+  ],
+  "limitations": [
+    "Observed a working-tree UI before coding freeze; match final freeze hash before reuse",
+    "No browser network interception in this check; zero POST proof belongs to independent tests",
+    "No task, draft, model, source, history or mobile workflow exercised",
+    "No user visual approval inferred from this screenshot"
+  ],
+  "screenshot": "leader-compact-ui-054.jpg",
+  "ax": "leader-compact-ui-054-compact.txt"
+}
