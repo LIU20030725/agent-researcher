@@ -1,1 +1,17 @@
-{"leader":"01a1fbf0-cd4d-7813-8bde-de5df95526ad","coding":"01a1fec1-6400-7b12-af0d-e8812e92bcb6","testing":"01a1fec1-6b29-7b03-be33-9eca4cea0667","acceptance":"01a1fec1-752f-70c1-b267-58ba271cfeea","hostId":"local","status":"active","phase":"M0","constraint":"no added non-token spending"}
+{
+  "leader": "01a1fbf0-cd4d-7813-8bde-de5df95526ad",
+  "coding": "01a1fec1-6400-7b12-af0d-e8812e92bcb6",
+  "testing": "01a1fec1-6b29-7b03-be33-9eca4cea0667",
+  "acceptance": "01a1fec1-752f-70c1-b267-58ba271cfeea",
+  "hostId": "local",
+  "status": "active",
+  "phase": "M2-M4 integration; U02 original Detailed implementation in progress",
+  "current_scope": "Actual upstream Detailed path with one explicit subtopic, shared budget and separate draft checkpoint; Deep remains pending",
+  "latest_real_scenario": "reports/leader-targeted-supplement-035.html",
+  "latest_real_ui": "reports/leader-ui-036.html",
+  "latest_independent_test": "reports/testing-036.html",
+  "completion": "not_accepted; real model and full source/host/comparison gates remain",
+  "constraint": "no added non-token spending",
+  "patent_adapter_agent": "/root/patent_adapter",
+  "youtube_adapter_agent": "/root/youtube_adapter"
+}
