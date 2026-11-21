@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T01:54:42.864374+08:00",
   "phase": "U02 Detailed single-subtopic deployed/frozen for independent testing; Deep disabled",
-  "latest_commit": "e39a42d",
+  "latest_commit": "939672a",
   "latest_report": "reports/coding-018.html",
   "latest_snapshot": {
     "health": {
@@ -97,7 +97,7 @@
       "Detailed single-subtopic independent/acceptance; full Detailed scope and Deep recursion; semantic relevance filtering"
     ],
     "next": [
-      "Independent Detailed tests against coding018 hashes; testing chat notified directly",
+      "Independent Detailed tests against coding018 hashes; handoff ready, direct message not sent because send_message_to_thread requires direct human authorization and explicitly excludes orchestrator message alone",
       "Fix concrete findings only while frozen",
       "Deep recursive implementation next separate batch; broad quality/free-account/host gates remain"
     ],
@@ -268,7 +268,24 @@
       "minimum_calls": 7,
       "max_subtopics": 1,
       "node_resume": false,
-      "deep_enabled": false
+      "deep_enabled": false,
+      "testing_handoff": {
+        "thread_id": "01a1fec1-6b29-7b03-be33-9eca4cea0667",
+        "commit": "939672a",
+        "report": "reports/coding-018.html",
+        "evidence": "reports/coding-018-evidence.json",
+        "build_hash": "27917f12fef109e5f56e26662c62468d6ec1b452a50893426640cea78ba586a8",
+        "ui_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
+        "status": "ready for relay; direct tool message not sent",
+        "requested_checks": [
+          "real original DetailedReport and Subtopics parser, single dispatcher7 stages",
+          "budget6 zero calls; invalid/zero/extra subtopics stop; failure no retries",
+          "all root/child saved-only no source/embedding; filtered pool retained",
+          "stage draft strict schema/task/revision/hash/types; never full-report trust",
+          "cancel/unknown ledger and restart recovery; no same-revision replay",
+          "Summary/Resource unchanged; Detailed fixed1/Deep disabled UI"
+        ]
+      }
     }
   },
   "history_snapshots": [
