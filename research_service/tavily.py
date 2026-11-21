@@ -16,6 +16,7 @@ class Tavily:
         self.enabled = enabled and free_only and paygo_disabled
         self.transport = transport
         self._permits = {}
+        self._dispatched_reservations = 0
         self.last_usage_credits = None
 
     @classmethod
@@ -75,10 +76,16 @@ class Tavily:
         if remaining < 1:
             raise SourceError('quota_exhausted', 'Verified Tavily free allowance exhausted.')
         self._permits = {k: v for k, v in self._permits.items() if v > time.monotonic()}
+        # Stale /usage snapshots cannot authorize the same last credit twice.
+        # Expired undispatched permits are released; dispatched/unknown calls
+        # remain charged for this adapter lifetime. Service also persists a cap.
+        if self._dispatched_reservations + len(self._permits) >= remaining:
+            raise SourceError('quota_exhausted', 'Observed Tavily allowance already reserved by local permits or dispatched requests.')
         permit = secrets.token_hex(16)
         self._permits[permit] = time.monotonic() + 30
         return {'permit': permit, 'free_remaining_observed': remaining, 'paygo_limit_observed': 0,
                 'paygo_usage_observed': 0, 'paygo_disabled_user_confirmed': True,
+                'quota_limit': account['plan_limit'], 'quota_observed_used': account['plan_limit'] - remaining,
                 'note': 'Usage response reports limits, not an authoritative PAYGO enabled/disabled switch.'}
 
     async def search(self, query, limit=2, *, permit):
@@ -88,6 +95,7 @@ class Tavily:
             raise SourceError('unconfigured', 'Fresh single-use free-plan permit required.')
         if not isinstance(query, str) or not query.strip() or len(query) > 2000 or type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError('Invalid bounded Tavily query/limit.')
+        self._dispatched_reservations += 1  # Never released after dispatch/unknown outcome.
         result = await self._request('POST', 'search', dict(query=query, max_results=limit, topic='general', search_depth='basic',
                                     auto_parameters=False, include_answer=False, include_raw_content=False, include_images=False, include_usage=True))
         if not isinstance(result.get('results'), list):

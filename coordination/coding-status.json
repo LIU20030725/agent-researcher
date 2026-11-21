@@ -253,5 +253,19 @@
     "source/model/assessment resume and checkpoint own denied-network fixtures",
     "Tavily free contract/service own denied-network fixtures",
     "real local HTTP readonly existing zero-budget task + global cached MCP9 + exact runtime build match"
-  ]
+  ],
+  "tavily_reservations_p1": {
+    "status": "fixed; independent retest pending",
+    "report": "reports/coding-010.html",
+    "checks": [
+      "adapter concurrent observed remaining1 issues one active permit",
+      "expired undispatched permit can be replaced; dispatched remains consumed",
+      "service persistent observed-use high-water + local reservation before HTTP",
+      "two independent service/adapter/DB connections: two usage checks but only one search, timeout reservation retained",
+      "fresh adapter and reopened DB still refuse duplicate last-credit search"
+    ],
+    "network": "all real socket/DNS denied; actual httpx.MockTransport requests counted",
+    "snapshot": "prior009 build stale until safe restart",
+    "limit": "does not control other clients; user-confirmed PAYGO off remains required; deliberately conservative no-reset high-water"
+  }
 }

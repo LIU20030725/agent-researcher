@@ -61,15 +61,23 @@ class Store:
         return [{**{k: t.get(k) for k in ('task_id', 'revision_id', 'status', 'created_at', 'updated_at')},
                  'query': t.get('brief', {}).get('query', '')} for t in (json.loads(r[0]) for r in rows)]
 
-    def reserve_quota(self, bucket, period, limit, units=1):
+    def reserve_quota(self, bucket, period, limit, units=1, observed_used=None):
         """Conservative reservations survive errors, cancellation and restart."""
         with self.lock:
             try:
                 self.db.execute('BEGIN IMMEDIATE')
                 row = self.db.execute('SELECT used FROM quota WHERE bucket=? AND period=?', (bucket, period)).fetchone()
                 used = row[0] if row else 0
+                if observed_used is not None:
+                    if type(observed_used) is not int or observed_used < 0:
+                        raise ValueError('Observed quota usage must be a nonnegative integer.')
+                    used = max(used, observed_used)
                 if used + units > limit:
-                    self.db.rollback()
+                    if observed_used is not None:
+                        self.db.execute('INSERT OR REPLACE INTO quota VALUES (?,?,?)', (bucket, period, used))
+                        self.db.commit()  # Retain the high-water observation even when denied.
+                    else:
+                        self.db.rollback()
                     return False
                 self.db.execute('INSERT OR REPLACE INTO quota VALUES (?,?,?)', (bucket, period, used + units))
                 self.db.commit()
@@ -80,7 +88,9 @@ class Store:
 
     def quota_status(self):
         with self.lock:
-            return [dict(bucket=r[0], period=r[1], reserved=r[2]) for r in self.db.execute('SELECT bucket,period,used FROM quota').fetchall()]
+            return [dict(bucket=r[0], period=r[1], reserved=r[2],
+                         accounting='observed_usage_high_water_plus_local_reservations' if r[0] == 'tavily:basic_search' else 'local_reservations')
+                    for r in self.db.execute('SELECT bucket,period,used FROM quota').fetchall()]
 
     def recover(self):
         with self.lock:

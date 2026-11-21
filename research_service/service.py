@@ -149,7 +149,8 @@ class ResearchService:
                     raise SourceError('quota_exhausted', 'Tavily requires separately budgeted usage check and basic search.')
                 permit = await self.invoke(task, 'free_usage_check', self.tavily.preflight, platform='web', query=query, backend_version='tavily-basic-v1')
                 docs = await self.invoke(task, 'search', lambda: self.tavily.search(query, task['brief']['max_results'], permit=permit['permit']), platform='web', query=query, backend_version='tavily-basic-v1',
-                                         quota=dict(bucket='tavily:basic_search', period='verified-reset-not-yet-available', limit=1000))
+                                         quota=dict(bucket='tavily:basic_search', period='verified-reset-not-yet-available',
+                                                    limit=min(1000, permit['quota_limit']), observed_used=permit['quota_observed_used']))
                 task['source_runs'][-1]['usage_credits_reported'] = self.tavily.last_usage_credits
             else:
                 docs = await self.invoke(task, 'search', lambda: self.web.search(query, task['brief']['max_results']), platform='web', query=query)
