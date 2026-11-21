@@ -1,70 +1,156 @@
-# Codex Research — M0/M1 development slice
+# Codex Research — 当前集成预览
 
-The scope authority is `../search-research-plugin-plan/第一版方案.md` v0.10. This is not a release. The official GPT Researcher checkout is pinned by `upstream.lock.json`. Its static frontend is served without changing upstream source. Next.js is retained too; final frontend recognition/acceptance remains pending.
+完整范围以 `../search-research-plugin-plan/第一版方案.md` v0.10 为准。本项目尚未通过整体发布验收。当前应用冻结在 `bcff412` 所记录的实现快照，文档修订不改变应用或运行服务。
 
-## Run locally (Windows)
+使用真实 GPT Researcher 0.17.0 源码，固定提交见 `upstream.lock.json`；原版 `frontend/index.html` 未修改，通过附加控件接入同一 HTTP/SQLite 任务服务。Next.js 源码保留，但当前入口使用原版静态前端。
+
+## 本地入口与启动
+
+从项目根目录运行，Python 3.12+（已有环境验证为 3.12.11）：
 
 ```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv/Scripts/python.exe -r requirements.lock.txt
-uv pip install --python .venv/Scripts/python.exe --no-deps -e .
 .venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765
 ```
 
-Public Bilibili operations require `bili` from bilibili-cli **0.6.2** in PATH. The adapter verifies its version before its first call, never logs in, never requests subtitles/comments, and never reads browser cookies. A missing/mismatched executable fails closed. Upstream clone recovery: clone the official repository to `upstream/`, then `git -C upstream checkout --detach ddd4db36208d9c8e49f3b2436efda97baecb5433`. Do not update to main silently.
+- 原版界面：[本地研究入口](http://127.0.0.1:8765/)。API 返回的 `view_url` 含持久任务 ID，可刷新或从历史恢复查看；查看不会重新发起研究。
+- API 文档：[OpenAPI](http://127.0.0.1:8765/docs)；健康和构建标识：[health](http://127.0.0.1:8765/health)。
+- 当前零预算验收任务：[打开既有任务](http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a)。这是部分完成的零调用任务，不是来源或模型成功样本。
 
-Open `http://127.0.0.1:8765/` for an original UI preview. Native upstream model research is intentionally disabled until a free-source/model policy is configured and validated. Task links returned by the API render collected metadata in the original progress/report areas.
+全新环境需要检出官方仓库到 `upstream/` 并固定 `ddd4db36208d9c8e49f3b2436efda97baecb5433`，不能静默切换到 main。依赖复现命令：
 
-Python 3.12+ is required by the pinned GPTR runtime (verified on 3.12.11). To reproduce the separately checked engine environment, install `requirements.gptr.lock.txt`, then install `./upstream` with `--no-deps -e`. Upstream's optional MCP retriever currently warns about missing `langchain_mcp_adapters`; our MCP stdio service is separate and has passed protocol checks. Upstream MCP retrieval stays disabled.
-
-## Shared HTTP/MCP contract
-
-`POST /api/research` accepts `ResearchBrief` (`research_service/models.py`), immediately returns a task ID, revision and view URL. Example:
-
-```json
-{"query":"工业视觉","hard_conditions":["必须本地部署"],"sources":["bilibili","web"],"max_results":2,"max_source_calls":3}
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements.gptr.lock.txt
+uv pip install --python .venv/Scripts/python.exe --no-deps -e ./upstream -e .
 ```
 
-`GET /api/research/{id}`, `POST .../{id}/cancel`, `POST .../{id}/revise`, `GET .../{id}/export?format=json|markdown` and `GET /api/sources` share one SQLite service. OpenAPI is at `/docs`. MCP runs with `.venv/Scripts/python.exe -m research_service.mcp_server`; it calls the running service, not a second worker/database. Current seven tools: create_research, get_research, get_results, cancel_research, revise_research, export_results, get_source_status. Host plugin registration is not yet acceptance-tested.
+只运行基础服务可使用 `requirements.lock.txt`，但这不代表完整 GPTR 依赖已就绪。模型 worker 使用固定 GPTR planner/writer 和已保存证据检索器；不开放原生在线搜索、图片生成、付费 ASR 或未知检索器回退。
 
-Each dispatched source call reserves budget durably first. No automatic retries. Cancellation kills the CLI process and retains unknown remote outcomes. Restart marks unfinished tasks waiting_for_input. Resume is not implemented yet. Revision appends hard conditions and reuses documents. Explicit supplemental_queries plus additional_source_calls search only requested sources, with a separate per-revision cap; semantic condition assessment remains unverified. Direct stale storage saves raise `StaleTaskError`; HTTP maps this to 409. Active-task revision is refused; cancellation awaits the worker before saving.
+服务只监听 loopback。不要另起第二份服务占用 8765。修改配置后，应先完成或明确取消活动任务，再停止原服务并从配置所在的 PowerShell 进程重新启动；启动器会拒绝构建哈希不匹配的旧服务，不自动杀进程。
 
-## Honest limits and remaining scope
+## HTTP 与 9 个 MCP 工具
 
-Completed metadata discovery is not completed GPT Researcher synthesis. Video title/description cannot establish local deployment or licensing. `published_at=null` means the locked CLI did not provide a publication value; no date-filter claim is made. Web has a keyless public adapter but no successful live search on this machine yet. X, YouTube and patents remain subject to explicit configuration and live validation. GPTR scholarly/local modes remain required future work, not removed scope.
+界面、HTTP 和 MCP 共享同一 SQLite 数据库。MCP 通过已安装插件启动器连接本地服务；直接运行 `-m research_service.mcp_server` 则要求服务已运行。
 
-The `arxiv` source now uses the public Atom API, preserving paper IDs, publication/update dates, authors and abstracts. It distinguishes failed requests from successful empty feeds, sends no paid API calls and never claims to have read the full paper. Bilibili CLI 0.6.2 drops publication timestamps from its output; preserving those requires a project-owned thin wrapper in a later iteration, not edits to the global pipx install.
+| 工具 | 用途 |
+|---|---|
+| `create_research` | 创建任务，返回 ID、修订号和原版 UI 链接 |
+| `get_research` | 读取任务状态、调用记录、证据及缺口 |
+| `get_results` | 读取已保存结果，不触发检索 |
+| `cancel_research` | 取消活动任务并保留已取得结果与未知调用 |
+| `revise_research` | 追加条件；可明确指定来源和新增预算补搜 |
+| `resume_research` | 按来源、报告或仅评估阶段显式恢复 |
+| `list_research` | 最近更新的至多 100 条任务摘要 |
+| `export_results` | 导出 JSON 或 Markdown |
+| `get_source_status` | 检查配置状态；不验证真实可用性、不暴露密钥 |
 
-arXiv shares one serial gate across tasks, with at least three seconds between starts. Waiting cancellation consumes no call reservation. `source_queries: {"arxiv":"anomaly detection"}` separates concise scholarly search terms from the full user brief; long questions require explicit terms. Returned IDs are validated; fetch accepts latest version for a versionless ID but rejects another paper or a different explicitly requested version.
+HTTP 路由：`POST /api/research`、`GET /api/research`、`GET /api/research/{id}`、`POST .../{id}/cancel`、`POST .../{id}/revise`、`POST .../{id}/resume`、`GET .../{id}/export?format=json|markdown`、`GET /api/sources`、`GET /api/quota`。
 
-## GPTR model integration (not yet live validated)
+需求字段包括用途、偏好、硬条件、排除项、目录、地区、语言、ISO 日期、来源专用查询词、本地文件和指定网页。日期匹配基于已取得的发布日期，不证明平台时间窗召回完整；缺日期仍是未知。地区/语言是需求与提示信息，不是已独立验证的来源过滤。
 
-`generate_report: true` opts into the actual pinned GPTR planner/writer after sources are read. Set `RESEARCH_MODEL_CONFIG` to an explicitly approved local JSON file with `base_url` (HTTPS OpenAI-compatible API prefix), `model`, `api_key_env` (environment variable name, never the secret), `max_model_calls`, `max_output_tokens` (per request) and `max_total_input_bytes` (total serialized request bytes). The user's gateway compatibility, model and credentials still need verification. Do not assume an available API key or use Codex's subscription credentials.
+## 修订与按阶段恢复
 
-The worker receives only the explicit model key and minimal OS/network settings. It uses a registered saved-evidence retriever, explicit local keyword filtering, no source/embedding/image network dispatch, and one bounded model dispatcher. Input bytes are a transport-size budget, **not** a claim of exact input token counting. The maximum output token reservation is calls × per-request cap; actual usage is recorded only when returned by the provider. Custom gateway monetary cost is unknown. The worker never retries after a failed/unknown model request; upstream retries hit the closed dispatcher without new network sends. Per-request reservations are fsynced to `state/model-ledgers` before dispatch, so cancellation/timeout cannot erase possible spend. SQLite stores maximum reservations before starting the worker. A previous journal prevents automatic repeated generation for the same task revision.
+普通修订复用资料并保存旧版本；明确传入 `supplemental_queries` 和 `additional_source_calls` 才补搜指定来源，本轮不能借用旧的剩余额度。重启后的未完成任务标为 `waiting_for_input`，不会自动重试。
 
-Offline child-process tests passed with fixture model responses (not a real model benchmark). Native online GPTR web discovery, full provider guard review, model compatibility and original UI research regression remain unaccepted.
+| `resume_research` 模式 | 必须明确提供 | 行为 |
+|---|---|---|
+| `sources`（默认） | 来源查询和新增来源预算 | 对停止/中断任务发起新的来源请求，不启动模型 |
+| `report` | `model_call_limit` | 复用已存资料，重新生成报告；不搜索，模型上限不得超过配置硬上限 |
+| `assessment` | `model_call_limit` | 从同任务旧修订的可信报告/检查点仅补条件评估；报告正文不变、最多一次评估，不重新运行 GPTR 报告生成 |
 
-Before enabling GPTR, enforce cost guards below internal search/scraping/embedding dispatch; reject unknown retrievers (upstream otherwise falls back to Tavily), set CONTEXT_FILTER=keyword, disable image generation and paid ASR, and bind explicit model/token budgets. Observer callbacks are telemetry, not enforcement. No model API call or paid source has been made by this slice.
+报告模式也可处理 partial；仅评估还允许已有 completed 任务。仅评估的旧报告由服务自行从存储读取，不能通过请求中的 `report`、`prior_task` 或成功状态伪造。当前额外 JSON 字段会被忽略，并非全部拒绝。
 
-Reports are in `reports/coding-*`; role state in `coordination/coding-status.json`. Independent test ownership remains under `tests/` and `reports/testing-*`.
+每次恢复使用新修订账本。此前未知调用与预留不退回、不覆盖；取消、超时或重启可恢复已完成报告的检查点，但评估仍可能未知。`fact_verified=false` 的条件结论是模型建议；引用结构合法不等于事实正确。`retrieval_coverage` 展示每轮候选纳入/遗漏和从未入选 ID，不等于全文已被每条提示使用。
 
-## Local files, public web and plugin packaging
+## 用户本机模型配置（尚未真实验证）
 
-Local inputs require explicit `local_files` and a service environment `RESEARCH_LOCAL_ROOTS` containing a JSON array of authorized absolute directories. There is no directory discovery. Text/Markdown and PDF text layers are supported; each extraction preserves truncation and line/page locations. Local reads do not spend remote call budget. The immutable byte sha256 differs from the canonical extracted-content hash. Absolute selection paths and local location metadata are excluded from the model worker payload.
+配置样例：[model-config.example.json](examples/model-config.example.json)。它只保存环境变量名称，不保存密钥。样例中的 `/v1`、模型 ID 和预算都必须由用户核实后采用，不能直接视为已授权运行。
 
-`source_urls` skips web search and reads the listed public URLs. Public DNS is checked then pinned to the numeric connection address; redirects are not automatically followed. The direct public-web probe failed on this machine. `RESEARCH_WEB_PROXY` optionally names an existing, credential-free HTTP loopback proxy: the adapter CONNECTs to an already-validated public numeric target, retaining the original hostname for TLS. This controlled proxy route has only offline tests; no live search acceptance yet. Ambient proxy variables do not bypass destination validation.
+目前只知道用户指定网关 `https://token.x2robot.com:13033`；负责人此前无认证访问 `/v1/models` 得到 401。这个结果不能证明 `/v1` 是正确兼容前缀，也不能证明某模型支持生成。应用会在 `base_url` 后追加 `/chat/completions`，因此这里应填写核实后的 API 前缀，而非完整生成端点。模型 ID 需使用用户/提供方确认的精确标识；未经授权，不自动查询模型列表或尝试不同路径。
 
-The repo marketplace is `.agents/plugins/marketplace.json`. Run `python scripts/package_plugin.py` to rebuild the small package under `plugins/codex-research-local`; it copies only the manifest, MCP wiring and workflow. This local-development package deliberately references the workspace virtualenv/runtime and is not a standalone relocatable release. It never copies .env, state, model journals, upstream or .venv into the plugin cache.
+1. 在项目根目录将样例复制到被 Git 忽略的本地工作目录，编辑非秘密字段。
 
-Install with `codex plugin marketplace add <absolute-project-root>`, then `codex plugin add codex-research-local@research-codex-local`. List with `codex plugin list --marketplace research-codex-local --json`. For refresh, rebuild the package, remove and re-add the same plugin, and compare cached manifest/skill hashes. Remove with `codex plugin remove codex-research-local@research-codex-local`; remove the catalog with `codex plugin marketplace remove research-codex-local`. Uninstalling the plugin does not delete research data or stop an active service. The launcher checks the application build hash; a stale running service triggers an explicit restart message and is never killed automatically. Finish/cancel tasks before restarting it.
+   ```powershell
+   New-Item -ItemType Directory -Force -Path work | Out-Null
+   Copy-Item -LiteralPath examples/model-config.example.json -Destination work/model-config.local.json
+   notepad work/model-config.local.json
+   ```
 
-Isolated installation was verified with the installed desktop Codex binary 0.169.0-alpha.11.1 using a task-specific child-process configuration directory; this did not install into the user's active global configuration. Cached MCP wiring also initialized and listed seven tools from an unrelated cwd. This is distinct from discovery in the current desktop chat, which remains untested. Package layout reference: https://developers.openai.com/plugins/build/plugins .
+2. 在本次启动服务的 PowerShell 进程中，设置配置路径。若用户已经明确设置了 `api_key_env` 指向的环境变量，直接复用，不输出其内容。下面示例使用样例变量名；如果改了 JSON 中的名称，这里也要对应修改。
 
-### Explicit recovery and optional free search
+   ```powershell
+   $env:RESEARCH_MODEL_CONFIG = (Resolve-Path -LiteralPath work/model-config.local.json).Path
+   $researchEnteredKey = $false
+   if (-not $env:RESEARCH_GATEWAY_API_KEY) {
+       $researchSecureKey = Read-Host '输入此网关的 API Key（隐藏输入）' -AsSecureString
+       $researchKeyBuffer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($researchSecureKey)
+       try {
+           $env:RESEARCH_GATEWAY_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($researchKeyBuffer)
+           $researchEnteredKey = $true
+       } finally {
+           [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($researchKeyBuffer)
+           $researchSecureKey.Dispose()
+       }
+   }
+   ```
 
-`POST /api/research/{task_id}/resume` and MCP `resume_research` accept `mode=sources` (explicit supplemental queries/new source budget), `mode=report` (saved sources, explicit model_call_limit), or `mode=assessment` (trusted earlier report retained, at most one assessment). Model modes still require the authorized model configuration and never exceed its ceiling. Unknown prior requests remain in revision history; no automatic retry. GET /api/research and MCP list_research return recent task summaries.
+   不把明文密钥写进命令、配置文件、聊天、截图或报告。隐藏输入避免将密钥字面值放入命令历史；应用仍需在进程环境/内存中读取明文，环境变量不是加密保险箱。不要打印环境变量，不扫描用户目录、浏览器、无关应用或 Codex 登录凭据。已有本地密钥文件只在用户明确指定路径和读取授权后处理，本例不自动寻找或读取文件。
 
-New Bilibili tasks use bounded raw public API calls: prepare + search + each detail. Configure BILIBILI_RAW_PYTHON explicitly to an existing interpreter with bilibili-api-python17.4.2. Legacy CLI is opt-in and its operation count is not an HTTP ceiling.
+3. 确认无活动任务后，在同一 PowerShell 中启动服务，让子进程继承显式变量。已经运行的服务、其他终端或已打开的 Codex 进程不会自动继承新变量。
 
-Tavily is an explicit web_backend=tavily option, not a fallback. Configure TAVILY_API_KEY and TAVILY_ENABLED=1, TAVILY_FREE_ONLY=1, TAVILY_PAYGO_DISABLED_CONFIRMED=1 only for a user-confirmed free account with PAYGO off. Each search checks /usage free plan and zero PAYGO limit/usage; that response does not itself expose a PAYGO switch. Usage check + basic search take2 HTTP reservations and1 conservative local credit reservation. Local credit cap1000 currently has no automatic reset. Missing/ambiguous configuration fails closed; no real Tavily account has been tested.
+   ```powershell
+   try {
+       .venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765
+   } finally {
+       if ($researchEnteredKey) {
+           Remove-Item Env:RESEARCH_GATEWAY_API_KEY -ErrorAction SilentlyContinue
+       }
+   }
+   ```
+
+启动服务本身不调用模型。新任务默认 `generate_report=false`；只有用户明确启用报告或提交带模型预算的恢复请求才会尝试模型调用。先核实配置和小任务授权，再做真实最小生成；本次文档整理没有执行这些步骤，也没有调用网关。
+
+模型硬上限：`max_model_calls` 为每修订最多调用数（1–10）；`max_output_tokens` 为每次输出上限（1–8192）；`max_total_input_bytes` 为全部序列化请求累计字节上限（1–500000），**不是输入 token 数**。样例数值不是费用授权。每次派发前先持久化未知预留，失败不重试；真实 usage 仅按供应商返回记录，网关金额仍未知。报告优先、评估使用剩余预算，预算不足保留报告和 unknown。多任务/多轮总预算需另外约定，不能把每修订上限当账户总消费上限。
+
+## 来源配置、免费额度与读取深度
+
+| 来源 | 当前行为与边界 |
+|---|---|
+| Bilibili Raw（新任务默认） | `BILIBILI_RAW_PYTHON` 必须指向用户明确选择、已装 `bilibili-api-python==17.4.2` 的解释器。准备签名、搜索、每条详情各占一次请求；搜索加两条详情需 4 次。无登录、Cookie 提取、字幕请求或自动 CLI 回退。新版搜索和详情各有真实适配器样本，服务预算有离线验证；不能据此宣称整条服务/UI live 已验收。|
+| Bilibili CLI（显式 `cli`） | 保留 0.6.2 兼容路径；命令数不是内部 HTTP 请求数。Raw 可保留发布日期；视频时长可能是多分 P 总长，不是单集。|
+| arXiv | 公开 Atom 摘要与日期样本已验证；同进程共享串行门和至少 3 秒间隔。摘要不等于全文；查询使用简短专用词。|
+| 公开网页 | 指定 `source_urls` 跳过搜索。普通抓取验证公网 DNS 后固定数字 IP，保留 TLS 主机名验证，无自动重定向。显式 `RESEARCH_WEB_PROXY` 可引用既有无凭据 loopback HTTP 代理。固定搜索域 hostname CONNECT 是单独 opt-in Python 路径，未全局放开；真实探针收到 202 挑战，无搜索结果，不自动绕过。|
+| Tavily Free | 显式 `web_backend=tavily`；需要 `TAVILY_API_KEY`、`TAVILY_ENABLED=1`、`TAVILY_FREE_ONLY=1`、`TAVILY_PAYGO_DISABLED_CONFIRMED=1`。每次 usage 检查 + basic 搜索占 2 个 HTTP 预留；搜索另预留 1 credit。只接受已知 Researcher 免费计划及零 PAYGO usage/limit；仅显式 `key.limit=null` 表示无密钥级上限。usage 不提供 PAYGO 开关，用户仍须确认账户已关闭按量付费。|
+| YouTube | 显式 `YOUTUBE_API_KEY` 和 `YOUTUBE_FREE_ONLY=true`；保留独立搜索/普通调用额度及 LA 日期窗口。无视频下载、字幕或付费 ASR；真实账户未验证。|
+| 专利 | 显式 `SERPAPI_API_KEY`、`PATENTS_ENABLED=1`、`PATENTS_FREE_ONLY=1`、`PATENTS_FREE_PLAN_CONFIRMED=1`；每次操作先核验免费账户，搜索加两详情共 6 HTTP/3 credit。真实免费账户未验收。|
+| 本地 | `RESEARCH_LOCAL_ROOTS` 为授权绝对目录的 JSON 数组，`local_files` 逐个指定文件，不扫描目录。支持 txt/md/PDF 文字层，保留截断及行/页定位；无 OCR、远端额度或任意路径读取。模型 payload 排除绝对选择路径与 location 元数据。|
+| X | 需要显式可用授权，目前未可用验收；不提取浏览器凭据。|
+
+Tavily 活动许可会预留额度；未派发且过期的许可可释放，已派发/超时未知不返还。服务通过 SQLite 事务持久保存观察到的使用量高水位和本地预留，跨任务、独立实例及重启不能重复消费同一份剩余额度。这个数值不是实际由本应用发出的请求总数，也不是供应商当前余额。当前本地 Tavily 1000 / 专利 250 保守上限不会自动重置，可能提前阻止仍有免费额度的调用。保护不能控制其他客户端对同账户的消费。缺失、未知或耗尽时停止，没有付费回退。
+
+## 插件安装与验证层级
+
+本地目录 `.agents/plugins/marketplace.json` 指向 `plugins/codex-research-local`。包引用本工作区运行时，不是可独立搬迁的发行包；不复制 state、密钥、upstream 或 .venv。
+
+```powershell
+.venv/Scripts/python.exe scripts/package_plugin.py
+$researchProjectRoot = (Get-Location).Path
+codex plugin marketplace add $researchProjectRoot
+codex plugin add codex-research-local@research-codex-local --json
+codex plugin list --marketplace research-codex-local --json
+```
+
+刷新时重新打包、再次 `plugin add` 并比较缓存的 manifest/MCP/workflow；若该 CLI 版本未更新缓存，再对这个插件 remove/add。不要手动覆盖其他插件或删除用户配置。`plugin remove codex-research-local@research-codex-local` 不删除任务数据，也不停止运行中的服务。
+
+当前默认用户和隔离配置均安装/刷新过；使用桌面 CLI `0.169.0-alpha.11.1` 验证，实际全局缓存 MCP 从无关 cwd 初始化并列出 9 个工具。**安装成功、stdio 成功、当前聊天动态发现、完整宿主 E2E 是不同层级**；后两项仍未证明。相关官方格式：[插件构建文档](https://developers.openai.com/plugins/build/plugins)。
+
+## 当前证据与仍未验收事项
+
+当前状态只看 `coordination/coding-status.json` 的 current 字段及 latest_snapshot；history_snapshots 为保留的历史，不代表现在仍待委派或重启。历史 `reports/coding-*`、`reports/testing-*`、`reports/acceptance-*` 不覆盖。
+
+- Raw、评估、恢复、覆盖记录及 Tavily 已完成代码集成，不再处于委派等待。真实 GPTR 子进程与假模型测试是协议/预算证据，不是真实模型质量证据。
+- 原版状态/历史点击与刷新已有负责人真实浏览器证据；整套最新界面和发布门槛仍由独立验收负责。
+- 测试 026 的 7 项服务层检查通过，含实际 ASGI/SQLite、两个假模型 worker；覆盖持久化部分使用合成 worker 输出，不证明语义覆盖或真实模型效果。
+- 当前源码稳定验收仍在进行；Tavily 最后额度重复预留 P1 已实现修复并有本方离线计数证据，独立复验结论以测试/验收报告为准。
+- 仍需用户明确的模型地址前缀、模型 ID、密钥来源及预算，完成真实网关最小生成、研究质量和对比基准；不得凭文档样例自动调用。
+- Tavily/YouTube/专利免费账户 live、X 授权、Raw 服务到 UI 的真实链路、当前聊天工具动态发现与宿主 E2E、各来源全文/字幕深度仍各有未验收边界。不能把部分来源或离线通过当完整计划完成。

@@ -1,0 +1,8 @@
+{
+  "base_url": "https://token.x2robot.com:13033/v1",
+  "model": "REPLACE_WITH_VERIFIED_MODEL_ID",
+  "api_key_env": "RESEARCH_GATEWAY_API_KEY",
+  "max_model_calls": 3,
+  "max_output_tokens": 2048,
+  "max_total_input_bytes": 60000
+}
