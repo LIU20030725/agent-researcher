@@ -1,0 +1,26 @@
+{
+  "before": {
+    "service.py": "47e54b9503b62e7591606f3e3b8774a00cf62b35ccc1a17bfbdd06b4250390db",
+    "storage.py": "914285bae8babe59cf9f38a5ae701f190a3f93dc326d4ebb182b38ce793b274f",
+    "app.py": "0e2c70fc009ec708fc6e1cb4c9ad279a31e797a8bd63a01804fd78a91a97f2d5",
+    "mcp_server.py": "a97e578a0ece9142563dea1a58facc6f6cf7063275eb3ccb10935023bf781638",
+    "clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab"
+  },
+  "after": {
+    "service.py": "47e54b9503b62e7591606f3e3b8774a00cf62b35ccc1a17bfbdd06b4250390db",
+    "storage.py": "914285bae8babe59cf9f38a5ae701f190a3f93dc326d4ebb182b38ce793b274f",
+    "app.py": "0e2c70fc009ec708fc6e1cb4c9ad279a31e797a8bd63a01804fd78a91a97f2d5",
+    "mcp_server.py": "a97e578a0ece9142563dea1a58facc6f6cf7063275eb3ccb10935023bf781638",
+    "clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab"
+  },
+  "unfrozen_worktree": true,
+  "observations": {
+    "cross_instance_claim_winners": 1,
+    "draft_get_database_changes": 0,
+    "second_instance_recovery_changes_live_running_task": "waiting_for_input",
+    "first_instance_next_save": "StaleTaskError",
+    "startup_recovery_propagates_bad_row": "KeyError"
+  },
+  "live_calls": 0,
+  "limits": "No app import/server/UI; object.__new__ avoids provider credential constructors; no enqueue/run or paid source paths"
+}

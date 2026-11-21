@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "ownership_released": true,
+  "report": "reports/architecture-clarification-integration-audit-001.html",
+  "unfrozen": true,
+  "hashes_stable_during_experiment": true,
+  "findings": [
+    "P2 conditional shared DB recovery interrupts active other instance",
+    "P2 bad prepared row exception propagates startup"
+  ],
+  "passed": [
+    "fixed identity materialization review",
+    "one cross-instance claim winner",
+    "GET history/current zero writes"
+  ],
+  "live_calls": 0,
+  "application_modified": false
+}
