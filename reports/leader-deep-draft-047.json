@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "same_draft": true,
+    "empty_report": true,
+    "nine_stages": true,
+    "ten_ledger_entries": true,
+    "model_outcome_unknown": true,
+    "not_main_db": true,
+    "writes_rejected": true
+  },
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
+    "ui_build_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "fixture": "reports/testing-042-interrupted-task.json",
+  "database": "work/leader-draft-view-4e68d0b6ba/isolated.sqlite3",
+  "task_id": "ffffffffffffffffffffffffffffffff",
+  "source_calls": 0,
+  "server_model_calls": 0,
+  "synthetic_ledger_only": true,
+  "screenshot_note": "Screenshot shows collapsed draft entry (stale frame); saved AX proves expanded 3 learning nodes. Do not claim screenshot itself shows expanded content."
+}
