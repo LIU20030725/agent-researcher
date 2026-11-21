@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T02:42:18.705629+08:00",
-  "phase": "Clarification integration in progress; independent renderer boundary fix ready for root retest",
-  "latest_commit": "09e5edd",
-  "latest_report": "reports/coding-021.html",
+  "updated_at": "2026-11-22T03:01:00.223562+08:00",
+  "phase": "Clarification integration frozen for independent tests and root UI acceptance",
+  "latest_commit": "43095f17ce84ec35c549e91685fbe3cf26c490b4",
+  "latest_report": "reports/coding-022.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
-      "ui_build_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
+      "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+      "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -28,18 +28,23 @@
       "resume_research",
       "list_research",
       "export_results",
-      "get_source_status"
+      "get_source_status",
+      "create_clarification_draft",
+      "get_clarification_draft",
+      "update_clarification_draft",
+      "start_confirmed_research"
     ],
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
-    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
-    "served_js_hash_matches": true,
-    "served_schema_deep": "fixed depth2/breadth1/concurrency1; literal config validated"
+    "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+    "served_assets_match": true,
+    "clarification_routes": 4,
+    "per_database_single_owner": true
   },
   "current": {
-    "implementation": "Clarification API/MCP/outbox integration in progress, not yet accepted. Renderer boundary separate commit 09e5edd ready for root offline retest.",
-    "application_frozen": false,
-    "ui": "Original Deep option enabled with exact2/1/1 + second-layer2 +10-call limit and saved-pool wording; Deep draft read-only view. Author Edge fixture pass; current independent/CUA pending",
+    "implementation": "Persistent clarification API/MCP/original UI/skill integrated; atomic fixed-ID outbox + durable at-most-once dispatch claim + per-database local service ownership before recovery. No X integration.",
+    "application_frozen": true,
+    "ui": "Original HTML unchanged; draft versions/questions/assumptions/outline/condition patch/diff/start integrated. 7 actual isolated API/browser scenarios passed; root CUA pending.",
     "mcp_tools": [
       "create_research",
       "get_research",
@@ -49,13 +54,17 @@
       "resume_research",
       "list_research",
       "export_results",
-      "get_source_status"
+      "get_source_status",
+      "create_clarification_draft",
+      "get_clarification_draft",
+      "update_clarification_draft",
+      "start_confirmed_research"
     ],
     "plugin_validation": {
       "default_user_install": true,
       "isolated_install": true,
-      "cached_stdio_tools": 9,
-      "package_cache_identity": "verified last runtime snapshot",
+      "cached_stdio_tools": 13,
+      "package_cache_identity": "verified current snapshot; existing global cached skill updated without global config changes",
       "current_chat_dynamic_discovery": "not observed",
       "host_e2e": "not accepted"
     },
@@ -69,7 +78,11 @@
       "GET /api/research/{task_id}/export?format=json|markdown",
       "GET /api/sources",
       "GET /api/quota",
-      "GET /health"
+      "GET /health",
+      "POST /api/clarifications",
+      "GET /api/clarifications/{draft_id}?version=N",
+      "POST /api/clarifications/{draft_id}/update",
+      "POST /api/clarifications/{draft_id}/start"
     ],
     "source_evidence": {
       "bilibili": "Leader031 five-topic live collection:20 successful HTTP reservations,10docs Bili/arxiv,nomodel; irrelevant gaming result illustrates collection success is not relevance validation",
@@ -86,7 +99,8 @@
       "worker025": "scoped offline worker pass, not real model benchmark",
       "release_verdict": "not_ready",
       "u02": "Leader reported03217/17 +0335/5 and UI028 field save/restore on U02 build",
-      "f09": "0346+3 passed at recorded hashes; acceptance034 local history P1 close"
+      "f09": "0346+3 passed at recorded hashes; acceptance034 local history P1 close",
+      "deep": "Root reported testing04252/52, privacy04316/16 and UI045/047 passed before clarification integration"
     },
     "model_setup": "README hidden-input instructions and non-secret example only. User gateway /v1 and exact model unverified; explicit env reference only; no credentials searched/read, no model/API request in documentation task.",
     "blockers": [
@@ -94,12 +108,12 @@
       "Tavily/YouTube/patent authorized free-account live checks and X valid authorization",
       "current-chat MCP dynamic discovery and host end-to-end verification",
       "source-specific fulltext/subtitle depth and complete comparative benchmark",
-      "Current bounded Deep independent/acceptance; full original default Detailed/Deep; semantic relevance filtering; clarification integration"
+      "Current clarification independent acceptance; full default Detailed/Deep and semantic relevance remain outside this batch"
     ],
     "next": [
-      "Root relay coding020 to independent Deep tests against frozen hashes",
-      "Do not edit/integrate clarification.py until Deep independent pass",
-      "Full original default Detailed/Deep and real quality/free-account/host gates remain"
+      "Root relay coding022 frozen commit to independent testing and original UI review",
+      "No further clarification code edits until independent findings; preserve renderer048/049 evidence",
+      "X adapter remains independently delivered only; integrate in a later explicitly authorized batch after clarification acceptance"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -331,6 +345,29 @@
         "ui_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
         "status": "frozen; root to relay independent testing"
       }
+    },
+    "clarification": {
+      "commit": "43095f17ce84ec35c549e91685fbe3cf26c490b4",
+      "report": "reports/coding-022.html",
+      "backend_checks": 22,
+      "api_browser_checks": 7,
+      "related_regressions": 28,
+      "history_ui": 8,
+      "renderer_checks": 12,
+      "single_owner": "Windows process/lifespan verified; Unix branch unexecuted",
+      "real_model_calls": 0,
+      "real_source_calls": 0,
+      "independent": "pending",
+      "limits": [
+        "No real model/platform calls; gateway URL alone is not model configuration or authorization.",
+        "MCP cached stdio handshake/schema/annotations/read verified; host current-chat dynamic discovery not asserted.",
+        "Single owner tested on Windows with subprocess and lifespan ordering; Unix fcntl branch not executed here.",
+        "Malformed prepared outbox rows can fail startup; recorded corruption resilience limitation, no automatic discard/replay.",
+        "X adapter may be present from another commit and contributes to all-Python build hash; no X service/UI integration in this change.",
+        "Existing global plugin skill cache refreshed, no global approval settings changed; not a clean-machine installation claim.",
+        "Git index LF bytes and Windows CRLF worktree bytes have separate hashes; frozen reviewer should use git_index_sha256.",
+        "Independent testing and root original-UI review required before broader acceptance."
+      ]
     }
   },
   "history_snapshots": [
@@ -650,7 +687,7 @@
     "scope": "isolated upstream HTML with bundled Showdown/DOMPurify and current extension; mocked transport; no model/source calls",
     "history_ui_checks": 8,
     "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
-    "independent_retest": "pending root same-three-probe reproduction",
+    "independent_retest": "Root reported049 same three probes zero requests; separate broader testing pending as reported",
     "backend_restart": false,
     "clarification_integration": "in progress, excluded from this commit",
     "limitation": "Synthetic isolated browser checks do not establish a real data exfiltration incident or full-release readiness."
