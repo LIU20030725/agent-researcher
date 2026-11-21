@@ -18,5 +18,6 @@
   "latest_root_audit": "reports/leader-host-review-041.html",
   "clarification": "protocol8/8; coding integrating fixed-ID outbox and actual UI/MCP",
   "deep": "testing042 52/52 +043 regression16/16; root047 isolated actual UI; real quality and full defaults pending",
-  "host": "native CLI read passed leader046; desktop dynamic and mutation flows pending"
+  "host": "native CLI read passed leader046; desktop dynamic and mutation flows pending",
+  "content_boundary": "root048 actual loopback CSS/SVG requests; acceptance055 open P1; coding repair pending"
 }

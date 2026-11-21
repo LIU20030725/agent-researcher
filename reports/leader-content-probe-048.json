@@ -12,5 +12,10 @@
   "model_calls": 0,
   "main_db_status": 404,
   "external_destinations_used": false,
-  "actual_browser_loopback_resource_requests_observed": true
+  "actual_browser_loopback_resource_requests_observed": true,
+  "viewer_shutdown": {
+    "session_id": 62144,
+    "exit_code": 0,
+    "observed_normal_completion": true
+  }
 }
