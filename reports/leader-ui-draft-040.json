@@ -16,5 +16,7 @@
   "primary_service_fixture_status": 404,
   "source_calls": 0,
   "model_status": "unknown",
-  "fixture_ledger_entries": 6
+  "fixture_ledger_entries": 6,
+  "viewer_process_exit_code": 0,
+  "viewer_shutdown": "Observed normal exit after bounded lifetime; primary service untouched"
 }
