@@ -16,6 +16,7 @@ class ResearchBrief(BaseModel):
     outline: list[str] = Field(default_factory=list, max_length=30)
     source_queries: dict[str, str] = Field(default_factory=dict, max_length=7)
     generate_report: bool = False
+    bilibili_backend: Literal['raw', 'cli'] = 'raw'
     local_files: list[str] = Field(default_factory=list, max_length=10)
     source_urls: list[str] = Field(default_factory=list, max_length=5)
     sources: list[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local']] = Field(default_factory=lambda: ['bilibili'], min_length=1, max_length=7)
@@ -41,3 +42,8 @@ class Revision(BaseModel):
     exclusions: list[str] = Field(default_factory=list, max_length=30)
     supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(default_factory=dict, max_length=7)
     additional_source_calls: int = Field(default=0, ge=0, le=10)
+
+
+class Resume(BaseModel):
+    supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(min_length=1, max_length=7)
+    additional_source_calls: int = Field(ge=1, le=10)

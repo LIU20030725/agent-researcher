@@ -124,5 +124,58 @@
     "status": "opt-in Python API implemented; deployment off; offline only",
     "real_requests": 0,
     "limitations": "proxy DNS replaces IP pinning only for exact fixed HTTPS search endpoint; live timeout unresolved"
+  },
+  "integration_007": {
+    "report": "reports/coding-007.html",
+    "snapshot": {
+      "health": {
+        "status": "ok",
+        "mode": "metadata-default-model-opt-in",
+        "paid_sources": false,
+        "build_hash": "0d8b0f9063ee8d22a78ec092d4ce25619ea6a82be7818684f12fbe5aefa71278",
+        "ui_build_hash": "dfa82cbddba4c59bcb67feba24c38e5fb4ead6b25d00d12c2bb4363f6cd9b964",
+        "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+      },
+      "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+      "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+      "status": "partial",
+      "calls_reserved": 0,
+      "global_cache_matches_package": true,
+      "cached_stdio_tools": [
+        "create_research",
+        "get_research",
+        "get_results",
+        "cancel_research",
+        "revise_research",
+        "resume_research",
+        "list_research",
+        "export_results",
+        "get_source_status"
+      ],
+      "host_dynamic_discovery": "not asserted",
+      "disk_matches_running_build": false,
+      "current_disk_hash": "71e9b5ee2ede1a5b53b5854b00a7ce76e61c811872f43104516a6b7af07ae563"
+    },
+    "changes": [
+      "Raw default, per-task signer state, prepare/search/detail separate reservations, no CLI fallback",
+      "explicit resume API+MCP preserves unknown outcomes, new revision and budget, disables model restart",
+      "UI dates/purpose/preferences/region/language, selected URLs, backend, targeted supplement/resume",
+      "global and isolated plugin workflow refresh; actual global-cache stdio nine tools"
+    ],
+    "checks": [
+      "Raw budgets1/2/3 and stopped resume mocked checks passed",
+      "7 launcher tests passed",
+      "unmodified old supplemental suite: 3 failures +1 timeout due changed default; explicit-cli fixture harness:8 passed",
+      "zero-budget real HTTP persistence and global-cache actual MCP passed",
+      "node syntax and Python compile passed"
+    ],
+    "browser_acceptance": "Open existing snapshot task; check original history/status, reload, field restore; no need to repeat live sources",
+    "pending": [
+      "assessment worker handoff then integrate assessment_run/checkpoint",
+      "browser acceptance",
+      "Tavily free configured route implementation",
+      "real model benchmark; user key absent"
+    ],
+    "ownership": "assessment.py/gptr.py/gptr_worker.py remain delegated; not modified by coding"
   }
 }

@@ -3,6 +3,8 @@ import sqlite3
 import json
 import os
 from .bilibili import Bilibili, SourceError
+from .bilibili_raw import BilibiliRaw
+from .models import Revision
 from .storage import now, StaleTaskError
 from .arxiv import Arxiv, build_query
 from .gptr import synthesize, model_config, read_ledger
@@ -40,8 +42,10 @@ class ResearchService:
         task['calls_reserved'] += 1
         versions = {'bilibili': 'bilibili-cli 0.6.2', 'arxiv': 'arxiv-atom-v1', 'youtube': 'youtube-data-v3', 'patents': 'serpapi-google-patents-v1', 'web': 'ddg-html+gptr-bs-utils-v1'}
         run = dict(platform=platform, operation=operation, query=query or task['brief']['query'], status='running', started_at=now(), backend_version=versions[platform], result_count=0, retries=0, provider_requests=1, quota_reservation=quota)
-        if platform == 'bilibili':
+        if platform == 'bilibili' and task['brief'].get('bilibili_backend', 'cli') == 'cli':
             run.update(provider_requests=None, command_operation_count=1, request_accounting='cli_operation_only; internal SDK HTTP count/retries not yet bounded')
+        elif platform == 'bilibili':
+            run.update(backend_version='bilibili-public-raw-v1', request_accounting='at_most_one_http_per_reserved_operation; no_retry')
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
         try:
@@ -188,15 +192,25 @@ class ResearchService:
                     continue
                 try:
                     query = task['brief'].get('source_queries', {}).get(source, task['brief']['query'])
-                    docs = await self.invoke(task, 'search', lambda: self.source.search(query, task['brief']['max_results']), query=query)
+                    adapter = self.source
+                    if task['brief'].get('bilibili_backend', 'cli') == 'raw':
+                        adapter = BilibiliRaw.from_env()  # Per-task signing state; no shared preparation.
+                        from pathlib import Path
+                        if not adapter.signer_python or not Path(adapter.signer_python).is_file():
+                            raise SourceError('unconfigured', 'Raw Bilibili search requires explicit BILIBILI_RAW_PYTHON; no CLI fallback.')
+                        ceiling = min(task['brief']['max_source_calls'], task.get('revision_call_limit', task['brief']['max_source_calls']))
+                        if ceiling - task['calls_reserved'] < 2:
+                            raise SourceError('quota_exhausted', 'Raw search requires separately budgeted prepare and search calls.')
+                        await self.invoke(task, 'prepare_search', adapter.prepare_search, query=query)
+                    docs = await self.invoke(task, 'search', lambda: adapter.search(query, task['brief']['max_results']), query=query)
                     offset = len(task['documents'])
                     task['documents'].extend(docs)
                     for i, doc in enumerate(docs):
-                        task['documents'][offset + i] = await self.invoke(task, 'fetch', lambda doc=doc: self.source.fetch(doc['original_id'], query), query=query)
+                        task['documents'][offset + i] = await self.invoke(task, 'fetch', lambda doc=doc: adapter.fetch(doc['original_id'], query), query=query)
                 except SourceError as exc:
                     task['gaps'].append('bilibili: ' + exc.message)
-                    if exc.status == 'quota_exhausted':
-                        task['source_runs'].append(dict(platform='bilibili', status=exc.status, result_count=0, error=exc.message))
+                    if exc.status in ('quota_exhausted', 'unconfigured'):
+                        task['source_runs'].append(dict(platform='bilibili', status=exc.status, result_count=0, provider_requests=0, error=exc.message))
             task['status'] = 'partial' if task['gaps'] else 'completed'
             materialize(task)
             task['report'] = self.report(task)
@@ -272,12 +286,20 @@ class ResearchService:
             self.store.save(task)
         return task
 
-    def revise(self, task_id, revision):
+    def resume(self, task_id, resume):
+        task = self.store.get(task_id)
+        if task_id in self.workers or task['status'] not in ('waiting_for_input', 'cancelled', 'failed', 'interrupted'):
+            raise ValueError('Only stopped or interrupted tasks can resume; completed tasks use explicit supplemental revision.')
+        return self.revise(task_id, Revision(hard_conditions=[], **resume.model_dump()), resume_from=task['status'])
+
+    def revise(self, task_id, revision, *, resume_from=None):
         task = self.store.get(task_id)
         if task_id in self.workers:
             raise ValueError('Cancel or wait for the active task before revising.')
         task['revisions'].append(dict(revision_id=task['revision_id'], brief=task['brief'].copy(), report=task['report'], assessments=task.get('assessments', [])))
         task['revision_id'] += 1
+        if resume_from:
+            task['brief']['generate_report'] = False
         task['brief']['hard_conditions'] = list(dict.fromkeys(task['brief']['hard_conditions'] + revision.hard_conditions))
         task['brief']['exclusions'] = list(dict.fromkeys(task['brief']['exclusions'] + revision.exclusions))
         task['status'] = 'partial'
@@ -286,6 +308,9 @@ class ResearchService:
         task['revision_delta'] = {'reused_document_ids': [d['document_id'] for d in task['documents']], 'new_source_calls': 0, 'filter_method': 'literal exclusions only; semantic condition assessment remains unknown'}
         task['report'] = self.report(task)
         task['revision_delta']['start_calls_reserved'] = task['calls_reserved']
+        if resume_from:
+            task['revision_delta']['resumed_from'] = resume_from
+            task['revision_delta']['resume_policy'] = 'Explicit fresh source requests only; old unknown outcomes retained; no model restart.'
         if revision.supplemental_queries:
             if not revision.additional_source_calls:
                 raise ValueError('Supplemental queries require an explicit additional_source_calls budget.')

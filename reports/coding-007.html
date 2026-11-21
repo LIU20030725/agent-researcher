@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Coding 007 integration</title><h1>Raw Bilibili, explicit resume, complete requirement controls</h1><p>Status: implemented with offline/zero-budget checks; overall release not accepted.</p><h2>Expected and actual</h2><p>Raw is the default for new tasks; legacy saved tasks without backend retain CLI semantics. Raw prepares per-task signing state and reserves prepare/search/detail separately; search requires two available requests before preparation. Missing signer fails without fallback. Explicit CLI remains available and reports internal HTTP count unknown.</p><p>Resume accepts only stopped/interrupted tasks and explicit source queries plus new budget; it creates a revision, retains unknown prior outcomes/reservations, and disables model restart. Completed/partial tasks use supplemental revision. API/MCP expose resume and list, bringing MCP to nine tools.</p><p>Original UI now exposes dates, purpose, region/language, preferences, selected webpage URLs, backend choice, targeted supplemental queries/budget and explicit resume. Upstream source remains unchanged.</p><h2>Validation</h2><p>Fixture raw budget1 sends0; budget2 prepare/search; budget3 adds detail. Explicit resume retains unknown and suppresses model restart. Seven launcher checks passed. Unmodified old supplementary suite has 3 failures/1 timeout from CLI mocks against new raw default; in-memory explicit-cli fixture selection passes all8 without editing tests. JS syntax/Python compile passed. Real local HTTP task has zero source reservations; purpose/dates persisted and task appears in history. Global-cache actual stdio initialized, lists9 and list_research succeeds. Global add and isolated remove/reinstall refresh caches; manifest/MCP/workflow byte-identical.</p><h2>Acceptance snapshot</h2><pre>{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "0d8b0f9063ee8d22a78ec092d4ce25619ea6a82be7818684f12fbe5aefa71278",
+    "ui_build_hash": "dfa82cbddba4c59bcb67feba24c38e5fb4ead6b25d00d12c2bb4363f6cd9b964",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+  "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+  "status": "partial",
+  "calls_reserved": 0,
+  "global_cache_matches_package": true,
+  "cached_stdio_tools": [
+    "create_research",
+    "get_research",
+    "get_results",
+    "cancel_research",
+    "revise_research",
+    "resume_research",
+    "list_research",
+    "export_results",
+    "get_source_status"
+  ],
+  "host_dynamic_discovery": "not asserted",
+  "disk_matches_running_build": false,
+  "current_disk_hash": "71e9b5ee2ede1a5b53b5854b00a7ce76e61c811872f43104516a6b7af07ae563"
+}</pre><p>Open this existing task to check original history/status and field restoration after reload; do not repeat live source probes. Snapshot is valid at capture time; concurrent delegated worker edits can invalidate build hash until next safe restart. BILIBILI_RAW_PYTHON was passed only to the service process using the leader-specified pinned signer; no global environment/config or credentials were changed.</p><h2>Remaining</h2><p>Browser acceptance pending. Assessment/checkpoint integration awaits delegated handoff. Existing leader raw live search/detail evidence retained, no repeated source calls here. Web trusted-host probe202 remains a source gap, no bypass/retry. Tavily free route and real-model benchmark remain incomplete. Host chat dynamic tool discovery is not inferred from stdio success.</p>

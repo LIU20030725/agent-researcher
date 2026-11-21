@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from .models import ResearchBrief, Revision
+from .models import ResearchBrief, Revision, Resume
 from .storage import Store, StaleTaskError
 from .service import ResearchService
 
@@ -82,6 +82,14 @@ async def revise_research(task_id: str, revision: Revision):
         raise HTTPException(409, str(exc)) from None
 
 
+@app.post('/api/research/{task_id}/resume')
+async def resume_research(task_id: str, resume: Resume):
+    try:
+        return service.resume(task_id, resume)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from None
+
+
 @app.get('/api/research/{task_id}/export')
 async def export_results(task_id: str, format: str = 'json'):
     task = store.get(task_id)
@@ -95,7 +103,10 @@ async def export_results(task_id: str, format: str = 'json'):
 @app.get('/api/sources')
 async def get_source_status():
     import shutil
-    return {'bilibili': {'status': 'unverified' if shutil.which('bili') else 'unconfigured', 'backend_version': '0.6.2', 'capabilities': ['search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False},
+    signer = os.environ.get('BILIBILI_RAW_PYTHON')
+    return {'bilibili': {'status': 'unverified' if signer and Path(signer).is_file() else 'unconfigured', 'backend_version': 'bilibili-public-raw-v1', 'default_backend': 'raw', 'capabilities': ['prepare_search', 'search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False,
+                         'legacy_cli': {'available': bool(shutil.which('bili')), 'request_accounting': 'command operations only; internal HTTP count unknown'},
+                         'note': 'Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.'},
             'arxiv': {'status': 'unverified', 'backend_version': 'arxiv-atom-v1', 'capabilities': ['search', 'fetch'], 'read_depth': 'abstract', 'paid': False},
             'youtube': {'status': 'unverified' if service.youtube.configured() else 'unconfigured', 'paid': False, 'capabilities': ['search', 'fetch']},
             'patents': service.patents.configuration_status(),

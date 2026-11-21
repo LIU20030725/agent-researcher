@@ -15,9 +15,9 @@ def request(path, data=None):
 
 
 @mcp.tool()
-def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False, exclusions: list[str] = [], outline: list[str] = [], local_files: list[str] = [], source_urls: list[str] = [], purpose: str = '', preferences: list[str] = [], region: str = '', language: str = '', date_from: str | None = None, date_to: str | None = None):
+def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False, exclusions: list[str] = [], outline: list[str] = [], local_files: list[str] = [], source_urls: list[str] = [], purpose: str = '', preferences: list[str] = [], region: str = '', language: str = '', date_from: str | None = None, date_to: str | None = None, bilibili_backend: str = 'raw', max_results: int = 2):
     """Start bounded public metadata research; returns persistent task ID and original UI URL."""
-    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report, exclusions=exclusions, outline=outline, local_files=local_files, source_urls=source_urls, purpose=purpose, preferences=preferences, region=region, language=language, date_from=date_from, date_to=date_to))
+    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report, exclusions=exclusions, outline=outline, local_files=local_files, source_urls=source_urls, purpose=purpose, preferences=preferences, region=region, language=language, date_from=date_from, date_to=date_to, bilibili_backend=bilibili_backend, max_results=max_results))
 
 
 @mcp.tool()
@@ -42,6 +42,18 @@ def cancel_research(task_id: str):
 def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = [], supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0):
     """Append conditions while preserving old ones; reuses documents, marks assessment pending."""
     return request('/api/research/' + task_id + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
+
+
+@mcp.tool()
+def resume_research(task_id: str, supplemental_queries: dict[str, str], additional_source_calls: int):
+    """Explicit fresh source requests for a stopped task; unknown calls are retained, never auto-replayed. No model restart."""
+    return request('/api/research/' + task_id + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
+
+
+@mcp.tool()
+def list_research():
+    """Read up to 100 recent persistent task summaries, without issuing source requests."""
+    return request('/api/research')
 
 
 @mcp.tool()
