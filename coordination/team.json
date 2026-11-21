@@ -14,7 +14,7 @@
   "constraint": "no added non-token spending",
   "patent_adapter_agent": "/root/patent_adapter",
   "youtube_adapter_agent": "/root/youtube_adapter",
-  "latest_acceptance": "reports/acceptance-067-launcher-instance-P1.html",
+  "latest_acceptance": "reports/acceptance-068-matrix-current.html",
   "latest_root_audit": "reports/leader-codex-clarification-053.html",
   "clarification": "Integration34 and fixes21 independent checks; native053 positive path; scoped acceptance065 closure; real research quality pending",
   "deep": "testing042 52/52 +043 regression16/16; root047 isolated actual UI; real quality and full defaults pending",
