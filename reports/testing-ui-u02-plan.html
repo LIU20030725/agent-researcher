@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><h1>U02 原版UI简洁/展开独立验收计划（未执行）</h1><p>等待冻结。默认简洁、准确安全摘要、隐藏值保留、依赖字段显隐、草稿自动展开和历史/dirty/start防护均需真实浏览器与请求证据。§14关闭增强接近原版体验必须截图人工核对，不能仅凭DOM属性通过。</p><pre>{
+  &quot;state&quot;: &quot;prepared_not_executed&quot;,
+  &quot;awaiting&quot;: &quot;Explicit U02 frozen commit and handoff; coding implementation still changing&quot;,
+  &quot;scope&quot;: &quot;Frozen extension plus unchanged pinned original upstream HTML/scripts; real browser, real isolated ASGI/SQLite, worker spy, no live source/model, no primary DB or8765/8766&quot;,
+  &quot;cases&quot;: [
+    {
+      &quot;name&quot;: &quot;default compact visual experience&quot;,
+      &quot;method&quot;: &quot;Open fresh no-task page at desktop and narrow viewport; retain full-page and main-form screenshots, visible text and control inventory. Compare original upstream structure and screenshot to the §14 intent of being close to original when enhancement is closed. Inspect actual rendered placement, overflow, density, label legibility and clickability, not merely hidden attributes.&quot;,
+      &quot;expected&quot;: &quot;Advanced inputs initially collapsed; core upstream research controls remain understandable; no large bank of unusable cancel/resume/revise/restore actions for no-task state. Necessary open-existing entry may remain as a purposeful action.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;visible accurate safety summary&quot;,
+      &quot;method&quot;: &quot;Use several synthetic cards with distinct sources, source budget0/positive, report-generation off/on and report types. Compare always-visible summary to loaded form and actual outgoing payload; inspect screenshots in compact and expanded states.&quot;,
+      &quot;expected&quot;: &quot;Selected sources, source-call budget and model switch accurately visible before execution. Relevant configured model-budget/cost warning remains visible; no implication that source budget also caps model tokens or that disabled report generation makes all other execution free.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;toggle is presentation-only&quot;,
+      &quot;method&quot;: &quot;After page settles, snapshot all persistent rows and request counts. Toggle compact/expanded repeatedly via actual buttons and keyboard; monitor browser request log and actual server/worker/network probes.&quot;,
+      &quot;expected&quot;: &quot;Mode toggle creates zeroPOST and zero execution/source/model calls; no database mutation. Distinguish ordinary existing-task polling from new mode-triggered reads if any.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;hidden values survive round trips&quot;,
+      &quot;method&quot;: &quot;Populate unique synthetic hard conditions, exclusions, outline, per-source queries, dates, region/language, query domains, local paths and explicit URLs; capture exact control values before collapse, after re-expansion and in the next explicit save/start payload. Reload saved draft/task and repeat.&quot;,
+      &quot;expected&quot;: &quot;Visibility changes never clear, coerce, reorder or silently drop values. Date/null and path representation preserve contract; no content read from hidden selected files.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;source and report type dependent visibility&quot;,
+      &quot;method&quot;: &quot;Change sources and report_type using real controls, record payload before/after presentation toggles, and distinguish deliberate selection changes from hiding dependent inputs. Cover local-only/mixed sources, Summary/Resource/Detailed/Deep as supported by frozen UI.&quot;,
+      &quot;expected&quot;: &quot;Conditional visibility does not secretly alter payload. User-requested selection changes follow existing behavior; hidden sub-fields retained or explicitly documented without silent loss. Safety warnings relevant to chosen report type remain visible.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;problem draft auto expands&quot;,
+      &quot;method&quot;: &quot;Open actual persisted drafts containing unresolved question, unresolved assumption, and invalid arxiv query. Include legacy-ready invalid-query diagnosis and API validation-error responses; capture screenshot and focus/visible remediation controls.&quot;,
+      &quot;expected&quot;: &quot;Relevant question/error fields automatically visible and actionable. Start remains blocked where required; compact mode cannot hide required remediation or bypass protocol.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;historical readonly and dirty guard&quot;,
+      &quot;method&quot;: &quot;Edit current draft without saving, switch history, switch presentation mode, return current; try save/start while historical and start with dirty current values. Record actual requests and durable state.&quot;,
+      &quot;expected&quot;: &quot;History readonly enforced by handlers as well as disabled visuals, unsaved current values retained, dirty start sends noPOST, unresolved/consumed guards unchanged.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;state-aware task actions&quot;,
+      &quot;method&quot;: &quot;Compare no-task, queued/running spy task, stopped/recovered task, historical task, draft and consumed-draft views; inspect screenshot/control labels and enabled states. Attempt prohibited action and confirm no request.&quot;,
+      &quot;expected&quot;: &quot;Relevant actions available, irrelevant ones not cluttering initial view; hiding actions does not remove recoverability or cost safeguards for an existing task.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;original upstream preservation&quot;,
+      &quot;method&quot;: &quot;Hash original upstream index/scripts/styles and compare to pinned baseline; verify page is served from original route/HTML plus scoped extension. Compare original IDs/core controls and actual submit interception, with no replacement standalone UI.&quot;,
+      &quot;expected&quot;: &quot;Original upstream HTML unchanged, no parallel replacement UI. Compact mode visually near original as user requested; DOM preservation alone does not satisfy visual acceptance.&quot;
+    }
+  ],
+  &quot;evidence&quot;: &quot;Frozen commit plus exact hashes before/after; screenshots desktop/narrow compact/expanded/problem/history states; actual DOM values and visible summaries; browser and backend HTTP logs; selected payload JSON with only synthetic data; DB row/hash comparisons; zero worker/source/model counts for negative actions&quot;,
+  &quot;execution_rules&quot;: [
+    &quot;No testing until explicit freeze&quot;,
+    &quot;Use exact random loopback origin only for isolation. If browser POST needs proxy Origin mapping, restrict strictly to that test origin, disclose it, and do not count it as production Origin-policy coverage; preserve any initial403 evidence&quot;,
+    &quot;Actual backend/lifespan and original scripts retained; stub only worker/provider boundaries and label them&quot;,
+    &quot;No file reads except test-owned synthetic files; no credentials or real platform/model requests&quot;,
+    &quot;Record visual judgment and screenshot findings separately from mechanical DOM/request assertions; report any §14 gap as open rather than declaring success from hidden=true&quot;
+  ],
+  &quot;limits&quot;: &quot;Preparation only. No U02 result inferred from older049 or author tests. Actual host conversation and research quality remain outside UI presentation acceptance.&quot;
+}</pre>
