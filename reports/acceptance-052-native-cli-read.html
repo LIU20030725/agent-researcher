@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 052 原生CLI读取</title><h1>原生CLI只读MCP端到端局部通过</h1><p>独立逐行解析046脱敏JSONL：一个item.started与同ID的一个item.completed，server codex-research-local/tool get_research，status completed且error=null；从工具content解析出完整任务，而非采信最终助手自报。任务935e87411fb647899c28b95017bea2c5、V1 partial、预留0、docs0、无model_run，完整对象与已保存045任务逐字段相等。</p><p>046所记随后HTTP全对象相等由leader检查；该随后HTTP原对象未单独嵌入046，本验收未重新HTTP请求，独立交叉比对使用045已有完整对象。八项leader检查均true，事件及任务可直接支持的范围已复核。</p><p>通过安装插件→原生CLI发现→MCP只读调用→返回持久任务的有限链路。F03整体partial，当前桌面聊天动态发现、写操作及真实研究未验证；038策略拒绝和039路由失败历史保留。一次内置自动审批会话不等于全局策略改变或所有连接器正常。</p><p>宿主input99570（cached86528）、output216，与turn.completed一致；金额未知。这是宿主token，服务端模型与来源0，不说整个实验零token。原始stderr不保存/恢复，无关诊断已抑制，本轮仅审阅脱敏文件、无新调用。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T02:30:25.405170+08:00&quot;,
+  &quot;task_id&quot;: &quot;935e87411fb647899c28b95017bea2c5&quot;,
+  &quot;single_completed_call&quot;: true,
+  &quot;server&quot;: &quot;codex-research-local&quot;,
+  &quot;tool&quot;: &quot;get_research&quot;,
+  &quot;error&quot;: null,
+  &quot;full_object_matches_saved045_independently&quot;: true,
+  &quot;subsequent_HTTP_equality&quot;: &quot;leader verification true; subsequent raw HTTP object not separately embedded in046, not independently re-requested&quot;,
+  &quot;usage&quot;: {
+    &quot;input_tokens&quot;: 99570,
+    &quot;cached_input_tokens&quot;: 86528,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;output_tokens&quot;: 216,
+    &quot;reasoning_output_tokens&quot;: 0
+  },
+  &quot;source_report_sha256&quot;: &quot;3341f20dc1f55b7c93dd4761c8702b469badde5a2348cffff4e4a2a7f06a9f5d&quot;,
+  &quot;scope&quot;: &quot;installed plugin native CLI read E2E only&quot;,
+  &quot;not_verified&quot;: [
+    &quot;current desktop chat dynamic discovery&quot;,
+    &quot;mutation tools&quot;,
+    &quot;real research/model quality&quot;
+  ],
+  &quot;source_calls_this_review&quot;: 0,
+  &quot;model_calls_this_review&quot;: 0
+}</pre>

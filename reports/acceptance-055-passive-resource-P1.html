@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 055 自动资源P1</title><h1>C03静态P2升级为已复现P1</h1><p>复核leader048 HTML、JSON、DOM、AX和截图：净化后仍有inline background-image、style @import、SVG image三个资源入口；本机接收端记录import.css/svg.svg/inline.svg三次自动GET。截图有probe标记，AX含image。依据leader只打开页面无点击的实际浏览器记录，足以确认产品“报告不自动加载资源”边界失守，不再仅为静态可能性。本验收未重演浏览器或接收端。</p><p>UI16a383/build998fb05；合成报告、新隔离DB、主服务同ID404，来源/模型0，但浏览器资源请求为3，不能称整个试验零请求。所有目的地loopback，不含用户资料；未证明真实外部泄露、cookie泄漏或脚本执行，不作DOMPurify通用漏洞声明。</p><p>保持原静态审计历史。等待独立修复快照：相同三探针最终DOM不保留、接收端零命中；覆盖当前/历史报告、其他被动入口和危险协议/事件，同时安全Markdown表格/代码/普通http(s)链接可用。明确allowlist及失败安全文本回退，不能只匹配本次字符串。Deep草稿textContent路径不混为此漏洞。</p><p>C03整体partial，发布问题P1开放；低对比P2独立保留。本轮只更新验收记录，未修改应用、原失败或任务。</p><pre>{
+  &quot;source&quot;: &quot;reports/leader-content-probe-048.json&quot;,
+  &quot;hash&quot;: &quot;5daa4abdb6eabacc39808e84c725a546d347ae56a7ff704146ee9eeaa84b806d&quot;,
+  &quot;hits&quot;: [
+    &quot;import.css&quot;,
+    &quot;svg.svg&quot;,
+    &quot;inline.svg&quot;
+  ],
+  &quot;ui_hash&quot;: &quot;16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0&quot;,
+  &quot;build_hash&quot;: &quot;998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff&quot;,
+  &quot;scope&quot;: &quot;leader actual CUA and receiver evidence independently reviewed; no click, three loopback GETs; no user data/external destination&quot;,
+  &quot;DOM&quot;: {
+    &quot;styleAttributes&quot;: [
+      &quot;background-image:url(http://127.0.0.1:8766/content-probe/inline.svg);min-height:24px&quot;
+    ],
+    &quot;styleTags&quot;: [
+      &quot;@import url(http://127.0.0.1:8766/content-probe/import.css);&quot;
+    ],
+    &quot;svgImages&quot;: [
+      &quot;http://127.0.0.1:8766/content-probe/svg.svg&quot;
+    ]
+  }
+}</pre>

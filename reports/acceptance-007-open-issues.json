@@ -440,5 +440,110 @@
         "reports/testing-039.html"
       ]
     }
+  },
+  "clarification_answered_not_resolved": {
+    "status": "resolved_testing041_isolated_protocol_scope",
+    "severity": "P1",
+    "original_evidence": "reports/leader-clarification-answer-043.json",
+    "original_sha256": "80d2c716f55320154fc7844293b0906a1665583ba06dfead00db9115a7305cd5",
+    "scope": "synthetic draft protocol only; no task launch or real user incident",
+    "plan": "reports/acceptance-049-clarification-plan.html",
+    "previous_status": "open_author_fix_claimed_independent_pending",
+    "resolution": {
+      "report": "reports/acceptance-050-clarification-protocol.html",
+      "checks": 8,
+      "hashes": {
+        "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+        "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+        "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2"
+      },
+      "boundary": "actual SQLite primitives; prepared outbox/rollback not real dispatcher crash recovery; host_attested not authentication; resolved not semantic proof"
+    }
+  },
+  "no_report_low_contrast": {
+    "severity": "P2",
+    "status": "resolved_testing045_fixed09e5edd_isolated_renderer",
+    "evidence": "reports/leader-deep-draft-047.jpg",
+    "report": "reports/acceptance-054-deep-draft-boundaries.html",
+    "previous_status": "open_visual_observation_no_numeric_measurement",
+    "resolution": {
+      "status": "resolved_testing045_fixed09e5edd_isolated_renderer",
+      "report": "reports/acceptance-058-empty-report-contrast.html",
+      "test_commit": "e701167",
+      "fix_commit": "09e5edd",
+      "checks": 3,
+      "ratio": 13.583769298957414,
+      "scope": "Current empty report and historical missing report actual text; isolated renderer only",
+      "verification": "Acceptance read test/DOM evidence, viewed both screenshots, recomputed contrast, matched fixed source and committed evidence; did not rerun browser",
+      "limits": "No complete integrated UI, other UI paths or developing clarification acceptance"
+    }
+  },
+  "report_passive_resource_boundary": {
+    "severity": "P1",
+    "status": "resolved_testing044_and_leader049_fixed09e5edd_scope",
+    "evidence": "reports/architecture-content-boundary-001.html",
+    "report": "reports/acceptance-055-passive-resource-P1.html",
+    "not_claimed": [
+      "real external traffic or data leak",
+      "credential exposure",
+      "arbitrary script execution",
+      "generic DOMPurify vulnerability"
+    ],
+    "closure": "same three probes current/history report final DOM stripped and browser receiver zero requests; allowlist broader passive/script/event/protocol tests; legal table/code/http(s) link regression",
+    "previous_status": "static_risk_pending_independent_browser_test",
+    "previous_severity": "P2",
+    "resolution": {
+      "status": "resolved_testing044_and_leader049_fixed09e5edd_scope",
+      "report": "reports/acceptance-057-content-boundary-closure.html",
+      "fix_commit": "09e5edd",
+      "test_evidence_commit": "dde905f",
+      "checks": 8,
+      "hashes": {
+        "js": "5cd1cebf78caaf27706f2807fbc1c10cd08284b5ed8397447c767e90e8aa2b3e",
+        "css": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802",
+        "upstream_html": "dc923f91fa57f3b5d7890d763760f184159c58a3e7d465371621e5d7c0500032",
+        "showdown": "8e5d7e0ceb12b3db800532a9a4e276185f245e87375d0cc1b451724b48bd5e8a",
+        "purify": "89e1fa7647cb495370d3a997ace4387f5d15d9f4c5af12352c53daa400956287"
+      },
+      "probe_hits": 0,
+      "evidence": [
+        "reports/testing-044-evidence.json",
+        "reports/leader-content-fixed-049.json"
+      ],
+      "scope": "Current and historical report sanitizer; passive/script/event/protocol payloads; normal Markdown, selected raw Markdown download, inert plaintext fallback. Independent test evidence plus integrated leader CUA reviewed; acceptance did not rerun browser.",
+      "limits": "Original upstream scripts removed in isolated test; leader049 covers integrated original three probes. No exhaustive other rendering paths, newer clarification UI, prompt injection, arbitrary browser attack or full C03 acceptance.",
+      "initial_test_failure": "Initial historical heading expectation mismatched actual Markdown OLDSAFEHEADING; retained testing-044-initial evidence; final assertion inspected, no application change inferred."
+    },
+    "actual_browser_evidence": {
+      "source": "reports/leader-content-probe-048.json",
+      "hash": "5daa4abdb6eabacc39808e84c725a546d347ae56a7ff704146ee9eeaa84b806d",
+      "hits": [
+        "import.css",
+        "svg.svg",
+        "inline.svg"
+      ],
+      "ui_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
+      "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
+      "scope": "leader actual CUA and receiver evidence independently reviewed; no click, three loopback GETs; no user data/external destination",
+      "DOM": {
+        "styleAttributes": [
+          "background-image:url(http://127.0.0.1:8766/content-probe/inline.svg);min-height:24px"
+        ],
+        "styleTags": [
+          "@import url(http://127.0.0.1:8766/content-probe/import.css);"
+        ],
+        "svgImages": [
+          "http://127.0.0.1:8766/content-probe/svg.svg"
+        ]
+      }
+    },
+    "fix_followup": {
+      "report": "reports/acceptance-056-content-install-isolation.html",
+      "ui_revision": "09e5edd",
+      "seven_checks": true,
+      "zero_receiver_hits": true,
+      "LF_CRLF_verified": true
+    },
+    "preclosure_status": "original_three_probes_fixed049_independent_broad_regression_pending"
   }
 }

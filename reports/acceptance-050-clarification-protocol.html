@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 050 澄清协议</title><h1>root043协议问题局部关闭；F01/F02仍partial</h1><p>testing041独立8/8、clarification/models/storage前后hash一致。非空回答缺省未解决、假设阻断、原文条件显式patch历史、旧version/hash拒绝、严格schema、两独立SQLite连接同/异key仅一prepared outbox、事务回滚重开及零外调/文件读取路径均有通过记录。原043失败JSON哈希核对未变。</p><p>仅关闭answered自动等同resolved的协议缺陷。显式resolved仍是可信客户端断言，非语义质量验证；host_attested不等于独立用户认证。模拟固定ID任务insert+ack事务测试不代表真实dispatcher派发后崩溃恢复。没有API/MCP/UI/实际宿主问答验收，不以8/8关闭F01/F02。</p><p>acceptance049九项可观察标准继续有效：剩余真实提问与多轮对齐、同版本UI/MCP、固定task物化/排队/故障恢复、真实启动授权边界待独立集成。Deep未执行、未验收。本轮只读证据、未重跑来源/模型或改app。</p><pre>{
+  &quot;report&quot;: &quot;reports/acceptance-050-clarification-protocol.html&quot;,
+  &quot;checks&quot;: 8,
+  &quot;hashes&quot;: {
+    &quot;research_service\\clarification.py&quot;: &quot;262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab&quot;,
+    &quot;research_service\\models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2&quot;
+  },
+  &quot;boundary&quot;: &quot;actual SQLite primitives; prepared outbox/rollback not real dispatcher crash recovery; host_attested not authentication; resolved not semantic proof&quot;
+}</pre>

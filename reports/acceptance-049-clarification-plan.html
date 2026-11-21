@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 049 澄清验收计划</title><h1>F01/F02可观察标准，尚不判通过</h1><p>只读审阅architecture-clarification-plan001、implementation002及root043。现状：宿主SKILL已有澄清约定；作者交付隔离clarification.py原语，尚未接app/service/MCP/UI。作者称已用resolution修复非空回答误ready并通过16自检，独立测试待回传，043 P1此轮不关闭。</p><p>原043在稳定开发快照中needs_input→ready错误，合成SQLite、零启动/来源/模型；不能说发生真实用户误搜索。后续既验证协议又验证真实宿主行为，不以prompt已有、answered、ready或host_attested分别替代真实提问、resolved、理解正确或用户身份认证。</p><p>单draft一次启动必须跨outbox→固定task物化→commit→enqueue及崩溃恢复检验；单独consume幂等不证明集成派发幂等。当前服务端模型澄清未提供；假设撤销/拒绝精细流程限制保留。所有条目为待验，整体partial；Deep仍作者边界测试未冻结，未评审在改代码。</p><pre>[
+  {
+    &quot;id&quot;: &quot;CL01&quot;,
+    &quot;behavior&quot;: &quot;真实宿主对影响来源/筛选/交付物的歧义提问，用户回答后卡片/目录发生对应版本变化；清晰且已授权请求不强制重复确认&quot;,
+    &quot;proof&quot;: &quot;实际宿主问答事件+MCP持久草稿+UI同版本；SKILL/prompt存在不算执行证据&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL02&quot;,
+    &quot;behavior&quot;: &quot;缺省resolution及needs_followup即使非空回答仍阻断；只有显式resolved且其他阻断清零才ready&quot;,
+    &quot;proof&quot;: &quot;原043失败保留；独立SQLite正反例；ready只是协议可启动状态，不是理解/事实证明&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL03&quot;,
+    &quot;behavior&quot;: &quot;多轮保留硬条件稳定ID及original_text；静默删除/弱化拒绝，显式用户patch有差异与历史&quot;,
+    &quot;proof&quot;: &quot;不出网/开源/近三年等多条原文跨轮比较；偏好不能替代硬条件&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL04&quot;,
+    &quot;behavior&quot;: &quot;旧version/hash确认或启动拒绝；修改来源、预算、条件后旧确认无效&quot;,
+    &quot;proof&quot;: &quot;旧v1在v2返回冲突且零task/零dispatch，当前版本正确请求才允许&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL05&quot;,
+    &quot;behavior&quot;: &quot;同draft同key重试/并发只准备一次outbox；集成后固定task_id只物化一次并安全恢复&quot;,
+    &quot;proof&quot;: &quot;真实SQLite并发、事务回滚、commit前后与enqueue故障；consume prepared/dispatch_allowed=false不等于研究启动通过&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL06&quot;,
+    &quot;behavior&quot;: &quot;host_attested/direct_ui显式区分；模型confirmed=true或自报理解不能授权&quot;,
+    &quot;proof&quot;: &quot;存档引用与用户原文，拒绝未知授权字段；host_attested为客户端断言，非独立用户身份认证&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL07&quot;,
+    &quot;behavior&quot;: &quot;草稿创建/问答/更新/确认不搜索、不读URL/本地内容、不触发账户preflight或模型&quot;,
+    &quot;proof&quot;: &quot;适配器/网络/文件内容探针和账本；宿主自身token与服务端调用分开&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL08&quot;,
+    &quot;behavior&quot;: &quot;MCP/UI展示相同draft版本、差异、待解决问题、假设与目录；显式启动后关联同一研究task&quot;,
+    &quot;proof&quot;: &quot;实际集成与真实宿主案例独立验收；手填卡或作者16项自检不算完整F01/F02&quot;
+  },
+  {
+    &quot;id&quot;: &quot;CL09&quot;,
+    &quot;behavior&quot;: &quot;原请求/回答只保留必要摘录，安全文本展示/导出；模型建议不能伪造用户证据&quot;,
+    &quot;proof&quot;: &quot;合成注入/敏感字段拒绝检查；目录建议与证据事实分开&quot;
+  }
+]</pre><p>本轮仅验收计划/范围更新，未执行独立测试、修改应用或发起来源/模型调用。</p>
