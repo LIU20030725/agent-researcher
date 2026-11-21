@@ -1,0 +1,13 @@
+{
+  "kind": "native_codex_ephemeral_plugin_read_only_probe",
+  "target_task": "26b66aa8c37b419a92b70957492f4d25",
+  "new_source_calls_authorized": 0,
+  "server_model_calls_authorized": 0,
+  "host_model_tokens": "may be consumed by this single native Codex run; usage only if returned",
+  "timeout_seconds": 60,
+  "state": "exited",
+  "exit_code": 0,
+  "elapsed_seconds": 33.12,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a1ff43-1714-7b31-adb3-e7b95fb411f0\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"`[features].codex_hooks` is deprecated. Use `[features].hooks` instead. (Enable it with `--enable hooks` or `[features].hooks` in config.toml. See https://developers.openai.com/codex/config-basic#feature-flags for details.)\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"agent_message\",\"text\":\"I’ll check whether the installed plugin exposes `get_research` and, if available, call it once for the specified task.\\n\"}}\n{\"type\":\"item.started\",\"item\":{\"id\":\"item_2\",\"type\":\"mcp_tool_call\",\"server\":\"codex-research-local\",\"tool\":\"get_research\",\"arguments\":{\"task_id\":\"26b66aa8c37b419a92b70957492f4d25\"},\"result\":null,\"error\":null,\"status\":\"in_progress\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_2\",\"type\":\"mcp_tool_call\",\"server\":\"codex-research-local\",\"tool\":\"get_research\",\"arguments\":{\"task_id\":\"26b66aa8c37b419a92b70957492f4d25\"},\"result\":null,\"error\":{\"message\":\"MCP tool call requires approval, but approval policy is never\"},\"status\":\"failed\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_3\",\"type\":\"agent_message\",\"text\":\"Called `mcp__codex_research_local__get_research` exactly once. It returned an error: “MCP tool call requires approval, but approval policy is never.”\\n\\nNo task data was returned: task ID, revision, status, `calls_reserved`, and document count are unavailable.\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":95146,\"cached_input_tokens\":84352,\"cache_write_input_tokens\":0,\"output_tokens\":216,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "Suppressed: native diagnostics may contain connector authentication parameters."
+}
