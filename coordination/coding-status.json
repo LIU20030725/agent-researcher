@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T03:25:33.731120+08:00",
-  "phase": "Two clarification P2 fixes frozen for independent acceptance; no X or compact-UI integration",
-  "latest_commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
-  "latest_report": "reports/coding-024.html",
+  "updated_at": "2026-11-22T03:44:49.718772+08:00",
+  "phase": "Original UI compact/expanded presentation frozen for independent UI acceptance",
+  "latest_commit": "e5a66959fc6622496d792e19ba2c2beabb4f150a",
+  "latest_report": "reports/coding-025.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
       "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
-      "ui_build_hash": "083408504477f7c60507508f09a91d7749d4d168517c478369f1a76b0b1ab60a",
+      "ui_build_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -36,7 +36,7 @@
     ],
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
-    "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+    "css_sha256": "cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45",
     "recovery_diagnostics": {
       "errors": [],
       "limit": 100,
@@ -55,12 +55,13 @@
         }
       ]
     },
-    "served_assets_match": true
+    "served_assets_match": true,
+    "backend_restarted": false
   },
   "current": {
-    "implementation": "Clarification baseline43095f1 plus separate arxiv preflight d6c8f16 and corrupt prepared isolation f53a188. Explicit parser-only failures quarantined; DB/system errors propagate.",
+    "implementation": "Prior accepted clarification/P2 fixes plus original UI compact/expanded display and relevance visibility only. No backend, upstream HTML, execution semantics or X integration changes.",
     "application_frozen": true,
-    "ui": "Original HTML unchanged; draft versions/questions/assumptions/outline/condition patch/diff/start integrated. 7 actual isolated API/browser scenarios passed; root CUA pending.",
+    "ui": "Default compact; always-visible source/budget/mode/model/condition summary and model switch; relevant selected-source/report-mode advanced inputs; auto-open drafts/errors; mounted values/guards retained. Author9 compact +7 clarification +8 history +12 rendering checks passed; independent UI pending.",
     "mcp_tools": [
       "create_research",
       "get_research",
@@ -118,7 +119,8 @@
       "u02": "Leader reported03217/17 +0335/5 and UI028 field save/restore on U02 build",
       "f09": "0346+3 passed at recorded hashes; acceptance034 local history P1 close",
       "deep": "Root reported testing04252/52, privacy04316/16 and UI045/047 passed before clarification integration",
-      "clarification_43095f1": "Root reported testing046-04834 normal-path leaves passed (466e6ea); original two P2 findings retained as pre-fix evidence."
+      "clarification_43095f1": "Root reported testing046-04834 normal-path leaves passed (466e6ea); original two P2 findings retained as pre-fix evidence.",
+      "clarification_p2": "Root reported testing049/9291bfb21/21 passed for d6c8f16+f53a188; root053 native four-keyword create/start/get quota0 passed; acceptance role reconciling."
     },
     "model_setup": "README hidden-input instructions and non-secret example only. User gateway /v1 and exact model unverified; explicit env reference only; no credentials searched/read, no model/API request in documentation task.",
     "blockers": [
@@ -129,9 +131,9 @@
       "Current clarification independent acceptance; full default Detailed/Deep and semantic relevance remain outside this batch"
     ],
     "next": [
-      "Root relay d6c8f16 and f53a188 with coding023/024 to independent tests; application frozen",
-      "After both P2 fixes pass and root releases: minimal original-style compact/expanded controls with relevant advanced settings, preserve budget/mode summary and execution guards",
-      "X integration only later under explicit authorization; no new live calls without required user configuration"
+      "Root relay coding025 / e5a6695 frozen JS/CSS to independent UI tests and original UI review",
+      "Do not change compact controls before independent findings/release",
+      "X remains a later separately authorized integration; no real source/model calls in this UI batch"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -388,7 +390,7 @@
       ],
       "queued_arxiv_validation": {
         "priority": "P2",
-        "status": "implemented d6c8f16, author checks passed; pending independent acceptance",
+        "status": "Independent testing049 passed; root053 native corrected query quota0 path passed, per root release",
         "reported_by": "root052 actual Codex host",
         "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
         "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
@@ -419,7 +421,7 @@
         "renderer": 12,
         "real_source_calls": 0,
         "real_model_calls": 0,
-        "independent": "pending",
+        "independent": "testing04921/21 passed, root reported; root053 corrected native query path passed",
         "limits": [
           "Prepared-record corruption only, not general database recovery. SQLite operational/integrity/system errors still abort startup.",
           "Quarantined records require explicit manual review; no automatic requeue, retry, deletion or invented task.",
@@ -431,10 +433,42 @@
       }
     },
     "queued_compact_ui": {
-      "status": "recorded, not implemented in this batch",
+      "status": "implemented and frozen; independent acceptance pending",
       "evidence": "reports/architecture-original-ui-scope-001.html",
       "scope": "v0.10 section14 minimal compact/expanded controls and relevance-based advanced settings; retain original style, budgets/mode summary and all execution guards",
-      "order": "after both clarification P2 independent acceptances, before X"
+      "order": "after both clarification P2 independent acceptances, before X",
+      "commit": "e5a66959fc6622496d792e19ba2c2beabb4f150a",
+      "report": "reports/coding-025.html"
+    },
+    "compact_ui": {
+      "commit": "e5a66959fc6622496d792e19ba2c2beabb4f150a",
+      "report": "reports/coding-025.html",
+      "compact_checks": 9,
+      "clarification_ui": 7,
+      "history_ui": 8,
+      "renderer": 12,
+      "source_hashes": {
+        "research_service/static/research.js": {
+          "worktree_sha256": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+          "git_index_sha256": "80d9fc43bd163848b4f6a35ca67a80a882ad6b6233a9e8e97af9d26617d51431"
+        },
+        "research_service/static/research.css": {
+          "worktree_sha256": "cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45",
+          "git_index_sha256": "fad7c78634a22a81b73be3fe7f3cd9d5642ff4e33d3194bfbb016443456b80c1"
+        }
+      },
+      "real_source_calls": 0,
+      "real_model_calls": 0,
+      "backend_changed": false,
+      "upstream_html_changed": false,
+      "limits": [
+        "Author actual browser/ASGI fixture uses original HTML and local assets, with research execution replaced by spy; not real model/source execution.",
+        "Mobile screenshots show viewport portions, not a full-page layout audit; original floating Status/History controls retained.",
+        "All draft views are opened expanded; unresolved/invalid/quarantined drafts and validation failures remain visible. User may collapse but blockers and guards persist.",
+        "Source URLs/local files remain mounted and retain input values; existing payload policy still excludes inactive-source URL/file lists.",
+        "Hidden input native numeric errors reveal the panel before focus; display toggle never disables/unmounts controls or restores the upstream WebSocket submit.",
+        "Independent root UI acceptance pending. X integration excluded."
+      ]
     }
   },
   "history_snapshots": [
