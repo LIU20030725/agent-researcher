@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T03:12:48.285484+08:00",
-  "phase": "Clarification integration frozen for independent tests and root UI acceptance",
-  "latest_commit": "43095f17ce84ec35c549e91685fbe3cf26c490b4",
-  "latest_report": "reports/coding-022.html",
+  "updated_at": "2026-11-22T03:25:33.731120+08:00",
+  "phase": "Two clarification P2 fixes frozen for independent acceptance; no X or compact-UI integration",
+  "latest_commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+  "latest_report": "reports/coding-024.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
-      "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+      "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
+      "ui_build_hash": "083408504477f7c60507508f09a91d7749d4d168517c478369f1a76b0b1ab60a",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -37,12 +37,28 @@
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
     "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
-    "served_assets_match": true,
-    "clarification_routes": 4,
-    "per_database_single_owner": true
+    "recovery_diagnostics": {
+      "errors": [],
+      "limit": 100,
+      "note": "Quarantined launch records retained unchanged for manual review; never automatically dispatched or replayed."
+    },
+    "root052_original_task": {
+      "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+      "status": "partial",
+      "calls_reserved": 0,
+      "source_runs": [
+        {
+          "platform": "arxiv",
+          "status": "failed",
+          "result_count": 0,
+          "error": "Provide up to 12 concise arXiv query terms in source_queries.arxiv."
+        }
+      ]
+    },
+    "served_assets_match": true
   },
   "current": {
-    "implementation": "Persistent clarification API/MCP/original UI/skill integrated; atomic fixed-ID outbox + durable at-most-once dispatch claim + per-database local service ownership before recovery. No X integration.",
+    "implementation": "Clarification baseline43095f1 plus separate arxiv preflight d6c8f16 and corrupt prepared isolation f53a188. Explicit parser-only failures quarantined; DB/system errors propagate.",
     "application_frozen": true,
     "ui": "Original HTML unchanged; draft versions/questions/assumptions/outline/condition patch/diff/start integrated. 7 actual isolated API/browser scenarios passed; root CUA pending.",
     "mcp_tools": [
@@ -82,7 +98,8 @@
       "POST /api/clarifications",
       "GET /api/clarifications/{draft_id}?version=N",
       "POST /api/clarifications/{draft_id}/update",
-      "POST /api/clarifications/{draft_id}/start"
+      "POST /api/clarifications/{draft_id}/start",
+      "GET /api/clarification-recovery"
     ],
     "source_evidence": {
       "bilibili": "Leader031 five-topic live collection:20 successful HTTP reservations,10docs Bili/arxiv,nomodel; irrelevant gaming result illustrates collection success is not relevance validation",
@@ -100,7 +117,8 @@
       "release_verdict": "not_ready",
       "u02": "Leader reported03217/17 +0335/5 and UI028 field save/restore on U02 build",
       "f09": "0346+3 passed at recorded hashes; acceptance034 local history P1 close",
-      "deep": "Root reported testing04252/52, privacy04316/16 and UI045/047 passed before clarification integration"
+      "deep": "Root reported testing04252/52, privacy04316/16 and UI045/047 passed before clarification integration",
+      "clarification_43095f1": "Root reported testing046-04834 normal-path leaves passed (466e6ea); original two P2 findings retained as pre-fix evidence."
     },
     "model_setup": "README hidden-input instructions and non-secret example only. User gateway /v1 and exact model unverified; explicit env reference only; no credentials searched/read, no model/API request in documentation task.",
     "blockers": [
@@ -111,9 +129,9 @@
       "Current clarification independent acceptance; full default Detailed/Deep and semantic relevance remain outside this batch"
     ],
     "next": [
-      "Root relay coding022 frozen commit to independent testing and original UI review",
-      "No further clarification code edits until independent findings; preserve renderer048/049 evidence",
-      "X adapter remains independently delivered only; integrate in a later explicitly authorized batch after clarification acceptance"
+      "Root relay d6c8f16 and f53a188 with coding023/024 to independent tests; application frozen",
+      "After both P2 fixes pass and root releases: minimal original-style compact/expanded controls with relevant advanced settings, preserve budget/mode summary and execution guards",
+      "X integration only later under explicit authorization; no new live calls without required user configuration"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -370,7 +388,7 @@
       ],
       "queued_arxiv_validation": {
         "priority": "P2",
-        "status": "recorded; waiting root release after 43095f1 independent acceptance; application remains frozen",
+        "status": "implemented d6c8f16, author checks passed; pending independent acceptance",
         "reported_by": "root052 actual Codex host",
         "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
         "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
@@ -381,8 +399,42 @@
         "order": "after independent clarification acceptance and explicit root release, before X integration",
         "real_model_calls": 0,
         "real_source_calls": 0,
-        "host_tokens": "recorded by root, not zero-cost claim"
+        "host_tokens": "recorded by root, not zero-cost claim",
+        "report": "reports/coding-023.html"
+      },
+      "p2_fixes": {
+        "arxiv_commit": "d6c8f16",
+        "quarantine_commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+        "reports": [
+          "reports/coding-023.html",
+          "reports/coding-024.html"
+        ],
+        "arxiv_contract_groups": 7,
+        "quarantine_contract_groups": 7,
+        "corrupt_lifespan_shapes": 8,
+        "backend_regression": 22,
+        "related_regression": 28,
+        "original_ui": 7,
+        "history_ui": 8,
+        "renderer": 12,
+        "real_source_calls": 0,
+        "real_model_calls": 0,
+        "independent": "pending",
+        "limits": [
+          "Prepared-record corruption only, not general database recovery. SQLite operational/integrity/system errors still abort startup.",
+          "Quarantined records require explicit manual review; no automatic requeue, retry, deletion or invented task.",
+          "BLOB invalid UTF-8 and invalid JSON/type are classified only at json.loads boundary.",
+          "Existing root052 task remains partial with zero calls; no retroactive rewriting.",
+          "No X integration or compact/expanded UI redesign; both deferred.",
+          "Independent testing and root acceptance pending."
+        ]
       }
+    },
+    "queued_compact_ui": {
+      "status": "recorded, not implemented in this batch",
+      "evidence": "reports/architecture-original-ui-scope-001.html",
+      "scope": "v0.10 section14 minimal compact/expanded controls and relevance-based advanced settings; retain original style, budgets/mode summary and all execution guards",
+      "order": "after both clarification P2 independent acceptances, before X"
     }
   },
   "history_snapshots": [
