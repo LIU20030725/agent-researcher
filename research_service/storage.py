@@ -1,0 +1,65 @@
+import json
+import sqlite3
+import threading
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+class StaleTaskError(RuntimeError):
+    """A caller attempted to overwrite a newer persisted task snapshot."""
+
+
+class Store:
+    def __init__(self, path):
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        self.lock = threading.RLock()
+        self.db = sqlite3.connect(path, check_same_thread=False)
+        self.db.execute('CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
+        self.db.commit()
+
+    def create(self, brief):
+        task = dict(task_id=uuid.uuid4().hex, revision_id=1, status='queued', created_at=now(), updated_at=now(), brief=brief,
+                    source_runs=[], documents=[], evidence=[], report='', gaps=[], revisions=[], calls_reserved=0)
+        self.save(task)
+        return task
+
+    def save(self, task):
+        with self.lock:
+            try:
+                self.db.execute('BEGIN IMMEDIATE')
+                row = self.db.execute('SELECT data FROM tasks WHERE id=?', (task['task_id'],)).fetchone()
+                current = json.loads(row[0]) if row else None
+                if current and current.get('_storage_version', 0) != task.get('_storage_version', 0):
+                    raise StaleTaskError('Task changed; reload before retrying a mutation.')
+                updated = {**task, 'updated_at': now(), '_storage_version': task.get('_storage_version', 0) + 1}
+                self.db.execute('INSERT OR REPLACE INTO tasks VALUES (?,?)', (task['task_id'], json.dumps(updated, ensure_ascii=False)))
+                self.db.commit()
+                task.update(updated)
+            except Exception:
+                self.db.rollback()
+                raise
+
+    def get(self, task_id):
+        with self.lock:
+            row = self.db.execute('SELECT data FROM tasks WHERE id=?', (task_id,)).fetchone()
+        if not row:
+            raise KeyError(task_id)
+        return json.loads(row[0])
+
+    def recover(self):
+        with self.lock:
+            rows = self.db.execute('SELECT data FROM tasks').fetchall()
+            for row in rows:
+                task = json.loads(row[0])
+                if task['status'] in ('queued', 'running'):
+                    task['status'] = 'waiting_for_input'
+                    task['gaps'].append('Service restarted; unfinished calls have unknown outcome. No automatic retry.')
+                    for run in task['source_runs']:
+                        if run['status'] == 'running':
+                            run['status'] = 'unknown'
+                    self.save(task)

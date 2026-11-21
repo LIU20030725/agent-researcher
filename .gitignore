@@ -1,0 +1,10 @@
+.venv/
+state/
+work/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+node_modules/
+upstream/

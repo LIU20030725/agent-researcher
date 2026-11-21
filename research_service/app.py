@@ -1,0 +1,107 @@
+import os
+from contextlib import asynccontextmanager
+from pathlib import Path
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from .models import ResearchBrief, Revision
+from .storage import Store, StaleTaskError
+from .service import ResearchService
+
+ROOT = Path(__file__).resolve().parents[1]
+store = Store(os.environ.get('RESEARCH_DB', str(ROOT / 'state/research.sqlite3')))
+service = ResearchService(store)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    store.recover()
+    yield
+    for task_id in list(service.workers):
+        await service.cancel(task_id)
+
+
+app = FastAPI(title='Codex Research local service', lifespan=lifespan)
+
+
+@app.middleware('http')
+async def local_only(request: Request, call_next):
+    # Prevent browser cross-origin writes / DNS rebinding against the local service.
+    host = request.url.hostname
+    origin = request.headers.get('origin')
+    if host not in ('127.0.0.1', 'localhost', 'testserver'):
+        return JSONResponse({'error': 'Local host required'}, status_code=403)
+    if origin and origin not in ('http://127.0.0.1:8765', 'http://localhost:8765'):
+        return JSONResponse({'error': 'Same origin required'}, status_code=403)
+    return await call_next(request)
+
+
+@app.exception_handler(KeyError)
+async def missing(request, exc):
+    return JSONResponse({'error': 'Task not found'}, status_code=404)
+
+
+@app.exception_handler(StaleTaskError)
+async def stale(request, exc):
+    return JSONResponse({'error': 'Task changed; reload before mutation'}, status_code=409)
+
+
+@app.get('/health')
+async def health():
+    return {'status': 'ok', 'mode': 'metadata-only', 'paid_sources': False}
+
+
+@app.post('/api/research', status_code=202)
+async def create_research(brief: ResearchBrief):
+    task = service.create(brief)
+    return {**task, 'view_url': f"http://127.0.0.1:8765/?task_id={task['task_id']}"}
+
+
+@app.get('/api/research/{task_id}')
+async def get_research(task_id: str):
+    return store.get(task_id)
+
+
+@app.post('/api/research/{task_id}/cancel')
+async def cancel_research(task_id: str):
+    return await service.cancel(task_id)
+
+
+@app.post('/api/research/{task_id}/revise')
+async def revise_research(task_id: str, revision: Revision):
+    try:
+        return service.revise(task_id, revision)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from None
+
+
+@app.get('/api/research/{task_id}/export')
+async def export_results(task_id: str, format: str = 'json'):
+    task = store.get(task_id)
+    if format == 'json':
+        return task
+    if format == 'markdown':
+        return PlainTextResponse(task['report'], media_type='text/markdown')
+    raise HTTPException(422, 'Supported formats: json, markdown')
+
+
+@app.get('/api/sources')
+async def get_source_status():
+    import shutil
+    return {'bilibili': {'status': 'unverified' if shutil.which('bili') else 'unconfigured', 'backend_version': '0.6.2', 'capabilities': ['search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False},
+            **{s: {'status': 'unconfigured', 'paid': False} for s in ('web', 'youtube', 'patents', 'x')}}
+
+
+frontend = ROOT / 'upstream/frontend'
+if frontend.exists():
+    app.mount('/site', StaticFiles(directory=frontend), name='upstream-frontend')
+    app.mount('/static', StaticFiles(directory=frontend / 'static'), name='upstream-static')
+app.mount('/extension', StaticFiles(directory=ROOT / 'research_service/static'), name='extension')
+
+
+@app.get('/', response_class=HTMLResponse)
+async def index():
+    if not (frontend / 'index.html').exists():
+        raise HTTPException(503, 'Pinned official upstream checkout required')
+    original = (frontend / 'index.html').read_text(encoding='utf-8')
+    return original.replace('</body>', '<script src="/extension/research.js"></script></body>')

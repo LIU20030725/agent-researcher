@@ -1,0 +1,54 @@
+{
+  "phase": "M0/M1 implementation, not accepted",
+  "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "frontend": "actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition",
+  "startup": ".venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765",
+  "mcp_startup": ".venv/Scripts/python.exe -m research_service.mcp_server",
+  "port": 8765,
+  "api": [
+    "POST /api/research",
+    "GET /api/research/{task_id}",
+    "POST /api/research/{task_id}/cancel",
+    "POST /api/research/{task_id}/revise",
+    "GET /api/research/{task_id}/export?format=json|markdown",
+    "GET /api/sources",
+    "GET /health"
+  ],
+  "contracts": [
+    "research_service/models.py",
+    "research_service/bilibili.py",
+    "research_service/storage.py",
+    "research_service/service.py"
+  ],
+  "checks": [
+    "compileall PASS",
+    "node --check PASS",
+    "real HTTP Bilibili search + 2 details PASS",
+    "zero budget no dispatch PASS",
+    "revision retains old conditions PASS",
+    "MCP list_tools + get_research same task PASS",
+    "upstream git status clean"
+  ],
+  "running": true,
+  "blockers": [
+    "GPTR model credentials and token budget not configured; internal cost guard not integrated yet",
+    "MCP installed in Codex host not yet tested",
+    "native GPTR research flow not connected; preview is not regression acceptance",
+    "YouTube/patent/academic/local scope remains"
+  ],
+  "next": [
+    "finish upstream runtime dependency install",
+    "implement guarded GPTR integration",
+    "independent test owner updates fixtures for runtime version probe and stale-save conflict"
+  ],
+  "server_pid": 35092,
+  "live_task_id": "ad9bbe7a556d42f78717eba049bd0cf2",
+  "report": "reports/coding-001.html",
+  "updated_at": "2026-11-21T15:48:02.058580+00:00",
+  "contract_changes": [
+    "Store.save rejects stale snapshots with StaleTaskError (HTTP 409), never merges blindly",
+    "Bilibili.call first probes --version, mock should answer bili, version 0.6.2 then JSON",
+    "normalize now tolerates null BV/title and preserves fetched_at/published_at (unknown is null)",
+    "Malformed response object/data raises SourceError"
+  ]
+}

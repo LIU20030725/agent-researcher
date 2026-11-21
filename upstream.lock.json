@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/assafelovic/gpt-researcher.git",
+  "commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "checkout": "upstream",
+  "ui_preview": "frontend/index.html",
+  "other_upstream_ui": "frontend/nextjs",
+  "license": "upstream/LICENSE",
+  "modifications": "none; additive integration served by research_service/app.py"
+}

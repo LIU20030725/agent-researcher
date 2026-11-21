@@ -1,0 +1,210 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Coding 001</title><style>body{font:16px/1.7 system-ui;margin:40px;max-width:1200px}pre{white-space:pre-wrap;background:#f5f5f5;padding:16px}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:8px}</style><h1>开发首批 M0/M1 — 可运行纵向切片，非整体完成</h1><p>官方源码完整克隆到 upstream，commit ddd4db36208d9c8e49f3b2436efda97baecb5433；上游工作树未修改。静态前端是官方 frontend/index.html，不是弃用的自制工作台。Next.js 同时保留，最终选择待原UI辨认。</p><h2>交付与复现</h2><p>Python服务、SQLite、来源调用预算、B站0.6.2只读适配、取消、条件追加、JSON/Markdown导出和MCP stdio。启动命令见README。服务 http://127.0.0.1:8765；GET /docs 提供真实schema。</p><p>真实任务：<a href="http://127.0.0.1:8765/?task_id=ad9bbe7a556d42f78717eba049bd0cf2">原UI任务结果</a>。查询工业视觉、2条、3次调用、硬条件必须本地部署、sources=bilibili/web；结果B站搜索和两次详情success，web unconfigured，任务partial。未请求字幕，未生成模型报告。</p><table><tr><th>问题/检查</th><th>预期与实际</th><th>严重度/状态</th></tr><tr><td>真实来源与证据</td><td>得到BV号、简介、时长37579秒；metadata/description，字幕not_requested。硬条件保留但没有声称验证通过。</td><td>通过该样本；5组发布矩阵未完成</td></tr><tr><td>零预算</td><td>max_source_calls=0，calls_reserved=0，quota_exhausted，未派发CLI网络请求。</td><td>通过</td></tr><tr><td>版本追加</td><td>增加&lt;=100张正常图像，旧条件保留，revision=2，来源调用数不增；评估缺口明确partial。</td><td>通过存储行为；语义重筛待实现</td></tr><tr><td>原UI</td><td>HTTP资源200、官方样式和脚本；leader已另行浏览观察。本角色Edge自动化被其他扩展UI阻止。</td><td>视觉未独立验收；原研究回归NOT RUN</td></tr><tr><td>独立测试发现</td><td>null字段/非对象/缺data/日期已修；乐观锁拒绝旧快照。18项原测试固定环境复跑15通过，3项需新版契约复核：旧快照现在抛StaleTaskError；CLI mock缺少新增--version响应。</td><td>P1 已修待独立复验；不修改测试报告</td></tr><tr><td>MCP</td><td>真实stdio initialize/list_tools/call_tool；7工具，get_research读取同一HTTP任务及revision2。</td><td>协议通过；宿主插件安装待验</td></tr><tr><td>GPTR研究</td><td>依赖安装与契约检查推进中；无模型配置，禁止原生搜索fallback，未运行模型或付费服务。</td><td>P1 范围未完成</td></tr></table><h2>实际任务证据</h2><pre>{
+  &quot;task_id&quot;: &quot;ad9bbe7a556d42f78717eba049bd0cf2&quot;,
+  &quot;revision_id&quot;: 1,
+  &quot;status&quot;: &quot;partial&quot;,
+  &quot;created_at&quot;: &quot;2026-11-21T15:47:07.772971+00:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:47:16.274472+00:00&quot;,
+  &quot;brief&quot;: {
+    &quot;query&quot;: &quot;工业视觉&quot;,
+    &quot;hard_conditions&quot;: [
+      &quot;必须本地部署&quot;
+    ],
+    &quot;exclusions&quot;: [],
+    &quot;outline&quot;: [],
+    &quot;sources&quot;: [
+      &quot;bilibili&quot;,
+      &quot;web&quot;
+    ],
+    &quot;max_source_calls&quot;: 3,
+    &quot;max_results&quot;: 2
+  },
+  &quot;source_runs&quot;: [
+    {
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;query&quot;: &quot;工业视觉&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T15:47:07.791474+00:00&quot;,
+      &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+      &quot;result_count&quot;: 2,
+      &quot;retries&quot;: 0,
+      &quot;finished_at&quot;: &quot;2026-11-21T15:47:12.233971+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;工业视觉&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T15:47:12.248473+00:00&quot;,
+      &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+      &quot;result_count&quot;: 1,
+      &quot;retries&quot;: 0,
+      &quot;finished_at&quot;: &quot;2026-11-21T15:47:14.174473+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;工业视觉&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T15:47:14.178984+00:00&quot;,
+      &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+      &quot;result_count&quot;: 1,
+      &quot;retries&quot;: 0,
+      &quot;finished_at&quot;: &quot;2026-11-21T15:47:16.258976+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;web&quot;,
+      &quot;status&quot;: &quot;unconfigured&quot;,
+      &quot;result_count&quot;: 0,
+      &quot;error&quot;: &quot;Not enabled: validated free configuration and adapter required.&quot;
+    }
+  ],
+  &quot;documents&quot;: [
+    {
+      &quot;document_id&quot;: &quot;bilibili:BV1yS3M6cEmo&quot;,
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;original_id&quot;: &quot;BV1yS3M6cEmo&quot;,
+      &quot;url&quot;: &quot;https://www.bilibili.com/video/BV1yS3M6cEmo&quot;,
+      &quot;title&quot;: &quot;海康工业视觉快速入门&quot;,
+      &quot;author&quot;: &quot;工控百科&quot;,
+      &quot;query&quot;: &quot;工业视觉&quot;,
+      &quot;published_at&quot;: null,
+      &quot;fetched_at&quot;: &quot;2026-11-21T15:47:14.174025+00:00&quot;,
+      &quot;duration_seconds&quot;: 37579,
+      &quot;description&quot;: &quot;海康工业视觉快速入门&quot;,
+      &quot;read_depth&quot;: &quot;description&quot;,
+      &quot;subtitle_status&quot;: &quot;not_requested&quot;,
+      &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+      &quot;raw&quot;: {
+        &quot;id&quot;: &quot;BV1yS3M6cEmo&quot;,
+        &quot;bvid&quot;: &quot;BV1yS3M6cEmo&quot;,
+        &quot;aid&quot;: 116979088230092,
+        &quot;title&quot;: &quot;海康工业视觉快速入门&quot;,
+        &quot;description&quot;: &quot;海康工业视觉快速入门&quot;,
+        &quot;duration_seconds&quot;: 37579,
+        &quot;duration&quot;: &quot;10:26:19&quot;,
+        &quot;url&quot;: &quot;https://www.bilibili.com/video/BV1yS3M6cEmo&quot;,
+        &quot;owner&quot;: {
+          &quot;id&quot;: &quot;3493126681398215&quot;,
+          &quot;name&quot;: &quot;工控百科&quot;
+        },
+        &quot;stats&quot;: {
+          &quot;view&quot;: 24793,
+          &quot;danmaku&quot;: 1,
+          &quot;like&quot;: 310,
+          &quot;coin&quot;: 113,
+          &quot;favorite&quot;: 1582,
+          &quot;share&quot;: 71
+        }
+      }
+    },
+    {
+      &quot;document_id&quot;: &quot;bilibili:BV1ghtRzZEHu&quot;,
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;original_id&quot;: &quot;BV1ghtRzZEHu&quot;,
+      &quot;url&quot;: &quot;https://www.bilibili.com/video/BV1ghtRzZEHu&quot;,
+      &quot;title&quot;: &quot;强推！这可能是B站最好的机器视觉Halcon教程了，6小时从软件安装到项目实战，通俗易懂，让你一口气吃透机器视觉的所有核心知识！人工智能|深度学习|计算机视觉&quot;,
+      &quot;author&quot;: &quot;机器学习教学&quot;,
+      &quot;query&quot;: &quot;工业视觉&quot;,
+      &quot;published_at&quot;: null,
+      &quot;fetched_at&quot;: &quot;2026-11-21T15:47:16.258976+00:00&quot;,
+      &quot;duration_seconds&quot;: 146267,
+      &quot;description&quot;: &quot;本课程聚焦工业级机器视觉开发，以Halcon为核心工具，系统讲解图像处理、缺陷检测、尺寸测量等核心算法应用。课程从Halcon基础语法与开发环境搭建入手，深度解析图像预处理（滤波、边缘提取）、标定定位、OCR识别等关键技术，结合工业场景案例（如电子元件检测、包装印刷品瑕疵识别）演示完整项目开发流程。学员将通过实战掌握Halcon与C#/Python的集成开发方法，并学习如何优化算法效率以适应产线实时检测需求，最终具备独立开发高效、稳定工业视觉系统的能力。&quot;,
+      &quot;read_depth&quot;: &quot;description&quot;,
+      &quot;subtitle_status&quot;: &quot;not_requested&quot;,
+      &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+      &quot;raw&quot;: {
+        &quot;id&quot;: &quot;BV1ghtRzZEHu&quot;,
+        &quot;bvid&quot;: &quot;BV1ghtRzZEHu&quot;,
+        &quot;aid&quot;: 115013872255080,
+        &quot;title&quot;: &quot;强推！这可能是B站最好的机器视觉Halcon教程了，6小时从软件安装到项目实战，通俗易懂，让你一口气吃透机器视觉的所有核心知识！人工智能|深度学习|计算机视觉&quot;,
+        &quot;description&quot;: &quot;本课程聚焦工业级机器视觉开发，以Halcon为核心工具，系统讲解图像处理、缺陷检测、尺寸测量等核心算法应用。课程从Halcon基础语法与开发环境搭建入手，深度解析图像预处理（滤波、边缘提取）、标定定位、OCR识别等关键技术，结合工业场景案例（如电子元件检测、包装印刷品瑕疵识别）演示完整项目开发流程。学员将通过实战掌握Halcon与C#/Python的集成开发方法，并学习如何优化算法效率以适应产线实时检测需求，最终具备独立开发高效、稳定工业视觉系统的能力。&quot;,
+        &quot;duration_seconds&quot;: 146267,
+        &quot;duration&quot;: &quot;40:37:47&quot;,
+        &quot;url&quot;: &quot;https://www.bilibili.com/video/BV1ghtRzZEHu&quot;,
+        &quot;owner&quot;: {
+          &quot;id&quot;: &quot;3546865974905744&quot;,
+          &quot;name&quot;: &quot;机器学习教学&quot;
+        },
+        &quot;stats&quot;: {
+          &quot;view&quot;: 443352,
+          &quot;danmaku&quot;: 1214,
+          &quot;like&quot;: 6827,
+          &quot;coin&quot;: 5767,
+          &quot;favorite&quot;: 18783,
+          &quot;share&quot;: 1677
+        }
+      }
+    }
+  ],
+  &quot;evidence&quot;: [],
+  &quot;report&quot;: &quot;# 工业视觉\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n- 必须本地部署\n\n## Sources\n- 海康工业视觉快速入门 — https://www.bilibili.com/video/BV1yS3M6cEmo (description; subtitles not requested)\n- 强推！这可能是B站最好的机器视觉Halcon教程了，6小时从软件安装到项目实战，通俗易懂，让你一口气吃透机器视觉的所有核心知识！人工智能|深度学习|计算机视觉 — https://www.bilibili.com/video/BV1ghtRzZEHu (description; subtitles not requested)\n\n## Gaps\n- web: not enabled; no request sent.&quot;,
+  &quot;gaps&quot;: [
+    &quot;web: not enabled; no request sent.&quot;
+  ],
+  &quot;revisions&quot;: [],
+  &quot;calls_reserved&quot;: 3,
+  &quot;_storage_version&quot;: 9
+}</pre><h2>状态</h2><pre>{
+  &quot;phase&quot;: &quot;M0/M1 implementation, not accepted&quot;,
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;frontend&quot;: &quot;actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition&quot;,
+  &quot;startup&quot;: &quot;.venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765&quot;,
+  &quot;mcp_startup&quot;: &quot;.venv/Scripts/python.exe -m research_service.mcp_server&quot;,
+  &quot;port&quot;: 8765,
+  &quot;api&quot;: [
+    &quot;POST /api/research&quot;,
+    &quot;GET /api/research/{task_id}&quot;,
+    &quot;POST /api/research/{task_id}/cancel&quot;,
+    &quot;POST /api/research/{task_id}/revise&quot;,
+    &quot;GET /api/research/{task_id}/export?format=json|markdown&quot;,
+    &quot;GET /api/sources&quot;,
+    &quot;GET /health&quot;
+  ],
+  &quot;contracts&quot;: [
+    &quot;research_service/models.py&quot;,
+    &quot;research_service/bilibili.py&quot;,
+    &quot;research_service/storage.py&quot;,
+    &quot;research_service/service.py&quot;
+  ],
+  &quot;checks&quot;: [
+    &quot;compileall PASS&quot;,
+    &quot;node --check PASS&quot;,
+    &quot;real HTTP Bilibili search + 2 details PASS&quot;,
+    &quot;zero budget no dispatch PASS&quot;,
+    &quot;revision retains old conditions PASS&quot;,
+    &quot;MCP list_tools + get_research same task PASS&quot;,
+    &quot;upstream git status clean&quot;
+  ],
+  &quot;running&quot;: true,
+  &quot;blockers&quot;: [
+    &quot;GPTR model credentials and token budget not configured; internal cost guard not integrated yet&quot;,
+    &quot;MCP installed in Codex host not yet tested&quot;,
+    &quot;native GPTR research flow not connected; preview is not regression acceptance&quot;,
+    &quot;YouTube/patent/academic/local scope remains&quot;
+  ],
+  &quot;next&quot;: [
+    &quot;finish upstream runtime dependency install&quot;,
+    &quot;implement guarded GPTR integration&quot;,
+    &quot;independent test owner updates fixtures for runtime version probe and stale-save conflict&quot;
+  ],
+  &quot;server_pid&quot;: 35092,
+  &quot;live_task_id&quot;: &quot;ad9bbe7a556d42f78717eba049bd0cf2&quot;,
+  &quot;report&quot;: &quot;reports/coding-001.html&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:48:02.058580+00:00&quot;,
+  &quot;contract_changes&quot;: [
+    &quot;Store.save rejects stale snapshots with StaleTaskError (HTTP 409), never merges blindly&quot;,
+    &quot;Bilibili.call first probes --version, mock should answer bili, version 0.6.2 then JSON&quot;,
+    &quot;normalize now tolerates null BV/title and preserves fetched_at/published_at (unknown is null)&quot;,
+    &quot;Malformed response object/data raises SourceError&quot;
+  ]
+}</pre><h2>源文件哈希</h2><pre>{
+  &quot;research_service\\app.py&quot;: &quot;bbbaed7d2c81dff81bb8604feef2eca78df093543f79153fe67adc9631d150d9&quot;,
+  &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+  &quot;research_service\\mcp_server.py&quot;: &quot;e211301ebed1e4f7e3d703022e1d553fb7d2d3d74ec9c95c0704f1076c6a0bfe&quot;,
+  &quot;research_service\\models.py&quot;: &quot;d2b890be5e9f63174ce660a24f7b7ca9b5715f62c9f042ec366001c95c2f8bfd&quot;,
+  &quot;research_service\\service.py&quot;: &quot;cfe9bbd0afa9c4c592e079a4ccd10aed02d1f2475080e991b3b784a631138a7e&quot;,
+  &quot;research_service\\storage.py&quot;: &quot;61fbe9b3b0a555e7d994538cffbc8e704896b4d7d1166989bfe78cadaef16ac6&quot;,
+  &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+  &quot;research_service\\static\\research.js&quot;: &quot;afaa3e6060d78ea77e2e035d4cbec89b76a2cb80d4ffaef32a5c173a8c29cdce&quot;
+}</pre><h2>剩余范围</h2><p>M0真实GPTR网页研究、内部免费配额守卫、M1网页+B站融合、YouTube、专利真实账号、学术/本地、条件证据、语义增量、恢复、Windows安装和完整对照仍未完成。当前不得发布或宣称研究插件已完成。</p></html>

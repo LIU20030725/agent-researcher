@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "codex-research-local": {
+      "command": "H:/codex/skill插件安装/research-codex/.venv/Scripts/python.exe",
+      "args": ["-m", "research_service.mcp_server"]
+    }
+  }
+}
