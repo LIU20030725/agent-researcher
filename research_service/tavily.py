@@ -8,6 +8,7 @@ import httpx
 from .bilibili import SourceError
 from .storage import now
 from .web import validate_url
+from .domains import normalize_domains, matches_domains
 
 
 class Tavily:
@@ -88,16 +89,18 @@ class Tavily:
                 'quota_limit': account['plan_limit'], 'quota_observed_used': account['plan_limit'] - remaining,
                 'note': 'Usage response reports limits, not an authoritative PAYGO enabled/disabled switch.'}
 
-    async def search(self, query, limit=2, *, permit):
+    async def search(self, query, limit=2, *, permit, query_domains=()):
         self.last_usage_credits = None
         expires = self._permits.pop(permit, 0)
         if expires <= time.monotonic():
             raise SourceError('unconfigured', 'Fresh single-use free-plan permit required.')
         if not isinstance(query, str) or not query.strip() or len(query) > 2000 or type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError('Invalid bounded Tavily query/limit.')
+        query_domains = normalize_domains(query_domains)
         self._dispatched_reservations += 1  # Never released after dispatch/unknown outcome.
         result = await self._request('POST', 'search', dict(query=query, max_results=limit, topic='general', search_depth='basic',
-                                    auto_parameters=False, include_answer=False, include_raw_content=False, include_images=False, include_usage=True))
+                                    auto_parameters=False, include_answer=False, include_raw_content=False, include_images=False, include_usage=True,
+                                    include_domains=query_domains))
         if not isinstance(result.get('results'), list):
             raise SourceError('failed', 'Tavily search results schema invalid.')
         usage = result.get('usage')
@@ -110,6 +113,8 @@ class Tavily:
             try:
                 url = validate_url(item.get('url'))
             except SourceError:
+                continue
+            if not matches_domains(url, query_domains):
                 continue
             docs.append(dict(document_id='web:' + hashlib.sha256(url.encode()).hexdigest(), platform='web', original_id=url,
                              url=url, title=item['title'][:2000], description=item['content'][:30000], query=query,

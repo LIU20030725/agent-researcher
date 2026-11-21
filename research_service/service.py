@@ -17,6 +17,7 @@ from .evidence import materialize
 from .local import LocalFiles
 from .web import Web, PublicNetworkBackend, validate_url
 from .tavily import Tavily
+from .domains import matches_domains
 
 
 class ResearchService:
@@ -136,8 +137,11 @@ class ResearchService:
     async def web_source(self, task):
         query = task['brief'].get('source_queries', {}).get('web', task['brief']['query'])
         selected = task['brief'].get('source_urls', [])
+        domains = task['brief'].get('query_domains', [])
         if selected:
             urls = [validate_url(url) for url in selected]
+            if any(not matches_domains(url, domains) for url in urls):
+                raise SourceError('blocked_url', 'Selected webpage is outside the explicit domain scope; no request sent.')
             for url in urls:
                 doc = await self.invoke(task, 'fetch', lambda url=url: self.web.fetch(url, query), platform='web', query=query)
                 task['documents'].append(doc)
@@ -148,12 +152,13 @@ class ResearchService:
                 if ceiling - task['calls_reserved'] < 2:
                     raise SourceError('quota_exhausted', 'Tavily requires separately budgeted usage check and basic search.')
                 permit = await self.invoke(task, 'free_usage_check', self.tavily.preflight, platform='web', query=query, backend_version='tavily-basic-v1')
-                docs = await self.invoke(task, 'search', lambda: self.tavily.search(query, task['brief']['max_results'], permit=permit['permit']), platform='web', query=query, backend_version='tavily-basic-v1',
+                docs = await self.invoke(task, 'search', lambda: self.tavily.search(query, task['brief']['max_results'], permit=permit['permit'], **({'query_domains': domains} if domains else {})), platform='web', query=query, backend_version='tavily-basic-v1',
                                          quota=dict(bucket='tavily:basic_search', period='verified-reset-not-yet-available',
                                                     limit=min(1000, permit['quota_limit']), observed_used=permit['quota_observed_used']))
                 task['source_runs'][-1]['usage_credits_reported'] = self.tavily.last_usage_credits
             else:
-                docs = await self.invoke(task, 'search', lambda: self.web.search(query, task['brief']['max_results']), platform='web', query=query)
+                docs = await self.invoke(task, 'search', lambda: self.web.search(query, task['brief']['max_results'], **({'query_domains': domains} if domains else {})), platform='web', query=query)
+            docs = [doc for doc in docs if matches_domains(doc.get('url'), domains)]
             offset = len(task['documents'])
             task['documents'].extend(docs)
             for index, doc in enumerate(docs):

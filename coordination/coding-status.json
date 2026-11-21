@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T00:58:05.223509+08:00",
-  "phase": "MCP P1 fixed and runtime stable; F15 local rebuild implemented; U02 prompt/control restoration next",
+  "updated_at": "2026-11-22T01:06:30.967464+08:00",
+  "phase": "U02 minimum restoration deployed; application frozen for independent030/domain/UI acceptance",
   "latest_commit": "bcff412 (application snapshot; documentation commit follows)",
-  "latest_report": "reports/coding-013.html",
+  "latest_report": "reports/coding-014.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "9e229bb126c7ee1b990b7cc4ea10e98696a149dc36c9d1fb775c030161614374",
-      "ui_build_hash": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
+      "build_hash": "fa42b31ce70087d19bed35d2c6a607687bc7d77e3543717d1f906e78b530bf4a",
+      "ui_build_hash": "199c7970c3955a7b65c3cbf979a8048c6ab406da0a4415df2dd6201475f34eae",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -32,17 +32,13 @@
     ],
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
-    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c"
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "served_schema_u02": "report_type2/tone15/query_domains max10",
+    "served_js_hash_matches": true
   },
   "current": {
     "implementation": "Raw, assessment, report/source/assessment resume, checkpoints, coverage and Tavily integrated; no application files remain delegated",
-    "application_frozen": false,
-    "docs_files": [
-      "README.md",
-      "examples/model-config.example.json",
-      "coordination/coding-status.json",
-      "reports/coding-011.html"
-    ],
+    "application_frozen": true,
     "ui": "Pinned original static GPT Researcher UI at http://127.0.0.1:8765/; upstream unchanged; original status/history leader CUA023 passed within reported build scope",
     "mcp_tools": [
       "create_research",
@@ -99,22 +95,10 @@
       "source-specific fulltext/subtitle depth and complete comparative benchmark"
     ],
     "next": [
-      "Independent MCP/F15 review against recorded evidence",
-      "Restore original Summary/Resource/Tone prompt path and supported UI controls after read-only audit; keep per-source results distinct from global candidate budget",
-      "Detailed/Deep remain full-scope unvalidated requirements; no silent budget increase",
-      "Real model/source account/host acceptance gates still pending"
+      "Independent030/domain regressions and original-control browser acceptance against stable snapshot",
+      "Fix only concrete independent findings; keep Detailed/Deep full-scope pending",
+      "Continue remaining real model/free-account/host gates after explicit configuration"
     ],
-    "documentation_validation": {
-      "application_hash_unchanged": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
-      "ui_hash_unchanged": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
-      "css_hash_unchanged": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
-      "no_runtime_or_plugin_diff_from_bcff412": true,
-      "config_json_parses": true,
-      "model_calls": 0,
-      "free_api_calls": 0,
-      "service_restart": false,
-      "cache_changes": false
-    },
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
       "report": "reports/coding-012.html",
@@ -128,7 +112,7 @@
     },
     "f15": {
       "report": "reports/coding-013.html",
-      "status": "local checkout preparation/rebuild implemented; independent verification pending",
+      "status": "independent testing031 six checks passed; local rebuild only, no standalone distribution claim",
       "entry": "scripts/install_local.py",
       "checks": [
         "spaces+Chinese paths",
@@ -144,6 +128,57 @@
       "no_current_plugin_changes": true,
       "no_state_copied_or_deleted": true,
       "independent_distribution": false
+    },
+    "u02": {
+      "report": "reports/coding-014.html",
+      "status": "implemented, actual-worker offline prompts captured, independent030 pending",
+      "freeze_scope": "all research_service/*.py and research_service/static/*; no further edits until independent feedback",
+      "fields": {
+        "report_type": [
+          "research_report",
+          "resource_report"
+        ],
+        "tone": "15 existing UI enum names, default Objective",
+        "query_domains": "list max10 normalized bare DNS domains, web-only",
+        "max_results": "per-source collection 1..5, NOT global retriever candidate limit"
+      },
+      "worker": "write_report() upstream type template restored; Tone enum plus role handles Resource tone; global candidate cap remains min(5,collected docs)",
+      "checks": [
+        "two actual GPTR subprocesses, fake transport, each2 durable model reservations, different original report templates, Analytical in role",
+        "two sources each1 result both present in actual writer request",
+        "API domain normalization/dot-boundary, public site query, Tavily include_domains + final URL filter",
+        "service rejects selected out-of-scope URL before request; saved-web payload/retriever scope filter",
+        "MCP028 five and Raw022 seven pass with external-network denial",
+        "actual served OpenAPI and JS match current snapshot"
+      ],
+      "source_hashes": {
+        "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+        "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+        "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+        "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+        "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+        "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+        "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+        "research_service/evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
+        "research_service/gptr.py": "3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58",
+        "research_service/gptr_worker.py": "3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778",
+        "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+        "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+        "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+        "research_service/models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+        "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+        "research_service/service.py": "0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7",
+        "research_service/storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3",
+        "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+        "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+        "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0"
+      },
+      "remaining": [
+        "independent030 and actual browser control verification",
+        "real model quality benchmark",
+        "Detailed/Deep recursive flow and budget review",
+        "Azure/arbitrary external MCP remain unsupported"
+      ]
     }
   },
   "history_snapshots": [
@@ -422,6 +457,28 @@
           "limit": "does not control other clients; user-confirmed PAYGO off remains required; deliberately conservative no-reset high-water"
         },
         "latest_commit": "6678a15"
+      }
+    },
+    {
+      "label": "Documentation pass011 checks only; not current application identity",
+      "data": {
+        "documentation_validation": {
+          "application_hash_unchanged": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
+          "ui_hash_unchanged": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
+          "css_hash_unchanged": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+          "no_runtime_or_plugin_diff_from_bcff412": true,
+          "config_json_parses": true,
+          "model_calls": 0,
+          "free_api_calls": 0,
+          "service_restart": false,
+          "cache_changes": false
+        },
+        "docs_files": [
+          "README.md",
+          "examples/model-config.example.json",
+          "coordination/coding-status.json",
+          "reports/coding-011.html"
+        ]
       }
     }
   ]

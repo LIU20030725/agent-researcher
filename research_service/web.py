@@ -21,6 +21,7 @@ from bs4 import BeautifulSoup
 
 from .bilibili import SourceError
 from .storage import now
+from .domains import normalize_domains, matches_domains
 
 SEARCH_URL = 'https://html.duckduckgo.com/html/'
 BACKEND_VERSION = 'ddg-html+gptr-bs-utils-v1'
@@ -338,14 +339,16 @@ class Web:
             raise SourceError('access_denied', 'Search/page challenge detected; no bypass.')
         return soup
 
-    async def search(self, query, limit=2):
+    async def search(self, query, limit=2, *, query_domains=()):
         if not isinstance(query, str) or not query.strip() or len(query) > 300:
             raise ValueError('Web query must be 1–300 characters.')
         if type(limit) is not int or not 1 <= limit <= 5:
             raise ValueError('Web result limit must be 1–5.')
-        page = await self._get(SEARCH_URL + '?' + urlencode({'q': query}), 'search')
+        query_domains = normalize_domains(query_domains)
+        scoped_query = ('(' + ' OR '.join('site:' + d for d in query_domains) + ') ' if query_domains else '') + query
+        page = await self._get(SEARCH_URL + '?' + urlencode({'q': scoped_query}), 'search')
         soup = self._soup(page)
-        docs, seen = [], set()
+        docs, seen, scope_excluded = [], set(), 0
         results = soup.select('.result')
         for item in results:
             a = item.select_one('a.result__a')
@@ -362,6 +365,9 @@ class Web:
             if target in seen:
                 continue
             seen.add(target)
+            if not matches_domains(target, query_domains):
+                scope_excluded += 1
+                continue
             snippet = item.select_one('.result__snippet')
             excerpt = snippet.get_text(' ', strip=True) if snippet else ''
             docs.append(dict(document_id='web:' + hashlib.sha256(target.encode()).hexdigest(),
@@ -373,7 +379,7 @@ class Web:
                      'http_requests': page.requests}))
             if len(docs) == limit:
                 break
-        if not docs and not soup.select_one('.no-results, .result--no-result'):
+        if not docs and not scope_excluded and not soup.select_one('.no-results, .result--no-result'):
             raise SourceError('failed', 'No recognizable search results or explicit empty-result marker; not treated as empty success.')
         return docs
 

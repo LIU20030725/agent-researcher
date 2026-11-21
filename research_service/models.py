@@ -1,6 +1,7 @@
 from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 from datetime import date
+from .domains import normalize_domains
 
 
 class ResearchBrief(BaseModel):
@@ -16,6 +17,9 @@ class ResearchBrief(BaseModel):
     outline: list[str] = Field(default_factory=list, max_length=30)
     source_queries: dict[str, str] = Field(default_factory=dict, max_length=7)
     generate_report: bool = False
+    report_type: Literal['research_report', 'resource_report'] = 'research_report'
+    tone: Literal['Objective', 'Formal', 'Analytical', 'Persuasive', 'Informative', 'Explanatory', 'Descriptive', 'Critical', 'Comparative', 'Speculative', 'Reflective', 'Narrative', 'Humorous', 'Optimistic', 'Pessimistic'] = 'Objective'
+    query_domains: list[str] = Field(default_factory=list, max_length=10)
     bilibili_backend: Literal['raw', 'cli'] = 'raw'
     web_backend: Literal['public', 'tavily'] = 'public'
     local_files: list[str] = Field(default_factory=list, max_length=10)
@@ -31,6 +35,11 @@ class ResearchBrief(BaseModel):
             if date.fromisoformat(value).isoformat() != value:
                 raise ValueError('Dates must use YYYY-MM-DD format.')
         return value
+
+    @field_validator('query_domains')
+    @classmethod
+    def valid_domains(cls, value):
+        return normalize_domains(value)
 
     @model_validator(mode='after')
     def date_order(self):

@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 from urllib.parse import urlsplit
 from .bilibili import SourceError
+from .domains import matches_domains
 
 LEDGERS = Path(__file__).resolve().parents[1] / 'state/model-ledgers'
 MAX_CHECKPOINT_BYTES = 2_000_000
@@ -166,9 +167,11 @@ def safe_source_payload(task):
     """Explicit model-facing fields; local file locations and provider raw omitted."""
     brief = {k: v for k, v in task['brief'].items() if k in (
         'query', 'hard_conditions', 'exclusions', 'purpose', 'preferences', 'region',
-        'language', 'date_from', 'date_to', 'outline')}
+        'language', 'date_from', 'date_to', 'outline', 'report_type', 'tone', 'query_domains', 'max_results')}
     documents = []
     for source in task['documents']:
+        if source.get('platform') == 'web' and not matches_domains(source.get('url'), brief.get('query_domains', [])):
+            continue
         doc = {k: source[k] for k in ('document_id', 'platform', 'url', 'title',
             'description', 'content', 'abstract', 'snippet', 'published_at', 'read_depth',
             'evidence_ids', 'claims') if k in source}
@@ -181,8 +184,9 @@ def safe_source_payload(task):
             import re
             doc['url'] = source['url'] if re.fullmatch(r'local://[a-f0-9]{64}', str(source.get('url', ''))) else 'local://' + hashlib.sha256(str(source['document_id']).encode()).hexdigest()
         documents.append(doc)
+    allowed_ids = {d['document_id'] for d in documents}
     evidence = [{k: e[k] for k in ('evidence_id', 'document_id', 'quote', 'read_depth') if k in e}
                 | {'locator': {k: v for k, v in e.get('locator', {}).items()
                                if k in ('field', 'start', 'end', 'page', 'line_start', 'line_end', 'claim_index')}}
-                for e in task.get('evidence', [])]
+                for e in task.get('evidence', []) if e.get('document_id') in allowed_ids]
     return dict(brief=brief, documents=documents, evidence=evidence)

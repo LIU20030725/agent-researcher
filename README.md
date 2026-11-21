@@ -62,6 +62,16 @@ HTTP 路由：`POST /api/research`、`GET /api/research`、`GET /api/research/{i
 
 每次恢复使用新修订账本。此前未知调用与预留不退回、不覆盖；取消、超时或重启可恢复已完成报告的检查点，但评估仍可能未知。`fact_verified=false` 的条件结论是模型建议；引用结构合法不等于事实正确。`retrieval_coverage` 展示每轮候选纳入/遗漏和从未入选 ID，不等于全文已被每条提示使用。
 
+## 原版基础报告控件（U02）
+
+当前接通原版 Summary（`report_type=research_report`）和 Resource（`resource_report`），以及原界面的 15 项 `tone` 名称，默认 Objective。worker 将名称转换成上游 Tone 枚举，调用原 `write_report()` 模板路径；证据约束放在 role 中，不再整体替换类型模板。Resource 原模板本身未使用 tone，因此 role 也明确携带所选语气。默认仍不调用模型，所有写作共用原有 dispatcher/账本/预算。
+
+原 `maxSearchResults` 控件映射到 `max_results=1..5`，含义为**每来源采集上限**。worker 全局候选上限另为至多 5 条，按相关性与跨来源选择并报告遗漏；它不等于每来源上限。两来源各1条的离线真实 worker 检查确认两条都进入写作请求。候选/提示覆盖仍不等于语义使用或事实核验。
+
+`query_domains` 是最多10个裸域名，只约束网页来源，不是 `source_urls`。公开搜索发送 site 条件，Tavily发送 include_domains；搜索结果、指定网页读取和模型网页证据均做精确或点边界子域名检查，不能用 evil-example.com 匹配 example.com。既有 DNS 公网固定、TLS 和重定向限制仍有效；无匹配不会额外补搜。
+
+原来源菜单是在线/local/hybrid 的选择预设，最终实际 `sources` 勾选值为准。本地仍需明确文件与根目录，不进入上游目录扫描或 embedding。原生外部 MCP、Azure、Detailed 和 Deep 仍未接通受控完整流程；Detailed/Deep 是待完成范围，不是永久删除需求，也不因恢复基础控件而宣称完整回归。
+
 ## 用户本机模型配置（尚未真实验证）
 
 配置样例：[model-config.example.json](examples/model-config.example.json)。它只保存环境变量名称，不保存密钥。样例中的 `/v1`、模型 ID 和预算都必须由用户核实后采用，不能直接视为已授权运行。

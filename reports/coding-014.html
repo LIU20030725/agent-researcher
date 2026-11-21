@@ -1,0 +1,153 @@
+<!doctype html><meta charset="utf-8"><title>Coding 014 U02 basic original flow</title><h1>Original Summary/Resource + Tone restored through real prompt path</h1><p>Status: implemented and offline-request verified; independent030/UI acceptance pending. Freeze: research_service/*.py and static/* at hashes below.</p><h2>Expected / actual</h2><p>Previously write_report(custom_prompt=...) replaced the upstream type template, so enabling UI fields alone would be false restoration. Now ResearchBrief/MCP accept research_report/resource_report and15 original UI tone names. Worker converts Tone enum and calls write_report() with no custom prompt. Source safety/unknown/citation constraints remain in role; role also carries tone because original Resource template does not use its tone argument. Default model opt-in and existing dispatcher/call/input/output ceilings unchanged.</p><p>Original report type/tone controls restored; Detailed/Deep visibly unavailable pending full workflow/budget review. Original result control maps1..5 per source, duplicate added result field removed. Global retriever candidate budget remains independent, at most5; it is not set to per-source max_results. Source menu maps online/local/hybrid to actual checkbox choices; local never activates upstream scanning/embedding. Azure/arbitrary external MCP remain explicitly unavailable.</p><p>query_domains is a separate max10 bare-domain list, not source_urls. Public search sends site terms, Tavily include_domains; both filter returned URL hosts by exact/dot-boundary matching. Service checks selected URLs before dispatch and filters search results before reading. Model payload and SavedEvidenceRetriever filter webpage evidence; non-web platforms remain unaffected. Existing DNS/IP/TLS/redirect guards remain. No automatic extra search when scope yields no matches.</p><h2>Actual offline worker evidence</h2><pre>[
+  {
+    &quot;report_type&quot;: &quot;research_report&quot;,
+    &quot;dispatches&quot;: 2,
+    &quot;tone_in_system&quot;: true,
+    &quot;both_sources_in_actual_writer_request&quot;: true,
+    &quot;bibliography_template&quot;: false,
+    &quot;coverage&quot;: {
+      &quot;runs&quot;: [
+        {
+          &quot;query&quot;: &quot;fixture research\nMandatory conditions: []\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: null}&quot;,
+          &quot;selected_ids&quot;: [
+            &quot;arxiv:one&quot;,
+            &quot;bili:one&quot;
+          ],
+          &quot;omitted_ids&quot;: [],
+          &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+          &quot;candidate_limit&quot;: 2,
+          &quot;ranking_excerpt_chars&quot;: 64000,
+          &quot;full_text_verified&quot;: false
+        },
+        {
+          &quot;query&quot;: &quot;fixture research&quot;,
+          &quot;selected_ids&quot;: [
+            &quot;arxiv:one&quot;,
+            &quot;bili:one&quot;
+          ],
+          &quot;omitted_ids&quot;: [],
+          &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+          &quot;candidate_limit&quot;: 2,
+          &quot;ranking_excerpt_chars&quot;: 64000,
+          &quot;full_text_verified&quot;: false
+        },
+        {
+          &quot;query&quot;: &quot;fixture research\nMandatory conditions: []\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: null}&quot;,
+          &quot;selected_ids&quot;: [
+            &quot;arxiv:one&quot;,
+            &quot;bili:one&quot;
+          ],
+          &quot;omitted_ids&quot;: [],
+          &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+          &quot;candidate_limit&quot;: 2,
+          &quot;ranking_excerpt_chars&quot;: 64000,
+          &quot;full_text_verified&quot;: false
+        }
+      ],
+      &quot;full_text_verified&quot;: false,
+      &quot;global_candidate_limit&quot;: 2,
+      &quot;per_source_collection_limit&quot;: 1
+    }
+  },
+  {
+    &quot;report_type&quot;: &quot;resource_report&quot;,
+    &quot;dispatches&quot;: 2,
+    &quot;tone_in_system&quot;: true,
+    &quot;both_sources_in_actual_writer_request&quot;: true,
+    &quot;bibliography_template&quot;: true,
+    &quot;coverage&quot;: {
+      &quot;runs&quot;: [
+        {
+          &quot;query&quot;: &quot;fixture research\nMandatory conditions: []\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: null}&quot;,
+          &quot;selected_ids&quot;: [
+            &quot;arxiv:one&quot;,
+            &quot;bili:one&quot;
+          ],
+          &quot;omitted_ids&quot;: [],
+          &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+          &quot;candidate_limit&quot;: 2,
+          &quot;ranking_excerpt_chars&quot;: 64000,
+          &quot;full_text_verified&quot;: false
+        },
+        {
+          &quot;query&quot;: &quot;fixture research&quot;,
+          &quot;selected_ids&quot;: [
+            &quot;arxiv:one&quot;,
+            &quot;bili:one&quot;
+          ],
+          &quot;omitted_ids&quot;: [],
+          &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+          &quot;candidate_limit&quot;: 2,
+          &quot;ranking_excerpt_chars&quot;: 64000,
+          &quot;full_text_verified&quot;: false
+        },
+        {
+          &quot;query&quot;: &quot;fixture research\nMandatory conditions: []\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: null}&quot;,
+          &quot;selected_ids&quot;: [
+            &quot;arxiv:one&quot;,
+            &quot;bili:one&quot;
+          ],
+          &quot;omitted_ids&quot;: [],
+          &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+          &quot;candidate_limit&quot;: 2,
+          &quot;ranking_excerpt_chars&quot;: 64000,
+          &quot;full_text_verified&quot;: false
+        }
+      ],
+      &quot;full_text_verified&quot;: false,
+      &quot;global_candidate_limit&quot;: 2,
+      &quot;per_source_collection_limit&quot;: 1
+    }
+  }
+]</pre><p>Two real -m GPTR workers with mocked provider HTTP, socket/DNS denial, durable reservation before each request. Summary and Resource writer requests contain different native template text. Analytical appears in system role; both Bilibili/arXiv sentinel sources appear in each actual writer request even with per-source limit1. This proves request construction/coverage for fixtures, not semantic output quality. work/coding_u02_worker.py and work/coding_u02_domains.py reproduce own checks without changing independent reports.</p><h2>Checks and snapshot</h2><p>Domain API/site/Tavily/service/worker fixtures passed; Tavily last-credit concurrency/restart regression passed. Imported independent028+Raw022 classes:12 tests pass with zero unexpected network attempts. JS syntax/Python compilation passed. Idle known service safely restarted; actual cached MCP9, injected-ID refusal, served OpenAPI fields and served JS identity checked locally. No real source/model calls.</p><pre>{
+  &quot;health&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;fa42b31ce70087d19bed35d2c6a607687bc7d77e3543717d1f906e78b530bf4a&quot;,
+    &quot;ui_build_hash&quot;: &quot;199c7970c3955a7b65c3cbf979a8048c6ab406da0a4415df2dd6201475f34eae&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+  &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+  &quot;status&quot;: &quot;partial&quot;,
+  &quot;calls_reserved&quot;: 0,
+  &quot;global_cache_matches_package&quot;: true,
+  &quot;cached_stdio_tools&quot;: [
+    &quot;create_research&quot;,
+    &quot;get_research&quot;,
+    &quot;get_results&quot;,
+    &quot;cancel_research&quot;,
+    &quot;revise_research&quot;,
+    &quot;resume_research&quot;,
+    &quot;list_research&quot;,
+    &quot;export_results&quot;,
+    &quot;get_source_status&quot;
+  ],
+  &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+  &quot;disk_matches_running_build&quot;: true,
+  &quot;css_sha256&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+  &quot;served_schema_u02&quot;: &quot;report_type2/tone15/query_domains max10&quot;,
+  &quot;served_js_hash_matches&quot;: true
+}</pre><h2>Frozen Python hashes</h2><pre>{
+  &quot;research_service/__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+  &quot;research_service/app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+  &quot;research_service/arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+  &quot;research_service/assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+  &quot;research_service/bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+  &quot;research_service/bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+  &quot;research_service/domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+  &quot;research_service/evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+  &quot;research_service/gptr.py&quot;: &quot;3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58&quot;,
+  &quot;research_service/gptr_worker.py&quot;: &quot;3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778&quot;,
+  &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+  &quot;research_service/local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+  &quot;research_service/mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+  &quot;research_service/models.py&quot;: &quot;ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01&quot;,
+  &quot;research_service/patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+  &quot;research_service/service.py&quot;: &quot;0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7&quot;,
+  &quot;research_service/storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;,
+  &quot;research_service/tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+  &quot;research_service/web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+  &quot;research_service/youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;
+}</pre><h2>Remaining</h2><p>Original browser controls need independent acceptance on this snapshot. Detailed/Deep are outstanding full-scope requirements, not removed features. No real gateway/model quality benchmark. F15 independent0316/6 received; no repeated installer tests in this batch. Existing reports preserved.</p>
