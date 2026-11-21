@@ -1,0 +1,11 @@
+{
+  "styleAttributes": [
+    "background-image:url(http://127.0.0.1:8766/content-probe/inline.svg);min-height:24px"
+  ],
+  "styleTags": [
+    "@import url(http://127.0.0.1:8766/content-probe/import.css);"
+  ],
+  "svgImages": [
+    "http://127.0.0.1:8766/content-probe/svg.svg"
+  ]
+}

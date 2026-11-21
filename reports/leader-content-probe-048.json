@@ -1,0 +1,16 @@
+{
+  "task_id": "6ff0f76e0c584744a0f2e9e5947d3126",
+  "hits": [
+    "import.css",
+    "svg.svg",
+    "inline.svg"
+  ],
+  "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
+  "ui_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-content-555d1f263e\\isolated.sqlite3",
+  "source_calls": 0,
+  "model_calls": 0,
+  "main_db_status": 404,
+  "external_destinations_used": false,
+  "actual_browser_loopback_resource_requests_observed": true
+}
