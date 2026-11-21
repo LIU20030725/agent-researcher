@@ -92,7 +92,14 @@ async def get_source_status():
     import shutil
     return {'bilibili': {'status': 'unverified' if shutil.which('bili') else 'unconfigured', 'backend_version': '0.6.2', 'capabilities': ['search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False},
             'arxiv': {'status': 'unverified', 'backend_version': 'arxiv-atom-v1', 'capabilities': ['search', 'fetch'], 'read_depth': 'abstract', 'paid': False},
-            **{s: {'status': 'unconfigured', 'paid': False} for s in ('web', 'youtube', 'patents', 'x', 'local')}}
+            'youtube': {'status': 'unverified' if service.youtube.configured() else 'unconfigured', 'paid': False, 'capabilities': ['search', 'fetch']},
+            'patents': service.patents.configuration_status(),
+            **{s: {'status': 'unconfigured', 'paid': False} for s in ('web', 'x', 'local')}}
+
+
+@app.get('/api/quota')
+async def get_quota_status():
+    return {'reservations': store.quota_status(), 'note': 'Conservative local reservations, not a provider balance assertion.'}
 
 
 frontend = ROOT / 'upstream/frontend'

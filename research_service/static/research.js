@@ -29,6 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
         line.textContent = `${run.platform} / ${run.operation || 'source'}: ${run.status} (${run.result_count})`;
         output.append(line);
       }
+      if (task.model_run) {
+        const model = document.createElement('p');
+        model.textContent = `GPT Researcher: ${task.model_run.status} · model calls recorded: ${(task.model_run.ledger || []).length}`;
+        output.append(model);
+      }
       const report = document.getElementById('reportContainer');
       report.replaceChildren();
       const summary = document.createElement('pre');
@@ -44,6 +49,23 @@ document.addEventListener('DOMContentLoaded', () => {
         p.append(a, document.createTextNode(` · ${doc.read_depth}${doc.platform === 'bilibili' ? ' · subtitles: ' + doc.subtitle_status : ''}`));
         report.append(p);
       }
+      const comparison = document.createElement('details');
+      const heading = document.createElement('summary');
+      heading.textContent = 'Conditions and source evidence (unverified conditions remain unknown)';
+      comparison.append(heading);
+      for (const assessment of task.assessments || []) {
+        const line = document.createElement('p');
+        line.textContent = `${assessment.document_id}: ${assessment.disposition} · ` + assessment.conditions.map(c => `${c.condition}: ${c.status}`).join(' / ');
+        comparison.append(line);
+      }
+      for (const evidence of task.evidence || []) {
+        const item = document.createElement('details');
+        const title = document.createElement('summary');
+        title.textContent = `${evidence.document_id} · ${evidence.locator.field} · ${evidence.read_depth}`;
+        const quote = document.createElement('blockquote'); quote.textContent = evidence.quote;
+        item.append(title, quote); comparison.append(item);
+      }
+      report.append(comparison);
       if (['queued', 'running'].includes(task.status)) setTimeout(refresh, 1000);
     } catch (error) { output.textContent = 'Unable to read task. Refresh to retry.'; }
   }

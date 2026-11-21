@@ -15,9 +15,9 @@ def request(path, data=None):
 
 
 @mcp.tool()
-def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3):
+def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False):
     """Start bounded public metadata research; returns persistent task ID and original UI URL."""
-    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls))
+    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report))
 
 
 @mcp.tool()

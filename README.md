@@ -35,6 +35,16 @@ Completed metadata discovery is not completed GPT Researcher synthesis. Video ti
 
 The `arxiv` source now uses the public Atom API, preserving paper IDs, publication/update dates, authors and abstracts. It distinguishes failed requests from successful empty feeds, sends no paid API calls and never claims to have read the full paper. Bilibili CLI 0.6.2 drops publication timestamps from its output; preserving those requires a project-owned thin wrapper in a later iteration, not edits to the global pipx install.
 
+arXiv shares one serial gate across tasks, with at least three seconds between starts. Waiting cancellation consumes no call reservation. `source_queries: {"arxiv":"anomaly detection"}` separates concise scholarly search terms from the full user brief; long questions require explicit terms. Returned IDs are validated; fetch accepts latest version for a versionless ID but rejects another paper or a different explicitly requested version.
+
+## GPTR model integration (not yet live validated)
+
+`generate_report: true` opts into the actual pinned GPTR planner/writer after sources are read. Set `RESEARCH_MODEL_CONFIG` to an explicitly approved local JSON file with `base_url` (HTTPS OpenAI-compatible API prefix), `model`, `api_key_env` (environment variable name, never the secret), `max_model_calls`, `max_output_tokens` (per request) and `max_total_input_bytes` (total serialized request bytes). The user's gateway compatibility, model and credentials still need verification. Do not assume an available API key or use Codex's subscription credentials.
+
+The worker receives only the explicit model key and minimal OS/network settings. It uses a registered saved-evidence retriever, explicit local keyword filtering, no source/embedding/image network dispatch, and one bounded model dispatcher. Input bytes are a transport-size budget, **not** a claim of exact input token counting. The maximum output token reservation is calls × per-request cap; actual usage is recorded only when returned by the provider. Custom gateway monetary cost is unknown. The worker never retries after a failed/unknown model request; upstream retries hit the closed dispatcher without new network sends. Per-request reservations are fsynced to `state/model-ledgers` before dispatch, so cancellation/timeout cannot erase possible spend. SQLite stores maximum reservations before starting the worker. A previous journal prevents automatic repeated generation for the same task revision.
+
+Offline child-process tests passed with fixture model responses (not a real model benchmark). Native online GPTR web discovery, full provider guard review, model compatibility and original UI research regression remain unaccepted.
+
 Before enabling GPTR, enforce cost guards below internal search/scraping/embedding dispatch; reject unknown retrievers (upstream otherwise falls back to Tavily), set CONTEXT_FILTER=keyword, disable image generation and paid ASR, and bind explicit model/token budgets. Observer callbacks are telemetry, not enforcement. No model API call or paid source has been made by this slice.
 
 Reports are in `reports/coding-*`; role state in `coordination/coding-status.json`. Independent test ownership remains under `tests/` and `reports/testing-*`.

@@ -20,6 +20,7 @@ class Store:
         self.lock = threading.RLock()
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute('CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
+        self.db.execute('CREATE TABLE IF NOT EXISTS quota (bucket TEXT, period TEXT, used INTEGER NOT NULL, PRIMARY KEY(bucket, period))')
         self.db.commit()
 
     def create(self, brief):
@@ -51,6 +52,27 @@ class Store:
             raise KeyError(task_id)
         return json.loads(row[0])
 
+    def reserve_quota(self, bucket, period, limit, units=1):
+        """Conservative reservations survive errors, cancellation and restart."""
+        with self.lock:
+            try:
+                self.db.execute('BEGIN IMMEDIATE')
+                row = self.db.execute('SELECT used FROM quota WHERE bucket=? AND period=?', (bucket, period)).fetchone()
+                used = row[0] if row else 0
+                if used + units > limit:
+                    self.db.rollback()
+                    return False
+                self.db.execute('INSERT OR REPLACE INTO quota VALUES (?,?,?)', (bucket, period, used + units))
+                self.db.commit()
+                return True
+            except Exception:
+                self.db.rollback()
+                raise
+
+    def quota_status(self):
+        with self.lock:
+            return [dict(bucket=r[0], period=r[1], reserved=r[2]) for r in self.db.execute('SELECT bucket,period,used FROM quota').fetchall()]
+
     def recover(self):
         with self.lock:
             rows = self.db.execute('SELECT data FROM tasks').fetchall()
@@ -62,4 +84,6 @@ class Store:
                     for run in task['source_runs']:
                         if run['status'] == 'running':
                             run['status'] = 'unknown'
+                    if task.get('model_run', {}).get('status') == 'running':
+                        task['model_run']['status'] = 'unknown'
                     self.save(task)

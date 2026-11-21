@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Coding 003</title><style>body{font:16px/1.7 system-ui;margin:40px;max-width:1200px}pre{white-space:pre-wrap;background:#f5f5f5;padding:16px}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:8px}</style><h1>开发第3轮：实际GPTR离线链路、来源预算和证据追溯</h1><p>本轮仍不是完整M0/M1通过或发布。真实模型请求0；未读取浏览器登录凭据、未注册账号、未使用付费来源。上游commit保持不变。</p><table><tr><th>项</th><th>预期/实际与复现</th><th>状态/严重度</th></tr><tr><td>GPTR worker</td><td>真实安装底座、规范模块入口、已读资料retriever、规划和写作。在独立子进程用明确fake HTTP/model响应检查，资料哨兵进入模型上下文；不是实际模型基准。独立testing-007及work/coding_gptr_subprocess.py可复现。</td><td>离线协议通过；live待配置</td></tr><tr><td>费用和取消</td><td>每次模型派发前fsync unknown记录，SQLite预留最大预算；中断/超时保留unknown。失败后dispatcher封闭，原版内部重试不会新增网络请求。输入bytes与真实token分开；自定义网关金额未知。</td><td>P0修复已独立测试；完整guard审查待验</td></tr><tr><td>arXiv</td><td>共享单连接3秒gate，排队取消不计请求；原ID及fetch版本匹配；长问题需source_queries.arxiv。运行unittest testing_arxiv_006.py -k SharedGateTests，16通过。</td><td>本轮定向通过</td></tr><tr><td>YouTube/专利</td><td>集成独立适配器；默认无配置不发请求。YouTube搜索与通用日桶按America/Los_Angeles持久计量；专利搜索+两详情=6HTTP/3搜索额度，逐次免费账户预检。离线集成及testing_sources_008共13项通过，未live。</td><td>P1真实账号门槛仍阻塞</td></tr><tr><td>证据/追加条件</td><td>真实arXiv既存任务追加条件：2文档复用、4实际字段摘录、0新来源请求；文档hash、原文位置、未知条件与字面排除。结果显示在官方原报告区域details组件。</td><td>基础追溯通过；语义判断/补搜未实现</td></tr><tr><td>原UI</td><td>官方静态源码和样式保留，仅额外任务显示脚本；原研究表单仍预览禁用。不能称原研究流程回归通过。</td><td>P1未完成</td></tr></table><h2>验证命令</h2><pre>.venv/Scripts/python.exe -m unittest discover -s tests -p testing_round003.py -k UpdatedBehavior -q
+.venv/Scripts/python.exe -m unittest discover -s tests -p testing_arxiv_006.py -k SharedGateTests -q
+.venv/Scripts/python.exe -m unittest discover -s tests -p testing_sources_008.py -q
+.venv/Scripts/python.exe work/coding_gptr_subprocess.py
+.venv/Scripts/python.exe work/coding_source_integration.py</pre><p>不加-k的discover会重复执行旧父类fixture并产生过时契约失败；本轮没有修改测试方文件或报告。最初错误pattern未发现测试，未计入通过数。</p><h2>离线证据</h2><pre>{
+  &quot;evidence_type&quot;: &quot;OFFLINE FIXTURE ONLY; actual child process, entry-point, GPTR engine&quot;,
+  &quot;subprocess_ok&quot;: true,
+  &quot;engine_calls&quot;: 2,
+  &quot;durable_reservation_before_dispatch&quot;: true,
+  &quot;second_over_budget_request_blocked&quot;: true,
+  &quot;live_model_calls&quot;: 0
+}</pre><h2>机器状态</h2><pre>{
+  &quot;phase&quot;: &quot;M0-M2 partial implementation; ongoing, not release accepted&quot;,
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;frontend&quot;: &quot;actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition&quot;,
+  &quot;startup&quot;: &quot;.venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765&quot;,
+  &quot;mcp_startup&quot;: &quot;.venv/Scripts/python.exe -m research_service.mcp_server&quot;,
+  &quot;port&quot;: 8765,
+  &quot;api&quot;: [
+    &quot;POST /api/research&quot;,
+    &quot;GET /api/research/{task_id}&quot;,
+    &quot;POST /api/research/{task_id}/cancel&quot;,
+    &quot;POST /api/research/{task_id}/revise&quot;,
+    &quot;GET /api/research/{task_id}/export?format=json|markdown&quot;,
+    &quot;GET /api/sources&quot;,
+    &quot;GET /health&quot;
+  ],
+  &quot;contracts&quot;: [
+    &quot;research_service/models.py&quot;,
+    &quot;research_service/bilibili.py&quot;,
+    &quot;research_service/storage.py&quot;,
+    &quot;research_service/service.py&quot;
+  ],
+  &quot;checks&quot;: [
+    &quot;compileall and node --check passed&quot;,
+    &quot;UpdatedBehavior 19/19 passed&quot;,
+    &quot;SharedGateTests arxiv 16/16 passed&quot;,
+    &quot;testing_sources_008 13/13 passed&quot;,
+    &quot;offline GPTR child process and budget-before-dispatch journal passed&quot;,
+    &quot;real saved arXiv revision: 2 reused documents, 4 verified excerpts, zero new source calls&quot;,
+    &quot;YouTube fake 3 HTTP two buckets; patent fake 6 HTTP/3 credits persisted across restart&quot;,
+    &quot;upstream unchanged&quot;
+  ],
+  &quot;running&quot;: true,
+  &quot;blockers&quot;: [
+    &quot;explicit model key/model/budget and gateway compatibility pending user response&quot;,
+    &quot;web.py and local.py delegated adapters pending integration&quot;,
+    &quot;Bilibili CLI pubdate lost; raw-field wrapper still pending&quot;,
+    &quot;real YouTube and patent accounts/config not available&quot;,
+    &quot;native original UI submit research is still preview/disabled, task view works&quot;,
+    &quot;semantic condition assessment, full incremental supplemental search and resume remain&quot;
+  ],
+  &quot;next&quot;: [
+    &quot;integrate web/local adapters after ownership release&quot;,
+    &quot;Bilibili project-owned raw-field wrapper&quot;,
+    &quot;enable original form unified task creation once full source contracts stable&quot;,
+    &quot;independent cost/model and evidence validation&quot;
+  ],
+  &quot;server_pid&quot;: 28960,
+  &quot;live_task_id&quot;: &quot;ad9bbe7a556d42f78717eba049bd0cf2&quot;,
+  &quot;report&quot;: &quot;reports/coding-003.html&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:03:22.942347+00:00&quot;,
+  &quot;contract_changes&quot;: [
+    &quot;generate_report opt-in; explicit RESEARCH_MODEL_CONFIG required; no ambient Codex credential access&quot;,
+    &quot;source_queries.arxiv separates terms from full brief; long questions rejected before dispatch&quot;,
+    &quot;quota table persists separate provider buckets; GET /api/quota exposes nonsecret reservations&quot;,
+    &quot;patent local cap250 deliberately lifetime-conservative until reset verified; provider free preflight mandatory each op&quot;,
+    &quot;actual model journals fsynced before requests; task carries max reservations; cancel/timeout unknown retained&quot;,
+    &quot;evidence and assessments include literal-only exclusion disposition; semantic conditions remain unknown&quot;
+  ],
+  &quot;build_hash&quot;: &quot;f4f83fa4579135725db0db4c0b49fb4e3cc3f939312ca9eacbc20abe82dfb2af&quot;,
+  &quot;arxiv_live_task_id&quot;: &quot;65fd51e4080347efb83a9dcc4c143b62&quot;,
+  &quot;gptr_runtime&quot;: &quot;actual pinned planner/writer connected to saved-evidence retriever; real -m child with offline model HTTP verified by independent testing-007; no live model calls&quot;
+}</pre><h2>限制</h2><p>专利本地250限额没有已核实reset元数据，保守不自动重置；非官方账户余额断言。多个本地服务实例不受单进程arXiv gate协调，部署只支持一个服务进程。网络gate尚需针对其他socket路径/代理和模型响应额外审查，当前不得宣称全面安全验收。网页、本地、B站发布时间、任务恢复、有效语义增量、分类对比及三组真实对照继续开发。</p></html>
