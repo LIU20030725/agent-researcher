@@ -22,5 +22,10 @@
   "source_calls": 0,
   "server_model_calls": 0,
   "synthetic_ledger_only": true,
-  "screenshot_note": "Screenshot shows collapsed draft entry (stale frame); saved AX proves expanded 3 learning nodes. Do not claim screenshot itself shows expanded content."
+  "screenshot_note": "Screenshot shows collapsed draft entry (stale frame); saved AX proves expanded 3 learning nodes. Do not claim screenshot itself shows expanded content.",
+  "viewer_shutdown": {
+    "session_id": 17190,
+    "exit_code": 0,
+    "observed_normal_completion": true
+  }
 }
