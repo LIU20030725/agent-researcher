@@ -1,0 +1,66 @@
+Browser tab: 10, Title: "GPT Researcher", URL: "http://127.0.0.1:8765/?task_id=26b66aa8c37b419a92b70957492f4d25".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 13, 182-184, 193-204, 212-215, 217-222, 224-232, 234-256, 274-306
++			274 text 当前任务：26b66aa8c37b419a92b70957492f4d25 · V2 · 部分完成
++					275 text 
+~					164 button (disabled) 保存条件修订（不补搜）
+~					171 button (disabled) 按指定来源补搜
+~					175 button (disabled) 仅重新生成报告（模型费用）
+~					176 button (disabled) 仅补条件评估（保留报告）
+~					180 pop up button (collapsed, settable) Description: 只读查看版本, Value: 历史 V1（只读）, ID: rx-view-revision, Secondary Actions: Expand
++							276 当前 V2
++							277 (selected) 历史 V1（只读）
++					278 text 正在只读查看 V1；表单保留当前 V2 的编辑值。修订、恢复、取消和创建已禁用，请切回当前版本操作。JSON导出完整任务所有版本；Markdown仅导出所选版本报告。
+~				185 button (disabled) 创建研究任务, ID: submitButton
++						279 text 
++					280 heading 26b66aa8c37b419a92b70957492f4d25 · V1 · 历史只读, Value: 4
++						281 text 26b66aa8c37b419a92b70957492f4d25 · V1 · 历史只读
++					282 text 已预留来源调用 未记录 / 4。这不是供应商剩余额度，也不代表每条请求已成功。
++					283 text B站 · prepare_search · 成功 · 1 条
++					284 text B站 · search · 成功 · 1 条
++					285 text B站 · fetch · 成功 · 1 条
++					286 text arXiv 论文 · search · 成功 · 1 条
++					287 text 本版本硬条件：无
++					288 text 本版本排除项：无
++					289 text 
++						290 text 
++					291 heading 机器人抓取公开资料小样本, Value: 1
++						292 text 机器人抓取公开资料小样本
++					293 text Collected source records; no model synthesis. Reading depth is listed per source.
++					294 heading  Hard conditions (unverified), Value: 2, ID: hardconditionsunverified
++						295 text 
++						296 text Hard conditions (unverified)
++					297 heading  Sources, Value: 2, ID: sources
++						298 text 
++						299 text Sources
++					300 content list
++						301 container
++							302 AXListMarker • 
++							303 text 【饥荒联机】简单的试验：机器人的自动抓取机有何禁忌？ — https://www.bilibili.com/video/BV1cMVE6oEf8 (description)
++						304 container
++							305 AXListMarker • 
++							306 text Attribute-Based Robotic Grasping with One-Grasp Adaptation — https://arxiv.org/abs/2104.02271v1 (abstract)
++					307 heading  Gaps, Value: 2, ID: gaps
++						308 text 
++						309 text Gaps
++					310 button (collapsed) 来源关联 / 重复组（独立性未核实）, Secondary Actions: Expand
++						311 text 来源关联 / 重复组（独立性未核实）
++					312 text 来源分类
++					313 pop up button (collapsed, settable) Description: 按来源筛选资料, Value: 全部资料, Secondary Actions: Expand
++						314 menu
++							315 (selected) 全部资料
++							316 B站
++							317 arXiv 论文
++					318 container
++						319 link Description: 【饥荒联机】简单的试验：机器人的自动抓取机有何禁忌？, Value: bilibili.com/video/BV1cMVE6oEf8
++						320 text B站 · description · 字幕：not_requested 来源独立性：未核实；关联组：无（不表示独立） 发布日期：2026-06-02T02:00:00Z · 视频总时长 183 秒（可能为多分P合计，不代表单集）
++						321 button (collapsed) 展开原始证据 / 读取位置, Secondary Actions: Expand
++							322 text 展开原始证据 / 读取位置
++					323 container
++						324 link Description: Attribute-Based Robotic Grasping with One-Grasp Adaptation, Value: arxiv.org/abs/2104.02271v1
++						325 text arXiv 论文 · abstract 来源独立性：未核实；关联组：无（不表示独立） 发布日期：2021-04-06T03:40:46Z
++						326 button (collapsed) 展开原始证据 / 读取位置, Secondary Actions: Expand
++							327 text 展开原始证据 / 读取位置
++					328 button (collapsed) 条件对比：未知与排除原因, Secondary Actions: Expand
++						329 text 条件对比：未知与排除原因
+The focused UI element is 0 AXWebArea GPT Researcher, URL: 127.0.0.1:8765/?task_id=26b66aa8c37b419a92b70957492f4d25

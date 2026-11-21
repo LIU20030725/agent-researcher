@@ -1,0 +1,17 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
+    "ui_build_hash": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "task_id": "26b66aa8c37b419a92b70957492f4d25",
+  "revision": 2,
+  "calls_reserved": 4,
+  "old_markdown_equals_snapshot": true,
+  "downloaded_sha256": "32FB5A5861C4D01468DE5C5176C14B99DCF41C5B594577CD571FBFA668BA401F",
+  "model_run": null,
+  "storage_version": 12
+}

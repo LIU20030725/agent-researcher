@@ -1,0 +1,39 @@
+Browser tab: 10, Title: "GPT Researcher", URL: "http://127.0.0.1:8765/?task_id=26b66aa8c37b419a92b70957492f4d25".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 3, 6, 68, 190, 207, 210, 216, 223, 233, 257-258
++			272 text 
++			273 text 
++					274 text 
++						275 text 
++					276 text 
++						277 text 
++						278 text 
++						279 text 
++						280 text 
++					281 container
++						282 button (expanded) 条件对比：未知与排除原因, Secondary Actions: Collapse
++							283 text 条件对比：未知与排除原因
++						284 text 尚无本修订模型评估；未知不等于满足。排除词命中仅是文字过滤。
++						285 table
++							286 row
++								287 cell
++									288 text 资料
++								289 cell
++									290 text 处理结果
++								291 cell
++									292 text 条件判断
++							293 row
++								294 cell
++									295 text bilibili:BV1cMVE6oEf8
++								296 cell
++									297 text excluded_literal_match
++								298 cell
++									299 text 资料用于真实机器人技术调研：unknown — Not semantically verified from the available reading depth.
++							300 row
++								301 cell
++									302 text arxiv:2104.02271v1
++								303 cell
++									304 text unassessed
++								305 cell
++									306 text 资料用于真实机器人技术调研：unknown — Not semantically verified from the available reading depth.
+The focused UI element is 282 button (expanded) 条件对比：未知与排除原因, Secondary Actions: Collapse
