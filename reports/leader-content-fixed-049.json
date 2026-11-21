@@ -1,0 +1,27 @@
+{
+  "task_id": "fe1472a61e6b469a8d044e02cd6e4c83",
+  "hits": [],
+  "build_hash": "467cf99b99131195c9a6721fbfb4f0b0609935e4adefdad2ab9ad0e9aa5207b2",
+  "ui_hash": "5cd1cebf78caaf27706f2807fbc1c10cd08284b5ed8397447c767e90e8aa2b3e",
+  "css_hash": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802",
+  "ui_revision": "09e5edd",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-content-b271883f0d\\isolated.sqlite3",
+  "source_calls": 0,
+  "model_calls": 0,
+  "checks": {
+    "no_probe_hits": true,
+    "no_style_attributes": true,
+    "no_style_tags": true,
+    "no_svg": true,
+    "plain_markers_retained": true,
+    "heading_retained": true,
+    "fixed_revision": true
+  },
+  "git_lf_vs_worktree_crlf": "JS git5cd1cebf... normalized CRLF matches author5458d015...; CSS git1f9af993... CRLF matches authorbf19255a...",
+  "actual_external_destinations_used": false,
+  "viewer_shutdown": {
+    "session_id": 3677,
+    "exit_code": 0,
+    "observed": true
+  }
+}

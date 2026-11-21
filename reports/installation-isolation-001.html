@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>独立依赖环境审计 001</title><style>body{font:16px/1.7 system-ui;max-width:1120px;margin:40px auto;color:#192438}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3dc;padding:12px;text-align:left}pre{white-space:pre-wrap;background:#f4f6fa;padding:16px}</style><h1>同机全新依赖环境：离线安装与基本运行通过</h1><p><strong>不再依赖现有项目 venv 的 site-packages 或 shared.pth。</strong>使用新建 Python 3.12.11 venv，从已有 uv 缓存离线安装 201 包及两个本地 editable 项目。无缺失缓存包。本结果不是另一台干净机器安装通过，也不是独立免安装分发。</p><table><tr><th>检查</th><th>预期</th><th>实际</th></tr><tr><td>固定源码</td><td>避开 coding 未提交修改</td><td>git archive 项目 7f5140716467a25b4081c665356ddcb3fc46f9d2；upstream ddd4db36208d9c8e49f3b2436efda97baecb5433；记录源码及锁文件 SHA，结束未变化。</td></tr><tr><td>隔离</td><td>独立 site-packages，关闭系统包继承</td><td>全新 venv，include-system-site-packages=false；Python -I；sys.path 和包 origin 验证不含原项目 venv。editable PTH 仅指向本次固定源码副本，不是 shared.pth。</td></tr><tr><td>安装</td><td>只用本机缓存</td><td>uv --offline + UV_OFFLINE=1 + PIP_NO_INDEX=1 + 禁止 Python 下载；201 包安装成功。跨盘无法硬链接时完整复制缓存文件。没有网络 fallback。</td></tr><tr><td>依赖版本</td><td>两个 lock 与本地项目版本匹配</td><td>201 项逐项一致；uv pip check 报 All installed packages are compatible。</td></tr><tr><td>运行 smoke</td><td>无主库/来源/模型请求</td><td>真实 GPTR、项目与依赖 import 成功；saved retriever entrypoint 正确；ASGI health 与原UI首页 200；MCP 列出 9 工具。独立 smoke.sqlite3；无启动端口；禁 socket/DNS 后网络尝试为 0。</td></tr></table><h2>安装脚本审查</h2><p>固定版本 scripts/install_local.py 验证已有 venv、精确包版本、项目模块位置、entrypoint、上游 Git pin，并生成指向本地 checkout 的 marketplace 文件。它明确不下载或安装包，因此原来通过的 shared.pth 场景无法证明依赖独立安装；本次补证的是这一层。由于本次固定副本是无 .git 的 git archive，未调用其 check-only（该命令要求真实独立 Git checkout），未声称 marketplace 安装、Codex host 发现或跨机器分发通过。</p><h2>成本与未覆盖边界</h2><p>此次真实来源、模型与付费请求均为 0，未读取账号凭据、未改全局配置、未使用 8765/8766、未删除任何环境。本机现成 Python 与缓存是前提；本地 editable 源码目录需保留。两份 lock 只固定版本，无 artifact hash；构建依赖 setuptools≥68 / poetry-core 未精确锁定。要证明全新机器可复现，仍需完整 wheelhouse/哈希、基础 Python 与所需外部 CLI/native 库的安装方案和另一环境验收。</p><p>MCP import 出现 Pydantic lifespan 未解析前向引用警告，未阻止本次 health/UI/tool-list；不等于所有设置配置都已验证。未测试真实 stdio host 协议、模型输出、平台登录、外部 CLI 或所有 PDF/native 功能。PTH 显示字段初次按系统编码读取造成中文显示乱码，已明确 UTF-8 修正证据；实际模块路径和隔离断言原本即通过。</p><h2>保留目录与复现</h2><pre>work/installation-isolation-7f51407-20261122/
+  snapshot/          固定项目与 upstream 源码（editable 引用）
+  venv/              独立依赖环境
+  smoke.sqlite3      独立合成空数据库
+  manifest.json / installation.json / dependency-check.json / smoke.json
+
+# 用本机已有 Python 3.12 执行；使用全新目录名，绝不覆盖/清理旧目录
+python reports/installation-isolation-reproduce.py --work-name installation-isolation-recheck-001</pre><p>复现脚本要求 Python 3.12，使用同一固定提交、缓存离线命令和 smoke；缓存缺失即失败停止，不联网补齐。现有目录保留可审查，不纳入交付包或建议提交整个 venv。</p><h2>证据</h2><pre>{
+  &quot;manifest&quot;: {
+    &quot;commit&quot;: &quot;7f5140716467a25b4081c665356ddcb3fc46f9d2&quot;,
+    &quot;upstream_pin&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+    &quot;work&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122&quot;,
+    &quot;archive_method&quot;: &quot;git archive fixed commits; no working tree copied&quot;,
+    &quot;python_base&quot;: &quot;C:/Users/liuchengji/AppData/Roaming/uv/python/cpython-3.12-windows-x86_64-none/python.exe&quot;,
+    &quot;fixed_hashes&quot;: {
+      &quot;requirements.gptr.lock.txt&quot;: &quot;19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135&quot;,
+      &quot;requirements.lock.txt&quot;: &quot;01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507&quot;,
+      &quot;pyproject.toml&quot;: &quot;f03b441855c958bcc112b35fc27ab4503f6ba64ddd2f6f54d45f6223da8aeaad&quot;,
+      &quot;scripts/install_local.py&quot;: &quot;0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc&quot;,
+      &quot;upstream/pyproject.toml&quot;: &quot;95b46bb6fa7960c711f9de7ff976dc79c7d17da97ff394a2b08543e54cd0841c&quot;
+    }
+  },
+  &quot;install&quot;: {
+    &quot;command&quot;: [
+      &quot;uv&quot;,
+      &quot;pip&quot;,
+      &quot;install&quot;,
+      &quot;--offline&quot;,
+      &quot;--python&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv\\Scripts\\python.exe&quot;,
+      &quot;-r&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot\\requirements.gptr.lock.txt&quot;,
+      &quot;-r&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot\\requirements.lock.txt&quot;,
+      &quot;-e&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot\\upstream&quot;,
+      &quot;-e&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot&quot;
+    ],
+    &quot;returncode&quot;: 0,
+    &quot;stdout&quot;: &quot;&quot;,
+    &quot;stderr&quot;: &quot;Using Python 3.12.11 environment at: venv\nResolved 201 packages in 499ms\n   Building gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-isolation-7f51407-20261122/snapshot/upstream\n   Building codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-isolation-7f51407-20261122/snapshot\n      Built gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-isolation-7f51407-20261122/snapshot/upstream\n      Built codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-isolation-7f51407-20261122/snapshot\nPrepared 2 packages in 2.43s\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target directories are on different filesystems, hardlinking may not be supported.\n         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.\nInstalled 201 packages in 1m 12s\n + aiofiles==25.1.0\n + aiohappyeyeballs==2.7.1\n + aiohttp==3.14.5\n + aiosignal==1.4.0\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + arxiv==4.1.0\n + attrs==26.1.0\n + backoff==2.2.1\n + beautifulsoup4==4.15.0\n + blis==1.3.4\n + boto3==1.44.9\n + botocore==1.44.9\n + brotli==1.2.1\n + catalogue==2.0.10\n + certifi==2026.11.20\n + cffi==2.1.1\n + chardet==7.7.0\n + charset-normalizer==3.5.2\n + click==8.5.1\n + cloudpathlib==0.26.0\n + cloudpickle==3.1.3\n + codex-research-service==0.1.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-isolation-7f51407-20261122/snapshot)\n + colorama==0.4.6\n + confection==1.3.4\n + cryptography==50.0.2\n + cssselect2==0.10.1\n + cymem==2.0.16\n + dataclasses-json==0.6.7\n + defusedxml==0.7.1\n + distro==1.9.0\n + docopt==0.6.2\n + duckduckgo-search==8.1.1\n + emoji==2.16.0\n + fastapi==0.115.12\n + fastuuid==0.14.0\n + feedparser==6.0.14\n + feedparser-sgmllib==2.1.0\n + filelock==4.2.12\n + filetype==1.2.0\n + flatbuffers==25.12.19\n + fonttools==4.68.0\n + frozenlist==1.8.0\n + fsspec==2026.9.0\n + gpt-researcher==0.17.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-isolation-7f51407-20261122/snapshot/upstream)\n + greenlet==3.5.6\n + h11==0.16.0\n + h2==4.4.1\n + hf-xet==1.8.0\n + hpack==4.2.0\n + html5lib==1.1\n + htmldocx==0.0.6\n + httpcore==1.0.9\n + httpcore2==2.16.2\n + httpx==0.28.1\n + httpx-aiohttp==0.2.0\n + httpx-sse==0.4.3\n + httpx2==2.16.2\n + huggingface-hub==2.4.0\n + hyperframe==6.1.0\n + idna==3.20\n + importlib-metadata==8.9.0\n + installer==0.7.0\n + jinja2==3.1.6\n + jiter==0.19.0\n + jmespath==1.1.0\n + joblib==1.6.0\n + json-repair==0.64.9\n + json5==0.17.3\n + jsonpatch==1.48\n + jsonpointer==3.12\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + kiwisolver==1.5.1\n + langchain==1.5.2\n + langchain-classic==1.0.8\n + langchain-community==0.4.2\n + langchain-core==1.8.4\n + langchain-ollama==1.1.0\n + langchain-openai==1.8.5\n + langchain-protocol==0.0.22\n + langchain-text-splitters==1.1.3\n + langdetect==1.0.9\n + langgraph==1.2.24\n + langgraph-checkpoint==4.3.2\n + langgraph-cli==0.4.43\n + langgraph-prebuilt==1.1.3\n + langgraph-sdk==0.4.14\n + langsmith==0.16.0\n + litellm==1.110.2\n + llvmlite==0.50.0\n + loguru==0.8.0\n + lxml==6.1.3\n + markdown==3.11.3\n + markdown-it-py==4.3.0\n + markdown2==2.5.5\n + markupsafe==3.0.4\n + marshmallow==3.26.2\n + mcp==1.9.4\n + md2pdf==5.0.0\n + mdurl==0.1.2\n + mistune==3.4.0\n + multidict==7.2.1\n + murmurhash==1.0.16\n + mypy-extensions==1.2.0\n + nest-asyncio==1.6.0\n + networkx==3.7\n + nh3==0.3.8\n + nltk==3.10.4\n + numba==0.68.1\n + numpy==2.5.5\n + olefile==0.47\n + ollama==0.6.3\n + onnxruntime==1.32.0\n + openai==3.57.0\n + orjson==3.13.0\n + ormsgpack==1.13.1\n + packaging==26.3\n + pathspec==1.1.1\n + pillow==13.0.0\n + preshed==3.0.15\n + primp==2.0.1\n + propcache==0.5.4\n + protobuf==7.36.2\n + psutil==7.2.2\n + pycparser==3.12\n + pydantic==2.11.5\n + pydantic-core==2.33.2\n + pydantic-settings==2.16.3\n + pydyf==0.13.0\n + pygments==2.21.0\n + pymdown-extensions==13.1.2\n + pymupdf==2.1\n + pymupdf-layout==2.1\n + pymupdf4llm==2.1\n + pypdf==7.1.1\n + pypdfium2==5.15.2\n + pyphen==0.18.1\n + python-dateutil==2.9.0.post0\n + python-docx==1.2.0\n + python-dotenv==1.2.4\n + python-frontmatter==1.3.0\n + python-iso639==2026.11.7\n + python-magic==0.4.27\n + python-multipart==0.0.34\n + python-oxmsg==0.0.2\n + pyyaml==6.0.4\n + rapidfuzz==3.14.6\n + referencing==0.37.0\n + regex==2026.11.19\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + rich==15.0.0\n + rpds-py==2026.9.1\n + s3transfer==0.19.3\n + setuptools==84.2.1\n + sgmllib3k==1.0.0\n + shellingham==1.5.4\n + six==1.17.0\n + smart-open==10.0.0\n + sniffio==1.3.1\n + soupsieve==4.1.3\n + spacy==3.8.18\n + spacy-legacy==3.0.12\n + spacy-loggers==1.0.5\n + sqlalchemy==2.1.9\n + srsly==2.5.6\n + sse-starlette==3.0.3\n + starlette==0.46.2\n + tabulate==0.10.0\n + tenacity==9.2.1\n + thinc==8.3.14\n + tiktoken==0.14.0\n + tinycss2==1.5.1\n + tinyhtml5==2.1.0\n + tokenizers==0.23.3\n + tqdm==4.70.1\n + truststore==0.10.5\n + typer==0.29.2\n + typing-extensions==4.16.0\n + typing-inspect==0.9.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + unstructured==0.27.37\n + unstructured-client==0.42.12\n + urllib3==2.8.0\n + uuid-utils==0.19.0\n + uvicorn==0.34.2\n + wasabi==1.1.3\n + weasel==1.0.1\n + weasyprint==70.0\n + webencodings==0.6.1\n + websockets==17.4\n + win32-setctime==1.2.1\n + wrapt==2.5.2\n + xxhash==4.1.0\n + yarl==1.25.1\n + zipp==4.1.2\n + zopfli==0.4.3\n + zstandard==0.25.0\n&quot;,
+    &quot;network&quot;: &quot;uv --offline + UV_OFFLINE=1 + PIP_NO_INDEX=1; interpreter downloads disabled&quot;,
+    &quot;existing_site_packages_shared&quot;: false
+  },
+  &quot;dependency_check&quot;: {
+    &quot;returncode&quot;: 0,
+    &quot;stdout&quot;: &quot;&quot;,
+    &quot;stderr&quot;: &quot;Using Python 3.12.11 environment at: venv\nChecked 201 packages in 30ms\nAll installed packages are compatible\n&quot;
+  },
+  &quot;smoke&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;48e0bbb1cacdf33d48d04370372e604909e64a669e0cd99f24b31286ed36d341&quot;,
+      &quot;ui_build_hash&quot;: &quot;16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;ui_status&quot;: 200,
+    &quot;mcp_tools&quot;: [
+      &quot;create_research&quot;,
+      &quot;get_research&quot;,
+      &quot;get_results&quot;,
+      &quot;cancel_research&quot;,
+      &quot;revise_research&quot;,
+      &quot;resume_research&quot;,
+      &quot;list_research&quot;,
+      &quot;export_results&quot;,
+      &quot;get_source_status&quot;
+    ],
+    &quot;python&quot;: &quot;3.12.11 (main, Aug 18 2025, 19:17:54) [MSC v.1944 64 bit (AMD64)]&quot;,
+    &quot;prefix&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv&quot;,
+    &quot;base_prefix&quot;: &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none&quot;,
+    &quot;requirements_checked&quot;: 201,
+    &quot;dependency_errors&quot;: [],
+    &quot;origins&quot;: {
+      &quot;research_service&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot\\research_service\\__init__.py&quot;,
+      &quot;gpt_researcher&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot\\upstream\\gpt_researcher\\__init__.py&quot;,
+      &quot;httpx&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv\\Lib\\site-packages\\httpx\\__init__.py&quot;,
+      &quot;fastapi&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv\\Lib\\site-packages\\fastapi\\__init__.py&quot;,
+      &quot;mcp&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv\\Lib\\site-packages\\mcp\\__init__.py&quot;
+    },
+    &quot;sys_path&quot;: [
+      &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python312.zip&quot;,
+      &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\DLLs&quot;,
+      &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib&quot;,
+      &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\venv\\Lib\\site-packages&quot;,
+      &quot;__editable__.codex_research_service-0.1.0.finder.__path_hook__&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\snapshot\\upstream&quot;
+    ],
+    &quot;pth&quot;: {
+      &quot;distutils-precedence.pth&quot;: &quot;import os; var = &#x27;SETUPTOOLS_USE_DISTUTILS&#x27;; enabled = os.environ.get(var, &#x27;local&#x27;) == &#x27;local&#x27;; enabled and __import__(&#x27;_distutils_hack&#x27;).add_shim(); \n&quot;,
+      &quot;gpt_researcher.pth&quot;: &quot;H:/codex/skill插件安装/research-codex/work/installation-isolation-7f51407-20261122/snapshot/upstream\n&quot;,
+      &quot;_virtualenv.pth&quot;: &quot;import _virtualenv&quot;,
+      &quot;__editable__.codex_research_service-0.1.0.pth&quot;: &quot;import __editable___codex_research_service_0_1_0_finder; __editable___codex_research_service_0_1_0_finder.install()&quot;
+    },
+    &quot;saved_retriever_entrypoint&quot;: [
+      &quot;research_service.gptr_worker:SavedEvidenceRetriever&quot;
+    ],
+    &quot;network_attempts&quot;: [],
+    &quot;listener_started&quot;: false,
+    &quot;db&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122\\smoke.sqlite3&quot;,
+    &quot;evidence_note&quot;: &quot;PTH display decoded explicitly as UTF-8; original first-process stdout used system encoding for this display field only. Actual resolved module origins and sys.path assertions passed.&quot;
+  },
+  &quot;fixed_hashes_unchanged&quot;: true,
+  &quot;verdict&quot;: &quot;passed_same_machine_isolated_dependencies_only&quot;,
+  &quot;missing_cached_packages&quot;: [],
+  &quot;real_source_requests&quot;: 0,
+  &quot;real_model_requests&quot;: 0,
+  &quot;ports_started&quot;: [],
+  &quot;shared_pth&quot;: false,
+  &quot;clean_machine_passed&quot;: false,
+  &quot;installer_marketplace_check&quot;: &quot;not_run: git archive snapshots have no .git; no claim of installer check-only/host discovery pass&quot;,
+  &quot;scope&quot;: &quot;Fixed committed code 7f51407, excludes working-tree clarification integration&quot;,
+  &quot;warnings&quot;: [
+    &quot;Pydantic IncompleteFieldDefinitionWarning for lifespan during MCP import; smoke nevertheless succeeded&quot;,
+    &quot;Lock files pin package versions but do not carry artifact hashes; build-system requirements setuptools&gt;=68 and poetry-core are not exact locked artifacts&quot;,
+    &quot;Local editable installs depend on retained snapshot source directories; this is not a standalone distributable&quot;,
+    &quot;Uses existing machine uv cache and base CPython 3.12.11, not a second clean computer&quot;,
+    &quot;No live providers, model output, actual stdio host discovery, external CLI backends, PDF native libraries or browser behavior tested&quot;
+  ]
+}</pre></html>

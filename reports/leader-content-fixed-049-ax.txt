@@ -1,0 +1,236 @@
+Browser tab: 17, Title: "GPT Researcher", URL: "http://127.0.0.1:8766/?task_id=fe1472a61e6b469a8d044e02cd6e4c83#reportContainer".
+0 AXWebArea GPT Researcher, URL: 127.0.0.1:8766/?task_id=fe1472a61e6b469a8d044e02cd6e4c83#reportContainer
+	1 container
+		2 container Description: 本地服务与任务状态, ID: websocketPanelOpenBtn
+			233 text 
+			4 text Status
+		5 container Description: 研究任务历史, ID: historyPanelOpenBtn
+			234 text 
+			7 text History
+		8 container websocketPanel
+			9 heading 本地服务与任务状态, Value: 3
+				10 text 本地服务与任务状态
+			11 button 关闭
+			12 text 尚未检查本地 HTTP 服务
+			13 text 当前任务：fe1472a61e6b469a8d044e02cd6e4c83 · V1 · 完成
+			14 text 任务通过 HTTP 获取；本接入不使用原版 WebSocket。
+		15 heading Say Goodbye to Hours of Research, Value: 1
+			16 text Say Goodbye to
+			17 text Hours of Research
+		18 container
+			19 text Say Hello to  GPT Researcher , your AI mate for rapid insights and comprehensive research.
+			20 text GPT Researcher takes care of everything from accurate source gathering and organization of research results to generation of customized reports with citations.
+		21 link Description: Start Researching, Value: 127.0.0.1:8766/?task_id=fe1472a61e6b469a8d044e02cd6e4c83#form
+		22 container form
+			23 image Auto Agent
+			24 container researchForm
+				25 text What would you like me to research next?
+				26 text entry area (settable) What would you like me to research next?, Value: 离线模拟：报告 CSS / SVG 被动资源边界, ID: task
+				27 text What type of report would you like me to generate?
+				28 pop up button (collapsed, settable) What type of report would you like me to generate?, Value: Summary / 综合报告, ID: report_type, Secondary Actions: Expand
+					29 menu
+						30 (selected) Summary / 综合报告
+						31 Detailed（受控单子主题，至少7次模型调用）
+						32 Resource Report
+						33 Deep（深度2 / 首层1 / 并发1，需10次模型调用）
+				34 text In which tone would you like the report to be generated?
+				35 pop up button (collapsed, settable) In which tone would you like the report to be generated?, Value: Objective - Impartial and unbiased presentation of facts and findings, ID: tone, Secondary Actions: Expand
+					36 menu
+						37 (selected) Objective - Impartial and unbiased presentation of facts and findings
+						38 Formal - Adheres to academic standards with sophisticated language and structure
+						39 Analytical - Critical evaluation and detailed examination of data and theories
+						40 Persuasive - Convincing the audience of a particular viewpoint or argument
+						41 Informative - Providing clear and comprehensive information on a topic
+						42 Explanatory - Clarifying complex concepts and processes
+						43 Descriptive - Detailed depiction of phenomena, experiments, or case studies
+						44 Critical - Judging the validity and relevance of the research and its conclusions
+						45 Comparative - Juxtaposing different theories, data, or methods to highlight differences and similarities
+						46 Speculative - Exploring hypotheses and potential implications or future research directions
+						47 Reflective - Considering the research process and personal insights or experiences
+						48 Narrative - Telling a story to illustrate research findings or methodologies
+						49 Humorous - Light-hearted and engaging, usually to make the content more relatable
+						50 Optimistic - Highlighting positive findings and potential benefits
+						51 Pessimistic - Focusing on limitations, challenges, or negative outcomes
+				52 text What sources would you like me to research from?
+				53 text 本地模式仅使用下方明确文件与授权根目录，不使用原版DOC_PATH扫描或额外embedding。
+				54 pop up button (collapsed, settable) What sources would you like me to research from?, Value: 在线来源预设, ID: report_source, Secondary Actions: Expand
+					55 menu
+						56 (selected) 在线来源预设
+						57 仅明确选择的本地资料
+						58 在线来源 + 本地资料
+						59 (disabled) Azure（未接入）
+				60 text 每来源结果上限（1–5）
+				61 stepper (settable, integer) 每来源结果上限（1–5）, Value: 2, ID: maxSearchResults
+				62 text 每来源采集上限；不是请求预算，也不是模型全局候选上限。
+				63 text Query Domains (Optional)
+				64 text field (settable) Query Domains (Optional), ID: queryDomains
+				65 text 仅网页来源；裸域名，允许点边界子域名。不是指定URL，其他来源不受此过滤。
+				66 checkbox (disabled, settable, integer) Description: Enable MCP (Model Context Protocol), Help: 本接入暂不支持该原版控件, Value: 0, ID: mcpEnabled
+				67 button , Help: Learn about MCP, ID: mcpInfoBtn
+					235 text 
+				69 text Connect to external tools and data sources through MCP servers
+				70 container researchExtension
+					71 heading 研究需求与免费来源, Value: 3
+						72 text 研究需求与免费来源
+					73 text 需求卡由你编辑，不代表 AI 已理解或验证。默认仅采集资料；勾选报告生成才会尝试调用配置的模型。
+					74 text 硬条件（每行一项）
+					75 text entry area (settable) 硬条件（每行一项）, ID: rx-hard_conditions
+					76 text 排除项（每行一项；修订目前仅按文字过滤）
+					77 text entry area (settable) 排除项（每行一项；修订目前仅按文字过滤）, ID: rx-exclusions
+					78 text 调研目录（每行一项）
+					79 text entry area (settable) 调研目录（每行一项）, ID: rx-outline
+					80 text 本地资料完整路径（每行一项，最多10项）
+					81 text entry area (settable) 本地资料完整路径（每行一项，最多10项）, ID: rx-local_files
+					82 text 偏好（每行一项）
+					83 text entry area (settable) 偏好（每行一项）, ID: rx-preferences
+					84 text 指定网页 URL（每行一项）
+					85 text entry area (settable) 指定网页 URL（每行一项）, ID: rx-source_urls
+					86 text 研究用途
+					87 text field (settable) 研究用途, ID: rx-purpose
+					88 text 地区范围
+					89 text field (settable) 地区范围, ID: rx-region
+					90 text 语言偏好
+					91 text field (settable) 语言偏好, ID: rx-language
+					92 text 发布日期起始
+					93 date field (settable) 发布日期起始, ID: rx-date_from
+						94 container
+							95 stepper
+							96 stepper
+							97 stepper
+						98 pop up button 显示日期选择器 显示日期选择器
+					99 text 发布日期截止
+					100 date field (settable) 发布日期截止, ID: rx-date_to
+						101 container
+							102 stepper
+							103 stepper
+							104 stepper
+						105 pop up button 显示日期选择器 显示日期选择器
+					106 text B站请求后端
+					107 pop up button (collapsed, settable) Description: B站请求后端, Value: 原始公开接口：逐请求预算，需显式签名器配置, Secondary Actions: Expand
+						108 menu
+							109 (selected) 原始公开接口：逐请求预算，需显式签名器配置
+							110 旧 CLI：仅命令计数，内部 HTTP 请求数未知
+					111 text 网页搜索后端
+					112 pop up button (collapsed, settable) Description: 网页搜索后端, Value: 公开 HTML 搜索（可能受限，无自动替换）, Secondary Actions: Expand
+						113 menu
+							114 (selected) 公开 HTML 搜索（可能受限，无自动替换）
+							115 Tavily Free：显式免费配置、逐次检查，禁用按量付费
+					116 heading 选择来源与查询词, Value: 4
+						117 text 选择来源与查询词
+					118 text 状态来自本机后端配置检查，不等于已完成真实搜索。未配置来源仍可选择，任务会如实显示缺口。
+					119 checkbox (settable, integer) Description: B站, Value: 0, ID: rx-source-bilibili
+					120 text B站
+					121 text 未配置
+					122 text 公开搜索/详情无需用户登录；不保证字幕。
+					123 text field (settable) B站专用查询词
+					124 checkbox (settable, integer) Description: 公开网页, Value: 0, ID: rx-source-web
+					125 text 公开网页
+					126 text 有入口，尚待验证
+					127 text 需要后端可用的免费网页路线；不会启用付费兜底。
+					128 text field (settable) 公开网页专用查询词
+					129 checkbox (settable, integer) Description: arXiv 论文, Value: 1, ID: rx-source-arxiv
+					130 text arXiv 论文
+					131 text 有入口，尚待验证
+					132 text 读取论文摘要；摘要不是全文。
+					133 text field (settable) arXiv 论文专用查询词
+					134 checkbox (settable, integer) Description: YouTube, Value: 0, ID: rx-source-youtube
+					135 text YouTube
+					136 text 未配置
+					137 text 需本机配置官方 API key 和免费配额。
+					138 text field (settable) YouTube专用查询词
+					139 checkbox (settable, integer) Description: 专利, Value: 0, ID: rx-source-patents
+					140 text 专利
+					141 text 未配置
+					142 text 需本机配置并验证免费专利账户，不能使用付费档。
+					143 text field (settable) 专利专用查询词
+					144 checkbox (settable, integer) Description: X, Value: 0, ID: rx-source-x
+					145 text X
+					146 text 未配置
+					147 text 需显式有效登录态；未配置或失效时显示缺口；不会自动读取浏览器Cookie。
+					148 text field (settable) X专用查询词
+					149 checkbox (settable, integer) Description: 本地资料, Value: 0, ID: rx-source-local
+					150 text 本地资料
+					151 text 未配置
+					152 text 仅允许明确选择并位于授权根目录的文件；在下方逐行输入文件完整路径；由服务端授权根目录限制访问。
+					153 text field (settable) 本地资料专用查询词
+					154 text 任务调用上限（0 = 不调用外部来源）
+					155 stepper (settable, integer) 任务调用上限（0 = 不调用外部来源）, Value: 0, ID: rx-max-calls
+					156 checkbox (settable, integer) Description: 尝试生成 GPT Researcher 报告（可能产生模型 token 费用）, Value: 0, ID: rx-generate
+					157 text 原版 Summary/Resource、语气、每来源上限和网页域名已接通。来源菜单是勾选来源的预设；worker只使用已采集证据。Detailed仅受控单子主题，Deep仅受控深度2/首层1；Azure及任意外部MCP仍待预算与流程验收，不能视为完整原版回归。
+					158 text Detailed 子主题数（本批固定1；配置预算至少7，不自动提高默认预算）
+					159 stepper (settable, integer) Value: 1, ID: rx-detailed-subtopics
+					160 text Detailed复用原版章节流程，仅用已采集资料；阶段草稿不是完整报告，不支持从中间节点续跑。Deep固定深度2、首层1查询、第二层2查询、并发1，至少10次模型调用；仅在已采集来源池内递归，不新增外网搜索。模型自动澄清不代表用户确认。
+					161 text 已刷新实际任务状态。
+					162 button 刷新任务
+					163 button (disabled) 取消当前任务
+					164 button 新建任务
+					165 text field (settable) 恢复任务ID
+					166 button 打开已有任务
+					167 button 保存条件修订（不补搜）
+					168 text 追加条件当前只保存新版本并对已有资料做排除词文字过滤，不会智能判定硬条件，也不会追加平台搜索。
+					169 heading 定向补搜 / 恢复, Value: 4
+						170 text 定向补搜 / 恢复
+					171 text 只请求明确列出的来源；新增预算不借用旧额度。恢复保留未知结果，不重放旧请求，不重启模型。
+					172 text entry area (settable) 指定补搜来源与查询
+					173 stepper (settable, integer) Description: 本次新增来源请求预算, Value: 0
+					174 button 按指定来源补搜
+					175 button (disabled) 恢复中断任务（新请求）
+					176 text 仅报告恢复复用已有资料，不搜索。必须已配置模型；新修订单独记账，旧未知调用保留。仅补评估必须有可信旧报告，报告字节保持不变，最多一次评估请求。
+					177 stepper (settable) 恢复报告模型调用上限
+					178 button (disabled) 仅重新生成报告（模型费用）
+					179 button 仅补条件评估（保留报告）
+					180 button 导出完整任务 JSON
+					181 button 导出所选版本 Markdown
+					182 text 只读查看版本
+					183 pop up button (collapsed, settable) Description: 只读查看版本, Value: 当前 V1, ID: rx-view-revision, Secondary Actions: Expand
+						184 menu
+							185 (selected) 当前 V1
+					186 text 表单和操作针对当前版本。JSON导出完整任务所有版本；Markdown仅导出所选版本报告。
+				187 button 创建研究任务, ID: submitButton
+			188 container
+				189 heading Research Progress , Value: 2
+					190 text Research Progress
+					191 button , Help: Expand, ID: expandOutputBtn
+						236 text 
+				193 text Watch as the AI works to gather information and analyze your topic in real-time.
+				194 container output
+					195 heading fe1472a61e6b469a8d044e02cd6e4c83 · V1 · 完成, Value: 4
+						196 text fe1472a61e6b469a8d044e02cd6e4c83 · V1 · 完成
+					197 text 已预留来源调用 0 / 0。这不是供应商剩余额度，也不代表每条请求已成功。
+					198 text 本版本硬条件：无
+					199 text 本版本排除项：无
+			200 container
+				201 heading  Research Report , Value: 2
+					237 text 
+					203 text Research Report
+					204 button , Help: Expand, ID: expandReportBtn
+						238 text 
+				206 container reportContainer
+					207 heading Offline content boundary fixture, Value: 1
+						208 text Offline content boundary fixture
+					209 text INLINE_STYLE_MARKER STYLE_TAG_MARKER
+					210 text No source or model execution. All marker resources are loopback-only.
+					211 button (collapsed) 来源关联 / 重复组（独立性未核实）, Secondary Actions: Expand
+						212 text 来源关联 / 重复组（独立性未核实）
+					213 text 来源分类
+					214 pop up button (collapsed, settable) Description: 按来源筛选资料, Value: 全部资料, Secondary Actions: Expand
+						215 menu
+							216 (selected) 全部资料
+					217 text 当前筛选没有已取得资料。未配置/失败不能解释为该平台没有内容。
+					218 button (collapsed) 条件对比：未知与排除原因, Secondary Actions: Expand
+						219 text 条件对比：未知与排除原因
+		220 container historyPanel
+			221 heading 研究任务历史, Value: 3
+				222 text 研究任务历史
+			223 button 关闭
+			224 text 同一本地任务库，最近更新的100项。
+			225 button 刷新历史
+		226 container
+			227 link Description: Homepage, Value: gptr.dev/
+			228 text  | 
+			229 link Description: GitHub, Value: github.com/assafelovic/gpt-researcher
+			230 text  | 
+			231 link Description: Discord, Value: discord.gg/spBgZmm3Xe
+		232 text GPT Researcher © 2024
+
+The focused UI element is 0 AXWebArea GPT Researcher, URL: 127.0.0.1:8766/?task_id=fe1472a61e6b469a8d044e02cd6e4c83#reportContainer

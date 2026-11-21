@@ -1,0 +1,21 @@
+{
+  "status": "completed_same_machine_isolated_env",
+  "report": "reports/installation-isolation-001.html",
+  "evidence": "reports\\installation-isolation-001-evidence.json",
+  "commit": "7f5140716467a25b4081c665356ddcb3fc46f9d2",
+  "work": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-isolation-7f51407-20261122",
+  "installed_packages": 201,
+  "locked_versions_checked": 201,
+  "missing_cached_packages": [],
+  "real_network_requests": 0,
+  "clean_machine_passed": false,
+  "files": [
+    "reports/installation-isolation-001.html",
+    "reports/installation-isolation-001-evidence.json",
+    "reports/installation-isolation-smoke.py",
+    "reports/installation-isolation-reproduce.py",
+    "coordination/installation-isolation-status.json"
+  ],
+  "application_modified": false,
+  "tests_modified": false
+}
