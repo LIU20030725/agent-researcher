@@ -89,7 +89,7 @@ def draft_path(draft_id):
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def create_clarification_draft(draft: CreateDraft):
-    """Save an offline requirement draft. No source/model/file-content reads; does not start research. Host questions/answers must come from actual conversation, not fabricated user evidence."""
+    """Save an offline requirement draft. No source/model/file-content reads; does not start research. Host questions/answers must come from actual conversation, not fabricated user evidence. For arxiv, provide 1-12 concise terms in brief.source_queries.arxiv (each <=40 characters; any term containing Chinese <=12); preserve the full request in query/raw_request. Invalid queries remain needs_input, never truncate."""
     return request('/api/clarifications', draft.model_dump())
 
 
@@ -105,13 +105,13 @@ def get_clarification_draft(draft_id: str, version: StrictInt | None = None):
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def update_clarification_draft(draft_id: str, update: UpdateDraft):
-    """Version-checked offline update. Conditions require explicit user-evidenced patches. Nonempty answers default to needs_followup; resolved must reflect actual user intent."""
+    """Version-checked offline update. Conditions require explicit user-evidenced patches. Nonempty answers default to needs_followup; resolved must reflect actual user intent. Fix execution_validation errors before start: arxiv needs 1-12 concise terms, each <=40 characters, Chinese-containing terms <=12. Keep the original full request and conditions."""
     return request(draft_path(draft_id) + '/update', update.model_dump())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
 def start_confirmed_research(draft_id: str, start: StartDraft):
-    """Start the exact authorized card/version/hash under a stable idempotency key. May execute sources/model using its explicit budget. Same request retries return one fixed task; interrupted dispatch is never automatically replayed."""
+    """Start the exact authorized card/version/hash under a stable idempotency key. May execute sources/model using its explicit budget. Pure source-query preflight runs before consume; invalid arxiv queries return 422 without launching. Same request retries return one fixed task; interrupted dispatch is never automatically replayed."""
     return request(draft_path(draft_id) + '/start', start.model_dump())
 
 

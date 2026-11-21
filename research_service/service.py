@@ -20,7 +20,7 @@ from .local import LocalFiles
 from .web import Web, PublicNetworkBackend, validate_url
 from .tavily import Tavily
 from .source_selection import exclusion_record, filter_payload
-from .clarification import ClarificationStore, Conflict, _id
+from .clarification import ClarificationStore, Conflict, _id, execution_validation
 from .domains import matches_domains
 
 
@@ -45,6 +45,11 @@ class ResearchService:
 
     def draft_view(self, draft_id, version=None):
         draft = self.clarifications.read(draft_id, version)
+        draft['execution_validation'] = execution_validation(draft['brief'])
+        if version is None and draft['status'] != 'consumed' and not draft['execution_validation']['valid']:
+            draft['stored_status'] = draft['status']
+            draft['status'] = 'needs_input'
+            draft['blockers'] = list(dict.fromkeys(draft['blockers'] + [e['code'] for e in draft['execution_validation']['errors']]))
         if draft.get('launch_id'):
             with self.store.lock:
                 row = self.store.db.execute('SELECT data FROM clarification_outbox WHERE id=?',(draft['launch_id'],)).fetchone()

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Coding 023 arXiv草稿前置校验</title><h1>arXiv 查询规划前置校验</h1><p>复用 arxiv.build_query 纯函数：选中 arxiv 时按执行器相同规则使用专用 query 或主 query。非法关键词保存为 needs_input，显示 execution_validation；消费前再校验，旧 ready 草稿不能绕过。原始长需求、硬条件、查询原文不截断。旧草稿读取只添加当前规则诊断，不写存储；修复创建新版本，历史快照保留。</p><p>MCP create/update/start 文档与 skill 明确1–12词、单词最多40字符、含中文词最多12字符；UI显示待修正诊断。未选择arxiv不受其查询约束。已有 consumed 任务不改写、不重放。</p><p>7组契约检查含8个解析边界通过，22项既有后端集成回归通过。零真实模型/平台调用。复现：.venv/Scripts/python.exe scripts/check_arxiv_draft_preflight.py。部署重启留待第二项修复完成；独立验收待进行。</p><pre>{
+  &quot;checks&quot;: [
+    &quot;8 exact parser boundary cases / no truncation / full request and hard conditions preserved&quot;,
+    &quot;invalid starts create no tasks outbox quotas or workers&quot;,
+    &quot;effective source query fallback matches executor; unselected arxiv not blocked&quot;,
+    &quot;legacy invalid ready draft diagnosed read-only and revalidated before consume&quot;,
+    &quot;legacy correction new version preserves original immutable snapshot&quot;,
+    &quot;corrected version can consume without platform execution&quot;,
+    &quot;legacy direct run retains honest failed status with zero reservations&quot;
+  ],
+  &quot;count&quot;: 7,
+  &quot;network_attempts&quot;: [],
+  &quot;real_model_calls&quot;: 0,
+  &quot;real_source_calls&quot;: 0,
+  &quot;regression_checks&quot;: 22,
+  &quot;scope&quot;: &quot;arxiv draft preflight only; service restart deferred until both fixes ready&quot;,
+  &quot;files&quot;: {
+    &quot;research_service/clarification.py&quot;: &quot;0ce39dba5095b4bb55625adb867c407d33e8d26814f7646060b4dfad1cb5c18c&quot;,
+    &quot;research_service/service.py&quot;: &quot;bf4f3a3c4dfefe1ded909360f9d735e8425619100a168daea4911304d9100e6c&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;449b507d9f2a51f34bdab59df2c34912519081b62b38ff18acd60cf2c51d83b4&quot;,
+    &quot;skills/research/SKILL.md&quot;: &quot;3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Author offline checks, independent acceptance pending&quot;,
+    &quot;Direct research execution compatibility retained; invalid query still honestly fails&quot;,
+    &quot;Existing consumed tasks are not rewritten or retried&quot;
+  ]
+}</pre>

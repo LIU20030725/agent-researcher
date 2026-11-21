@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .models import ResearchBrief
+from .arxiv import build_query
+from .bilibili import SourceError
 
 
 class Conflict(ValueError):
@@ -120,6 +122,18 @@ class StartDraft(Strict):
     evidence: UserEvidence
 
 
+def execution_validation(brief):
+    """Pure preflight using the exact arXiv execution parser; never rewrite input."""
+    errors = []
+    if 'arxiv' in brief.get('sources', []):
+        query = brief.get('source_queries', {}).get('arxiv', brief['query'])
+        try:
+            build_query(query)
+        except SourceError as exc:
+            errors.append(dict(code='arxiv_query_invalid', field='source_queries.arxiv', message=exc.message))
+    return dict(valid=not errors, errors=errors, scope='current_execution_rules')
+
+
 def _json(value):
     return json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':'))
 
@@ -169,6 +183,8 @@ class ClarificationStore:
         blockers=[q['id'] for q in d['questions'] if q['blocking'] and (q['answer'] is None or q['answer']['resolution'] != 'resolved')]
         blockers += [a['id'] for a in d['assumptions'] if a['acceptance'] is None or a['acceptance']['resolution'] != 'resolved']
         if not d['brief']['sources']: blockers.append('sources_required')
+        d['execution_validation']=execution_validation(d['brief'])
+        blockers += [e['code'] for e in d['execution_validation']['errors']]
         d['blockers']=blockers
         d['status']='needs_input' if blockers else 'ready'
         material={k:d[k] for k in ('raw_request','origin','brief','conditions','questions','assumptions')}
@@ -253,6 +269,8 @@ class ClarificationStore:
                     result=json.loads(prior[1]);result.update(newly_prepared=False,outbox_state=prior[2]);self.db.commit();return result
                 d=self._get(draft_id)
                 if d['version']!=r.expected_version or d['brief_hash']!=r.brief_hash or d['status']=='consumed':raise Conflict('Stale confirmation or consumed draft')
+                validation=execution_validation(d['brief'])
+                if not validation['valid']:raise InvalidDraft(validation['errors'][0]['message'])
                 if d['status']!='ready' or d['blockers']:raise InvalidDraft('Unresolved questions/assumptions or missing sources')
                 if r.basis=='clear_original_request' and (d['version']!=1 or d['questions'] or d['assumptions'] or r.evidence.user_text!=d['raw_request']):
                     raise InvalidDraft('Clear original authorization requires unchanged original request')

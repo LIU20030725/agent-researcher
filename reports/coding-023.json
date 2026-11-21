@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "8 exact parser boundary cases / no truncation / full request and hard conditions preserved",
+    "invalid starts create no tasks outbox quotas or workers",
+    "effective source query fallback matches executor; unselected arxiv not blocked",
+    "legacy invalid ready draft diagnosed read-only and revalidated before consume",
+    "legacy correction new version preserves original immutable snapshot",
+    "corrected version can consume without platform execution",
+    "legacy direct run retains honest failed status with zero reservations"
+  ],
+  "count": 7,
+  "network_attempts": [],
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "regression_checks": 22,
+  "scope": "arxiv draft preflight only; service restart deferred until both fixes ready",
+  "files": {
+    "research_service/clarification.py": "0ce39dba5095b4bb55625adb867c407d33e8d26814f7646060b4dfad1cb5c18c",
+    "research_service/service.py": "bf4f3a3c4dfefe1ded909360f9d735e8425619100a168daea4911304d9100e6c",
+    "research_service/mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+    "research_service/static/research.js": "449b507d9f2a51f34bdab59df2c34912519081b62b38ff18acd60cf2c51d83b4",
+    "skills/research/SKILL.md": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe"
+  },
+  "limits": [
+    "Author offline checks, independent acceptance pending",
+    "Direct research execution compatibility retained; invalid query still honestly fails",
+    "Existing consumed tasks are not rewritten or retried"
+  ]
+}
