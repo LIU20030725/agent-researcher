@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Launcher build identity review</title><style>body{font:16px/1.6 system-ui;max-width:980px;margin:40px auto}pre{white-space:pre-wrap}</style><h1>插件启动器接受旧服务版本</h1><p>P2 open：健康检查只比较上游提交，未比较扩展构建或服务协议。实际healthy()面对已知不同build_hash仍返回true。若升级后旧服务占用8765，插件会连接旧API，用户可能看到新版界面与旧后端混用。</p><p>复现：.venv/Scripts/python.exe coordination/leader-launcher-probe.py。真实healthy函数，模拟HTTP响应，无网络、进程启动或配置修改。预期发现不匹配后给出明确升级/重启提示；不能未经判断杀死现有任务。下一步需安装/更新端到端验证。</p><pre>{
+  &quot;stale_build_accepted&quot;: true,
+  &quot;mocked_health&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+    &quot;build_hash&quot;: &quot;stale-extension-build&quot;
+  },
+  &quot;network_calls&quot;: 0,
+  &quot;processes_started&quot;: 0,
+  &quot;source_sha256&quot;: &quot;c151d3acbc1cda378d3e9f143fb2038583d30cdf8f3476b8766918626425e74c&quot;,
+  &quot;status&quot;: &quot;open&quot;
+}</pre>

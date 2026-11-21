@@ -1,0 +1,92 @@
+{
+  "captured_at": "2026-11-21T16:17:49.859174+00:00",
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+    "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "task": {
+    "task_id": "384fad467b23492e99414507a3ac7e54",
+    "revision_id": 2,
+    "status": "partial",
+    "created_at": "2026-11-21T16:16:35.223766+00:00",
+    "updated_at": "2026-11-21T16:16:42.684837+00:00",
+    "brief": {
+      "query": "Leader UI zero-budget integration: local deployment evidence",
+      "hard_conditions": [
+        "必须标明没有搜索到资料的原因",
+        "不得将未访问视为不存在"
+      ],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "local_files": [],
+      "sources": [
+        "bilibili"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "source_runs": [
+      {
+        "platform": "bilibili",
+        "status": "quota_exhausted",
+        "result_count": 0,
+        "error": "Task call limit reached; no request sent."
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# Leader UI zero-budget integration: local deployment evidence\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须标明没有搜索到资料的原因\n- 不得将未访问视为不存在\n\n## Sources\n\n## Gaps\n- bilibili: Task call limit reached; no request sent.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+    "gaps": [
+      "bilibili: Task call limit reached; no request sent.",
+      "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+    ],
+    "revisions": [
+      {
+        "revision_id": 1,
+        "brief": {
+          "query": "Leader UI zero-budget integration: local deployment evidence",
+          "hard_conditions": [
+            "必须标明没有搜索到资料的原因"
+          ],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "local_files": [],
+          "sources": [
+            "bilibili"
+          ],
+          "max_source_calls": 0,
+          "max_results": 2
+        },
+        "report": "# Leader UI zero-budget integration: local deployment evidence\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须标明没有搜索到资料的原因\n\n## Sources\n\n## Gaps\n- bilibili: Task call limit reached; no request sent.",
+        "assessments": []
+      }
+    ],
+    "calls_reserved": 0,
+    "_storage_version": 4,
+    "assessments": [],
+    "revision_delta": {
+      "reused_document_ids": [],
+      "new_source_calls": 0,
+      "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+      "start_calls_reserved": 0
+    }
+  },
+  "ui_sha256": {
+    "research.js": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+    "research.css": "031d01a2026ef52b59095da323ed6ed25a17a294f3bc8bbd3a1048c410b13de5"
+  },
+  "observed_browser_steps": [
+    "Created through original form with Bilibili selected, source budget 0, report generation unchecked",
+    "Appended a hard condition through Save revision; observed V2",
+    "Reloaded same task URL; observed same task, V2 and both conditions"
+  ],
+  "scope": "Real localhost UI and running service; no remote source dispatch or model generation requested. Existing running build only, not a claim newest source is deployed."
+}

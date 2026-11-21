@@ -1,0 +1,12 @@
+{
+  "requested_additional_calls": 1,
+  "prior_unused_calls": 4,
+  "actual_fixture_dispatches": [
+    "search"
+  ],
+  "recorded_new_calls": 1,
+  "network_calls": 0,
+  "source_before": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+  "source_after": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+  "status": "not_reproduced"
+}

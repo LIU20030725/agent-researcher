@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><title>原版UI真实后端验证</title><style>body{font:16px/1.7 system-ui;max-width:1080px;margin:40px auto}pre{white-space:pre-wrap}img{max-width:100%}</style><h1>原版界面：真实创建、修订、刷新恢复</h1><p>范围内通过：浏览器实际提交零预算B站任务，保存第二条硬条件后V2，刷新仍恢复同一task_id、版本和需求。来源预留0，模型生成未勾选。任务部分完成并明确显示预算阻止请求；没有假装得到搜索结果。</p><p>限制：这是当时运行后端构建的验证，不代表所有最新源码已部署。尚未验证本轮真实取消、下载内容、资料卡引用、平台搜索、模型报告或Codex插件调用。页面原连接状态仍显示Disconnected/Inactive，原Research History也没有本任务，应统一到共享任务状态；这是待处理的界面一致性问题，不影响本轮已确认的URL恢复。</p><img src="leader-ui-014.jpg" alt="真实后端任务的缺口显示"><details><summary>健康信息、任务数据及UI哈希</summary><pre>{
+  &quot;captured_at&quot;: &quot;2026-11-21T16:17:49.859174+00:00&quot;,
+  &quot;health&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394&quot;,
+    &quot;ui_build_hash&quot;: &quot;e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;task&quot;: {
+    &quot;task_id&quot;: &quot;384fad467b23492e99414507a3ac7e54&quot;,
+    &quot;revision_id&quot;: 2,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;created_at&quot;: &quot;2026-11-21T16:16:35.223766+00:00&quot;,
+    &quot;updated_at&quot;: &quot;2026-11-21T16:16:42.684837+00:00&quot;,
+    &quot;brief&quot;: {
+      &quot;query&quot;: &quot;Leader UI zero-budget integration: local deployment evidence&quot;,
+      &quot;hard_conditions&quot;: [
+        &quot;必须标明没有搜索到资料的原因&quot;,
+        &quot;不得将未访问视为不存在&quot;
+      ],
+      &quot;exclusions&quot;: [],
+      &quot;outline&quot;: [],
+      &quot;source_queries&quot;: {},
+      &quot;generate_report&quot;: false,
+      &quot;local_files&quot;: [],
+      &quot;sources&quot;: [
+        &quot;bilibili&quot;
+      ],
+      &quot;max_source_calls&quot;: 0,
+      &quot;max_results&quot;: 2
+    },
+    &quot;source_runs&quot;: [
+      {
+        &quot;platform&quot;: &quot;bilibili&quot;,
+        &quot;status&quot;: &quot;quota_exhausted&quot;,
+        &quot;result_count&quot;: 0,
+        &quot;error&quot;: &quot;Task call limit reached; no request sent.&quot;
+      }
+    ],
+    &quot;documents&quot;: [],
+    &quot;evidence&quot;: [],
+    &quot;report&quot;: &quot;# Leader UI zero-budget integration: local deployment evidence\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须标明没有搜索到资料的原因\n- 不得将未访问视为不存在\n\n## Sources\n\n## Gaps\n- bilibili: Task call limit reached; no request sent.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.&quot;,
+    &quot;gaps&quot;: [
+      &quot;bilibili: Task call limit reached; no request sent.&quot;,
+      &quot;Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.&quot;
+    ],
+    &quot;revisions&quot;: [
+      {
+        &quot;revision_id&quot;: 1,
+        &quot;brief&quot;: {
+          &quot;query&quot;: &quot;Leader UI zero-budget integration: local deployment evidence&quot;,
+          &quot;hard_conditions&quot;: [
+            &quot;必须标明没有搜索到资料的原因&quot;
+          ],
+          &quot;exclusions&quot;: [],
+          &quot;outline&quot;: [],
+          &quot;source_queries&quot;: {},
+          &quot;generate_report&quot;: false,
+          &quot;local_files&quot;: [],
+          &quot;sources&quot;: [
+            &quot;bilibili&quot;
+          ],
+          &quot;max_source_calls&quot;: 0,
+          &quot;max_results&quot;: 2
+        },
+        &quot;report&quot;: &quot;# Leader UI zero-budget integration: local deployment evidence\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须标明没有搜索到资料的原因\n\n## Sources\n\n## Gaps\n- bilibili: Task call limit reached; no request sent.&quot;,
+        &quot;assessments&quot;: []
+      }
+    ],
+    &quot;calls_reserved&quot;: 0,
+    &quot;_storage_version&quot;: 4,
+    &quot;assessments&quot;: [],
+    &quot;revision_delta&quot;: {
+      &quot;reused_document_ids&quot;: [],
+      &quot;new_source_calls&quot;: 0,
+      &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+      &quot;start_calls_reserved&quot;: 0
+    }
+  },
+  &quot;ui_sha256&quot;: {
+    &quot;research.js&quot;: &quot;e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf&quot;,
+    &quot;research.css&quot;: &quot;031d01a2026ef52b59095da323ed6ed25a17a294f3bc8bbd3a1048c410b13de5&quot;
+  },
+  &quot;observed_browser_steps&quot;: [
+    &quot;Created through original form with Bilibili selected, source budget 0, report generation unchecked&quot;,
+    &quot;Appended a hard condition through Save revision; observed V2&quot;,
+    &quot;Reloaded same task URL; observed same task, V2 and both conditions&quot;
+  ],
+  &quot;scope&quot;: &quot;Real localhost UI and running service; no remote source dispatch or model generation requested. Existing running build only, not a claim newest source is deployed.&quot;
+}</pre></details>

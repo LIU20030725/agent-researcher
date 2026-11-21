@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>当前Codex环境插件安装</title><style>body{font:16px/1.7 system-ui;max-width:1000px;margin:40px auto}pre{white-space:pre-wrap;background:#eee;padding:16px}</style>
+<h1>本地研究插件已安装到当前 Codex 配置</h1>
+<p>2026-11-22。预检查当前配置中没有研究插件；随后使用桌面应用的实际CLI添加本地目录与插件，退出码均为0。安装后清单显示installed=true、enabled=true、version=0.1.0。本轮确实更改了用户默认Codex插件配置，区别于编码方此前的隔离验证；没有模型调用、付费来源或账户操作。</p>
+<pre>CLI: C:/Users/liuchengji/AppData/Local/OpenAI/Codex/bin/22fc0d1de88fa0c1/codex.exe
+plugin marketplace add H:/codex/skill插件安装/research-codex --json
+plugin add codex-research-local@research-codex-local --json
+plugin list --marketplace research-codex-local --json
+
+pluginId: codex-research-local@research-codex-local
+installed: true
+enabled: true
+version: 0.1.0
+installedPath: C:/Users/liuchengji/.codex/plugins/cache/research-codex-local/codex-research-local/0.1.0
+authPolicy: ON_INSTALL</pre>
+<p>范围限制：安装清单不等于当前聊天工具已加载。安装后本轮ALL_TOOLS检索仍无create_research/get_source_status，该动态加载门槛未通过；需后续刷新或新会话实际工具调用证据，不能宣称Codex内端到端研究已跑通。开发包依赖当前工作区虚拟环境，不是可迁移发行包。</p>
+<p>诊断：最初PATH中的npm版codex执行不带目录筛选的plugin list未返回，已中断该命令，未据此判断安装失败；本次实际操作和验证均使用上列桌面CLI及明确marketplace范围。</p>
+<p>可逆移除命令：plugin remove codex-research-local@research-codex-local；plugin marketplace remove research-codex-local。移除插件不会删研究资料，也不会终止服务。当前未执行移除。</p>

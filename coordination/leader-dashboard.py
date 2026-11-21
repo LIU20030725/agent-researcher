@@ -1,0 +1,49 @@
+"""Rebuild the development evidence index from role-owned status files."""
+import json
+from collections import Counter
+from datetime import datetime
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(relative):
+    try:
+        return json.loads((ROOT / relative).read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return {}
+
+
+def e(value):
+    return escape(str(value))
+
+
+matrix = read('reports/acceptance-matrix.json')
+requirements = matrix.get('requirements', [])
+counts = Counter(row.get('status', 'unknown') for row in requirements)
+rows = []
+for label, name in [('编码', 'coding'), ('测试', 'testing'), ('独立验收', 'acceptance'),
+                    ('专利适配', 'patent-adapter'), ('YouTube适配', 'youtube-adapter'), ('本地资料适配', 'local-adapter')]:
+    state = read(f'coordination/{name}-status.json')
+    report = state.get('report', '')
+    link = ''
+    if report.startswith('reports/') and (ROOT / report).is_file():
+        link = f'<a href="{e(Path(report).name)}">查看证据</a>'
+    status = state.get('status') or state.get('state') or state.get('phase') or '尚未交付状态'
+    rows.append(f'<tr><td>{label}</td><td>{e(status)}</td><td>{e(state.get("updated_at", "未记录"))}</td><td>{link}</td></tr>')
+
+requirement_rows = ''.join(f'<tr><td>{e(r.get("id"))}</td><td>{e(r.get("requirement"))}</td>'
+                         f'<td>{e(r.get("status"))}</td><td>{e(r.get("actual", "待验证"))}</td></tr>' for r in requirements)
+reports = sorted((ROOT / 'reports').glob('*.html'))
+links = ''.join(f'<li><a href="{e(p.name)}">{e(p.stem)}</a></li>' for p in reports if p.name != 'index.html')
+summary = ' · '.join(f'{e(k)}: {v}' for k, v in sorted(counts.items()))
+html = f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究插件 · 开发与验收</title><style>body{{font:15px/1.7 system-ui;color:#18333d;background:#f1f5f6;max-width:1280px;margin:30px auto;padding:20px}}section{{background:white;border-radius:12px;padding:24px;margin:20px 0}}table{{width:100%;border-collapse:collapse}}td,th{{text-align:left;padding:10px;border-bottom:1px solid #ddd;vertical-align:top;overflow-wrap:anywhere}}a{{color:#225cda}}.notice{{border-left:5px solid #c97717}}.scroll{{overflow:auto}}td:nth-child(3){{min-width:100px}}li{{margin:4px 0}}</style>
+<h1>研究插件 · 开发与验收总览</h1><p>状态快照生成：{e(datetime.now().astimezone().isoformat(timespec='seconds'))}。下方各角色时间可能不同；不是实时监控。</p>
+<section class="notice"><h2>尚未完成产品验收</h2><p>目标：复用实际 GPT Researcher UI 和研究引擎，Codex 插件接入，免费资源池、条件证据、有效增量及三组真实对照。基础模块测试通过不能替代完整目标。</p><p>独立矩阵：{e(matrix.get('overall', '未验证'))}。{summary}</p><p>仅允许模型 token 支出；缺少账号或额度时明确未配置/受限，不自动转付费。模型网关已给出，认证配置仍待用户提供；专利和 YouTube 的离线适配通过不等于真实来源通过。</p></section>
+<section><h2>各角色最近交付</h2><div class="scroll"><table><tr><th>角色</th><th>状态</th><th>更新时间</th><th>报告</th></tr>{''.join(rows)}</table></div></section>
+<section><h2>完整验收矩阵</h2><p>以下直接读取独立验收记录，保留未实现、部分实现、未运行与阻塞的区别。修复中的代码不能自动把这些条目变为通过。</p><div class="scroll"><table><tr><th>ID</th><th>要求</th><th>判定</th><th>实际证据与缺口</th></tr>{requirement_rows}</table></div></section>
+<section><h2>逐轮 HTML 证据</h2><ul>{links}</ul><a href="../../search-research-plugin-plan/第一版方案.md">完整产品方案</a></section></html>'''
+(ROOT / 'reports/index.html').write_text(html, encoding='utf-8')
+print(json.dumps({'requirements': len(requirements), 'counts': dict(counts), 'html_reports': len(reports)-1}, ensure_ascii=False))

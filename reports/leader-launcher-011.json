@@ -1,0 +1,12 @@
+{
+  "stale_build_accepted": true,
+  "mocked_health": {
+    "status": "ok",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+    "build_hash": "stale-extension-build"
+  },
+  "network_calls": 0,
+  "processes_started": 0,
+  "source_sha256": "c151d3acbc1cda378d3e9f143fb2038583d30cdf8f3476b8766918626425e74c",
+  "status": "open"
+}

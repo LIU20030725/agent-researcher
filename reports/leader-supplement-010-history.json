@@ -1,0 +1,29 @@
+{
+  "original": {
+    "requested_additional_calls": 1,
+    "prior_unused_calls": 4,
+    "actual_fixture_dispatches": [
+      "search",
+      "fetch"
+    ],
+    "recorded_new_calls": 2,
+    "network_calls": 0,
+    "source_before": "f063647ef85b59df2aad416f4127089919beed3bdb7db9d54cdddeb9a3217518",
+    "source_after": "f063647ef85b59df2aad416f4127089919beed3bdb7db9d54cdddeb9a3217518",
+    "status": "open",
+    "provenance": "Restored from leader tool result; original report was overwritten by a coding-owner rerun."
+  },
+  "post_fix": {
+    "requested_additional_calls": 1,
+    "prior_unused_calls": 4,
+    "actual_fixture_dispatches": [
+      "search"
+    ],
+    "recorded_new_calls": 1,
+    "network_calls": 0,
+    "source_before": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+    "source_after": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+    "status": "not_reproduced"
+  },
+  "verdict": "Simple Bilibili case no longer reproduces; broader independent testing still required. Patent two-request boundary remains tracked by testing-012."
+}
