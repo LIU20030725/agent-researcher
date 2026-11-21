@@ -1,0 +1,39 @@
+{
+  "kind": "native_codex_ephemeral_plugin_read_only_probe",
+  "reason": "One bounded retry after prior transient native workspace routing failure; target is new zero-budget synthetic task; no approval override",
+  "target_task": "935e87411fb647899c28b95017bea2c5",
+  "approval_mode": "built_in_automatic_review",
+  "new_source_calls_authorized": 0,
+  "server_model_calls_authorized": 0,
+  "host_model_tokens": "may be consumed by this single native Codex run; usage only if returned",
+  "timeout_seconds": 60,
+  "state": "exited",
+  "exit_code": 0,
+  "elapsed_seconds": 29.5,
+  "stdout": "{\"type\": \"thread.started\", \"thread_id\": \"01a1ff5d-9ac1-71c1-80df-3dc916ac3ebf\"}\n{\"type\": \"item.completed\", \"item\": {\"type\": \"error\", \"diagnostic\": \"Suppressed unrelated native diagnostic; not needed to prove completed MCP read.\"}}\n{\"type\": \"turn.started\"}\n{\"type\": \"item.completed\", \"item\": {\"id\": \"item_1\", \"type\": \"agent_message\", \"text\": \"I’ll discover the installed plugin’s MCP tool and, if available, call `get_research` exactly once for the specified task.\"}}\n{\"type\": \"item.started\", \"item\": {\"id\": \"item_2\", \"type\": \"mcp_tool_call\", \"server\": \"codex-research-local\", \"tool\": \"get_research\", \"arguments\": {\"task_id\": \"935e87411fb647899c28b95017bea2c5\"}, \"result\": null, \"error\": null, \"status\": \"in_progress\"}}\n{\"type\": \"item.completed\", \"item\": {\"id\": \"item_2\", \"type\": \"mcp_tool_call\", \"server\": \"codex-research-local\", \"tool\": \"get_research\", \"arguments\": {\"task_id\": \"935e87411fb647899c28b95017bea2c5\"}, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\n  \\\"task_id\\\": \\\"935e87411fb647899c28b95017bea2c5\\\",\\n  \\\"revision_id\\\": 1,\\n  \\\"status\\\": \\\"partial\\\",\\n  \\\"created_at\\\": \\\"2026-11-21T18:25:38.868403+00:00\\\",\\n  \\\"updated_at\\\": \\\"2026-11-21T18:25:38.883899+00:00\\\",\\n  \\\"brief\\\": {\\n    \\\"query\\\": \\\"离线模拟：Deep 设置保存与重新打开，零来源预算，关闭模型生成\\\",\\n    \\\"purpose\\\": \\\"\\\",\\n    \\\"preferences\\\": [],\\n    \\\"region\\\": \\\"\\\",\\n    \\\"language\\\": \\\"\\\",\\n    \\\"date_from\\\": null,\\n    \\\"date_to\\\": null,\\n    \\\"hard_conditions\\\": [],\\n    \\\"exclusions\\\": [],\\n    \\\"outline\\\": [],\\n    \\\"source_queries\\\": {},\\n    \\\"generate_report\\\": false,\\n    \\\"report_type\\\": \\\"deep\\\",\\n    \\\"detailed_max_subtopics\\\": 1,\\n    \\\"deep_depth\\\": 2,\\n    \\\"deep_breadth\\\": 1,\\n    \\\"deep_concurrency\\\": 1,\\n    \\\"tone\\\": \\\"Objective\\\",\\n    \\\"query_domains\\\": [],\\n    \\\"bilibili_backend\\\": \\\"raw\\\",\\n    \\\"web_backend\\\": \\\"public\\\",\\n    \\\"local_files\\\": [],\\n    \\\"source_urls\\\": [],\\n    \\\"sources\\\": [\\n      \\\"bilibili\\\"\\n    ],\\n    \\\"max_source_calls\\\": 0,\\n    \\\"max_results\\\": 2\\n  },\\n  \\\"source_runs\\\": [\\n    {\\n      \\\"platform\\\": \\\"bilibili\\\",\\n      \\\"status\\\": \\\"quota_exhausted\\\",\\n      \\\"result_count\\\": 0,\\n      \\\"provider_requests\\\": 0,\\n      \\\"error\\\": \\\"Raw search requires separately budgeted prepare and search calls.\\\"\\n    }\\n  ],\\n  \\\"documents\\\": [],\\n  \\\"evidence\\\": [],\\n  \\\"report\\\": \\\"# 离线模拟：Deep 设置保存与重新打开，零来源预算，关闭模型生成\\\\n\\\\nCollected source records; no model synthesis. Reading depth is listed per source.\\\\n\\\\n## Hard conditions (unverified)\\\\n\\\\n## Sources\\\\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\\\\n\\\\n## Gaps\\\\n- bilibili: Raw search requires separately budgeted prepare and search calls.\\\",\\n  \\\"gaps\\\": [\\n    \\\"bilibili: Raw search requires separately budgeted prepare and search calls.\\\"\\n  ],\\n  \\\"revisions\\\": [],\\n  \\\"calls_reserved\\\": 0,\\n  \\\"_storage_version\\\": 3,\\n  \\\"assessments\\\": [],\\n  \\\"source_groups\\\": [],\\n  \\\"source_groups_revision_id\\\": 1,\\n  \\\"source_independence\\\": {\\n    \\\"status\\\": \\\"unverified\\\",\\n    \\\"policy\\\": \\\"Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified.\\\"\\n  },\\n  \\\"source_selection\\\": {\\n    \\\"policy\\\": \\\"current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored\\\",\\n    \\\"eligible_document_ids\\\": [],\\n    \\\"excluded\\\": [],\\n    \\\"excluded_document_ids\\\": [],\\n    \\\"exclusion_is_not_retriever_omission\\\": true\\n  }\\n}\"}], \"structured_content\": null}, \"error\": null, \"status\": \"completed\"}}\n{\"type\": \"item.completed\", \"item\": {\"id\": \"item_3\", \"type\": \"agent_message\", \"text\": \"Called exactly once:\\n\\n- Tool: `mcp__codex_research_local__get_research`\\n- Returned task ID: `935e87411fb647899c28b95017bea2c5`\\n- Revision: `1`\\n- Status: `partial`\\n- `calls_reserved`: `0`\\n- Document count: `0`\"}}\n{\"type\": \"turn.completed\", \"usage\": {\"input_tokens\": 99570, \"cached_input_tokens\": 86528, \"cache_write_input_tokens\": 0, \"output_tokens\": 216, \"reasoning_output_tokens\": 0}}",
+  "stderr_bytes": 13559,
+  "stderr": "Suppressed: native diagnostics may contain connector authentication parameters.",
+  "verification": {
+    "checks": {
+      "exact_tool": true,
+      "one_completed_call": true,
+      "returned_id": true,
+      "returned_task_matches_http": true,
+      "zero_source_calls": true,
+      "no_server_model_run": true,
+      "no_documents": true,
+      "revision_one": true
+    },
+    "usage": {
+      "input_tokens": 99570,
+      "cached_input_tokens": 86528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 216,
+      "reasoning_output_tokens": 0
+    },
+    "native_cli_read_passed": true,
+    "desktop_dynamic_chat_not_verified": true,
+    "server_model_calls": 0,
+    "source_calls": 0
+  }
+}
