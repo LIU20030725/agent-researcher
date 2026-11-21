@@ -1,0 +1,614 @@
+{
+  "checks": [
+    {
+      "name": "default compact accurate visible summary model cost label and no invalid task actions",
+      "status": "pass"
+    },
+    {
+      "name": "actual mouse keyboard presentation toggles zero requests and values unchanged",
+      "status": "pass"
+    },
+    {
+      "name": "all hidden values retained through repeated compact expanded transitions",
+      "status": "pass"
+    },
+    {
+      "name": "source relevant visibility retains mounted hidden query local URL and domain values",
+      "status": "pass"
+    },
+    {
+      "name": "report context Summary Resource Detailed Deep leaves budget and model permission unchanged",
+      "status": "pass"
+    },
+    {
+      "name": "compact safety summary tracks source budget model switch without executing",
+      "status": "pass"
+    },
+    {
+      "name": "hidden invalid numeric budget opens inputs and prevents actual submit POST",
+      "status": "pass"
+    },
+    {
+      "name": "390px safety summary controls readable geometry no enhanced horizontal overflow",
+      "status": "pass"
+    },
+    {
+      "name": "explicit compact submit actual API payload preserves all hidden values one zero-budget task",
+      "status": "fail",
+      "error": "TimeoutError: page.waitForURL: Timeout 6000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "reload task retained hidden values and history readonly presentation guard",
+      "status": "fail",
+      "error": "TimeoutError: locator.evaluate: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '保存条件修订（不补搜）', exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "blocked draft auto expands visible remediation no submit bypass",
+      "status": "pass"
+    },
+    {
+      "name": "invalid draft auto expands visible remediation no submit bypass",
+      "status": "pass"
+    },
+    {
+      "name": "draft history readonly dirty guard remains after compact switching zero write",
+      "status": "fail",
+      "error": "TimeoutError: locator.evaluate: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '保存草稿修改与回答', exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "real validation error auto exposes enhanced inputs preserves costs and no write",
+      "status": "fail",
+      "error": "TimeoutError: locator.fill: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#rx-outline')\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"2\" id=\"rx-outline\" class=\"form-control\" placeholder=\"例如：技术路线↵部署条件↵证据缺口\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"CURRENT outline\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    12 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "original IDs and scripts retained no page errors or external requests",
+      "status": "pass"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/site/index.html",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/research",
+      "body": "{\"report_type\":\"research_report\",\"detailed_max_subtopics\":1,\"deep_depth\":2,\"deep_breadth\":1,\"deep_concurrency\":1,\"tone\":\"Objective\",\"query_domains\":[\"example.invalid\"],\"purpose\":\"测试用途\",\"region\":\"synthetic region\",\"language\":\"zh-CN\",\"date_from\":\"2024-01-01\",\"date_to\":\"2026-01-01\",\"bilibili_backend\":\"raw\",\"web_backend\":\"public\",\"preferences\":[\"中文优先\"],\"source_urls\":[\"https://example.invalid/synthetic\"],\"query\":\"OFFLINE U02 fixture\",\"hard_conditions\":[\"必须离线\",\"保留条件\"],\"exclusions\":[\"云端服务\"],\"outline\":[\"路线\",\"证据缺口\"],\"local_files\":[\"H:\\\\codex\\\\skill插件安装\\\\research-codex\\\\tests\\\\clarification-050-run-5c53d41a\\\\synthetic-local.txt\"],\"sources\":[\"web\",\"arxiv\",\"local\"],\"source_queries\":{\"web\":\"web synthetic query\",\"arxiv\":\"metal anomaly\",\"local\":\"local synthetic query\"},\"max_source_calls\":0,\"max_results\":2,\"generate_report\":false}"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/30a3442422a4435dabb9b26f70750dfd",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/94b00a6e9f4a4f8f9b908a8aed9a3e25",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/86e5d34be0964438a927da22c0ad7a33",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/c798230bb2e341b6b2cea97889e1ddf9",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/c798230bb2e341b6b2cea97889e1ddf9",
+      "body": null
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/research",
+      "status": 422
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/research/30a3442422a4435dabb9b26f70750dfd",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/94b00a6e9f4a4f8f9b908a8aed9a3e25",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/86e5d34be0964438a927da22c0ad7a33",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/c798230bb2e341b6b2cea97889e1ddf9",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/c798230bb2e341b6b2cea97889e1ddf9",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-original-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-populated-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-390.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-panel-390.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-expanded-panel-390.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-blocked-draft.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-invalid-draft.png"
+  ],
+  "observations": {
+    "original_ids": [
+      "task",
+      "autoAgent",
+      "btnShowAuto",
+      "report_type",
+      "tone",
+      "report_source",
+      "maxSearchResults",
+      "queryDomains",
+      "mcpEnabled",
+      "mcpInfoBtn",
+      "mcpConfigSection",
+      "mcpConfig",
+      "mcpConfigStatus",
+      "mcpFormatBtn",
+      "mcpExampleLink",
+      "submitButton"
+    ],
+    "default_summary": "当前表单：来源 B站；来源调用上限 3；每来源结果 2；报告模式 Summary / 综合报告；模型生成 关闭（仅采集资料）。硬条件：无；排除项：无。",
+    "mobile": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "panelWidth": 350,
+      "panelScroll": 348,
+      "summaryRect": {
+        "x": 33,
+        "y": 70.125,
+        "width": 324,
+        "height": 131.953125,
+        "top": 70.125,
+        "right": 357,
+        "bottom": 202.078125,
+        "left": 33
+      },
+      "modelRect": {
+        "x": 33,
+        "y": 222.078125,
+        "width": 13,
+        "height": 13,
+        "top": 222.078125,
+        "right": 46,
+        "bottom": 235.078125,
+        "left": 33
+      },
+      "summaryStyle": {
+        "fontSize": "16px",
+        "color": "rgb(255, 255, 255)"
+      }
+    }
+  }
+}

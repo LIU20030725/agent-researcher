@@ -1,0 +1,773 @@
+{
+  "checks": [
+    {
+      "name": "default compact accurate visible summary model cost label and no invalid task actions",
+      "status": "pass"
+    },
+    {
+      "name": "actual mouse keyboard presentation toggles zero requests and values unchanged",
+      "status": "pass"
+    },
+    {
+      "name": "all hidden values retained through repeated compact expanded transitions",
+      "status": "pass"
+    },
+    {
+      "name": "source relevant visibility retains mounted hidden query local URL and domain values",
+      "status": "pass"
+    },
+    {
+      "name": "report context Summary Resource Detailed Deep leaves budget and model permission unchanged",
+      "status": "pass"
+    },
+    {
+      "name": "compact safety summary tracks source budget model switch without executing",
+      "status": "pass"
+    },
+    {
+      "name": "hidden invalid numeric budget opens inputs and prevents actual submit POST",
+      "status": "pass"
+    },
+    {
+      "name": "390px safety summary controls readable geometry no enhanced horizontal overflow",
+      "status": "pass"
+    },
+    {
+      "name": "explicit compact submit actual API payload preserves all hidden values one zero-budget task",
+      "status": "pass"
+    },
+    {
+      "name": "actual created task reload retains dates paths queries conditions and presentation toggles",
+      "status": "pass"
+    },
+    {
+      "name": "reload task retained hidden values and history readonly presentation guard",
+      "status": "pass"
+    },
+    {
+      "name": "blocked draft auto expands visible remediation no submit bypass",
+      "status": "pass"
+    },
+    {
+      "name": "invalid draft auto expands visible remediation no submit bypass",
+      "status": "pass"
+    },
+    {
+      "name": "draft history readonly dirty guard remains after compact switching zero write",
+      "status": "pass"
+    },
+    {
+      "name": "real validation error auto exposes enhanced inputs preserves costs and no write",
+      "status": "pass"
+    },
+    {
+      "name": "original IDs and scripts retained no page errors or external requests",
+      "status": "pass"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/site/index.html",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/research",
+      "body": "{\"report_type\":\"research_report\",\"detailed_max_subtopics\":1,\"deep_depth\":2,\"deep_breadth\":1,\"deep_concurrency\":1,\"tone\":\"Objective\",\"query_domains\":[\"example.com\"],\"purpose\":\"测试用途\",\"region\":\"synthetic region\",\"language\":\"zh-CN\",\"date_from\":\"2024-01-01\",\"date_to\":\"2026-01-01\",\"bilibili_backend\":\"raw\",\"web_backend\":\"public\",\"preferences\":[\"中文优先\"],\"source_urls\":[\"https://example.com/synthetic\"],\"query\":\"OFFLINE U02 fixture\",\"hard_conditions\":[\"必须离线\",\"保留条件\"],\"exclusions\":[\"云端服务\"],\"outline\":[\"路线\",\"证据缺口\"],\"local_files\":[\"H:\\\\codex\\\\skill插件安装\\\\research-codex\\\\tests\\\\clarification-050-run-44eddc77\\\\synthetic-local.txt\"],\"sources\":[\"web\",\"arxiv\",\"local\"],\"source_queries\":{\"web\":\"web synthetic query\",\"arxiv\":\"metal anomaly\",\"local\":\"local synthetic query\"},\"max_source_calls\":0,\"max_results\":2,\"generate_report\":false}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/847ebad8c1eb4ca7ae45276090635ccd",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/c0854c1ffa944bcc98f841eec3113758",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/a02e823cd44b48ac8efe062e1a8b3982",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/265097c662a44e1a8f3be89d37dec685",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/265097c662a44e1a8f3be89d37dec685",
+      "body": null
+    }
+  ],
+  "responses": [
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/research",
+      "status": 202
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "status": 200
+    },
+    {
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "status": 200
+    },
+    {
+      "path": "/api/research/3277000e203643dea939042462287525",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/research/847ebad8c1eb4ca7ae45276090635ccd",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/c0854c1ffa944bcc98f841eec3113758",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/a02e823cd44b48ac8efe062e1a8b3982",
+      "status": 200
+    },
+    {
+      "path": "/api/sources",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/265097c662a44e1a8f3be89d37dec685",
+      "status": 200
+    },
+    {
+      "path": "/api/clarifications/265097c662a44e1a8f3be89d37dec685",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "screenshots": [
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-original-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-populated-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-390.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-compact-panel-390.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-expanded-panel-390.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-history-desktop.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-blocked-draft.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-050-invalid-draft.png"
+  ],
+  "observations": {
+    "original_ids": [
+      "task",
+      "autoAgent",
+      "btnShowAuto",
+      "report_type",
+      "tone",
+      "report_source",
+      "maxSearchResults",
+      "queryDomains",
+      "mcpEnabled",
+      "mcpInfoBtn",
+      "mcpConfigSection",
+      "mcpConfig",
+      "mcpConfigStatus",
+      "mcpFormatBtn",
+      "mcpExampleLink",
+      "submitButton"
+    ],
+    "default_summary": "当前表单：来源 B站；来源调用上限 3；每来源结果 2；报告模式 Summary / 综合报告；模型生成 关闭（仅采集资料）。硬条件：无；排除项：无。",
+    "mobile": {
+      "viewport": 390,
+      "pageWidth": 390,
+      "panelWidth": 350,
+      "panelScroll": 348,
+      "summaryRect": {
+        "x": 33,
+        "y": 70.125,
+        "width": 324,
+        "height": 131.953125,
+        "top": 70.125,
+        "right": 357,
+        "bottom": 202.078125,
+        "left": 33
+      },
+      "modelRect": {
+        "x": 33,
+        "y": 222.078125,
+        "width": 13,
+        "height": 13,
+        "top": 222.078125,
+        "right": 46,
+        "bottom": 235.078125,
+        "left": 33
+      },
+      "summaryStyle": {
+        "fontSize": "16px",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    "submitted_payload": {
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [
+        "example.com"
+      ],
+      "purpose": "测试用途",
+      "region": "synthetic region",
+      "language": "zh-CN",
+      "date_from": "2024-01-01",
+      "date_to": "2026-01-01",
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "preferences": [
+        "中文优先"
+      ],
+      "source_urls": [
+        "https://example.com/synthetic"
+      ],
+      "query": "OFFLINE U02 fixture",
+      "hard_conditions": [
+        "必须离线",
+        "保留条件"
+      ],
+      "exclusions": [
+        "云端服务"
+      ],
+      "outline": [
+        "路线",
+        "证据缺口"
+      ],
+      "local_files": [
+        "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-050-run-44eddc77\\synthetic-local.txt"
+      ],
+      "sources": [
+        "web",
+        "arxiv",
+        "local"
+      ],
+      "source_queries": {
+        "web": "web synthetic query",
+        "arxiv": "metal anomaly",
+        "local": "local synthetic query"
+      },
+      "max_source_calls": 0,
+      "max_results": 2,
+      "generate_report": false
+    }
+  }
+}

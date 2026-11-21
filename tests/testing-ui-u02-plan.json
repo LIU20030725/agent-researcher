@@ -1,6 +1,6 @@
 {
-  "state": "prepared_not_executed",
-  "awaiting": "Explicit U02 frozen commit and handoff; coding implementation still changing",
+  "state": "executed_1e6951e_16_mechanical_pass_with_visual_P3_open",
+  "awaiting": "Executed; followup visual navigation overlap review remains open",
   "scope": "Frozen extension plus unchanged pinned original upstream HTML/scripts; real browser, real isolated ASGI/SQLite, worker spy, no live source/model, no primary DB or8765/8766",
   "cases": [
     {
@@ -57,5 +57,6 @@
     "No file reads except test-owned synthetic files; no credentials or real platform/model requests",
     "Record visual judgment and screenshot findings separately from mechanical DOM/request assertions; report any §14 gap as open rather than declaring success from hidden=true"
   ],
-  "limits": "Preparation only. No U02 result inferred from older049 or author tests. Actual host conversation and research quality remain outside UI presentation acceptance."
+  "limits": "Preparation only. No U02 result inferred from older049 or author tests. Actual host conversation and research quality remain outside UI presentation acceptance.",
+  "execution_report": "reports/testing-050.html"
 }
