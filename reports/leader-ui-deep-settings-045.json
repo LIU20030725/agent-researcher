@@ -1,0 +1,92 @@
+{
+  "kind": "actual_original_ui_zero_budget_settings_roundtrip",
+  "task_id": "935e87411fb647899c28b95017bea2c5",
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
+    "ui_build_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "checks": {
+    "deep_saved": true,
+    "fixed_parameters": true,
+    "zero_source_budget": true,
+    "zero_reserved": true,
+    "model_disabled": true,
+    "no_model_run": true,
+    "no_documents": true,
+    "partial_not_research_success": true
+  },
+  "task": {
+    "task_id": "935e87411fb647899c28b95017bea2c5",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-21T18:25:38.868403+00:00",
+    "updated_at": "2026-11-21T18:25:38.883899+00:00",
+    "brief": {
+      "query": "离线模拟：Deep 设置保存与重新打开，零来源预算，关闭模型生成",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "deep",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "local_files": [],
+      "source_urls": [],
+      "sources": [
+        "bilibili"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "source_runs": [
+      {
+        "platform": "bilibili",
+        "status": "quota_exhausted",
+        "result_count": 0,
+        "provider_requests": 0,
+        "error": "Raw search requires separately budgeted prepare and search calls."
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# 离线模拟：Deep 设置保存与重新打开，零来源预算，关闭模型生成\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- bilibili: Raw search requires separately budgeted prepare and search calls.",
+    "gaps": [
+      "bilibili: Raw search requires separately budgeted prepare and search calls."
+    ],
+    "revisions": [],
+    "calls_reserved": 0,
+    "_storage_version": 3,
+    "assessments": [],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    }
+  },
+  "browser_observation": "CUA selected Deep, submitted once, reloaded same task; restored Deep and budget0/model unchecked. Raw AX in conversation only, no screenshot saved."
+}
