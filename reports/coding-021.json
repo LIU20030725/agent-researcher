@@ -1,0 +1,19 @@
+{
+  "checks": 12,
+  "pass": true,
+  "passive_requests": [],
+  "errors": [],
+  "contrast": 13.583769298957414,
+  "colors": {
+    "color": "rgb(232, 238, 245)",
+    "background": "rgb(24, 35, 49)"
+  },
+  "ui_sha256": "5458d01558c19e0b7886dd266bdaf61a6ba26cb850372f22f2ea3ed3ef32fac1",
+  "scope": "isolated upstream HTML with bundled Showdown/DOMPurify and current extension; mocked transport; no model/source calls",
+  "history_ui_checks": 8,
+  "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+  "independent_retest": "pending root same-three-probe reproduction",
+  "backend_restart": false,
+  "clarification_integration": "in progress, excluded from this commit",
+  "limitation": "Synthetic isolated browser checks do not establish a real data exfiltration incident or full-release readiness."
+}

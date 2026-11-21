@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Coding 021 report renderer boundary</title><h1>报告渲染边界与空报告对比度</h1><p>采用明确 HTML 标签/属性白名单；排除 CSS、SVG、MathML、媒体、嵌入、表单、事件与被动资源入口。普通绝对 HTTP(S) 链接保留，移除其他 href；保留标题、表格、代码、列表和引用。</p><p>隔离原版 HTML + 本地 Showdown/DOMPurify + 当前扩展，12 项内容检查通过，三类探针及其他被动 URL 零请求，8 项历史 UI 回归通过。空报告/代码背景 #182331，文字 #e8eef5，对比度 13.58:1。</p><p>无真实模型/来源调用，无用户资料外传；不能据此声称发生泄密。主导同三探针独立复验待完成。未重启主服务，澄清后端改动未纳入本次独立提交。</p><pre>{
+  "checks": 12,
+  "pass": true,
+  "passive_requests": [],
+  "errors": [],
+  "contrast": 13.583769298957414,
+  "colors": {
+    "color": "rgb(232, 238, 245)",
+    "background": "rgb(24, 35, 49)"
+  },
+  "ui_sha256": "5458d01558c19e0b7886dd266bdaf61a6ba26cb850372f22f2ea3ed3ef32fac1",
+  "scope": "isolated upstream HTML with bundled Showdown/DOMPurify and current extension; mocked transport; no model/source calls",
+  "history_ui_checks": 8,
+  "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+  "independent_retest": "pending root same-three-probe reproduction",
+  "backend_restart": false,
+  "clarification_integration": "in progress, excluded from this commit",
+  "limitation": "Synthetic isolated browser checks do not establish a real data exfiltration incident or full-release readiness."
+}</pre>
