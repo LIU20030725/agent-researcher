@@ -1,8 +1,8 @@
 {
-  "state":"prepared_not_executed",
-  "awaiting":"frozen API/MCP/UI/outbox dispatch integration;041 pure primitive results remain separate",
-  "scope":"isolated actual service/SQLite/API, actual MCP dispatcher/metadata and original rendered UI; no main DB/live sources/models",
-  "cases":[
+  "state": "prepared_not_executed",
+  "awaiting": "Leader/coding explicit frozen commit and final handoff; no application tests before freeze",
+  "scope": "isolated actual service/SQLite/API, actual MCP dispatcher/metadata and original rendered UI; no main DB/live sources/models",
+  "cases": [
     "fixed outbox task_id atomically materialized once; two consumers race on independent SQLite connections",
     "durable dispatch claim before enqueue; duplicate start/key/recovery never create or enqueue second task",
     "inject crashes before materialize commit, after commit before claim, after claim before enqueue, after enqueue before result and after outbound attempt; reopen/process restart verifies explicit terminal/unknown state rather than blind replay",
@@ -12,8 +12,47 @@
     "draft create/read/update/resolve/confirm zero source/URL/account-preflight/model/file-content calls; deny probes active around actual service handlers",
     "original UI nonempty uncertain answer defaults needs_followup; unresolved question/assumption cannot start; explicit resolved choice required",
     "clear original execution request can start without ritual reconfirmation; raw request/version/hash provenance retained",
-    "host plan-only constraints and real conversational intent remain separately validated, not inferred from API success or existing prompt"
+    "host plan-only constraints and real conversational intent remain separately validated, not inferred from API success or existing prompt",
+    "GET current/historical draft and task repeated: exact persisted task/draft/outbox/claim rows unchanged, SQLite total_changes zero where observable; no consume/claim/enqueue or network",
+    "Double-click start through actual UI and concurrent API attempts same fixed ID: one task row, at most one durable claim/enqueue; record both responses and resulting UI status rather than inferring execution from202",
+    "Unresolved question and assumption each block start; nonempty uncertain answer remains needs_followup; stale version and stale hash each reject without partial mutation; valid explicit resolution permits the authorized action",
+    "Original pinned UI controls/history/layout retained with actual application scripts; mock only offline endpoints/providers as declared; screenshot and DOM event evidence distinct from isolated renderer044/045",
+    "Audit additional corrupt prepared-record resilience using isolated fixture only: missing immutable version must be explicit quarantine/review or documented startup failure; no unbounded loop or phantom dispatch"
   ],
-  "evidence":"request log, SQLite before/after/reopen, durable outbox/claim rows, task IDs and enqueue spy; original UI DOM/screenshots; module and runtime hashes",
-  "limits":"041 established primitives only. No current pass for changing integration. Model-generated authorization is not user evidence. Commit only explicit owned test/report/status paths after execution review."
+  "evidence": "Frozen commit + before/after hashes; child PID/exit/ownership and recover-entry events; exact task payload byte hashes and related durable rows; API/GET logs; enqueue spy and outbound deny probes; original UI DOM/screenshots. OS-lock cases use separate real processes, not merely two Store objects.",
+  "limits": "041 established primitives only. No current pass for changing integration. Model-generated authorization is not user evidence. Commit only explicit owned test/report/status paths after execution review.",
+  "author_claims_not_independent": "Coding reports 19 backend checks and actual ASGI/UI offline checks; not accepted as independent results",
+  "audit_baseline": {
+    "commit": "b55a278",
+    "report": "reports/architecture-clarification-integration-audit-001.html",
+    "observed": "Second Store.recover changes a live running task to waiting_for_input; first owner later StaleTaskError",
+    "repair_claim": "DB-path-scoped cross-process ServiceOwnership before recovery; awaits independent validation"
+  },
+  "ownership_process_cases": [
+    {
+      "case": "same DB second process rejected before recovery",
+      "method": "Launch actual frozen lifespan in child A on isolated synthetic DB; hold a running task stable with a barrier and no real worker. Capture exact persisted task payload bytes/revision/status, outbox/claim and ledger. Launch child B with same canonical DB path. Observe rejection and instrument actual recover entry to prove B never enters recovery; reread byte-for-byte after B exits, then let A save successfully.",
+      "expected": "B fails ownership before recovery; live task bytes and related rows unchanged; A remains owner and can save without StaleTaskError"
+    },
+    {
+      "case": "path aliases cannot bypass lock",
+      "method": "Use equivalent absolute/relative normalized paths to same synthetic DB for second process, where supported; log resolved paths.",
+      "expected": "Same DB still denied; platform-specific alias coverage explicitly reported"
+    },
+    {
+      "case": "different DB independent",
+      "method": "Hold A ownership on DB A and simultaneously enter actual lifespan in process B on distinct DB B.",
+      "expected": "Both acquire ownership and run independently; no changes across DBs"
+    },
+    {
+      "case": "abnormal owner death releases OS lock",
+      "method": "Kill only recorded child A PID after ownership acknowledgement, without graceful cleanup; child C starts with same DB. Repeat orderly release as control.",
+      "expected": "C reacquires without deleting lock file manually; actual recovery runs once and preserves fixed task identity, marks interrupted execution appropriately, never blindly replays model/source calls"
+    },
+    {
+      "case": "failed startup does not leak ownership",
+      "method": "Inject synthetic failure after ownership but during lifespan recovery; exit child then retry same DB.",
+      "expected": "New process acquires; failure details retained without live external calls"
+    }
+  ]
 }
