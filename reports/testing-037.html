@@ -1,0 +1,420 @@
+<!doctype html><meta charset="utf-8"><h1>真实Detailed独立离线验收</h1><p>复现：.venv/Scripts/python.exe tests/testing_detailed_037.py。所有输出是离线模拟/验收夹具。失败open，完整stage/ledger保留供隔离UI。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 37,
+  &quot;records&quot;: [
+    {
+      &quot;name&quot;: &quot;budget6 no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 0,
+        &quot;stderr_bytes&quot;: 0
+      }
+    },
+    {
+      &quot;name&quot;: &quot;N-1 budget rejects before any model request&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: false,
+        &quot;error&quot;: &quot;budget_insufficient: Detailed one-subtopic requires at least7 calls; default budget unchanged.&quot;,
+        &quot;model_ledger&quot;: [],
+        &quot;execution_status&quot;: &quot;budget_insufficient&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget6 draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;success no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 7,
+        &quot;stderr_bytes&quot;: 831
+      }
+    },
+    {
+      &quot;name&quot;: &quot;original Detailed chain and actual Subtopics parser executed&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;methods&quot;: [
+          &quot;&lt;module&gt;&quot;,
+          &quot;DetailedReport&quot;,
+          &quot;PydanticOutputParser&quot;,
+          &quot;__init__&quot;,
+          &quot;_construct_detailed_report&quot;,
+          &quot;_generate_research_id&quot;,
+          &quot;_generate_subtopic_reports&quot;,
+          &quot;_get_all_subtopics&quot;,
+          &quot;_hashable_context&quot;,
+          &quot;_initial_research&quot;,
+          &quot;_research_subtopic&quot;,
+          &quot;_write_subtopic_report&quot;,
+          &quot;conduct_research&quot;,
+          &quot;get_format_instructions&quot;,
+          &quot;run&quot;
+        ]
+      }
+    },
+    {
+      &quot;name&quot;: &quot;real keyword context string reached original agent&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: [
+        {
+          &quot;function&quot;: &quot;conduct_research&quot;,
+          &quot;event&quot;: &quot;return&quot;,
+          &quot;context_type&quot;: &quot;list&quot;
+        },
+        {
+          &quot;function&quot;: &quot;conduct_research&quot;,
+          &quot;event&quot;: &quot;return&quot;,
+          &quot;context_type&quot;: &quot;list&quot;
+        },
+        {
+          &quot;function&quot;: &quot;conduct_research&quot;,
+          &quot;event&quot;: &quot;return&quot;,
+          &quot;context_type&quot;: &quot;str&quot;
+        },
+        {
+          &quot;function&quot;: &quot;conduct_research&quot;,
+          &quot;event&quot;: &quot;return&quot;,
+          &quot;context_type&quot;: &quot;list&quot;
+        },
+        {
+          &quot;function&quot;: &quot;conduct_research&quot;,
+          &quot;event&quot;: &quot;return&quot;,
+          &quot;context_type&quot;: &quot;list&quot;
+        },
+        {
+          &quot;function&quot;: &quot;conduct_research&quot;,
+          &quot;event&quot;: &quot;return&quot;,
+          &quot;context_type&quot;: &quot;str&quot;
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;one subtopic7 calls shared ledger complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 7,
+        &quot;full&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;stderr_bytes&quot;: 5246
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid invalid subtopics no fake success or retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;full&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;empty no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;stderr_bytes&quot;: 655
+      }
+    },
+    {
+      &quot;name&quot;: &quot;empty invalid subtopics no fake success or retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;full&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;empty draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;extra no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;stderr_bytes&quot;: 655
+      }
+    },
+    {
+      &quot;name&quot;: &quot;extra invalid subtopics no fake success or retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;full&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;extra draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;unknown no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;stderr_bytes&quot;: 655
+      }
+    },
+    {
+      &quot;name&quot;: &quot;unknown invalid subtopics no fake success or retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 2,
+        &quot;full&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;unknown draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;error no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;stderr_bytes&quot;: 831
+      }
+    },
+    {
+      &quot;name&quot;: &quot;error interruption preserves unknown without retry/full promotion&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 5,
+        &quot;draft&quot;: {
+          &quot;schema_version&quot;: 1,
+          &quot;task_id&quot;: &quot;dddddddddddddddddddddddddddddddd&quot;,
+          &quot;revision_id&quot;: 1,
+          &quot;report_type&quot;: &quot;detailed_report&quot;,
+          &quot;max_subtopics&quot;: 1,
+          &quot;source_hash&quot;: &quot;d7221a744d8014a75feb231bafe31a4afcd9eb434c1ec076ed537c409f036062&quot;,
+          &quot;complete_report&quot;: false,
+          &quot;resumable&quot;: false,
+          &quot;completed_stages&quot;: [
+            {
+              &quot;stage_id&quot;: &quot;planning&quot;,
+              &quot;node_id&quot;: &quot;root&quot;,
+              &quot;parent_id&quot;: null
+            },
+            {
+              &quot;stage_id&quot;: &quot;subtopics&quot;,
+              &quot;node_id&quot;: &quot;root&quot;,
+              &quot;parent_id&quot;: null
+            },
+            {
+              &quot;stage_id&quot;: &quot;introduction&quot;,
+              &quot;node_id&quot;: &quot;root&quot;,
+              &quot;parent_id&quot;: null
+            },
+            {
+              &quot;stage_id&quot;: &quot;planning&quot;,
+              &quot;node_id&quot;: &quot;subtopic-1&quot;,
+              &quot;parent_id&quot;: &quot;root&quot;
+            }
+          ],
+          &quot;drafts&quot;: [
+            {
+              &quot;stage&quot;: &quot;introduction&quot;,
+              &quot;text&quot;: &quot;# INTRO_TEST\nSaved evidence introduction.&quot;
+            }
+          ],
+          &quot;stage&quot;: &quot;planning&quot;,
+          &quot;ledger_indices&quot;: [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      &quot;name&quot;: &quot;error draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;bytes no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 0,
+        &quot;stderr_bytes&quot;: 655
+      }
+    },
+    {
+      &quot;name&quot;: &quot;input byte cap stops zero requests&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;bytes draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;kill no source/embedding and no text leaks&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 6,
+        &quot;stderr_bytes&quot;: 831
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill interruption preserves unknown without retry/full promotion&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;calls&quot;: 6,
+        &quot;draft&quot;: {
+          &quot;schema_version&quot;: 1,
+          &quot;task_id&quot;: &quot;dddddddddddddddddddddddddddddddd&quot;,
+          &quot;revision_id&quot;: 1,
+          &quot;report_type&quot;: &quot;detailed_report&quot;,
+          &quot;max_subtopics&quot;: 1,
+          &quot;source_hash&quot;: &quot;d7221a744d8014a75feb231bafe31a4afcd9eb434c1ec076ed537c409f036062&quot;,
+          &quot;complete_report&quot;: false,
+          &quot;resumable&quot;: false,
+          &quot;completed_stages&quot;: [
+            {
+              &quot;stage_id&quot;: &quot;planning&quot;,
+              &quot;node_id&quot;: &quot;root&quot;,
+              &quot;parent_id&quot;: null
+            },
+            {
+              &quot;stage_id&quot;: &quot;subtopics&quot;,
+              &quot;node_id&quot;: &quot;root&quot;,
+              &quot;parent_id&quot;: null
+            },
+            {
+              &quot;stage_id&quot;: &quot;introduction&quot;,
+              &quot;node_id&quot;: &quot;root&quot;,
+              &quot;parent_id&quot;: null
+            },
+            {
+              &quot;stage_id&quot;: &quot;planning&quot;,
+              &quot;node_id&quot;: &quot;subtopic-1&quot;,
+              &quot;parent_id&quot;: &quot;root&quot;
+            },
+            {
+              &quot;stage_id&quot;: &quot;section_headers&quot;,
+              &quot;node_id&quot;: &quot;subtopic-1&quot;,
+              &quot;parent_id&quot;: &quot;root&quot;
+            }
+          ],
+          &quot;drafts&quot;: [
+            {
+              &quot;stage&quot;: &quot;introduction&quot;,
+              &quot;text&quot;: &quot;# INTRO_TEST\nSaved evidence introduction.&quot;
+            }
+          ],
+          &quot;stage&quot;: &quot;section_headers&quot;,
+          &quot;ledger_indices&quot;: [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill draft never trusted as complete report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: null
+    },
+    {
+      &quot;name&quot;: &quot;strict draft schema identity types lengths and corruption rejected&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;variants&quot;: 10
+      }
+    },
+    {
+      &quot;name&quot;: &quot;actual SQLite recovery keeps stage display only and unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;status&quot;: &quot;waiting_for_input&quot;,
+        &quot;model&quot;: &quot;unknown&quot;
+      }
+    }
+  ],
+  &quot;source_stable&quot;: true,
+  &quot;hashes_before&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;133aaf605e2686eb018c8c545b6fe47ea1ffa91bb6d5af04d1d2f5bb772b1921&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;: &quot;673fbbddac8afdf5225f01ceaf6f21e117d25286766cb7611e97521521c568af&quot;
+  },
+  &quot;hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;133aaf605e2686eb018c8c545b6fe47ea1ffa91bb6d5af04d1d2f5bb772b1921&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;: &quot;673fbbddac8afdf5225f01ceaf6f21e117d25286766cb7611e97521521c568af&quot;
+  },
+  &quot;fixture&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\testing-037-interrupted-task.json&quot;,
+  &quot;artifact_directory&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\detailed-037-ccccefff&quot;,
+  &quot;report&quot;: &quot;reports/testing-037.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Actual pinned Detailed methods/parser/keyword flow; only model HTTP mocked; embedding and socket/DNS deny probes&quot;,
+    &quot;Synthetic task query explicitly marked offline acceptance; persisted only isolated SQLite, never primary DB&quot;,
+    &quot;Actual hard-killed worker draft preserved for root viewer; no hand-authored stage output&quot;,
+    &quot;Deep not exercised; Summary/Resource separate regression pending in this run&quot;
+  ]
+}</pre>

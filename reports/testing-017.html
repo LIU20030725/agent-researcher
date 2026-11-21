@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 017</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>条件矩阵与证据校验独立测试</h1><p>复现：.venv/Scripts/python.exe tests/testing_assessment_017.py。实际纯函数模块，合成资料/模型JSON，没有模型或网络。覆盖完整矩阵、缺失/重复、伪造/跨文档引用、quote/offset/read_depth、视频简介、专利摘要、法律结论、模型降级依据、无效/超长JSON、输入不变及unknown回退。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 17,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:23:11.850576+00:00&quot;,
+  &quot;run&quot;: 15,
+  &quot;failures&quot;: 1,
+  &quot;source_hash_before&quot;: &quot;c7fb6f4fa9ce123d28b7448138840ac0b409a76d411c48a42b6153c2c2073490&quot;,
+  &quot;source_hash_after&quot;: &quot;c7fb6f4fa9ce123d28b7448138840ac0b409a76d411c48a42b6153c2c2073490&quot;,
+  &quot;source_stable&quot;: true,
+  &quot;report&quot;: &quot;reports/testing-017.html&quot;,
+  &quot;network_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;pure validation only; worker budget/error fallback integration not tested&quot;,
+    &quot;valid schema/provenance is not verified semantic truth&quot;
+  ]
+}</pre><pre>test_bad_quote_offset_and_depth_rejected (__main__.AssessmentTests.test_bad_quote_offset_and_depth_rejected) ... ok
+test_duplicate_rows_fail_closed (__main__.AssessmentTests.test_duplicate_rows_fail_closed) ... ok
+test_forged_and_cross_document_ids_rejected (__main__.AssessmentTests.test_forged_and_cross_document_ids_rejected) ... ok
+test_forged_page_locator_rejected (__main__.AssessmentTests.test_forged_page_locator_rejected) ... FAIL
+test_full_matrix_valid_but_not_fact_verified (__main__.AssessmentTests.test_full_matrix_valid_but_not_fact_verified) ... ok
+test_input_limits_do_not_silently_drop_conditions (__main__.AssessmentTests.test_input_limits_do_not_silently_drop_conditions) ... ok
+test_input_not_mutated_and_prompt_data_has_two_roles (__main__.AssessmentTests.test_input_not_mutated_and_prompt_data_has_two_roles) ... ok
+test_invalid_and_oversized_json_keeps_full_matrix (__main__.AssessmentTests.test_invalid_and_oversized_json_keeps_full_matrix) ... ok
+test_legal_conclusion_always_unknown (__main__.AssessmentTests.test_legal_conclusion_always_unknown) ... ok
+test_missing_rows_and_conditions_retained_unknown (__main__.AssessmentTests.test_missing_rows_and_conditions_retained_unknown) ... ok
+test_model_cannot_downgrade_required_basis (__main__.AssessmentTests.test_model_cannot_downgrade_required_basis) ... ok
+test_no_model_fallback_complete_unknown (__main__.AssessmentTests.test_no_model_fallback_complete_unknown) ... ok
+test_oversized_reason_rejected (__main__.AssessmentTests.test_oversized_reason_rejected) ... ok
+test_patent_abstract_cannot_support_claims (__main__.AssessmentTests.test_patent_abstract_cannot_support_claims) ... ok
+test_video_metadata_cannot_support_content (__main__.AssessmentTests.test_video_metadata_cannot_support_content) ... ok
+
+======================================================================
+FAIL: test_forged_page_locator_rejected (__main__.AssessmentTests.test_forged_page_locator_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_assessment_017.py&quot;, line 71, in test_forged_page_locator_rejected
+    self.assertEqual(result[&#x27;assessments&#x27;][0][&#x27;conditions&#x27;][0][&#x27;status&#x27;],&#x27;unknown&#x27;,&#x27;Quote matches page 1 segment but locator falsely claims page 99&#x27;)
+AssertionError: &#x27;supported&#x27; != &#x27;unknown&#x27;
+- supported
++ unknown
+ : Quote matches page 1 segment but locator falsely claims page 99
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.008s
+
+FAILED (failures=1)
+</pre><p>页引用伪造测试是防御性输入校验：当前可信materialize会生成正确页码，但若上游证据对象页码被污染，验证器应拒绝。失败不代表模型可直接修改只含evidence_ids的输出中的页码，也不证明当前UI存在该攻击路径；若此断言失败，记录P2防御缺口open。worker预算与失败回退待集成后另验，不能用此纯函数测试替代。</p></html>

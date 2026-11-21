@@ -1,0 +1,230 @@
+{
+  "role": "testing",
+  "iteration": 18,
+  "updated_at": "2026-11-21T16:27:27.619486+00:00",
+  "records": [
+    {
+      "name": "history bounded summaries",
+      "status": "pass",
+      "expected": "100 unique rows newest updated first",
+      "actual": {
+        "code": 200,
+        "count": 100,
+        "fields": [
+          "task_id",
+          "revision_id",
+          "status",
+          "created_at",
+          "updated_at",
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "startup running task recovery",
+      "status": "pass",
+      "expected": "waiting_for_input; success preserved; inflight unknown; no lost reservations",
+      "actual": {
+        "task_id": "b4a9fd2318424c948a1d23d1b7653243",
+        "revision_id": 1,
+        "status": "waiting_for_input",
+        "created_at": "2026-11-21T16:27:21.450859+00:00",
+        "updated_at": "2026-11-21T16:27:23.064360+00:00",
+        "brief": {
+          "query": "interrupted fixture",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "bilibili_backend": "raw",
+          "local_files": [],
+          "source_urls": [],
+          "sources": [
+            "x"
+          ],
+          "max_source_calls": 0,
+          "max_results": 2
+        },
+        "source_runs": [
+          {
+            "platform": "arxiv",
+            "status": "success",
+            "result_count": 1
+          },
+          {
+            "platform": "arxiv",
+            "status": "unknown",
+            "result_count": 0
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "fixture:kept"
+          }
+        ],
+        "evidence": [],
+        "report": "",
+        "gaps": [
+          "Service restarted; unfinished calls have unknown outcome. No automatic retry."
+        ],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 3,
+        "model_run": {
+          "status": "unknown",
+          "reserved_budget": {
+            "max_calls": 2
+          },
+          "ledger": [
+            {
+              "status": "unknown",
+              "input_bytes_reserved": 100,
+              "output_tokens_reserved": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "queued and terminal states",
+      "status": "pass",
+      "expected": "queued waits; cancelled unchanged",
+      "actual": {
+        "queued": "waiting_for_input",
+        "cancelled": "cancelled"
+      }
+    },
+    {
+      "name": "quota survives startup",
+      "status": "pass",
+      "expected": "fixture reservation 2",
+      "actual": {
+        "reservations": [
+          {
+            "bucket": "fixture-provider",
+            "period": "fixture-period",
+            "reserved": 2
+          }
+        ],
+        "note": "Conservative local reservations, not a provider balance assertion."
+      }
+    },
+    {
+      "name": "actual HTTP zero budget task",
+      "status": "pass",
+      "expected": "202 then partial with zero calls",
+      "actual": {
+        "create_code": 202,
+        "status": "partial",
+        "calls": 0
+      }
+    },
+    {
+      "name": "history revision matches detail",
+      "status": "pass",
+      "expected": "same ID status and revision 2",
+      "actual": {
+        "task_id": "c2baf751f2b2414cb3efe9ac34f314e1",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T16:27:24.245859+00:00",
+        "updated_at": "2026-11-21T16:27:24.573359+00:00",
+        "query": "HTTP zero-budget fixture"
+      }
+    },
+    {
+      "name": "resume action availability",
+      "status": "observed_not_execution_tested",
+      "expected": "Empty resume body rejected; explicit supplemental queries and positive additional budget required",
+      "actual": {
+        "http_status": 422
+      }
+    },
+    {
+      "name": "second real process startup is idempotent",
+      "status": "pass",
+      "expected": "same waiting gaps/counts; HTTP revision persisted",
+      "actual": {
+        "waiting_status": "waiting_for_input",
+        "gaps": [
+          "Service restarted; unfinished calls have unknown outcome. No automatic retry."
+        ],
+        "calls": 2,
+        "revision_id": 2,
+        "history_rows": 100
+      }
+    },
+    {
+      "name": "no automatic external retry",
+      "status": "pass",
+      "expected": "zero nonloopback dispatch attempts",
+      "actual": {
+        "blocked_external_attempts": 0
+      }
+    }
+  ],
+  "source_hashes_before": {
+    "research_service\\app.py": "525a639bd56f3bb5eac19a2253497979ef00d556e475b7986b65e96001e7c31e",
+    "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service\\assessment.py": "99b433d56609e845cbe05a057b5c7bcb554a27201df10e996a1b2d743fbc7c8f",
+    "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "research_service\\evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
+    "research_service\\gptr.py": "d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7",
+    "research_service\\gptr_worker.py": "06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b",
+    "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+    "research_service\\mcp_server.py": "2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c",
+    "research_service\\models.py": "ed9979654ce4de39e523d277c9f65eac6e3c4ff31f54ebe87ed2b4d4a1152ba2",
+    "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service\\service.py": "f0ab05a242cd2b1b42b68e668212946fd051405b71686cff48addb43ea2a30f1",
+    "research_service\\storage.py": "8e72c7f562543ace873481a93ee4339afb27317e8887bc0f27916bd43e9a76c6",
+    "research_service\\web.py": "bfe1c35f465058ec5ab0d9704383b9c9a76ff5e6be3fdaf1663b9ba23f9eb74d",
+    "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+  },
+  "source_hashes_after": {
+    "research_service\\app.py": "525a639bd56f3bb5eac19a2253497979ef00d556e475b7986b65e96001e7c31e",
+    "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service\\assessment.py": "99b433d56609e845cbe05a057b5c7bcb554a27201df10e996a1b2d743fbc7c8f",
+    "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "research_service\\evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
+    "research_service\\gptr.py": "d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7",
+    "research_service\\gptr_worker.py": "06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b",
+    "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+    "research_service\\mcp_server.py": "2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c",
+    "research_service\\models.py": "ed9979654ce4de39e523d277c9f65eac6e3c4ff31f54ebe87ed2b4d4a1152ba2",
+    "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service\\service.py": "f0ab05a242cd2b1b42b68e668212946fd051405b71686cff48addb43ea2a30f1",
+    "research_service\\storage.py": "8e72c7f562543ace873481a93ee4339afb27317e8887bc0f27916bd43e9a76c6",
+    "research_service\\web.py": "bfe1c35f465058ec5ab0d9704383b9c9a76ff5e6be3fdaf1663b9ba23f9eb74d",
+    "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+  },
+  "source_stable": true,
+  "server_builds": [
+    "5f694444b11b253617dba23880a5097f73c3193960c3aad92384e7e57e4d8829",
+    "5f694444b11b253617dba23880a5097f73c3193960c3aad92384e7e57e4d8829"
+  ],
+  "report": "reports/testing-018.html",
+  "real_local_service_processes": 2,
+  "real_platform_calls": 0,
+  "real_model_calls": 0,
+  "shared_service_restarted": false,
+  "release_verdict": "not_ready",
+  "limits": [
+    "seeded interrupted database plus actual two service startups; not production power-loss simulation",
+    "Resume route exists (422 for empty body); explicit fresh source continuation execution not tested, unknown prior calls must not automatically replay",
+    "UI browser rendering not tested here",
+    "assessment module still author-owned integration in progress; excluded"
+  ]
+}

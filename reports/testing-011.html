@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 011</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>本地内容哈希与引用回归</h1><p>复现：.venv/Scripts/python.exe tests/testing_evidence_011.py。纯合成资料；实际materialize、ResearchService.revise和临时SQLite。预期不同内容不同哈希、内容更新哈希变化、重复与条件修订保持证据稳定、原sha256不变、页/行定位指向相应片段。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 11,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:07:12.108016+00:00&quot;,
+  &quot;run&quot;: 7,
+  &quot;failures&quot;: 4,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\evidence.py&quot;: &quot;ee3148d9005971c2807a8681a2b88ac3ba5f1674908f4fb73da5491460ef1e04&quot;,
+    &quot;research_service\\service.py&quot;: &quot;203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\evidence.py&quot;: &quot;ee3148d9005971c2807a8681a2b88ac3ba5f1674908f4fb73da5491460ef1e04&quot;,
+    &quot;research_service\\service.py&quot;: &quot;203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;report&quot;: &quot;reports/testing-011.html&quot;,
+  &quot;remote_calls&quot;: 0,
+  &quot;real_user_files_read&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre><pre>test_changed_content_changes_hash (__main__.EvidenceTests.test_changed_content_changes_hash) ... FAIL
+test_different_local_contents_have_distinct_hashes (__main__.EvidenceTests.test_different_local_contents_have_distinct_hashes) ... FAIL
+test_line_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_line_quotes_resolve_to_matching_segment) ... FAIL
+test_page_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_page_quotes_resolve_to_matching_segment) ... FAIL
+test_repeat_materialization_stable (__main__.EvidenceTests.test_repeat_materialization_stable) ... ok
+test_revision_keeps_content_hash_and_source_sha (__main__.EvidenceTests.test_revision_keeps_content_hash_and_source_sha) ... ok
+test_source_sha256_preserved (__main__.EvidenceTests.test_source_sha256_preserved) ... ok
+
+======================================================================
+FAIL: test_changed_content_changes_hash (__main__.EvidenceTests.test_changed_content_changes_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_evidence_011.py&quot;, line 29, in test_changed_content_changes_hash
+    materialize(data);self.assertNotEqual(data[&#x27;documents&#x27;][0][&#x27;content_hash&#x27;],before)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: &#x27;74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b&#x27; == &#x27;74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b&#x27;
+
+======================================================================
+FAIL: test_different_local_contents_have_distinct_hashes (__main__.EvidenceTests.test_different_local_contents_have_distinct_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_evidence_011.py&quot;, line 19, in test_different_local_contents_have_distinct_hashes
+    self.assertEqual(len({d[&#x27;content_hash&#x27;] for d in data[&#x27;documents&#x27;]}),2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_line_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_line_quotes_resolve_to_matching_segment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_evidence_011.py&quot;, line 39, in test_line_quotes_resolve_to_matching_segment
+    self.assertTrue(matches,&#x27;Missing line-range evidence&#x27;)
+AssertionError: [] is not true : Missing line-range evidence
+
+======================================================================
+FAIL: test_page_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_page_quotes_resolve_to_matching_segment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_evidence_011.py&quot;, line 34, in test_page_quotes_resolve_to_matching_segment
+    self.assertTrue(matches,f&#x27;Missing page {page} evidence&#x27;)
+AssertionError: [] is not true : Missing page 1 evidence
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.034s
+
+FAILED (failures=4)
+</pre><p>失败项P1 open；此轮不是UI点击定位或模型语义证据验证。样本与实际物化结果见testing-011-evidence.json。没有真实用户文件读取或应用源码修改。</p></html>

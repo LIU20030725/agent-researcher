@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 013</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>Launcher身份及旧服务保护</h1><p>复现：.venv/Scripts/python.exe tests/testing_launcher_013.py。实际healthy/ensure_service，模拟HTTP与Popen，临时启动锁/日志；没有真实进程启动、网络或杀进程。预期匹配build与upstream才复用；旧服务有活动任务时明确拒绝，不能自动终止；未知端口占用不能当服务不存在。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 13,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:14:14.517684+00:00&quot;,
+  &quot;run&quot;: 7,
+  &quot;failures&quot;: 1,
+  &quot;source_hash_before&quot;: &quot;9c543277873482518cf45741adcdfce893a9dc66d9a67a2f55d02543cce38b9d&quot;,
+  &quot;source_hash_after&quot;: &quot;9c543277873482518cf45741adcdfce893a9dc66d9a67a2f55d02543cce38b9d&quot;,
+  &quot;source_stable&quot;: true,
+  &quot;report&quot;: &quot;reports/testing-013.html&quot;,
+  &quot;network_calls&quot;: 0,
+  &quot;processes_started&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre><pre>test_absent_service_single_hidden_spawn_then_ready (__main__.LauncherTests.test_absent_service_single_hidden_spawn_then_ready) ... ok
+test_healthy_existing_service_no_spawn (__main__.LauncherTests.test_healthy_existing_service_no_spawn) ... ok
+test_matching_identity_accepted (__main__.LauncherTests.test_matching_identity_accepted) ... ok
+test_stale_active_service_refused_no_spawn_or_kill (__main__.LauncherTests.test_stale_active_service_refused_no_spawn_or_kill) ... ok
+test_stale_and_missing_build_rejected (__main__.LauncherTests.test_stale_and_missing_build_rejected) ... ok
+test_unknown_http_service_404_no_spawn (__main__.LauncherTests.test_unknown_http_service_404_no_spawn) ... FAIL
+test_wrong_upstream_rejected (__main__.LauncherTests.test_wrong_upstream_rejected) ... ok
+
+======================================================================
+FAIL: test_unknown_http_service_404_no_spawn (__main__.LauncherTests.test_unknown_http_service_404_no_spawn)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_launcher_013.py&quot;, line 35, in test_unknown_http_service_404_no_spawn
+    spawn.assert_not_called();process.kill.assert_not_called()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py&quot;, line 910, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected &#x27;Popen&#x27; to not have been called. Called 1 times.
+Calls: [call([&#x27;H:\\codex\\skill插件安装\\research-codex\\.venv\\Scripts\\python.exe&#x27;, &#x27;-m&#x27;, &#x27;uvicorn&#x27;, &#x27;research_service.app:app&#x27;, &#x27;--host&#x27;, &#x27;127.0.0.1&#x27;, &#x27;--port&#x27;, &#x27;8765&#x27;], cwd=WindowsPath(&#x27;H:/系统缓存/tmpaufowecf&#x27;), stdout=&lt;_io.BufferedWriter name=&#x27;H:\\系统缓存\\tmpaufowecf\\state\\service.log&#x27;&gt;, stderr=&lt;_io.BufferedWriter name=&#x27;H:\\系统缓存\\tmpaufowecf\\state\\service.log&#x27;&gt;, stdin=-3, creationflags=134217728)].
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.124s
+
+FAILED (failures=1)
+</pre><p>若404用例失败，含义是已有HTTP服务但/health缺失时会尝试额外启动进程，属于P2 open，不等于误杀旧任务。仍需真实插件安装升级及跨工作目录启动验证。B站新原字段模块未调用。</p></html>

@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><h1>MCP P1修复独立复验</h1><p>复现：.venv/Scripts/python.exe tests/testing_mcp_029.py。复用028全部原断言，新增真实MCP dispatcher类型/参数检查和45个直接HTTP非法segment。期望非法MCP task_id零HTTP，合法读取与导出不回归。失败open；通过仅限源码快照。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 29,
+  &quot;run&quot;: 8,
+  &quot;failures&quot;: 0,
+  &quot;source_stable&quot;: true,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\mcp_server.py&quot;: &quot;da23e43ca6518534da958ebbfc1df219130b677de7e2786fdcc296e9dd7f2020&quot;,
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\models.py&quot;: &quot;799e4ec5ff0badbd1985f7b7c430470dc8976a674a21484c418add3e75b7ded4&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\mcp_server.py&quot;: &quot;da23e43ca6518534da958ebbfc1df219130b677de7e2786fdcc296e9dd7f2020&quot;,
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\models.py&quot;: &quot;799e4ec5ff0badbd1985f7b7c430470dc8976a674a21484c418add3e75b7ded4&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;
+  },
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;observations&quot;: {
+    &quot;dispatcher_rejections&quot;: [
+      &quot;ToolError&quot;,
+      &quot;ToolError&quot;,
+      &quot;ToolError&quot;
+    ],
+    &quot;dispatcher_valid_get&quot;: &quot;[TextContent(type=&#x27;text&#x27;, text=&#x27;{\\n  \&quot;task_id\&quot;: \&quot;4b1b53f609f54cf785cadb3bc35e19d0\&quot;,\\n  \&quot;revision_id\&quot;: 3,\\n  \&quot;status\&quot;: \&quot;partial\&quot;,\\n  \&quot;created_at\&quot;: \&quot;2026-11-21T16:54:33.678444+00:00\&quot;,\\n  \&quot;updated_at\&quot;: \&quot;2026-11-21T16:54:33.681445+00:00\&quot;,\\n  \&quot;brief\&quot;: {\\n    \&quot;query\&quot;: \&quot;export fixture\&quot;,\\n    \&quot;purpose\&quot;: \&quot;\&quot;,\\n    \&quot;preferences\&quot;: [],\\n    \&quot;region\&quot;: \&quot;\&quot;,\\n    \&quot;language\&quot;: \&quot;\&quot;,\\n    \&quot;date_from\&quot;: null,\\n    \&quot;date_to\&quot;: null,\\n    \&quot;hard_conditions\&quot;: [],\\n    \&quot;exclusions\&quot;: [],\\n    \&quot;outline\&quot;: [],\\n    \&quot;source_queries\&quot;: {},\\n    \&quot;generate_report\&quot;: false,\\n    \&quot;bilibili_backend\&quot;: \&quot;raw\&quot;,\\n    \&quot;web_backend\&quot;: \&quot;public\&quot;,\\n    \&quot;local_files\&quot;: [],\\n    \&quot;source_urls\&quot;: [],\\n    \&quot;sources\&quot;: [\\n      \&quot;web\&quot;\\n    ],\\n    \&quot;max_source_calls\&quot;: 2,\\n    \&quot;max_results\&quot;: 2\\n  },\\n  \&quot;source_runs\&quot;: [\\n    {\\n      \&quot;platform\&quot;: \&quot;web\&quot;,\\n      \&quot;status\&quot;: \&quot;unknown\&quot;,\\n      \&quot;provider_requests\&quot;: 1\\n    }\\n  ],\\n  \&quot;documents\&quot;: [\\n    {\\n      \&quot;document_id\&quot;: \&quot;web:fixture\&quot;,\\n      \&quot;platform\&quot;: \&quot;web\&quot;,\\n      \&quot;original_id\&quot;: \&quot;https://example.inva&quot;,
+    &quot;unvalidated_task_ids&quot;: [],
+    &quot;http_constraints&quot;: {
+      &quot;invalid_cases&quot;: 45,
+      &quot;all_422&quot;: true,
+      &quot;valid_200&quot;: true,
+      &quot;missing_valid_404&quot;: true,
+      &quot;encoded_slash_export&quot;: &quot;200 expected router normalization; MCP rejects encoded slash before HTTP&quot;
+    },
+    &quot;export&quot;: &quot;Exact saved revision3 task including evidence, original source fields, prior revision and unknown ledgers; Markdown exactly report only, not full audit export&quot;,
+    &quot;source_status_keys&quot;: [
+      &quot;bilibili&quot;,
+      &quot;arxiv&quot;,
+      &quot;youtube&quot;,
+      &quot;patents&quot;,
+      &quot;local&quot;,
+      &quot;web&quot;,
+      &quot;x&quot;
+    ],
+    &quot;read_route_injection&quot;: {
+      &quot;request_paths&quot;: [],
+      &quot;returned_report_instead_of_task&quot;: false
+    }
+  },
+  &quot;report&quot;: &quot;reports/testing-029.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Actual MCP call_tool dispatcher and registered functions, actual ASGI routes; HTTP bridge logs captured and socket/DNS denied&quot;,
+    &quot;No installed cache stdio attestation in this round; source snapshot tested independently&quot;,
+    &quot;HTTP URL encoded slash normalizes to export route; TaskId validates the resulting segment, MCP rejects original injected ID&quot;,
+    &quot;028 original failure report retained; no live source/model&quot;
+  ]
+}</pre><pre>test_actual_mcp_dispatcher_validation_and_valid_get (__main__.FixedTests.test_actual_mcp_dispatcher_validation_and_valid_get) ... ok
+test_all_task_entrypoints_reject_path_query_fragment (__main__.FixedTests.test_all_task_entrypoints_reject_path_query_fragment) ... ok
+test_direct_http_task_constraints (__main__.FixedTests.test_direct_http_task_constraints) ... ok
+test_invalid_export_format_zero_dispatch (__main__.FixedTests.test_invalid_export_format_zero_dispatch) ... ok
+test_invalid_types_and_lengths_zero_http (__main__.FixedTests.test_invalid_types_and_lengths_zero_http) ... ok
+test_mcp_exports_exact_rich_saved_task_and_report (__main__.FixedTests.test_mcp_exports_exact_rich_saved_task_and_report) ... ok
+test_source_status_no_configured_key_disclosure (__main__.FixedTests.test_source_status_no_configured_key_disclosure) ... ok
+test_task_id_cannot_change_read_route (__main__.FixedTests.test_task_id_cannot_change_read_route) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.912s
+
+OK
+</pre>

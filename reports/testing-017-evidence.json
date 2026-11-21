@@ -1,0 +1,21 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 17,
+    "updated_at": "2026-11-21T16:23:11.850576+00:00",
+    "run": 15,
+    "failures": 1,
+    "source_hash_before": "c7fb6f4fa9ce123d28b7448138840ac0b409a76d411c48a42b6153c2c2073490",
+    "source_hash_after": "c7fb6f4fa9ce123d28b7448138840ac0b409a76d411c48a42b6153c2c2073490",
+    "source_stable": true,
+    "report": "reports/testing-017.html",
+    "network_calls": 0,
+    "model_calls": 0,
+    "release_verdict": "not_ready",
+    "limits": [
+      "pure validation only; worker budget/error fallback integration not tested",
+      "valid schema/provenance is not verified semantic truth"
+    ]
+  },
+  "unittest": "test_bad_quote_offset_and_depth_rejected (__main__.AssessmentTests.test_bad_quote_offset_and_depth_rejected) ... ok\ntest_duplicate_rows_fail_closed (__main__.AssessmentTests.test_duplicate_rows_fail_closed) ... ok\ntest_forged_and_cross_document_ids_rejected (__main__.AssessmentTests.test_forged_and_cross_document_ids_rejected) ... ok\ntest_forged_page_locator_rejected (__main__.AssessmentTests.test_forged_page_locator_rejected) ... FAIL\ntest_full_matrix_valid_but_not_fact_verified (__main__.AssessmentTests.test_full_matrix_valid_but_not_fact_verified) ... ok\ntest_input_limits_do_not_silently_drop_conditions (__main__.AssessmentTests.test_input_limits_do_not_silently_drop_conditions) ... ok\ntest_input_not_mutated_and_prompt_data_has_two_roles (__main__.AssessmentTests.test_input_not_mutated_and_prompt_data_has_two_roles) ... ok\ntest_invalid_and_oversized_json_keeps_full_matrix (__main__.AssessmentTests.test_invalid_and_oversized_json_keeps_full_matrix) ... ok\ntest_legal_conclusion_always_unknown (__main__.AssessmentTests.test_legal_conclusion_always_unknown) ... ok\ntest_missing_rows_and_conditions_retained_unknown (__main__.AssessmentTests.test_missing_rows_and_conditions_retained_unknown) ... ok\ntest_model_cannot_downgrade_required_basis (__main__.AssessmentTests.test_model_cannot_downgrade_required_basis) ... ok\ntest_no_model_fallback_complete_unknown (__main__.AssessmentTests.test_no_model_fallback_complete_unknown) ... ok\ntest_oversized_reason_rejected (__main__.AssessmentTests.test_oversized_reason_rejected) ... ok\ntest_patent_abstract_cannot_support_claims (__main__.AssessmentTests.test_patent_abstract_cannot_support_claims) ... ok\ntest_video_metadata_cannot_support_content (__main__.AssessmentTests.test_video_metadata_cannot_support_content) ... ok\n\n======================================================================\nFAIL: test_forged_page_locator_rejected (__main__.AssessmentTests.test_forged_page_locator_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_assessment_017.py\", line 71, in test_forged_page_locator_rejected\n    self.assertEqual(result['assessments'][0]['conditions'][0]['status'],'unknown','Quote matches page 1 segment but locator falsely claims page 99')\nAssertionError: 'supported' != 'unknown'\n- supported\n+ unknown\n : Quote matches page 1 segment but locator falsely claims page 99\n\n----------------------------------------------------------------------\nRan 15 tests in 0.008s\n\nFAILED (failures=1)\n"
+}

@@ -1,0 +1,63 @@
+Failed to import MCPRetriever: No module named 'langchain_mcp_adapters'
+INFO:     [01:59:48] 🌐 Browsing the web to learn more about the task: 离线模拟/验收夹具 fixture research Detailed
+Requirements: {"query": "离线模拟/验收夹具 fixture research Detailed", "purpose": "", "preferences": [], "region": "", "language": "", "date_from": null, "date_to": null, "hard_conditions": ["must have evidence"], "exclusions": [], "outline": [], "report_type": "detailed_report", "detailed_max_subtopics": 1, "tone": "Objective", "query_domains": [], "max_results": 2}...
+INFO:     [01:59:48] 🤔 Planning the research strategy and subtasks...
+Exception in parsing subtopics: Invalid json output: PRIVATE_MODEL_RESPONSE_SENTINEL not json
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE 
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\output_parsers\json.py", line 92, in parse_result
+    return parse_json_markdown(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\utils\json.py", line 177, in parse_json_markdown
+    return _parse_json(json_str, parser=parser)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\utils\json.py", line 205, in _parse_json
+    return parser(json_str)
+           ^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\utils\json.py", line 150, in parse_partial_json
+    return json.loads(s, strict=strict)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\__init__.py", line 359, in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\upstream\gpt_researcher\utils\llm.py", line 216, in construct_subtopics
+    output = await chain.ainvoke({
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3515, in ainvoke
+    input_ = await coro_with_context(part(), context, create_task=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\output_parsers\base.py", line 242, in ainvoke
+    return await self._acall_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 2407, in _acall_with_config
+    output: Output = await coro_with_context(coro, context)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\output_parsers\base.py", line 307, in aparse_result
+    return await run_in_executor(None, self.parse_result, result, partial=partial)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 707, in run_in_executor
+    return await asyncio.get_running_loop().run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 698, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\output_parsers\pydantic.py", line 78, in parse_result
+    json_object = super().parse_result(result, partial=partial)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill插件安装\research-codex\.venv\Lib\site-packages\langchain_core\output_parsers\json.py", line 95, in parse_result
+    raise OutputParserException(msg, llm_output=text) from e
+langchain_core.exceptions.OutputParserException: Invalid json output: PRIVATE_MODEL_RESPONSE_SENTINEL not json
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE 

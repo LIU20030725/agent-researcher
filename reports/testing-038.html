@@ -1,0 +1,506 @@
+<!doctype html><meta charset="utf-8"><h1>030设计执行：真实原生prompt与Tone</h1><p>复现：.venv/Scripts/python.exe tests/testing_prompt_038.py。预期真实最终模型请求完整保留原生模板，需求/语气/证据约束同时存在，预算不增，仅评估报告不变。失败open；所有捕获仅合成数据。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 38,
+  &quot;records&quot;: [
+    {
+      &quot;name&quot;: &quot;research_reportObjective final report dispatched&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;all_calls&quot;: 3,
+        &quot;report_calls&quot;: 1,
+        &quot;ok&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;research_reportObjective original native template preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;function&quot;: &quot;generate_report_prompt&quot;,
+        &quot;file&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\upstream\\gpt_researcher\\prompts.py&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;research_reportObjective requirements tone evidence and both sources in FINAL request&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;missing&quot;: []
+      }
+    },
+    {
+      &quot;name&quot;: &quot;research_reportObjective per-source1 does not truncate global2&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;runs&quot;: [
+          {
+            &quot;query&quot;: &quot;QUERY_SENTINEL fixture research\nMandatory conditions: [\&quot;CONDITION_SENTINEL\&quot;]\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: [\&quot;OUTLINE_SENTINEL\&quot;]}&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          },
+          {
+            &quot;query&quot;: &quot;fixture research&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          },
+          {
+            &quot;query&quot;: &quot;QUERY_SENTINEL fixture research\nMandatory conditions: [\&quot;CONDITION_SENTINEL\&quot;]\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: [\&quot;OUTLINE_SENTINEL\&quot;]}&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          }
+        ],
+        &quot;eligible_document_ids&quot;: [
+          &quot;patent:one&quot;,
+          &quot;web:one&quot;
+        ],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;full_text_verified&quot;: false,
+        &quot;global_candidate_limit&quot;: 2,
+        &quot;per_source_collection_limit&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;research_reportObjective budget unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatches&quot;: 3,
+        &quot;budget&quot;: 4,
+        &quot;assessment_status&quot;: &quot;completed&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportAnalytical final report dispatched&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;all_calls&quot;: 3,
+        &quot;report_calls&quot;: 1,
+        &quot;ok&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportAnalytical original native template preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;function&quot;: &quot;generate_resource_report_prompt&quot;,
+        &quot;file&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\upstream\\gpt_researcher\\prompts.py&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportAnalytical requirements tone evidence and both sources in FINAL request&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;missing&quot;: []
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportAnalytical per-source1 does not truncate global2&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;runs&quot;: [
+          {
+            &quot;query&quot;: &quot;QUERY_SENTINEL fixture research\nMandatory conditions: [\&quot;CONDITION_SENTINEL\&quot;]\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: [\&quot;OUTLINE_SENTINEL\&quot;]}&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          },
+          {
+            &quot;query&quot;: &quot;fixture research&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          },
+          {
+            &quot;query&quot;: &quot;QUERY_SENTINEL fixture research\nMandatory conditions: [\&quot;CONDITION_SENTINEL\&quot;]\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: [\&quot;OUTLINE_SENTINEL\&quot;]}&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          }
+        ],
+        &quot;eligible_document_ids&quot;: [
+          &quot;patent:one&quot;,
+          &quot;web:one&quot;
+        ],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;full_text_verified&quot;: false,
+        &quot;global_candidate_limit&quot;: 2,
+        &quot;per_source_collection_limit&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportAnalytical budget unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatches&quot;: 3,
+        &quot;budget&quot;: 4,
+        &quot;assessment_status&quot;: &quot;completed&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportFormal final report dispatched&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;all_calls&quot;: 2,
+        &quot;report_calls&quot;: 1,
+        &quot;ok&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportFormal original native template preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;function&quot;: &quot;generate_resource_report_prompt&quot;,
+        &quot;file&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\upstream\\gpt_researcher\\prompts.py&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportFormal requirements tone evidence and both sources in FINAL request&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;missing&quot;: []
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportFormal per-source1 does not truncate global2&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;runs&quot;: [
+          {
+            &quot;query&quot;: &quot;QUERY_SENTINEL fixture research\nMandatory conditions: [\&quot;CONDITION_SENTINEL\&quot;]\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: [\&quot;OUTLINE_SENTINEL\&quot;]}&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          },
+          {
+            &quot;query&quot;: &quot;fixture research&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          },
+          {
+            &quot;query&quot;: &quot;QUERY_SENTINEL fixture research\nMandatory conditions: [\&quot;CONDITION_SENTINEL\&quot;]\nExclusions: []\nRequirement card: {\&quot;purpose\&quot;: null, \&quot;preferences\&quot;: null, \&quot;region\&quot;: null, \&quot;language\&quot;: null, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;outline\&quot;: [\&quot;OUTLINE_SENTINEL\&quot;]}&quot;,
+            &quot;selected_ids&quot;: [
+              &quot;web:one&quot;,
+              &quot;patent:one&quot;
+            ],
+            &quot;omitted_ids&quot;: [],
+            &quot;strategy&quot;: &quot;query_terms_then_platform_coverage&quot;,
+            &quot;candidate_limit&quot;: 2,
+            &quot;ranking_excerpt_chars&quot;: 64000,
+            &quot;full_text_verified&quot;: false,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null
+          }
+        ],
+        &quot;eligible_document_ids&quot;: [
+          &quot;patent:one&quot;,
+          &quot;web:one&quot;
+        ],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;full_text_verified&quot;: false,
+        &quot;global_candidate_limit&quot;: 2,
+        &quot;per_source_collection_limit&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resource_reportFormal budget unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatches&quot;: 2,
+        &quot;budget&quot;: 2,
+        &quot;assessment_status&quot;: &quot;skipped_budget&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;assessment-only preserves report and uses one assessment dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;report&quot;: &quot;# Saved report\r\n中文 exact bytes\n&quot;,
+        &quot;model_ledger&quot;: [
+          {
+            &quot;index&quot;: 0,
+            &quot;stage_id&quot;: &quot;standard&quot;,
+            &quot;node_id&quot;: &quot;root&quot;,
+            &quot;parent_id&quot;: null,
+            &quot;status&quot;: &quot;success&quot;,
+            &quot;input_bytes_reserved&quot;: 4213,
+            &quot;output_tokens_reserved&quot;: 512,
+            &quot;usage&quot;: {
+              &quot;prompt_tokens&quot;: 10,
+              &quot;completion_tokens&quot;: 5,
+              &quot;total_tokens&quot;: 15
+            }
+          }
+        ],
+        &quot;engine&quot;: &quot;saved_report&quot;,
+        &quot;assessment_run&quot;: {
+          &quot;status&quot;: &quot;completed&quot;,
+          &quot;result&quot;: {
+            &quot;schema_version&quot;: 1,
+            &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+            &quot;fact_verified&quot;: false,
+            &quot;validation_status&quot;: &quot;valid&quot;,
+            &quot;coverage_complete&quot;: true,
+            &quot;issues&quot;: [],
+            &quot;assessments&quot;: [
+              {
+                &quot;document_id&quot;: &quot;patent:one&quot;,
+                &quot;conditions&quot;: [
+                  {
+                    &quot;condition_id&quot;: &quot;c000&quot;,
+                    &quot;condition&quot;: &quot;local deployment&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  },
+                  {
+                    &quot;condition_id&quot;: &quot;c001&quot;,
+                    &quot;condition&quot;: &quot;licensing&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  }
+                ]
+              },
+              {
+                &quot;document_id&quot;: &quot;local:one&quot;,
+                &quot;conditions&quot;: [
+                  {
+                    &quot;condition_id&quot;: &quot;c000&quot;,
+                    &quot;condition&quot;: &quot;local deployment&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  },
+                  {
+                    &quot;condition_id&quot;: &quot;c001&quot;,
+                    &quot;condition&quot;: &quot;licensing&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  }
+                ]
+              }
+            ],
+            &quot;accepted_cells&quot;: 4,
+            &quot;expected_cells&quot;: 4
+          },
+          &quot;calls_used&quot;: 1,
+          &quot;fact_verified&quot;: false,
+          &quot;source_selection&quot;: {
+            &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+            &quot;eligible_document_ids&quot;: [
+              &quot;patent:one&quot;,
+              &quot;local:one&quot;
+            ],
+            &quot;excluded&quot;: [],
+            &quot;excluded_document_ids&quot;: [],
+            &quot;exclusion_is_not_retriever_omission&quot;: true,
+            &quot;historical_report_relationship&quot;: {
+              &quot;report_unchanged&quot;: true,
+              &quot;report_source_revision&quot;: 1,
+              &quot;current_excluded_document_ids&quot;: [],
+              &quot;citation_relationship&quot;: &quot;Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten.&quot;
+            }
+          },
+          &quot;ledger_indices&quot;: [
+            0
+          ],
+          &quot;report_checkpoint&quot;: &quot;saved&quot;,
+          &quot;source_revision&quot;: 1,
+          &quot;mode&quot;: &quot;assessment_only&quot;,
+          &quot;historical_report_relationship&quot;: {
+            &quot;report_unchanged&quot;: true,
+            &quot;report_source_revision&quot;: 1,
+            &quot;current_excluded_document_ids&quot;: [],
+            &quot;citation_relationship&quot;: &quot;Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten.&quot;
+          }
+        },
+        &quot;source_selection&quot;: {
+          &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+          &quot;eligible_document_ids&quot;: [
+            &quot;patent:one&quot;,
+            &quot;local:one&quot;
+          ],
+          &quot;excluded&quot;: [],
+          &quot;excluded_document_ids&quot;: [],
+          &quot;exclusion_is_not_retriever_omission&quot;: true,
+          &quot;historical_report_relationship&quot;: {
+            &quot;report_unchanged&quot;: true,
+            &quot;report_source_revision&quot;: 1,
+            &quot;current_excluded_document_ids&quot;: [],
+            &quot;citation_relationship&quot;: &quot;Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten.&quot;
+          }
+        }
+      }
+    },
+    {
+      &quot;name&quot;: &quot;assessment-only records source revision and preserves old unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: [
+        {
+          &quot;assessment&quot;: true,
+          &quot;claim_present&quot;: true,
+          &quot;private_path_present&quot;: false,
+          &quot;secret_present&quot;: false,
+          &quot;raw_present&quot;: false,
+          &quot;durable_unknown_before_dispatch&quot;: true,
+          &quot;input_bytes&quot;: 4213
+        }
+      ]
+    }
+  ],
+  &quot;source_stable&quot;: true,
+  &quot;hashes_before&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;133aaf605e2686eb018c8c545b6fe47ea1ffa91bb6d5af04d1d2f5bb772b1921&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;upstream\\gpt_researcher\\prompts.py&quot;: &quot;d1dae4d4e6eba8930ef7be07d56101e745fe4aadc7faaf2be3ef645c959d492b&quot;,
+    &quot;upstream\\gpt_researcher\\actions\\report_generation.py&quot;: &quot;7dde8e861f26d49ed14d79f8845678eedb5d6563ee12db5b922a4e1ef74c7c59&quot;
+  },
+  &quot;hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;133aaf605e2686eb018c8c545b6fe47ea1ffa91bb6d5af04d1d2f5bb772b1921&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;upstream\\gpt_researcher\\prompts.py&quot;: &quot;d1dae4d4e6eba8930ef7be07d56101e745fe4aadc7faaf2be3ef645c959d492b&quot;,
+    &quot;upstream\\gpt_researcher\\actions\\report_generation.py&quot;: &quot;7dde8e861f26d49ed14d79f8845678eedb5d6563ee12db5b922a4e1ef74c7c59&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-038.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Actual GPTR subprocess and final mocked model HTTP; native prompt functions observed via profiler, never replaced&quot;,
+    &quot;Both sources present in final request proves visibility only, not semantic correctness&quot;,
+    &quot;No UI end-to-end in this round; application modules and runtime prompt paths captured&quot;,
+    &quot;Child socket/DNS hard deny inherited; no real model or source&quot;
+  ]
+}</pre>

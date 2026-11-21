@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 006</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>第六轮：共享限流修复后复测</h1><p>复现：.venv/Scripts/python.exe tests/testing_arxiv_006.py。真实应用模块与async调度、模拟HTTP；远端0请求。每个独立测试重置模块gate以匹配新服务启动，单项中的任务共享真实gate。使用真实3秒间隔验证，不向真实服务施压。</p><p>第五轮报告保留修复前4个失败及2次串行真实查询。此轮增加排队取消/额度、显式英文来源查询保留原需求、无效规划零调用。预期并发=1、间隔至少3秒；排队取消不派发、不扣调用；预期/实际见断言与观测。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 6,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:53:26.690882+00:00&quot;,
+  &quot;run&quot;: 16,
+  &quot;failures&quot;: 2,
+  &quot;observations&quot;: {
+    &quot;queued_cancel&quot;: {
+      &quot;requests&quot;: [
+        &quot;all:\&quot;first\&quot;&quot;
+      ],
+      &quot;cancelled_status&quot;: &quot;cancelled&quot;,
+      &quot;calls_reserved&quot;: 0
+    },
+    &quot;invalid_id_result&quot;: [
+      {
+        &quot;document_id&quot;: &quot;arxiv:not-a-paper?x=1&quot;,
+        &quot;platform&quot;: &quot;arxiv&quot;,
+        &quot;original_id&quot;: &quot;not-a-paper?x=1&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/not-a-paper?x=1&quot;,
+        &quot;title&quot;: &quot;Test&quot;,
+        &quot;author&quot;: [],
+        &quot;published_at&quot;: &quot;2024-06-24T04:17:03Z&quot;,
+        &quot;fetched_at&quot;: &quot;2026-11-21T15:53:23.535882+00:00&quot;,
+        &quot;updated_at&quot;: null,
+        &quot;description&quot;: &quot;Abstract only&quot;,
+        &quot;read_depth&quot;: &quot;abstract&quot;,
+        &quot;backend_version&quot;: &quot;arxiv-atom-v1&quot;,
+        &quot;raw&quot;: &quot;&lt;ns0:entry xmlns:ns0=\&quot;http://www.w3.org/2005/Atom\&quot;&gt;&lt;ns0:id&gt;https://arxiv.org/abs/not-a-paper?x=1&lt;/ns0:id&gt;&lt;ns0:title&gt;Test&lt;/ns0:title&gt;&lt;ns0:summary&gt;Abstract only&lt;/ns0:summary&gt;&lt;ns0:published&gt;2024-06-24T04:17:03Z&lt;/ns0:published&gt;&lt;/ns0:entry&gt;&quot;,
+        &quot;query&quot;: &quot;anomaly detection&quot;
+      }
+    ],
+    &quot;cross_task_limit&quot;: {
+      &quot;peak_connections&quot;: 1,
+      &quot;start_gap_seconds&quot;: 3.0,
+      &quot;task_count&quot;: 2,
+      &quot;each_task_budget&quot;: 1
+    }
+  },
+  &quot;remote_calls&quot;: 0,
+  &quot;source_hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;c3cccc1db282b8c357204905c697718a6171df336c6485052a8007af74d9c92d&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;9062937dd84bc6082fba61a5946e7482c1fddb698af542df54801df124177a6b&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;e211301ebed1e4f7e3d703022e1d553fb7d2d3d74ec9c95c0704f1076c6a0bfe&quot;,
+    &quot;research_service\\models.py&quot;: &quot;e5fb902c5a8dcec550c4e45652d17599091d61eb41fc91219da7cefe58a68c43&quot;,
+    &quot;research_service\\service.py&quot;: &quot;e6179fb99026e7491f37b414c9c85ef91a2b312032779394b977fe0156e1e270&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;61fbe9b3b0a555e7d994538cffbc8e704896b4d7d1166989bfe78cadaef16ac6&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-006.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;shared gate validated inside one Python service process, not across independent processes/machines&quot;,
+    &quot;new source_queries support does not itself implement automatic English query planning&quot;,
+    &quot;no new live or HTTP arXiv end-to-end call&quot;
+  ]
+}</pre><pre>test_429_is_rate_limited_no_retry (__main__.SharedGateTests.test_429_is_rate_limited_no_retry) ... ok
+test_bad_query_consumes_no_budget (__main__.SharedGateTests.test_bad_query_consumes_no_budget) ... ok
+test_cancel_queued_task_never_dispatches_or_consumes_call (__main__.SharedGateTests.test_cancel_queued_task_never_dispatches_or_consumes_call) ... ok
+test_cancel_stops_http_and_next_source (__main__.SharedGateTests.test_cancel_stops_http_and_next_source) ... ok
+test_empty_feed_success (__main__.SharedGateTests.test_empty_feed_success) ... ok
+test_error_atom_200_not_empty (__main__.SharedGateTests.test_error_atom_200_not_empty) ... ok
+test_fetch_matches_requested_id (__main__.SharedGateTests.test_fetch_matches_requested_id) ... FAIL
+test_fetch_rejects_input_before_network (__main__.SharedGateTests.test_fetch_rejects_input_before_network) ... ok
+test_malformed_xml_rejected (__main__.SharedGateTests.test_malformed_xml_rejected) ... ok
+test_missing_date_explicit_unknown (__main__.SharedGateTests.test_missing_date_explicit_unknown) ... ok
+test_nonatom_rejected (__main__.SharedGateTests.test_nonatom_rejected) ... ok
+test_question_query_is_not_one_exact_phrase (__main__.SharedGateTests.test_question_query_is_not_one_exact_phrase) ... ok
+test_recorded_response_actual_parser (__main__.SharedGateTests.test_recorded_response_actual_parser) ... ok
+test_search_rejects_invalid_returned_id (__main__.SharedGateTests.test_search_rejects_invalid_returned_id) ... FAIL
+test_service_explicit_source_query_preserves_brief (__main__.SharedGateTests.test_service_explicit_source_query_preserves_brief) ... ok
+test_two_tasks_share_rate_and_concurrency_limit (__main__.SharedGateTests.test_two_tasks_share_rate_and_concurrency_limit) ... ok
+
+======================================================================
+FAIL: test_fetch_matches_requested_id (__main__.SharedGateTests.test_fetch_matches_requested_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_arxiv_005.py&quot;, line 85, in test_fetch_matches_requested_id
+    with self.assertRaises(SourceError): await Arxiv().fetch(&#x27;2406.16308v1&#x27;,&#x27;q&#x27;)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SourceError not raised
+
+======================================================================
+FAIL: test_search_rejects_invalid_returned_id (__main__.SharedGateTests.test_search_rejects_invalid_returned_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_arxiv_005.py&quot;, line 75, in test_search_rejects_invalid_returned_id
+    self.assertEqual(docs,[],&#x27;Invalid returned ID must not become a document&#x27;)
+AssertionError: Lists differ: [{&#x27;document_id&#x27;: &#x27;arxiv:not-a-paper?x=1&#x27;, [609 chars]on&#x27;}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{&#x27;document_id&#x27;: &#x27;arxiv:not-a-paper?x=1&#x27;, &#x27;platform&#x27;: &#x27;arxiv&#x27;, &#x27;original_id&#x27;: &#x27;not-a-paper?x=1&#x27;, &#x27;url&#x27;: &#x27;https://arxiv.org/abs/not-a-paper?x=1&#x27;, &#x27;title&#x27;: &#x27;Test&#x27;, &#x27;author&#x27;: [], &#x27;published_at&#x27;: &#x27;2024-06-24T04:17:03Z&#x27;, &#x27;fetched_at&#x27;: &#x27;2026-11-21T15:53:23.535882+00:00&#x27;, &#x27;updated_at&#x27;: None, &#x27;description&#x27;: &#x27;Abstract only&#x27;, &#x27;read_depth&#x27;: &#x27;abstract&#x27;, &#x27;backend_version&#x27;: &#x27;arxiv-atom-v1&#x27;, &#x27;raw&#x27;: &#x27;&lt;ns0:entry xmlns:ns0=&quot;http://www.w3.org/2005/Atom&quot;&gt;&lt;ns0:id&gt;https://arxiv.org/abs/not-a-paper?x=1&lt;/ns0:id&gt;&lt;ns0:title&gt;Test&lt;/ns0:title&gt;&lt;ns0:summary&gt;Abstract only&lt;/ns0:summary&gt;&lt;ns0:published&gt;2024-06-24T04:17:03Z&lt;/ns0:published&gt;&lt;/ns0:entry&gt;&#x27;, &#x27;query&#x27;: &#x27;anomaly detection&#x27;}
+
+Diff is 744 characters long. Set self.maxDiff to None to see it. : Invalid returned ID must not become a document
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.600s
+
+FAILED (failures=2)
+</pre><p>仍失败项为P1 open；通过仅关闭对应回归。官方限制仍依据<a href="https://info.arxiv.org/help/api/tou.html">arXiv Terms of Use</a>，总体跨机器限制不能由单进程测试证明。当前唯一服务模式可共享gate，多进程部署须额外约束。没有修改应用源码。</p></html>

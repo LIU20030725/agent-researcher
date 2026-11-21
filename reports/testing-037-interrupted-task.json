@@ -1,0 +1,246 @@
+{
+  "task_id": "dddddddddddddddddddddddddddddddd",
+  "revision_id": 1,
+  "brief": {
+    "query": "离线模拟/验收夹具 fixture research Detailed",
+    "purpose": "",
+    "preferences": [],
+    "region": "",
+    "language": "",
+    "date_from": null,
+    "date_to": null,
+    "hard_conditions": [
+      "must have evidence"
+    ],
+    "exclusions": [],
+    "outline": [],
+    "source_queries": {},
+    "generate_report": false,
+    "report_type": "detailed_report",
+    "detailed_max_subtopics": 1,
+    "tone": "Objective",
+    "query_domains": [],
+    "bilibili_backend": "raw",
+    "web_backend": "public",
+    "local_files": [],
+    "source_urls": [],
+    "sources": [
+      "bilibili"
+    ],
+    "max_source_calls": 3,
+    "max_results": 2
+  },
+  "documents": [
+    {
+      "document_id": "public-fixture",
+      "platform": "web",
+      "url": "https://example.com/fixture",
+      "title": "fixture research",
+      "description": "SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. ",
+      "read_depth": "page_text",
+      "content_hash": "ece032940fac28634d8a5894af3b0246b96e02668cc18b90ad4fd1b5086dfe9f",
+      "evidence_ids": [
+        "1e08d2b96f7a805352dbd8c4",
+        "cef775d364dc1177146c29b6"
+      ],
+      "source_group_ids": [],
+      "source_independence": "unverified"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "1e08d2b96f7a805352dbd8c4",
+      "document_id": "public-fixture",
+      "quote": "fixture research",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 16
+      },
+      "read_depth": "page_text",
+      "supports": "observed_source_text_only",
+      "unknowns": [
+        "No semantic condition judgment has been verified."
+      ]
+    },
+    {
+      "evidence_id": "cef775d364dc1177146c29b6",
+      "document_id": "public-fixture",
+      "quote": "SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVATE_SENTINEL synthetic public observation. SOURCE_PRIVA",
+      "locator": {
+        "field": "description",
+        "start": 0,
+        "end": 1200
+      },
+      "read_depth": "page_text",
+      "supports": "observed_source_text_only",
+      "unknowns": [
+        "No semantic condition judgment has been verified."
+      ]
+    }
+  ],
+  "revisions": [],
+  "gaps": [
+    "Service restarted; unfinished calls have unknown outcome. No automatic retry.",
+    "Display-only Detailed stage draft recovered; no automatic node resume or complete-report promotion."
+  ],
+  "report": "",
+  "source_runs": [],
+  "calls_reserved": 0,
+  "status": "waiting_for_input",
+  "model_run": {
+    "status": "unknown",
+    "ledger": [
+      {
+        "index": 0,
+        "stage_id": "planning",
+        "node_id": "root",
+        "parent_id": null,
+        "status": "success",
+        "input_bytes_reserved": 5962,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 1,
+        "stage_id": "subtopics",
+        "node_id": "root",
+        "parent_id": null,
+        "status": "success",
+        "input_bytes_reserved": 9038,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 2,
+        "stage_id": "introduction",
+        "node_id": "root",
+        "parent_id": null,
+        "status": "success",
+        "input_bytes_reserved": 8661,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 3,
+        "stage_id": "planning",
+        "node_id": "subtopic-1",
+        "parent_id": "root",
+        "status": "success",
+        "input_bytes_reserved": 6016,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 4,
+        "stage_id": "section_headers",
+        "node_id": "subtopic-1",
+        "parent_id": "root",
+        "status": "success",
+        "input_bytes_reserved": 6508,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 5,
+        "stage_id": "chapter",
+        "node_id": "subtopic-1",
+        "parent_id": "root",
+        "status": "unknown",
+        "input_bytes_reserved": 9444,
+        "output_tokens_reserved": 512
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "document_id": "public-fixture",
+      "disposition": "unassessed",
+      "date_status": "not_requested",
+      "literal_exclusions": [],
+      "revision_id": 1,
+      "conditions": [
+        {
+          "condition": "must have evidence",
+          "status": "unknown",
+          "evidence_ids": [],
+          "reason": "Not semantically verified from the available reading depth."
+        }
+      ]
+    }
+  ],
+  "source_groups": [],
+  "source_groups_revision_id": 1,
+  "source_independence": {
+    "status": "unverified",
+    "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+  },
+  "updated_at": "2026-11-21T17:58:43.432192+00:00",
+  "_storage_version": 2,
+  "stage_draft": {
+    "schema_version": 1,
+    "task_id": "dddddddddddddddddddddddddddddddd",
+    "revision_id": 1,
+    "report_type": "detailed_report",
+    "max_subtopics": 1,
+    "source_hash": "d7221a744d8014a75feb231bafe31a4afcd9eb434c1ec076ed537c409f036062",
+    "complete_report": false,
+    "resumable": false,
+    "completed_stages": [
+      {
+        "stage_id": "planning",
+        "node_id": "root",
+        "parent_id": null
+      },
+      {
+        "stage_id": "subtopics",
+        "node_id": "root",
+        "parent_id": null
+      },
+      {
+        "stage_id": "introduction",
+        "node_id": "root",
+        "parent_id": null
+      },
+      {
+        "stage_id": "planning",
+        "node_id": "subtopic-1",
+        "parent_id": "root"
+      },
+      {
+        "stage_id": "section_headers",
+        "node_id": "subtopic-1",
+        "parent_id": "root"
+      }
+    ],
+    "drafts": [
+      {
+        "stage": "introduction",
+        "text": "# INTRO_TEST\nSaved evidence introduction."
+      }
+    ],
+    "stage": "section_headers",
+    "ledger_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

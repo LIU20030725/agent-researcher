@@ -1,0 +1,63 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 33,
+    "run": 5,
+    "failures": 0,
+    "source_stable": true,
+    "hashes_before": {
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service\\evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
+      "research_service\\gptr.py": "3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58",
+      "research_service\\gptr_worker.py": "3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778",
+      "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+      "research_service\\models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7",
+      "research_service\\storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3",
+      "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "hashes_after": {
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service\\evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
+      "research_service\\gptr.py": "3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58",
+      "research_service\\gptr_worker.py": "3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778",
+      "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+      "research_service\\models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7",
+      "research_service\\storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3",
+      "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "unmocked_network_attempts": [],
+    "report": "reports/testing-033.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Service/SQLite actual; source adapter methods mocked",
+      "Payload and retriever independently receive out-of-domain inputs; no live domain DNS",
+      "Actual GPTR two-source final context covered separately by testing-032",
+      "No browser UI validation"
+    ]
+  },
+  "execution": "test_domain_dot_boundary_and_invalid_fields (__main__.DomainTests.test_domain_dot_boundary_and_invalid_fields) ... ok\ntest_explicit_outside_url_zero_requests (__main__.DomainTests.test_explicit_outside_url_zero_requests) ... ok\ntest_outside_search_result_never_fetch (__main__.DomainTests.test_outside_search_result_never_fetch) ... ok\ntest_payload_and_retriever_independently_guard_only_web (__main__.DomainTests.test_payload_and_retriever_independently_guard_only_web) ... ok\ntest_service_bilibili_not_filtered_by_web_domain (__main__.DomainTests.test_service_bilibili_not_filtered_by_web_domain) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.207s\n\nOK\n"
+}

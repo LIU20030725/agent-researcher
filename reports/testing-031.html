@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><h1>F15 本地checkout重建独立验证</h1><p>复现：.venv/Scripts/python.exe tests/testing_installer_031.py。期望不同cwd与中文空格路径可创建；相同重装不改字节/mtime；已有内容拒覆盖；错误pin/依赖/origin拒绝；state/env不复制且不修改。实际及证据如下。失败open，通过仅代表本地已有环境重建，不是clean-machine独立发行验收。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 31,
+  &quot;run&quot;: 6,
+  &quot;failures&quot;: 0,
+  &quot;source_stable&quot;: true,
+  &quot;hashes_before&quot;: {
+    &quot;H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py&quot;: &quot;0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\upstream.lock.json&quot;: &quot;af1bdc99a272382bfea4fa5bce07483ccbdf313da8312e7ecd7d76a5de45f789&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.lock.txt&quot;: &quot;01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.gptr.lock.txt&quot;: &quot;19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135&quot;
+  },
+  &quot;hashes_after&quot;: {
+    &quot;H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py&quot;: &quot;0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\upstream.lock.json&quot;: &quot;af1bdc99a272382bfea4fa5bce07483ccbdf313da8312e7ecd7d76a5de45f789&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.lock.txt&quot;: &quot;01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.gptr.lock.txt&quot;: &quot;19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135&quot;
+  },
+  &quot;unmocked_parent_network_attempts&quot;: [],
+  &quot;observations&quot;: {
+    &quot;injected_probe_failures&quot;: [
+      {
+        &quot;kind&quot;: &quot;dependency&quot;,
+        &quot;error&quot;: &quot;Dependencies are not ready: fixture-package: expected 1, found None. Prepare this venv explicitly from the locks; installer downloads nothing.&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;research_service&quot;,
+        &quot;error&quot;: &quot;research_service resolves outside the selected checkout. Install the selected checkout editable into its venv; no package was changed.&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;gpt_researcher&quot;,
+        &quot;error&quot;: &quot;gpt_researcher resolves outside the selected checkout. Install the selected checkout editable into its venv; no package was changed.&quot;
+      },
+      {
+        &quot;kind&quot;: &quot;entrypoint&quot;,
+        &quot;error&quot;: &quot;Saved-evidence retriever entry point is missing; reinstall the selected project editable.&quot;
+      }
+    ],
+    &quot;real_cli&quot;: {
+      &quot;first&quot;: {
+        &quot;status&quot;: &quot;created&quot;,
+        &quot;output&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\独立安装 test 1_umj16c\\插件 输出&quot;,
+        &quot;checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文&quot;,
+        &quot;data_preserved&quot;: true
+      },
+      &quot;repeat&quot;: {
+        &quot;status&quot;: &quot;unchanged&quot;,
+        &quot;output&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\独立安装 test 1_umj16c\\插件 输出&quot;,
+        &quot;checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文&quot;,
+        &quot;data_preserved&quot;: true
+      },
+      &quot;files&quot;: [
+        &quot;local-install-record.json&quot;,
+        &quot;.agents/plugins/marketplace.json&quot;,
+        &quot;plugins/codex-research-local/.mcp.json&quot;,
+        &quot;plugins/codex-research-local/.codex-plugin/plugin.json&quot;,
+        &quot;plugins/codex-research-local/skills/research/SKILL.md&quot;
+      ],
+      &quot;checked&quot;: {
+        &quot;checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文&quot;,
+        &quot;python&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\.venv\\Scripts\\python.exe&quot;,
+        &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+        &quot;python_version&quot;: [
+          3,
+          12,
+          11
+        ],
+        &quot;dependencies_checked&quot;: 201
+      }
+    }
+  },
+  &quot;report&quot;: &quot;reports/testing-031.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Independent local clone in Chinese/space path and synthetic venv sharing existing packages; coding fixture was intentionally wrong-pin and not modified&quot;,
+    &quot;CLI validation uses real Git and isolated Python dependency/origin probe; negative Git/probe results injected, no dependency installation removed&quot;,
+    &quot;Probe child has its own socket/DNS deny; installer code only runs local Git and probe, no download/service/registration commands&quot;,
+    &quot;No user plugin store inspected/modified; unrecognized-output preservation tested with synthetic user data&quot;,
+    &quot;Local checkout reference rebuild only; NOT clean-machine standalone distribution, installer or fresh dependency resolution&quot;
+  ]
+}</pre><pre>test_existing_file_refused_untouched (__main__.InstallerTests.test_existing_file_refused_untouched) ... ok
+test_existing_modified_or_extra_output_untouched (__main__.InstallerTests.test_existing_modified_or_extra_output_untouched) ... ok
+test_missing_dependency_and_wrong_module_origin_rejected (__main__.InstallerTests.test_missing_dependency_and_wrong_module_origin_rejected) ... ok
+test_real_cli_different_cwd_and_identical_repeat (__main__.InstallerTests.test_real_cli_different_cwd_and_identical_repeat) ... ok
+test_state_env_not_packaged_or_modified (__main__.InstallerTests.test_state_env_not_packaged_or_modified) ... ok
+test_wrong_upstream_pin_rejected (__main__.InstallerTests.test_wrong_upstream_pin_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.595s
+
+OK
+</pre>

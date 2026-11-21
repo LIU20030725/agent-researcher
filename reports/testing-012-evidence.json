@@ -1,0 +1,216 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 12,
+    "updated_at": "2026-11-21T16:11:56.077956+00:00",
+    "run": 8,
+    "failures": 1,
+    "source_hashes_before": {
+      "research_service\\service.py": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+      "research_service\\models.py": "441afe7e321b526fe747f7bc9f83094d03e5cf43ad8296f711bbb70524d06655"
+    },
+    "source_hashes_after": {
+      "research_service\\service.py": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+      "research_service\\models.py": "441afe7e321b526fe747f7bc9f83094d03e5cf43ad8296f711bbb70524d06655"
+    },
+    "source_stable": true,
+    "observations": {
+      "test_exact_two_call_round": {
+        "calls_reserved": 3,
+        "revision_delta": {
+          "reused_document_ids": [],
+          "new_source_calls": 2,
+          "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+          "start_calls_reserved": 1,
+          "supplemental_queries": {
+            "bilibili": "new fixture"
+          }
+        },
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "new fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:11:55.689455+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:11:55.691954+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "operation": "fetch",
+            "query": "new fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:11:55.694953+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:11:55.697957+00:00"
+          }
+        ],
+        "status": "partial"
+      },
+      "test_network_unknown_outcome_still_consumes_call": {
+        "calls_reserved": 2,
+        "revision_delta": {
+          "reused_document_ids": [],
+          "new_source_calls": 1,
+          "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+          "start_calls_reserved": 1,
+          "supplemental_queries": {
+            "bilibili": "new fixture"
+          }
+        },
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "new fixture",
+            "status": "network_error",
+            "started_at": "2026-11-21T16:11:55.797954+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "error": "Outcome unknown",
+            "finished_at": "2026-11-21T16:11:55.803455+00:00"
+          }
+        ],
+        "status": "partial"
+      },
+      "test_old_unused_budget_cannot_expand_new_round": {
+        "calls_reserved": 2,
+        "revision_delta": {
+          "reused_document_ids": [],
+          "new_source_calls": 1,
+          "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+          "start_calls_reserved": 1,
+          "supplemental_queries": {
+            "bilibili": "new fixture"
+          }
+        },
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "new fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:11:55.865958+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:11:55.869454+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "error": "This revision call limit reached; prior unused budget cannot be borrowed."
+          }
+        ],
+        "status": "partial"
+      },
+      "test_patent_one_call_round_cannot_start_two_call_operation": {
+        "calls_reserved": 2,
+        "revision_delta": {
+          "reused_document_ids": [],
+          "new_source_calls": 1,
+          "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+          "start_calls_reserved": 1,
+          "supplemental_queries": {
+            "patents": "new fixture"
+          }
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "operation": "account_check",
+            "query": "new fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:11:55.940958+00:00",
+            "backend_version": "serpapi-google-patents-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:11:55.944456+00:00"
+          },
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "This revision call limit reached; prior unused budget cannot be borrowed."
+          }
+        ],
+        "status": "partial"
+      },
+      "test_patent_two_call_round_stops_before_detail_account": {
+        "calls_reserved": 3,
+        "revision_delta": {
+          "reused_document_ids": [],
+          "new_source_calls": 2,
+          "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+          "start_calls_reserved": 1,
+          "supplemental_queries": {
+            "patents": "new fixture"
+          }
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "operation": "account_check",
+            "query": "new fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:11:56.005960+00:00",
+            "backend_version": "serpapi-google-patents-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:11:56.009955+00:00"
+          },
+          {
+            "platform": "patents",
+            "operation": "search",
+            "query": "new fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:11:56.016457+00:00",
+            "backend_version": "serpapi-google-patents-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": {
+              "bucket": "serpapi:searches",
+              "period": "verified-reset-not-yet-available",
+              "limit": 250
+            },
+            "finished_at": "2026-11-21T16:11:56.019458+00:00"
+          },
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "This revision call limit reached; prior unused budget cannot be borrowed."
+          }
+        ],
+        "status": "partial"
+      }
+    },
+    "report": "reports/testing-012.html",
+    "remote_calls": 0,
+    "model_calls": 0,
+    "release_verdict": "not_ready"
+  },
+  "unittest": "test_cancel_after_dispatch_counts_unknown (__main__.Supplement.test_cancel_after_dispatch_counts_unknown) ... ok\ntest_exact_two_call_round (__main__.Supplement.test_exact_two_call_round) ... ok\ntest_lifetime_cap_rejection_is_atomic (__main__.Supplement.test_lifetime_cap_rejection_is_atomic) ... ok\ntest_network_unknown_outcome_still_consumes_call (__main__.Supplement.test_network_unknown_outcome_still_consumes_call) ... ok\ntest_old_unused_budget_cannot_expand_new_round (__main__.Supplement.test_old_unused_budget_cannot_expand_new_round) ... ok\ntest_patent_one_call_round_cannot_start_two_call_operation (__main__.Supplement.test_patent_one_call_round_cannot_start_two_call_operation) ... FAIL\ntest_patent_two_call_round_stops_before_detail_account (__main__.Supplement.test_patent_two_call_round_stops_before_detail_account) ... ok\ntest_zero_addition_rejected_without_mutation (__main__.Supplement.test_zero_addition_rejected_without_mutation) ... ok\n\n======================================================================\nFAIL: test_patent_one_call_round_cannot_start_two_call_operation (__main__.Supplement.test_patent_one_call_round_cannot_start_two_call_operation)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_supplement_012.py\", line 61, in test_patent_one_call_round_cannot_start_two_call_operation\n    self.service.patents.preflight.assert_not_awaited();self.service.patents.search.assert_not_awaited()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 2429, in assert_not_awaited\n    raise AssertionError(msg)\nAssertionError: Expected mock to not have been awaited. Awaited 1 times.\n\n----------------------------------------------------------------------\nRan 8 tests in 0.484s\n\nFAILED (failures=1)\n"
+}

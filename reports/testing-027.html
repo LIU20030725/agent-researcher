@@ -1,0 +1,85 @@
+<!doctype html><meta charset="utf-8"><h1>Tavily P1独立复验</h1><p>复现：.venv/Scripts/python.exe tests/testing_tavily_027.py。期望剩1最多一次POST；并发双服务、超时后重开DB均不能重复消耗，未派发过期permit可释放。实际及断言如下。失败open；全部通过仅关闭024本地重复许可问题，不构成live免费计费保证。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 27,
+  &quot;run&quot;: 17,
+  &quot;failures&quot;: 0,
+  &quot;source_stable&quot;: true,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\tavily.py&quot;: &quot;e4ffd94d4412cfbce4ab2e7f7f67bbe03bc5c070e48f7b56fa81b98584d9f945&quot;,
+    &quot;research_service\\service.py&quot;: &quot;96310779ecc2df5dd042559b4c3b4a1c92c325d030060b9786a245acc779e895&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\tavily.py&quot;: &quot;e4ffd94d4412cfbce4ab2e7f7f67bbe03bc5c070e48f7b56fa81b98584d9f945&quot;,
+    &quot;research_service\\service.py&quot;: &quot;96310779ecc2df5dd042559b4c3b4a1c92c325d030060b9786a245acc779e895&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;
+  },
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;observations&quot;: {
+    &quot;basic_request_body&quot;: {
+      &quot;query&quot;: &quot;fixture&quot;,
+      &quot;max_results&quot;: 2,
+      &quot;topic&quot;: &quot;general&quot;,
+      &quot;search_depth&quot;: &quot;basic&quot;,
+      &quot;auto_parameters&quot;: false,
+      &quot;include_answer&quot;: false,
+      &quot;include_raw_content&quot;: false,
+      &quot;include_images&quot;: false,
+      &quot;include_usage&quot;: true
+    },
+    &quot;one_observed_credit_concurrent_preflights&quot;: {
+      &quot;usage_requests&quot;: 2,
+      &quot;permits_issued&quot;: 1
+    },
+    &quot;cross_instance_restart&quot;: {
+      &quot;paths&quot;: [
+        &quot;/usage&quot;,
+        &quot;/usage&quot;,
+        &quot;/search&quot;,
+        &quot;/usage&quot;
+      ],
+      &quot;quota&quot;: [
+        {
+          &quot;bucket&quot;: &quot;tavily:basic_search&quot;,
+          &quot;period&quot;: &quot;verified-reset-not-yet-available&quot;,
+          &quot;reserved&quot;: 1000,
+          &quot;accounting&quot;: &quot;observed_usage_high_water_plus_local_reservations&quot;
+        }
+      ],
+      &quot;calls_reserved&quot;: [
+        1,
+        2
+      ]
+    }
+  },
+  &quot;report&quot;: &quot;reports/testing-027.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Offline actual adapters/service/SQLite with MockTransport; no live account&quot;,
+    &quot;024 reservation assertion updated: observed999 plus local1 yields high-water1000, not one local call&quot;,
+    &quot;Cross-instance uses two SQLite connections; restart uses reopened DB and new service, not full OS restart&quot;,
+    &quot;PAYGO toggle and other external clients are not controlled by local reservations&quot;
+  ]
+}</pre><pre>test_basic_flags_and_two_distinct_http (testing_tavily_024.TavilyTests.test_basic_flags_and_two_distinct_http) ... ok
+test_concurrent_permits_do_not_overreserve_last_credit (testing_tavily_024.TavilyTests.test_concurrent_permits_do_not_overreserve_last_credit) ... ok
+test_expired_permit_zero_search (testing_tavily_024.TavilyTests.test_expired_permit_zero_search) ... ok
+test_missing_fields_paygo_and_paid_plan_rejected (testing_tavily_024.TavilyTests.test_missing_fields_paygo_and_paid_plan_rejected) ... ok
+test_missing_or_invalid_key_limit_rejected (testing_tavily_024.TavilyTests.test_missing_or_invalid_key_limit_rejected) ... ok
+test_null_key_limit_uses_account_remaining (testing_tavily_024.TavilyTests.test_null_key_limit_uses_account_remaining) ... ok
+test_paygo_null_not_zero (testing_tavily_024.TavilyTests.test_paygo_null_not_zero) ... ok
+test_search_quota_failure_no_retry (testing_tavily_024.TavilyTests.test_search_quota_failure_no_retry) ... ok
+test_sequential_permits_do_not_overreserve_last_credit (testing_tavily_024.TavilyTests.test_sequential_permits_do_not_overreserve_last_credit) ... ok
+test_single_permit_concurrent_use_one_dispatch (testing_tavily_024.TavilyTests.test_single_permit_concurrent_use_one_dispatch) ... ok
+test_unconfigured_zero_http (testing_tavily_024.TavilyTests.test_unconfigured_zero_http) ... ok
+test_local_quota_exhausted_blocks_search_no_fallback (__main__.UpdatedServiceTests.test_local_quota_exhausted_blocks_search_no_fallback) ... ok
+test_missing_config_zero_dispatch_no_fallback (__main__.UpdatedServiceTests.test_missing_config_zero_dispatch_no_fallback) ... ok
+test_one_budget_no_usage_request (__main__.UpdatedServiceTests.test_one_budget_no_usage_request) ... ok
+test_two_budget_persist_before_usage_and_search (__main__.UpdatedServiceTests.test_two_budget_persist_before_usage_and_search) ... ok
+test_expired_unused_releases_but_timeout_remains (__main__.PersistentTests.test_expired_unused_releases_but_timeout_remains) ... ok
+test_two_services_and_reopen_timeout_no_refund (__main__.PersistentTests.test_two_services_and_reopen_timeout_no_refund) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.606s
+
+OK
+</pre>

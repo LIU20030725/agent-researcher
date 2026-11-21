@@ -1,0 +1,27 @@
+{
+  "state": "prepared_not_executed",
+  "awaiting": "coding stable F09 interface and revision snapshot fix",
+  "network": "synthetic public-text fixtures only; socket/DNS denied; no model or source requests",
+  "association_cases": [
+    "same document ID behavior does not regress",
+    "different URLs with sufficiently long identical read body associate",
+    "same title, short template, empty content do not establish republication",
+    "identity-bearing URL query parameters remain distinct",
+    "patent family association requires explicit real family field provenance",
+    "incremental existing group IDs stable, no deletion of original documents/evidence",
+    "model payload carries association reasons and independence unknown",
+    "partially shared passages cannot transitively merge distinct documents"
+  ],
+  "revision_cases": [
+    "actual service.revise plus materialize plus temporary SQLite; no stand-in revision implementation",
+    "revision stores deep docs/evidence/groups snapshot",
+    "old report evidence ID resolves to original quote within old revision",
+    "refresh same document ID with changed content yields current evidence without changing old snapshot",
+    "mutation after revision save cannot alter old nested groups/locators/documents",
+    "JSON export and database reopen preserve old revision evidence resolution",
+    "no groups in old revision must not prevent document/evidence history retention",
+    "legacy revision lacking history stays explicitly unknown, not backfilled from current documents"
+  ],
+  "baseline_failure": "leader-revision-evidence029; preserve leader report unchanged",
+  "limits": "association is not independent corroboration; payload visibility is not semantic model correctness; no live patent family validation"
+}

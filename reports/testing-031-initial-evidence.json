@@ -1,0 +1,33 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 31,
+    "run": 0,
+    "failures": 1,
+    "source_stable": true,
+    "hashes_before": {
+      "H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文\\upstream.lock.json": "af1bdc99a272382bfea4fa5bce07483ccbdf313da8312e7ecd7d76a5de45f789",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文\\requirements.lock.txt": "01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文\\requirements.gptr.lock.txt": "19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135"
+    },
+    "hashes_after": {
+      "H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文\\upstream.lock.json": "af1bdc99a272382bfea4fa5bce07483ccbdf313da8312e7ecd7d76a5de45f789",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文\\requirements.lock.txt": "01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文\\requirements.gptr.lock.txt": "19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135"
+    },
+    "unmocked_parent_network_attempts": [],
+    "observations": {},
+    "report": "reports/testing-031.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Reused coding isolated Chinese/space checkout and prepared synthetic venv; independent assertions and fresh outputs",
+      "CLI validation uses real Git and isolated Python dependency/origin probe; negative Git/probe results injected, no dependency installation removed",
+      "Probe child has its own socket/DNS deny; installer code only runs local Git and probe, no download/service/registration commands",
+      "No user plugin store inspected/modified; unrecognized-output preservation tested with synthetic user data",
+      "Local checkout reference rebuild only; NOT clean-machine standalone distribution, installer or fresh dependency resolution"
+    ]
+  },
+  "execution": "setUpClass (__main__.InstallerTests) ... ERROR\n\n======================================================================\nERROR: setUpClass (__main__.InstallerTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_installer_031.py\", line 13, in setUpClass\n    cls.valid=installer.validate_checkout(checkout)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py\", line 73, in validate_checkout\n    if actual != PIN: raise InstallError('Wrong upstream commit: expected '+PIN+', found '+actual)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ninstaller.InstallError: Wrong upstream commit: expected ddd4db36208d9c8e49f3b2436efda97baecb5433, found 4224ae30762cc0671732dc9d1ff14f47f3e31979\n\n----------------------------------------------------------------------\nRan 0 tests in 0.180s\n\nFAILED (errors=1)\n"
+}

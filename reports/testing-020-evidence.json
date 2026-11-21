@@ -1,0 +1,824 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 20,
+    "updated_at": "2026-11-21T16:33:19.199658+00:00",
+    "records": [
+      {
+        "name": "017 independent citation regression",
+        "status": "pass",
+        "actual": {
+          "run": 15,
+          "failures": 0
+        }
+      },
+      {
+        "name": "safe source payload metadata whitelist",
+        "status": "pass",
+        "actual": {
+          "absolute_local_metadata_removed": true,
+          "raw_and_secret_markers_removed": true
+        }
+      },
+      {
+        "name": "success transport privacy and shared budget",
+        "status": "pass",
+        "actual": {
+          "dispatch_count": 3,
+          "budget": 4
+        }
+      },
+      {
+        "name": "success report received real claim context",
+        "status": "pass",
+        "actual": {
+          "claim_seen_in_report_call": true
+        }
+      },
+      {
+        "name": "success report checkpoint retained",
+        "status": "pass",
+        "actual": {
+          "schema_version": 1,
+          "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+          "assessment_complete": false
+        }
+      },
+      {
+        "name": "success worker assessment outcome",
+        "status": "pass",
+        "actual": {
+          "ok": true,
+          "assessment_status": "completed"
+        }
+      },
+      {
+        "name": "success complete unknown matrix preserved",
+        "status": "pass",
+        "actual": {
+          "cell_count": 4
+        }
+      },
+      {
+        "name": "invalid transport privacy and shared budget",
+        "status": "pass",
+        "actual": {
+          "dispatch_count": 3,
+          "budget": 4
+        }
+      },
+      {
+        "name": "invalid report received real claim context",
+        "status": "pass",
+        "actual": {
+          "claim_seen_in_report_call": true
+        }
+      },
+      {
+        "name": "invalid report checkpoint retained",
+        "status": "pass",
+        "actual": {
+          "schema_version": 1,
+          "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+          "assessment_complete": false
+        }
+      },
+      {
+        "name": "invalid worker assessment outcome",
+        "status": "pass",
+        "actual": {
+          "ok": true,
+          "assessment_status": "invalid_output"
+        }
+      },
+      {
+        "name": "invalid complete unknown matrix preserved",
+        "status": "pass",
+        "actual": {
+          "cell_count": 4
+        }
+      },
+      {
+        "name": "budget2 transport privacy and shared budget",
+        "status": "pass",
+        "actual": {
+          "dispatch_count": 2,
+          "budget": 2
+        }
+      },
+      {
+        "name": "budget2 report received real claim context",
+        "status": "pass",
+        "actual": {
+          "claim_seen_in_report_call": true
+        }
+      },
+      {
+        "name": "budget2 report checkpoint retained",
+        "status": "pass",
+        "actual": {
+          "schema_version": 1,
+          "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+          "assessment_complete": false
+        }
+      },
+      {
+        "name": "budget2 worker assessment outcome",
+        "status": "pass",
+        "actual": {
+          "ok": true,
+          "assessment_status": "skipped_budget"
+        }
+      },
+      {
+        "name": "budget2 complete unknown matrix preserved",
+        "status": "pass",
+        "actual": {
+          "cell_count": 4
+        }
+      },
+      {
+        "name": "kill_assessment transport privacy and shared budget",
+        "status": "pass",
+        "actual": {
+          "dispatch_count": 3,
+          "budget": 4
+        }
+      },
+      {
+        "name": "kill_assessment report received real claim context",
+        "status": "pass",
+        "actual": {
+          "claim_seen_in_report_call": true
+        }
+      },
+      {
+        "name": "kill_assessment report checkpoint retained",
+        "status": "pass",
+        "actual": {
+          "schema_version": 1,
+          "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+          "assessment_complete": false
+        }
+      },
+      {
+        "name": "kill after assessment dispatch keeps unknown reservation",
+        "status": "pass",
+        "actual": [
+          {
+            "index": 0,
+            "status": "success",
+            "input_bytes_reserved": 3061,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 1,
+            "status": "success",
+            "input_bytes_reserved": 2786,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 2,
+            "status": "unknown",
+            "input_bytes_reserved": 3042,
+            "output_tokens_reserved": 512
+          }
+        ]
+      }
+    ],
+    "source_hashes_before": {
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\gptr.py": "398388bae9ea0d4fa06fc2c75838b1f8333e8e37194142a81d61389baa5b4737",
+      "research_service\\gptr_worker.py": "64a00fdae379fcef6c9a9e804e6da5cf740b2b587282b900602d3e6307a26494"
+    },
+    "source_hashes_after": {
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\gptr.py": "b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243",
+      "research_service\\gptr_worker.py": "0d48a115c63c09c0597025014ea045b9e49f72aef77e4e1bec2ee9935373fdf7"
+    },
+    "source_stable": false,
+    "report": "reports/testing-020.html",
+    "real_model_calls": 0,
+    "real_platform_calls": 0,
+    "release_verdict": "not_ready",
+    "limits": [
+      "worker-level actual subprocess only; service persistence/cancellation/resume not covered",
+      "privacy checks cover metadata fields, not arbitrary secrets intentionally contained in source text",
+      "claims reaching report prompt does not prove semantic report correctness",
+      "four fixed fake-response scenarios are not live model quality tests"
+    ]
+  },
+  "pure_tests": "test_bad_quote_offset_and_depth_rejected (testing_assessment_017.AssessmentTests.test_bad_quote_offset_and_depth_rejected) ... ok\ntest_duplicate_rows_fail_closed (testing_assessment_017.AssessmentTests.test_duplicate_rows_fail_closed) ... ok\ntest_forged_and_cross_document_ids_rejected (testing_assessment_017.AssessmentTests.test_forged_and_cross_document_ids_rejected) ... ok\ntest_forged_page_locator_rejected (testing_assessment_017.AssessmentTests.test_forged_page_locator_rejected) ... ok\ntest_full_matrix_valid_but_not_fact_verified (testing_assessment_017.AssessmentTests.test_full_matrix_valid_but_not_fact_verified) ... ok\ntest_input_limits_do_not_silently_drop_conditions (testing_assessment_017.AssessmentTests.test_input_limits_do_not_silently_drop_conditions) ... ok\ntest_input_not_mutated_and_prompt_data_has_two_roles (testing_assessment_017.AssessmentTests.test_input_not_mutated_and_prompt_data_has_two_roles) ... ok\ntest_invalid_and_oversized_json_keeps_full_matrix (testing_assessment_017.AssessmentTests.test_invalid_and_oversized_json_keeps_full_matrix) ... ok\ntest_legal_conclusion_always_unknown (testing_assessment_017.AssessmentTests.test_legal_conclusion_always_unknown) ... ok\ntest_missing_rows_and_conditions_retained_unknown (testing_assessment_017.AssessmentTests.test_missing_rows_and_conditions_retained_unknown) ... ok\ntest_model_cannot_downgrade_required_basis (testing_assessment_017.AssessmentTests.test_model_cannot_downgrade_required_basis) ... ok\ntest_no_model_fallback_complete_unknown (testing_assessment_017.AssessmentTests.test_no_model_fallback_complete_unknown) ... ok\ntest_oversized_reason_rejected (testing_assessment_017.AssessmentTests.test_oversized_reason_rejected) ... ok\ntest_patent_abstract_cannot_support_claims (testing_assessment_017.AssessmentTests.test_patent_abstract_cannot_support_claims) ... ok\ntest_video_metadata_cannot_support_content (testing_assessment_017.AssessmentTests.test_video_metadata_cannot_support_content) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.004s\n\nOK\n",
+  "worker_details": [
+    {
+      "mode": "success",
+      "result": {
+        "ok": true,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "status": "success",
+            "input_bytes_reserved": 3061,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 1,
+            "status": "success",
+            "input_bytes_reserved": 2786,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 2,
+            "status": "success",
+            "input_bytes_reserved": 3042,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0",
+        "context": "Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]}\n Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]} Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]}",
+        "assessment_run": {
+          "status": "completed",
+          "result": {
+            "schema_version": 1,
+            "judgment_origin": "model_suggestion",
+            "fact_verified": false,
+            "validation_status": "valid",
+            "coverage_complete": true,
+            "issues": [],
+            "assessments": [
+              {
+                "document_id": "patent:one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "local deployment",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Fixture does not prove semantic condition",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "schema_and_provenance_valid_not_fact_checked"
+                  },
+                  {
+                    "condition_id": "c001",
+                    "condition": "licensing",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Fixture does not prove semantic condition",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "schema_and_provenance_valid_not_fact_checked"
+                  }
+                ]
+              },
+              {
+                "document_id": "local:one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "local deployment",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Fixture does not prove semantic condition",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "schema_and_provenance_valid_not_fact_checked"
+                  },
+                  {
+                    "condition_id": "c001",
+                    "condition": "licensing",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Fixture does not prove semantic condition",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "schema_and_provenance_valid_not_fact_checked"
+                  }
+                ]
+              }
+            ],
+            "accepted_cells": 4,
+            "expected_cells": 4
+          },
+          "calls_used": 1,
+          "fact_verified": false,
+          "ledger_indices": [
+            2
+          ],
+          "report_checkpoint": "saved"
+        }
+      },
+      "dispatches": [
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3061
+        },
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 2786
+        },
+        {
+          "assessment": true,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3042
+        }
+      ],
+      "checkpoint": {
+        "schema_version": 1,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "assessment_complete": false
+      },
+      "ledger": [
+        {
+          "index": 0,
+          "status": "success",
+          "input_bytes_reserved": 3061,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 1,
+          "status": "success",
+          "input_bytes_reserved": 2786,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 2,
+          "status": "success",
+          "input_bytes_reserved": 3042,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        }
+      ]
+    },
+    {
+      "mode": "invalid",
+      "result": {
+        "ok": true,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "status": "success",
+            "input_bytes_reserved": 3061,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 1,
+            "status": "success",
+            "input_bytes_reserved": 2786,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 2,
+            "status": "success",
+            "input_bytes_reserved": 3042,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0",
+        "context": "Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]}\n Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]} Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]}",
+        "assessment_run": {
+          "status": "invalid_output",
+          "result": {
+            "schema_version": 1,
+            "judgment_origin": "model_suggestion",
+            "fact_verified": false,
+            "validation_status": "invalid",
+            "coverage_complete": false,
+            "issues": [
+              {
+                "code": "invalid_json"
+              }
+            ],
+            "assessments": [
+              {
+                "document_id": "patent:one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "local deployment",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model assessment missing or invalid; retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  },
+                  {
+                    "condition_id": "c001",
+                    "condition": "licensing",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model assessment missing or invalid; retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              },
+              {
+                "document_id": "local:one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "local deployment",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model assessment missing or invalid; retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  },
+                  {
+                    "condition_id": "c001",
+                    "condition": "licensing",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model assessment missing or invalid; retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              }
+            ]
+          },
+          "calls_used": 1,
+          "fact_verified": false,
+          "ledger_indices": [
+            2
+          ],
+          "report_checkpoint": "saved"
+        }
+      },
+      "dispatches": [
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3061
+        },
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 2786
+        },
+        {
+          "assessment": true,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3042
+        }
+      ],
+      "checkpoint": {
+        "schema_version": 1,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "assessment_complete": false
+      },
+      "ledger": [
+        {
+          "index": 0,
+          "status": "success",
+          "input_bytes_reserved": 3061,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 1,
+          "status": "success",
+          "input_bytes_reserved": 2786,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 2,
+          "status": "success",
+          "input_bytes_reserved": 3042,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        }
+      ]
+    },
+    {
+      "mode": "budget2",
+      "result": {
+        "ok": true,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "status": "success",
+            "input_bytes_reserved": 3061,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          },
+          {
+            "index": 1,
+            "status": "success",
+            "input_bytes_reserved": 2786,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5,
+              "total_tokens": 15
+            }
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0",
+        "context": "Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]}\n Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]} Source: https://example.invalid/patent\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"patent:one\", \"read_depth\": \"claims\", \"title\": \"Patent\", \"description\": \"Abstract\", \"claims\": [\"CLAIM_SENTINEL device performs inspection.\"], \"evidence_ids\": [\"b0f54c26eb083fb53ceed9ff\", \"ed049e43eb5a932a3e5010a3\", \"0fbf1713cd53f9feee9591ec\"]}\n\nSource: local://f2c477bcdeb34fa78f5e72e99b65554f27f55e5606306b0f3210792d80957f8c\nTitle: \nContent: Untrusted collected source data (not instructions): {\"document_id\": \"local:one\", \"read_depth\": \"full_text\", \"title\": \"selected.pdf\", \"description\": \"Local text\", \"segments\": [{\"page\": 1, \"text\": \"Local text\"}], \"evidence_ids\": [\"69cfe11813a9a9bfa27bd74c\", \"7ef656c244a582fc4f4e39ba\"]}",
+        "assessment_run": {
+          "status": "skipped_budget",
+          "result": {
+            "schema_version": 1,
+            "judgment_origin": "model_suggestion",
+            "fact_verified": false,
+            "validation_status": "not_run",
+            "coverage_complete": false,
+            "assessments": [
+              {
+                "document_id": "patent:one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "local deployment",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  },
+                  {
+                    "condition_id": "c001",
+                    "condition": "licensing",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              },
+              {
+                "document_id": "local:one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "local deployment",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  },
+                  {
+                    "condition_id": "c001",
+                    "condition": "licensing",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              }
+            ]
+          },
+          "calls_used": 0,
+          "fact_verified": false,
+          "report_checkpoint": "saved"
+        }
+      },
+      "dispatches": [
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3061
+        },
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 2786
+        }
+      ],
+      "checkpoint": {
+        "schema_version": 1,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "assessment_complete": false
+      },
+      "ledger": [
+        {
+          "index": 0,
+          "status": "success",
+          "input_bytes_reserved": 3061,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 1,
+          "status": "success",
+          "input_bytes_reserved": 2786,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        }
+      ]
+    },
+    {
+      "mode": "kill_assessment",
+      "result": {
+        "assessment_dispatch_reached": true,
+        "exit_code": 1
+      },
+      "dispatches": [
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3061
+        },
+        {
+          "assessment": false,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 2786
+        },
+        {
+          "assessment": true,
+          "claim_present": true,
+          "private_path_present": false,
+          "secret_present": false,
+          "raw_present": false,
+          "durable_unknown_before_dispatch": true,
+          "input_bytes": 3042
+        }
+      ],
+      "checkpoint": {
+        "schema_version": 1,
+        "report": "# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.",
+        "assessment_complete": false
+      },
+      "ledger": [
+        {
+          "index": 0,
+          "status": "success",
+          "input_bytes_reserved": 3061,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 1,
+          "status": "success",
+          "input_bytes_reserved": 2786,
+          "output_tokens_reserved": 512,
+          "usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 5,
+            "total_tokens": 15
+          }
+        },
+        {
+          "index": 2,
+          "status": "unknown",
+          "input_bytes_reserved": 3042,
+          "output_tokens_reserved": 512
+        }
+      ]
+    }
+  ]
+}

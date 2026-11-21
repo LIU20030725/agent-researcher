@@ -1,0 +1,69 @@
+{
+  "role": "testing",
+  "iteration": 21,
+  "updated_at": "2026-11-21T16:33:50.423658+00:00",
+  "scope": "candidate selection only",
+  "source_hash_before": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+  "source_hash_after": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+  "source_stable": true,
+  "records": [
+    {
+      "order": "patent_last",
+      "query": "unique industrial inspection patent claims",
+      "selected_urls": [
+        "https://example.invalid/unique-patent",
+        "https://example.invalid/0",
+        "https://example.invalid/1",
+        "https://example.invalid/2",
+        "https://example.invalid/3"
+      ],
+      "unique_patent_selected": true,
+      "status": "pass"
+    },
+    {
+      "order": "patent_last",
+      "query": "UNIQUE_CLAIM_SENTINEL",
+      "selected_urls": [
+        "https://example.invalid/unique-patent",
+        "https://example.invalid/0",
+        "https://example.invalid/1",
+        "https://example.invalid/2",
+        "https://example.invalid/3"
+      ],
+      "unique_patent_selected": true,
+      "status": "pass"
+    },
+    {
+      "order": "patent_first",
+      "query": "unique industrial inspection patent claims",
+      "selected_urls": [
+        "https://example.invalid/unique-patent",
+        "https://example.invalid/0",
+        "https://example.invalid/1",
+        "https://example.invalid/2",
+        "https://example.invalid/3"
+      ],
+      "unique_patent_selected": true,
+      "status": "pass"
+    },
+    {
+      "order": "patent_first",
+      "query": "UNIQUE_CLAIM_SENTINEL",
+      "selected_urls": [
+        "https://example.invalid/unique-patent",
+        "https://example.invalid/0",
+        "https://example.invalid/1",
+        "https://example.invalid/2",
+        "https://example.invalid/3"
+      ],
+      "unique_patent_selected": true,
+      "status": "pass"
+    }
+  ],
+  "report": "reports/testing-021.html",
+  "network_calls": 0,
+  "model_calls": 0,
+  "actual_model_context_coverage": "not_tested_this_round",
+  "omission_visibility": "awaiting author coverage record contract; silent five-result slice is not proof of report coverage",
+  "release_verdict": "not_ready"
+}

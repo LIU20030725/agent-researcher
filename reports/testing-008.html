@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 008</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>YouTube与专利独立失败路径测试</h1><p>复现：.venv/Scripts/python.exe tests/testing_sources_008.py。使用实际适配器和httpx.MockTransport；全部凭据为测试字符串，无注册、Cookie或真实远端调用。不是作者测试计数的转述。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 8,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:59:22.526422+00:00&quot;,
+  &quot;run&quot;: 13,
+  &quot;failures&quot;: 0,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;observations&quot;: {
+    &quot;patent_info_log&quot;: &quot;HTTP Request: GET https://serpapi.com/account.json?api_key=[REDACTED] \&quot;HTTP/1.1 200 OK\&quot;\nHTTP Request: GET https://serpapi.com/search.json?engine=google_patents&amp;q=q&amp;num=10&amp;page=1&amp;api_key=[REDACTED] \&quot;HTTP/1.1 200 OK\&quot;\n&quot;,
+    &quot;patent_request_paths&quot;: [
+      &quot;/account.json&quot;,
+      &quot;/search.json&quot;
+    ],
+    &quot;youtube_info_log&quot;: &quot;HTTP Request: GET https://www.googleapis.com/youtube/v3/search?part=snippet&amp;type=video&amp;q=q&amp;maxResults=2&amp;order=relevance \&quot;HTTP/1.1 200 OK\&quot;\n&quot;
+  },
+  &quot;remote_calls&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;report&quot;: &quot;reports/testing-008.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre><h2>预期、实际与复现断言</h2><pre>test_patent_detail_identity_mismatch (__main__.Checks.test_patent_detail_identity_mismatch) ... ok
+test_patent_expired_permit_zero_search (__main__.Checks.test_patent_expired_permit_zero_search) ... ok
+test_patent_info_logs_no_key (__main__.Checks.test_patent_info_logs_no_key) ... ok
+test_patent_malformed_errors_handled (__main__.Checks.test_patent_malformed_errors_handled) ... ok
+test_patent_paid_or_exhausted_blocks_search (__main__.Checks.test_patent_paid_or_exhausted_blocks_search) ... ok
+test_patent_preflight_search_accounting_and_replay (__main__.Checks.test_patent_preflight_search_accounting_and_replay) ... ok
+test_patent_unconfigured_zero_dispatch (__main__.Checks.test_patent_unconfigured_zero_dispatch) ... ok
+test_patent_wrong_operation_permit_zero_search (__main__.Checks.test_patent_wrong_operation_permit_zero_search) ... ok
+test_youtube_error_shapes_no_unhandled_exception (__main__.Checks.test_youtube_error_shapes_no_unhandled_exception) ... ok
+test_youtube_fetch_identity_mismatch (__main__.Checks.test_youtube_fetch_identity_mismatch) ... ok
+test_youtube_info_logs_no_key (__main__.Checks.test_youtube_info_logs_no_key) ... ok
+test_youtube_rate_auth_quota_distinct (__main__.Checks.test_youtube_rate_auth_quota_distinct) ... ok
+test_youtube_unconfigured_zero_dispatch (__main__.Checks.test_youtube_unconfigured_zero_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.561s
+
+OK
+</pre><p>专利每次preflight单独1次account GET、0次search额度；随后search/fetch各1次GET、1次额度。验证30秒过期、单次使用、用途绑定和零额度/付费档阻止。INFO测试仅证明httpx当前默认日志不含测试密钥，不承诺任意外部日志处理器。尚未验证服务层持久化配额、真实账号响应、真实YouTube或专利搜索；发布门槛保持未通过。失败项P1 open，源码前后hash不同时需复核。</p></html>

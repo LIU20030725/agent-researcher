@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 002</title><style>body{font:15px/1.6 system-ui;margin:32px}pre{white-space:pre-wrap}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:8px}</style><h1>第二轮：实际模块行为测试</h1><p>离线测试：真实导入应用模型、SQLite存储及CLI适配器；使用临时数据库和mock子进程，无网络、Cookie读取、密钥或额外费用。未改应用源码。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 2,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:43:47.539723+00:00&quot;,
+  &quot;state&quot;: &quot;behavior_tests_executed&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;run&quot;: 18,
+  &quot;failures&quot;: 2,
+  &quot;errors&quot;: 4,
+  &quot;live_tests_executed&quot;: 0,
+  &quot;python&quot;: &quot;3.10.11&quot;,
+  &quot;pydantic&quot;: &quot;2.9.2&quot;,
+  &quot;source_hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;bbde0d4ece233ea62b0652e9da09cdc77d333fabec2c551883c06a6bc7c9e3c9&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;24d94f43c8cb66c6d6f892e725a532674d72b4aebedeaf66a072ff9cb1388342&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;e211301ebed1e4f7e3d703022e1d553fb7d2d3d74ec9c95c0704f1076c6a0bfe&quot;,
+    &quot;research_service\\models.py&quot;: &quot;d2b890be5e9f63174ce660a24f7b7ca9b5715f62c9f042ec366001c95c2f8bfd&quot;,
+    &quot;research_service\\service.py&quot;: &quot;cfe9bbd0afa9c4c592e079a4ccd10aed02d1f2475080e991b3b784a631138a7e&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;346567106f193604749f5177ae2da71883a4867a72619f2e0cdb708fbeb09197&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-002.html&quot;,
+  &quot;reproduce&quot;: &quot;python tests/testing_behavior_002.py&quot;,
+  &quot;application_modified&quot;: false
+}</pre><h2>可复现问题</h2><p>复现全部：python tests/testing_behavior_002.py；单项：python -m unittest discover -s tests -p testing_behavior_002.py -v。每项预期见测试断言，实际见以下异常。所有问题是当前模块实测结果；应用仍在生成，修复后应复测。</p><table><tr><th>用例</th><th>严重度</th><th>状态</th><th>预期/实际异常证据</th></tr><tr><td>__main__.Behavior.test_detached_snapshot_does_not_erase_cancel_and_conditions</td><td>P1</td><td>open</td><td><pre>Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 40, in test_detached_snapshot_does_not_erase_cancel_and_conditions
+    self.assertEqual((actual[&#x27;status&#x27;],actual[&#x27;brief&#x27;][&#x27;hard_conditions&#x27;]), (&#x27;cancelled&#x27;,[&#x27;本地部署&#x27;]))
+AssertionError: Tuples differ: (&#x27;queued&#x27;, []) != (&#x27;cancelled&#x27;, [&#x27;本地部署&#x27;])
+
+First differing element 0:
+&#x27;queued&#x27;
+&#x27;cancelled&#x27;
+
+- (&#x27;queued&#x27;, [])
++ (&#x27;cancelled&#x27;, [&#x27;本地部署&#x27;])
+</pre></td></tr><tr><td>__main__.Behavior.test_document_has_retrieval_and_publication_dates</td><td>P1</td><td>open</td><td><pre>Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 137, in test_document_has_retrieval_and_publication_dates
+    self.assertTrue(doc.get(&#x27;retrieved_at&#x27;) or doc.get(&#x27;fetched_at&#x27;), &#x27;No normalized retrieval timestamp&#x27;)
+AssertionError: None is not true : No normalized retrieval timestamp
+</pre></td></tr><tr><td>__main__.Behavior.test_missing_cli_data_structured_error</td><td>P1</td><td>open</td><td><pre>Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 164, in test_missing_cli_data_structured_error
+    with self.assertRaises(SourceError): self.run_cli({&#x27;ok&#x27;:True,&#x27;schema_version&#x27;:&#x27;1&#x27;})
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 148, in run_cli
+    return asyncio.run(Bilibili().call(&#x27;search&#x27;,&#x27;q&#x27;))
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py&quot;, line 44, in run
+    return loop.run_until_complete(main)
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py&quot;, line 649, in run_until_complete
+    return future.result()
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 69, in call
+    return payload[&#x27;data&#x27;]
+KeyError: &#x27;data&#x27;
+</pre></td></tr><tr><td>__main__.Behavior.test_nonobject_cli_payload_structured_error</td><td>P1</td><td>open</td><td><pre>Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 161, in test_nonobject_cli_payload_structured_error
+    with self.assertRaises(SourceError): self.run_cli([])
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 148, in run_cli
+    return asyncio.run(Bilibili().call(&#x27;search&#x27;,&#x27;q&#x27;))
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py&quot;, line 44, in run
+    return loop.run_until_complete(main)
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py&quot;, line 649, in run_until_complete
+    return future.result()
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 62, in call
+    if process.returncode or payload.get(&#x27;ok&#x27;) is not True:
+AttributeError: &#x27;list&#x27; object has no attribute &#x27;get&#x27;
+</pre></td></tr><tr><td>__main__.Behavior.test_null_bvid_is_filtered</td><td>P1</td><td>open</td><td><pre>Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 130, in test_null_bvid_is_filtered
+    self.assertIsNone(normalize({&#x27;bvid&#x27;:None},&#x27;q&#x27;))
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 31, in normalize
+    if not re.fullmatch(r&#x27;BV[0-9A-Za-z]{10}&#x27;, bvid):
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\re.py&quot;, line 195, in fullmatch
+    return _compile(pattern, flags).fullmatch(string)
+TypeError: expected string or bytes-like object
+</pre></td></tr><tr><td>__main__.Behavior.test_null_optional_title_does_not_abort</td><td>P1</td><td>open</td><td><pre>Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 133, in test_null_optional_title_does_not_abort
+    self.assertIsInstance(normalize({&#x27;bvid&#x27;:BV,&#x27;title&#x27;:None},&#x27;q&#x27;),dict)
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 35, in normalize
+    title=html.unescape(re.sub(&#x27;&lt;[^&gt;]*&gt;&#x27;, &#x27;&#x27;, item.get(&#x27;title&#x27;, &#x27;&#x27;))),
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\re.py&quot;, line 209, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+TypeError: expected string or bytes-like object
+</pre></td></tr></table><h2>完整执行记录</h2><pre>test_401_and_429_distinct_from_empty (__main__.Behavior) ... ok
+test_detached_snapshot_does_not_erase_cancel_and_conditions (__main__.Behavior) ... FAIL
+test_document_has_retrieval_and_publication_dates (__main__.Behavior) ... FAIL
+test_duration_known_formats (__main__.Behavior) ... ok
+test_missing_cli_data_structured_error (__main__.Behavior) ... ERROR
+test_model_budget_boundaries (__main__.Behavior) ... ok
+test_model_mutable_defaults_isolated (__main__.Behavior) ... ok
+test_model_rejects_empty_query (__main__.Behavior) ... ok
+test_model_rejects_unlisted_source (__main__.Behavior) ... ok
+test_nonobject_cli_payload_structured_error (__main__.Behavior) ... ERROR
+test_normalize_preserves_raw_and_depth (__main__.Behavior) ... ok
+test_null_bvid_is_filtered (__main__.Behavior) ... ERROR
+test_null_optional_title_does_not_abort (__main__.Behavior) ... ERROR
+test_schema_version_rejected (__main__.Behavior) ... ok
+test_service_cancel_and_active_revision_guard (__main__.Behavior) ... ok
+test_service_quota_zero_never_dispatches (__main__.Behavior) ... ok
+test_shell_characters_remain_single_argument (__main__.Behavior) ... ok
+test_storage_reopen_and_recovery (__main__.Behavior) ... ok
+
+======================================================================
+ERROR: test_missing_cli_data_structured_error (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 164, in test_missing_cli_data_structured_error
+    with self.assertRaises(SourceError): self.run_cli({&#x27;ok&#x27;:True,&#x27;schema_version&#x27;:&#x27;1&#x27;})
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 148, in run_cli
+    return asyncio.run(Bilibili().call(&#x27;search&#x27;,&#x27;q&#x27;))
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py&quot;, line 44, in run
+    return loop.run_until_complete(main)
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py&quot;, line 649, in run_until_complete
+    return future.result()
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 69, in call
+    return payload[&#x27;data&#x27;]
+KeyError: &#x27;data&#x27;
+
+======================================================================
+ERROR: test_nonobject_cli_payload_structured_error (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 161, in test_nonobject_cli_payload_structured_error
+    with self.assertRaises(SourceError): self.run_cli([])
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 148, in run_cli
+    return asyncio.run(Bilibili().call(&#x27;search&#x27;,&#x27;q&#x27;))
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py&quot;, line 44, in run
+    return loop.run_until_complete(main)
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py&quot;, line 649, in run_until_complete
+    return future.result()
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 62, in call
+    if process.returncode or payload.get(&#x27;ok&#x27;) is not True:
+AttributeError: &#x27;list&#x27; object has no attribute &#x27;get&#x27;
+
+======================================================================
+ERROR: test_null_bvid_is_filtered (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 130, in test_null_bvid_is_filtered
+    self.assertIsNone(normalize({&#x27;bvid&#x27;:None},&#x27;q&#x27;))
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 31, in normalize
+    if not re.fullmatch(r&#x27;BV[0-9A-Za-z]{10}&#x27;, bvid):
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\re.py&quot;, line 195, in fullmatch
+    return _compile(pattern, flags).fullmatch(string)
+TypeError: expected string or bytes-like object
+
+======================================================================
+ERROR: test_null_optional_title_does_not_abort (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 133, in test_null_optional_title_does_not_abort
+    self.assertIsInstance(normalize({&#x27;bvid&#x27;:BV,&#x27;title&#x27;:None},&#x27;q&#x27;),dict)
+  File &quot;H:\codex\skill插件安装\research-codex\research_service\bilibili.py&quot;, line 35, in normalize
+    title=html.unescape(re.sub(&#x27;&lt;[^&gt;]*&gt;&#x27;, &#x27;&#x27;, item.get(&#x27;title&#x27;, &#x27;&#x27;))),
+  File &quot;C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\re.py&quot;, line 209, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+TypeError: expected string or bytes-like object
+
+======================================================================
+FAIL: test_detached_snapshot_does_not_erase_cancel_and_conditions (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 40, in test_detached_snapshot_does_not_erase_cancel_and_conditions
+    self.assertEqual((actual[&#x27;status&#x27;],actual[&#x27;brief&#x27;][&#x27;hard_conditions&#x27;]), (&#x27;cancelled&#x27;,[&#x27;本地部署&#x27;]))
+AssertionError: Tuples differ: (&#x27;queued&#x27;, []) != (&#x27;cancelled&#x27;, [&#x27;本地部署&#x27;])
+
+First differing element 0:
+&#x27;queued&#x27;
+&#x27;cancelled&#x27;
+
+- (&#x27;queued&#x27;, [])
++ (&#x27;cancelled&#x27;, [&#x27;本地部署&#x27;])
+
+======================================================================
+FAIL: test_document_has_retrieval_and_publication_dates (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py&quot;, line 137, in test_document_has_retrieval_and_publication_dates
+    self.assertTrue(doc.get(&#x27;retrieved_at&#x27;) or doc.get(&#x27;fetched_at&#x27;), &#x27;No normalized retrieval timestamp&#x27;)
+AssertionError: None is not true : No normalized retrieval timestamp
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.113s
+
+FAILED (failures=2, errors=4)
+</pre><h2>限制与后续</h2><p>本机Pydantic 2.9.2与项目固定2.11.5不同，结果需固定环境复核。字段日期命名测试属于方案语义检查，若正式契约另有规范应调整映射。已测试实际ResearchService的零额度禁止派发、阻塞搜索取消、运行中修订拒绝，均通过；尚未测试HTTP/MCP、真实子进程取消或UI。真实来源0次，不提供发布通过结论。对照组遵循leader-decision-001：原生GPTR、普通Codex、增强插件。</p></html><h2>定向复核说明</h2><p>Store交错快照覆盖已经在底层API复现：cancelled及新增硬条件被旧快照覆盖回queued和空条件。但实际ResearchService会等待取消worker，并拒绝运行中修订；这两个服务入口测试通过，因此本轮未证实用户入口会触发丢更新，不能把存储风险报告成已复现的服务取消故障。</p><p>本轮另执行本机 bili --version，实际输出 bili, version 0.6.2。当前适配器每次从PATH解析可执行文件、仅写固定版本字符串；本机版本相符，但仍缺少逐次运行版本验证。此项是来源追溯设计风险，不是本轮发现了版本不符。原始pubdate保留在raw中，缺的是标准化发布日期与取得时间。</p>

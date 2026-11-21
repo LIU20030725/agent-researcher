@@ -1,0 +1,33 @@
+# Independent acceptance tests
+
+These scripts record **iteration-specific snapshots**, including historical failures. They are not one current-green suite. Read each matching `reports/testing-*.html` and JSON for the tested source hashes, assumptions, and limitations. Plans explicitly marked `prepared_not_executed` are not execution evidence.
+
+Run Python scripts with the prepared project Python 3.12 environment from the repository root, for example:
+
+```powershell
+.venv/Scripts/python.exe tests/testing_privacy_040.py
+```
+
+The environment must already contain the pinned editable project, pinned GPT Researcher checkout and locked dependencies. These tests do not authorize downloads, paid APIs, live models, or access to private user documents. Worker harnesses replace model HTTP and block socket/DNS; synthetic credentials and text sentinels are intentional. Avoid running historical scripts indiscriminately: some early HTTP/MCP tests target the existing local service and create synthetic tasks. `testing_arxiv_005.py --live` performs real public arXiv calls and requires separate authorization; do not enable it as part of offline regression.
+
+Useful recent entry points:
+
+| Script | Scope |
+|---|---|
+| `testing_resume_026.py` | Actual ASGI/service/SQLite assessment-only resume with fake worker HTTP |
+| `testing_tavily_027.py` | Offline quota concurrency/reopen/timeout boundaries |
+| `testing_mcp_029.py` | MCP function/dispatcher and ASGI route boundaries |
+| `testing_prompt_038.py` | Actual GPTR native prompts, Tone and bounded model requests |
+| `testing_associations_034.py` | Source associations and revision evidence snapshots |
+| `testing_history_ui_035.cjs` | Installed Edge headless, isolated browser fixture and actual extension JS |
+| `testing_exclusion_036.py` | Deterministic source exclusion and actual fake model requests |
+| `testing_detailed_037.py` | Actual original Detailed/parser/keyword flow and interrupted-worker artifact |
+| `testing_privacy_040.py` | Threaded diagnostic privacy and Detailed focused regression |
+
+The browser test uses an already-installed Playwright package and Edge executable at explicit local paths. Adapt these paths to an equivalent prepared installation; no packages are bundled. It isolates extension behavior from original upstream scripts, so it is not the live UI integration verdict.
+
+For installer testing, first run `testing_installer_fixture.py`, then `testing_installer_031.py`. This creates an isolated local clone and a synthetic venv referencing existing packages. Its generated path file and clone are intentionally ignored. This verifies **local-checkout reference reconstruction**, not clean-machine distribution.
+
+Generated clone/venv/database/worker directories are excluded. The `reports/testing-037-interrupted-task.json`, `testing-037-actual-stage-draft.json`, and `testing-037-model-ledger.jsonl` are retained synthetic artifacts from an actual interrupted fake worker for a read-only isolated UI viewer. Do not load them into the user's primary task database.
+
+Original 037/039 privacy-failure reports are preserved even though 040 passed the later repair. The focused synthetic parser stderr excerpt is retained as `reports/testing-039-parser-stderr-synthetic.txt`; it contains fake sentinel text, not a real model response. Broader generated captures are omitted when the compact JSON evidence already records the outcome. No source/platform benchmark quality is inferred from mock success.

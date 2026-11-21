@@ -1,0 +1,226 @@
+{
+  "status": {
+    "role": "testing",
+    "iteration": 3,
+    "updated_at": "2026-11-21T15:47:18.892973+00:00",
+    "state": "executed",
+    "release_verdict": "not_ready",
+    "offline_run": 19,
+    "offline_failures": 0,
+    "http_mcp_checks": 13,
+    "http_mcp_failures": 0,
+    "remote_source_calls": 0,
+    "pydantic": "2.11.5",
+    "source_hashes": {
+      "research_service\\app.py": "bbbaed7d2c81dff81bb8604feef2eca78df093543f79153fe67adc9631d150d9",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\mcp_server.py": "e211301ebed1e4f7e3d703022e1d553fb7d2d3d74ec9c95c0704f1076c6a0bfe",
+      "research_service\\models.py": "d2b890be5e9f63174ce660a24f7b7ca9b5715f62c9f042ec366001c95c2f8bfd",
+      "research_service\\service.py": "cfe9bbd0afa9c4c592e079a4ccd10aed02d1f2475080e991b3b784a631138a7e",
+      "research_service\\storage.py": "61fbe9b3b0a555e7d994538cffbc8e704896b4d7d1166989bfe78cadaef16ac6",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "report": "reports/testing-003.html",
+    "previous_findings": "six failing cases now retested with stale-write rejection and CLI version-probe aware fixtures",
+    "limits": [
+      "HTTP server running source hash cannot be attested through current API",
+      "No live Bilibili task repeated; quota-zero tasks only",
+      "original GPTR/model/paid-source lifecycle not tested"
+    ]
+  },
+  "checks": [
+    {
+      "name": "HTTP health",
+      "expected": "200",
+      "actual": {
+        "code": 200,
+        "body": {
+          "status": "ok",
+          "mode": "metadata-only",
+          "paid_sources": false
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP create",
+      "expected": "202 queued with persistent ID",
+      "actual": {
+        "code": 202,
+        "task_id": "0f6809dee1bc45b5a3828d641620a0a7"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP zero quota",
+      "expected": "partial/quota_exhausted, zero reserved calls",
+      "actual": {
+        "task_id": "0f6809dee1bc45b5a3828d641620a0a7",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:13.513472+00:00",
+        "updated_at": "2026-11-21T15:47:13.530971+00:00",
+        "brief": {
+          "query": "testing-003 zero budget",
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "sources": [
+            "bilibili"
+          ],
+          "max_source_calls": 0,
+          "max_results": 2
+        },
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# testing-003 zero budget\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n\n## Sources\n\n## Gaps\n- bilibili: Task call limit reached; no request sent.",
+        "gaps": [
+          "bilibili: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 3
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP invalid source",
+      "expected": "422",
+      "actual": {
+        "code": 422,
+        "body": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"sources\",0],\"msg\":\"Input should be 'bilibili', 'web', 'x', 'youtube' or 'patents'\",\"input\":\"paid_backend\",\"ctx\":{\"expected\":\"'bilibili', 'web', 'x', 'youtube' or 'patents'\"}}]}"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP unconfigured source",
+      "expected": "partial/unconfigured, not empty",
+      "actual": {
+        "task_id": "0cbcdad1ef6a4936ababb50cb6ee0325",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:14.373970+00:00",
+        "updated_at": "2026-11-21T15:47:14.379969+00:00",
+        "brief": {
+          "query": "testing-003 unavailable source",
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "sources": [
+            "x"
+          ],
+          "max_source_calls": 0,
+          "max_results": 2
+        },
+        "source_runs": [
+          {
+            "platform": "x",
+            "status": "unconfigured",
+            "result_count": 0,
+            "error": "Not enabled: validated free configuration and adapter required."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# testing-003 unavailable source\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n\n## Sources\n\n## Gaps\n- x: not enabled; no request sent.",
+        "gaps": [
+          "x: not enabled; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 3
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP missing ",
+      "expected": "404",
+      "actual": {
+        "code": 404,
+        "body": "{\"error\":\"Task not found\"}"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP missing /export",
+      "expected": "404",
+      "actual": {
+        "code": 404,
+        "body": "{\"error\":\"Task not found\"}"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP missing /cancel",
+      "expected": "404",
+      "actual": {
+        "code": 404,
+        "body": "{\"error\":\"Task not found\"}"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP missing /revise",
+      "expected": "404",
+      "actual": {
+        "code": 404,
+        "body": "{\"error\":\"Task not found\"}"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP export json",
+      "expected": "exact task/report or invalid=422",
+      "actual": {
+        "code": 200,
+        "matches": true
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP export markdown",
+      "expected": "exact task/report or invalid=422",
+      "actual": {
+        "code": 200,
+        "matches": true
+      },
+      "status": "pass"
+    },
+    {
+      "name": "HTTP export invalid",
+      "expected": "exact task/report or invalid=422",
+      "actual": {
+        "code": 422,
+        "matches": true
+      },
+      "status": "pass"
+    },
+    {
+      "name": "MCP stdio same task state",
+      "expected": "same task/revision/status/source_runs/documents as HTTP",
+      "actual": {
+        "task_id": "0f6809dee1bc45b5a3828d641620a0a7",
+        "status": "partial",
+        "tools": [
+          "create_research",
+          "get_research",
+          "get_results",
+          "cancel_research",
+          "revise_research",
+          "export_results",
+          "get_source_status"
+        ]
+      },
+      "status": "pass"
+    }
+  ],
+  "unittest": "test_401_and_429_distinct_from_empty (__main__.UpdatedBehavior.test_401_and_429_distinct_from_empty) ... ok\ntest_detached_snapshot_does_not_erase_cancel_and_conditions (__main__.UpdatedBehavior.test_detached_snapshot_does_not_erase_cancel_and_conditions) ... ok\ntest_document_has_retrieval_and_publication_dates (__main__.UpdatedBehavior.test_document_has_retrieval_and_publication_dates) ... ok\ntest_duration_known_formats (__main__.UpdatedBehavior.test_duration_known_formats) ... ok\ntest_missing_cli_data_structured_error (__main__.UpdatedBehavior.test_missing_cli_data_structured_error) ... ok\ntest_model_budget_boundaries (__main__.UpdatedBehavior.test_model_budget_boundaries) ... ok\ntest_model_mutable_defaults_isolated (__main__.UpdatedBehavior.test_model_mutable_defaults_isolated) ... ok\ntest_model_rejects_empty_query (__main__.UpdatedBehavior.test_model_rejects_empty_query) ... ok\ntest_model_rejects_unlisted_source (__main__.UpdatedBehavior.test_model_rejects_unlisted_source) ... ok\ntest_nonobject_cli_payload_structured_error (__main__.UpdatedBehavior.test_nonobject_cli_payload_structured_error) ... ok\ntest_normalize_preserves_raw_and_depth (__main__.UpdatedBehavior.test_normalize_preserves_raw_and_depth) ... ok\ntest_null_bvid_is_filtered (__main__.UpdatedBehavior.test_null_bvid_is_filtered) ... ok\ntest_null_optional_title_does_not_abort (__main__.UpdatedBehavior.test_null_optional_title_does_not_abort) ... ok\ntest_schema_version_rejected (__main__.UpdatedBehavior.test_schema_version_rejected) ... ok\ntest_service_cancel_and_active_revision_guard (__main__.UpdatedBehavior.test_service_cancel_and_active_revision_guard) ... ok\ntest_service_quota_zero_never_dispatches (__main__.UpdatedBehavior.test_service_quota_zero_never_dispatches) ... ok\ntest_shell_characters_remain_single_argument (__main__.UpdatedBehavior.test_shell_characters_remain_single_argument) ... ok\ntest_storage_reopen_and_recovery (__main__.UpdatedBehavior.test_storage_reopen_and_recovery) ... ok\ntest_wrong_runtime_version_blocks_network_command (__main__.UpdatedBehavior.test_wrong_runtime_version_blocks_network_command) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.184s\n\nOK\n"
+}

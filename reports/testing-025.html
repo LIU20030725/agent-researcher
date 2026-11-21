@@ -1,0 +1,313 @@
+<!doctype html><meta charset="utf-8"><h1>Worker释放后复验</h1><p>复现：.venv/Scripts/python.exe tests/testing_worker_025.py。真实子进程假模型，非live。预期/实际逐项见下；失败为open，成功仅限当前稳定快照。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 25,
+  &quot;records&quot;: [
+    {
+      &quot;name&quot;: &quot;success transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 3,
+        &quot;budget&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success worker assessment outcome&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;assessment_status&quot;: &quot;completed&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success complete unknown matrix preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;cell_count&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 3,
+        &quot;budget&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid worker assessment outcome&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;assessment_status&quot;: &quot;invalid_output&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid complete unknown matrix preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;cell_count&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 2,
+        &quot;budget&quot;: 2
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 worker assessment outcome&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;assessment_status&quot;: &quot;skipped_budget&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 complete unknown matrix preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;cell_count&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill_assessment transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 3,
+        &quot;budget&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill_assessment report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill_assessment report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill after assessment dispatch keeps unknown reservation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: [
+        {
+          &quot;index&quot;: 0,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;input_bytes_reserved&quot;: 3165,
+          &quot;output_tokens_reserved&quot;: 512,
+          &quot;usage&quot;: {
+            &quot;prompt_tokens&quot;: 10,
+            &quot;completion_tokens&quot;: 5,
+            &quot;total_tokens&quot;: 15
+          }
+        },
+        {
+          &quot;index&quot;: 1,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;input_bytes_reserved&quot;: 2942,
+          &quot;output_tokens_reserved&quot;: 512,
+          &quot;usage&quot;: {
+            &quot;prompt_tokens&quot;: 10,
+            &quot;completion_tokens&quot;: 5,
+            &quot;total_tokens&quot;: 15
+          }
+        },
+        {
+          &quot;index&quot;: 2,
+          &quot;status&quot;: &quot;unknown&quot;,
+          &quot;input_bytes_reserved&quot;: 3042,
+          &quot;output_tokens_reserved&quot;: 512
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;assessment-only preserves report and uses one assessment dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;report&quot;: &quot;# Saved report\r\n中文 exact bytes\n&quot;,
+        &quot;model_ledger&quot;: [
+          {
+            &quot;index&quot;: 0,
+            &quot;status&quot;: &quot;success&quot;,
+            &quot;input_bytes_reserved&quot;: 3042,
+            &quot;output_tokens_reserved&quot;: 512,
+            &quot;usage&quot;: {
+              &quot;prompt_tokens&quot;: 10,
+              &quot;completion_tokens&quot;: 5,
+              &quot;total_tokens&quot;: 15
+            }
+          }
+        ],
+        &quot;engine&quot;: &quot;saved_report&quot;,
+        &quot;assessment_run&quot;: {
+          &quot;status&quot;: &quot;completed&quot;,
+          &quot;result&quot;: {
+            &quot;schema_version&quot;: 1,
+            &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+            &quot;fact_verified&quot;: false,
+            &quot;validation_status&quot;: &quot;valid&quot;,
+            &quot;coverage_complete&quot;: true,
+            &quot;issues&quot;: [],
+            &quot;assessments&quot;: [
+              {
+                &quot;document_id&quot;: &quot;patent:one&quot;,
+                &quot;conditions&quot;: [
+                  {
+                    &quot;condition_id&quot;: &quot;c000&quot;,
+                    &quot;condition&quot;: &quot;local deployment&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  },
+                  {
+                    &quot;condition_id&quot;: &quot;c001&quot;,
+                    &quot;condition&quot;: &quot;licensing&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  }
+                ]
+              },
+              {
+                &quot;document_id&quot;: &quot;local:one&quot;,
+                &quot;conditions&quot;: [
+                  {
+                    &quot;condition_id&quot;: &quot;c000&quot;,
+                    &quot;condition&quot;: &quot;local deployment&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  },
+                  {
+                    &quot;condition_id&quot;: &quot;c001&quot;,
+                    &quot;condition&quot;: &quot;licensing&quot;,
+                    &quot;required_basis&quot;: &quot;content&quot;,
+                    &quot;status&quot;: &quot;unknown&quot;,
+                    &quot;reason&quot;: &quot;Fixture does not prove semantic condition&quot;,
+                    &quot;evidence_ids&quot;: [],
+                    &quot;judgment_origin&quot;: &quot;model_suggestion&quot;,
+                    &quot;fact_verified&quot;: false,
+                    &quot;validation&quot;: &quot;schema_and_provenance_valid_not_fact_checked&quot;
+                  }
+                ]
+              }
+            ],
+            &quot;accepted_cells&quot;: 4,
+            &quot;expected_cells&quot;: 4
+          },
+          &quot;calls_used&quot;: 1,
+          &quot;fact_verified&quot;: false,
+          &quot;ledger_indices&quot;: [
+            0
+          ],
+          &quot;report_checkpoint&quot;: &quot;saved&quot;,
+          &quot;source_revision&quot;: 1,
+          &quot;mode&quot;: &quot;assessment_only&quot;
+        }
+      }
+    },
+    {
+      &quot;name&quot;: &quot;assessment-only records source revision and preserves old unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: [
+        {
+          &quot;assessment&quot;: true,
+          &quot;claim_present&quot;: true,
+          &quot;private_path_present&quot;: false,
+          &quot;secret_present&quot;: false,
+          &quot;raw_present&quot;: false,
+          &quot;durable_unknown_before_dispatch&quot;: true,
+          &quot;input_bytes&quot;: 3042
+        }
+      ]
+    }
+  ],
+  &quot;source_stable&quot;: true,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\gptr.py&quot;: &quot;b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\gptr.py&quot;: &quot;b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-025.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Real subprocess, mocked model only; socket/DNS denied by harness&quot;,
+    &quot;Worker only: service resume persistence and actual retrieval coverage remain unverified&quot;,
+    &quot;Tavily two-permit issue remains open in testing-024&quot;
+  ]
+}</pre>

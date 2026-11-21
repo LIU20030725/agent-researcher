@@ -1,0 +1,239 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 020</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>评估修复与真实worker独立复验</h1><p>复现：.venv/Scripts/python.exe tests/testing_worker_020.py。真实GPTResearcher子进程、假模型HTTP，外网socket/DNS禁止；只有Windows内部socketpair豁免。017旧失败报告保留。每次假派发先检查磁盘unknown预约。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 20,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:33:19.199658+00:00&quot;,
+  &quot;records&quot;: [
+    {
+      &quot;name&quot;: &quot;017 independent citation regression&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;run&quot;: 15,
+        &quot;failures&quot;: 0
+      }
+    },
+    {
+      &quot;name&quot;: &quot;safe source payload metadata whitelist&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;absolute_local_metadata_removed&quot;: true,
+        &quot;raw_and_secret_markers_removed&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 3,
+        &quot;budget&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success worker assessment outcome&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;assessment_status&quot;: &quot;completed&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;success complete unknown matrix preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;cell_count&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 3,
+        &quot;budget&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid worker assessment outcome&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;assessment_status&quot;: &quot;invalid_output&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid complete unknown matrix preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;cell_count&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 2,
+        &quot;budget&quot;: 2
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 worker assessment outcome&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;ok&quot;: true,
+        &quot;assessment_status&quot;: &quot;skipped_budget&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;budget2 complete unknown matrix preserved&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;cell_count&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill_assessment transport privacy and shared budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;dispatch_count&quot;: 3,
+        &quot;budget&quot;: 4
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill_assessment report received real claim context&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;claim_seen_in_report_call&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill_assessment report checkpoint retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: {
+        &quot;schema_version&quot;: 1,
+        &quot;report&quot;: &quot;# CHECKPOINT_REPORT_SENTINEL\nClaim text is present in source context. The conclusion remains unknown.&quot;,
+        &quot;assessment_complete&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;kill after assessment dispatch keeps unknown reservation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;actual&quot;: [
+        {
+          &quot;index&quot;: 0,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;input_bytes_reserved&quot;: 3061,
+          &quot;output_tokens_reserved&quot;: 512,
+          &quot;usage&quot;: {
+            &quot;prompt_tokens&quot;: 10,
+            &quot;completion_tokens&quot;: 5,
+            &quot;total_tokens&quot;: 15
+          }
+        },
+        {
+          &quot;index&quot;: 1,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;input_bytes_reserved&quot;: 2786,
+          &quot;output_tokens_reserved&quot;: 512,
+          &quot;usage&quot;: {
+            &quot;prompt_tokens&quot;: 10,
+            &quot;completion_tokens&quot;: 5,
+            &quot;total_tokens&quot;: 15
+          }
+        },
+        {
+          &quot;index&quot;: 2,
+          &quot;status&quot;: &quot;unknown&quot;,
+          &quot;input_bytes_reserved&quot;: 3042,
+          &quot;output_tokens_reserved&quot;: 512
+        }
+      ]
+    }
+  ],
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;398388bae9ea0d4fa06fc2c75838b1f8333e8e37194142a81d61389baa5b4737&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;64a00fdae379fcef6c9a9e804e6da5cf740b2b587282b900602d3e6307a26494&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;0d48a115c63c09c0597025014ea045b9e49f72aef77e4e1bec2ee9935373fdf7&quot;
+  },
+  &quot;source_stable&quot;: false,
+  &quot;report&quot;: &quot;reports/testing-020.html&quot;,
+  &quot;real_model_calls&quot;: 0,
+  &quot;real_platform_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;worker-level actual subprocess only; service persistence/cancellation/resume not covered&quot;,
+    &quot;privacy checks cover metadata fields, not arbitrary secrets intentionally contained in source text&quot;,
+    &quot;claims reaching report prompt does not prove semantic report correctness&quot;,
+    &quot;four fixed fake-response scenarios are not live model quality tests&quot;
+  ]
+}</pre><h2>引用回归</h2><pre>test_bad_quote_offset_and_depth_rejected (testing_assessment_017.AssessmentTests.test_bad_quote_offset_and_depth_rejected) ... ok
+test_duplicate_rows_fail_closed (testing_assessment_017.AssessmentTests.test_duplicate_rows_fail_closed) ... ok
+test_forged_and_cross_document_ids_rejected (testing_assessment_017.AssessmentTests.test_forged_and_cross_document_ids_rejected) ... ok
+test_forged_page_locator_rejected (testing_assessment_017.AssessmentTests.test_forged_page_locator_rejected) ... ok
+test_full_matrix_valid_but_not_fact_verified (testing_assessment_017.AssessmentTests.test_full_matrix_valid_but_not_fact_verified) ... ok
+test_input_limits_do_not_silently_drop_conditions (testing_assessment_017.AssessmentTests.test_input_limits_do_not_silently_drop_conditions) ... ok
+test_input_not_mutated_and_prompt_data_has_two_roles (testing_assessment_017.AssessmentTests.test_input_not_mutated_and_prompt_data_has_two_roles) ... ok
+test_invalid_and_oversized_json_keeps_full_matrix (testing_assessment_017.AssessmentTests.test_invalid_and_oversized_json_keeps_full_matrix) ... ok
+test_legal_conclusion_always_unknown (testing_assessment_017.AssessmentTests.test_legal_conclusion_always_unknown) ... ok
+test_missing_rows_and_conditions_retained_unknown (testing_assessment_017.AssessmentTests.test_missing_rows_and_conditions_retained_unknown) ... ok
+test_model_cannot_downgrade_required_basis (testing_assessment_017.AssessmentTests.test_model_cannot_downgrade_required_basis) ... ok
+test_no_model_fallback_complete_unknown (testing_assessment_017.AssessmentTests.test_no_model_fallback_complete_unknown) ... ok
+test_oversized_reason_rejected (testing_assessment_017.AssessmentTests.test_oversized_reason_rejected) ... ok
+test_patent_abstract_cannot_support_claims (testing_assessment_017.AssessmentTests.test_patent_abstract_cannot_support_claims) ... ok
+test_video_metadata_cannot_support_content (testing_assessment_017.AssessmentTests.test_video_metadata_cannot_support_content) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.004s
+
+OK
+</pre><p>四模式：评估有效JSON、无效JSON、2次总预算导致评估跳过、评估派发后硬终止。详情含完整worker结果和磁盘checkpoint/ledger。检查点仅证明报告保存，不代表评估完成，也不代表服务恢复已经实现。失败open；blocked表示未触达目标。</p></html>

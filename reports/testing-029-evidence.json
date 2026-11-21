@@ -1,0 +1,61 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 29,
+    "run": 8,
+    "failures": 0,
+    "source_stable": true,
+    "source_hashes_before": {
+      "research_service\\mcp_server.py": "da23e43ca6518534da958ebbfc1df219130b677de7e2786fdcc296e9dd7f2020",
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\models.py": "799e4ec5ff0badbd1985f7b7c430470dc8976a674a21484c418add3e75b7ded4",
+      "research_service\\storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3"
+    },
+    "source_hashes_after": {
+      "research_service\\mcp_server.py": "da23e43ca6518534da958ebbfc1df219130b677de7e2786fdcc296e9dd7f2020",
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\models.py": "799e4ec5ff0badbd1985f7b7c430470dc8976a674a21484c418add3e75b7ded4",
+      "research_service\\storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3"
+    },
+    "unmocked_network_attempts": [],
+    "observations": {
+      "dispatcher_rejections": [
+        "ToolError",
+        "ToolError",
+        "ToolError"
+      ],
+      "dispatcher_valid_get": "[TextContent(type='text', text='{\\n  \"task_id\": \"4b1b53f609f54cf785cadb3bc35e19d0\",\\n  \"revision_id\": 3,\\n  \"status\": \"partial\",\\n  \"created_at\": \"2026-11-21T16:54:33.678444+00:00\",\\n  \"updated_at\": \"2026-11-21T16:54:33.681445+00:00\",\\n  \"brief\": {\\n    \"query\": \"export fixture\",\\n    \"purpose\": \"\",\\n    \"preferences\": [],\\n    \"region\": \"\",\\n    \"language\": \"\",\\n    \"date_from\": null,\\n    \"date_to\": null,\\n    \"hard_conditions\": [],\\n    \"exclusions\": [],\\n    \"outline\": [],\\n    \"source_queries\": {},\\n    \"generate_report\": false,\\n    \"bilibili_backend\": \"raw\",\\n    \"web_backend\": \"public\",\\n    \"local_files\": [],\\n    \"source_urls\": [],\\n    \"sources\": [\\n      \"web\"\\n    ],\\n    \"max_source_calls\": 2,\\n    \"max_results\": 2\\n  },\\n  \"source_runs\": [\\n    {\\n      \"platform\": \"web\",\\n      \"status\": \"unknown\",\\n      \"provider_requests\": 1\\n    }\\n  ],\\n  \"documents\": [\\n    {\\n      \"document_id\": \"web:fixture\",\\n      \"platform\": \"web\",\\n      \"original_id\": \"https://example.inva",
+      "unvalidated_task_ids": [],
+      "http_constraints": {
+        "invalid_cases": 45,
+        "all_422": true,
+        "valid_200": true,
+        "missing_valid_404": true,
+        "encoded_slash_export": "200 expected router normalization; MCP rejects encoded slash before HTTP"
+      },
+      "export": "Exact saved revision3 task including evidence, original source fields, prior revision and unknown ledgers; Markdown exactly report only, not full audit export",
+      "source_status_keys": [
+        "bilibili",
+        "arxiv",
+        "youtube",
+        "patents",
+        "local",
+        "web",
+        "x"
+      ],
+      "read_route_injection": {
+        "request_paths": [],
+        "returned_report_instead_of_task": false
+      }
+    },
+    "report": "reports/testing-029.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Actual MCP call_tool dispatcher and registered functions, actual ASGI routes; HTTP bridge logs captured and socket/DNS denied",
+      "No installed cache stdio attestation in this round; source snapshot tested independently",
+      "HTTP URL encoded slash normalizes to export route; TaskId validates the resulting segment, MCP rejects original injected ID",
+      "028 original failure report retained; no live source/model"
+    ]
+  },
+  "execution": "test_actual_mcp_dispatcher_validation_and_valid_get (__main__.FixedTests.test_actual_mcp_dispatcher_validation_and_valid_get) ... ok\ntest_all_task_entrypoints_reject_path_query_fragment (__main__.FixedTests.test_all_task_entrypoints_reject_path_query_fragment) ... ok\ntest_direct_http_task_constraints (__main__.FixedTests.test_direct_http_task_constraints) ... ok\ntest_invalid_export_format_zero_dispatch (__main__.FixedTests.test_invalid_export_format_zero_dispatch) ... ok\ntest_invalid_types_and_lengths_zero_http (__main__.FixedTests.test_invalid_types_and_lengths_zero_http) ... ok\ntest_mcp_exports_exact_rich_saved_task_and_report (__main__.FixedTests.test_mcp_exports_exact_rich_saved_task_and_report) ... ok\ntest_source_status_no_configured_key_disclosure (__main__.FixedTests.test_source_status_no_configured_key_disclosure) ... ok\ntest_task_id_cannot_change_read_route (__main__.FixedTests.test_task_id_cannot_change_read_route) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.912s\n\nOK\n"
+}

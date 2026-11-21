@@ -1,0 +1,44 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 16,
+    "updated_at": "2026-11-21T16:22:10.570762+00:00",
+    "run": 11,
+    "failures": 0,
+    "source_hash_before": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "source_hash_after": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "source_stable": true,
+    "observations": {
+      "transport_observed_operations": [
+        {
+          "path": "/x/web-interface/nav",
+          "method": "GET",
+          "cookie_present": false
+        },
+        {
+          "path": "/x/web-interface/wbi/search/type",
+          "method": "GET",
+          "cookie_present": false
+        },
+        {
+          "path": "/x/web-interface/view",
+          "method": "GET",
+          "cookie_present": false
+        }
+      ],
+      "pure_signer_version": "17.4.2"
+    },
+    "report": "reports/testing-016.html",
+    "live_http_calls": 0,
+    "cookie_reads": 0,
+    "real_model_calls": 0,
+    "release_verdict": "not_ready",
+    "limits": [
+      "service integration and persistent budget not tested",
+      "count evidence is MockTransport request capture, not subprocess count",
+      "actual pinned signer subprocess invoked with its socket/DNS guards; no remote signing service",
+      "Codex plugin installed/enabled is not host tool end-to-end acceptance"
+    ]
+  },
+  "unittest": "test_cancellation_one_dispatch_no_followup (__main__.RawTests.test_cancellation_one_dispatch_no_followup) ... ok\ntest_fetch_mismatch_one_request (__main__.RawTests.test_fetch_mismatch_one_request) ... ok\ntest_invalid_signer_response_zero_search_dispatch (__main__.RawTests.test_invalid_signer_response_zero_search_dispatch) ... ok\ntest_metadata_source_fields_and_unknowns (__main__.RawTests.test_metadata_source_fields_and_unknowns) ... ok\ntest_prepare_missing_interpreter_zero_http (__main__.RawTests.test_prepare_missing_interpreter_zero_http) ... ok\ntest_prepare_search_fetch_observed_three_http (__main__.RawTests.test_prepare_search_fetch_observed_three_http) ... ok\ntest_rate_and_auth_no_retries (__main__.RawTests.test_rate_and_auth_no_retries) ... ok\ntest_search_without_prepare_zero_http (__main__.RawTests.test_search_without_prepare_zero_http) ... ok\ntest_signature_rejection_does_not_refresh_retry (__main__.RawTests.test_signature_rejection_does_not_refresh_retry) ... ok\ntest_signer_environment_isolation (__main__.RawTests.test_signer_environment_isolation) ... ok\ntest_timeout_transport_no_retry (__main__.RawTests.test_timeout_transport_no_retry) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 2.359s\n\nOK\n"
+}

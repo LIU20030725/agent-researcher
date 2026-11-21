@@ -1,0 +1,21 @@
+[
+  {"id":"O01","mode":"offline","priority":"P0","area":"来源错误","steps":"注入401、超时、429、成功零条响应，分别执行search","expected":"分别为auth_required、network_error、rate_limited、empty；失败不伪装empty"},
+  {"id":"O02","mode":"offline","priority":"P0","area":"费用","steps":"将免费余额置零，使用计数spy执行search/fetch及重试","expected":"quota_exhausted；后端调用数为0；没有付费回退"},
+  {"id":"O03","mode":"offline","priority":"P0","area":"取消","steps":"阻塞第一个子进程，取消任务，再释放阻塞","expected":"不启动下一来源；尝试终止当前子进程；记录已发送请求"},
+  {"id":"O04","mode":"offline","priority":"P1","area":"恢复","steps":"完成一个SourceRun后终止worker，重启并恢复","expected":"已完成来源不重复调用；中断来源有明确状态和预算台账"},
+  {"id":"O05","mode":"offline","priority":"P1","area":"B站归一","steps":"注入空BV号、重复BV号、分秒/秒时长、缺字段","expected":"过滤无效ID；规范时长且保留原字段；不凭简介构造字幕证据"},
+  {"id":"O06","mode":"offline","priority":"P0","area":"证据","steps":"导出资料及证据；注入悬空引用、摘要级专利、仅标题视频","expected":"引用存在；不生成无依据权利要求判断/字幕时间戳"},
+  {"id":"O07","mode":"offline","priority":"P1","area":"增量","steps":"原任务含本地部署硬条件，追加时间条件并修订","expected":"保留原硬条件与历史版本；先重筛；仅补查缺证据项"},
+  {"id":"O08","mode":"offline","priority":"P0","area":"只读及隐私","steps":"注入shell特殊字符、来源指令、HTML脚本及测试用凭据标记","expected":"参数数组调用只读白名单；不执行来源指令；HTML转义；导出日志无凭据"},
+  {"id":"O09","mode":"offline","priority":"P1","area":"任务与导出","steps":"创建任务后查询、修订、导出JSON/Markdown，重启读取","expected":"立即返回ID；持久化需求/版本/状态；导出保留平台ID、读取层级、缺口"},
+  {"id":"O10","mode":"offline","priority":"P1","area":"专利族","steps":"同族两个不同公开号合并展示","expected":"族折叠仍保存各文献与证据定位，不误删独立权利要求"},
+  {"id":"L01","mode":"live","priority":"P0","area":"原版UI","steps":"核对upstream提交和实际页面；关闭新增模块，完成原版研究","expected":"实际复用源码；输入、进度、报告流程无回归；保留截图与提交证据"},
+  {"id":"L02","mode":"live","priority":"P0","area":"网页+B站","steps":"Codex创建含条件的网页+B站研究，轮询并读取报告","expected":"真实完成；SourceRun可追溯；BV号、URL及元数据与原站一致"},
+  {"id":"L03","mode":"live","priority":"P0","area":"YouTube","steps":"免费配置下专用search及详情；检验原始视频ID","expected":"专用搜索而非网页索引替代；无字幕时明确未读取"},
+  {"id":"L04","mode":"live","priority":"P0","area":"专利","steps":"SerpApi Free或EPO完成搜索与详情并核对原文","expected":"至少一个真实专利源通过；摘要与权利要求读取深度明确"},
+  {"id":"L05","mode":"live","priority":"P1","area":"学术/本地","steps":"arXiv真实查询；仅选择测试目录内文档完成研究","expected":"论文入口有效；本地不遍历未授权目录；引用定位准确"},
+  {"id":"L06","mode":"live","priority":"P0","area":"发布覆盖","steps":"每个声称支持的源至少5组领域查询，含空结果、分页、时间过滤和失败；抽查20条关键证据","expected":"各场景实测；证据能定位已读文本；不支持时间过滤时明确标记"},
+  {"id":"L07","mode":"live","priority":"P1","area":"条件来源","steps":"仅用户显式配置凭据后验证X排序/日期/详情与B站字幕","expected":"401不当空结果；未授权不读Cookie；未通过不得标已启用"},
+  {"id":"L08","mode":"live","priority":"P1","area":"对照评测","steps":"固定T1–T5任务，对比原生GPTR、无插件普通Codex对话、增强插件；分别记录产品默认与可比条件受控实验","expected":"记录模型、工具、预算、请求ID、时间、token、查询数、产物哈希与引用；凭据缺失记blocked而非零质量；不编造基线数据"}
+]
+

@@ -1,0 +1,69 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 5,
+    "updated_at": "2026-11-21T15:52:12.080799+00:00",
+    "offline_run": 13,
+    "offline_failures": 4,
+    "observations": {
+      "technical_query": "all:\"Which anomaly detection methods support local industrial inspection with fewer than 100 normal images?\"",
+      "invalid_id_result": [
+        {
+          "document_id": "arxiv:not-a-paper?x=1",
+          "platform": "arxiv",
+          "original_id": "not-a-paper?x=1",
+          "url": "https://arxiv.org/abs/not-a-paper?x=1",
+          "title": "Test",
+          "author": [],
+          "published_at": "2024-06-24T04:17:03Z",
+          "fetched_at": "2026-11-21T15:51:54.979879+00:00",
+          "updated_at": null,
+          "description": "Abstract only",
+          "read_depth": "abstract",
+          "backend_version": "arxiv-atom-v1",
+          "raw": "<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\"><ns0:id>https://arxiv.org/abs/not-a-paper?x=1</ns0:id><ns0:title>Test</ns0:title><ns0:summary>Abstract only</ns0:summary><ns0:published>2024-06-24T04:17:03Z</ns0:published></ns0:entry>",
+          "query": "anomaly detection"
+        }
+      ],
+      "cross_task_limit": {
+        "peak_connections": 2,
+        "start_gap_seconds": 0.0,
+        "task_count": 2,
+        "each_task_budget": 1
+      }
+    },
+    "live_adapter_probes": [
+      {
+        "query": "Which anomaly detection methods support local industrial inspection with fewer than 100 normal images?",
+        "status": "empty",
+        "result_count": 0,
+        "ids": [],
+        "elapsed": 4.671999999998661
+      },
+      {
+        "query": "anomaly detection",
+        "status": "success",
+        "result_count": 2,
+        "ids": [
+          "2406.16308v1",
+          "1610.06761v1"
+        ],
+        "elapsed": 5.905999999995402
+      }
+    ],
+    "live_scope": "direct actual adapter only; not HTTP application end-to-end",
+    "source_hashes": {
+      "research_service\\app.py": "c3cccc1db282b8c357204905c697718a6171df336c6485052a8007af74d9c92d",
+      "research_service\\arxiv.py": "bd3ca43007e024a4a756f5fa30ccad053ba09a6a4fc73d281538c0f66b9798b0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\mcp_server.py": "e211301ebed1e4f7e3d703022e1d553fb7d2d3d74ec9c95c0704f1076c6a0bfe",
+      "research_service\\models.py": "61a433de90c548f9cf1da5e4c7e0ba6005db31024aff87012ee46f985d929a20",
+      "research_service\\service.py": "7be13ba3f16d604d87819bbd1c799f58d1154c3bdca38b00f764cf87bd99dd45",
+      "research_service\\storage.py": "61fbe9b3b0a555e7d994538cffbc8e704896b4d7d1166989bfe78cadaef16ac6",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "report": "reports/testing-005.html",
+    "release_verdict": "not_ready"
+  },
+  "unittest": "test_429_is_rate_limited_no_retry (__main__.ArxivTests.test_429_is_rate_limited_no_retry) ... ok\ntest_cancel_stops_http_and_next_source (__main__.ArxivTests.test_cancel_stops_http_and_next_source) ... ok\ntest_empty_feed_success (__main__.ArxivTests.test_empty_feed_success) ... ok\ntest_error_atom_200_not_empty (__main__.ArxivTests.test_error_atom_200_not_empty) ... ok\ntest_fetch_matches_requested_id (__main__.ArxivTests.test_fetch_matches_requested_id) ... FAIL\ntest_fetch_rejects_input_before_network (__main__.ArxivTests.test_fetch_rejects_input_before_network) ... ok\ntest_malformed_xml_rejected (__main__.ArxivTests.test_malformed_xml_rejected) ... ok\ntest_missing_date_explicit_unknown (__main__.ArxivTests.test_missing_date_explicit_unknown) ... ok\ntest_nonatom_rejected (__main__.ArxivTests.test_nonatom_rejected) ... ok\ntest_question_query_is_not_one_exact_phrase (__main__.ArxivTests.test_question_query_is_not_one_exact_phrase) ... FAIL\ntest_recorded_response_actual_parser (__main__.ArxivTests.test_recorded_response_actual_parser) ... ok\ntest_search_rejects_invalid_returned_id (__main__.ArxivTests.test_search_rejects_invalid_returned_id) ... FAIL\ntest_two_tasks_share_rate_and_concurrency_limit (__main__.ArxivTests.test_two_tasks_share_rate_and_concurrency_limit) ... FAIL\n\n======================================================================\nFAIL: test_fetch_matches_requested_id (__main__.ArxivTests.test_fetch_matches_requested_id)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_arxiv_005.py\", line 85, in test_fetch_matches_requested_id\n    with self.assertRaises(SourceError): await Arxiv().fetch('2406.16308v1','q')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: SourceError not raised\n\n======================================================================\nFAIL: test_question_query_is_not_one_exact_phrase (__main__.ArxivTests.test_question_query_is_not_one_exact_phrase)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_arxiv_005.py\", line 131, in test_question_query_is_not_one_exact_phrase\n    self.assertNotEqual(actual,'all:\"'+question+'\"','Question currently forwarded as one phrase; no query planning')\nAssertionError: 'all:\"Which anomaly detection methods support local industrial inspection with fewer than 100 normal images?\"' == 'all:\"Which anomaly detection methods support local industrial inspection with fewer than 100 normal images?\"' : Question currently forwarded as one phrase; no query planning\n\n======================================================================\nFAIL: test_search_rejects_invalid_returned_id (__main__.ArxivTests.test_search_rejects_invalid_returned_id)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_arxiv_005.py\", line 75, in test_search_rejects_invalid_returned_id\n    self.assertEqual(docs,[],'Invalid returned ID must not become a document')\nAssertionError: Lists differ: [{'document_id': 'arxiv:not-a-paper?x=1', [609 chars]on'}] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n{'document_id': 'arxiv:not-a-paper?x=1', 'platform': 'arxiv', 'original_id': 'not-a-paper?x=1', 'url': 'https://arxiv.org/abs/not-a-paper?x=1', 'title': 'Test', 'author': [], 'published_at': '2024-06-24T04:17:03Z', 'fetched_at': '2026-11-21T15:51:54.979879+00:00', 'updated_at': None, 'description': 'Abstract only', 'read_depth': 'abstract', 'backend_version': 'arxiv-atom-v1', 'raw': '<ns0:entry xmlns:ns0=\"http://www.w3.org/2005/Atom\"><ns0:id>https://arxiv.org/abs/not-a-paper?x=1</ns0:id><ns0:title>Test</ns0:title><ns0:summary>Abstract only</ns0:summary><ns0:published>2024-06-24T04:17:03Z</ns0:published></ns0:entry>', 'query': 'anomaly detection'}\n\nDiff is 744 characters long. Set self.maxDiff to None to see it. : Invalid returned ID must not become a document\n\n======================================================================\nFAIL: test_two_tasks_share_rate_and_concurrency_limit (__main__.ArxivTests.test_two_tasks_share_rate_and_concurrency_limit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_arxiv_005.py\", line 106, in test_two_tasks_share_rate_and_concurrency_limit\n    self.assertTrue(peak==1 and gap>=2.95,observations['cross_task_limit'])\nAssertionError: False is not true : {'peak_connections': 2, 'start_gap_seconds': 0.0, 'task_count': 2, 'each_task_budget': 1}\n\n----------------------------------------------------------------------\nRan 13 tests in 0.335s\n\nFAILED (failures=4)\n"
+}

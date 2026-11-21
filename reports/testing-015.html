@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 015 Snapshot regressions</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>当前源码快照：证据、补搜、启动器与来源隔离回归</h1><p>复现：.venv/Scripts/python.exe tests/testing_snapshot_015.py。实际模块/临时SQLite，网络和进程创建边界使用替身。009/011/012/013历史报告不覆盖。没有编码稳定发布信号，本结论仅针对记录的源码快照。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 15,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:19:15.179654+00:00&quot;,
+  &quot;state&quot;: &quot;current_snapshot_regression&quot;,
+  &quot;stability_author_declared&quot;: false,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;2666fdeb35c8e3536ed82776666b3b26efe28a5bd536d6a458bdabed7b047f50&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;44979b4d613ed873a72337cd39168aff78f4375db2158f21f6f0de74f91eabae&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c&quot;,
+    &quot;research_service\\models.py&quot;: &quot;dcae4d25ae2967df6d3536cf5d0ed739b01ef73c9542889f94d6f1f540328990&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;c7c8aafedd8117e70428cfe58d7403b56d588fe47d8a649162a2c80533e6be0a&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;0960120c3e854471cec613c675ad8e8126ade18a0eced642e12d876cbf936702&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;2666fdeb35c8e3536ed82776666b3b26efe28a5bd536d6a458bdabed7b047f50&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;44979b4d613ed873a72337cd39168aff78f4375db2158f21f6f0de74f91eabae&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c&quot;,
+    &quot;research_service\\models.py&quot;: &quot;dcae4d25ae2967df6d3536cf5d0ed739b01ef73c9542889f94d6f1f540328990&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;c7c8aafedd8117e70428cfe58d7403b56d588fe47d8a649162a2c80533e6be0a&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;0960120c3e854471cec613c675ad8e8126ade18a0eced642e12d876cbf936702&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;source_stable_during_run&quot;: true,
+  &quot;suites&quot;: [
+    {
+      &quot;suite&quot;: &quot;011 evidence&quot;,
+      &quot;run&quot;: 7,
+      &quot;failures&quot;: 0,
+      &quot;errors&quot;: 0,
+      &quot;skipped&quot;: 0
+    },
+    {
+      &quot;suite&quot;: &quot;hash and truncated locator semantics&quot;,
+      &quot;run&quot;: 2,
+      &quot;failures&quot;: 0,
+      &quot;errors&quot;: 0,
+      &quot;skipped&quot;: 0
+    },
+    {
+      &quot;suite&quot;: &quot;012 supplemental budget&quot;,
+      &quot;run&quot;: 8,
+      &quot;failures&quot;: 0,
+      &quot;errors&quot;: 0,
+      &quot;skipped&quot;: 0
+    },
+    {
+      &quot;suite&quot;: &quot;013 launcher&quot;,
+      &quot;run&quot;: 7,
+      &quot;failures&quot;: 0,
+      &quot;errors&quot;: 0,
+      &quot;skipped&quot;: 0
+    },
+    {
+      &quot;suite&quot;: &quot;009 source isolation&quot;,
+      &quot;run&quot;: 5,
+      &quot;failures&quot;: 0,
+      &quot;errors&quot;: 0,
+      &quot;skipped&quot;: 0
+    }
+  ],
+  &quot;total_run&quot;: 29,
+  &quot;total_failures&quot;: 0,
+  &quot;report&quot;: &quot;reports/testing-015.html&quot;,
+  &quot;prior_reports_retained&quot;: [
+    &quot;reports/testing-009.html&quot;,
+    &quot;reports/testing-011.html&quot;,
+    &quot;reports/testing-012.html&quot;,
+    &quot;reports/testing-013.html&quot;
+  ],
+  &quot;real_network_calls&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;scope_notes&quot;: [
+    &quot;current disk snapshot only, not author-stable release&quot;,
+    &quot;source sha256 is original bytes; content_hash describes normalized extracted data including segments&quot;,
+    &quot;page/line tests evaluated independently of content hash&quot;,
+    &quot;Bilibili raw-field module not tested and not a blocker for these suites&quot;
+  ]
+}</pre><h2>独立判定与语义</h2><p>content_hash按当前实现是规范化提取资料哈希，原文件sha256单独保留；同一文件不同提取结果可有不同content_hash，不能据此判定原文件摘要错误。页引用、行引用、截断行末均有独立断言，不因哈希通过自动关闭。专利本轮1次预算应完全不启动需要2次HTTP的操作。launcher面对404占用不启动替代进程；旧服务活动任务不被误杀。</p><h2>011 evidence</h2><pre>test_changed_content_changes_hash (testing_evidence_011.EvidenceTests.test_changed_content_changes_hash) ... ok
+test_different_local_contents_have_distinct_hashes (testing_evidence_011.EvidenceTests.test_different_local_contents_have_distinct_hashes) ... ok
+test_line_quotes_resolve_to_matching_segment (testing_evidence_011.EvidenceTests.test_line_quotes_resolve_to_matching_segment) ... ok
+test_page_quotes_resolve_to_matching_segment (testing_evidence_011.EvidenceTests.test_page_quotes_resolve_to_matching_segment) ... ok
+test_repeat_materialization_stable (testing_evidence_011.EvidenceTests.test_repeat_materialization_stable) ... ok
+test_revision_keeps_content_hash_and_source_sha (testing_evidence_011.EvidenceTests.test_revision_keeps_content_hash_and_source_sha) ... ok
+test_source_sha256_preserved (testing_evidence_011.EvidenceTests.test_source_sha256_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+OK
+</pre><h2>hash and truncated locator semantics</h2><pre>test_extraction_changes_hash_without_rewriting_file_sha (__main__.ExtractionSemantics.test_extraction_changes_hash_without_rewriting_file_sha) ... ok
+test_truncated_line_locator_matches_quote_length (__main__.ExtractionSemantics.test_truncated_line_locator_matches_quote_length) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+</pre><h2>012 supplemental budget</h2><pre>test_cancel_after_dispatch_counts_unknown (testing_supplement_012.Supplement.test_cancel_after_dispatch_counts_unknown) ... ok
+test_exact_two_call_round (testing_supplement_012.Supplement.test_exact_two_call_round) ... ok
+test_lifetime_cap_rejection_is_atomic (testing_supplement_012.Supplement.test_lifetime_cap_rejection_is_atomic) ... ok
+test_network_unknown_outcome_still_consumes_call (testing_supplement_012.Supplement.test_network_unknown_outcome_still_consumes_call) ... ok
+test_old_unused_budget_cannot_expand_new_round (testing_supplement_012.Supplement.test_old_unused_budget_cannot_expand_new_round) ... ok
+test_patent_one_call_round_cannot_start_two_call_operation (testing_supplement_012.Supplement.test_patent_one_call_round_cannot_start_two_call_operation) ... ok
+test_patent_two_call_round_stops_before_detail_account (testing_supplement_012.Supplement.test_patent_two_call_round_stops_before_detail_account) ... ok
+test_zero_addition_rejected_without_mutation (testing_supplement_012.Supplement.test_zero_addition_rejected_without_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.444s
+
+OK
+</pre><h2>013 launcher</h2><pre>test_absent_service_single_hidden_spawn_then_ready (testing_launcher_013.LauncherTests.test_absent_service_single_hidden_spawn_then_ready) ... ok
+test_healthy_existing_service_no_spawn (testing_launcher_013.LauncherTests.test_healthy_existing_service_no_spawn) ... ok
+test_matching_identity_accepted (testing_launcher_013.LauncherTests.test_matching_identity_accepted) ... ok
+test_stale_active_service_refused_no_spawn_or_kill (testing_launcher_013.LauncherTests.test_stale_active_service_refused_no_spawn_or_kill) ... ok
+test_stale_and_missing_build_rejected (testing_launcher_013.LauncherTests.test_stale_and_missing_build_rejected) ... ok
+test_unknown_http_service_404_no_spawn (testing_launcher_013.LauncherTests.test_unknown_http_service_404_no_spawn) ... ok
+test_wrong_upstream_rejected (testing_launcher_013.LauncherTests.test_wrong_upstream_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.067s
+
+OK
+</pre><h2>009 source isolation</h2><pre>test_arxiv_valueerror_continues_bili (testing_isolation_009.Isolation.test_arxiv_valueerror_continues_bili) ... ok
+test_bili_fetch_valueerror_isolated (testing_isolation_009.Isolation.test_bili_fetch_valueerror_isolated) ... ok
+test_known_sourceerror_keeps_partial_report (testing_isolation_009.Isolation.test_known_sourceerror_keeps_partial_report) ... ok
+test_post_dispatch_storage_failure_stops_next_source (testing_isolation_009.Isolation.test_post_dispatch_storage_failure_stops_next_source) ... ok
+test_reservation_storage_failure_stops_before_dispatch (testing_isolation_009.Isolation.test_reservation_storage_failure_stops_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.289s
+
+OK
+</pre><p>失败项保留open，全部通过仅表示本次回归关闭对应可复现问题；不覆盖UI端到端、真实平台、真实模型或最终插件安装发布。</p></html>

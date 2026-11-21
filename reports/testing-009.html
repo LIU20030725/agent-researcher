@@ -1,0 +1,248 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 009</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>来源异常隔离独立回归</h1><p>复现：.venv/Scripts/python.exe tests/testing_isolation_009.py。实际ResearchService与临时SQLite，模拟适配器异常和持久化失败，无网络/模型请求。普通适配器异常应partial、保留已读资料、来源终态failed、报告可读且继续独立来源；持久化失败应停止派发。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 9,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:03:11.037391+00:00&quot;,
+  &quot;run&quot;: 5,
+  &quot;failures&quot;: 2,
+  &quot;source_hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;cf02d2cfae71c208191fb3f4eb87beebf243398d9820a93eeae345757a863bd7&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;9cb831c60736f96a7dfa3a558e4d5fe322eb19096773bd3974765c2f3c98f77d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4cd6fbf58e5d8a2aca9f5161fc4c1ad16c28a0945297831e462c51813c966df1&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;e01f09e218ce26606e9d04f350096e8cba12d2034a4e9bf094bf343afe09b3fb&quot;,
+    &quot;research_service\\models.py&quot;: &quot;346dc5d711d05866bbae64ca68b04465eeb51c58d75f62c615c19d27783bcd25&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;432c6c21b88e5a9bfe136781501352dc0528b00da32b704372f804ff5e675acd&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;4292e2a62dba099bc0476a18273b1b4a076b12545b9881fb10dff8888cc0f020&quot;,
+    &quot;research_service\\web.py&quot;: &quot;540106881571599150462323240d10d3340c2170e14b7bd981641f29b955df6f&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;cf02d2cfae71c208191fb3f4eb87beebf243398d9820a93eeae345757a863bd7&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;9cb831c60736f96a7dfa3a558e4d5fe322eb19096773bd3974765c2f3c98f77d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4cd6fbf58e5d8a2aca9f5161fc4c1ad16c28a0945297831e462c51813c966df1&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;e01f09e218ce26606e9d04f350096e8cba12d2034a4e9bf094bf343afe09b3fb&quot;,
+    &quot;research_service\\models.py&quot;: &quot;346dc5d711d05866bbae64ca68b04465eeb51c58d75f62c615c19d27783bcd25&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;432c6c21b88e5a9bfe136781501352dc0528b00da32b704372f804ff5e675acd&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;4292e2a62dba099bc0476a18273b1b4a076b12545b9881fb10dff8888cc0f020&quot;,
+    &quot;research_service\\web.py&quot;: &quot;540106881571599150462323240d10d3340c2170e14b7bd981641f29b955df6f&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;observations&quot;: {
+    &quot;test_arxiv_valueerror_continues_bili&quot;: {
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;documents&quot;: 0,
+      &quot;report_present&quot;: false,
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;arxiv&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;running&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.844890+00:00&quot;,
+          &quot;backend_version&quot;: &quot;arxiv-atom-v1&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.847890+00:00&quot;
+        }
+      ],
+      &quot;gaps&quot;: [
+        &quot;Unexpected adapter failure. No retry; diagnostic payload withheld.&quot;
+      ]
+    },
+    &quot;test_bili_fetch_valueerror_isolated&quot;: {
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;documents&quot;: 1,
+      &quot;report_present&quot;: false,
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.886888+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.888889+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;running&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.891890+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.893890+00:00&quot;
+        }
+      ],
+      &quot;gaps&quot;: [
+        &quot;Unexpected adapter failure. No retry; diagnostic payload withheld.&quot;
+      ]
+    },
+    &quot;test_known_sourceerror_keeps_partial_report&quot;: {
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;documents&quot;: 1,
+      &quot;report_present&quot;: true,
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.932894+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.934889+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;network_error&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.937391+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;error&quot;: &quot;No retry&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.939388+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;arxiv&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;empty&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.941889+00:00&quot;,
+          &quot;backend_version&quot;: &quot;arxiv-atom-v1&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.943889+00:00&quot;
+        }
+      ],
+      &quot;gaps&quot;: [
+        &quot;bilibili: No retry&quot;
+      ]
+    },
+    &quot;test_post_dispatch_storage_failure_stops_next_source&quot;: {
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;documents&quot;: 0,
+      &quot;report_present&quot;: false,
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:10.981889+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:03:10.983889+00:00&quot;
+        }
+      ],
+      &quot;gaps&quot;: [
+        &quot;Unexpected adapter failure. No retry; diagnostic payload withheld.&quot;
+      ]
+    },
+    &quot;test_reservation_storage_failure_stops_before_dispatch&quot;: {
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;documents&quot;: 0,
+      &quot;report_present&quot;: false,
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;industrial inspection&quot;,
+          &quot;status&quot;: &quot;running&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:03:11.019889+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null
+        }
+      ],
+      &quot;gaps&quot;: [
+        &quot;Unexpected adapter failure. No retry; diagnostic payload withheld.&quot;
+      ]
+    }
+  },
+  &quot;report&quot;: &quot;reports/testing-009.html&quot;,
+  &quot;remote_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre><pre>test_arxiv_valueerror_continues_bili (__main__.Isolation.test_arxiv_valueerror_continues_bili) ... FAIL
+test_bili_fetch_valueerror_isolated (__main__.Isolation.test_bili_fetch_valueerror_isolated) ... FAIL
+test_known_sourceerror_keeps_partial_report (__main__.Isolation.test_known_sourceerror_keeps_partial_report) ... ok
+test_post_dispatch_storage_failure_stops_next_source (__main__.Isolation.test_post_dispatch_storage_failure_stops_next_source) ... ok
+test_reservation_storage_failure_stops_before_dispatch (__main__.Isolation.test_reservation_storage_failure_stops_before_dispatch) ... ok
+
+======================================================================
+FAIL: test_arxiv_valueerror_continues_bili (__main__.Isolation.test_arxiv_valueerror_continues_bili)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_isolation_009.py&quot;, line 40, in test_arxiv_valueerror_continues_bili
+    self.assertEqual(got[&#x27;status&#x27;],&#x27;partial&#x27;);self.service.source.search.assert_awaited_once()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: &#x27;failed&#x27; != &#x27;partial&#x27;
+- failed
++ partial
+
+
+======================================================================
+FAIL: test_bili_fetch_valueerror_isolated (__main__.Isolation.test_bili_fetch_valueerror_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_isolation_009.py&quot;, line 32, in test_bili_fetch_valueerror_isolated
+    self.assertEqual(got[&#x27;status&#x27;],&#x27;partial&#x27;);self.assertEqual(len(got[&#x27;documents&#x27;]),1)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: &#x27;failed&#x27; != &#x27;partial&#x27;
+- failed
++ partial
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.223s
+
+FAILED (failures=2)
+</pre><p>失败项P1 open；存储异常用一次性save故障模拟，并不声称真实断电恢复通过。source_stable为false时需复核修改中的代码。未修改应用源码。</p></html>

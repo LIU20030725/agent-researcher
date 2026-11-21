@@ -1,0 +1,178 @@
+{
+  "role": "testing",
+  "iteration": 7,
+  "updated_at": "2026-11-21T15:59:59.946965+00:00",
+  "report": "reports/testing-007.html",
+  "release_verdict": "not_ready",
+  "source_hashes": {
+    "research_service\\app.py": "cf02d2cfae71c208191fb3f4eb87beebf243398d9820a93eeae345757a863bd7",
+    "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service\\gptr.py": "67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219",
+    "research_service\\gptr_worker.py": "3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328",
+    "research_service\\mcp_server.py": "e01f09e218ce26606e9d04f350096e8cba12d2034a4e9bf094bf343afe09b3fb",
+    "research_service\\models.py": "346dc5d711d05866bbae64ca68b04465eeb51c58d75f62c615c19d27783bcd25",
+    "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service\\service.py": "6344e3cc6acdce161a71e123f8ec8897aa1483f801ec6a0b3f6fa96d235edc7a",
+    "research_service\\storage.py": "4292e2a62dba099bc0476a18273b1b4a076b12545b9881fb10dff8888cc0f020",
+    "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+  },
+  "source_hashes_after": {
+    "research_service\\app.py": "cf02d2cfae71c208191fb3f4eb87beebf243398d9820a93eeae345757a863bd7",
+    "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service\\gptr.py": "67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219",
+    "research_service\\gptr_worker.py": "3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328",
+    "research_service\\mcp_server.py": "e01f09e218ce26606e9d04f350096e8cba12d2034a4e9bf094bf343afe09b3fb",
+    "research_service\\models.py": "346dc5d711d05866bbae64ca68b04465eeb51c58d75f62c615c19d27783bcd25",
+    "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service\\service.py": "6344e3cc6acdce161a71e123f8ec8897aa1483f801ec6a0b3f6fa96d235edc7a",
+    "research_service\\storage.py": "4292e2a62dba099bc0476a18273b1b4a076b12545b9881fb10dff8888cc0f020",
+    "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+  },
+  "source_stable": true,
+  "records": [
+    {
+      "name": "real -m worker canonical retriever + evidence context",
+      "status": "pass",
+      "expected": "valid JSON, ok=true, nonempty ledger, saved evidence visible to model stub",
+      "actual": {
+        "exit_code": 0,
+        "result": {
+          "ok": true,
+          "report": "# Fixture report\nSAVED_EVIDENCE_SENTINEL is only an abstract. Deployment, licensing and claims remain unknown. [Source](https://example.invalid/evidence)",
+          "model_ledger": [
+            {
+              "index": 0,
+              "status": "success",
+              "input_bytes_reserved": 1616,
+              "output_tokens_reserved": 256,
+              "usage": {
+                "prompt_tokens": 17,
+                "completion_tokens": 9,
+                "total_tokens": 26
+              }
+            },
+            {
+              "index": 1,
+              "status": "success",
+              "input_bytes_reserved": 1160,
+              "output_tokens_reserved": 256,
+              "usage": {
+                "prompt_tokens": 17,
+                "completion_tokens": 9,
+                "total_tokens": 26
+              }
+            }
+          ],
+          "engine": "GPTResearcher 0.17.0",
+          "context": "Source: https://example.invalid/evidence\nTitle: \nContent: Document fixture:one; read depth=abstract. Title: SAVED_EVIDENCE_SENTINEL. Description/abstract: Recorded test abstract. No model or network inference.. Missing transcript, claims or full text must remain unknown.\n Source: https://example.invalid/evidence\nTitle: \nContent: Document fixture:one; read depth=abstract. Title: SAVED_EVIDENCE_SENTINEL. Description/abstract: Recorded test abstract. No model or network inference.. Missing transcript, claims or full text must remain unknown. Source: https://example.invalid/evidence\nTitle: \nContent: Document fixture:one; read depth=abstract. Title: SAVED_EVIDENCE_SENTINEL. Description/abstract: Recorded test abstract. No model or network inference.. Missing transcript, claims or full text must remain unknown."
+        },
+        "fake_dispatches": [
+          {
+            "kind": "fake_model_dispatch",
+            "index": 1,
+            "has_saved_document": true,
+            "message_bytes": 1616,
+            "max_tokens": 256
+          },
+          {
+            "kind": "fake_model_dispatch",
+            "index": 2,
+            "has_saved_document": true,
+            "message_bytes": 1160,
+            "max_tokens": 256
+          }
+        ]
+      },
+      "severity": "P1"
+    },
+    {
+      "name": "real worker cancel after fake dispatch retains unknown budget",
+      "status": "pass",
+      "expected": "after dispatch: terminate worker, persist unknown outcome with nonzero reserved budget/ledger; never leave model running",
+      "actual": {
+        "task_status": "cancelled",
+        "model_run": {
+          "status": "unknown",
+          "outcome": "unknown_until_worker_returns",
+          "reserved_budget": {
+            "max_calls": 4,
+            "max_total_input_bytes": 100000,
+            "max_total_output_tokens": 1024
+          },
+          "ledger": [
+            {
+              "index": 0,
+              "status": "unknown",
+              "input_bytes_reserved": 1616,
+              "output_tokens_reserved": 256
+            }
+          ]
+        },
+        "fake_dispatches": [
+          {
+            "kind": "fake_model_dispatch",
+            "index": 1,
+            "has_saved_document": true,
+            "message_bytes": 1616,
+            "max_tokens": 256
+          }
+        ]
+      },
+      "severity": "P0"
+    },
+    {
+      "name": "real worker timeout after fake dispatch retains unknown budget",
+      "status": "pass",
+      "expected": "after dispatch: terminate worker, persist unknown outcome with nonzero reserved budget/ledger; never leave model running",
+      "actual": {
+        "task_status": "partial",
+        "model_run": {
+          "status": "network_error",
+          "outcome": "unknown_until_worker_returns",
+          "reserved_budget": {
+            "max_calls": 4,
+            "max_total_input_bytes": 100000,
+            "max_total_output_tokens": 1024
+          },
+          "ledger": [
+            {
+              "index": 0,
+              "status": "unknown",
+              "input_bytes_reserved": 1616,
+              "output_tokens_reserved": 256
+            }
+          ]
+        },
+        "fake_dispatches": [
+          {
+            "kind": "fake_model_dispatch",
+            "index": 1,
+            "has_saved_document": true,
+            "message_bytes": 1616,
+            "max_tokens": 256
+          }
+        ]
+      },
+      "severity": "P0"
+    }
+  ],
+  "real_model_calls": 0,
+  "real_network_allowed": false,
+  "transport": "actual subprocess and installed GPTResearcher; fake httpx model response; external socket/DNS denied; Windows internal socketpair bootstrap only exempted",
+  "initial_attempt_correction": {
+    "verdict": "blocked / precondition unmet, NOT reproduced product ledger loss",
+    "fake_dispatches": 0,
+    "model_status": "unconfigured",
+    "cause": "service imported model_config alias was not patched; broad socket guard also blocked Windows asyncio internal socketpair",
+    "corrected": "patch service model_config and allow only socket._fallback_socketpair internal loopback; all external sockets remain denied",
+    "preserved_source_hashes": {
+      "gptr.py": "67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219",
+      "gptr_worker.py": "3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328"
+    },
+    "acceptance": "fake dispatch must exist AND persisted unknown ledger has positive input/output reservation AND reserved total budget positive"
+  }
+}

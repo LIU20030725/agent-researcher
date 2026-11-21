@@ -1,0 +1,11 @@
+{"index": 0, "stage_id": "planning", "node_id": "root", "parent_id": null, "status": "unknown", "input_bytes_reserved": 5962, "output_tokens_reserved": 512}
+{"index": 0, "stage_id": "planning", "node_id": "root", "parent_id": null, "status": "success", "input_bytes_reserved": 5962, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 1, "stage_id": "subtopics", "node_id": "root", "parent_id": null, "status": "unknown", "input_bytes_reserved": 9038, "output_tokens_reserved": 512}
+{"index": 1, "stage_id": "subtopics", "node_id": "root", "parent_id": null, "status": "success", "input_bytes_reserved": 9038, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 2, "stage_id": "introduction", "node_id": "root", "parent_id": null, "status": "unknown", "input_bytes_reserved": 8661, "output_tokens_reserved": 512}
+{"index": 2, "stage_id": "introduction", "node_id": "root", "parent_id": null, "status": "success", "input_bytes_reserved": 8661, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 3, "stage_id": "planning", "node_id": "subtopic-1", "parent_id": "root", "status": "unknown", "input_bytes_reserved": 6016, "output_tokens_reserved": 512}
+{"index": 3, "stage_id": "planning", "node_id": "subtopic-1", "parent_id": "root", "status": "success", "input_bytes_reserved": 6016, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 4, "stage_id": "section_headers", "node_id": "subtopic-1", "parent_id": "root", "status": "unknown", "input_bytes_reserved": 6508, "output_tokens_reserved": 512}
+{"index": 4, "stage_id": "section_headers", "node_id": "subtopic-1", "parent_id": "root", "status": "success", "input_bytes_reserved": 6508, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 5, "stage_id": "chapter", "node_id": "subtopic-1", "parent_id": "root", "status": "unknown", "input_bytes_reserved": 9444, "output_tokens_reserved": 512}

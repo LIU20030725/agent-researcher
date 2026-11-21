@@ -1,0 +1,175 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 11,
+    "updated_at": "2026-11-21T16:07:12.108016+00:00",
+    "run": 7,
+    "failures": 4,
+    "source_hashes_before": {
+      "research_service\\evidence.py": "ee3148d9005971c2807a8681a2b88ac3ba5f1674908f4fb73da5491460ef1e04",
+      "research_service\\service.py": "203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a"
+    },
+    "source_hashes_after": {
+      "research_service\\evidence.py": "ee3148d9005971c2807a8681a2b88ac3ba5f1674908f4fb73da5491460ef1e04",
+      "research_service\\service.py": "203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a"
+    },
+    "source_stable": true,
+    "report": "reports/testing-011.html",
+    "remote_calls": 0,
+    "real_user_files_read": 0,
+    "release_verdict": "not_ready"
+  },
+  "unittest": "test_changed_content_changes_hash (__main__.EvidenceTests.test_changed_content_changes_hash) ... FAIL\ntest_different_local_contents_have_distinct_hashes (__main__.EvidenceTests.test_different_local_contents_have_distinct_hashes) ... FAIL\ntest_line_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_line_quotes_resolve_to_matching_segment) ... FAIL\ntest_page_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_page_quotes_resolve_to_matching_segment) ... FAIL\ntest_repeat_materialization_stable (__main__.EvidenceTests.test_repeat_materialization_stable) ... ok\ntest_revision_keeps_content_hash_and_source_sha (__main__.EvidenceTests.test_revision_keeps_content_hash_and_source_sha) ... ok\ntest_source_sha256_preserved (__main__.EvidenceTests.test_source_sha256_preserved) ... ok\n\n======================================================================\nFAIL: test_changed_content_changes_hash (__main__.EvidenceTests.test_changed_content_changes_hash)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_evidence_011.py\", line 29, in test_changed_content_changes_hash\n    materialize(data);self.assertNotEqual(data['documents'][0]['content_hash'],before)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b' == '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b'\n\n======================================================================\nFAIL: test_different_local_contents_have_distinct_hashes (__main__.EvidenceTests.test_different_local_contents_have_distinct_hashes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_evidence_011.py\", line 19, in test_different_local_contents_have_distinct_hashes\n    self.assertEqual(len({d['content_hash'] for d in data['documents']}),2)\nAssertionError: 1 != 2\n\n======================================================================\nFAIL: test_line_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_line_quotes_resolve_to_matching_segment)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_evidence_011.py\", line 39, in test_line_quotes_resolve_to_matching_segment\n    self.assertTrue(matches,'Missing line-range evidence')\nAssertionError: [] is not true : Missing line-range evidence\n\n======================================================================\nFAIL: test_page_quotes_resolve_to_matching_segment (__main__.EvidenceTests.test_page_quotes_resolve_to_matching_segment)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_evidence_011.py\", line 34, in test_page_quotes_resolve_to_matching_segment\n    self.assertTrue(matches,f'Missing page {page} evidence')\nAssertionError: [] is not true : Missing page 1 evidence\n\n----------------------------------------------------------------------\nRan 7 tests in 0.034s\n\nFAILED (failures=4)\n",
+  "materialized_sample": {
+    "documents": [
+      {
+        "document_id": "local:a",
+        "original_id": "0546f09a031aa42db78ae158d44b9a4407de3aea89a9db26ab1c0520e5a01068",
+        "sha256": "0546f09a031aa42db78ae158d44b9a4407de3aea89a9db26ab1c0520e5a01068",
+        "platform": "local",
+        "url": "local://0546f09a031aa42db78ae158d44b9a4407de3aea89a9db26ab1c0520e5a01068",
+        "title": "a",
+        "description": "PAGE_ONE\nPAGE_TWO",
+        "read_depth": "full_text",
+        "raw": null,
+        "segments": [
+          {
+            "page": 1,
+            "text": "PAGE_ONE"
+          },
+          {
+            "page": 2,
+            "text": "PAGE_TWO"
+          }
+        ],
+        "content_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "evidence_ids": [
+          "5a40977913a7ae7b02f87ea1",
+          "48407a17df0c6d0a54cd01e4"
+        ]
+      },
+      {
+        "document_id": "local:b",
+        "original_id": "61bb6975d3433dfc636f3d2fecbb88c365001a35e9f6afefafc0e1259f4db6ec",
+        "sha256": "61bb6975d3433dfc636f3d2fecbb88c365001a35e9f6afefafc0e1259f4db6ec",
+        "platform": "local",
+        "url": "local://61bb6975d3433dfc636f3d2fecbb88c365001a35e9f6afefafc0e1259f4db6ec",
+        "title": "b",
+        "description": "line four\nline five",
+        "read_depth": "full_text",
+        "raw": null,
+        "segments": [
+          {
+            "line_start": 4,
+            "line_end": 5,
+            "text": "line four\nline five"
+          }
+        ],
+        "content_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "evidence_ids": [
+          "14641d0097da15c59aa0ce0e",
+          "bc1740c7dec93daf7f66a4d9"
+        ]
+      }
+    ],
+    "brief": {
+      "hard_conditions": [
+        "local deployment"
+      ],
+      "exclusions": []
+    },
+    "revision_id": 1,
+    "evidence": [
+      {
+        "evidence_id": "5a40977913a7ae7b02f87ea1",
+        "document_id": "local:a",
+        "quote": "a",
+        "locator": {
+          "field": "title",
+          "start": 0,
+          "end": 1
+        },
+        "read_depth": "full_text",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      },
+      {
+        "evidence_id": "48407a17df0c6d0a54cd01e4",
+        "document_id": "local:a",
+        "quote": "PAGE_ONE\nPAGE_TWO",
+        "locator": {
+          "field": "description",
+          "start": 0,
+          "end": 17
+        },
+        "read_depth": "full_text",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      },
+      {
+        "evidence_id": "14641d0097da15c59aa0ce0e",
+        "document_id": "local:b",
+        "quote": "b",
+        "locator": {
+          "field": "title",
+          "start": 0,
+          "end": 1
+        },
+        "read_depth": "full_text",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      },
+      {
+        "evidence_id": "bc1740c7dec93daf7f66a4d9",
+        "document_id": "local:b",
+        "quote": "line four\nline five",
+        "locator": {
+          "field": "description",
+          "start": 0,
+          "end": 19
+        },
+        "read_depth": "full_text",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      }
+    ],
+    "assessments": [
+      {
+        "document_id": "local:a",
+        "disposition": "unassessed",
+        "literal_exclusions": [],
+        "revision_id": 1,
+        "conditions": [
+          {
+            "condition": "local deployment",
+            "status": "unknown",
+            "evidence_ids": [],
+            "reason": "Not semantically verified from the available reading depth."
+          }
+        ]
+      },
+      {
+        "document_id": "local:b",
+        "disposition": "unassessed",
+        "literal_exclusions": [],
+        "revision_id": 1,
+        "conditions": [
+          {
+            "condition": "local deployment",
+            "status": "unknown",
+            "evidence_ids": [],
+            "reason": "Not semantically verified from the available reading depth."
+          }
+        ]
+      }
+    ]
+  }
+}

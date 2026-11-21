@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 004 arXiv录制样本</title><style>body{font:16px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>arXiv录制样本检查</h1><p>此响应来自leader此前单次API探测；本轮没有网络调用，也没有运行应用arXiv适配器。不能计入应用live通过次数。</p><p>复现：.venv/Scripts/python.exe tests/testing_arxiv_fixture.py。预期：2条有效带版本论文ID，published/updated有时区，标题摘要非空。实际：全部符合。无已复现产品缺陷。</p><pre>{
+  &quot;evidence_type&quot;: &quot;recorded_fixture_inspection&quot;,
+  &quot;source&quot;: &quot;reports/leader-arxiv-probe.xml&quot;,
+  &quot;sha256&quot;: &quot;f9531f988c786b696bbc35668ac3bcc0959f9d7c259cf75918a1a565f271fa21&quot;,
+  &quot;inspected_at&quot;: &quot;2026-11-21T15:48:19.090580+00:00&quot;,
+  &quot;feed_updated&quot;: &quot;2026-11-21T15:47:08Z&quot;,
+  &quot;entries&quot;: [
+    {
+      &quot;original_id&quot;: &quot;2406.16308v1&quot;,
+      &quot;published_at&quot;: &quot;2024-06-24T04:17:03Z&quot;,
+      &quot;updated_at&quot;: &quot;2024-06-24T04:17:03Z&quot;,
+      &quot;read_depth&quot;: &quot;abstract&quot;,
+      &quot;full_text_read&quot;: false
+    },
+    {
+      &quot;original_id&quot;: &quot;1610.06761v1&quot;,
+      &quot;published_at&quot;: &quot;2016-10-21T12:30:30Z&quot;,
+      &quot;updated_at&quot;: &quot;2016-10-21T12:30:30Z&quot;,
+      &quot;read_depth&quot;: &quot;abstract&quot;,
+      &quot;full_text_read&quot;: false
+    }
+  ],
+  &quot;application_tests_executed&quot;: 0,
+  &quot;remote_calls&quot;: 0,
+  &quot;verdict&quot;: &quot;fixture fields verified; application integration pending&quot;
+}</pre><h2>适配验收边界</h2><p>保留论文版本号与原链接；entry published是发表时间，feed updated是响应级时间，不得互换。fetched_at须在实际请求完成后另记。当前仅取得摘要，不能标全文或PDF已读。适配器交付后将录制XML注入实际解析入口验证映射、空结果与异常结构；之后另做一次明确限额的应用端到端真实调用。</p></html>

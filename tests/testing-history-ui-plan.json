@@ -1,0 +1,23 @@
+{
+  "state": "prepared_not_executed",
+  "awaiting": "coding stable read-only history UI and display correction snapshot",
+  "scope": "UI history selection and API/export semantics; do not rerun034 association implementation without changed code or new evidence",
+  "history_cases": [
+    "Select old revision: report, brief, documents, evidence, groups and model ledger all from that same revision",
+    "Legacy missing snapshot: explicit unknown/unavailable; no fallback to current documents, quotes or groups",
+    "Selection causes no model/source calls, no resume/revise/create mutation and no new revision",
+    "Read-only historical view does not retarget current cancel/revise/resume actions; any current-only action clearly identifies current revision",
+    "Return to current restores current data without mutating either revision",
+    "Old reference resolves to old quote after current same-ID text refresh",
+    "Complete JSON retains current task plus full stored revision snapshots; historical selection cannot silently truncate the full-task export",
+    "Markdown meaning is explicit: report-only, selected or current revision as labelled; report bytes match the declared revision and do not pretend to contain full evidence ledger"
+  ],
+  "group_display_states": [
+    {"fixture":"missing source_groups / source_groups_revision_id","expected":"unknown/not computed; never claim computed zero or independent sources"},
+    {"fixture":"source_groups=[] and source_groups_revision_id matches displayed revision","expected":"computed zero observed associations; independence remains unverified"},
+    {"fixture":"source_groups present but source_groups_revision_id differs from displayed revision","expected":"stale/mismatched or unknown; do not render as valid groups for selected revision"}
+  ],
+  "evidence": "synthetic tasks with distinct revision sentinels; capture rendered UI and request log; compare SQLite and API state before/after selection; hash application before/after",
+  "safety": "no live source/model calls; only isolated synthetic fixtures; do not modify shared user tasks",
+  "limits": "034 already validates snapshot backend; UI selection correctness requires actual rendered UI, not only static JS inspection"
+}

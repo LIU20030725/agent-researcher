@@ -1,0 +1,31 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 8,
+    "updated_at": "2026-11-21T15:59:22.526422+00:00",
+    "run": 13,
+    "failures": 0,
+    "source_hashes_before": {
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af"
+    },
+    "source_hashes_after": {
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af"
+    },
+    "source_stable": true,
+    "observations": {
+      "patent_info_log": "HTTP Request: GET https://serpapi.com/account.json?api_key=[REDACTED] \"HTTP/1.1 200 OK\"\nHTTP Request: GET https://serpapi.com/search.json?engine=google_patents&q=q&num=10&page=1&api_key=[REDACTED] \"HTTP/1.1 200 OK\"\n",
+      "patent_request_paths": [
+        "/account.json",
+        "/search.json"
+      ],
+      "youtube_info_log": "HTTP Request: GET https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q=q&maxResults=2&order=relevance \"HTTP/1.1 200 OK\"\n"
+    },
+    "remote_calls": 0,
+    "real_model_calls": 0,
+    "report": "reports/testing-008.html",
+    "release_verdict": "not_ready"
+  },
+  "unittest": "test_patent_detail_identity_mismatch (__main__.Checks.test_patent_detail_identity_mismatch) ... ok\ntest_patent_expired_permit_zero_search (__main__.Checks.test_patent_expired_permit_zero_search) ... ok\ntest_patent_info_logs_no_key (__main__.Checks.test_patent_info_logs_no_key) ... ok\ntest_patent_malformed_errors_handled (__main__.Checks.test_patent_malformed_errors_handled) ... ok\ntest_patent_paid_or_exhausted_blocks_search (__main__.Checks.test_patent_paid_or_exhausted_blocks_search) ... ok\ntest_patent_preflight_search_accounting_and_replay (__main__.Checks.test_patent_preflight_search_accounting_and_replay) ... ok\ntest_patent_unconfigured_zero_dispatch (__main__.Checks.test_patent_unconfigured_zero_dispatch) ... ok\ntest_patent_wrong_operation_permit_zero_search (__main__.Checks.test_patent_wrong_operation_permit_zero_search) ... ok\ntest_youtube_error_shapes_no_unhandled_exception (__main__.Checks.test_youtube_error_shapes_no_unhandled_exception) ... ok\ntest_youtube_fetch_identity_mismatch (__main__.Checks.test_youtube_fetch_identity_mismatch) ... ok\ntest_youtube_info_logs_no_key (__main__.Checks.test_youtube_info_logs_no_key) ... ok\ntest_youtube_rate_auth_quota_distinct (__main__.Checks.test_youtube_rate_auth_quota_distinct) ... ok\ntest_youtube_unconfigured_zero_dispatch (__main__.Checks.test_youtube_unconfigured_zero_dispatch) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.561s\n\nOK\n"
+}

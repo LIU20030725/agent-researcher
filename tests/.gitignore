@@ -1,0 +1,9 @@
+# Generated local-only fixtures; never package environments or databases.
+__pycache__/
+installer */
+detailed-*/
+privacy-*/
+testing-installer-fixture.json
+*.sqlite
+*.sqlite3
+*.db

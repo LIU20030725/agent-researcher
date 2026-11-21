@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 024</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>Tavily免费预算与许可独立测试</h1><p>复现：.venv/Scripts/python.exe tests/testing_tavily_024.py。实际适配器/服务/SQLite，httpx.MockTransport；统一socket/DNS拒绝未mock外网。合成usage采用Researcher账户；key.limit=null契约依据独立官方审计。023首轮Free夹具遭拒，不能把初轮失败归因实现。PAYGO开关并未由usage权威确认。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 24,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:39:51.535253+00:00&quot;,
+  &quot;run&quot;: 15,
+  &quot;failures&quot;: 2,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\tavily.py&quot;: &quot;ffc6f943aa2a69ff4971d290487d731d4fc7013f866f51a699bc08d95a76b8ec&quot;,
+    &quot;research_service\\service.py&quot;: &quot;8de1d5ee4dc5eba77b707010ba3f73e38bf9caf61d3523666114c2ce13b941f3&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\tavily.py&quot;: &quot;ffc6f943aa2a69ff4971d290487d731d4fc7013f866f51a699bc08d95a76b8ec&quot;,
+    &quot;research_service\\service.py&quot;: &quot;8de1d5ee4dc5eba77b707010ba3f73e38bf9caf61d3523666114c2ce13b941f3&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;observations&quot;: {
+    &quot;basic_request_body&quot;: {
+      &quot;query&quot;: &quot;fixture&quot;,
+      &quot;max_results&quot;: 2,
+      &quot;topic&quot;: &quot;general&quot;,
+      &quot;search_depth&quot;: &quot;basic&quot;,
+      &quot;auto_parameters&quot;: false,
+      &quot;include_answer&quot;: false,
+      &quot;include_raw_content&quot;: false,
+      &quot;include_images&quot;: false,
+      &quot;include_usage&quot;: true
+    },
+    &quot;one_observed_credit_concurrent_preflights&quot;: {
+      &quot;usage_requests&quot;: 2,
+      &quot;permits_issued&quot;: 2
+    },
+    &quot;service_persistent_dispatches&quot;: [
+      {
+        &quot;path&quot;: &quot;/usage&quot;,
+        &quot;calls_reserved_at_dispatch&quot;: 1,
+        &quot;quota_at_dispatch&quot;: []
+      },
+      {
+        &quot;path&quot;: &quot;/search&quot;,
+        &quot;calls_reserved_at_dispatch&quot;: 2,
+        &quot;quota_at_dispatch&quot;: [
+          {
+            &quot;bucket&quot;: &quot;tavily:basic_search&quot;,
+            &quot;period&quot;: &quot;verified-reset-not-yet-available&quot;,
+            &quot;reserved&quot;: 1
+          }
+        ]
+      }
+    ]
+  },
+  &quot;report&quot;: &quot;reports/testing-024.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;usage_contract_authority&quot;: &quot;synthetic fixtures; key.limit=null contract from reports/tavily-audit-initial.html; PAYGO switch not verified&quot;,
+  &quot;limits&quot;: [
+    &quot;adapter/service offline budget checks only&quot;,
+    &quot;no account key read or live usage/search request&quot;,
+    &quot;one-credit fixtures test reservation consistency, not official account schema correctness&quot;
+  ]
+}</pre><pre>test_basic_flags_and_two_distinct_http (__main__.TavilyTests.test_basic_flags_and_two_distinct_http) ... ok
+test_concurrent_permits_do_not_overreserve_last_credit (__main__.TavilyTests.test_concurrent_permits_do_not_overreserve_last_credit) ... FAIL
+test_expired_permit_zero_search (__main__.TavilyTests.test_expired_permit_zero_search) ... ok
+test_missing_fields_paygo_and_paid_plan_rejected (__main__.TavilyTests.test_missing_fields_paygo_and_paid_plan_rejected) ... ok
+test_missing_or_invalid_key_limit_rejected (__main__.TavilyTests.test_missing_or_invalid_key_limit_rejected) ... ok
+test_null_key_limit_uses_account_remaining (__main__.TavilyTests.test_null_key_limit_uses_account_remaining) ... ok
+test_paygo_null_not_zero (__main__.TavilyTests.test_paygo_null_not_zero) ... ok
+test_search_quota_failure_no_retry (__main__.TavilyTests.test_search_quota_failure_no_retry) ... ok
+test_sequential_permits_do_not_overreserve_last_credit (__main__.TavilyTests.test_sequential_permits_do_not_overreserve_last_credit) ... FAIL
+test_single_permit_concurrent_use_one_dispatch (__main__.TavilyTests.test_single_permit_concurrent_use_one_dispatch) ... ok
+test_unconfigured_zero_http (__main__.TavilyTests.test_unconfigured_zero_http) ... ok
+test_local_quota_exhausted_blocks_search_no_fallback (__main__.ServiceTests.test_local_quota_exhausted_blocks_search_no_fallback) ... ok
+test_missing_config_zero_dispatch_no_fallback (__main__.ServiceTests.test_missing_config_zero_dispatch_no_fallback) ... ok
+test_one_budget_no_usage_request (__main__.ServiceTests.test_one_budget_no_usage_request) ... ok
+test_two_budget_persist_before_usage_and_search (__main__.ServiceTests.test_two_budget_persist_before_usage_and_search) ... ok
+
+======================================================================
+FAIL: test_concurrent_permits_do_not_overreserve_last_credit (__main__.TavilyTests.test_concurrent_permits_do_not_overreserve_last_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_tavily_024.py&quot;, line 81, in test_concurrent_permits_do_not_overreserve_last_credit
+    self.assertLessEqual(len(successful),1,&#x27;Both permits authorize the same last observed free credit&#x27;)
+AssertionError: 2 not less than or equal to 1 : Both permits authorize the same last observed free credit
+
+======================================================================
+FAIL: test_sequential_permits_do_not_overreserve_last_credit (__main__.TavilyTests.test_sequential_permits_do_not_overreserve_last_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_tavily_024.py&quot;, line 84, in test_sequential_permits_do_not_overreserve_last_credit
+    with self.assertRaises(SourceError):await t.preflight()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SourceError not raised
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.451s
+
+FAILED (failures=2)
+</pre><p>若1次可用额度发出2份有效许可，是P1本地预留一致性问题，表示可能重复使用同一余额快照，不证明已产生实际费用。每次usage检查也应占任务HTTP预算，search credit需独立持久化；测试包含无fallback。失败open；源码变化则仅作当前快照参考。</p></html>

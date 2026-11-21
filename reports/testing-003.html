@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 003</title><style>body{font:15px/1.6 system-ui;margin:32px}pre{white-space:pre-wrap}td,th{border:1px solid #bbb;padding:8px}table{border-collapse:collapse}</style><h1>第三轮：固定环境、HTTP及MCP</h1><p>复现：.venv/Scripts/python.exe tests/testing_round003.py。实际使用Pydantic 2.11.5；离线模块测试与实际HTTP/MCP结果分别记录，远端来源请求0次，测试任务持久保存在服务数据库。</p><h2>修复前后</h2><p>第二轮18项中6项未通过。当前源码已增加空值/响应结构保护、时间字段、版本验证及乐观并发控制。首先原样复跑18项（testing-003-before-adaptation.txt）；旧mock不包含版本探测、旧存储测试不接受合法StaleTaskError，故需更新测试夹具。适配后保留全部原检查意图，并新增错误版本不得派发网络命令检查。未更改应用源码。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 3,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:47:18.892973+00:00&quot;,
+  &quot;state&quot;: &quot;executed&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;offline_run&quot;: 19,
+  &quot;offline_failures&quot;: 0,
+  &quot;http_mcp_checks&quot;: 13,
+  &quot;http_mcp_failures&quot;: 0,
+  &quot;remote_source_calls&quot;: 0,
+  &quot;pydantic&quot;: &quot;2.11.5&quot;,
+  &quot;source_hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;bbbaed7d2c81dff81bb8604feef2eca78df093543f79153fe67adc9631d150d9&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;e211301ebed1e4f7e3d703022e1d553fb7d2d3d74ec9c95c0704f1076c6a0bfe&quot;,
+    &quot;research_service\\models.py&quot;: &quot;d2b890be5e9f63174ce660a24f7b7ca9b5715f62c9f042ec366001c95c2f8bfd&quot;,
+    &quot;research_service\\service.py&quot;: &quot;cfe9bbd0afa9c4c592e079a4ccd10aed02d1f2475080e991b3b784a631138a7e&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;61fbe9b3b0a555e7d994538cffbc8e704896b4d7d1166989bfe78cadaef16ac6&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-003.html&quot;,
+  &quot;previous_findings&quot;: &quot;six failing cases now retested with stale-write rejection and CLI version-probe aware fixtures&quot;,
+  &quot;limits&quot;: [
+    &quot;HTTP server running source hash cannot be attested through current API&quot;,
+    &quot;No live Bilibili task repeated; quota-zero tasks only&quot;,
+    &quot;original GPTR/model/paid-source lifecycle not tested&quot;
+  ]
+}</pre><h2>离线完整证据</h2><pre>test_401_and_429_distinct_from_empty (__main__.UpdatedBehavior.test_401_and_429_distinct_from_empty) ... ok
+test_detached_snapshot_does_not_erase_cancel_and_conditions (__main__.UpdatedBehavior.test_detached_snapshot_does_not_erase_cancel_and_conditions) ... ok
+test_document_has_retrieval_and_publication_dates (__main__.UpdatedBehavior.test_document_has_retrieval_and_publication_dates) ... ok
+test_duration_known_formats (__main__.UpdatedBehavior.test_duration_known_formats) ... ok
+test_missing_cli_data_structured_error (__main__.UpdatedBehavior.test_missing_cli_data_structured_error) ... ok
+test_model_budget_boundaries (__main__.UpdatedBehavior.test_model_budget_boundaries) ... ok
+test_model_mutable_defaults_isolated (__main__.UpdatedBehavior.test_model_mutable_defaults_isolated) ... ok
+test_model_rejects_empty_query (__main__.UpdatedBehavior.test_model_rejects_empty_query) ... ok
+test_model_rejects_unlisted_source (__main__.UpdatedBehavior.test_model_rejects_unlisted_source) ... ok
+test_nonobject_cli_payload_structured_error (__main__.UpdatedBehavior.test_nonobject_cli_payload_structured_error) ... ok
+test_normalize_preserves_raw_and_depth (__main__.UpdatedBehavior.test_normalize_preserves_raw_and_depth) ... ok
+test_null_bvid_is_filtered (__main__.UpdatedBehavior.test_null_bvid_is_filtered) ... ok
+test_null_optional_title_does_not_abort (__main__.UpdatedBehavior.test_null_optional_title_does_not_abort) ... ok
+test_schema_version_rejected (__main__.UpdatedBehavior.test_schema_version_rejected) ... ok
+test_service_cancel_and_active_revision_guard (__main__.UpdatedBehavior.test_service_cancel_and_active_revision_guard) ... ok
+test_service_quota_zero_never_dispatches (__main__.UpdatedBehavior.test_service_quota_zero_never_dispatches) ... ok
+test_shell_characters_remain_single_argument (__main__.UpdatedBehavior.test_shell_characters_remain_single_argument) ... ok
+test_storage_reopen_and_recovery (__main__.UpdatedBehavior.test_storage_reopen_and_recovery) ... ok
+test_wrong_runtime_version_blocks_network_command (__main__.UpdatedBehavior.test_wrong_runtime_version_blocks_network_command) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.184s
+
+OK
+</pre><h2>HTTP/MCP完整证据（含预期、实际、任务ID）</h2><pre>[
+  {
+    &quot;name&quot;: &quot;HTTP health&quot;,
+    &quot;expected&quot;: &quot;200&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 200,
+      &quot;body&quot;: {
+        &quot;status&quot;: &quot;ok&quot;,
+        &quot;mode&quot;: &quot;metadata-only&quot;,
+        &quot;paid_sources&quot;: false
+      }
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP create&quot;,
+    &quot;expected&quot;: &quot;202 queued with persistent ID&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 202,
+      &quot;task_id&quot;: &quot;0f6809dee1bc45b5a3828d641620a0a7&quot;
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP zero quota&quot;,
+    &quot;expected&quot;: &quot;partial/quota_exhausted, zero reserved calls&quot;,
+    &quot;actual&quot;: {
+      &quot;task_id&quot;: &quot;0f6809dee1bc45b5a3828d641620a0a7&quot;,
+      &quot;revision_id&quot;: 1,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;created_at&quot;: &quot;2026-11-21T15:47:13.513472+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-21T15:47:13.530971+00:00&quot;,
+      &quot;brief&quot;: {
+        &quot;query&quot;: &quot;testing-003 zero budget&quot;,
+        &quot;hard_conditions&quot;: [],
+        &quot;exclusions&quot;: [],
+        &quot;outline&quot;: [],
+        &quot;sources&quot;: [
+          &quot;bilibili&quot;
+        ],
+        &quot;max_source_calls&quot;: 0,
+        &quot;max_results&quot;: 2
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;status&quot;: &quot;quota_exhausted&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;error&quot;: &quot;Task call limit reached; no request sent.&quot;
+        }
+      ],
+      &quot;documents&quot;: [],
+      &quot;evidence&quot;: [],
+      &quot;report&quot;: &quot;# testing-003 zero budget\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n\n## Sources\n\n## Gaps\n- bilibili: Task call limit reached; no request sent.&quot;,
+      &quot;gaps&quot;: [
+        &quot;bilibili: Task call limit reached; no request sent.&quot;
+      ],
+      &quot;revisions&quot;: [],
+      &quot;calls_reserved&quot;: 0,
+      &quot;_storage_version&quot;: 3
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP invalid source&quot;,
+    &quot;expected&quot;: &quot;422&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 422,
+      &quot;body&quot;: &quot;{\&quot;detail\&quot;:[{\&quot;type\&quot;:\&quot;literal_error\&quot;,\&quot;loc\&quot;:[\&quot;body\&quot;,\&quot;sources\&quot;,0],\&quot;msg\&quot;:\&quot;Input should be &#x27;bilibili&#x27;, &#x27;web&#x27;, &#x27;x&#x27;, &#x27;youtube&#x27; or &#x27;patents&#x27;\&quot;,\&quot;input\&quot;:\&quot;paid_backend\&quot;,\&quot;ctx\&quot;:{\&quot;expected\&quot;:\&quot;&#x27;bilibili&#x27;, &#x27;web&#x27;, &#x27;x&#x27;, &#x27;youtube&#x27; or &#x27;patents&#x27;\&quot;}}]}&quot;
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP unconfigured source&quot;,
+    &quot;expected&quot;: &quot;partial/unconfigured, not empty&quot;,
+    &quot;actual&quot;: {
+      &quot;task_id&quot;: &quot;0cbcdad1ef6a4936ababb50cb6ee0325&quot;,
+      &quot;revision_id&quot;: 1,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;created_at&quot;: &quot;2026-11-21T15:47:14.373970+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-21T15:47:14.379969+00:00&quot;,
+      &quot;brief&quot;: {
+        &quot;query&quot;: &quot;testing-003 unavailable source&quot;,
+        &quot;hard_conditions&quot;: [],
+        &quot;exclusions&quot;: [],
+        &quot;outline&quot;: [],
+        &quot;sources&quot;: [
+          &quot;x&quot;
+        ],
+        &quot;max_source_calls&quot;: 0,
+        &quot;max_results&quot;: 2
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;x&quot;,
+          &quot;status&quot;: &quot;unconfigured&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;error&quot;: &quot;Not enabled: validated free configuration and adapter required.&quot;
+        }
+      ],
+      &quot;documents&quot;: [],
+      &quot;evidence&quot;: [],
+      &quot;report&quot;: &quot;# testing-003 unavailable source\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n\n## Sources\n\n## Gaps\n- x: not enabled; no request sent.&quot;,
+      &quot;gaps&quot;: [
+        &quot;x: not enabled; no request sent.&quot;
+      ],
+      &quot;revisions&quot;: [],
+      &quot;calls_reserved&quot;: 0,
+      &quot;_storage_version&quot;: 3
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP missing &quot;,
+    &quot;expected&quot;: &quot;404&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 404,
+      &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Task not found\&quot;}&quot;
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP missing /export&quot;,
+    &quot;expected&quot;: &quot;404&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 404,
+      &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Task not found\&quot;}&quot;
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP missing /cancel&quot;,
+    &quot;expected&quot;: &quot;404&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 404,
+      &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Task not found\&quot;}&quot;
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP missing /revise&quot;,
+    &quot;expected&quot;: &quot;404&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 404,
+      &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Task not found\&quot;}&quot;
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP export json&quot;,
+    &quot;expected&quot;: &quot;exact task/report or invalid=422&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 200,
+      &quot;matches&quot;: true
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP export markdown&quot;,
+    &quot;expected&quot;: &quot;exact task/report or invalid=422&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 200,
+      &quot;matches&quot;: true
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;HTTP export invalid&quot;,
+    &quot;expected&quot;: &quot;exact task/report or invalid=422&quot;,
+    &quot;actual&quot;: {
+      &quot;code&quot;: 422,
+      &quot;matches&quot;: true
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;MCP stdio same task state&quot;,
+    &quot;expected&quot;: &quot;same task/revision/status/source_runs/documents as HTTP&quot;,
+    &quot;actual&quot;: {
+      &quot;task_id&quot;: &quot;0f6809dee1bc45b5a3828d641620a0a7&quot;,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;tools&quot;: [
+        &quot;create_research&quot;,
+        &quot;get_research&quot;,
+        &quot;get_results&quot;,
+        &quot;cancel_research&quot;,
+        &quot;revise_research&quot;,
+        &quot;export_results&quot;,
+        &quot;get_source_status&quot;
+      ]
+    },
+    &quot;status&quot;: &quot;pass&quot;
+  }
+]</pre><p>失败项严重度P1、状态open；通过项仅限本表验证范围。服务端当前API不暴露加载源码hash，磁盘hash不能证明常驻进程已加载同版本。未重复其他线程正在进行的B站真实查询；不以零额度调用证明真实搜索通过。</p><h2>测试环境补充</h2><p>首次使用urllib默认代理配置访问127.0.0.1时出现RemoteDisconnected；显式ProxyHandler({})回环直连后health=200。随后HTTP使用直连，真实MCP stdio子进程未额外改代理配置且同任务读取成功。此现象记录为测试客户端环境限制，未证明MCP产品缺陷。测试期间监听进程已为PID10772，未停止或重启服务。</p></html>

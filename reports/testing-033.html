@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><h1>域名范围独立回归</h1><p>复现：.venv/Scripts/python.exe tests/testing_domains_033.py。预期web边界过滤、非web保留、越界指定URL零请求、越界搜索结果不fetch、payload/retriever重复守门。失败open，实际如下。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 33,
+  &quot;run&quot;: 5,
+  &quot;failures&quot;: 0,
+  &quot;source_stable&quot;: true,
+  &quot;hashes_before&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;report&quot;: &quot;reports/testing-033.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Service/SQLite actual; source adapter methods mocked&quot;,
+    &quot;Payload and retriever independently receive out-of-domain inputs; no live domain DNS&quot;,
+    &quot;Actual GPTR two-source final context covered separately by testing-032&quot;,
+    &quot;No browser UI validation&quot;
+  ]
+}</pre><pre>test_domain_dot_boundary_and_invalid_fields (__main__.DomainTests.test_domain_dot_boundary_and_invalid_fields) ... ok
+test_explicit_outside_url_zero_requests (__main__.DomainTests.test_explicit_outside_url_zero_requests) ... ok
+test_outside_search_result_never_fetch (__main__.DomainTests.test_outside_search_result_never_fetch) ... ok
+test_payload_and_retriever_independently_guard_only_web (__main__.DomainTests.test_payload_and_retriever_independently_guard_only_web) ... ok
+test_service_bilibili_not_filtered_by_web_domain (__main__.DomainTests.test_service_bilibili_not_filtered_by_web_domain) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.207s
+
+OK
+</pre>

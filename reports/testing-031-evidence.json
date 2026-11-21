@@ -1,0 +1,84 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 31,
+    "run": 6,
+    "failures": 0,
+    "source_stable": true,
+    "hashes_before": {
+      "H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+      "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\upstream.lock.json": "af1bdc99a272382bfea4fa5bce07483ccbdf313da8312e7ecd7d76a5de45f789",
+      "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.lock.txt": "01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507",
+      "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.gptr.lock.txt": "19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135"
+    },
+    "hashes_after": {
+      "H:\\codex\\skill插件安装\\research-codex\\scripts\\install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+      "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\upstream.lock.json": "af1bdc99a272382bfea4fa5bce07483ccbdf313da8312e7ecd7d76a5de45f789",
+      "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.lock.txt": "01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507",
+      "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\requirements.gptr.lock.txt": "19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135"
+    },
+    "unmocked_parent_network_attempts": [],
+    "observations": {
+      "injected_probe_failures": [
+        {
+          "kind": "dependency",
+          "error": "Dependencies are not ready: fixture-package: expected 1, found None. Prepare this venv explicitly from the locks; installer downloads nothing."
+        },
+        {
+          "kind": "research_service",
+          "error": "research_service resolves outside the selected checkout. Install the selected checkout editable into its venv; no package was changed."
+        },
+        {
+          "kind": "gpt_researcher",
+          "error": "gpt_researcher resolves outside the selected checkout. Install the selected checkout editable into its venv; no package was changed."
+        },
+        {
+          "kind": "entrypoint",
+          "error": "Saved-evidence retriever entry point is missing; reinstall the selected project editable."
+        }
+      ],
+      "real_cli": {
+        "first": {
+          "status": "created",
+          "output": "H:\\codex\\skill插件安装\\research-codex\\tests\\独立安装 test 1_umj16c\\插件 输出",
+          "checkout": "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文",
+          "data_preserved": true
+        },
+        "repeat": {
+          "status": "unchanged",
+          "output": "H:\\codex\\skill插件安装\\research-codex\\tests\\独立安装 test 1_umj16c\\插件 输出",
+          "checkout": "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文",
+          "data_preserved": true
+        },
+        "files": [
+          "local-install-record.json",
+          ".agents/plugins/marketplace.json",
+          "plugins/codex-research-local/.mcp.json",
+          "plugins/codex-research-local/.codex-plugin/plugin.json",
+          "plugins/codex-research-local/skills/research/SKILL.md"
+        ],
+        "checked": {
+          "checkout": "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文",
+          "python": "H:\\codex\\skill插件安装\\research-codex\\tests\\installer 独立 5f70dd0e\\目标 checkout 中文\\.venv\\Scripts\\python.exe",
+          "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+          "python_version": [
+            3,
+            12,
+            11
+          ],
+          "dependencies_checked": 201
+        }
+      }
+    },
+    "report": "reports/testing-031.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Independent local clone in Chinese/space path and synthetic venv sharing existing packages; coding fixture was intentionally wrong-pin and not modified",
+      "CLI validation uses real Git and isolated Python dependency/origin probe; negative Git/probe results injected, no dependency installation removed",
+      "Probe child has its own socket/DNS deny; installer code only runs local Git and probe, no download/service/registration commands",
+      "No user plugin store inspected/modified; unrecognized-output preservation tested with synthetic user data",
+      "Local checkout reference rebuild only; NOT clean-machine standalone distribution, installer or fresh dependency resolution"
+    ]
+  },
+  "execution": "test_existing_file_refused_untouched (__main__.InstallerTests.test_existing_file_refused_untouched) ... ok\ntest_existing_modified_or_extra_output_untouched (__main__.InstallerTests.test_existing_modified_or_extra_output_untouched) ... ok\ntest_missing_dependency_and_wrong_module_origin_rejected (__main__.InstallerTests.test_missing_dependency_and_wrong_module_origin_rejected) ... ok\ntest_real_cli_different_cwd_and_identical_repeat (__main__.InstallerTests.test_real_cli_different_cwd_and_identical_repeat) ... ok\ntest_state_env_not_packaged_or_modified (__main__.InstallerTests.test_state_env_not_packaged_or_modified) ... ok\ntest_wrong_upstream_pin_rejected (__main__.InstallerTests.test_wrong_upstream_pin_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 5.595s\n\nOK\n"
+}

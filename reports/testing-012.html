@@ -1,0 +1,243 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 012</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>补搜轮次预算独立回归</h1><p>复现：.venv/Scripts/python.exe tests/testing_supplement_012.py。实际service/SQLite，内存适配器，无网络。预期旧余额不能扩充本轮显式预算；取消/网络未知仍计数；累计100上限拒绝不修改任务；专利每个操作2HTTP必须整体满足当前轮剩余预算，不能只预检后越界。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 12,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:11:56.077956+00:00&quot;,
+  &quot;run&quot;: 8,
+  &quot;failures&quot;: 1,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\service.py&quot;: &quot;c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791&quot;,
+    &quot;research_service\\models.py&quot;: &quot;441afe7e321b526fe747f7bc9f83094d03e5cf43ad8296f711bbb70524d06655&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\service.py&quot;: &quot;c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791&quot;,
+    &quot;research_service\\models.py&quot;: &quot;441afe7e321b526fe747f7bc9f83094d03e5cf43ad8296f711bbb70524d06655&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;observations&quot;: {
+    &quot;test_exact_two_call_round&quot;: {
+      &quot;calls_reserved&quot;: 3,
+      &quot;revision_delta&quot;: {
+        &quot;reused_document_ids&quot;: [],
+        &quot;new_source_calls&quot;: 2,
+        &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+        &quot;start_calls_reserved&quot;: 1,
+        &quot;supplemental_queries&quot;: {
+          &quot;bilibili&quot;: &quot;new fixture&quot;
+        }
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:55.689455+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:55.691954+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:55.694953+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:55.697957+00:00&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;partial&quot;
+    },
+    &quot;test_network_unknown_outcome_still_consumes_call&quot;: {
+      &quot;calls_reserved&quot;: 2,
+      &quot;revision_delta&quot;: {
+        &quot;reused_document_ids&quot;: [],
+        &quot;new_source_calls&quot;: 1,
+        &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+        &quot;start_calls_reserved&quot;: 1,
+        &quot;supplemental_queries&quot;: {
+          &quot;bilibili&quot;: &quot;new fixture&quot;
+        }
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;network_error&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:55.797954+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;error&quot;: &quot;Outcome unknown&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:55.803455+00:00&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;partial&quot;
+    },
+    &quot;test_old_unused_budget_cannot_expand_new_round&quot;: {
+      &quot;calls_reserved&quot;: 2,
+      &quot;revision_delta&quot;: {
+        &quot;reused_document_ids&quot;: [],
+        &quot;new_source_calls&quot;: 1,
+        &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+        &quot;start_calls_reserved&quot;: 1,
+        &quot;supplemental_queries&quot;: {
+          &quot;bilibili&quot;: &quot;new fixture&quot;
+        }
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:55.865958+00:00&quot;,
+          &quot;backend_version&quot;: &quot;bilibili-cli 0.6.2&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:55.869454+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;bilibili&quot;,
+          &quot;status&quot;: &quot;quota_exhausted&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;error&quot;: &quot;This revision call limit reached; prior unused budget cannot be borrowed.&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;partial&quot;
+    },
+    &quot;test_patent_one_call_round_cannot_start_two_call_operation&quot;: {
+      &quot;calls_reserved&quot;: 2,
+      &quot;revision_delta&quot;: {
+        &quot;reused_document_ids&quot;: [],
+        &quot;new_source_calls&quot;: 1,
+        &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+        &quot;start_calls_reserved&quot;: 1,
+        &quot;supplemental_queries&quot;: {
+          &quot;patents&quot;: &quot;new fixture&quot;
+        }
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;operation&quot;: &quot;account_check&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:55.940958+00:00&quot;,
+          &quot;backend_version&quot;: &quot;serpapi-google-patents-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:55.944456+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;status&quot;: &quot;quota_exhausted&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;provider_requests&quot;: 0,
+          &quot;error&quot;: &quot;This revision call limit reached; prior unused budget cannot be borrowed.&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;partial&quot;
+    },
+    &quot;test_patent_two_call_round_stops_before_detail_account&quot;: {
+      &quot;calls_reserved&quot;: 3,
+      &quot;revision_delta&quot;: {
+        &quot;reused_document_ids&quot;: [],
+        &quot;new_source_calls&quot;: 2,
+        &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+        &quot;start_calls_reserved&quot;: 1,
+        &quot;supplemental_queries&quot;: {
+          &quot;patents&quot;: &quot;new fixture&quot;
+        }
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;operation&quot;: &quot;account_check&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:56.005960+00:00&quot;,
+          &quot;backend_version&quot;: &quot;serpapi-google-patents-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:56.009955+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;new fixture&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-21T16:11:56.016457+00:00&quot;,
+          &quot;backend_version&quot;: &quot;serpapi-google-patents-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: {
+            &quot;bucket&quot;: &quot;serpapi:searches&quot;,
+            &quot;period&quot;: &quot;verified-reset-not-yet-available&quot;,
+            &quot;limit&quot;: 250
+          },
+          &quot;finished_at&quot;: &quot;2026-11-21T16:11:56.019458+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;status&quot;: &quot;quota_exhausted&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;provider_requests&quot;: 0,
+          &quot;error&quot;: &quot;This revision call limit reached; prior unused budget cannot be borrowed.&quot;
+        }
+      ],
+      &quot;status&quot;: &quot;partial&quot;
+    }
+  },
+  &quot;report&quot;: &quot;reports/testing-012.html&quot;,
+  &quot;remote_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre><pre>test_cancel_after_dispatch_counts_unknown (__main__.Supplement.test_cancel_after_dispatch_counts_unknown) ... ok
+test_exact_two_call_round (__main__.Supplement.test_exact_two_call_round) ... ok
+test_lifetime_cap_rejection_is_atomic (__main__.Supplement.test_lifetime_cap_rejection_is_atomic) ... ok
+test_network_unknown_outcome_still_consumes_call (__main__.Supplement.test_network_unknown_outcome_still_consumes_call) ... ok
+test_old_unused_budget_cannot_expand_new_round (__main__.Supplement.test_old_unused_budget_cannot_expand_new_round) ... ok
+test_patent_one_call_round_cannot_start_two_call_operation (__main__.Supplement.test_patent_one_call_round_cannot_start_two_call_operation) ... FAIL
+test_patent_two_call_round_stops_before_detail_account (__main__.Supplement.test_patent_two_call_round_stops_before_detail_account) ... ok
+test_zero_addition_rejected_without_mutation (__main__.Supplement.test_zero_addition_rejected_without_mutation) ... ok
+
+======================================================================
+FAIL: test_patent_one_call_round_cannot_start_two_call_operation (__main__.Supplement.test_patent_one_call_round_cannot_start_two_call_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py&quot;, line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py&quot;, line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File &quot;H:\codex\skill插件安装\research-codex\tests\testing_supplement_012.py&quot;, line 61, in test_patent_one_call_round_cannot_start_two_call_operation
+    self.service.patents.preflight.assert_not_awaited();self.service.patents.search.assert_not_awaited()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py&quot;, line 2429, in assert_not_awaited
+    raise AssertionError(msg)
+AssertionError: Expected mock to not have been awaited. Awaited 1 times.
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.484s
+
+FAILED (failures=1)
+</pre><h2>哈希语义更正</h2><p>原文件sha256是原始文件字节身份；提取后的content_hash应按实现约定独立描述。011的修改文本且不改sha测试只应解释为提取内容哈希检查，不能据此断言原文件哈希错误。最新源码已经使用规范化内容（含segments）计算content_hash，并保留sha256；待编码确认稳定后独立复测，页/行不随哈希修复自动关闭。</p><p>失败项P1 open；纯模拟计数不等于真实平台配额认证。</p></html>

@@ -1,0 +1,205 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 9,
+    "updated_at": "2026-11-21T16:03:11.037391+00:00",
+    "run": 5,
+    "failures": 2,
+    "source_hashes": {
+      "research_service\\app.py": "cf02d2cfae71c208191fb3f4eb87beebf243398d9820a93eeae345757a863bd7",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\evidence.py": "9cb831c60736f96a7dfa3a558e4d5fe322eb19096773bd3974765c2f3c98f77d",
+      "research_service\\gptr.py": "67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219",
+      "research_service\\gptr_worker.py": "3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328",
+      "research_service\\local.py": "4cd6fbf58e5d8a2aca9f5161fc4c1ad16c28a0945297831e462c51813c966df1",
+      "research_service\\mcp_server.py": "e01f09e218ce26606e9d04f350096e8cba12d2034a4e9bf094bf343afe09b3fb",
+      "research_service\\models.py": "346dc5d711d05866bbae64ca68b04465eeb51c58d75f62c615c19d27783bcd25",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "432c6c21b88e5a9bfe136781501352dc0528b00da32b704372f804ff5e675acd",
+      "research_service\\storage.py": "4292e2a62dba099bc0476a18273b1b4a076b12545b9881fb10dff8888cc0f020",
+      "research_service\\web.py": "540106881571599150462323240d10d3340c2170e14b7bd981641f29b955df6f",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "source_hashes_after": {
+      "research_service\\app.py": "cf02d2cfae71c208191fb3f4eb87beebf243398d9820a93eeae345757a863bd7",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\evidence.py": "9cb831c60736f96a7dfa3a558e4d5fe322eb19096773bd3974765c2f3c98f77d",
+      "research_service\\gptr.py": "67e3428ae66f6e58c558ef3dad0d489c6c47de61ea59264ecaae66218bb59219",
+      "research_service\\gptr_worker.py": "3bc5feda97eb569ea715ed87432019ac15894e0cf81bbf3f889d62f58a34b328",
+      "research_service\\local.py": "4cd6fbf58e5d8a2aca9f5161fc4c1ad16c28a0945297831e462c51813c966df1",
+      "research_service\\mcp_server.py": "e01f09e218ce26606e9d04f350096e8cba12d2034a4e9bf094bf343afe09b3fb",
+      "research_service\\models.py": "346dc5d711d05866bbae64ca68b04465eeb51c58d75f62c615c19d27783bcd25",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "432c6c21b88e5a9bfe136781501352dc0528b00da32b704372f804ff5e675acd",
+      "research_service\\storage.py": "4292e2a62dba099bc0476a18273b1b4a076b12545b9881fb10dff8888cc0f020",
+      "research_service\\web.py": "540106881571599150462323240d10d3340c2170e14b7bd981641f29b955df6f",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "source_stable": true,
+    "observations": {
+      "test_arxiv_valueerror_continues_bili": {
+        "status": "failed",
+        "documents": 0,
+        "report_present": false,
+        "source_runs": [
+          {
+            "platform": "arxiv",
+            "operation": "search",
+            "query": "industrial inspection",
+            "status": "running",
+            "started_at": "2026-11-21T16:03:10.844890+00:00",
+            "backend_version": "arxiv-atom-v1",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:03:10.847890+00:00"
+          }
+        ],
+        "gaps": [
+          "Unexpected adapter failure. No retry; diagnostic payload withheld."
+        ]
+      },
+      "test_bili_fetch_valueerror_isolated": {
+        "status": "failed",
+        "documents": 1,
+        "report_present": false,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "industrial inspection",
+            "status": "success",
+            "started_at": "2026-11-21T16:03:10.886888+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:03:10.888889+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "operation": "fetch",
+            "query": "industrial inspection",
+            "status": "running",
+            "started_at": "2026-11-21T16:03:10.891890+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:03:10.893890+00:00"
+          }
+        ],
+        "gaps": [
+          "Unexpected adapter failure. No retry; diagnostic payload withheld."
+        ]
+      },
+      "test_known_sourceerror_keeps_partial_report": {
+        "status": "partial",
+        "documents": 1,
+        "report_present": true,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "industrial inspection",
+            "status": "success",
+            "started_at": "2026-11-21T16:03:10.932894+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:03:10.934889+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "operation": "fetch",
+            "query": "industrial inspection",
+            "status": "network_error",
+            "started_at": "2026-11-21T16:03:10.937391+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "error": "No retry",
+            "finished_at": "2026-11-21T16:03:10.939388+00:00"
+          },
+          {
+            "platform": "arxiv",
+            "operation": "search",
+            "query": "industrial inspection",
+            "status": "empty",
+            "started_at": "2026-11-21T16:03:10.941889+00:00",
+            "backend_version": "arxiv-atom-v1",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:03:10.943889+00:00"
+          }
+        ],
+        "gaps": [
+          "bilibili: No retry"
+        ]
+      },
+      "test_post_dispatch_storage_failure_stops_next_source": {
+        "status": "failed",
+        "documents": 0,
+        "report_present": false,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "industrial inspection",
+            "status": "success",
+            "started_at": "2026-11-21T16:03:10.981889+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "finished_at": "2026-11-21T16:03:10.983889+00:00"
+          }
+        ],
+        "gaps": [
+          "Unexpected adapter failure. No retry; diagnostic payload withheld."
+        ]
+      },
+      "test_reservation_storage_failure_stops_before_dispatch": {
+        "status": "failed",
+        "documents": 0,
+        "report_present": false,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "industrial inspection",
+            "status": "running",
+            "started_at": "2026-11-21T16:03:11.019889+00:00",
+            "backend_version": "bilibili-cli 0.6.2",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null
+          }
+        ],
+        "gaps": [
+          "Unexpected adapter failure. No retry; diagnostic payload withheld."
+        ]
+      }
+    },
+    "report": "reports/testing-009.html",
+    "remote_calls": 0,
+    "model_calls": 0,
+    "release_verdict": "not_ready"
+  },
+  "unittest": "test_arxiv_valueerror_continues_bili (__main__.Isolation.test_arxiv_valueerror_continues_bili) ... FAIL\ntest_bili_fetch_valueerror_isolated (__main__.Isolation.test_bili_fetch_valueerror_isolated) ... FAIL\ntest_known_sourceerror_keeps_partial_report (__main__.Isolation.test_known_sourceerror_keeps_partial_report) ... ok\ntest_post_dispatch_storage_failure_stops_next_source (__main__.Isolation.test_post_dispatch_storage_failure_stops_next_source) ... ok\ntest_reservation_storage_failure_stops_before_dispatch (__main__.Isolation.test_reservation_storage_failure_stops_before_dispatch) ... ok\n\n======================================================================\nFAIL: test_arxiv_valueerror_continues_bili (__main__.Isolation.test_arxiv_valueerror_continues_bili)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_isolation_009.py\", line 40, in test_arxiv_valueerror_continues_bili\n    self.assertEqual(got['status'],'partial');self.service.source.search.assert_awaited_once()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'failed' != 'partial'\n- failed\n+ partial\n\n\n======================================================================\nFAIL: test_bili_fetch_valueerror_isolated (__main__.Isolation.test_bili_fetch_valueerror_isolated)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_isolation_009.py\", line 32, in test_bili_fetch_valueerror_isolated\n    self.assertEqual(got['status'],'partial');self.assertEqual(len(got['documents']),1)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'failed' != 'partial'\n- failed\n+ partial\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.223s\n\nFAILED (failures=2)\n"
+}

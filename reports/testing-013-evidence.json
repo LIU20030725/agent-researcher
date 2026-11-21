@@ -1,0 +1,17 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 13,
+    "updated_at": "2026-11-21T16:14:14.517684+00:00",
+    "run": 7,
+    "failures": 1,
+    "source_hash_before": "9c543277873482518cf45741adcdfce893a9dc66d9a67a2f55d02543cce38b9d",
+    "source_hash_after": "9c543277873482518cf45741adcdfce893a9dc66d9a67a2f55d02543cce38b9d",
+    "source_stable": true,
+    "report": "reports/testing-013.html",
+    "network_calls": 0,
+    "processes_started": 0,
+    "release_verdict": "not_ready"
+  },
+  "unittest": "test_absent_service_single_hidden_spawn_then_ready (__main__.LauncherTests.test_absent_service_single_hidden_spawn_then_ready) ... ok\ntest_healthy_existing_service_no_spawn (__main__.LauncherTests.test_healthy_existing_service_no_spawn) ... ok\ntest_matching_identity_accepted (__main__.LauncherTests.test_matching_identity_accepted) ... ok\ntest_stale_active_service_refused_no_spawn_or_kill (__main__.LauncherTests.test_stale_active_service_refused_no_spawn_or_kill) ... ok\ntest_stale_and_missing_build_rejected (__main__.LauncherTests.test_stale_and_missing_build_rejected) ... ok\ntest_unknown_http_service_404_no_spawn (__main__.LauncherTests.test_unknown_http_service_404_no_spawn) ... FAIL\ntest_wrong_upstream_rejected (__main__.LauncherTests.test_wrong_upstream_rejected) ... ok\n\n======================================================================\nFAIL: test_unknown_http_service_404_no_spawn (__main__.LauncherTests.test_unknown_http_service_404_no_spawn)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_launcher_013.py\", line 35, in test_unknown_http_service_404_no_spawn\n    spawn.assert_not_called();process.kill.assert_not_called()\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\unittest\\mock.py\", line 910, in assert_not_called\n    raise AssertionError(msg)\nAssertionError: Expected 'Popen' to not have been called. Called 1 times.\nCalls: [call(['H:\\\\codex\\\\skill插件安装\\\\research-codex\\\\.venv\\\\Scripts\\\\python.exe', '-m', 'uvicorn', 'research_service.app:app', '--host', '127.0.0.1', '--port', '8765'], cwd=WindowsPath('H:/系统缓存/tmpaufowecf'), stdout=<_io.BufferedWriter name='H:\\\\系统缓存\\\\tmpaufowecf\\\\state\\\\service.log'>, stderr=<_io.BufferedWriter name='H:\\\\系统缓存\\\\tmpaufowecf\\\\state\\\\service.log'>, stdin=-3, creationflags=134217728)].\n\n----------------------------------------------------------------------\nRan 7 tests in 0.124s\n\nFAILED (failures=1)\n"
+}

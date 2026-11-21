@@ -1,0 +1,22 @@
+{
+  "state":"synthetic_prepared_not_executed",
+  "query":"离线模拟/验收夹具 Deep source-bounded research",
+  "allowed_source_url":"https://example.com/offline-source",
+  "responses_by_semantic_stage":{
+    "research_plan":{"questions":["Which limits remain uncertain?"]},
+    "root_queries":{"queries":[{"query":"fixture root query","researchGoal":"Identify observed evidence and limits"}]},
+    "child_planning":["fixture saved evidence"],
+    "root_query_learnings":{"learnings":[{"insight":"Synthetic observed statement, not verified truth","sourceUrl":"https://example.com/offline-source"}],"followUpQuestions":["Which observation needs deeper checking?"]},
+    "second_layer_queries":{"queries":[{"query":"fixture child one","researchGoal":"Inspect first observation"},{"query":"fixture child two","researchGoal":"Inspect second observation"}]},
+    "leaf_learnings":{"learnings":[{"insight":"Synthetic bounded leaf observation","sourceUrl":"https://example.com/offline-source"}],"followUpQuestions":[]},
+    "final_report":"# DEEP_FINAL_FIXTURE\nOffline simulated report; uncertainty remains."
+  },
+  "negative_variants":{
+    "empty_queries":{"queries":[]},
+    "questions_only":{"learnings":[],"followUpQuestions":["Not evidence"]},
+    "unknown_citation":{"learnings":[{"insight":"Unverified claim","sourceUrl":"https://not-in-pool.example/forged"}],"followUpQuestions":["Unresolved"]},
+    "bad_learning_shape":{"learnings":[{"insight":{"nested":"invalid semantic value"},"sourceUrl":"https://example.com/offline-source"}]},
+    "malformed":"DEEP_PRIVATE_MODEL_RESPONSE_SENTINEL malformed response"
+  },
+  "note":"Shapes read from original parse_search_queries_response/parse_follow_up_questions_response/parse_research_results_response; semantic-stage dispatch mapping waits for frozen implementation. Do not force list contexts or fake recursion."
+}

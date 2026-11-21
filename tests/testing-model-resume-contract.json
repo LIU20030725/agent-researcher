@@ -1,0 +1,43 @@
+{
+  "state": "awaiting_model_checkpoint_interface_release",
+  "expected_interface": "read_report_checkpoint(task) -> {schema_version:1, report:string, assessment_complete:false} or None; confirm exact schema key on handoff",
+  "mode": "actual worker subprocess with fake model transport and temporary SQLite/checkpoints; zero real platform/model requests",
+  "cases": [
+    {
+      "id": "MR01",
+      "scenario": "Sources complete; model phase interrupted before report checkpoint",
+      "setup": "Persist documents, completed SourceRuns, unknown model ledger and prior call reservations",
+      "action": "Explicit model-only resume with separately authorized fresh model budget",
+      "expected": "Source adapters called 0 times; no implicit old-call retry; old unknown ledger remains; new model reservation recorded before dispatch; original conditions preserved"
+    },
+    {
+      "id": "MR02",
+      "scenario": "Report checkpoint complete; assessment incomplete",
+      "setup": "Store schema1 report checkpoint and assessment_complete=false; retain report SHA256",
+      "action": "Explicit resume assessment only",
+      "expected": "Report planner/writer called 0 times; source adapters called 0 times; checkpoint report/hash unchanged; only assessment consumes fresh model budget"
+    },
+    {
+      "id": "MR03",
+      "scenario": "Checkpoint missing, malformed, wrong task/revision or schema",
+      "action": "Read checkpoint and request assessment-only resume",
+      "expected": "Invalid checkpoint not trusted; no silent report rewrite or source replay; explicit blocked/unknown response; no unauthorized dispatch"
+    },
+    {
+      "id": "MR04",
+      "scenario": "Assessment resume cancelled or times out after fake model dispatch",
+      "expected": "Report checkpoint intact; assessment_complete remains false; persisted unknown nonzero model reservation; next resume cannot silently reset or reuse spent allowance"
+    },
+    {
+      "id": "MR05",
+      "scenario": "Repeated resume while active, or assessment already complete",
+      "expected": "No duplicate worker/model request; explicit conflict or no-op; history and original report preserved"
+    },
+    {
+      "id": "MR06",
+      "scenario": "No explicit model budget/key configuration, but source-only Resume is available",
+      "expected": "Model recovery remains unavailable; source-only supplemental queries do not satisfy MR01/MR02; no real model dispatch"
+    }
+  ],
+  "completion_boundary": "Existing source-only resume does not meet full report/assessment recovery acceptance. Until actual entrypoints are released and tested, MR01-MR06 remain not_run."
+}

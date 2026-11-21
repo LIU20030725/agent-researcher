@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 010</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>本地文件独立测试与来源隔离复测</h1><p>复现：.venv/Scripts/python.exe tests/testing_local_010.py。所有材料由测试创建于临时目录，PDF为合成两页文本；没有读取用户资料。实际本地适配器与PyMuPDF子进程；取消/超时用实际可控休眠子进程验证终止。来源隔离测试绑定已变化的service源码。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 10,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:06:24.187795+00:00&quot;,
+  &quot;run&quot;: 17,
+  &quot;failures&quot;: 0,
+  &quot;skipped&quot;: 0,
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\service.py&quot;: &quot;203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\service.py&quot;: &quot;203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;observations&quot;: {
+    &quot;cancel&quot;: {
+      &quot;child_exit&quot;: 1,
+      &quot;child_reaped&quot;: true
+    },
+    &quot;timeout&quot;: {
+      &quot;child_exit&quot;: 1,
+      &quot;child_reaped&quot;: true
+    }
+  },
+  &quot;report&quot;: &quot;reports/testing-010.html&quot;,
+  &quot;remote_calls&quot;: 0,
+  &quot;real_user_files_read&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;local API integration not yet tested; request must never expand server allowed_roots&quot;,
+    &quot;cancellation prompt at coroutine boundary; completed bounded reads cannot be recalled&quot;,
+    &quot;source isolation retest triggered only after service hash changed from testing-009&quot;
+  ]
+}</pre><h2>预期、实际及可复现断言</h2><pre>test_byte_cap_no_parsing (__main__.LocalTests.test_byte_cap_no_parsing) ... ok
+test_directory_no_recursion (__main__.LocalTests.test_directory_no_recursion) ... ok
+test_failed_parse_consumes_total_byte_budget (__main__.LocalTests.test_failed_parse_consumes_total_byte_budget) ... ok
+test_invalid_pdf_real_child_parse_error (__main__.LocalTests.test_invalid_pdf_real_child_parse_error) ... ok
+test_mixed_selection_denied_before_read (__main__.LocalTests.test_mixed_selection_denied_before_read) ... ok
+test_open_handle_outside_root_denied (__main__.LocalTests.test_open_handle_outside_root_denied) ... ok
+test_pdf_cancel_terminates_real_child (__main__.LocalTests.test_pdf_cancel_terminates_real_child) ... ok
+test_pdf_page_and_character_limits (__main__.LocalTests.test_pdf_page_and_character_limits) ... ok
+test_pdf_real_child_page_references (__main__.LocalTests.test_pdf_real_child_page_references) ... ok
+test_pdf_timeout_terminates_real_child (__main__.LocalTests.test_pdf_timeout_terminates_real_child) ... ok
+test_relative_traversal_network_and_ads_denied (__main__.LocalTests.test_relative_traversal_network_and_ads_denied) ... ok
+test_selected_text_no_absolute_path_export (__main__.LocalTests.test_selected_text_no_absolute_path_export) ... ok
+test_arxiv_valueerror_continues_bili (testing_isolation_009.Isolation.test_arxiv_valueerror_continues_bili) ... ok
+test_bili_fetch_valueerror_isolated (testing_isolation_009.Isolation.test_bili_fetch_valueerror_isolated) ... ok
+test_known_sourceerror_keeps_partial_report (testing_isolation_009.Isolation.test_known_sourceerror_keeps_partial_report) ... ok
+test_post_dispatch_storage_failure_stops_next_source (testing_isolation_009.Isolation.test_post_dispatch_storage_failure_stops_next_source) ... ok
+test_reservation_storage_failure_stops_before_dispatch (testing_isolation_009.Isolation.test_reservation_storage_failure_stops_before_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.920s
+
+OK
+</pre><p>失败项P1 open。路径检查包含列表预验证、路径逃逸、网络路径、ADS、打开句柄校验；页引用为真实解析结果。此轮不是HTTP授权边界测试；服务端allowed_roots集成后另验，不能由请求中的模型字段授权扩根。</p></html>

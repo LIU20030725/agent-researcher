@@ -1,0 +1,230 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 018</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>实际HTTP任务历史与服务重启</h1><p>复现：.venv/Scripts/python.exe tests/testing_history_018.py。临时SQLite、随机回环端口、两个实际uvicorn进程启动；只操作自建测试进程，不重启共享8765服务。子进程禁非回环网络，任务均零预算，无模型。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 18,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:27:27.619486+00:00&quot;,
+  &quot;records&quot;: [
+    {
+      &quot;name&quot;: &quot;history bounded summaries&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;100 unique rows newest updated first&quot;,
+      &quot;actual&quot;: {
+        &quot;code&quot;: 200,
+        &quot;count&quot;: 100,
+        &quot;fields&quot;: [
+          &quot;task_id&quot;,
+          &quot;revision_id&quot;,
+          &quot;status&quot;,
+          &quot;created_at&quot;,
+          &quot;updated_at&quot;,
+          &quot;query&quot;
+        ]
+      }
+    },
+    {
+      &quot;name&quot;: &quot;startup running task recovery&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;waiting_for_input; success preserved; inflight unknown; no lost reservations&quot;,
+      &quot;actual&quot;: {
+        &quot;task_id&quot;: &quot;b4a9fd2318424c948a1d23d1b7653243&quot;,
+        &quot;revision_id&quot;: 1,
+        &quot;status&quot;: &quot;waiting_for_input&quot;,
+        &quot;created_at&quot;: &quot;2026-11-21T16:27:21.450859+00:00&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-21T16:27:23.064360+00:00&quot;,
+        &quot;brief&quot;: {
+          &quot;query&quot;: &quot;interrupted fixture&quot;,
+          &quot;purpose&quot;: &quot;&quot;,
+          &quot;preferences&quot;: [],
+          &quot;region&quot;: &quot;&quot;,
+          &quot;language&quot;: &quot;&quot;,
+          &quot;date_from&quot;: null,
+          &quot;date_to&quot;: null,
+          &quot;hard_conditions&quot;: [],
+          &quot;exclusions&quot;: [],
+          &quot;outline&quot;: [],
+          &quot;source_queries&quot;: {},
+          &quot;generate_report&quot;: false,
+          &quot;bilibili_backend&quot;: &quot;raw&quot;,
+          &quot;local_files&quot;: [],
+          &quot;source_urls&quot;: [],
+          &quot;sources&quot;: [
+            &quot;x&quot;
+          ],
+          &quot;max_source_calls&quot;: 0,
+          &quot;max_results&quot;: 2
+        },
+        &quot;source_runs&quot;: [
+          {
+            &quot;platform&quot;: &quot;arxiv&quot;,
+            &quot;status&quot;: &quot;success&quot;,
+            &quot;result_count&quot;: 1
+          },
+          {
+            &quot;platform&quot;: &quot;arxiv&quot;,
+            &quot;status&quot;: &quot;unknown&quot;,
+            &quot;result_count&quot;: 0
+          }
+        ],
+        &quot;documents&quot;: [
+          {
+            &quot;document_id&quot;: &quot;fixture:kept&quot;
+          }
+        ],
+        &quot;evidence&quot;: [],
+        &quot;report&quot;: &quot;&quot;,
+        &quot;gaps&quot;: [
+          &quot;Service restarted; unfinished calls have unknown outcome. No automatic retry.&quot;
+        ],
+        &quot;revisions&quot;: [],
+        &quot;calls_reserved&quot;: 2,
+        &quot;_storage_version&quot;: 3,
+        &quot;model_run&quot;: {
+          &quot;status&quot;: &quot;unknown&quot;,
+          &quot;reserved_budget&quot;: {
+            &quot;max_calls&quot;: 2
+          },
+          &quot;ledger&quot;: [
+            {
+              &quot;status&quot;: &quot;unknown&quot;,
+              &quot;input_bytes_reserved&quot;: 100,
+              &quot;output_tokens_reserved&quot;: 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      &quot;name&quot;: &quot;queued and terminal states&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;queued waits; cancelled unchanged&quot;,
+      &quot;actual&quot;: {
+        &quot;queued&quot;: &quot;waiting_for_input&quot;,
+        &quot;cancelled&quot;: &quot;cancelled&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;quota survives startup&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;fixture reservation 2&quot;,
+      &quot;actual&quot;: {
+        &quot;reservations&quot;: [
+          {
+            &quot;bucket&quot;: &quot;fixture-provider&quot;,
+            &quot;period&quot;: &quot;fixture-period&quot;,
+            &quot;reserved&quot;: 2
+          }
+        ],
+        &quot;note&quot;: &quot;Conservative local reservations, not a provider balance assertion.&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;actual HTTP zero budget task&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;202 then partial with zero calls&quot;,
+      &quot;actual&quot;: {
+        &quot;create_code&quot;: 202,
+        &quot;status&quot;: &quot;partial&quot;,
+        &quot;calls&quot;: 0
+      }
+    },
+    {
+      &quot;name&quot;: &quot;history revision matches detail&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;same ID status and revision 2&quot;,
+      &quot;actual&quot;: {
+        &quot;task_id&quot;: &quot;c2baf751f2b2414cb3efe9ac34f314e1&quot;,
+        &quot;revision_id&quot;: 2,
+        &quot;status&quot;: &quot;partial&quot;,
+        &quot;created_at&quot;: &quot;2026-11-21T16:27:24.245859+00:00&quot;,
+        &quot;updated_at&quot;: &quot;2026-11-21T16:27:24.573359+00:00&quot;,
+        &quot;query&quot;: &quot;HTTP zero-budget fixture&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;resume action availability&quot;,
+      &quot;status&quot;: &quot;observed_not_execution_tested&quot;,
+      &quot;expected&quot;: &quot;Empty resume body rejected; explicit supplemental queries and positive additional budget required&quot;,
+      &quot;actual&quot;: {
+        &quot;http_status&quot;: 422
+      }
+    },
+    {
+      &quot;name&quot;: &quot;second real process startup is idempotent&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;same waiting gaps/counts; HTTP revision persisted&quot;,
+      &quot;actual&quot;: {
+        &quot;waiting_status&quot;: &quot;waiting_for_input&quot;,
+        &quot;gaps&quot;: [
+          &quot;Service restarted; unfinished calls have unknown outcome. No automatic retry.&quot;
+        ],
+        &quot;calls&quot;: 2,
+        &quot;revision_id&quot;: 2,
+        &quot;history_rows&quot;: 100
+      }
+    },
+    {
+      &quot;name&quot;: &quot;no automatic external retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;expected&quot;: &quot;zero nonloopback dispatch attempts&quot;,
+      &quot;actual&quot;: {
+        &quot;blocked_external_attempts&quot;: 0
+      }
+    }
+  ],
+  &quot;source_hashes_before&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;525a639bd56f3bb5eac19a2253497979ef00d556e475b7986b65e96001e7c31e&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;99b433d56609e845cbe05a057b5c7bcb554a27201df10e996a1b2d743fbc7c8f&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c&quot;,
+    &quot;research_service\\models.py&quot;: &quot;ed9979654ce4de39e523d277c9f65eac6e3c4ff31f54ebe87ed2b4d4a1152ba2&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;f0ab05a242cd2b1b42b68e668212946fd051405b71686cff48addb43ea2a30f1&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;8e72c7f562543ace873481a93ee4339afb27317e8887bc0f27916bd43e9a76c6&quot;,
+    &quot;research_service\\web.py&quot;: &quot;bfe1c35f465058ec5ab0d9704383b9c9a76ff5e6be3fdaf1663b9ba23f9eb74d&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;source_hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;525a639bd56f3bb5eac19a2253497979ef00d556e475b7986b65e96001e7c31e&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;99b433d56609e845cbe05a057b5c7bcb554a27201df10e996a1b2d743fbc7c8f&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c&quot;,
+    &quot;research_service\\models.py&quot;: &quot;ed9979654ce4de39e523d277c9f65eac6e3c4ff31f54ebe87ed2b4d4a1152ba2&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;f0ab05a242cd2b1b42b68e668212946fd051405b71686cff48addb43ea2a30f1&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;8e72c7f562543ace873481a93ee4339afb27317e8887bc0f27916bd43e9a76c6&quot;,
+    &quot;research_service\\web.py&quot;: &quot;bfe1c35f465058ec5ab0d9704383b9c9a76ff5e6be3fdaf1663b9ba23f9eb74d&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;source_stable&quot;: true,
+  &quot;server_builds&quot;: [
+    &quot;5f694444b11b253617dba23880a5097f73c3193960c3aad92384e7e57e4d8829&quot;,
+    &quot;5f694444b11b253617dba23880a5097f73c3193960c3aad92384e7e57e4d8829&quot;
+  ],
+  &quot;report&quot;: &quot;reports/testing-018.html&quot;,
+  &quot;real_local_service_processes&quot;: 2,
+  &quot;real_platform_calls&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;shared_service_restarted&quot;: false,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;seeded interrupted database plus actual two service startups; not production power-loss simulation&quot;,
+    &quot;Resume route exists (422 for empty body); explicit fresh source continuation execution not tested, unknown prior calls must not automatically replay&quot;,
+    &quot;UI browser rendering not tested here&quot;,
+    &quot;assessment module still author-owned integration in progress; excluded&quot;
+  ]
+}</pre><p>区别：恢复已保存状态不等于继续执行任务。当前重启将queued/running变waiting_for_input、保留未知调用和预算、不自动重试；POST resume接口已存在，空请求422；当前源码要求明确新来源查询及新增预算，本轮未执行恢复请求，不将状态恢复等同任务续跑。历史列表最多100项，未覆盖更早历史的分页功能。模型预算集成待作者释放后另验。</p></html>

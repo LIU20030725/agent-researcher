@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8"><h1>F09与历史引用P1独立复验</h1><p>复现：.venv/Scripts/python.exe tests/testing_associations_034.py。预期深快照旧证据可按revision解析，同ID刷新不污染；组为保守显式关联，不传递误并，模型上下文携带原因与独立性未验证。失败open，实际如下。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 34,
+  &quot;run&quot;: 6,
+  &quot;failures&quot;: 0,
+  &quot;worker_checks&quot;: [
+    {
+      &quot;name&quot;: &quot;writer actual model request includes reason/independence/group members&quot;,
+      &quot;passed&quot;: true,
+      &quot;actual&quot;: {
+        &quot;count&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;assessment actual model request includes reason/independence/group members&quot;,
+      &quot;passed&quot;: true,
+      &quot;actual&quot;: {
+        &quot;count&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;model payload preserves both original docs and evidence&quot;,
+      &quot;passed&quot;: true,
+      &quot;actual&quot;: {
+        &quot;docs&quot;: 2,
+        &quot;calls&quot;: 3,
+        &quot;ok&quot;: true
+      }
+    }
+  ],
+  &quot;source_stable&quot;: true,
+  &quot;hashes_before&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;255acb5d530f52c735858d41633b45443f25f150a8782c6831c40bb7d2039270&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;acd9fc1ca9f901bfc572d7aef5150a3f3d2fa83fcafc459b49a896c1f50c3c73&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;e8e65058b2c0230cfa68b98517ebcbf3e445da2dde8a222ead25655d3cc139b8&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;hashes_after&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;255acb5d530f52c735858d41633b45443f25f150a8782c6831c40bb7d2039270&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;acd9fc1ca9f901bfc572d7aef5150a3f3d2fa83fcafc459b49a896c1f50c3c73&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service\\local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service\\models.py&quot;: &quot;ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service\\service.py&quot;: &quot;e8e65058b2c0230cfa68b98517ebcbf3e445da2dde8a222ead25655d3cc139b8&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service\\web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+  },
+  &quot;coding_status_phase_at_start&quot;: &quot;F09 and F08/F10 frozen for independent verification; revision UI next separate batch&quot;,
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;observations&quot;: {
+    &quot;history&quot;: &quot;Both single-doc/no-group and grouped snapshots retain old quote, evidence IDs and nested fields after same-ID refresh, SQLite reopen and full JSON export; missing legacy stays unknown without invented docs&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-034.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Leader declared F09 frozen; coding status may still describe earlier U02; actual before/after source hashes govern this snapshot&quot;,
+    &quot;Real service.revise/materialize/SQLite/ASGI export and GPTR subprocess; synthetic source text and fake final model HTTP only&quot;,
+    &quot;No real patent family truth verified; explicit provider metadata is observed not independently confirmed&quot;,
+    &quot;Association independence uses unverified status, not proof of republication/common origin&quot;,
+    &quot;Historical read-only UI selector excluded; original leader failure preserved&quot;
+  ]
+}</pre><pre>test_explicit_patent_family_only (__main__.AssociationTests.test_explicit_patent_family_only) ... ok
+test_identity_query_not_normalized_away (__main__.AssociationTests.test_identity_query_not_normalized_away) ... ok
+test_incremental_stable_ids_without_transitive_merge (__main__.AssociationTests.test_incremental_stable_ids_without_transitive_merge) ... ok
+test_revision_deep_history_reopen_export_and_missing_unknown (__main__.AssociationTests.test_revision_deep_history_reopen_export_and_missing_unknown) ... ok
+test_same_id_newest_and_long_identical_cross_url (__main__.AssociationTests.test_same_id_newest_and_long_identical_cross_url) ... ok
+test_title_short_empty_metadata_not_republication (__main__.AssociationTests.test_title_short_empty_metadata_not_republication) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.434s
+
+OK
+</pre>

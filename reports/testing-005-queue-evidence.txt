@@ -1,0 +1,6 @@
+test_cancel_queued_task_never_dispatches_or_consumes_call (testing_arxiv_005.ArxivTests.test_cancel_queued_task_never_dispatches_or_consumes_call) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.162s
+
+OK

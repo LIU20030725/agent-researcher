@@ -1,0 +1,102 @@
+test_401_and_429_distinct_from_empty (__main__.Behavior) ... ok
+test_detached_snapshot_does_not_erase_cancel_and_conditions (__main__.Behavior) ... FAIL
+test_document_has_retrieval_and_publication_dates (__main__.Behavior) ... FAIL
+test_duration_known_formats (__main__.Behavior) ... ok
+test_missing_cli_data_structured_error (__main__.Behavior) ... ERROR
+test_model_budget_boundaries (__main__.Behavior) ... ok
+test_model_mutable_defaults_isolated (__main__.Behavior) ... ok
+test_model_rejects_empty_query (__main__.Behavior) ... ok
+test_model_rejects_unlisted_source (__main__.Behavior) ... ok
+test_nonobject_cli_payload_structured_error (__main__.Behavior) ... ERROR
+test_normalize_preserves_raw_and_depth (__main__.Behavior) ... ok
+test_null_bvid_is_filtered (__main__.Behavior) ... ERROR
+test_null_optional_title_does_not_abort (__main__.Behavior) ... ERROR
+test_schema_version_rejected (__main__.Behavior) ... ok
+test_service_cancel_and_active_revision_guard (__main__.Behavior) ... ok
+test_service_quota_zero_never_dispatches (__main__.Behavior) ... ok
+test_shell_characters_remain_single_argument (__main__.Behavior) ... ok
+test_storage_reopen_and_recovery (__main__.Behavior) ... ok
+
+======================================================================
+ERROR: test_missing_cli_data_structured_error (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 164, in test_missing_cli_data_structured_error
+    with self.assertRaises(SourceError): self.run_cli({'ok':True,'schema_version':'1'})
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 148, in run_cli
+    return asyncio.run(Bilibili().call('search','q'))
+  File "C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "H:\codex\skill插件安装\research-codex\research_service\bilibili.py", line 69, in call
+    return payload['data']
+KeyError: 'data'
+
+======================================================================
+ERROR: test_nonobject_cli_payload_structured_error (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 161, in test_nonobject_cli_payload_structured_error
+    with self.assertRaises(SourceError): self.run_cli([])
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 148, in run_cli
+    return asyncio.run(Bilibili().call('search','q'))
+  File "C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\asyncio\base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "H:\codex\skill插件安装\research-codex\research_service\bilibili.py", line 62, in call
+    if process.returncode or payload.get('ok') is not True:
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_null_bvid_is_filtered (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 130, in test_null_bvid_is_filtered
+    self.assertIsNone(normalize({'bvid':None},'q'))
+  File "H:\codex\skill插件安装\research-codex\research_service\bilibili.py", line 31, in normalize
+    if not re.fullmatch(r'BV[0-9A-Za-z]{10}', bvid):
+  File "C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\re.py", line 195, in fullmatch
+    return _compile(pattern, flags).fullmatch(string)
+TypeError: expected string or bytes-like object
+
+======================================================================
+ERROR: test_null_optional_title_does_not_abort (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 133, in test_null_optional_title_does_not_abort
+    self.assertIsInstance(normalize({'bvid':BV,'title':None},'q'),dict)
+  File "H:\codex\skill插件安装\research-codex\research_service\bilibili.py", line 35, in normalize
+    title=html.unescape(re.sub('<[^>]*>', '', item.get('title', ''))),
+  File "C:\Users\liuchengji\AppData\Local\Programs\Python\Python310\lib\re.py", line 209, in sub
+    return _compile(pattern, flags).sub(repl, string, count)
+TypeError: expected string or bytes-like object
+
+======================================================================
+FAIL: test_detached_snapshot_does_not_erase_cancel_and_conditions (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 40, in test_detached_snapshot_does_not_erase_cancel_and_conditions
+    self.assertEqual((actual['status'],actual['brief']['hard_conditions']), ('cancelled',['本地部署']))
+AssertionError: Tuples differ: ('queued', []) != ('cancelled', ['本地部署'])
+
+First differing element 0:
+'queued'
+'cancelled'
+
+- ('queued', [])
++ ('cancelled', ['本地部署'])
+
+======================================================================
+FAIL: test_document_has_retrieval_and_publication_dates (__main__.Behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill插件安装\research-codex\tests\testing_behavior_002.py", line 137, in test_document_has_retrieval_and_publication_dates
+    self.assertTrue(doc.get('retrieved_at') or doc.get('fetched_at'), 'No normalized retrieval timestamp')
+AssertionError: None is not true : No normalized retrieval timestamp
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.113s
+
+FAILED (failures=2, errors=4)

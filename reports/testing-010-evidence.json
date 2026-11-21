@@ -1,0 +1,40 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 10,
+    "updated_at": "2026-11-21T16:06:24.187795+00:00",
+    "run": 17,
+    "failures": 0,
+    "skipped": 0,
+    "source_hashes_before": {
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\service.py": "203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a"
+    },
+    "source_hashes_after": {
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\service.py": "203c4269819e670f00cefddb5d2f6e0e0f2b3319e82d4b57a4c81758288b850a"
+    },
+    "source_stable": true,
+    "observations": {
+      "cancel": {
+        "child_exit": 1,
+        "child_reaped": true
+      },
+      "timeout": {
+        "child_exit": 1,
+        "child_reaped": true
+      }
+    },
+    "report": "reports/testing-010.html",
+    "remote_calls": 0,
+    "real_user_files_read": 0,
+    "model_calls": 0,
+    "release_verdict": "not_ready",
+    "limits": [
+      "local API integration not yet tested; request must never expand server allowed_roots",
+      "cancellation prompt at coroutine boundary; completed bounded reads cannot be recalled",
+      "source isolation retest triggered only after service hash changed from testing-009"
+    ]
+  },
+  "unittest": "test_byte_cap_no_parsing (__main__.LocalTests.test_byte_cap_no_parsing) ... ok\ntest_directory_no_recursion (__main__.LocalTests.test_directory_no_recursion) ... ok\ntest_failed_parse_consumes_total_byte_budget (__main__.LocalTests.test_failed_parse_consumes_total_byte_budget) ... ok\ntest_invalid_pdf_real_child_parse_error (__main__.LocalTests.test_invalid_pdf_real_child_parse_error) ... ok\ntest_mixed_selection_denied_before_read (__main__.LocalTests.test_mixed_selection_denied_before_read) ... ok\ntest_open_handle_outside_root_denied (__main__.LocalTests.test_open_handle_outside_root_denied) ... ok\ntest_pdf_cancel_terminates_real_child (__main__.LocalTests.test_pdf_cancel_terminates_real_child) ... ok\ntest_pdf_page_and_character_limits (__main__.LocalTests.test_pdf_page_and_character_limits) ... ok\ntest_pdf_real_child_page_references (__main__.LocalTests.test_pdf_real_child_page_references) ... ok\ntest_pdf_timeout_terminates_real_child (__main__.LocalTests.test_pdf_timeout_terminates_real_child) ... ok\ntest_relative_traversal_network_and_ads_denied (__main__.LocalTests.test_relative_traversal_network_and_ads_denied) ... ok\ntest_selected_text_no_absolute_path_export (__main__.LocalTests.test_selected_text_no_absolute_path_export) ... ok\ntest_arxiv_valueerror_continues_bili (testing_isolation_009.Isolation.test_arxiv_valueerror_continues_bili) ... ok\ntest_bili_fetch_valueerror_isolated (testing_isolation_009.Isolation.test_bili_fetch_valueerror_isolated) ... ok\ntest_known_sourceerror_keeps_partial_report (testing_isolation_009.Isolation.test_known_sourceerror_keeps_partial_report) ... ok\ntest_post_dispatch_storage_failure_stops_next_source (testing_isolation_009.Isolation.test_post_dispatch_storage_failure_stops_next_source) ... ok\ntest_reservation_storage_failure_stops_before_dispatch (testing_isolation_009.Isolation.test_reservation_storage_failure_stops_before_dispatch) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 3.920s\n\nOK\n"
+}

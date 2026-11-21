@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Testing 016</title><style>body{font:15px/1.7 system-ui;margin:32px}pre{white-space:pre-wrap}</style><h1>B站Raw独立传输计数与签名测试</h1><p>复现：.venv/Scripts/python.exe tests/testing_biliraw_016.py。实际BilibiliRaw、httpx.MockTransport请求观测、已有17.4.2签名Python实际子进程。没有真实HTTP、Cookie读取或模型调用；测试环境SESSDATA为人工哨兵值。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 16,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:22:10.570762+00:00&quot;,
+  &quot;run&quot;: 11,
+  &quot;failures&quot;: 0,
+  &quot;source_hash_before&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+  &quot;source_hash_after&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+  &quot;source_stable&quot;: true,
+  &quot;observations&quot;: {
+    &quot;transport_observed_operations&quot;: [
+      {
+        &quot;path&quot;: &quot;/x/web-interface/nav&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;cookie_present&quot;: false
+      },
+      {
+        &quot;path&quot;: &quot;/x/web-interface/wbi/search/type&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;cookie_present&quot;: false
+      },
+      {
+        &quot;path&quot;: &quot;/x/web-interface/view&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;cookie_present&quot;: false
+      }
+    ],
+    &quot;pure_signer_version&quot;: &quot;17.4.2&quot;
+  },
+  &quot;report&quot;: &quot;reports/testing-016.html&quot;,
+  &quot;live_http_calls&quot;: 0,
+  &quot;cookie_reads&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;service integration and persistent budget not tested&quot;,
+    &quot;count evidence is MockTransport request capture, not subprocess count&quot;,
+    &quot;actual pinned signer subprocess invoked with its socket/DNS guards; no remote signing service&quot;,
+    &quot;Codex plugin installed/enabled is not host tool end-to-end acceptance&quot;
+  ]
+}</pre><pre>test_cancellation_one_dispatch_no_followup (__main__.RawTests.test_cancellation_one_dispatch_no_followup) ... ok
+test_fetch_mismatch_one_request (__main__.RawTests.test_fetch_mismatch_one_request) ... ok
+test_invalid_signer_response_zero_search_dispatch (__main__.RawTests.test_invalid_signer_response_zero_search_dispatch) ... ok
+test_metadata_source_fields_and_unknowns (__main__.RawTests.test_metadata_source_fields_and_unknowns) ... ok
+test_prepare_missing_interpreter_zero_http (__main__.RawTests.test_prepare_missing_interpreter_zero_http) ... ok
+test_prepare_search_fetch_observed_three_http (__main__.RawTests.test_prepare_search_fetch_observed_three_http) ... ok
+test_rate_and_auth_no_retries (__main__.RawTests.test_rate_and_auth_no_retries) ... ok
+test_search_without_prepare_zero_http (__main__.RawTests.test_search_without_prepare_zero_http) ... ok
+test_signature_rejection_does_not_refresh_retry (__main__.RawTests.test_signature_rejection_does_not_refresh_retry) ... ok
+test_signer_environment_isolation (__main__.RawTests.test_signer_environment_isolation) ... ok
+test_timeout_transport_no_retry (__main__.RawTests.test_timeout_transport_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.359s
+
+OK
+</pre><p>计数依据是传输层捕获的请求，不是CLI/subprocess次数。尚未验证服务是否分别预留prepare/search/fetch预算；未启用真实网络。失败项P1 open。插件安装状态与当前chat工具发现/调用仍分开。</p></html>

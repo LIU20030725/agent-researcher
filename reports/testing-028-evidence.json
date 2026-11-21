@@ -1,0 +1,191 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 28,
+    "run": 5,
+    "failures": 2,
+    "source_stable": true,
+    "source_hashes_before": {
+      "research_service\\mcp_server.py": "33b9bb5c10bbcce1015971286375ed39ff50556f0b4dbfa3951813733cb6dddd",
+      "research_service\\app.py": "32c8a865f591ecc055fc558656740cd50e6fc88910ffa1cf9b3d829674599baf",
+      "research_service\\models.py": "799e4ec5ff0badbd1985f7b7c430470dc8976a674a21484c418add3e75b7ded4",
+      "research_service\\storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3"
+    },
+    "source_hashes_after": {
+      "research_service\\mcp_server.py": "33b9bb5c10bbcce1015971286375ed39ff50556f0b4dbfa3951813733cb6dddd",
+      "research_service\\app.py": "32c8a865f591ecc055fc558656740cd50e6fc88910ffa1cf9b3d829674599baf",
+      "research_service\\models.py": "799e4ec5ff0badbd1985f7b7c430470dc8976a674a21484c418add3e75b7ded4",
+      "research_service\\storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3"
+    },
+    "unmocked_network_attempts": [],
+    "observations": {
+      "unvalidated_task_ids": [
+        {
+          "tool": "get_results",
+          "suffix": "/export",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1/export"
+          ]
+        },
+        {
+          "tool": "get_results",
+          "suffix": "?format=markdown",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1?format=markdown"
+          ]
+        },
+        {
+          "tool": "get_results",
+          "suffix": "#fragment",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1#fragment"
+          ]
+        },
+        {
+          "tool": "get_results",
+          "suffix": "%2fexport",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1%2fexport"
+          ]
+        },
+        {
+          "tool": "cancel_research",
+          "suffix": "/export",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1/export/cancel"
+          ]
+        },
+        {
+          "tool": "cancel_research",
+          "suffix": "?format=markdown",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1?format=markdown/cancel"
+          ]
+        },
+        {
+          "tool": "cancel_research",
+          "suffix": "#fragment",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1#fragment/cancel"
+          ]
+        },
+        {
+          "tool": "cancel_research",
+          "suffix": "%2fexport",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1%2fexport/cancel"
+          ]
+        },
+        {
+          "tool": "revise_research",
+          "suffix": "/export",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1/export/revise"
+          ]
+        },
+        {
+          "tool": "revise_research",
+          "suffix": "?format=markdown",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1?format=markdown/revise"
+          ]
+        },
+        {
+          "tool": "revise_research",
+          "suffix": "#fragment",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1#fragment/revise"
+          ]
+        },
+        {
+          "tool": "revise_research",
+          "suffix": "%2fexport",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1%2fexport/revise"
+          ]
+        },
+        {
+          "tool": "resume_research",
+          "suffix": "/export",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1/export/resume"
+          ]
+        },
+        {
+          "tool": "resume_research",
+          "suffix": "?format=markdown",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1?format=markdown/resume"
+          ]
+        },
+        {
+          "tool": "resume_research",
+          "suffix": "#fragment",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1#fragment/resume"
+          ]
+        },
+        {
+          "tool": "resume_research",
+          "suffix": "%2fexport",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1%2fexport/resume"
+          ]
+        },
+        {
+          "tool": "export_results",
+          "suffix": "/export",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1/export/export?format=json"
+          ]
+        },
+        {
+          "tool": "export_results",
+          "suffix": "?format=markdown",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1?format=markdown/export?format=json"
+          ]
+        },
+        {
+          "tool": "export_results",
+          "suffix": "#fragment",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1#fragment/export?format=json"
+          ]
+        },
+        {
+          "tool": "export_results",
+          "suffix": "%2fexport",
+          "dispatched": [
+            "http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1%2fexport/export?format=json"
+          ]
+        }
+      ],
+      "export": "Exact saved revision3 task including evidence, original source fields, prior revision and unknown ledgers; Markdown exactly report only, not full audit export",
+      "source_status_keys": [
+        "bilibili",
+        "arxiv",
+        "youtube",
+        "patents",
+        "local",
+        "web",
+        "x"
+      ],
+      "read_route_injection": {
+        "request_paths": [
+          "http://127.0.0.1:8765/api/research/fc0dcbc551a94824868d3b9fe8dc77e9/export?format=markdown"
+        ],
+        "returned_report_instead_of_task": true
+      }
+    },
+    "report": "reports/testing-028.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Actual MCP registered function implementations and urllib Request construction; opener bridged to real ASGI routes, no socket or cached stdio process",
+      "003 already covered stdio handshake/basic state and plain exports;026 covered assessment Markdown bytes; new tests target rich evidence/unknown and route injection",
+      "Secret sentinel uses synthetic environment values; does not prove arbitrary provider raw or source text is secret-free",
+      "Markdown exports report only; JSON carries evidence/revisions/unknown accounting"
+    ]
+  },
+  "execution": "test_all_task_entrypoints_reject_path_query_fragment (__main__.BoundaryTests.test_all_task_entrypoints_reject_path_query_fragment) ... FAIL\ntest_invalid_export_format_zero_dispatch (__main__.BoundaryTests.test_invalid_export_format_zero_dispatch) ... ok\ntest_mcp_exports_exact_rich_saved_task_and_report (__main__.BoundaryTests.test_mcp_exports_exact_rich_saved_task_and_report) ... ok\ntest_source_status_no_configured_key_disclosure (__main__.BoundaryTests.test_source_status_no_configured_key_disclosure) ... ok\ntest_task_id_cannot_change_read_route (__main__.BoundaryTests.test_task_id_cannot_change_read_route) ... FAIL\n\n======================================================================\nFAIL: test_all_task_entrypoints_reject_path_query_fragment (__main__.BoundaryTests.test_all_task_entrypoints_reject_path_query_fragment)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_mcp_028.py\", line 68, in test_all_task_entrypoints_reject_path_query_fragment\n    self.assertEqual(failures,[])\nAssertionError: Lists differ: [{'tool': 'get_results', 'suffix': '/expor[3103 chars]n']}] != []\n\nFirst list contains 20 additional elements.\nFirst extra element 0:\n{'tool': 'get_results', 'suffix': '/export', 'dispatched': ['http://127.0.0.1:8765/api/research/fc799e3f4f1d406f87f135228ea153c1/export']}\n\nDiff is 3375 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\nFAIL: test_task_id_cannot_change_read_route (__main__.BoundaryTests.test_task_id_cannot_change_read_route)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_mcp_028.py\", line 58, in test_task_id_cannot_change_read_route\n    self.assertEqual(self.paths,[],'Invalid task_id must be rejected before HTTP dispatch')\nAssertionError: Lists differ: ['http://127.0.0.1:8765/api/research/fc0dc[47 chars]own'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'http://127.0.0.1:8765/api/research/fc0dcbc551a94824868d3b9fe8dc77e9/export?format=markdown'\n\n- ['http://127.0.0.1:8765/api/research/fc0dcbc551a94824868d3b9fe8dc77e9/export?format=markdown']\n+ [] : Invalid task_id must be rejected before HTTP dispatch\n\n----------------------------------------------------------------------\nRan 5 tests in 1.128s\n\nFAILED (failures=2)\n"
+}

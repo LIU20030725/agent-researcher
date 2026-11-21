@@ -1,0 +1,68 @@
+test_401_and_429_distinct_from_empty (testing_behavior_002.Behavior.test_401_and_429_distinct_from_empty) ... FAIL
+test_detached_snapshot_does_not_erase_cancel_and_conditions (testing_behavior_002.Behavior.test_detached_snapshot_does_not_erase_cancel_and_conditions) ... ERROR
+test_document_has_retrieval_and_publication_dates (testing_behavior_002.Behavior.test_document_has_retrieval_and_publication_dates) ... ok
+test_duration_known_formats (testing_behavior_002.Behavior.test_duration_known_formats) ... ok
+test_missing_cli_data_structured_error (testing_behavior_002.Behavior.test_missing_cli_data_structured_error) ... ok
+test_model_budget_boundaries (testing_behavior_002.Behavior.test_model_budget_boundaries) ... ok
+test_model_mutable_defaults_isolated (testing_behavior_002.Behavior.test_model_mutable_defaults_isolated) ... ok
+test_model_rejects_empty_query (testing_behavior_002.Behavior.test_model_rejects_empty_query) ... ok
+test_model_rejects_unlisted_source (testing_behavior_002.Behavior.test_model_rejects_unlisted_source) ... ok
+test_nonobject_cli_payload_structured_error (testing_behavior_002.Behavior.test_nonobject_cli_payload_structured_error) ... ok
+test_normalize_preserves_raw_and_depth (testing_behavior_002.Behavior.test_normalize_preserves_raw_and_depth) ... ok
+test_null_bvid_is_filtered (testing_behavior_002.Behavior.test_null_bvid_is_filtered) ... ok
+test_null_optional_title_does_not_abort (testing_behavior_002.Behavior.test_null_optional_title_does_not_abort) ... ok
+test_schema_version_rejected (testing_behavior_002.Behavior.test_schema_version_rejected) ... ok
+test_service_cancel_and_active_revision_guard (testing_behavior_002.Behavior.test_service_cancel_and_active_revision_guard) ... ok
+test_service_quota_zero_never_dispatches (testing_behavior_002.Behavior.test_service_quota_zero_never_dispatches) ... ok
+test_shell_characters_remain_single_argument (testing_behavior_002.Behavior.test_shell_characters_remain_single_argument) ... ERROR
+test_storage_reopen_and_recovery (testing_behavior_002.Behavior.test_storage_reopen_and_recovery) ... ok
+
+======================================================================
+ERROR: test_detached_snapshot_does_not_erase_cancel_and_conditions (testing_behavior_002.Behavior.test_detached_snapshot_does_not_erase_cancel_and_conditions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill�����װ\research-codex\tests\testing_behavior_002.py", line 38, in test_detached_snapshot_does_not_erase_cancel_and_conditions
+    s.save(worker)
+  File "H:\codex\skill�����װ\research-codex\research_service\storage.py", line 38, in save
+    raise StaleTaskError('Task changed; reload before retrying a mutation.')
+research_service.storage.StaleTaskError: Task changed; reload before retrying a mutation.
+
+======================================================================
+ERROR: test_shell_characters_remain_single_argument (testing_behavior_002.Behavior.test_shell_characters_remain_single_argument)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill�����װ\research-codex\tests\testing_behavior_002.py", line 171, in test_shell_characters_remain_single_argument
+    asyncio.run(Bilibili().search(query))
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "H:\codex\skill�����װ\research-codex\research_service\bilibili.py", line 102, in search
+    data = await self.call('search', query, '--type', 'video', '--page', str(page), '-n', str(limit))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "H:\codex\skill�����װ\research-codex\research_service\bilibili.py", line 73, in call
+    await self.verify_version(executable, env)
+  File "H:\codex\skill�����װ\research-codex\research_service\bilibili.py", line 65, in verify_version
+    raise SourceError('unconfigured', 'Expected pinned bilibili-cli 0.6.2; no network request sent.')
+research_service.bilibili.SourceError: Expected pinned bilibili-cli 0.6.2; no network request sent.
+
+======================================================================
+FAIL: test_401_and_429_distinct_from_empty (testing_behavior_002.Behavior.test_401_and_429_distinct_from_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "H:\codex\skill�����װ\research-codex\tests\testing_behavior_002.py", line 154, in test_401_and_429_distinct_from_empty
+    self.assertEqual(caught.exception.status,status)
+AssertionError: 'unconfigured' != 'auth_required'
+- unconfigured
++ auth_required
+
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.144s
+
+FAILED (failures=1, errors=2)

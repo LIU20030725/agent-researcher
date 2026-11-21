@@ -1,0 +1,74 @@
+{
+  "state": "prepared_not_executed",
+  "authority": "reports/architecture-deep-plan-002.html; Detailed only this batch, Deep remains disabled",
+  "awaiting": "coding frozen implementation, public parameter schema, stage checkpoint schema and hashes",
+  "instrumentation": {
+    "real_chain": "Original DetailedReport.run/_initial_research/_get_all_subtopics/write_introduction/_generate_subtopic_reports/_research_subtopic/_write_subtopic_report/_construct_detailed_report; actual original Subtopics parser",
+    "observation": "profile original method calls/returns and parser execution; capture actual HTTP model messages plus persisted ledger before each dispatch; do not replace run/write_report/parser",
+    "mock_boundary": "model HTTP responses only; socket/DNS deny; embedding API raises and records invocation; no live sources or models",
+    "identity": "record actual module paths/version/source hashes and dispatcher ledger identity across normal chat and Runnable"
+  },
+  "cases": [
+    {
+      "name": "one subtopic success",
+      "expect": "valid parser response drives original ordered methods; measure actual calls, expected approximately7 without optional assessment; one shared ledger; final native Detailed report contains introduction/chapter/conclusion"
+    },
+    {
+      "name": "budget N-1",
+      "expect": "use measured/configured minimum N; preflight rejects with zero model dispatch, no silent Summary fallback"
+    },
+    {
+      "name": "budget N",
+      "expect": "original complete writing gets budget priority; optional assessment skips if no remaining budget; byte/output caps unchanged"
+    },
+    {
+      "name": "malformed/unknown/empty subtopics",
+      "expect": "no successful detailed report, no JSON repair retry, no final-report checkpoint created from draft"
+    },
+    {
+      "name": "too many subtopics",
+      "expect": "reject or explicitly disclose documented deterministic truncation; never undisclosed complete coverage; bounded calls"
+    },
+    {
+      "name": "source and embedding isolation",
+      "expect": "root and child researchers retain saved-only source pool, exclusions/date/domain controls; embedding probe invocation0; no new source/model clients"
+    },
+    {
+      "name": "stage then cancellation",
+      "expect": "terminate after durable actual dispatch; unknown reservation remains, no automatic retry; stage draft cannot enter complete-report assessment-resume trust chain"
+    },
+    {
+      "name": "transport error mid stage",
+      "expect": "one failing transport attempt, no further sibling calls or retries; truthful partial/failed status; earlier stage draft retained separately"
+    },
+    {
+      "name": "checkpoint boundary",
+      "expect": "stage only incomplete; final .report.json only after complete report; wrong revision/corrupt stage cannot masquerade as trusted final report"
+    },
+    {
+      "name": "Summary/Resource regression",
+      "expect": "actual final messages preserve original native templates, Tone, brief and evidence constraints; prior bounded dispatch counts retained"
+    },
+    {
+      "name": "Deep exclusion",
+      "expect": "Deep still not selectable/accepted in this batch; no Deep execution tests or new authorization"
+    },
+    {
+      "name": "strict stage schema types",
+      "expect": "schema_version/revision must be exact int; reject bool, strings, floats; draft list entries type and length validated"
+    },
+    {
+      "name": "stage identity and source binding",
+      "expect": "task_id/revision_id/source_hash must match current authorized source snapshot; mismatch/corruption excluded from UI and final-report authorization"
+    },
+    {
+      "name": "real keyword context shape",
+      "expect": "execute actual keyword pipeline output through original DetailedReport; do not inject hand-built list to bypass string/list compatibility"
+    },
+    {
+      "name": "failure log privacy",
+      "expect": "malformed structured response, source sentinel and model text never printed in error logs; diagnostics may identify safe stage/status only"
+    }
+  ],
+  "limits": "7 calls is a hypothesis to measure, not fixture-defined success; real chain evidence does not establish real model report quality; no expanded budgets/downloads or application edits"
+}

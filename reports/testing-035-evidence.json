@@ -1,0 +1,104 @@
+{
+  "role": "testing",
+  "iteration": 35,
+  "checks": [
+    {
+      "name": "old revision report/docs/quotes/groups/conditions/model state isolated",
+      "status": "pass"
+    },
+    {
+      "name": "historical mutations disabled and handler guards zero requests",
+      "status": "pass"
+    },
+    {
+      "name": "selected Markdown exact UTF8 bytes and version filename, zero request",
+      "status": "pass"
+    },
+    {
+      "name": "historical JSON still complete saved current task plus all revisions",
+      "status": "pass"
+    },
+    {
+      "name": "missing legacy no current fallback and missing Markdown refused",
+      "status": "pass"
+    },
+    {
+      "name": "mismatched group revision renders unrecorded, never stale group",
+      "status": "pass"
+    },
+    {
+      "name": "computed empty distinguished from missing, independence not asserted",
+      "status": "pass"
+    },
+    {
+      "name": "unsaved current form retained and selections do not mutate saved data",
+      "status": "pass"
+    },
+    {
+      "name": "no script errors",
+      "status": "pass"
+    }
+  ],
+  "source_stable": true,
+  "hashes_before": {
+    "research_service/static/research.js": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
+    "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "upstream/frontend/index.html": "d60a9b05ecc0eb3f9f129b8ac7ac8ca4c0429c3b3bb7a7ccdb024595772b2e05"
+  },
+  "hashes_after": {
+    "research_service/static/research.js": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
+    "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "upstream/frontend/index.html": "d60a9b05ecc0eb3f9f129b8ac7ac8ca4c0429c3b3bb7a7ccdb024595772b2e05"
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/?task_id=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/api/research/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "method": "GET",
+      "url": "http://history-fixture.test/api/research/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/export?format=json"
+    }
+  ],
+  "errors": [],
+  "report": "reports/testing-035.html",
+  "release_verdict": "not_ready",
+  "limits": [
+    "Real installed Edge headless and original upstream DOM plus actual extension JS; all browser page requests fulfilled or aborted locally",
+    "Original upstream scripts removed to isolate extension; leader parallel CUA covers integrated live original-script behavior",
+    "Synthetic immutable saved JSON fixture, no SQLite backend in this round;034 already covers actual persistence and export",
+    "No user/shared task accessed; no platform/model calls; no claim of clean-machine or complete release acceptance"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "evidence_type": "recorded_fixture_inspection",
+  "source": "reports/leader-arxiv-probe.xml",
+  "sha256": "f9531f988c786b696bbc35668ac3bcc0959f9d7c259cf75918a1a565f271fa21",
+  "inspected_at": "2026-11-21T15:48:19.090580+00:00",
+  "feed_updated": "2026-11-21T15:47:08Z",
+  "entries": [
+    {
+      "original_id": "2406.16308v1",
+      "published_at": "2024-06-24T04:17:03Z",
+      "updated_at": "2024-06-24T04:17:03Z",
+      "read_depth": "abstract",
+      "full_text_read": false
+    },
+    {
+      "original_id": "1610.06761v1",
+      "published_at": "2016-10-21T12:30:30Z",
+      "updated_at": "2016-10-21T12:30:30Z",
+      "read_depth": "abstract",
+      "full_text_read": false
+    }
+  ],
+  "application_tests_executed": 0,
+  "remote_calls": 0,
+  "verdict": "fixture fields verified; application integration pending"
+}

@@ -1,0 +1,12 @@
+{
+  "state":"prepared_not_executed",
+  "awaiting":"root frozen Deep handoff and final public/checkpoint schema",
+  "authority":"reports/architecture-deep-plan-003.html",
+  "scope":"actual pinned DeepResearchSkill d2/b1/concurrency1; no live model or sources",
+  "instrumentation":["actual run/deep_research/process_query and original parsers via main+thread profiling","root and3 children instantiated, source pool and safety configuration observed","capture final model HTTP plus pre-dispatch durable ledger index/node/parent/stage","socket/DNS and embedding deny probes; no mocked recursion/run/parser","unknown responses and errors contain privacy sentinels, verify process/thread logs"],
+  "success":"two recursive scopes, first layer1 query then original second-layer2 queries,4 researchers,10 shared model calls, original Deep final prompt, optional assessment skipped; no node budget reset",
+  "cases":["budget9 zero dispatch; no mode downgrade or budget increase","budget10 actual complete path and total input-byte bound","empty first queries","second layer only1 query","questions without learnings","invalid learning shapes and duplicate query strings","unknown/forged citations excluded from evidence pool and marked missing support","second-layerq1 failure cancels waitingq2 with no extra request","hard kill during final request retains unknown plus9-stage draft and no full report","ordinary exception and typed stop cannot become completed"],
+  "draft_cases":["distinct Deep schema and exact mode/config with strict integer types, bool rejected","task/revision/source hash binding","fixed legal tree parents and phase prefix, no duplicate/missing/skipped nodes","ledger indices correspond to durable successful stages","fragment/query/learning/citation types and lengths bounded;2MB cap and duplicate JSON keys rejected","wrong mode/Detailed draft swap/corrupt checkpoint ignored","complete_report false and resumable false; draft never authorizes final-report assessment resume"],
+  "regression":"targeted Detailed normal/invalid/cancel and parser privacy retained; no needless rerun of unrelated completed tests",
+  "limits":"original parsers allow local json_repair and line fallback; do not claim strict JSON.10 calls is successful-path estimate to measure. Model-generated clarifications are not user confirmation. Evidence visibility does not prove truth. No pre-freeze acceptance conclusion."
+}

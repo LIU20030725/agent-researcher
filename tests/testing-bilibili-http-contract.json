@@ -1,0 +1,19 @@
+{
+  "state": "awaiting_new_adapter_handoff",
+  "scope": "offline transport instrumentation only; no new live calls",
+  "counters": {
+    "cli_operations": "CLI invocations, NOT HTTP request evidence",
+    "provider_requests": "Count immediately before actual HTTP dispatch, including initialization and retries",
+    "reserved_requests": "Persisted before dispatch; interrupted outcomes remain unknown"
+  },
+  "cases": [
+    "prepare_search accounts for every initialization HTTP; zero budget means zero dispatch",
+    "search/fetch consume explicit transport permits; hidden library calls fail closed",
+    "WBI/auto_buvid/cache misses have transport-observed counts; CLI count is separate",
+    "401/429/risk control stops; hidden retries cannot exceed permits",
+    "cancel before dispatch spends zero; after dispatch retains unknown reservation",
+    "task and round limits include prepare, search, fetch and explicit retries",
+    "cold and warm cache paths tested separately"
+  ],
+  "prior_evidence_limit": "Earlier fixture tests prove service operation budgets, not one CLI operation equals one HTTP request."
+}

@@ -1,0 +1,210 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 22,
+    "updated_at": "2026-11-21T16:35:44.345732+00:00",
+    "suites": [
+      {
+        "suite": "explicit CLI supplement",
+        "run": 8,
+        "failures": 0
+      },
+      {
+        "suite": "explicit CLI source isolation",
+        "run": 5,
+        "failures": 0
+      },
+      {
+        "suite": "default Raw actual service + MockTransport",
+        "run": 7,
+        "failures": 0
+      }
+    ],
+    "unmocked_network_attempts": [],
+    "network_guard": "socket connect/connect_ex/getaddrinfo denied; Windows internal socketpair only exempted; no child network paths used",
+    "source_hashes_before": {
+      "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+      "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+    },
+    "source_hashes_after": {
+      "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+      "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+    },
+    "source_stable": true,
+    "observations": {
+      "test_one_budget_no_partial_prepare": {
+        "http_paths": [],
+        "calls_reserved": 0,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Raw search requires separately budgeted prepare and search calls."
+          }
+        ],
+        "status": "partial"
+      },
+      "test_prepare_error_stops_all_followups": {
+        "http_paths": [
+          "/x/web-interface/nav"
+        ],
+        "calls_reserved": 1,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "prepare_search",
+            "query": "fixture",
+            "status": "rate_limited",
+            "started_at": "2026-11-21T16:35:44.117734+00:00",
+            "backend_version": "bilibili-public-raw-v1",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_http_per_reserved_operation; no_retry",
+            "error": "Bilibili rate or risk control rejected the request; stop without retry.",
+            "finished_at": "2026-11-21T16:35:44.121232+00:00"
+          }
+        ],
+        "status": "partial"
+      },
+      "test_three_budget_each_http_accounted": {
+        "http_paths": [
+          "/x/web-interface/nav",
+          "/x/web-interface/wbi/search/type",
+          "/x/web-interface/view"
+        ],
+        "calls_reserved": 3,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "prepare_search",
+            "query": "fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:35:44.213233+00:00",
+            "backend_version": "bilibili-public-raw-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_http_per_reserved_operation; no_retry",
+            "finished_at": "2026-11-21T16:35:44.217232+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:35:44.219734+00:00",
+            "backend_version": "bilibili-public-raw-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_http_per_reserved_operation; no_retry",
+            "finished_at": "2026-11-21T16:35:44.224235+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "operation": "fetch",
+            "query": "fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:35:44.227232+00:00",
+            "backend_version": "bilibili-public-raw-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_http_per_reserved_operation; no_retry",
+            "finished_at": "2026-11-21T16:35:44.235232+00:00"
+          }
+        ],
+        "status": "completed"
+      },
+      "test_two_budget_prepare_search_no_fetch": {
+        "http_paths": [
+          "/x/web-interface/nav",
+          "/x/web-interface/wbi/search/type"
+        ],
+        "calls_reserved": 2,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "operation": "prepare_search",
+            "query": "fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:35:44.279734+00:00",
+            "backend_version": "bilibili-public-raw-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_http_per_reserved_operation; no_retry",
+            "finished_at": "2026-11-21T16:35:44.284233+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "operation": "search",
+            "query": "fixture",
+            "status": "success",
+            "started_at": "2026-11-21T16:35:44.287731+00:00",
+            "backend_version": "bilibili-public-raw-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_http_per_reserved_operation; no_retry",
+            "finished_at": "2026-11-21T16:35:44.291737+00:00"
+          },
+          {
+            "platform": "bilibili",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "status": "partial"
+      },
+      "test_zero_budget_zero_transport": {
+        "http_paths": [],
+        "calls_reserved": 0,
+        "source_runs": [
+          {
+            "platform": "bilibili",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Raw search requires separately budgeted prepare and search calls."
+          }
+        ],
+        "status": "partial"
+      }
+    },
+    "report": "reports/testing-022.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Raw signer mocked here; its actual subprocess was checked in testing-016",
+      "CLI operation counts remain distinct from HTTP counts",
+      "Tavily free-account contract and live accounts not tested"
+    ]
+  },
+  "executions": [
+    {
+      "suite": "explicit CLI supplement",
+      "log": "test_cancel_after_dispatch_counts_unknown (testing_supplement_012.Supplement.test_cancel_after_dispatch_counts_unknown) ... ok\ntest_exact_two_call_round (testing_supplement_012.Supplement.test_exact_two_call_round) ... ok\ntest_lifetime_cap_rejection_is_atomic (testing_supplement_012.Supplement.test_lifetime_cap_rejection_is_atomic) ... ok\ntest_network_unknown_outcome_still_consumes_call (testing_supplement_012.Supplement.test_network_unknown_outcome_still_consumes_call) ... ok\ntest_old_unused_budget_cannot_expand_new_round (testing_supplement_012.Supplement.test_old_unused_budget_cannot_expand_new_round) ... ok\ntest_patent_one_call_round_cannot_start_two_call_operation (testing_supplement_012.Supplement.test_patent_one_call_round_cannot_start_two_call_operation) ... ok\ntest_patent_two_call_round_stops_before_detail_account (testing_supplement_012.Supplement.test_patent_two_call_round_stops_before_detail_account) ... ok\ntest_zero_addition_rejected_without_mutation (testing_supplement_012.Supplement.test_zero_addition_rejected_without_mutation) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.623s\n\nOK\n"
+    },
+    {
+      "suite": "explicit CLI source isolation",
+      "log": "test_arxiv_valueerror_continues_bili (testing_isolation_009.Isolation.test_arxiv_valueerror_continues_bili) ... ok\ntest_bili_fetch_valueerror_isolated (testing_isolation_009.Isolation.test_bili_fetch_valueerror_isolated) ... ok\ntest_known_sourceerror_keeps_partial_report (testing_isolation_009.Isolation.test_known_sourceerror_keeps_partial_report) ... ok\ntest_post_dispatch_storage_failure_stops_next_source (testing_isolation_009.Isolation.test_post_dispatch_storage_failure_stops_next_source) ... ok\ntest_reservation_storage_failure_stops_before_dispatch (testing_isolation_009.Isolation.test_reservation_storage_failure_stops_before_dispatch) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.315s\n\nOK\n"
+    },
+    {
+      "suite": "default Raw actual service + MockTransport",
+      "log": "test_cancel_after_search_dispatch_retains_two (__main__.RawService.test_cancel_after_search_dispatch_retains_two) ... ok\ntest_one_budget_no_partial_prepare (__main__.RawService.test_one_budget_no_partial_prepare) ... ok\ntest_prepare_error_stops_all_followups (__main__.RawService.test_prepare_error_stops_all_followups) ... ok\ntest_raw_supplement_one_budget_cannot_borrow_old_balance (__main__.RawService.test_raw_supplement_one_budget_cannot_borrow_old_balance) ... ok\ntest_three_budget_each_http_accounted (__main__.RawService.test_three_budget_each_http_accounted) ... ok\ntest_two_budget_prepare_search_no_fetch (__main__.RawService.test_two_budget_prepare_search_no_fetch) ... ok\ntest_zero_budget_zero_transport (__main__.RawService.test_zero_budget_zero_transport) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.366s\n\nOK\n"
+    }
+  ]
+}
