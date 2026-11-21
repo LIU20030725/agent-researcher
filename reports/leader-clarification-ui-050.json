@@ -1364,5 +1364,10 @@
     "no_model_run": true,
     "no_documents": true,
     "ui_history_read_only": true
+  },
+  "isolated_viewer_shutdown": {
+    "session_id": 57765,
+    "exit_code": 0,
+    "observed": true
   }
 }
