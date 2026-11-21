@@ -15,7 +15,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "免费配置/预留/高水位记账及无自动付费回退已实现；testing027稳定17/17支持Tavily活动许可重复消费P1在本地范围关闭。真实账户免费额度/PAYGO及外部客户端并发消费未验证，仍需显式账户侧确认。",
+      "actual": "已证实：本地免费白名单、预算预留及Tavily并发/超时边界有独立离线证据。剩余：各必选源免费账号档位、禁PAYGO与真实额度账本未完整验证；不得增加非token费用。",
       "evidence": [
         "reports/acceptance-017-tavily-boundary.html",
         "reports/testing-024.html",
@@ -49,6 +49,11 @@
           "actual": "免费配置/预留/高水位额度及无自动付费回退已实现；剩余：Tavily024 P1修复由coding010声明，独立复验待；账号PAYGO和实际费用未验证",
           "reason": "refresh stale summary; preserve evidence-version boundaries"
         }
+      ],
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
       ]
     },
     {
@@ -60,7 +65,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "显式配置、子进程环境裁剪、只读来源和授权本地根有实现；剩余：完整凭据流/日志/所有来源审计待；同源历史允许，不重复旧Cookie误判",
+      "actual": "已证实：显式配置和只读接口已有实现，Detailed错误路径合成敏感文本泄露已局部修复。剩余：发布全链日志/导出/上下文及外部helper凭据边界待覆盖；X禁止隐式浏览器凭据回退。",
       "evidence": [],
       "preparation_evidence": [
         "reports/acceptance-005-http-evidence.json"
@@ -75,7 +80,12 @@
           "research_service/bilibili_raw.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "C03",
@@ -86,7 +96,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "textContent/safeLink、localhost/origin检查、资料非指令提示存在；剩余：全链路注入及实际DOM恶意输入覆盖待；提示不是强安全证明；leader048实测报告CSS/SVG三次本机自动GET，C03资源边界P1开放（无真实外部泄露证明）。",
+      "actual": "已证实：报告被动CSS/SVG资源P1已由固定09e5edd的leader049与独立044范围关闭，危险标签/属性、普通Markdown及纯文本回退有回归。剩余：其他渲染入口、资料指令注入和完整发布内容边界未全部验收；不将旧048失败写成当前开放。",
       "evidence": [
         "reports/testing-028.html",
         "reports/acceptance-024-mcp-route.html",
@@ -143,7 +153,11 @@
         "scope": "Current and historical report sanitizer; passive/script/event/protocol payloads; normal Markdown, selected raw Markdown download, inert plaintext fallback. Independent test evidence plus integrated leader CUA reviewed; acceptance did not rerun browser.",
         "limits": "Original upstream scripts removed in isolated test; leader049 covers integrated original three probes. No exhaustive other rendering paths, newer clarification UI, prompt injection, arbitrary browser attack or full C03 acceptance.",
         "initial_test_failure": "Initial historical heading expectation mismatched actual Markdown OLDSAFEHEADING; retained testing-044-initial evidence; final assertion inspected, no application change inferred."
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-057-content-boundary-closure.html"
+      ]
     },
     {
       "id": "C04",
@@ -154,7 +168,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "上游commit及依赖锁、Raw/CLI显式路径存在；剩余：安装重建/完整许可证/缓存版本一致性发布验证未全过",
+      "actual": "已证实：固定GPTR及依赖清单、20组件/205分发metadata/118文件溯源，GPTR源码与metadata许可声明冲突已保留。剩余：构建锁、分发hash、外部helper完整依赖和最终包声明未闭环；溯源采样非全工作树固定快照。",
       "evidence": [],
       "snapshot_review": {
         "commit": "bcff4127642d57abf55a76a79cc786019b55f44b",
@@ -166,7 +180,42 @@
           "requirements.gptr.lock.txt"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "provenance_064": {
+        "report": "reports/acceptance-064-dependency-provenance.html",
+        "evidence": "reports/dependency-provenance-001-evidence.json",
+        "evidence_sha256": "7d64c2e6ad69aab7e2b8796d2edb59c429b0c856e70f0bed5c34741026108d73",
+        "counts": {
+          "components": 20,
+          "distributions": 205,
+          "source_hashes": 118
+        },
+        "independent_checks": [
+          "Fixed upstream LICENSE Apache text versus pyproject MIT",
+          "Installed GPTR metadata SHA256 matches evidence and declares MIT",
+          "requirements.lock.txt",
+          "requirements.gptr.lock.txt",
+          "upstream.lock.json"
+        ],
+        "scope": "Inventory and provenance evidence, not install/run acceptance or legal determination",
+        "mixed_snapshot": [
+          "H:\\codex\\skill插件安装\\research-codex\\research_service\\app.py",
+          "H:\\codex\\skill插件安装\\research-codex\\research_service\\clarification.py",
+          "H:\\codex\\skill插件安装\\research-codex\\research_service\\service.py"
+        ],
+        "remaining": [
+          "project build-system setuptools>=68 非exact构建约束；runtime lock中的setuptools==84.2.1不自动约束隔离build环境",
+          "upstream build-system poetry-core 无版本约束，未纳入当前runtime lock",
+          "两个requirements lock是版本pin，未含分发artifact hashes",
+          "外部Bili/X helpers只检查核心包版本，传递依赖/独立环境无项目统一lock",
+          "项目自研codex-research-service元数据未声明license；不得把其许可自动等同上游"
+        ],
+        "status": "C04_partial_provenance_strengthened"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-064-dependency-provenance.html"
+      ]
     },
     {
       "id": "U01",
@@ -177,7 +226,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "实际上游HTML注入扩展，原样式复用；leader023有视觉证据；剩余：整体视觉/新增关闭回归及完整原功能待",
+      "actual": "已证实：实际锁定GPTR原前端源码加扩展，已有运行页和原控件证据。剩余：当前简洁/展开UI尚待冻结与独立验收，不以工作树展示代替最终源码/UI一致性。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -207,7 +256,12 @@
           "research_service/static/research.js"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "U02",
@@ -218,7 +272,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "基础Summary/Resource原提示与语气032离线通过，域名边界033通过；leader028真实UI字段保存/重开恢复证据复核通过。Detailed/Deep、完整原版回归与真实模型未通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。",
+      "actual": "已证实：Summary/Resource和有限Detailed/Deep原链离线回归、澄清原UI流程及历史保护有局部证据，空报告对比度P2已范围关闭。剩余：真实模型基础研究、关闭增强回归及最新简洁UI独立测试未完成。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -499,7 +553,71 @@
         ],
         "source_calls_this_review": 0,
         "model_calls_this_review": 0
-      }
+      },
+      "clarification_ui_060": {
+        "report": "reports/acceptance-060-clarification-ui.html",
+        "evidence_commit": "95b6014",
+        "reported_application_commit": "43095f1",
+        "runtime": {
+          "status": "ok",
+          "mode": "metadata-default-model-opt-in",
+          "paid_sources": false,
+          "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+          "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+          "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+        },
+        "checks_recomputed": {
+          "same_build": true,
+          "ambiguous_answer_stays_blocked": true,
+          "explicit_resolved_ready": true,
+          "initial_version_preserved": true,
+          "one_fixed_task": true,
+          "correct_card_version": true,
+          "conditions_preserved": true,
+          "zero_source_calls": true,
+          "no_model_run": true,
+          "no_documents": true,
+          "ui_history_read_only": true
+        },
+        "scope": "leader actual original UI interactions and stored API snapshots independently reviewed, screenshots/AX viewed; acceptance no clicks or HTTP requests",
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "limits": [
+          "Synthetic API-authored question; no AI-generated question or semantic quality proof",
+          "One observed task delta does not prove concurrent/double-click idempotency",
+          "No real source or server model run; static metadata report is not research output",
+          "051 not reviewed; independent046 not yet reviewed; recovery P2s not closed by this UI evidence",
+          "8766 same-origin403 retained; guard not relaxed; actual final task was written by leader to8765 primary service"
+        ]
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-058-empty-report-contrast.html",
+        "reports/acceptance-063-clarification-freeze.html",
+        "reports/acceptance-067-launcher-instance-P1.html"
+      ]
     },
     {
       "id": "U03",
@@ -510,7 +628,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "当前使用static原前端，有leader023页面证据；剩余：两套前端最终用户认可和完整原体验尚未确认",
+      "actual": "已证实：v0.10选定原版UI方向，实际原页面已有辨认与操作记录。剩余：最终发布前端版本与认可页面、当前新增模块的对应关系仍需确认归档，不推断新截图等于用户认可。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -528,7 +646,12 @@
           "research_service/app.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F01",
@@ -539,7 +662,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "用途/偏好/地域/语言/日期/硬条件/排除/目录字段可存、UI可恢复；剩余：AI澄清理解及高质量可修改目录实际任务未验证",
+      "actual": "已证实：原生051实际生成问题并写读草稿，052模拟回答更新目录/条件并启动；053明确需求可直接启动，049独立校验非法查询与修正流程。剩余：任意需求理解、真实用户多轮语义质量及真实研究效果未验证；当前UI独立新批待测。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -635,7 +758,164 @@
           "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2"
         },
         "boundary": "actual SQLite primitives; prepared outbox/rollback not real dispatcher crash recovery; host_attested not authentication; resolved not semantic proof"
-      }
+      },
+      "clarification_ui_060": {
+        "report": "reports/acceptance-060-clarification-ui.html",
+        "evidence_commit": "95b6014",
+        "reported_application_commit": "43095f1",
+        "runtime": {
+          "status": "ok",
+          "mode": "metadata-default-model-opt-in",
+          "paid_sources": false,
+          "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+          "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+          "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+        },
+        "checks_recomputed": {
+          "same_build": true,
+          "ambiguous_answer_stays_blocked": true,
+          "explicit_resolved_ready": true,
+          "initial_version_preserved": true,
+          "one_fixed_task": true,
+          "correct_card_version": true,
+          "conditions_preserved": true,
+          "zero_source_calls": true,
+          "no_model_run": true,
+          "no_documents": true,
+          "ui_history_read_only": true
+        },
+        "scope": "leader actual original UI interactions and stored API snapshots independently reviewed, screenshots/AX viewed; acceptance no clicks or HTTP requests",
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "limits": [
+          "Synthetic API-authored question; no AI-generated question or semantic quality proof",
+          "One observed task delta does not prove concurrent/double-click idempotency",
+          "No real source or server model run; static metadata report is not research output",
+          "051 not reviewed; independent046 not yet reviewed; recovery P2s not closed by this UI evidence",
+          "8766 same-origin403 retained; guard not relaxed; actual final task was written by leader to8765 primary service"
+        ]
+      },
+      "native_clarification_061": {
+        "report": "reports/acceptance-061-native-clarification.html",
+        "evidence": "reports/leader-codex-clarification-051.json",
+        "evidence_sha256": "8129929064a79fa455012a74e50b41ac3a81388b4dcf5897f2f8ebbfe58be5c2",
+        "checks_recomputed": {
+          "native_exit_zero": true,
+          "exactly_one_create_one_read": true,
+          "tool_errors_absent": true,
+          "native_results_equal": true,
+          "http_matches_native": true,
+          "unresolved_questions": true,
+          "hard_condition_preserved": true,
+          "exclusion_preserved": true,
+          "zero_budget_no_model": true,
+          "not_started": true
+        },
+        "event_pairs": [
+          {
+            "id": "item_2",
+            "tool": "create_clarification_draft",
+            "status": "completed"
+          },
+          {
+            "id": "item_3",
+            "tool": "get_clarification_draft",
+            "status": "completed"
+          }
+        ],
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "usage_host": {
+          "input_tokens": 128215,
+          "cached_input_tokens": 103040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 680,
+          "reasoning_output_tokens": 0
+        },
+        "elapsed_seconds": 40.14,
+        "source_server_model_scope": "No research launch; source budget0, no selected sources, report generationfalse; server/source0 reported by leader, no independent network trace in this evidence",
+        "limits": [
+          "Native CLI constrained synthetic task only, not current desktop dynamic discovery",
+          "Two questions derived by actual host under explicit instruction, not scripted question text; no broad semantic-quality claim",
+          "No answers, update, confirmation/start, GPTR research or benchmark",
+          "Filtered native events retained; suppressed diagnostics not recovered; no claim of full unfiltered process audit",
+          "051 JSON has no explicit build hash or application commit; do not inherit050 attestation as new proof"
+        ],
+        "acceptance_actions": "Read and parse saved events/HTTP snapshot only; no host rerun or HTTP request"
+      },
+      "query_preflight_062": {
+        "severity": "P2",
+        "status": "open_pending_fix_and_independent_regression",
+        "report": "reports/acceptance-062-query-preflight-P2.html",
+        "evidence": "reports/leader-codex-clarification-052.json",
+        "evidence_commit": "e519a92",
+        "original_evidence_sha256": "91f04333622dda57629a80a2d1acd545e869bb91461c62c886f9128c7a909eff",
+        "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "query": "metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment",
+        "word_count": 16,
+        "expected_limit": 12,
+        "actual": "V2 ready then queued launch; final partial with arxiv source failed pure validation, not expected zero-budget quota_exhausted",
+        "closure_requires": [
+          "Reuse source pure query validation before ready/launch; invalid query gives actionable blocker/error without consuming draft or dispatching task",
+          "Preserve raw request, hard conditions, outline and explicit query; no silent truncation",
+          "MCP/host instructions explain source query limits; test boundary12/13/empty and all start paths, stale versions and correction flow",
+          "Independent frozen-source test: invalid query no launch; corrected valid query with budget0 produces expected budget stop, never external request"
+        ],
+        "limits": "Observed local validation failure before any source request, not overspend or real search quality evidence; host_attested uses explicitly synthetic answers, not identity proof"
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "p2_fixes_065": {
+        "report": "reports/acceptance-065-query-recovery-fixes.html",
+        "fix_snapshot": "f53a188",
+        "query_fix": "d6c8f16",
+        "test_commit": "9291bfb",
+        "native_evidence_commit": "9e847eb",
+        "independent_checks": 21,
+        "snapshot_hash_files_verified": 29,
+        "native_scope": "Paired create/start/get events, full HTTP equality, validated4-word query, clear_original_request, expected quota_exhausted at budget0; runtime health equals coding024 recorded handoff",
+        "host_usage": {
+          "input_tokens": 211590,
+          "cached_input_tokens": 183040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 962,
+          "reasoning_output_tokens": 6
+        },
+        "limits": [
+          "Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766",
+          "Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize",
+          "Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim",
+          "DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption",
+          "Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior",
+          "Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks"
+        ],
+        "acceptance_actions": "Evidence and implementation-test review only; no rerun, calls or secret access"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-061-native-clarification.html",
+        "reports/acceptance-065-query-recovery-fixes.html"
+      ]
     },
     {
       "id": "F02",
@@ -646,7 +926,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "来源/独立查询/预算及指定URL可配置；剩余：动态规划质量、宿主Plan模式实际不执行验证待",
+      "actual": "已证实：来源/专用查询/预算可随草稿持久，052查询前置P2已在f53a188独立049范围关闭，053合法查询按零预算停止。剩余：真实选题路由、查询质量及宿主只规划模式全流程尚未完整验收。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -731,7 +1011,116 @@
           "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2"
         },
         "boundary": "actual SQLite primitives; prepared outbox/rollback not real dispatcher crash recovery; host_attested not authentication; resolved not semantic proof"
-      }
+      },
+      "clarification_ui_060": {
+        "report": "reports/acceptance-060-clarification-ui.html",
+        "evidence_commit": "95b6014",
+        "reported_application_commit": "43095f1",
+        "runtime": {
+          "status": "ok",
+          "mode": "metadata-default-model-opt-in",
+          "paid_sources": false,
+          "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+          "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+          "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+        },
+        "checks_recomputed": {
+          "same_build": true,
+          "ambiguous_answer_stays_blocked": true,
+          "explicit_resolved_ready": true,
+          "initial_version_preserved": true,
+          "one_fixed_task": true,
+          "correct_card_version": true,
+          "conditions_preserved": true,
+          "zero_source_calls": true,
+          "no_model_run": true,
+          "no_documents": true,
+          "ui_history_read_only": true
+        },
+        "scope": "leader actual original UI interactions and stored API snapshots independently reviewed, screenshots/AX viewed; acceptance no clicks or HTTP requests",
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "limits": [
+          "Synthetic API-authored question; no AI-generated question or semantic quality proof",
+          "One observed task delta does not prove concurrent/double-click idempotency",
+          "No real source or server model run; static metadata report is not research output",
+          "051 not reviewed; independent046 not yet reviewed; recovery P2s not closed by this UI evidence",
+          "8766 same-origin403 retained; guard not relaxed; actual final task was written by leader to8765 primary service"
+        ]
+      },
+      "query_preflight_062": {
+        "severity": "P2",
+        "status": "open_pending_fix_and_independent_regression",
+        "report": "reports/acceptance-062-query-preflight-P2.html",
+        "evidence": "reports/leader-codex-clarification-052.json",
+        "evidence_commit": "e519a92",
+        "original_evidence_sha256": "91f04333622dda57629a80a2d1acd545e869bb91461c62c886f9128c7a909eff",
+        "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "query": "metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment",
+        "word_count": 16,
+        "expected_limit": 12,
+        "actual": "V2 ready then queued launch; final partial with arxiv source failed pure validation, not expected zero-budget quota_exhausted",
+        "closure_requires": [
+          "Reuse source pure query validation before ready/launch; invalid query gives actionable blocker/error without consuming draft or dispatching task",
+          "Preserve raw request, hard conditions, outline and explicit query; no silent truncation",
+          "MCP/host instructions explain source query limits; test boundary12/13/empty and all start paths, stale versions and correction flow",
+          "Independent frozen-source test: invalid query no launch; corrected valid query with budget0 produces expected budget stop, never external request"
+        ],
+        "limits": "Observed local validation failure before any source request, not overspend or real search quality evidence; host_attested uses explicitly synthetic answers, not identity proof"
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "p2_fixes_065": {
+        "report": "reports/acceptance-065-query-recovery-fixes.html",
+        "fix_snapshot": "f53a188",
+        "query_fix": "d6c8f16",
+        "test_commit": "9291bfb",
+        "native_evidence_commit": "9e847eb",
+        "independent_checks": 21,
+        "snapshot_hash_files_verified": 29,
+        "native_scope": "Paired create/start/get events, full HTTP equality, validated4-word query, clear_original_request, expected quota_exhausted at budget0; runtime health equals coding024 recorded handoff",
+        "host_usage": {
+          "input_tokens": 211590,
+          "cached_input_tokens": 183040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 962,
+          "reasoning_output_tokens": 6
+        },
+        "limits": [
+          "Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766",
+          "Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize",
+          "Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim",
+          "DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption",
+          "Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior",
+          "Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks"
+        ],
+        "acceptance_actions": "Evidence and implementation-test review only; no rerun, calls or secret access"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-065-query-recovery-fixes.html"
+      ]
     },
     {
       "id": "F03",
@@ -742,7 +1131,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "九MCP工具、实际缓存stdio和默认安装有记录；剩余：当前聊天动态发现和宿主端到端未证明；原生CLI038发现get_research但审批策略拒绝，无数据；039路由失败无tool事件。桌面聊天发现及host E2E仍未过。；更新046：原生CLI单次get_research真实返回任务，验收解析事件并与045全对象比对，read E2E局部通过；桌面当前聊天/写操作/真实研究仍未验。",
+      "actual": "已证实：原生CLI get_research及草稿create/get/update/start/get已实际调用，053合法正常零预算链和独立stdio13工具有证据。剩余：当前桌面动态发现、真实研究全生命周期未验；launcher实例绑定P1开放，不能称完整Codex接入通过。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -838,6 +1227,193 @@
           "actual": "九MCP工具、实际缓存stdio和默认安装有记录；剩余：当前聊天动态发现和宿主端到端未证明；原生CLI038发现get_research但审批策略拒绝，无数据；039路由失败无tool事件。桌面聊天发现及host E2E仍未过。",
           "reason": "native CLI read046 scoped success"
         }
+      ],
+      "clarification_ui_060": {
+        "report": "reports/acceptance-060-clarification-ui.html",
+        "evidence_commit": "95b6014",
+        "reported_application_commit": "43095f1",
+        "runtime": {
+          "status": "ok",
+          "mode": "metadata-default-model-opt-in",
+          "paid_sources": false,
+          "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+          "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+          "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+        },
+        "checks_recomputed": {
+          "same_build": true,
+          "ambiguous_answer_stays_blocked": true,
+          "explicit_resolved_ready": true,
+          "initial_version_preserved": true,
+          "one_fixed_task": true,
+          "correct_card_version": true,
+          "conditions_preserved": true,
+          "zero_source_calls": true,
+          "no_model_run": true,
+          "no_documents": true,
+          "ui_history_read_only": true
+        },
+        "scope": "leader actual original UI interactions and stored API snapshots independently reviewed, screenshots/AX viewed; acceptance no clicks or HTTP requests",
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "limits": [
+          "Synthetic API-authored question; no AI-generated question or semantic quality proof",
+          "One observed task delta does not prove concurrent/double-click idempotency",
+          "No real source or server model run; static metadata report is not research output",
+          "051 not reviewed; independent046 not yet reviewed; recovery P2s not closed by this UI evidence",
+          "8766 same-origin403 retained; guard not relaxed; actual final task was written by leader to8765 primary service"
+        ]
+      },
+      "native_clarification_061": {
+        "report": "reports/acceptance-061-native-clarification.html",
+        "evidence": "reports/leader-codex-clarification-051.json",
+        "evidence_sha256": "8129929064a79fa455012a74e50b41ac3a81388b4dcf5897f2f8ebbfe58be5c2",
+        "checks_recomputed": {
+          "native_exit_zero": true,
+          "exactly_one_create_one_read": true,
+          "tool_errors_absent": true,
+          "native_results_equal": true,
+          "http_matches_native": true,
+          "unresolved_questions": true,
+          "hard_condition_preserved": true,
+          "exclusion_preserved": true,
+          "zero_budget_no_model": true,
+          "not_started": true
+        },
+        "event_pairs": [
+          {
+            "id": "item_2",
+            "tool": "create_clarification_draft",
+            "status": "completed"
+          },
+          {
+            "id": "item_3",
+            "tool": "get_clarification_draft",
+            "status": "completed"
+          }
+        ],
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "usage_host": {
+          "input_tokens": 128215,
+          "cached_input_tokens": 103040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 680,
+          "reasoning_output_tokens": 0
+        },
+        "elapsed_seconds": 40.14,
+        "source_server_model_scope": "No research launch; source budget0, no selected sources, report generationfalse; server/source0 reported by leader, no independent network trace in this evidence",
+        "limits": [
+          "Native CLI constrained synthetic task only, not current desktop dynamic discovery",
+          "Two questions derived by actual host under explicit instruction, not scripted question text; no broad semantic-quality claim",
+          "No answers, update, confirmation/start, GPTR research or benchmark",
+          "Filtered native events retained; suppressed diagnostics not recovered; no claim of full unfiltered process audit",
+          "051 JSON has no explicit build hash or application commit; do not inherit050 attestation as new proof"
+        ],
+        "acceptance_actions": "Read and parse saved events/HTTP snapshot only; no host rerun or HTTP request"
+      },
+      "query_preflight_062": {
+        "severity": "P2",
+        "status": "open_pending_fix_and_independent_regression",
+        "report": "reports/acceptance-062-query-preflight-P2.html",
+        "evidence": "reports/leader-codex-clarification-052.json",
+        "evidence_commit": "e519a92",
+        "original_evidence_sha256": "91f04333622dda57629a80a2d1acd545e869bb91461c62c886f9128c7a909eff",
+        "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "query": "metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment",
+        "word_count": 16,
+        "expected_limit": 12,
+        "actual": "V2 ready then queued launch; final partial with arxiv source failed pure validation, not expected zero-budget quota_exhausted",
+        "closure_requires": [
+          "Reuse source pure query validation before ready/launch; invalid query gives actionable blocker/error without consuming draft or dispatching task",
+          "Preserve raw request, hard conditions, outline and explicit query; no silent truncation",
+          "MCP/host instructions explain source query limits; test boundary12/13/empty and all start paths, stale versions and correction flow",
+          "Independent frozen-source test: invalid query no launch; corrected valid query with budget0 produces expected budget stop, never external request"
+        ],
+        "limits": "Observed local validation failure before any source request, not overspend or real search quality evidence; host_attested uses explicitly synthetic answers, not identity proof"
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "p2_fixes_065": {
+        "report": "reports/acceptance-065-query-recovery-fixes.html",
+        "fix_snapshot": "f53a188",
+        "query_fix": "d6c8f16",
+        "test_commit": "9291bfb",
+        "native_evidence_commit": "9e847eb",
+        "independent_checks": 21,
+        "snapshot_hash_files_verified": 29,
+        "native_scope": "Paired create/start/get events, full HTTP equality, validated4-word query, clear_original_request, expected quota_exhausted at budget0; runtime health equals coding024 recorded handoff",
+        "host_usage": {
+          "input_tokens": 211590,
+          "cached_input_tokens": 183040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 962,
+          "reasoning_output_tokens": 6
+        },
+        "limits": [
+          "Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766",
+          "Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize",
+          "Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim",
+          "DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption",
+          "Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior",
+          "Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks"
+        ],
+        "acceptance_actions": "Evidence and implementation-test review only; no rerun, calls or secret access"
+      },
+      "launcher_instance_067": {
+        "severity": "P1",
+        "status": "open_instance_binding_validation_gap",
+        "report": "reports/acceptance-067-launcher-instance-P1.html",
+        "evidence": "reports/installation-launcher-001-evidence.json",
+        "original_sha256": "f5fe6c0c385c955f201428da48a5a910904fe3f4573a8e1c73b184cff4d720d9",
+        "source_hashes": {
+          "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+          "research_service/app.py": "c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2",
+          "research_service/mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+          "scripts/install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+          "README.md": "c106ce749318ef2a6300213deb01063aa2b181b819c94e644322282ba649311f"
+        },
+        "actual": "Actual healthy/ensure_service accepts synthetic same-code different-checkout or different-RESEARCH_DB health; only code/upstream checked",
+        "severity_basis": "Silent reuse can route subsequent authorized task operations to an unintended local data/config instance, violating selected checkout/state binding; release-blocking functional isolation gap under switching conditions",
+        "not_demonstrated": [
+          "Actual cross-database read/write",
+          "Data leakage",
+          "Authentication bypass",
+          "Real service misrouting"
+        ],
+        "mitigation": "Manual stop/restart prerequisite avoids trigger but does not validate selected instance automatically",
+        "closure_requires": [
+          "Shared canonical checkout/effective DB identity; relative RESEARCH_DB resolved consistently with service cwd",
+          "Health and launcher compare non-secret instance identity plus code/upstream; missing or mismatched identity refuses reuse",
+          "Same instance reuse allowed; different checkout/DB, absent identity and changed code refused without killing/spawning takeover",
+          "Independent fixed-version regression of normalization, alternate cwd, explicit DB override and identity privacy",
+          "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
+        ]
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-065-query-recovery-fixes.html",
+        "reports/acceptance-067-launcher-instance-P1.html"
       ]
     },
     {
@@ -849,7 +1425,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "SQLite任务/版本/来源记录已实现；testing026稳定7/7支持受信旧报告补评估持久化和候选覆盖，leader026实际多源采集已保存。新增leader029历史引用P1（034已局部关闭）：旧报告保留但同ID正文更新后旧文档/证据缺快照，等待独立修复；原UI历史版本只读回看待开发验收。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader032真实已采集资料V1→V2六项重算通过：明确文字排除、旧docs/evidence/report保留，来源记录不增；非语义判断/历史UI通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选；V3显示另有leader036 CUA文字报告，原AX未由验收独立复核。",
+      "actual": "已证实：SQLite、固定ID物化/领取、读操作无副作用、重复提交及崩溃窗口有独立34项集成证据。剩余：真实来源/模型在途生命周期和最终发布集成仍需验收；局部持久化不代表任务质量。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1023,7 +1599,35 @@
         "scope": "V3 display observation; historical selector options only; no repeat switch/download",
         "model_calls_this_review": 0,
         "source_calls_this_review": 0
-      }
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F05",
@@ -1034,7 +1638,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "unconfigured/quota/error/empty来源状态及局部异常隔离实现；剩余：全来源真实失败与日期/空结果矩阵未完成",
+      "actual": "已证实：B站简介/arxiv摘要层级、真实arxiv单次空结果、零预算及未配置等状态有局部记录。剩余：所有必选源真实认证/网络/限流/分页失败与完整UI状态矩阵未覆盖，未读取不能当不存在。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1071,7 +1675,12 @@
         "build": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
         "scope": "同一真实HTTP任务BiliRaw prepare/search/fetch3 + arxiv search1，2文档；采集完成且模型关闭",
         "limits": "非模型质量/条件支持/完整来源矩阵/UI筛选通过；验收仅独立回读leader证据，不重复调用"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F06",
@@ -1082,7 +1691,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "原始ID/URL/pubdate/fetched/raw/hash/位置字段实现；剩余：全来源台账及取读层级完整性待；旧任务null字段仍是历史事实",
+      "actual": "已证实：B站BV/日期/时长与arxiv元数据已有真实采集及离线归一验证。剩余：YouTube/专利真实字段、分页及所有search/fetch输出契约仍待必选源实测。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1128,7 +1737,12 @@
         "build": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
         "scope": "同一真实HTTP任务BiliRaw prepare/search/fetch3 + arxiv search1，2文档；采集完成且模型关闭",
         "limits": "非模型质量/条件支持/完整来源矩阵/UI筛选通过；验收仅独立回读leader证据，不重复调用"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F07",
@@ -1139,7 +1753,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "leader027实际IAB在同一BiliRaw+arxiv任务验证两源资料卡/条件表筛选，验收026复核AX与截图通过。条件未知展示及局部展开证据已有记录；真实语义判断、全部交互/条件组合仍未验，候选覆盖不等于事实验证。；原排除资料包P1已在036记录哈希范围经9项独立测试局部关闭；非真实模型或语义相关性通过。",
+      "actual": "已证实：双来源卡片/筛选、条件未知与排除、历史浏览及排除载荷修复有证据。剩余：候选语义相关性、真实模型条件判断及完整发布视图未通过；游戏误命中质量缺口仍保留。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1231,7 +1845,12 @@
         "scope": "V3 display observation; historical selector options only; no repeat switch/download",
         "model_calls_this_review": 0,
         "source_calls_this_review": 0
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F08",
@@ -1242,7 +1861,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "文档/证据关联、页/行摘录及评估来源校验已实现，011缺陷在015快照关闭；后续页定位问题仍需对应稳定证据，20条真实关键证据未验。新增leader029同ID刷新丢失旧引用原文P1已在034记录哈希范围局部关闭；须保存全量历史documents/evidence/source_groups并按revision追溯，缺失历史保持unknown。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader032真实已采集资料V1→V2六项重算通过：明确文字排除、旧docs/evidence/report保留，来源记录不增；非语义判断/历史UI通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。；原排除资料包P1已在036记录哈希范围经9项独立测试局部关闭；非真实模型或语义相关性通过。",
+      "actual": "已证实：引用定位/结构校验及过滤后的上下文有离线worker证据。剩余：至少20条真实关键判断到已读取原文的人工抽查未完成，字幕/权利要求不得虚构深度。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -1389,7 +2008,12 @@
       "exclusion_payload_p1": {
         "status": "resolved_testing036_recorded_hashes_core_fix_matches_e39a42d",
         "report": "reports/acceptance-040-exclusion-fix.html"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F09",
@@ -1400,7 +2024,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "按读取深度限制、unknown/conflict输出和提示实现；剩余：同族/跨站转载完整去重与真实字幕/claims判断未验；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。",
+      "actual": "已证实：保守来源关联、旧版本深快照与未计算/空组区别有独立回归。剩余：真实专利同族及跨平台转帖来源链核验不足，独立性未知不得按多份证据计数。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1507,7 +2131,12 @@
         "ui_hash": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
         "independent_checks": 9,
         "limits": "Real headless Edge with synthetic local responses and original scripts removed; leader033 covers integrated real task switching but not legacy030 exact task recheck"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F10",
@@ -1518,7 +2147,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "版本保存、文字排除/日期过滤、显式补搜与独立新增预算已实现，015/022局部预算及026可信旧报告补评估持久化已有证据。新增leader029历史引用P1已在034记录哈希范围局部关闭；全量深快照、历史版本只读回看待验，自动语义重筛/必要补充搜索及真实增量研究质量未通过。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader032真实已采集资料V1→V2六项重算通过：明确文字排除、旧docs/evidence/report保留，来源记录不增；非语义判断/历史UI通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。；原排除资料包P1已在036记录哈希范围经9项独立测试局部关闭；非真实模型或语义相关性通过。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选；V3显示另有leader036 CUA文字报告，原AX未由验收独立复核。",
+      "actual": "已证实：真实V1–V3条件重筛/定向补搜、旧资料与报告快照保留，以及澄清条件历史有证据。剩余：补搜曾人工辅助，尚未证明模型自主必要补搜策略与真实增量研究效果。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -1717,7 +2346,35 @@
         "scope": "V3 display observation; historical selector options only; no repeat switch/download",
         "model_calls_this_review": 0,
         "source_calls_this_review": 0
-      }
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F11",
@@ -1728,7 +2385,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "worker取消/子进程终止、未知派发保留实现并有离线测试；剩余：实际模型取消与所有源执行中停止未全验",
+      "actual": "已证实：离线worker取消/超时/kill、未知账本和取消后早退有回归。剩余：实际宿主/UI取消全链及真实在途源/模型停止与费用记录未完整演示。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -1743,7 +2400,35 @@
           "research_service/gptr.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F12",
@@ -1754,7 +2439,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "恢复实现存在；worker025稳定21项及service026稳定7项局部通过；完整模型live/运行进程恢复及所有来源场景未验。",
+      "actual": "已证实：固定ID崩溃不重放、单实例所有权保护通过；坏prepared记录P2经独立049在f53a188范围关闭，8类隔离保留原数据。剩余：不是任意数据库修复或真实在途请求恢复保证；最终部署恢复仍需整体验证。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1903,7 +2588,61 @@
         ],
         "source_calls_this_review": 0,
         "model_calls_this_review": 0
-      }
+      },
+      "clarification_freeze_063": {
+        "report": "reports/acceptance-063-clarification-freeze.html",
+        "snapshot": "43095f1",
+        "test_commit": "466e6ea",
+        "normal_leaf_checks": {
+          "046": 14,
+          "047": 15,
+          "048": 5
+        },
+        "control_checks_excluded": 2,
+        "product_failures": 1,
+        "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+        "snapshot_files_verified_against_git": 29,
+        "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+        "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+        "limits": [
+          "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+          "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+          "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+          "New working-tree changes after freeze not covered; X integration excluded"
+        ],
+        "overall": "NOT_ACCEPTED_CORE_MISSING"
+      },
+      "p2_fixes_065": {
+        "report": "reports/acceptance-065-query-recovery-fixes.html",
+        "fix_snapshot": "f53a188",
+        "query_fix": "d6c8f16",
+        "test_commit": "9291bfb",
+        "native_evidence_commit": "9e847eb",
+        "independent_checks": 21,
+        "snapshot_hash_files_verified": 29,
+        "native_scope": "Paired create/start/get events, full HTTP equality, validated4-word query, clear_original_request, expected quota_exhausted at budget0; runtime health equals coding024 recorded handoff",
+        "host_usage": {
+          "input_tokens": 211590,
+          "cached_input_tokens": 183040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 962,
+          "reasoning_output_tokens": 6
+        },
+        "limits": [
+          "Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766",
+          "Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize",
+          "Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim",
+          "DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption",
+          "Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior",
+          "Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks"
+        ],
+        "acceptance_actions": "Evidence and implementation-test review only; no rerun, calls or secret access"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-063-clarification-freeze.html",
+        "reports/acceptance-065-query-recovery-fixes.html"
+      ]
     },
     {
       "id": "F13",
@@ -1914,7 +2653,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "leader027真实JSON/Markdown按钮下载已复核：JSON与保存任务一致由leader比较，验收独立匹配Markdown与报告UTF-8哈希；Markdown仅报告，不含全量审计。该当前任务导出子项通过；leader029同ID刷新导致旧引用原文在JSON全局丢失P1已在034记录哈希范围局部关闭，历史证据完整性未通过。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。",
+      "actual": "已证实：实际原UI JSON/Markdown下载与历史所选版本字节一致性有证据，危险原文下载未执行。剩余：最终发布构建下完整当前/历史/空报告导出与秘密隔离仍需统一核验。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1994,7 +2733,12 @@
         "ui_hash": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
         "independent_checks": 9,
         "limits": "Real headless Edge with synthetic local responses and original scripts removed; leader033 covers integrated real task switching but not legacy030 exact task recheck"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F14",
@@ -2005,7 +2749,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "Raw022逐请求预算局部通过；testing027稳定17/17验证Tavily跨连接/实例持久预留、重开DB与超时保留许可，本地重复消费P1关闭。leader026实际服务BiliRaw3+arxiv1共4调用样例通过；真实账户额度、全部平台超时/重试边界仍未完整验收。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选或新V3 UI通过。",
+      "actual": "已证实：Tavily并发预留和模型统一预算、超时/取消/重试硬边界有离线回归。剩余：全适配器隐式HTTP/分页与实际免费账户额度一致性尚未验证。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -2121,7 +2865,12 @@
         "source_calls_this_review": 0,
         "model_calls_this_review": 0,
         "benchmark_attribution": "leader-assisted explicit query disambiguation; not autonomous service or comparative run"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "F15",
@@ -2132,7 +2881,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "testing031 独立6/6、稳定哈希：ready-checkout本地重建子门槛通过；共享依赖，非clean-machine发行。宿主动态发现/E2E、安装卸载完整发行仍未验。；原生CLI038发现get_research但审批策略拒绝，无数据；039路由失败无tool事件。桌面聊天发现及host E2E仍未过。；更新046：原生CLI单次get_research真实返回任务，验收解析事件并与045全对象比对，read E2E局部通过；桌面当前聊天/写操作/真实研究仍未验。；installation001同机新venv离线201包独立安装及ASGI/MCP列表smoke通过，无旧shared.pth；非clean-machine/完整宿主。",
+      "actual": "已证实：同机独立Git副本、新venv201包、真实installer检查与五文件幂等生成、中文不同cwd及直接stdio13工具通过。剩余：launcher实例绑定P1开放；ensure_service完整启动、最终升级卸载/部署及干净环境边界未闭环。",
       "evidence": [
         "reports/acceptance-010-install-regression.html",
         "reports/testing-015.html",
@@ -2264,7 +3013,59 @@
           "Uses existing machine uv cache and base CPython 3.12.11, not a second clean computer",
           "No live providers, model output, actual stdio host discovery, external CLI backends, PDF native libraries or browser behavior tested"
         ]
-      }
+      },
+      "installation_package_066": {
+        "report": "reports/acceptance-066-installation-package.html",
+        "evidence": "reports/installation-package-001-evidence.json",
+        "evidence_commit": "8a11421",
+        "project_commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+        "upstream_pin": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+        "scope": "Fresh same-machine independent Git clones/new venv;201 dependency check; actual installer check-only and created/unchanged five-file output; real direct MCP stdio initialize/list13",
+        "independent_review": "Evidence matches commit; command exit codes and outcomes checked; all five current generated file hashes recomputed; both clone HEADs read independently; no installer or service rerun",
+        "remaining": [
+          "Generated launcher ensure_service and actual listener startup not exercised",
+          "No current desktop dynamic discovery or global registration",
+          "Base Python/local cache and editable source directories remain prerequisites; not another clean machine or standalone package",
+          "External Bili/X helpers/native functionality and all sources not covered",
+          "Final release upgrade/uninstall/data preservation and publishable dependency/provenance instructions still require scoped evidence"
+        ],
+        "overall": "F15_partial"
+      },
+      "launcher_instance_067": {
+        "severity": "P1",
+        "status": "open_instance_binding_validation_gap",
+        "report": "reports/acceptance-067-launcher-instance-P1.html",
+        "evidence": "reports/installation-launcher-001-evidence.json",
+        "original_sha256": "f5fe6c0c385c955f201428da48a5a910904fe3f4573a8e1c73b184cff4d720d9",
+        "source_hashes": {
+          "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+          "research_service/app.py": "c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2",
+          "research_service/mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+          "scripts/install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+          "README.md": "c106ce749318ef2a6300213deb01063aa2b181b819c94e644322282ba649311f"
+        },
+        "actual": "Actual healthy/ensure_service accepts synthetic same-code different-checkout or different-RESEARCH_DB health; only code/upstream checked",
+        "severity_basis": "Silent reuse can route subsequent authorized task operations to an unintended local data/config instance, violating selected checkout/state binding; release-blocking functional isolation gap under switching conditions",
+        "not_demonstrated": [
+          "Actual cross-database read/write",
+          "Data leakage",
+          "Authentication bypass",
+          "Real service misrouting"
+        ],
+        "mitigation": "Manual stop/restart prerequisite avoids trigger but does not validate selected instance automatically",
+        "closure_requires": [
+          "Shared canonical checkout/effective DB identity; relative RESEARCH_DB resolved consistently with service cwd",
+          "Health and launcher compare non-secret instance identity plus code/upstream; missing or mismatched identity refuses reuse",
+          "Same instance reuse allowed; different checkout/DB, absent identity and changed code refused without killing/spawning takeover",
+          "Independent fixed-version regression of normalization, alternate cwd, explicit DB override and identity privacy",
+          "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
+        ]
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-066-installation-package.html",
+        "reports/acceptance-067-launcher-instance-P1.html"
+      ]
     },
     {
       "id": "S01",
@@ -2275,7 +3076,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "公开HTML与显式Tavily后端、指定URL抓取分支已集成；剩余：公开路由202挑战无结果；Tavily无key/live，域名限定真实研究未验",
+      "actual": "已证实：网页/链接适配与离线边界存在；公共网页真实探针遇challenge或超时，诚实记录受限。剩余：免费网页成功搜索/正文→真实GPTR报告、指定域名和链接真实研究未通过，Tavily账号未实测。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -2308,7 +3109,12 @@
           "research_service/service.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "S02",
@@ -2319,7 +3125,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "显式本地文件读取/预算/页行segment与GPTR桥接已集成；剩余：模型本地混合研究/最新页定位service闭环待；合成解析不是用户资料研究",
+      "actual": "已证实：指定根/文件解析与合成资料准备，草稿操作不读本地内容有独立探针。剩余：代表本地/混合文件经真实模型报告与定位验收未完成，PDF/OCR仅按实际能力声明。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -2337,7 +3143,12 @@
           "research_service/service.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "S03",
@@ -2348,7 +3159,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "arXiv适配分支和摘要读取存在；剩余：完整GPTR学术研究及五主题门槛未验；摘要非全文；leader031补充arxiv五主题摘要采集成功路径，推理加速候选摘要无直接支持，相关性/全文未验。；leader037单次arxiv唯一无意义查询empty边界通过（1请求、0文档/重试/模型）；不涵盖全部空结果、分页/日期，completed仅采集结束。",
+      "actual": "已证实：arxiv五主题摘要及单次空结果真实采集，专用查询前置校验已局部修复。剩余：完整分页/时间/失败矩阵和真实模型学术研究未通过；保留原学术入口不等于全部适配器验收。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -2456,7 +3267,59 @@
         "model_field": "absent, not explicit null",
         "source_calls_this_review": 0,
         "model_calls_this_review": 0
-      }
+      },
+      "query_preflight_062": {
+        "severity": "P2",
+        "status": "open_pending_fix_and_independent_regression",
+        "report": "reports/acceptance-062-query-preflight-P2.html",
+        "evidence": "reports/leader-codex-clarification-052.json",
+        "evidence_commit": "e519a92",
+        "original_evidence_sha256": "91f04333622dda57629a80a2d1acd545e869bb91461c62c886f9128c7a909eff",
+        "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "query": "metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment",
+        "word_count": 16,
+        "expected_limit": 12,
+        "actual": "V2 ready then queued launch; final partial with arxiv source failed pure validation, not expected zero-budget quota_exhausted",
+        "closure_requires": [
+          "Reuse source pure query validation before ready/launch; invalid query gives actionable blocker/error without consuming draft or dispatching task",
+          "Preserve raw request, hard conditions, outline and explicit query; no silent truncation",
+          "MCP/host instructions explain source query limits; test boundary12/13/empty and all start paths, stale versions and correction flow",
+          "Independent frozen-source test: invalid query no launch; corrected valid query with budget0 produces expected budget stop, never external request"
+        ],
+        "limits": "Observed local validation failure before any source request, not overspend or real search quality evidence; host_attested uses explicitly synthetic answers, not identity proof"
+      },
+      "p2_fixes_065": {
+        "report": "reports/acceptance-065-query-recovery-fixes.html",
+        "fix_snapshot": "f53a188",
+        "query_fix": "d6c8f16",
+        "test_commit": "9291bfb",
+        "native_evidence_commit": "9e847eb",
+        "independent_checks": 21,
+        "snapshot_hash_files_verified": 29,
+        "native_scope": "Paired create/start/get events, full HTTP equality, validated4-word query, clear_original_request, expected quota_exhausted at budget0; runtime health equals coding024 recorded handoff",
+        "host_usage": {
+          "input_tokens": 211590,
+          "cached_input_tokens": 183040,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 962,
+          "reasoning_output_tokens": 6
+        },
+        "limits": [
+          "Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766",
+          "Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize",
+          "Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim",
+          "DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption",
+          "Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior",
+          "Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks"
+        ],
+        "acceptance_actions": "Evidence and implementation-test review only; no rerun, calls or secret access"
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "S04",
@@ -2467,7 +3330,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "Raw默认、适配器017/018 live与022服务预算通过；leader026真实服务完成BiliRaw nav/search/fetch三调用并与arxiv组成两源采集，leader027实际UI筛选及导出通过。仅元数据/简介，字幕未请求；分页/时序/字幕覆盖和真实研究质量仍待验。；leader031补充B站五主题成功采集，机器人抓取首条游戏偏题，相关性未通过。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选；V3显示另有leader036 CUA文字报告，原AX未由验收独立复核。",
+      "actual": "已证实：无登录B站公开搜索/详情、五主题与定向补搜样本和请求预算有证据。剩余：完整领域边界矩阵、相关性人工核查及研究效果未通过；字幕尚未取得。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -2634,7 +3497,12 @@
         "scope": "V3 display observation; historical selector options only; no repeat switch/download",
         "model_calls_this_review": 0,
         "source_calls_this_review": 0
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "S05",
@@ -2645,7 +3513,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "YouTube search/fetch已集成，配置/配额/错误契约实现；剩余：真实免费配置与专用搜索/详情live未过，不能再写无分支",
+      "actual": "已证实：YouTube专用适配及离线字段/预算契约已开发。剩余：免费key下真实专用搜索/详情及五主题边界未验；不得删除必选项或用网页命中替代。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -2660,7 +3528,12 @@
           "research_service/service.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "S06",
@@ -2671,7 +3544,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "SerpApi免费计划预检、search/fetch与双HTTP预算已集成；剩余：账号真实搜索/详情未过；免key候选probe inconclusive，不替代核心门槛",
+      "actual": "已证实：专利适配与离线契约已开发，公共探针超时如实保留。剩余：至少一个免费专利库真实搜索/详情尚未成功，正式首发门槛未解除。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -2689,7 +3562,12 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "latest_public_probe": "002导入完成且request_start已落盘，30秒硬截止，无headers，child已回收；inconclusive，核心专利live仍未过。"
+      "latest_public_probe": "002导入完成且request_start已落盘，30秒硬截止，无headers，child已回收；inconclusive，核心专利live仍未过。",
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "S07",
@@ -2700,7 +3578,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "leader031两来源五主题成功路径：5任务、20成功操作/HTTP预留、10docs，模型关闭。已观察游戏偏题及摘要无直接推理加速证据，相关性未筛选；分页/日期/空结果/失败矩阵、其余来源和研究质量未验。；leader037单次arxiv唯一无意义查询empty边界通过（1请求、0文档/重试/模型）；不涵盖全部空结果、分页/日期，completed仅采集结束。",
+      "actual": "已证实：B站与arxiv五主题真实采集小样本及一项empty边界。剩余：每个声称支持平台的五组领域、空/分页/时间/失败及人工核对未完整覆盖，不能由采集成功推导研究通过。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -2803,7 +3681,12 @@
         "model_field": "absent, not explicit null",
         "source_calls_this_review": 0,
         "model_calls_this_review": 0
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "X01",
@@ -2814,7 +3697,7 @@
       "gate": "conditional",
       "severity": "P1",
       "status": "not_implemented",
-      "actual": "仅来源枚举及未配置反馈，未见X执行适配分支；剩余：条件启用尚未实现/授权会话未就绪；不阻塞无X核心任务",
+      "actual": "已证实：显式既有会话401与CLI隐式凭据回退风险已记录，独立helper/适配工作存在。剩余：X尚未集成和真实验证，不在已启用名单；条件启用，不阻塞无X核心任务。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -2829,7 +3712,12 @@
           "research_service/app.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "V01",
@@ -2840,7 +3728,7 @@
       "gate": "conditional",
       "severity": "P1",
       "status": "partial",
-      "actual": "subtitle not_requested、metadata/description深度明确；剩余：实际字幕获取未验，空列表不证明无字幕",
+      "actual": "已证实：视频标题/简介与字幕not_requested边界已区分。剩余：真实可用字幕与时间戳未验证；字幕是条件增强，不删除B站/YouTube专用搜索必选门槛。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -2881,7 +3769,12 @@
           "research_service/assessment.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "O01",
@@ -2892,7 +3785,7 @@
       "gate": "conditional",
       "severity": "P1",
       "status": "not_implemented",
-      "actual": "未见第二专利源或GitHub专用执行分支；剩余：条件来源未启用；候选审计不能算实现",
+      "actual": "已证实：第二专利源和GitHub专用工具被明确列为条件启用。剩余：没有完整实现/真实支持验收，不计核心首发缺失；第一专利源仍必须。",
       "evidence": [],
       "snapshot_review": {
         "commit": "bcff4127642d57abf55a76a79cc786019b55f44b",
@@ -2902,7 +3795,12 @@
           "research_service/service.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "O02",
@@ -2913,7 +3811,7 @@
       "gate": "conditional",
       "severity": "P1",
       "status": "not_implemented",
-      "actual": "未见V2EX/RSS/小红书/SearXNG执行分支；剩余：可选后补，不扩大核心发布门槛",
+      "actual": "已证实：V2EX/RSS/小红书/SearXNG属于明确可后补范围。剩余：未实现/未验收，不宣称支持；不扩大核心首发门槛。",
       "evidence": [],
       "snapshot_review": {
         "commit": "bcff4127642d57abf55a76a79cc786019b55f44b",
@@ -2923,7 +3821,12 @@
           "research_service/service.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "O03",
@@ -2934,7 +3837,7 @@
       "gate": "conditional",
       "severity": "P1",
       "status": "partial",
-      "actual": "上游学术入口保留但本worker固定saved retriever；剩余：Semantic Scholar/PMC/OpenAlex专用接入/保留入口运行未验，不声称新增支持",
+      "actual": "已证实：原学术可配置入口保留；SS/PMC按主题、OpenAlex可选边界明确。剩余：这些适配器未完整实测，不能与必须arxiv一起笼统标支持。",
       "evidence": [],
       "snapshot_review": {
         "commit": "bcff4127642d57abf55a76a79cc786019b55f44b",
@@ -2944,7 +3847,12 @@
           "research_service/gptr_worker.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "B01",
@@ -2955,7 +3863,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "blocked",
-      "actual": "三组双轨协议、T5材料、证据评分和人工计账已就绪；剩余：真实模型key/配置预算未冻结，T2未冻结，0对照；无消费",
+      "actual": "已证实：三组对照协议与合成评测材料已准备。剩余：真实对照0组/0轮；原版GPTR、无插件Codex、增强插件实际运行和模型/推理/预算/窗口/评分记录未完成，计划不计结果。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json"
@@ -2973,7 +3881,12 @@
           "reports/acceptance-benchmark.json"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "C05",
@@ -2984,7 +3897,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "RETRIEVER=codex_saved并校验实际类，阻止默认回退的实现存在；剩余：全部环境/嵌套入口回归覆盖待，不称无防护",
+      "actual": "已证实：未知/空retriever与saved-pool路线有离线防隐式调用检查。剩余：最终全部入口仍需确认无未授权Tavily/付费回退，不据局部测试宣称全局通过。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3009,7 +3922,12 @@
           "research_service/gptr_worker.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "C06",
@@ -3020,7 +3938,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "显式CONTEXT_FILTER=keyword且实例配置校验，子进程环境裁剪；剩余：最终集成与大输入/后续报告全部路径验证待，不能写未实现",
+      "actual": "已证实：过滤后证据载荷与原GPTR有限Summary/Detailed/Deep链走统一分派有离线证据。剩余：真实报告质量及全部上下文/embedding隐式调用边界仍待最终覆盖。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -3037,7 +3955,12 @@
           "research_service/gptr_worker.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "C07",
@@ -3048,7 +3971,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "dispatch前持久预留与共享ModelDispatcher已实现；testing027稳定17/17关闭Tavily本地并发重复预留问题，032真实GPTR子进程/mock模型请求预算局部通过。真实模型及全部受控出口覆盖仍待验，不扩展为真实账户/供应商额度通过。",
+      "actual": "已证实：预留后派发、并发/超时/重启预算和worker限额有独立离线证据。剩余：每个实际来源后端和完整宿主任务都受相同硬门槛尚未全量验证。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3143,7 +4066,12 @@
         "UI_draft": "root preparing actual interrupted fixture; not yet reviewed",
         "source_calls_this_review": 0,
         "model_calls_this_review": 0
-      }
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     },
     {
       "id": "C08",
@@ -3154,7 +4082,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "install_network_guard、批准provider、禁图片/MCP自动选择等受控出口存在；剩余：全部隐式出口/真实模型全过程未验；worker025只离线，不再称未实现",
+      "actual": "已证实：独立新venv与Git副本能离线安装并直接stdio初始化，已明确外部helper前置。剩余：完整launcher存在实例绑定P1；最终无隐藏环境/服务依赖与全部native能力未证实。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -3172,7 +4100,42 @@
           "research_service/gptr.py"
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
-      }
+      },
+      "launcher_instance_067": {
+        "severity": "P1",
+        "status": "open_instance_binding_validation_gap",
+        "report": "reports/acceptance-067-launcher-instance-P1.html",
+        "evidence": "reports/installation-launcher-001-evidence.json",
+        "original_sha256": "f5fe6c0c385c955f201428da48a5a910904fe3f4573a8e1c73b184cff4d720d9",
+        "source_hashes": {
+          "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+          "research_service/app.py": "c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2",
+          "research_service/mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+          "scripts/install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+          "README.md": "c106ce749318ef2a6300213deb01063aa2b181b819c94e644322282ba649311f"
+        },
+        "actual": "Actual healthy/ensure_service accepts synthetic same-code different-checkout or different-RESEARCH_DB health; only code/upstream checked",
+        "severity_basis": "Silent reuse can route subsequent authorized task operations to an unintended local data/config instance, violating selected checkout/state binding; release-blocking functional isolation gap under switching conditions",
+        "not_demonstrated": [
+          "Actual cross-database read/write",
+          "Data leakage",
+          "Authentication bypass",
+          "Real service misrouting"
+        ],
+        "mitigation": "Manual stop/restart prerequisite avoids trigger but does not validate selected instance automatically",
+        "closure_requires": [
+          "Shared canonical checkout/effective DB identity; relative RESEARCH_DB resolved consistently with service cwd",
+          "Health and launcher compare non-secret instance identity plus code/upstream; missing or mismatched identity refuses reuse",
+          "Same instance reuse allowed; different checkout/DB, absent identity and changed code refused without killing/spawning takeover",
+          "Independent fixed-version regression of normalization, alternate cwd, explicit DB override and identity privacy",
+          "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
+        ]
+      },
+      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_evidence": [
+        "reports/acceptance-release-gates-059.html",
+        "reports/acceptance-068-matrix-current.html"
+      ]
     }
   ],
   "status_legend": {
@@ -3242,5 +4205,6 @@
     "scope": "Current empty report and historical missing report actual text; isolated renderer only",
     "verification": "Acceptance read test/DOM evidence, viewed both screenshots, recomputed contrast, matched fixed source and committed evidence; did not rerun browser",
     "limits": "No complete integrated UI, other UI paths or developing clarification acceptance"
-  }
+  },
+  "current_summary_note": "acceptance068统一当前事实与缺口；历史字段和原报告保留，不代表新增通过。"
 }

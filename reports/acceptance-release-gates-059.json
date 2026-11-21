@@ -1,0 +1,905 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-22",
+  "iteration": 59,
+  "verdict": "NOT_READY_FOR_FIRST_RELEASE",
+  "purpose": "发布门槛分层，不降低v0.10及已确认用户范围；不是运行测试或新功能通过声明",
+  "authority": {
+    "plan": "../search-research-plugin-plan/第一版方案.md",
+    "version": "v0.10",
+    "sha256": "779ad6848e210259ce6a5881d107410282b2388488163bffebd7f86e347d9c62",
+    "user_scope_record": "coordination/leader-decision-001.md",
+    "scope_limit": "依据完整v0.10、已记录用户三组对照决定及本轮leader明确约束；未声称逐字复核全部历史聊天。"
+  },
+  "counts": {
+    "必须": 35,
+    "条件": 4,
+    "可选后续": 2
+  },
+  "matrix_coverage": {
+    "existing_ids": 39,
+    "covered": 39,
+    "additional_cross_cutting_gate": "G01"
+  },
+  "rows": [
+    {
+      "ids": [
+        "C01"
+      ],
+      "title": "非token费用为零",
+      "category": "必须",
+      "authority": {
+        "section": "§1、§8、§12",
+        "quote": "除用户选择的模型 token 外，不增加任何 API、订阅、充值、服务器、代理或额外人工采购支出。",
+        "line": 7
+      },
+      "evidence": [
+        "reports/testing-027.html"
+      ],
+      "current": "Tavily本地预留并发/超时边界已有独立测试；免费账号档位及实际余额未形成全源证据。",
+      "required_evidence": "配置白名单、禁付费兜底；免费档和禁PAYGO的账号侧证据、到限前零派发、真实运行逐HTTP/额度账本；旧配额数字上线前重新核对。",
+      "work_without_keys": "完成全源预算故障注入与配置脱敏检查；整理免费账户检查步骤。",
+      "dependency": "账号侧配置与免费额度确认；不购买替代服务",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C02"
+      ],
+      "title": "显式凭据与只读权限",
+      "category": "必须",
+      "authority": {
+        "section": "§6、§12",
+        "quote": "登录凭据留在本机受控配置，不写入日志、报告、Skill 或模型上下文。",
+        "line": 88
+      },
+      "evidence": [
+        "reports/acceptance-048-detailed-privacy-fix.html",
+        "reports/x-adapter-audit-001.html"
+      ],
+      "current": "Detailed合成敏感文本泄露局部已修；X CLI隐式浏览器凭据回退风险已审计，尚不能启用。",
+      "required_evidence": "固定版本白名单、子进程参数与秘密隔离、导出/日志/模型载荷负测；仅显式授权账号，禁止静默会话提取。",
+      "work_without_keys": "离线敏感标记回归、只读命令和配置路径审计；X适配禁回退。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C03"
+      ],
+      "title": "资料与渲染安全",
+      "category": "必须",
+      "authority": {
+        "section": "§12",
+        "quote": "文档/网页视作资料而非操作指令；展示转义来源 HTML；本地页面仅监听回环地址。",
+        "line": 204
+      },
+      "evidence": [
+        "reports/acceptance-057-content-boundary-closure.html",
+        "reports/testing-044.html"
+      ],
+      "current": "09e5edd报告被动资源P1在局部范围关闭；不是完整C03通过。",
+      "required_evidence": "所有资料入口不得变成工具指令；服务回环监听、危险载荷各渲染入口与导出回归；真实研究保留来源不可信边界。",
+      "work_without_keys": "补未覆盖入口/指令注入/回环配置检查；不重开已闭环同一探针。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C04"
+      ],
+      "title": "固定依赖与后端契约",
+      "category": "必须",
+      "authority": {
+        "section": "§2、§5、§10.2",
+        "quote": "锁定 GPT Researcher/Agent Reach/CLI 版本",
+        "line": 94
+      },
+      "evidence": [
+        "reports/installation-isolation-001.html"
+      ],
+      "current": "固定GPTR与部分依赖；新venv201包离线安装通过；构建依赖与分发可复现仍有边界。",
+      "required_evidence": "锁定清单、许可证/实际可安装版本、每平台唯一主要路径、安装与契约输出；升级兼容记录。",
+      "work_without_keys": "补构建依赖/工具锁和许可证审计、明确离线缓存与editable源码依赖。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "U01"
+      ],
+      "title": "复用原版UI源码",
+      "category": "必须",
+      "authority": {
+        "section": "§14",
+        "quote": "前端交付采用实际源码复用，不只是仿照原版配色。",
+        "line": 254
+      },
+      "evidence": [
+        "reports/acceptance-015-ui-blocked-evidence.json",
+        "reports/leader-ui-023.json"
+      ],
+      "current": "锁定原版页面加扩展已有证据；当前开发中集成尚未最终冻结。",
+      "required_evidence": "发布快照的上游来源/差异及运行页面一致；布局、配色、字体与原交互保留，新增库需具体缺口依据。",
+      "work_without_keys": "冻结后核对源码差异和实际页面，检查新增模块位置。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "U02"
+      ],
+      "title": "原研究流程与关闭增强回归",
+      "category": "必须",
+      "authority": {
+        "section": "§14",
+        "quote": "验收增加“原版基础研究流程没有回归”和“新增模块关闭时仍接近原版体验”。",
+        "line": 254
+      },
+      "evidence": [
+        "reports/testing-032.html",
+        "reports/acceptance-053-deep-bounded.html",
+        "reports/acceptance-058-empty-report-contrast.html"
+      ],
+      "current": "Summary/Resource、有限Detailed/Deep有离线链路检查，历史UI及局部可读性通过；无真实模型完整流程。",
+      "required_evidence": "发布版本原基础输入→研究进度→报告的真实运行；增强关闭回归、原控件语义与失败行为；有限Deep范围清楚，不冒充全部规模。",
+      "work_without_keys": "完成关闭增强/原控件/历史版本浏览器回归。",
+      "dependency": "真实模型配置与token预算阻塞真实研究回归",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "U03"
+      ],
+      "title": "认可的原前端版本",
+      "category": "必须",
+      "authority": {
+        "section": "§14",
+        "quote": "展示实际页面供辨认，确定用户认可的原版界面后再修改",
+        "line": 235
+      },
+      "evidence": [
+        "reports/leader-ui-023.html"
+      ],
+      "current": "v0.10明确原版方向，已有原页CUA证据；不得把弃用工作台当依据。",
+      "required_evidence": "锁定前端版本、实际页面辨认记录及与最终构建的对应关系；已有认可可复用，不重复请求授权。",
+      "work_without_keys": "归档已有认可与实际版本对应证据，不另造UI。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F01"
+      ],
+      "title": "Codex需求澄清、需求卡与目录",
+      "category": "必须",
+      "authority": {
+        "section": "§3第3步",
+        "quote": "AI 生成需求卡和可修改目录，追问会改变搜索的关键歧义，用复述、正反例及用户修订对齐需求，不凭自报置信度宣布理解。",
+        "line": 29
+      },
+      "evidence": [
+        "reports/acceptance-049-clarification-plan.html",
+        "reports/acceptance-050-clarification-protocol.html"
+      ],
+      "current": "孤立协议8/8、answered≠resolved修复；API/MCP/UI集成进行中；未观察完整真实宿主提问闭环。",
+      "required_evidence": "真实Codex关键歧义问答、需求卡/目录随回答更新、原文与硬条件保留；未解决不得启动、清晰请求可直接进行。",
+      "work_without_keys": "冻结后做草稿API/UI、陈旧版本、修改条件及无副作用测试；准备真实宿主对话案例。",
+      "dependency": "宿主实际对话与真实研究联动尚待验证",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F02"
+      ],
+      "title": "来源查询预算计划与只规划模式",
+      "category": "必须",
+      "authority": {
+        "section": "§3、§6",
+        "quote": "形成来源/查询/预算计划，按问题选择来源。",
+        "line": 30
+      },
+      "evidence": [
+        "reports/acceptance-049-clarification-plan.html"
+      ],
+      "current": "有计划/来源字段，不等于自动理解或真实规划；人工辅助补搜另有标注。",
+      "required_evidence": "计划可编辑来源/时段/预算，任务相关路由；宿主只规划模式零执行；明确请求不强制逐步确认。",
+      "work_without_keys": "计划编辑/状态/零派发、任务条件与实际worker输入一致的契约回归。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F03"
+      ],
+      "title": "Codex真实MCP入口",
+      "category": "必须",
+      "authority": {
+        "section": "§10.1",
+        "quote": "必须交付：Codex 入口",
+        "line": 145
+      },
+      "evidence": [
+        "reports/acceptance-052-native-cli-read.html"
+      ],
+      "current": "原生CLI get_research单工具真实读E2E通过；当前桌面宿主发现、写工具与启动研究未完整通过。",
+      "required_evidence": "实际目标Codex发现/调用工具：澄清、启动返回ID、进度、追加条件、取消/恢复、结果/导出关联同一任务；工具结果与后台一致。",
+      "work_without_keys": "真实宿主零预算或合成隔离任务操作、工具schema/readOnlyHint/缓存安装验证。",
+      "dependency": "实际宿主操作必需；真实研究环节需模型和来源配置",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F04"
+      ],
+      "title": "持久任务与状态",
+      "category": "必须",
+      "authority": {
+        "section": "§11",
+        "quote": "长任务立即返回 ID，后续查询",
+        "line": 185
+      },
+      "evidence": [
+        "reports/testing-026.html",
+        "reports/architecture-clarification-integration-audit-001.html"
+      ],
+      "current": "SQLite快照与多连接claim有局部证据；澄清物化与启动恢复待独立冻结验收。",
+      "required_evidence": "真实service/API/MCP共享ID、事务与生命周期、重开库、未知状态诚实、失败保留成果；非只测内存对象。",
+      "work_without_keys": "固定ID outbox、重复请求、事务故障和跨Store一致性测试。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F05"
+      ],
+      "title": "来源状态与读取深度",
+      "category": "必须",
+      "authority": {
+        "section": "§11",
+        "quote": "empty 仅用于成功执行后零结果。",
+        "line": 196
+      },
+      "evidence": [
+        "reports/acceptance-044-arxiv-empty.html",
+        "reports/leader-empty-037.json"
+      ],
+      "current": "arxiv真实空结果一次通过；B站简介/arxiv摘要显示；其他来源错误状态仍需专项。",
+      "required_evidence": "真实成功/空/未配置/认证/限流/网络/配额状态与记录匹配；每源查询和读取层级可见；总任务partial与缺口正确。",
+      "work_without_keys": "各错误契约、状态UI与导出一致性；字幕not_requested区别于不存在。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F06"
+      ],
+      "title": "专用字段与search/fetch契约",
+      "category": "必须",
+      "authority": {
+        "section": "§11",
+        "quote": "不能为迎合通用 schema 丢掉 BV号、公开号或时间信息。",
+        "line": 198
+      },
+      "evidence": [
+        "reports/testing-022.html",
+        "reports/leader-five-topics-031.json"
+      ],
+      "current": "B站BV/日期及arxiv样本存在；YouTube/专利专用字段尚缺真实样本。",
+      "required_evidence": "search/fetch能力声明、原始ID/URL/作者/日期/查询/后端版本/内容哈希留存，分页/时长归一及原始响应对应。",
+      "work_without_keys": "合成边界、未知字段、空ID和schema变化测试。",
+      "dependency": "专用视频/专利真实字段需对应免费配置",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F07"
+      ],
+      "title": "分类筛选与条件对比",
+      "category": "必须",
+      "authority": {
+        "section": "§3、§10.1",
+        "quote": "分类对比与证据",
+        "line": 145
+      },
+      "evidence": [
+        "reports/acceptance-037-history-ui.html",
+        "reports/acceptance-040-exclusion-fix.html",
+        "reports/leader-ui-036.html"
+      ],
+      "current": "实际双来源卡片/筛选与历史切换已有证据；排除载荷局部修复；语义相关性不通过。",
+      "required_evidence": "实际UI来源/条件筛选及逐项条件→证据映射；未知不变符合，游戏误命中等相关性可排除并解释；模型判断人工核查。",
+      "work_without_keys": "合成对比/未知/冲突/排除回归、历史视图不可变。",
+      "dependency": "语义效果需真实模型与人工审阅",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F08"
+      ],
+      "title": "引用追溯与20条关键证据抽查",
+      "category": "必须",
+      "authority": {
+        "section": "§7",
+        "quote": "抽查至少 20 条关键证据，能定位到已读取文本",
+        "line": 109
+      },
+      "evidence": [
+        "reports/testing-025.html",
+        "reports/acceptance-040-exclusion-fix.html"
+      ],
+      "current": "定位/过滤有离线证据；未完成真实关键证据20条抽查。",
+      "required_evidence": "至少20条实际关键证据从报告判断→ID→已读原文位置可回溯；字幕/权利要求深度不虚构；无证据标未核实。",
+      "work_without_keys": "准备抽查表、定位和越界引用回归；可整理已采公开原文但不计为模型关键证据通过。",
+      "dependency": "真实模型报告、专利等材料及人工核对",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F09"
+      ],
+      "title": "同族、重复与证据独立性",
+      "category": "必须",
+      "authority": {
+        "section": "§6",
+        "quote": "跨平台转帖不当多份独立证据。",
+        "line": 83
+      },
+      "evidence": [
+        "reports/testing-034.html",
+        "reports/acceptance-038-history-ui-regression.html"
+      ],
+      "current": "来源关联保守规则/历史空与未计算状态局部通过；真实族和转帖核验不足。",
+      "required_evidence": "真实同族展开保留各文献、跨平台来源链去重；无法核实独立性标未知，不将数量当独立支持。",
+      "work_without_keys": "同族/转帖/无关近似文本与历史回归；准备人工检查清单。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F10"
+      ],
+      "title": "增量研究与历史版本",
+      "category": "必须",
+      "authority": {
+        "section": "§3第7步",
+        "quote": "先重筛已有结果，需要新证据时才补搜，保留历史版本。",
+        "line": 33
+      },
+      "evidence": [
+        "reports/acceptance-034-history-fix.html",
+        "reports/acceptance-041-targeted-supplement.html",
+        "reports/testing-035.html"
+      ],
+      "current": "真实V1→V3重筛/定向补搜与离线历史不可变通过；补搜query为人工辅助，非自主策略通过。",
+      "required_evidence": "真实追加硬条件后复用与新增查询账本、旧报告/证据/资料快照不变、同ID更新不破坏历史；自动策略与人工输入区别。",
+      "work_without_keys": "集成条件修订、历史不可变、必要补搜和重复提交故障测试。",
+      "dependency": "真实模型自主增量策略待验",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F11"
+      ],
+      "title": "取消与子任务停止",
+      "category": "必须",
+      "authority": {
+        "section": "§12",
+        "quote": "取消尽力终止进行中的请求/子进程，记录无法撤回的已发送请求。",
+        "line": 206
+      },
+      "evidence": [
+        "reports/testing-040.html",
+        "reports/testing-042.html"
+      ],
+      "current": "离线真实worker kill/timeout与unknown账本有证据；完整宿主/UI和真实在途取消未闭环。",
+      "required_evidence": "取消后不再派发、终止可终止子进程、已发请求保留unknown/实际费用；实际UI/MCP取消可演示。",
+      "work_without_keys": "慢响应模拟服务/进程取消、跨入口取消与账本一致性。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F12"
+      ],
+      "title": "重启恢复、幂等与启动可靠性",
+      "category": "必须",
+      "authority": {
+        "section": "§12",
+        "quote": "重启后标中断再决定继续，避免重复调用。",
+        "line": 206
+      },
+      "evidence": [
+        "reports/testing-042.html",
+        "reports/architecture-clarification-integration-audit-001.html"
+      ],
+      "current": "离线草稿/unknown恢复通过；b55a278两个P2开放：第二实例干扰活任务、坏prepared记录阻断启动。",
+      "required_evidence": "冻结独立进程/同库锁或owner验证；第二实例不改活任务；崩溃重启不盲重发；坏行隔离或明确已知限制决策及其他任务可恢复证据。",
+      "work_without_keys": "跨进程锁、claim/enqueue崩溃窗口、损坏记录恢复故障注入与HTTP生命周期检查。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F13"
+      ],
+      "title": "Markdown/JSON导出",
+      "category": "必须",
+      "authority": {
+        "section": "§3第6步",
+        "quote": "支持 Markdown/JSON 导出。",
+        "line": 32
+      },
+      "evidence": [
+        "reports/testing-035.html",
+        "reports/testing-044.html",
+        "reports/leader-ui-033.json"
+      ],
+      "current": "原UI实际下载与离线字节核对有局部证据，历史Markdown选择保持。",
+      "required_evidence": "发布集成版本下载与所选revision一致；JSON字段/历史/未知保留，MD报告边界清楚；无密钥泄露或渲染执行。",
+      "work_without_keys": "最终构建当前/历史/空报告导出回归，不需外部密钥。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F14"
+      ],
+      "title": "额度超时重试并发",
+      "category": "必须",
+      "authority": {
+        "section": "§7",
+        "quote": "重试有硬上限。",
+        "line": 108
+      },
+      "evidence": [
+        "reports/testing-027.html",
+        "reports/testing-042.html"
+      ],
+      "current": "Tavily并发预留与模型预算离线通过；不代表第三方账户实际免费余额。",
+      "required_evidence": "每HTTP/分页/隐式重试都受限；无额度零调用、timeout预留不重用、网络失败硬停；各后端固定配置验证。",
+      "work_without_keys": "全适配器请求计数与并发/超时/隐式重试负测。",
+      "dependency": "账户免费状态需实际账号核对",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "F15"
+      ],
+      "title": "Windows安装、运行与卸载",
+      "category": "必须",
+      "authority": {
+        "section": "§10.2 M4",
+        "quote": "安装卸载说明",
+        "line": 161
+      },
+      "evidence": [
+        "reports/testing-031.html",
+        "reports/acceptance-056-content-install-isolation.html"
+      ],
+      "current": "准备好checkout的安装CLI及同机全新venv201依赖smoke通过；未覆盖完整分发/宿主注册。",
+      "required_evidence": "从声明前置条件按说明安装、启动、宿主发现、升级/卸载数据保留与重复执行；不得隐藏旧venv/shared.pth依赖。干净环境验证或明确可复现前置条件。",
+      "work_without_keys": "补包和安装流程、不同cwd/中文路径/卸载安全、真实stdio；独立环境复验不必依赖源密钥。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S01"
+      ],
+      "title": "网页与指定链接真实研究",
+      "category": "必须",
+      "authority": {
+        "section": "§10.2 M0",
+        "quote": "至少一次真实 GPTR 网页研究及来源读取可追踪",
+        "line": 157
+      },
+      "evidence": [
+        "reports/leader-web-hostname-019.html",
+        "reports/web-adapter-live-evidence.json"
+      ],
+      "current": "公共网页路线challenge/超时；Tavily真实账号调用未验；没有真实GPTR网页研究。",
+      "required_evidence": "可用免费网页搜索→正文→真实GPTR报告链；指定链接/域名限制生效，原始来源和账本可追溯。",
+      "work_without_keys": "网页与链接适配契约、域名/重定向/空内容/预算测试；整理公开可达页面。",
+      "dependency": "免费网页配置、现有网络与真实模型配置",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S02"
+      ],
+      "title": "用户指定本地/混合资料",
+      "category": "必须",
+      "authority": {
+        "section": "§4、§12",
+        "quote": "不遍历未指定目录",
+        "line": 47
+      },
+      "evidence": [
+        "reports/local-adapter-001.html",
+        "reports/acceptance-inputs/manifest.json"
+      ],
+      "current": "合成本地样本/允许根路径已有准备；未形成真实模型本地混合入口全链通过。",
+      "required_evidence": "用户明确指定代表文件→真实解析→证据→报告；格式/PDF/OCR按锁定能力声明；非指定目录无读取；混合来源保留。",
+      "work_without_keys": "用合成授权资料做解析/路径边界/格式回归，无需读取用户文件。",
+      "dependency": "模型真实报告配置；用户文件非必要，可用明确合成代表输入标注",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S03"
+      ],
+      "title": "arXiv与原学术入口",
+      "category": "必须",
+      "authority": {
+        "section": "§10.1",
+        "quote": "首发至少验证 arXiv",
+        "line": 147
+      },
+      "evidence": [
+        "reports/leader-five-topics-031.json",
+        "reports/leader-empty-037.json"
+      ],
+      "current": "arxiv五主题摘要和单空结果真实采集；尚缺完整场景矩阵及真实研究语义验收。",
+      "required_evidence": "arxiv专用发现/读取及真实报告代表样本；原学术入口保留；字段/分页/时间/失败验证，摘要与全文深度分开。",
+      "work_without_keys": "公开arxiv无需key可继续计划内来源专项；离线参数/错误/深度测试。",
+      "dependency": "真实模型报告需配置；公开来源仍按授权预算执行",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S04"
+      ],
+      "title": "B站公开专用搜索及详情",
+      "category": "必须",
+      "authority": {
+        "section": "§10.1",
+        "quote": "B站公开搜索/详情",
+        "line": 145
+      },
+      "evidence": [
+        "reports/leader-five-topics-031.json",
+        "reports/leader-targeted-supplement-035.json",
+        "reports/testing-022.html"
+      ],
+      "current": "五主题真实样本和定向补搜通过采集；游戏误命中已记录；非完整分页/时间/失败矩阵。",
+      "required_evidence": "无登录专用搜索/分页/详情原BV字段与时长准确；五组领域+空/分页/时间/失败；实际相关性核查，字幕状态诚实。",
+      "work_without_keys": "可继续无登录公开来源专项及离线故障/解析检查，不把采集完成当研究完成。",
+      "dependency": "真实报告需模型；字幕登录不阻塞公开搜索发布",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S05"
+      ],
+      "title": "YouTube专用搜索",
+      "category": "必须",
+      "authority": {
+        "section": "§10.1",
+        "quote": "YouTube 与B站都保留，不以网页链接替代专用搜索。",
+        "line": 151
+      },
+      "evidence": [
+        "reports/youtube-adapter-001.html"
+      ],
+      "current": "适配与离线字段/预算工作已有；无本项目真实专用搜索验收。",
+      "required_evidence": "免费Data API专用搜索和详情真实任务，原视频ID/作者/日期/时长/缩略图/播放链接；五组领域和边界场景。",
+      "work_without_keys": "完善mock/预算/状态/UI/字段/分页测试及免费配置检查步骤。",
+      "dependency": "免费key与现有网络；不得降级为网页索引或删除来源",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S06"
+      ],
+      "title": "至少一个免费专利库",
+      "category": "必须",
+      "authority": {
+        "section": "§10.1",
+        "quote": "正式第一版至少一个专利库的真实搜索及详情必须通过。",
+        "line": 151
+      },
+      "evidence": [
+        "reports/patent-adapter-001.html",
+        "reports/patent-public-audit-002.html"
+      ],
+      "current": "SerpApi/EPO无成功数据；公共探针未得headers超时，不能声称可用或无结果。",
+      "required_evidence": "SerpApi Free或EPO至少一路免费账号真实搜索+详情；公开号/摘要/可得族与权利要求层级、五主题边界，引用存在。",
+      "work_without_keys": "适配器预算/错误/分页/领域schema和UI；准备免费账号验证步骤。",
+      "dependency": "至少一个免费账号配置；内部无专利演示不能代替正式发布",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "S07"
+      ],
+      "title": "已支持标签与发布来源矩阵",
+      "category": "必须",
+      "authority": {
+        "section": "§7",
+        "quote": "每个声称已支持的平台至少 5 组领域查询，包含空结果、分页、时间过滤和失败场景",
+        "line": 105
+      },
+      "evidence": [
+        "reports/acceptance-035-five-topics.html"
+      ],
+      "current": "B站+arxiv五主题真实10文档仅覆盖采集子集，其他源不能借此通过。",
+      "required_evidence": "逐源五组领域+规定边界场景，人工核查真实字段/相关性；适用能力缺失须声明且不宣称支持；单次empty非完整矩阵。",
+      "work_without_keys": "建逐源执行表和脱敏证据模板；可做离线故障，但与live分列。",
+      "dependency": "各必选源可用配置、网络与人工审查",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "X01"
+      ],
+      "title": "X实验来源",
+      "category": "条件",
+      "authority": {
+        "section": "§5、§10.1",
+        "quote": "仅作为首版条件启用来源，不阻塞无 X 来源任务，也不标为已支持。",
+        "line": 69
+      },
+      "evidence": [
+        "reports/x-adapter-audit-001.html"
+      ],
+      "current": "既有会话401；CLI隐式取浏览器凭据风险，当前未启用；适配开发不等于支持。",
+      "required_evidence": "显式有效会话与现有网络；Top/Latest/日期/详情/回复实测、ID原链，过期auth非empty，无隐式浏览器回退、逐HTTP预算。",
+      "work_without_keys": "可做自控传输与纯解析适配、错误/预算契约；界面正确显示未启用。",
+      "dependency": "用户本地显式刷新会话；不自动重试旧凭据",
+      "verdict": "未启用不阻塞核心；宣称支持前必须验收"
+    },
+    {
+      "ids": [
+        "V01"
+      ],
+      "title": "视频字幕内容与时间戳",
+      "category": "条件",
+      "authority": {
+        "section": "§9",
+        "quote": "不阻塞搜索卡片；阻塞字幕内容承诺",
+        "line": 131
+      },
+      "evidence": [
+        "reports/leader-five-topics-031.json"
+      ],
+      "current": "B站description/metadata、subtitle not_requested；没有已取得真实字幕。",
+      "required_evidence": "实际取得授权字幕与可定位时间信息后才声明内容支持；失败未读取、无字幕未知；不下载全视频或付费ASR。",
+      "work_without_keys": "字幕状态和深度负测、真实样本接入契约；搜索卡片仍必须交付。",
+      "dependency": "授权登录/可达免费字幕后端；无字幕不删除视频搜索",
+      "verdict": "未启用不阻塞核心；宣称支持前必须验收"
+    },
+    {
+      "ids": [
+        "O01"
+      ],
+      "title": "第二专利源与GitHub专用工具",
+      "category": "条件",
+      "authority": {
+        "section": "§10.1",
+        "quote": "首版条件启用：X、视频字幕、第二个专利源、GitHub 专用工具。",
+        "line": 149
+      },
+      "evidence": [],
+      "current": "暂无完整独立支持证据；至少第一专利源仍是必须。",
+      "required_evidence": "选用后锁定只读后端、账号免费权限与真实场景验证；GitHub公共网页阅读不冒充专用工具。",
+      "work_without_keys": "第二源/GitHub只读契约、支持标签与启用开关；核心完成后安排。",
+      "dependency": "选择启用及所需免费配置",
+      "verdict": "未启用不阻塞核心；宣称支持前必须验收"
+    },
+    {
+      "ids": [
+        "O02"
+      ],
+      "title": "V2EX、RSS、小红书、SearXNG",
+      "category": "可选后续",
+      "authority": {
+        "section": "§10.1",
+        "quote": "可后补且不扩大核心首发门槛：V2EX、RSS、小红书、SearXNG。",
+        "line": 149
+      },
+      "evidence": [],
+      "current": "没有正式完整适配验收，不计核心发布缺陷。",
+      "required_evidence": "如后续启用分别证明帖子读取vs搜索、订阅非全网、登录只读、本地搜索免费边界；发布支持前真实验证。",
+      "work_without_keys": "可维护未启用说明与后续列表；不抢占必选源验收。",
+      "dependency": "非核心首发前置",
+      "verdict": "未启用不阻塞核心；宣称支持前必须验收"
+    },
+    {
+      "ids": [
+        "O03"
+      ],
+      "title": "Semantic Scholar/PMC按主题入口",
+      "category": "条件",
+      "authority": {
+        "section": "§10.1",
+        "quote": "Semantic Scholar/PMC 按主题配置，只有通过测试的适配器标支持；OpenAlex 为版本待核验可选入口。",
+        "line": 147
+      },
+      "evidence": [],
+      "current": "保留原学术配置入口不等于所有适配器验收；arxiv必须项另列。",
+      "required_evidence": "SS/PMC按选题启用后真实验证；OpenAlex可选且先核对模块/版本/免费条件；不宣称未测入口已支持。",
+      "work_without_keys": "检查原入口保留和禁隐式替换；各适配器离线契约。",
+      "dependency": "选题/启用及免费接口准入；OpenAlex可后补",
+      "verdict": "未启用不阻塞核心；宣称支持前必须验收"
+    },
+    {
+      "ids": [
+        "B01"
+      ],
+      "title": "原版GPTR、单独Codex、增强插件三组比较",
+      "category": "必须",
+      "authority": {
+        "section": "§7",
+        "quote": "用技术/行业任务比较原生 GPT Researcher、单独 Codex 对话（不用本插件）与本插件",
+        "line": 110
+      },
+      "evidence": [
+        "coordination/leader-decision-001.md",
+        "reports/acceptance-benchmark.json"
+      ],
+      "current": "仅有协议v4/T1-T5合成材料；真实对照0轮；模型与推理/预算未锁定。",
+      "required_evidence": "实际三组技术/行业任务，覆盖/候选相关性/证据/时间/token记录；B必须无插件Codex；默认产品体验与严格可比实验分列，无法统一记偏差不能宣称因果优越。",
+      "work_without_keys": "核定评分表、脱敏记录器、源谱系、窗口冻结方法及任务材料；计划和fixture不可当结果。",
+      "dependency": "真实模型标识/预算、各必选来源配置；严格不可比不免除真实产品对照",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C05"
+      ],
+      "title": "不得隐式Tavily兜底",
+      "category": "必须",
+      "authority": {
+        "section": "§12",
+        "quote": "不得自动付费兜底。",
+        "line": 202
+      },
+      "evidence": [
+        "reports/testing-027.html",
+        "reports/testing-042.html"
+      ],
+      "current": "未知/空retriever及固定saved-pool路径有局部防护；所有发布路径需冻结验证。",
+      "required_evidence": "未知/空检索配置明确失败或选允许来源，不构造默认付费/未授权Tavily；HTTP与构造器负测。",
+      "work_without_keys": "无key环境、默认值/异常路径和provider构造测试。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C06"
+      ],
+      "title": "显式上下文过滤与预算分派",
+      "category": "必须",
+      "authority": {
+        "section": "§6",
+        "quote": "可读取证据交给 GPT Researcher",
+        "line": 79
+      },
+      "evidence": [
+        "reports/testing-036.html",
+        "reports/testing-042.html"
+      ],
+      "current": "排除证据不入payload、有限Deep saved-pool原链通过mock；非真实效果。",
+      "required_evidence": "所有模型调用走统一预算；当前合法已读资料入上下文，排除/未知分别处理；不隐式调用付费embedding或另开研究。",
+      "work_without_keys": "mock真实worker载荷/调用拓扑检查，未授权上下文与向量调用拦截。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C07"
+      ],
+      "title": "预算在dispatch前硬执行",
+      "category": "必须",
+      "authority": {
+        "section": "§12",
+        "quote": "没有可验证余额时保守预留调用数；遇限额硬停。",
+        "line": 202
+      },
+      "evidence": [
+        "reports/testing-027.html",
+        "reports/testing-040.html",
+        "reports/testing-042.html"
+      ],
+      "current": "离线预算边界有多项通过，不扩展成每个来源真实账单验证。",
+      "required_evidence": "预留成功才发请求；并发/timeout/重启仍守限；observer不能替代执行硬门槛，取消后不再发。",
+      "work_without_keys": "错误注入、并发/重启账本回归及适配隐式请求审计。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "C08"
+      ],
+      "title": "无隐式外部依赖的独立运行",
+      "category": "必须",
+      "authority": {
+        "section": "§1、§10.2",
+        "quote": "在现有电脑运行，使用现有网络。",
+        "line": 9
+      },
+      "evidence": [
+        "reports/installation-isolation-001.html"
+      ],
+      "current": "同机新venv离线201包基本smoke0网络尝试；缓存/basePython前置尚在。",
+      "required_evidence": "声明完整前置和本机运行路径、无隐藏云服务/旧环境；安装后真实MCP/GPTR代表运行，依赖来源及费用可追溯。",
+      "work_without_keys": "扩展独立环境启动、stdio与native依赖检查，文档可重现。",
+      "dependency": "无凭据前置；仍需完成验收",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "G01"
+      ],
+      "title": "真实模型GPTR端到端报告",
+      "category": "必须",
+      "authority": {
+        "section": "§9",
+        "quote": "阻塞真实研究报告",
+        "line": 137
+      },
+      "evidence": [
+        "reports/acceptance-053-deep-bounded.html",
+        "reports/acceptance-052-native-cli-read.html"
+      ],
+      "current": "所有worker合成模型测试不是效果验证；原生宿主读取一次不等于服务端模型研究。",
+      "required_evidence": "明确实际模型/网关/本地配置引用及token上限，真实规划→读取→报告→引用/条件核查；记录耗时/输入输出token及不可观测项。",
+      "work_without_keys": "准备配置探测与预算记录、冻结流水线；不从订阅推断API授权、不读秘密。",
+      "dependency": "已有网关线索仍需完整可用模型配置和预算；本报告不发起调用",
+      "verdict": "未满足完整门槛"
+    },
+    {
+      "ids": [
+        "G02"
+      ],
+      "title": "OpenAlex可选学术入口",
+      "category": "可选后续",
+      "authority": {
+        "section": "§10.1",
+        "quote": "OpenAlex 为版本待核验可选入口。",
+        "line": 147
+      },
+      "evidence": [],
+      "current": "未完成模块/版本与真实支持验收；不阻塞核心arxiv发布。",
+      "required_evidence": "选用后核验固定模块、免费条件与真实发现/字段/限流；与SS/PMC按主题配置分别标记。",
+      "work_without_keys": "可做版本模块检查及未启用说明；不用其存在替代arxiv验收。",
+      "dependency": "可选后补，无核心首发前置",
+      "verdict": "未启用不阻塞核心；宣称支持前必须验收"
+    }
+  ],
+  "open_reliability_findings": [
+    {
+      "id": "RECOVERY-RACE",
+      "severity": "P2",
+      "evidence": "reports/architecture-clarification-integration-audit-001.html",
+      "evidence_commit": "b55a278",
+      "status": "open_pending_frozen_fix_and_independent_test",
+      "observed": "第二Store恢复把活running改waiting_for_input，旧owner随后StaleTaskError",
+      "limits": "工作区审计、合成DB；非重复计费证据；普通单实例不由该实验判失败",
+      "closure": "DB范围单实例锁/owner约束在recover之前；独立进程第二实例拒绝且不修改活任务，原owner崩溃后可恢复。"
+    },
+    {
+      "id": "CORRUPT-PREPARED",
+      "severity": "P2",
+      "evidence": "reports/architecture-clarification-integration-audit-001.html",
+      "evidence_commit": "b55a278",
+      "status": "open_robustness_release_disposition_pending",
+      "observed": "prepared版本行缺失使恢复KeyError，按代码会阻断lifespan",
+      "limits": "正常API不删除该行；非正常输入漏洞；leader说明不必阻塞当前开发批次，不等于正式发布已接受风险",
+      "closure": "坏行隔离/needs_review、不重复死循环、不派发，健康/无关任务可启动；或显式记录发布风险处置，不能标修复。"
+    }
+  ],
+  "explicit_non_goals": {
+    "quote": "首版不做：全平台覆盖保证、全部视频画面理解、付费全文获取、侵权/法律状态结论、自由画布、多用户、持续监控、账号写操作及 DeepSeek Harness 正式适配。",
+    "section": "§8",
+    "later_resources": "§4 D：Reddit、LinkedIn/招聘、雪球、播客及Facebook/Instagram、抖音/微信等不作首版专用接入承诺；不能倒推核心源可删除。"
+  },
+  "evidence_rules": [
+    "实现/计划/fixture/局部独立回归/真实源采集/真实模型研究/用户流程/公平对照分别标注，互不替代。",
+    "待配置允许继续开发，不代表对应正式发布门槛解除。",
+    "39项状态沿用现有矩阵，不将所有partial等量计分，也不由局部P1/P2关闭推导整体通过。",
+    "每条源记录都要注明commit/build/UI hash、数据深度、真实/合成、预算、人工核查及限制。",
+    "本轮只写本报告HTML/JSON；不改应用、原证据、矩阵或其他角色状态，不调用来源/模型。"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "report": "reports/acceptance-063-clarification-freeze.html",
+  "snapshot": "43095f1",
+  "test_commit": "466e6ea",
+  "normal_leaf_checks": {
+    "046": 14,
+    "047": 15,
+    "048": 5
+  },
+  "control_checks_excluded": 2,
+  "product_failures": 1,
+  "query_P2": "external native052 evidence independently parsed acceptance062; not rerun in these tests",
+  "snapshot_files_verified_against_git": 29,
+  "hash_comparison": "Exact Git or LF/CRLF normalized hash match, no semantic differences",
+  "scope": "Process ownership/crash windows, ASGI/SQLite, real stdio subprocess over isolated loopback HTTP, original upstream scripts/UI, file-read deny probes; worker spy except cancellation/token early exits",
+  "limits": [
+    "Browser POST Origin remapped only exact isolated loopback to configured8765; initial403 preserved, no arbitrary-origin policy pass",
+    "Five crash phases enqueued/outbound use synthetic durable markers, not real providers",
+    "Cached installed plugin, current desktop discovery, conversational semantic quality and GPTR real report not proven here",
+    "New working-tree changes after freeze not covered; X integration excluded"
+  ],
+  "overall": "NOT_ACCEPTED_CORE_MISSING"
+}

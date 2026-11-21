@@ -1,0 +1,251 @@
+{
+  "iteration": 68,
+  "date": "2026-11-22",
+  "action": "current-description cleanup only",
+  "status_unchanged": true,
+  "requirements": 39,
+  "counts": {
+    "not_implemented": 3,
+    "partial": 35,
+    "blocked": 1
+  },
+  "overall": "NOT_ACCEPTED_CORE_MISSING",
+  "changes": [
+    {
+      "id": "C01",
+      "status": "partial",
+      "previous_actual": "免费配置/预留/高水位记账及无自动付费回退已实现；testing027稳定17/17支持Tavily活动许可重复消费P1在本地范围关闭。真实账户免费额度/PAYGO及外部客户端并发消费未验证，仍需显式账户侧确认。",
+      "current_actual": "已证实：本地免费白名单、预算预留及Tavily并发/超时边界有独立离线证据。剩余：各必选源免费账号档位、禁PAYGO与真实额度账本未完整验证；不得增加非token费用。"
+    },
+    {
+      "id": "C02",
+      "status": "partial",
+      "previous_actual": "显式配置、子进程环境裁剪、只读来源和授权本地根有实现；剩余：完整凭据流/日志/所有来源审计待；同源历史允许，不重复旧Cookie误判",
+      "current_actual": "已证实：显式配置和只读接口已有实现，Detailed错误路径合成敏感文本泄露已局部修复。剩余：发布全链日志/导出/上下文及外部helper凭据边界待覆盖；X禁止隐式浏览器凭据回退。"
+    },
+    {
+      "id": "C03",
+      "status": "partial",
+      "previous_actual": "textContent/safeLink、localhost/origin检查、资料非指令提示存在；剩余：全链路注入及实际DOM恶意输入覆盖待；提示不是强安全证明；leader048实测报告CSS/SVG三次本机自动GET，C03资源边界P1开放（无真实外部泄露证明）。",
+      "current_actual": "已证实：报告被动CSS/SVG资源P1已由固定09e5edd的leader049与独立044范围关闭，危险标签/属性、普通Markdown及纯文本回退有回归。剩余：其他渲染入口、资料指令注入和完整发布内容边界未全部验收；不将旧048失败写成当前开放。"
+    },
+    {
+      "id": "C04",
+      "status": "partial",
+      "previous_actual": "上游commit及依赖锁、Raw/CLI显式路径存在；剩余：安装重建/完整许可证/缓存版本一致性发布验证未全过",
+      "current_actual": "已证实：固定GPTR及依赖清单、20组件/205分发metadata/118文件溯源，GPTR源码与metadata许可声明冲突已保留。剩余：构建锁、分发hash、外部helper完整依赖和最终包声明未闭环；溯源采样非全工作树固定快照。"
+    },
+    {
+      "id": "U01",
+      "status": "partial",
+      "previous_actual": "实际上游HTML注入扩展，原样式复用；leader023有视觉证据；剩余：整体视觉/新增关闭回归及完整原功能待",
+      "current_actual": "已证实：实际锁定GPTR原前端源码加扩展，已有运行页和原控件证据。剩余：当前简洁/展开UI尚待冻结与独立验收，不以工作树展示代替最终源码/UI一致性。"
+    },
+    {
+      "id": "U02",
+      "status": "partial",
+      "previous_actual": "基础Summary/Resource原提示与语气032离线通过，域名边界033通过；leader028真实UI字段保存/重开恢复证据复核通过。Detailed/Deep、完整原版回归与真实模型未通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。",
+      "current_actual": "已证实：Summary/Resource和有限Detailed/Deep原链离线回归、澄清原UI流程及历史保护有局部证据，空报告对比度P2已范围关闭。剩余：真实模型基础研究、关闭增强回归及最新简洁UI独立测试未完成。"
+    },
+    {
+      "id": "U03",
+      "status": "partial",
+      "previous_actual": "当前使用static原前端，有leader023页面证据；剩余：两套前端最终用户认可和完整原体验尚未确认",
+      "current_actual": "已证实：v0.10选定原版UI方向，实际原页面已有辨认与操作记录。剩余：最终发布前端版本与认可页面、当前新增模块的对应关系仍需确认归档，不推断新截图等于用户认可。"
+    },
+    {
+      "id": "F01",
+      "status": "partial",
+      "previous_actual": "用途/偏好/地域/语言/日期/硬条件/排除/目录字段可存、UI可恢复；剩余：AI澄清理解及高质量可修改目录实际任务未验证",
+      "current_actual": "已证实：原生051实际生成问题并写读草稿，052模拟回答更新目录/条件并启动；053明确需求可直接启动，049独立校验非法查询与修正流程。剩余：任意需求理解、真实用户多轮语义质量及真实研究效果未验证；当前UI独立新批待测。"
+    },
+    {
+      "id": "F02",
+      "status": "partial",
+      "previous_actual": "来源/独立查询/预算及指定URL可配置；剩余：动态规划质量、宿主Plan模式实际不执行验证待",
+      "current_actual": "已证实：来源/专用查询/预算可随草稿持久，052查询前置P2已在f53a188独立049范围关闭，053合法查询按零预算停止。剩余：真实选题路由、查询质量及宿主只规划模式全流程尚未完整验收。"
+    },
+    {
+      "id": "F03",
+      "status": "partial",
+      "previous_actual": "九MCP工具、实际缓存stdio和默认安装有记录；剩余：当前聊天动态发现和宿主端到端未证明；原生CLI038发现get_research但审批策略拒绝，无数据；039路由失败无tool事件。桌面聊天发现及host E2E仍未过。；更新046：原生CLI单次get_research真实返回任务，验收解析事件并与045全对象比对，read E2E局部通过；桌面当前聊天/写操作/真实研究仍未验。",
+      "current_actual": "已证实：原生CLI get_research及草稿create/get/update/start/get已实际调用，053合法正常零预算链和独立stdio13工具有证据。剩余：当前桌面动态发现、真实研究全生命周期未验；launcher实例绑定P1开放，不能称完整Codex接入通过。"
+    },
+    {
+      "id": "F04",
+      "status": "partial",
+      "previous_actual": "SQLite任务/版本/来源记录已实现；testing026稳定7/7支持受信旧报告补评估持久化和候选覆盖，leader026实际多源采集已保存。新增leader029历史引用P1（034已局部关闭）：旧报告保留但同ID正文更新后旧文档/证据缺快照，等待独立修复；原UI历史版本只读回看待开发验收。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader032真实已采集资料V1→V2六项重算通过：明确文字排除、旧docs/evidence/report保留，来源记录不增；非语义判断/历史UI通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选；V3显示另有leader036 CUA文字报告，原AX未由验收独立复核。",
+      "current_actual": "已证实：SQLite、固定ID物化/领取、读操作无副作用、重复提交及崩溃窗口有独立34项集成证据。剩余：真实来源/模型在途生命周期和最终发布集成仍需验收；局部持久化不代表任务质量。"
+    },
+    {
+      "id": "F05",
+      "status": "partial",
+      "previous_actual": "unconfigured/quota/error/empty来源状态及局部异常隔离实现；剩余：全来源真实失败与日期/空结果矩阵未完成",
+      "current_actual": "已证实：B站简介/arxiv摘要层级、真实arxiv单次空结果、零预算及未配置等状态有局部记录。剩余：所有必选源真实认证/网络/限流/分页失败与完整UI状态矩阵未覆盖，未读取不能当不存在。"
+    },
+    {
+      "id": "F06",
+      "status": "partial",
+      "previous_actual": "原始ID/URL/pubdate/fetched/raw/hash/位置字段实现；剩余：全来源台账及取读层级完整性待；旧任务null字段仍是历史事实",
+      "current_actual": "已证实：B站BV/日期/时长与arxiv元数据已有真实采集及离线归一验证。剩余：YouTube/专利真实字段、分页及所有search/fetch输出契约仍待必选源实测。"
+    },
+    {
+      "id": "F07",
+      "status": "partial",
+      "previous_actual": "leader027实际IAB在同一BiliRaw+arxiv任务验证两源资料卡/条件表筛选，验收026复核AX与截图通过。条件未知展示及局部展开证据已有记录；真实语义判断、全部交互/条件组合仍未验，候选覆盖不等于事实验证。；原排除资料包P1已在036记录哈希范围经9项独立测试局部关闭；非真实模型或语义相关性通过。",
+      "current_actual": "已证实：双来源卡片/筛选、条件未知与排除、历史浏览及排除载荷修复有证据。剩余：候选语义相关性、真实模型条件判断及完整发布视图未通过；游戏误命中质量缺口仍保留。"
+    },
+    {
+      "id": "F08",
+      "status": "partial",
+      "previous_actual": "文档/证据关联、页/行摘录及评估来源校验已实现，011缺陷在015快照关闭；后续页定位问题仍需对应稳定证据，20条真实关键证据未验。新增leader029同ID刷新丢失旧引用原文P1已在034记录哈希范围局部关闭；须保存全量历史documents/evidence/source_groups并按revision追溯，缺失历史保持unknown。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader032真实已采集资料V1→V2六项重算通过：明确文字排除、旧docs/evidence/report保留，来源记录不增；非语义判断/历史UI通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。；原排除资料包P1已在036记录哈希范围经9项独立测试局部关闭；非真实模型或语义相关性通过。",
+      "current_actual": "已证实：引用定位/结构校验及过滤后的上下文有离线worker证据。剩余：至少20条真实关键判断到已读取原文的人工抽查未完成，字幕/权利要求不得虚构深度。"
+    },
+    {
+      "id": "F09",
+      "status": "partial",
+      "previous_actual": "按读取深度限制、unknown/conflict输出和提示实现；剩余：同族/跨站转载完整去重与真实字幕/claims判断未验；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。",
+      "current_actual": "已证实：保守来源关联、旧版本深快照与未计算/空组区别有独立回归。剩余：真实专利同族及跨平台转帖来源链核验不足，独立性未知不得按多份证据计数。"
+    },
+    {
+      "id": "F10",
+      "status": "partial",
+      "previous_actual": "版本保存、文字排除/日期过滤、显式补搜与独立新增预算已实现，015/022局部预算及026可信旧报告补评估持久化已有证据。新增leader029历史引用P1已在034记录哈希范围局部关闭；全量深快照、历史版本只读回看待验，自动语义重筛/必要补充搜索及真实增量研究质量未通过。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader032真实已采集资料V1→V2六项重算通过：明确文字排除、旧docs/evidence/report保留，来源记录不增；非语义判断/历史UI通过。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。；原排除资料包P1已在036记录哈希范围经9项独立测试局部关闭；非真实模型或语义相关性通过。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选；V3显示另有leader036 CUA文字报告，原AX未由验收独立复核。",
+      "current_actual": "已证实：真实V1–V3条件重筛/定向补搜、旧资料与报告快照保留，以及澄清条件历史有证据。剩余：补搜曾人工辅助，尚未证明模型自主必要补搜策略与真实增量研究效果。"
+    },
+    {
+      "id": "F11",
+      "status": "partial",
+      "previous_actual": "worker取消/子进程终止、未知派发保留实现并有离线测试；剩余：实际模型取消与所有源执行中停止未全验",
+      "current_actual": "已证实：离线worker取消/超时/kill、未知账本和取消后早退有回归。剩余：实际宿主/UI取消全链及真实在途源/模型停止与费用记录未完整演示。"
+    },
+    {
+      "id": "F12",
+      "status": "partial",
+      "previous_actual": "恢复实现存在；worker025稳定21项及service026稳定7项局部通过；完整模型live/运行进程恢复及所有来源场景未验。",
+      "current_actual": "已证实：固定ID崩溃不重放、单实例所有权保护通过；坏prepared记录P2经独立049在f53a188范围关闭，8类隔离保留原数据。剩余：不是任意数据库修复或真实在途请求恢复保证；最终部署恢复仍需整体验证。"
+    },
+    {
+      "id": "F13",
+      "status": "partial",
+      "previous_actual": "leader027真实JSON/Markdown按钮下载已复核：JSON与保存任务一致由leader比较，验收独立匹配Markdown与报告UTF-8哈希；Markdown仅报告，不含全量审计。该当前任务导出子项通过；leader029同ID刷新导致旧引用原文在JSON全局丢失P1已在034记录哈希范围局部关闭，历史证据完整性未通过。；034深快照/重开/JSON导出局部通过，历史UI另验；三文件与082dfbb不同，以测试哈希为准。；leader033真实V2→V1→V2只读切换与V1 Markdown下载证据局部通过，正文未变化；同ID更新仍仅034离线范围。",
+      "current_actual": "已证实：实际原UI JSON/Markdown下载与历史所选版本字节一致性有证据，危险原文下载未执行。剩余：最终发布构建下完整当前/历史/空报告导出与秘密隔离仍需统一核验。"
+    },
+    {
+      "id": "F14",
+      "status": "partial",
+      "previous_actual": "Raw022逐请求预算局部通过；testing027稳定17/17验证Tavily跨连接/实例持久预留、重开DB与超时保留许可，本地重复消费P1关闭。leader026实际服务BiliRaw3+arxiv1共4调用样例通过；真实账户额度、全部平台超时/重试边界仍未完整验收。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选或新V3 UI通过。",
+      "current_actual": "已证实：Tavily并发预留和模型统一预算、超时/取消/重试硬边界有离线回归。剩余：全适配器隐式HTTP/分页与实际免费账户额度一致性尚未验证。"
+    },
+    {
+      "id": "F15",
+      "status": "partial",
+      "previous_actual": "testing031 独立6/6、稳定哈希：ready-checkout本地重建子门槛通过；共享依赖，非clean-machine发行。宿主动态发现/E2E、安装卸载完整发行仍未验。；原生CLI038发现get_research但审批策略拒绝，无数据；039路由失败无tool事件。桌面聊天发现及host E2E仍未过。；更新046：原生CLI单次get_research真实返回任务，验收解析事件并与045全对象比对，read E2E局部通过；桌面当前聊天/写操作/真实研究仍未验。；installation001同机新venv离线201包独立安装及ASGI/MCP列表smoke通过，无旧shared.pth；非clean-machine/完整宿主。",
+      "current_actual": "已证实：同机独立Git副本、新venv201包、真实installer检查与五文件幂等生成、中文不同cwd及直接stdio13工具通过。剩余：launcher实例绑定P1开放；ensure_service完整启动、最终升级卸载/部署及干净环境边界未闭环。"
+    },
+    {
+      "id": "S01",
+      "status": "partial",
+      "previous_actual": "公开HTML与显式Tavily后端、指定URL抓取分支已集成；剩余：公开路由202挑战无结果；Tavily无key/live，域名限定真实研究未验",
+      "current_actual": "已证实：网页/链接适配与离线边界存在；公共网页真实探针遇challenge或超时，诚实记录受限。剩余：免费网页成功搜索/正文→真实GPTR报告、指定域名和链接真实研究未通过，Tavily账号未实测。"
+    },
+    {
+      "id": "S02",
+      "status": "partial",
+      "previous_actual": "显式本地文件读取/预算/页行segment与GPTR桥接已集成；剩余：模型本地混合研究/最新页定位service闭环待；合成解析不是用户资料研究",
+      "current_actual": "已证实：指定根/文件解析与合成资料准备，草稿操作不读本地内容有独立探针。剩余：代表本地/混合文件经真实模型报告与定位验收未完成，PDF/OCR仅按实际能力声明。"
+    },
+    {
+      "id": "S03",
+      "status": "partial",
+      "previous_actual": "arXiv适配分支和摘要读取存在；剩余：完整GPTR学术研究及五主题门槛未验；摘要非全文；leader031补充arxiv五主题摘要采集成功路径，推理加速候选摘要无直接支持，相关性/全文未验。；leader037单次arxiv唯一无意义查询empty边界通过（1请求、0文档/重试/模型）；不涵盖全部空结果、分页/日期，completed仅采集结束。",
+      "current_actual": "已证实：arxiv五主题摘要及单次空结果真实采集，专用查询前置校验已局部修复。剩余：完整分页/时间/失败矩阵和真实模型学术研究未通过；保留原学术入口不等于全部适配器验收。"
+    },
+    {
+      "id": "S04",
+      "status": "partial",
+      "previous_actual": "Raw默认、适配器017/018 live与022服务预算通过；leader026真实服务完成BiliRaw nav/search/fetch三调用并与arxiv组成两源采集，leader027实际UI筛选及导出通过。仅元数据/简介，字幕未请求；分页/时序/字幕覆盖和真实研究质量仍待验。；leader031补充B站五主题成功采集，机器人抓取首条游戏偏题，相关性未通过。；leader035显式B站定向补搜V3新增3次成功操作、累计7、9项历史复用检查通过；负责人辅助消歧、模型关闭，非自动语义筛选；V3显示另有leader036 CUA文字报告，原AX未由验收独立复核。",
+      "current_actual": "已证实：无登录B站公开搜索/详情、五主题与定向补搜样本和请求预算有证据。剩余：完整领域边界矩阵、相关性人工核查及研究效果未通过；字幕尚未取得。"
+    },
+    {
+      "id": "S05",
+      "status": "partial",
+      "previous_actual": "YouTube search/fetch已集成，配置/配额/错误契约实现；剩余：真实免费配置与专用搜索/详情live未过，不能再写无分支",
+      "current_actual": "已证实：YouTube专用适配及离线字段/预算契约已开发。剩余：免费key下真实专用搜索/详情及五主题边界未验；不得删除必选项或用网页命中替代。"
+    },
+    {
+      "id": "S06",
+      "status": "partial",
+      "previous_actual": "SerpApi免费计划预检、search/fetch与双HTTP预算已集成；剩余：账号真实搜索/详情未过；免key候选probe inconclusive，不替代核心门槛",
+      "current_actual": "已证实：专利适配与离线契约已开发，公共探针超时如实保留。剩余：至少一个免费专利库真实搜索/详情尚未成功，正式首发门槛未解除。"
+    },
+    {
+      "id": "S07",
+      "status": "partial",
+      "previous_actual": "leader031两来源五主题成功路径：5任务、20成功操作/HTTP预留、10docs，模型关闭。已观察游戏偏题及摘要无直接推理加速证据，相关性未筛选；分页/日期/空结果/失败矩阵、其余来源和研究质量未验。；leader037单次arxiv唯一无意义查询empty边界通过（1请求、0文档/重试/模型）；不涵盖全部空结果、分页/日期，completed仅采集结束。",
+      "current_actual": "已证实：B站与arxiv五主题真实采集小样本及一项empty边界。剩余：每个声称支持平台的五组领域、空/分页/时间/失败及人工核对未完整覆盖，不能由采集成功推导研究通过。"
+    },
+    {
+      "id": "X01",
+      "status": "not_implemented",
+      "previous_actual": "仅来源枚举及未配置反馈，未见X执行适配分支；剩余：条件启用尚未实现/授权会话未就绪；不阻塞无X核心任务",
+      "current_actual": "已证实：显式既有会话401与CLI隐式凭据回退风险已记录，独立helper/适配工作存在。剩余：X尚未集成和真实验证，不在已启用名单；条件启用，不阻塞无X核心任务。"
+    },
+    {
+      "id": "V01",
+      "status": "partial",
+      "previous_actual": "subtitle not_requested、metadata/description深度明确；剩余：实际字幕获取未验，空列表不证明无字幕",
+      "current_actual": "已证实：视频标题/简介与字幕not_requested边界已区分。剩余：真实可用字幕与时间戳未验证；字幕是条件增强，不删除B站/YouTube专用搜索必选门槛。"
+    },
+    {
+      "id": "O01",
+      "status": "not_implemented",
+      "previous_actual": "未见第二专利源或GitHub专用执行分支；剩余：条件来源未启用；候选审计不能算实现",
+      "current_actual": "已证实：第二专利源和GitHub专用工具被明确列为条件启用。剩余：没有完整实现/真实支持验收，不计核心首发缺失；第一专利源仍必须。"
+    },
+    {
+      "id": "O02",
+      "status": "not_implemented",
+      "previous_actual": "未见V2EX/RSS/小红书/SearXNG执行分支；剩余：可选后补，不扩大核心发布门槛",
+      "current_actual": "已证实：V2EX/RSS/小红书/SearXNG属于明确可后补范围。剩余：未实现/未验收，不宣称支持；不扩大核心首发门槛。"
+    },
+    {
+      "id": "O03",
+      "status": "partial",
+      "previous_actual": "上游学术入口保留但本worker固定saved retriever；剩余：Semantic Scholar/PMC/OpenAlex专用接入/保留入口运行未验，不声称新增支持",
+      "current_actual": "已证实：原学术可配置入口保留；SS/PMC按主题、OpenAlex可选边界明确。剩余：这些适配器未完整实测，不能与必须arxiv一起笼统标支持。"
+    },
+    {
+      "id": "B01",
+      "status": "blocked",
+      "previous_actual": "三组双轨协议、T5材料、证据评分和人工计账已就绪；剩余：真实模型key/配置预算未冻结，T2未冻结，0对照；无消费",
+      "current_actual": "已证实：三组对照协议与合成评测材料已准备。剩余：真实对照0组/0轮；原版GPTR、无插件Codex、增强插件实际运行和模型/推理/预算/窗口/评分记录未完成，计划不计结果。"
+    },
+    {
+      "id": "C05",
+      "status": "partial",
+      "previous_actual": "RETRIEVER=codex_saved并校验实际类，阻止默认回退的实现存在；剩余：全部环境/嵌套入口回归覆盖待，不称无防护",
+      "current_actual": "已证实：未知/空retriever与saved-pool路线有离线防隐式调用检查。剩余：最终全部入口仍需确认无未授权Tavily/付费回退，不据局部测试宣称全局通过。"
+    },
+    {
+      "id": "C06",
+      "status": "partial",
+      "previous_actual": "显式CONTEXT_FILTER=keyword且实例配置校验，子进程环境裁剪；剩余：最终集成与大输入/后续报告全部路径验证待，不能写未实现",
+      "current_actual": "已证实：过滤后证据载荷与原GPTR有限Summary/Detailed/Deep链走统一分派有离线证据。剩余：真实报告质量及全部上下文/embedding隐式调用边界仍待最终覆盖。"
+    },
+    {
+      "id": "C07",
+      "status": "partial",
+      "previous_actual": "dispatch前持久预留与共享ModelDispatcher已实现；testing027稳定17/17关闭Tavily本地并发重复预留问题，032真实GPTR子进程/mock模型请求预算局部通过。真实模型及全部受控出口覆盖仍待验，不扩展为真实账户/供应商额度通过。",
+      "current_actual": "已证实：预留后派发、并发/超时/重启预算和worker限额有独立离线证据。剩余：每个实际来源后端和完整宿主任务都受相同硬门槛尚未全量验证。"
+    },
+    {
+      "id": "C08",
+      "status": "partial",
+      "previous_actual": "install_network_guard、批准provider、禁图片/MCP自动选择等受控出口存在；剩余：全部隐式出口/真实模型全过程未验；worker025只离线，不再称未实现",
+      "current_actual": "已证实：独立新venv与Git副本能离线安装并直接stdio初始化，已明确外部helper前置。剩余：完整launcher存在实例绑定P1；最终无隐藏环境/服务依赖与全部native能力未证实。"
+    }
+  ],
+  "historical_records": "Original reports and issue register retained; previous actual values preserved in this JSON",
+  "live_benchmark_runs": 0
+}

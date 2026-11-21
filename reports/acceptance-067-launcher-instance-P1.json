@@ -1,0 +1,45 @@
+{
+  "issue": {
+    "severity": "P1",
+    "status": "open_instance_binding_validation_gap",
+    "report": "reports/acceptance-067-launcher-instance-P1.html",
+    "evidence": "reports/installation-launcher-001-evidence.json",
+    "original_sha256": "f5fe6c0c385c955f201428da48a5a910904fe3f4573a8e1c73b184cff4d720d9",
+    "source_hashes": {
+      "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service/app.py": "c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2",
+      "research_service/mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+      "scripts/install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+      "README.md": "c106ce749318ef2a6300213deb01063aa2b181b819c94e644322282ba649311f"
+    },
+    "actual": "Actual healthy/ensure_service accepts synthetic same-code different-checkout or different-RESEARCH_DB health; only code/upstream checked",
+    "severity_basis": "Silent reuse can route subsequent authorized task operations to an unintended local data/config instance, violating selected checkout/state binding; release-blocking functional isolation gap under switching conditions",
+    "not_demonstrated": [
+      "Actual cross-database read/write",
+      "Data leakage",
+      "Authentication bypass",
+      "Real service misrouting"
+    ],
+    "mitigation": "Manual stop/restart prerequisite avoids trigger but does not validate selected instance automatically",
+    "closure_requires": [
+      "Shared canonical checkout/effective DB identity; relative RESEARCH_DB resolved consistently with service cwd",
+      "Health and launcher compare non-secret instance identity plus code/upstream; missing or mismatched identity refuses reuse",
+      "Same instance reuse allowed; different checkout/DB, absent identity and changed code refused without killing/spawning takeover",
+      "Independent fixed-version regression of normalization, alternate cwd, explicit DB override and identity privacy",
+      "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
+    ]
+  },
+  "compact_UI_followup": {
+    "evidence": "reports/leader-compact-ui-054.json",
+    "evidence_commit": "e5a6695",
+    "ui_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+    "scope": "Leader actual CUA display-only working-tree observation; acceptance HTML/JSON review only this iteration",
+    "status": "pending_frozen_UI_independent_tests",
+    "limits": [
+      "Observed a working-tree UI before coding freeze; match final freeze hash before reuse",
+      "No browser network interception in this check; zero POST proof belongs to independent tests",
+      "No task, draft, model, source, history or mobile workflow exercised",
+      "No user visual approval inferred from this screenshot"
+    ]
+  }
+}

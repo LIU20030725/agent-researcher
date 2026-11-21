@@ -1,0 +1,26 @@
+{
+  "report": "reports/acceptance-065-query-recovery-fixes.html",
+  "fix_snapshot": "f53a188",
+  "query_fix": "d6c8f16",
+  "test_commit": "9291bfb",
+  "native_evidence_commit": "9e847eb",
+  "independent_checks": 21,
+  "snapshot_hash_files_verified": 29,
+  "native_scope": "Paired create/start/get events, full HTTP equality, validated4-word query, clear_original_request, expected quota_exhausted at budget0; runtime health equals coding024 recorded handoff",
+  "host_usage": {
+    "input_tokens": 211590,
+    "cached_input_tokens": 183040,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 962,
+    "reasoning_output_tokens": 6
+  },
+  "limits": [
+    "Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766",
+    "Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize",
+    "Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim",
+    "DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption",
+    "Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior",
+    "Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks"
+  ],
+  "acceptance_actions": "Evidence and implementation-test review only; no rerun, calls or secret access"
+}

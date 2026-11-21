@@ -1,0 +1,47 @@
+{
+  "report": "reports/acceptance-061-native-clarification.html",
+  "evidence": "reports/leader-codex-clarification-051.json",
+  "evidence_sha256": "8129929064a79fa455012a74e50b41ac3a81388b4dcf5897f2f8ebbfe58be5c2",
+  "checks_recomputed": {
+    "native_exit_zero": true,
+    "exactly_one_create_one_read": true,
+    "tool_errors_absent": true,
+    "native_results_equal": true,
+    "http_matches_native": true,
+    "unresolved_questions": true,
+    "hard_condition_preserved": true,
+    "exclusion_preserved": true,
+    "zero_budget_no_model": true,
+    "not_started": true
+  },
+  "event_pairs": [
+    {
+      "id": "item_2",
+      "tool": "create_clarification_draft",
+      "status": "completed"
+    },
+    {
+      "id": "item_3",
+      "tool": "get_clarification_draft",
+      "status": "completed"
+    }
+  ],
+  "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+  "usage_host": {
+    "input_tokens": 128215,
+    "cached_input_tokens": 103040,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 680,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 40.14,
+  "source_server_model_scope": "No research launch; source budget0, no selected sources, report generationfalse; server/source0 reported by leader, no independent network trace in this evidence",
+  "limits": [
+    "Native CLI constrained synthetic task only, not current desktop dynamic discovery",
+    "Two questions derived by actual host under explicit instruction, not scripted question text; no broad semantic-quality claim",
+    "No answers, update, confirmation/start, GPTR research or benchmark",
+    "Filtered native events retained; suppressed diagnostics not recovered; no claim of full unfiltered process audit",
+    "051 JSON has no explicit build hash or application commit; do not inherit050 attestation as new proof"
+  ],
+  "acceptance_actions": "Read and parse saved events/HTTP snapshot only; no host rerun or HTTP request"
+}

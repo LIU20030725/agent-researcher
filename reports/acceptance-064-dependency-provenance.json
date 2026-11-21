@@ -1,0 +1,31 @@
+{
+  "report": "reports/acceptance-064-dependency-provenance.html",
+  "evidence": "reports/dependency-provenance-001-evidence.json",
+  "evidence_sha256": "7d64c2e6ad69aab7e2b8796d2edb59c429b0c856e70f0bed5c34741026108d73",
+  "counts": {
+    "components": 20,
+    "distributions": 205,
+    "source_hashes": 118
+  },
+  "independent_checks": [
+    "Fixed upstream LICENSE Apache text versus pyproject MIT",
+    "Installed GPTR metadata SHA256 matches evidence and declares MIT",
+    "requirements.lock.txt",
+    "requirements.gptr.lock.txt",
+    "upstream.lock.json"
+  ],
+  "scope": "Inventory and provenance evidence, not install/run acceptance or legal determination",
+  "mixed_snapshot": [
+    "H:\\codex\\skill插件安装\\research-codex\\research_service\\app.py",
+    "H:\\codex\\skill插件安装\\research-codex\\research_service\\clarification.py",
+    "H:\\codex\\skill插件安装\\research-codex\\research_service\\service.py"
+  ],
+  "remaining": [
+    "project build-system setuptools>=68 非exact构建约束；runtime lock中的setuptools==84.2.1不自动约束隔离build环境",
+    "upstream build-system poetry-core 无版本约束，未纳入当前runtime lock",
+    "两个requirements lock是版本pin，未含分发artifact hashes",
+    "外部Bili/X helpers只检查核心包版本，传递依赖/独立环境无项目统一lock",
+    "项目自研codex-research-service元数据未声明license；不得把其许可自动等同上游"
+  ],
+  "status": "C04_partial_provenance_strengthened"
+}

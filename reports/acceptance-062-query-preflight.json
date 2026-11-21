@@ -1,0 +1,44 @@
+{
+  "issue": {
+    "severity": "P2",
+    "status": "open_pending_fix_and_independent_regression",
+    "report": "reports/acceptance-062-query-preflight-P2.html",
+    "evidence": "reports/leader-codex-clarification-052.json",
+    "evidence_commit": "e519a92",
+    "original_evidence_sha256": "91f04333622dda57629a80a2d1acd545e869bb91461c62c886f9128c7a909eff",
+    "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+    "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+    "query": "metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment",
+    "word_count": 16,
+    "expected_limit": 12,
+    "actual": "V2 ready then queued launch; final partial with arxiv source failed pure validation, not expected zero-budget quota_exhausted",
+    "closure_requires": [
+      "Reuse source pure query validation before ready/launch; invalid query gives actionable blocker/error without consuming draft or dispatching task",
+      "Preserve raw request, hard conditions, outline and explicit query; no silent truncation",
+      "MCP/host instructions explain source query limits; test boundary12/13/empty and all start paths, stale versions and correction flow",
+      "Independent frozen-source test: invalid query no launch; corrected valid query with budget0 produces expected budget stop, never external request"
+    ],
+    "limits": "Observed local validation failure before any source request, not overspend or real search quality evidence; host_attested uses explicitly synthetic answers, not identity proof"
+  },
+  "recomputed_transport_checks": {
+    "native_exit_zero": true,
+    "ordered_four_tools": true,
+    "tool_errors_absent": true,
+    "http_equals_native_task": true,
+    "fixed_task_id": true,
+    "confirmed_card_matches_task": true,
+    "conditions_retained": true,
+    "answers_resolved": true,
+    "zero_source_calls": true,
+    "no_server_model": true
+  },
+  "usage_host": {
+    "input_tokens": 213783,
+    "cached_input_tokens": 177408,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1227,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 62.94,
+  "scope": "Saved native event parsing only; no new calls; filtered diagnostics remain suppressed"
+}

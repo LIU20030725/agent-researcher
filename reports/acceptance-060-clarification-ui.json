@@ -1,0 +1,35 @@
+{
+  "report": "reports/acceptance-060-clarification-ui.html",
+  "evidence_commit": "95b6014",
+  "reported_application_commit": "43095f1",
+  "runtime": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+    "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "checks_recomputed": {
+    "same_build": true,
+    "ambiguous_answer_stays_blocked": true,
+    "explicit_resolved_ready": true,
+    "initial_version_preserved": true,
+    "one_fixed_task": true,
+    "correct_card_version": true,
+    "conditions_preserved": true,
+    "zero_source_calls": true,
+    "no_model_run": true,
+    "no_documents": true,
+    "ui_history_read_only": true
+  },
+  "scope": "leader actual original UI interactions and stored API snapshots independently reviewed, screenshots/AX viewed; acceptance no clicks or HTTP requests",
+  "task_id": "b976dc623c0f48128a02e0c227ace904",
+  "limits": [
+    "Synthetic API-authored question; no AI-generated question or semantic quality proof",
+    "One observed task delta does not prove concurrent/double-click idempotency",
+    "No real source or server model run; static metadata report is not research output",
+    "051 not reviewed; independent046 not yet reviewed; recovery P2s not closed by this UI evidence",
+    "8766 same-origin403 retained; guard not relaxed; actual final task was written by leader to8765 primary service"
+  ]
+}

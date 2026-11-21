@@ -1,0 +1,17 @@
+{
+  "report": "reports/acceptance-066-installation-package.html",
+  "evidence": "reports/installation-package-001-evidence.json",
+  "evidence_commit": "8a11421",
+  "project_commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+  "upstream_pin": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "scope": "Fresh same-machine independent Git clones/new venv;201 dependency check; actual installer check-only and created/unchanged five-file output; real direct MCP stdio initialize/list13",
+  "independent_review": "Evidence matches commit; command exit codes and outcomes checked; all five current generated file hashes recomputed; both clone HEADs read independently; no installer or service rerun",
+  "remaining": [
+    "Generated launcher ensure_service and actual listener startup not exercised",
+    "No current desktop dynamic discovery or global registration",
+    "Base Python/local cache and editable source directories remain prerequisites; not another clean machine or standalone package",
+    "External Bili/X helpers/native functionality and all sources not covered",
+    "Final release upgrade/uninstall/data preservation and publishable dependency/provenance instructions still require scoped evidence"
+  ],
+  "overall": "F15_partial"
+}
