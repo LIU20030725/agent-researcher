@@ -1,4 +1,5 @@
 import asyncio
+import copy
 import sqlite3
 import json
 import os
@@ -387,7 +388,18 @@ class ResearchService:
         task = self.store.get(task_id)
         if task_id in self.workers:
             raise ValueError('Cancel or wait for the active task before revising.')
-        task['revisions'].append(dict(revision_id=task['revision_id'], brief=task['brief'].copy(), report=task['report'], assessments=task.get('assessments', []), model_run=task.get('model_run'), assessment_run=task.get('assessment_run'), retrieval_coverage=task.get('retrieval_coverage')))
+        for prior in task['revisions']:
+            if not isinstance(prior.get('documents'), list) or not isinstance(prior.get('evidence'), list):
+                prior['citation_snapshot_status'] = 'unknown'
+        # Freeze the citation universe before any refresh or materialization.
+        # A report's references resolve against this revision, never newer text.
+        snapshot = copy.deepcopy({key: task.get(key) for key in (
+            'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence',
+            'assessments', 'model_run', 'assessment_run', 'retrieval_coverage',
+            'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs')})
+        snapshot['citation_snapshot_status'] = 'available' if isinstance(snapshot['documents'], list) and isinstance(snapshot['evidence'], list) else 'unknown'
+        snapshot['citation_scope'] = {'task_id': task_id, 'revision_id': task['revision_id']}
+        task['revisions'].append(snapshot)
         task.pop('assessment_run', None)
         task.pop('model_run', None)
         task.pop('model_resume_max_calls', None)

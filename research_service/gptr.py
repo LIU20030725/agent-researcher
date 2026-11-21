@@ -10,6 +10,7 @@ import sys
 from urllib.parse import urlsplit
 from .bilibili import SourceError
 from .domains import matches_domains
+from .source_associations import build_associations, POLICY as ASSOCIATION_POLICY
 
 LEDGERS = Path(__file__).resolve().parents[1] / 'state/model-ledgers'
 MAX_CHECKPOINT_BYTES = 2_000_000
@@ -185,8 +186,20 @@ def safe_source_payload(task):
             doc['url'] = source['url'] if re.fullmatch(r'local://[a-f0-9]{64}', str(source.get('url', ''))) else 'local://' + hashlib.sha256(str(source['document_id']).encode()).hexdigest()
         documents.append(doc)
     allowed_ids = {d['document_id'] for d in documents}
+    associations = build_associations(task['documents'])
+    model_groups = []
+    for group in associations['groups']:
+        members = [m for m in group['members'] if m['document_id'] in allowed_ids]
+        if members:
+            model_groups.append({**group, 'members': members, 'omitted_member_count': len(group['members']) - len(members)})
+    for doc in documents:
+        doc['source_group_ids'] = [g['group_id'] for g in model_groups if any(m['document_id'] == doc['document_id'] for m in g['members'])]
+        doc['source_independence'] = 'unverified'
+        if doc.get('platform') == 'patents':
+            doc['patent_family_status'] = associations['patent_family_status'].get(doc['document_id'], 'unknown')
     evidence = [{k: e[k] for k in ('evidence_id', 'document_id', 'quote', 'read_depth') if k in e}
                 | {'locator': {k: v for k, v in e.get('locator', {}).items()
                                if k in ('field', 'start', 'end', 'page', 'line_start', 'line_end', 'claim_index')}}
                 for e in task.get('evidence', []) if e.get('document_id') in allowed_ids]
-    return dict(brief=brief, documents=documents, evidence=evidence)
+    return dict(brief=brief, documents=documents, evidence=evidence,
+                source_associations={'groups': model_groups, 'independence': 'unverified', 'policy': ASSOCIATION_POLICY})

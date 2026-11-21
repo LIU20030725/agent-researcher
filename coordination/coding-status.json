@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T01:06:30.967464+08:00",
-  "phase": "U02 minimum restoration deployed; application frozen for independent030/domain/UI acceptance",
+  "updated_at": "2026-11-22T01:26:31.051412+08:00",
+  "phase": "F09 and F08/F10 frozen for independent verification; revision UI next separate batch",
   "latest_commit": "c6a618d",
-  "latest_report": "reports/coding-014.html",
+  "latest_report": "reports/coding-015.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "fa42b31ce70087d19bed35d2c6a607687bc7d77e3543717d1f906e78b530bf4a",
-      "ui_build_hash": "199c7970c3955a7b65c3cbf979a8048c6ab406da0a4415df2dd6201475f34eae",
+      "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
+      "ui_build_hash": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -33,13 +33,12 @@
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
     "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
-    "served_schema_u02": "report_type2/tone15/query_domains max10",
     "served_js_hash_matches": true
   },
   "current": {
-    "implementation": "Raw, assessment, report/source/assessment resume, checkpoints, coverage and Tavily integrated; no application files remain delegated",
+    "implementation": "Integrated application plus F09 groups and full pre-revision citation snapshots; no delegated application files",
     "application_frozen": true,
-    "ui": "Pinned original static GPT Researcher UI at http://127.0.0.1:8765/; upstream unchanged; original status/history leader CUA023 passed within reported build scope",
+    "ui": "Pinned original UI; current F09 group/status additions await independent browser acceptance; historical version selector next separate batch",
     "mcp_tools": [
       "create_research",
       "get_research",
@@ -72,10 +71,10 @@
       "GET /health"
     ],
     "source_evidence": {
-      "bilibili": "Raw adapter live WBI search and detail leader017/018; raw service budget offline022; full service/UI live gate remains separate",
+      "bilibili": "Leader live Raw and multi-source task beb9868ffb9f49c6aa417b7810a040c7: Bili+arxiv4 calls2docs nomodel; historical build evidence, not current F09 live acceptance",
       "arxiv": "real abstract/date samples; full paper not claimed",
       "web": "controlled fixed-host probe HTTP202 challenged; no search results; no further probe authorized by this doc task",
-      "tavily": "implemented/audited offline; repeated-last-credit fix coding010; independent retest pending",
+      "tavily": "Reservation fix integrated with prior independent/acceptance reports; no current live check",
       "youtube_patents": "free-only adapters offline; real free-account verification pending",
       "local": "explicit selected files/roots with text/PDF text-layer offline checks; no OCR",
       "x": "not usable/accepted with current authorization"
@@ -84,20 +83,22 @@
     "independent_checks": {
       "testing026": "7 passed, source stable, actual ASGI/service/SQLite plus two fake-model workers; coverage persistence fixture does not prove model semantic use",
       "worker025": "scoped offline worker pass, not real model benchmark",
-      "release_verdict": "not_ready"
+      "release_verdict": "not_ready",
+      "u02": "Leader reported03217/17 +0335/5 and UI028 field save/restore on U02 build",
+      "f09": "pending; own offline checks and20 imported regressions passed"
     },
     "model_setup": "README hidden-input instructions and non-secret example only. User gateway /v1 and exact model unverified; explicit env reference only; no credentials searched/read, no model/API request in documentation task.",
     "blockers": [
       "explicit model API prefix, model ID, credential source and budget plus real compatibility/quality benchmark",
       "Tavily/YouTube/patent authorized free-account live checks and X valid authorization",
-      "independent final snapshot acceptance including Tavily reservation fix",
       "current-chat MCP dynamic discovery and host end-to-end verification",
-      "source-specific fulltext/subtitle depth and complete comparative benchmark"
+      "source-specific fulltext/subtitle depth and complete comparative benchmark",
+      "F09 independent/browser verification; revision selector; Detailed/Deep"
     ],
     "next": [
-      "Independent030/domain regressions and original-control browser acceptance against stable snapshot",
-      "Fix only concrete independent findings; keep Detailed/Deep full-scope pending",
-      "Continue remaining real model/free-account/host gates after explicit configuration"
+      "Independent F09 and same-ID old-citation verification against coding015 hashes",
+      "After batch handoff implement read-only revision selector separately",
+      "Detailed/Deep and real model/free-account/host gates remain incomplete"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -131,8 +132,7 @@
     },
     "u02": {
       "report": "reports/coding-014.html",
-      "status": "implemented, actual-worker offline prompts captured, independent030 pending",
-      "freeze_scope": "all research_service/*.py and research_service/static/*; no further edits until independent feedback",
+      "status": "Leader reported03217/17 +0335/5 and UI028 passed on U02 build",
       "fields": {
         "report_type": [
           "research_report",
@@ -151,35 +151,47 @@
         "MCP028 five and Raw022 seven pass with external-network denial",
         "actual served OpenAPI and JS match current snapshot"
       ],
-      "source_hashes": {
-        "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
-        "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
-        "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
-        "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
-        "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
-        "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
-        "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
-        "research_service/evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
-        "research_service/gptr.py": "3b3d25f5df5e5b0c09b3b4c9ed11bb7c0aab8b9e494069d238d644860d9b6e58",
-        "research_service/gptr_worker.py": "3cde9b1920ce2050f020672a81142a6d9e1aa0bd4d8779cf45c9c3f821c39778",
-        "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
-        "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
-        "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
-        "research_service/models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
-        "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
-        "research_service/service.py": "0db0836324fc66f44b0ff9a7cfda9f086569d9f75577dced9668ec6244872dc7",
-        "research_service/storage.py": "005a6ae1803e5fd8561ce057cdc7014761c6f1d73736c3b8753c7638926146d3",
-        "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
-        "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
-        "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0"
-      },
       "remaining": [
         "independent030 and actual browser control verification",
         "real model quality benchmark",
         "Detailed/Deep recursive flow and budget review",
         "Azure/arbitrary external MCP remain unsupported"
       ],
-      "implementation_commit": "c6a618d"
+      "implementation_commit": "c6a618d",
+      "checks_scope": "Historical U02 only; current checks in coding015"
+    },
+    "f09": {
+      "report": "reports/coding-015.html",
+      "evidence": "reports/coding-015-evidence.json",
+      "status": "own offline pass; independent pending",
+      "freeze_scope": "research_service/*.py and static/*",
+      "source_hashes": {
+        "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+        "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+        "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+        "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+        "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+        "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+        "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+        "research_service/gptr.py": "255acb5d530f52c735858d41633b45443f25f150a8782c6831c40bb7d2039270",
+        "research_service/gptr_worker.py": "acd9fc1ca9f901bfc572d7aef5150a3f3d2fa83fcafc459b49a896c1f50c3c73",
+        "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+        "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+        "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+        "research_service/models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+        "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+        "research_service/service.py": "e8e65058b2c0230cfa68b98517ebcbf3e445da2dde8a222ead25655d3cc139b8",
+        "research_service/source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+        "research_service/storage.py": "0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250",
+        "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+        "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+        "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+        "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+        "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+        "research_service/static/research.js": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f"
+      },
+      "real_model_calls": 0,
+      "real_source_calls": 0
     }
   },
   "history_snapshots": [

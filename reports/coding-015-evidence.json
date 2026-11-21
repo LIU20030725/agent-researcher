@@ -1,0 +1,178 @@
+{
+  "scope": "F09 plus F08/F10 complete citation snapshots",
+  "own_checks": {
+    "passed": [
+      "conservative URL distinctions",
+      "exact long read text only; stable IDs; no transitive grouping",
+      "explicit observed provider family only",
+      "actual revise + SQLite + same-ID new text preserves ungrouped V1 references; legacy unknown",
+      "incremental group archive, all docs/cites retained, payload raw exclusion/domain filter"
+    ],
+    "external_calls": 0
+  },
+  "actual_worker": [
+    {
+      "report_type": "research_report",
+      "dispatches": 3,
+      "tone_in_system": true,
+      "both_sources_in_actual_writer_request": true,
+      "bibliography_template": false,
+      "coverage": {
+        "runs": [
+          {
+            "query": "fixture research\nMandatory conditions: [\"fixture condition\"]\nExclusions: []\nRequirement card: {\"purpose\": null, \"preferences\": null, \"region\": null, \"language\": null, \"date_from\": null, \"date_to\": null, \"outline\": null}",
+            "selected_ids": [
+              "one",
+              "two"
+            ],
+            "omitted_ids": [],
+            "strategy": "query_terms_then_platform_coverage",
+            "candidate_limit": 2,
+            "ranking_excerpt_chars": 64000,
+            "full_text_verified": false
+          },
+          {
+            "query": "fixture research",
+            "selected_ids": [
+              "one",
+              "two"
+            ],
+            "omitted_ids": [],
+            "strategy": "query_terms_then_platform_coverage",
+            "candidate_limit": 2,
+            "ranking_excerpt_chars": 64000,
+            "full_text_verified": false
+          },
+          {
+            "query": "fixture research\nMandatory conditions: [\"fixture condition\"]\nExclusions: []\nRequirement card: {\"purpose\": null, \"preferences\": null, \"region\": null, \"language\": null, \"date_from\": null, \"date_to\": null, \"outline\": null}",
+            "selected_ids": [
+              "one",
+              "two"
+            ],
+            "omitted_ids": [],
+            "strategy": "query_terms_then_platform_coverage",
+            "candidate_limit": 2,
+            "ranking_excerpt_chars": 64000,
+            "full_text_verified": false
+          }
+        ],
+        "full_text_verified": false,
+        "global_candidate_limit": 2,
+        "per_source_collection_limit": 1
+      }
+    },
+    {
+      "report_type": "resource_report",
+      "dispatches": 3,
+      "tone_in_system": true,
+      "both_sources_in_actual_writer_request": true,
+      "bibliography_template": true,
+      "coverage": {
+        "runs": [
+          {
+            "query": "fixture research\nMandatory conditions: [\"fixture condition\"]\nExclusions: []\nRequirement card: {\"purpose\": null, \"preferences\": null, \"region\": null, \"language\": null, \"date_from\": null, \"date_to\": null, \"outline\": null}",
+            "selected_ids": [
+              "one",
+              "two"
+            ],
+            "omitted_ids": [],
+            "strategy": "query_terms_then_platform_coverage",
+            "candidate_limit": 2,
+            "ranking_excerpt_chars": 64000,
+            "full_text_verified": false
+          },
+          {
+            "query": "fixture research",
+            "selected_ids": [
+              "one",
+              "two"
+            ],
+            "omitted_ids": [],
+            "strategy": "query_terms_then_platform_coverage",
+            "candidate_limit": 2,
+            "ranking_excerpt_chars": 64000,
+            "full_text_verified": false
+          },
+          {
+            "query": "fixture research\nMandatory conditions: [\"fixture condition\"]\nExclusions: []\nRequirement card: {\"purpose\": null, \"preferences\": null, \"region\": null, \"language\": null, \"date_from\": null, \"date_to\": null, \"outline\": null}",
+            "selected_ids": [
+              "one",
+              "two"
+            ],
+            "omitted_ids": [],
+            "strategy": "query_terms_then_platform_coverage",
+            "candidate_limit": 2,
+            "ranking_excerpt_chars": 64000,
+            "full_text_verified": false
+          }
+        ],
+        "full_text_verified": false,
+        "global_candidate_limit": 2,
+        "per_source_collection_limit": 1
+      }
+    }
+  ],
+  "regressions": {
+    "assessment017": 15,
+    "mcp028": 5,
+    "failures": 0,
+    "external_network_attempts": 0
+  },
+  "snapshot": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
+      "ui_build_hash": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+    "status": "partial",
+    "calls_reserved": 0,
+    "global_cache_matches_package": true,
+    "cached_stdio_tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status"
+    ],
+    "host_dynamic_discovery": "not asserted",
+    "disk_matches_running_build": true,
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "served_js_hash_matches": true
+  },
+  "source_hashes": {
+    "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+    "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+    "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+    "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+    "research_service/gptr.py": "255acb5d530f52c735858d41633b45443f25f150a8782c6831c40bb7d2039270",
+    "research_service/gptr_worker.py": "acd9fc1ca9f901bfc572d7aef5150a3f3d2fa83fcafc459b49a896c1f50c3c73",
+    "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+    "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+    "research_service/models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+    "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service/service.py": "e8e65058b2c0230cfa68b98517ebcbf3e445da2dde8a222ead25655d3cc139b8",
+    "research_service/source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+    "research_service/storage.py": "0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250",
+    "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+    "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+    "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+    "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "research_service/static/research.js": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f"
+  },
+  "release_verdict": "not_ready",
+  "independent_f09": "pending"
+}

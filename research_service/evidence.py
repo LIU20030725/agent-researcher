@@ -2,6 +2,7 @@
 import hashlib
 import json
 from datetime import datetime, timezone
+from .source_associations import archive_associations, apply_associations
 
 
 def date_disposition(doc, brief):
@@ -22,6 +23,7 @@ def date_disposition(doc, brief):
 
 
 def materialize(task):
+    archive_associations(task)
     # Preserve original order while replacing a repeated ID with the newest read.
     task['documents'] = list({d['document_id']: d for d in task['documents']}.values())
     evidence, assessments = [], []
@@ -62,4 +64,5 @@ def materialize(task):
                                 literal_exclusions=excluded, revision_id=task['revision_id'],
                                 conditions=[dict(condition=c, status='unknown', evidence_ids=[], reason='Not semantically verified from the available reading depth.') for c in task['brief']['hard_conditions']]))
     task['evidence'], task['assessments'] = evidence, assessments
+    apply_associations(task)
     return task
