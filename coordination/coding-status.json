@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T01:26:31.051412+08:00",
   "phase": "F09 and F08/F10 frozen for independent verification; revision UI next separate batch",
-  "latest_commit": "c6a618d",
+  "latest_commit": "082dfbb",
   "latest_report": "reports/coding-015.html",
   "latest_snapshot": {
     "health": {
