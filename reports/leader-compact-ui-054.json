@@ -30,5 +30,11 @@
     "No user visual approval inferred from this screenshot"
   ],
   "screenshot": "leader-compact-ui-054.jpg",
-  "ax": "leader-compact-ui-054-compact.txt"
+  "ax": "leader-compact-ui-054-compact.txt",
+  "post_observation_freeze_match": {
+    "commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
+    "ui_sha256": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+    "matches_coding_frozen_health": true,
+    "scope": "JS hash only; actual CUA used original main service before freeze; no claim about backend independent acceptance"
+  }
 }
