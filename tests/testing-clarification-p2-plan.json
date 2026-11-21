@@ -1,6 +1,6 @@
 {
-  "state": "prepared_not_executed",
-  "awaiting": "Explicit next frozen commit and handoff from coding/leader;43095f1 failures remain retained",
+  "state": "executed_21_checks_passed_at_f53a188",
+  "awaiting": "Execution complete; targeted two P2 fixes independently verified, broader host/planner and arbitrary database-corruption limits retained",
   "scope": "Independent real parser, actual ASGI handlers and actual lifespan with isolated SQLite and subprocess restarts; no source/model requests, no application edits, no8765/8766",
   "baseline": [
     "reports/testing-048-evidence.json",
@@ -74,5 +74,6 @@
     }
   ],
   "evidence": "New fixed commit and module hashes before/after; actual parser outputs; HTTP status/body; exact persisted rows/hashes and total_changes; subprocess PID/lifespan startup/exit/recovery events; quarantine records and diagnostics; worker/network deny logs; dedicated HTML/JSON per execution round",
-  "limits": "Preparation only. Root052 query is leader real-host evidence; next independent fixture does not replace host behavioral acceptance. Actual lifespan is mandatory for recovery verdict; injected DB I/O is explicitly simulated, not physical disk failure. Preserve old046–048 and root052 failures."
+  "limits": "Preparation only. Root052 query is leader real-host evidence; next independent fixture does not replace host behavioral acceptance. Actual lifespan is mandatory for recovery verdict; injected DB I/O is explicitly simulated, not physical disk failure. Preserve old046–048 and root052 failures.",
+  "execution_report": "reports/testing-049.html"
 }

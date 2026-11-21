@@ -1,0 +1,595 @@
+<!doctype html><meta charset="utf-8"><h1>049 两项P2冻结独立复测</h1><p>复现：先准备046旧快照，再运行.venv/Scripts/python.exe tests/testing_clarification_p2_049.py；自动从f53a188本地git归档新快照。真实parser边界、旧草稿GET/consume、实际lifespan子进程恢复与故障注入。逐项预期和实际结果如下，旧048与root052保留。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 49,
+  &quot;state&quot;: &quot;executed&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity root052_16_words&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity words12&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity words13&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity token40&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity token41&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity chinese12&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity chinese13&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity chinese_long&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity chinese13_spaced&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual parser and ASGI parity punctuation_only&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;only selected arxiv gate and exact effective-query fallback no raw truncation&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual43095f1 legacy ready GET diagnosis no database version hash changes&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;consume independently rechecks old ready confirmation zero task outbox mutation&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;dedicated query correction new version start old confirmations rejected exact original history retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;real subprocess lifespan eight corrupt shapes exact bytes diagnostics mixed legal recovery and API reads&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;second real subprocess startup no rematerialization no repeat diagnostics no replay&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;quarantined draft readable diagnosed no phantom task exact retries rejected unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual lifespan pending SELECT database I/O error propagates no quarantine lock released&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual lifespan quarantine UPDATE I/O error rolls back inserted diagnostic and state then lock reacquires&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual lifespan unexpected system decoder OSError propagates not quarantined and ownership released&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;no attempted external calls and fixed snapshot unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;snapshot&quot;: {
+    &quot;commit&quot;: &quot;f53a188&quot;,
+    &quot;query_commit&quot;: &quot;d6c8f16&quot;,
+    &quot;handoff&quot;: &quot;479ad05&quot;,
+    &quot;hashes&quot;: {
+      &quot;research_service/app.py&quot;: &quot;c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2&quot;,
+      &quot;research_service/arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+      &quot;research_service/assessment.py&quot;: &quot;599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97&quot;,
+      &quot;research_service/bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+      &quot;research_service/bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+      &quot;research_service/clarification.py&quot;: &quot;17bfe610a0b7d417976d2b01439244cde5e32b3deabfd2895f94db1cdf9d90d6&quot;,
+      &quot;research_service/deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+      &quot;research_service/detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+      &quot;research_service/domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+      &quot;research_service/evidence.py&quot;: &quot;c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca&quot;,
+      &quot;research_service/gptr.py&quot;: &quot;166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed&quot;,
+      &quot;research_service/gptr_worker.py&quot;: &quot;2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203&quot;,
+      &quot;research_service/launcher.py&quot;: &quot;95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa&quot;,
+      &quot;research_service/local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+      &quot;research_service/mcp_server.py&quot;: &quot;9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66&quot;,
+      &quot;research_service/models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+      &quot;research_service/ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+      &quot;research_service/patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+      &quot;research_service/service.py&quot;: &quot;bb109c0bf2d756f7dc1703e8ef04bc3bf51a39935524569e3e3400c6e8005110&quot;,
+      &quot;research_service/source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+      &quot;research_service/source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+      &quot;research_service/storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+      &quot;research_service/tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+      &quot;research_service/web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+      &quot;research_service/x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+      &quot;research_service/youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+      &quot;research_service/__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+      &quot;research_service/static/research.css&quot;: &quot;bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4&quot;,
+      &quot;research_service/static/research.js&quot;: &quot;083408504477f7c60507508f09a91d7749d4d168517c478369f1a76b0b1ab60a&quot;
+    },
+    &quot;normalized_worktree_mismatches&quot;: [],
+    &quot;unchanged&quot;: true
+  },
+  &quot;observations&quot;: {
+    &quot;parser_cases&quot;: [
+      {
+        &quot;case&quot;: &quot;root052_16_words&quot;,
+        &quot;input&quot;: &quot;metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Provide up to 12 concise arXiv query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      },
+      {
+        &quot;case&quot;: &quot;words12&quot;,
+        &quot;input&quot;: &quot;term0 term1 term2 term3 term4 term5 term6 term7 term8 term9 term10 term11&quot;,
+        &quot;accepted&quot;: true,
+        &quot;parser_output&quot;: &quot;all:\&quot;term0\&quot; AND all:\&quot;term1\&quot; AND all:\&quot;term2\&quot; AND all:\&quot;term3\&quot; AND all:\&quot;term4\&quot; AND all:\&quot;term5\&quot; AND all:\&quot;term6\&quot; AND all:\&quot;term7\&quot; AND all:\&quot;term8\&quot; AND all:\&quot;term9\&quot; AND all:\&quot;term10\&quot; AND all:\&quot;term11\&quot;&quot;,
+        &quot;draft_status&quot;: &quot;ready&quot;
+      },
+      {
+        &quot;case&quot;: &quot;words13&quot;,
+        &quot;input&quot;: &quot;term0 term1 term2 term3 term4 term5 term6 term7 term8 term9 term10 term11 term12&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Provide up to 12 concise arXiv query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      },
+      {
+        &quot;case&quot;: &quot;token40&quot;,
+        &quot;input&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;accepted&quot;: true,
+        &quot;parser_output&quot;: &quot;all:\&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\&quot;&quot;,
+        &quot;draft_status&quot;: &quot;ready&quot;
+      },
+      {
+        &quot;case&quot;: &quot;token41&quot;,
+        &quot;input&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Provide up to 12 concise arXiv query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      },
+      {
+        &quot;case&quot;: &quot;chinese12&quot;,
+        &quot;input&quot;: &quot;研研研研研研研研研研研研&quot;,
+        &quot;accepted&quot;: true,
+        &quot;parser_output&quot;: &quot;all:\&quot;研研研研研研研研研研研研\&quot;&quot;,
+        &quot;draft_status&quot;: &quot;ready&quot;
+      },
+      {
+        &quot;case&quot;: &quot;chinese13&quot;,
+        &quot;input&quot;: &quot;研研研研研研研研研研研研研&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Long Chinese research question needs concise scholarly query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      },
+      {
+        &quot;case&quot;: &quot;chinese_long&quot;,
+        &quot;input&quot;: &quot;金属表面缺陷检测只有少量正常图片需要本地部署并定位缺陷区域不能使用任何云端服务&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Long Chinese research question needs concise scholarly query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      },
+      {
+        &quot;case&quot;: &quot;chinese13_spaced&quot;,
+        &quot;input&quot;: &quot;检测 检测 检测 检测 检测 检测 检测 检测 检测 检测 检测 检测 检测&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Provide up to 12 concise arXiv query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      },
+      {
+        &quot;case&quot;: &quot;punctuation_only&quot;,
+        &quot;input&quot;: &quot;!?，。&quot;,
+        &quot;accepted&quot;: false,
+        &quot;parser_output&quot;: &quot;Provide up to 12 concise arXiv query terms in source_queries.arxiv.&quot;,
+        &quot;draft_status&quot;: &quot;needs_input&quot;
+      }
+    ],
+    &quot;legacy_read&quot;: {
+      &quot;before_sha256&quot;: &quot;0f18601dcc20f6fbdc8a43cb731094f9ba5fc7f1351fb9c84bd4edf2020e420a&quot;,
+      &quot;after_sha256&quot;: &quot;0f18601dcc20f6fbdc8a43cb731094f9ba5fc7f1351fb9c84bd4edf2020e420a&quot;,
+      &quot;version&quot;: 1,
+      &quot;brief_hash&quot;: &quot;62e558440c016f2ffa48c52eccc7a67d1bbec3f082e099f26d02124871c352df&quot;
+    },
+    &quot;corrected&quot;: {
+      &quot;version&quot;: 2,
+      &quot;task_id&quot;: &quot;32b7e453fcfa4ac5ba724456a003af7e&quot;,
+      &quot;original_question_preserved&quot;: true
+    },
+    &quot;quarantine&quot;: {
+      &quot;expected&quot;: [
+        {
+          &quot;kind&quot;: &quot;missing&quot;,
+          &quot;launch_id&quot;: &quot;77e7968dcb6541d1838dc88556f20d80&quot;,
+          &quot;task_id&quot;: &quot;3ff46015d0dd46cfac021ad6839bd189&quot;,
+          &quot;draft_id&quot;: &quot;660d9e1bfd1841a88555483a80a71f8d&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;2ff157e6a88ee1ec0f784268be44245c2a3928738a23ffcd7c7415fa5f165cca&quot;,
+            &quot;idempotency_key&quot;: &quot;bad0&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;missing_immutable_version&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;json&quot;,
+          &quot;launch_id&quot;: &quot;553c3e1b7afe42a3983aadd6d65a0b78&quot;,
+          &quot;task_id&quot;: &quot;e8e2477ca2974195821acf813ac47138&quot;,
+          &quot;draft_id&quot;: &quot;6f721e525f40408b836a400fe83d0c89&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;7745526f4f7042544570d10a88c5471bae5e7d7b112a1f55ba89f7e9afabc3b0&quot;,
+            &quot;idempotency_key&quot;: &quot;bad1&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;invalid_launch_json&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;valid&quot;,
+          &quot;launch_id&quot;: &quot;7f27975c1309460598d456dd8f457add&quot;,
+          &quot;task_id&quot;: &quot;9b7210ad3b384c07817bf882b8fc2d6e&quot;,
+          &quot;draft_id&quot;: &quot;1c440752435b4ce0ac09531c89821c28&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;1052d655dea3ff96a51cfa0e6f7e370cf116c76d51dab673540567739c4b38bc&quot;,
+            &quot;idempotency_key&quot;: &quot;valid1&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: null
+        },
+        {
+          &quot;kind&quot;: &quot;type&quot;,
+          &quot;launch_id&quot;: &quot;5b10b7a077b745329383569536dad6a9&quot;,
+          &quot;task_id&quot;: &quot;405e8cd20efe4e29b98f5fe96a4faece&quot;,
+          &quot;draft_id&quot;: &quot;0e4e3b66d0c04dad82f23acee2e5761b&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;ff3bf2279eb63d80558fc067949b8d42a16e04b0f9b598e02792f9830e67ccc5&quot;,
+            &quot;idempotency_key&quot;: &quot;bad2&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;invalid_launch_schema&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;mismatch&quot;,
+          &quot;launch_id&quot;: &quot;b409cca829174925b2d9d4132abcda29&quot;,
+          &quot;task_id&quot;: &quot;a24e8bf923e0409db3cea5d3cbf692d2&quot;,
+          &quot;draft_id&quot;: &quot;4e127f87dadb4acf961084c0b4e561da&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;a2316d4ed9a20aa7d9aa5b4e5389ecfcec85398ece40d7edd2ba929f006e9173&quot;,
+            &quot;idempotency_key&quot;: &quot;bad3&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;immutable_snapshot_mismatch&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;collision&quot;,
+          &quot;launch_id&quot;: &quot;46a0515939f54fb6a67834bfff752b70&quot;,
+          &quot;task_id&quot;: &quot;2b4eca2d22ea45ecbaee078159a332e6&quot;,
+          &quot;draft_id&quot;: &quot;690c9ecbb776466794d000efe4cb036b&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;b890a99699d9f17d2d760e21e73aa6ba53b14bcb97a5e08736aa307b1d625f57&quot;,
+            &quot;idempotency_key&quot;: &quot;bad4&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;fixed_task_id_collision&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;nullid&quot;,
+          &quot;launch_id&quot;: null,
+          &quot;task_id&quot;: &quot;0e194afe79b04497bc5ce2076ee3157b&quot;,
+          &quot;draft_id&quot;: &quot;367f5c5a9ff945e89681102698d211b0&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;22d1345e29ae3ba439f69ab9272e8d865cbb4c926e340cee888bfa9cd6dd8ec1&quot;,
+            &quot;idempotency_key&quot;: &quot;bad5&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;invalid_launch_id&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;valid&quot;,
+          &quot;launch_id&quot;: &quot;d691c5320dc2486f86a550d197cfe0f0&quot;,
+          &quot;task_id&quot;: &quot;1b84e6d32e8747c9abb68ae98669b9b9&quot;,
+          &quot;draft_id&quot;: &quot;cb8248acd9bd4eaa90b8f11e07ecf9d2&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;b5a26171e8196c98940799912a3472002b69af804ca34374c35eaf69cd3bd1c6&quot;,
+            &quot;idempotency_key&quot;: &quot;valid5&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: null
+        },
+        {
+          &quot;kind&quot;: &quot;blob&quot;,
+          &quot;launch_id&quot;: &quot;49a1349763c24f1ebc3ce0b9260544f4&quot;,
+          &quot;task_id&quot;: &quot;b3189cb2a7c54ab58cfd207d833577a9&quot;,
+          &quot;draft_id&quot;: &quot;9cd5483d738c48218bdf6971327f52f0&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;1e7838cbf449455a8319a1bf09a84790748e60c9a115b7a20a541fb55c1b3b9f&quot;,
+            &quot;idempotency_key&quot;: &quot;bad6&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;invalid_launch_json&quot;
+        },
+        {
+          &quot;kind&quot;: &quot;immutable_json&quot;,
+          &quot;launch_id&quot;: &quot;caf34d7518ba442a83014f535c1dafcd&quot;,
+          &quot;task_id&quot;: &quot;db2ca796bdf94ff09f749b7c4029c913&quot;,
+          &quot;draft_id&quot;: &quot;6b3411b7eedf41989529db403e0a7345&quot;,
+          &quot;start&quot;: {
+            &quot;expected_version&quot;: 1,
+            &quot;brief_hash&quot;: &quot;27807744b9dc16590b8b0ac0398e1c76c624ca30f55bd61250a674e8927e580e&quot;,
+            &quot;idempotency_key&quot;: &quot;bad7&quot;,
+            &quot;basis&quot;: &quot;explicit_current_card&quot;,
+            &quot;evidence&quot;: {
+              &quot;channel&quot;: &quot;host_attested&quot;,
+              &quot;reference&quot;: &quot;synthetic-test-user&quot;,
+              &quot;user_text&quot;: &quot;Explicit synthetic acceptance&quot;
+            }
+          },
+          &quot;code&quot;: &quot;invalid_immutable_json&quot;
+        }
+      ],
+      &quot;errors&quot;: [
+        {
+          &quot;launch_id&quot;: &quot;77e7968dcb6541d1838dc88556f20d80&quot;,
+          &quot;code&quot;: &quot;missing_immutable_version&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.091827+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 1
+        },
+        {
+          &quot;launch_id&quot;: &quot;553c3e1b7afe42a3983aadd6d65a0b78&quot;,
+          &quot;code&quot;: &quot;invalid_launch_json&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.107327+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 2
+        },
+        {
+          &quot;launch_id&quot;: &quot;5b10b7a077b745329383569536dad6a9&quot;,
+          &quot;code&quot;: &quot;invalid_launch_schema&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.114828+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 4
+        },
+        {
+          &quot;launch_id&quot;: &quot;b409cca829174925b2d9d4132abcda29&quot;,
+          &quot;code&quot;: &quot;immutable_snapshot_mismatch&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.117829+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 5
+        },
+        {
+          &quot;launch_id&quot;: &quot;46a0515939f54fb6a67834bfff752b70&quot;,
+          &quot;code&quot;: &quot;fixed_task_id_collision&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.122327+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 6
+        },
+        {
+          &quot;launch_id&quot;: null,
+          &quot;code&quot;: &quot;invalid_launch_id&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.125329+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 7
+        },
+        {
+          &quot;launch_id&quot;: &quot;49a1349763c24f1ebc3ce0b9260544f4&quot;,
+          &quot;code&quot;: &quot;invalid_launch_json&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.131828+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 9
+        },
+        {
+          &quot;launch_id&quot;: &quot;caf34d7518ba442a83014f535c1dafcd&quot;,
+          &quot;code&quot;: &quot;invalid_immutable_json&quot;,
+          &quot;recorded_at&quot;: &quot;2026-11-21T19:29:43.134837+00:00&quot;,
+          &quot;state&quot;: &quot;quarantined&quot;,
+          &quot;outbox_rowid&quot;: 10
+        }
+      ],
+      &quot;raw_before&quot;: {
+        &quot;77e7968dcb6541d1838dc88556f20d80&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;60c7231d755d5f938d3aa67d976133ffb6564155c387c4b444bf93c2f8deacf3&quot;
+        },
+        &quot;553c3e1b7afe42a3983aadd6d65a0b78&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;be302461cda285db3ed2d45fb767b23e08ca8808b35a638009937df22b332d73&quot;
+        },
+        &quot;7f27975c1309460598d456dd8f457add&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;1316214caf24b4f261706d5cf8b181aa9209de5abf7f02352dd55ba78e70569b&quot;
+        },
+        &quot;5b10b7a077b745329383569536dad6a9&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+        },
+        &quot;b409cca829174925b2d9d4132abcda29&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;3f06bfd9cb2f5ccd9dc24d99e25160486a1e85f03e2cfd0b86cd1c853dd4fdf2&quot;
+        },
+        &quot;46a0515939f54fb6a67834bfff752b70&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;bb5aef103f956c02fcb26c51e0af588ce46dcabab1e422c4e5976dd45d4e5193&quot;
+        },
+        &quot;null&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;7c6c9de4155f56f1f812cf04b361c5b1860ed3d0066c4902ebdde93cf83e14c0&quot;
+        },
+        &quot;d691c5320dc2486f86a550d197cfe0f0&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;96ad0f711218246977cbdc57c6102fe660ead3fe923f02aa38722fc495933ca5&quot;
+        },
+        &quot;49a1349763c24f1ebc3ce0b9260544f4&quot;: {
+          &quot;type&quot;: &quot;bytes&quot;,
+          &quot;sha256&quot;: &quot;e738be0128f9d141707e3561fcbf8c1d16848981d5e9953e96a67c2225f569b6&quot;
+        },
+        &quot;caf34d7518ba442a83014f535c1dafcd&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;3d5787f06d64ca2088f540f5912f547dce477fee7096216228e94120ba441c59&quot;
+        }
+      },
+      &quot;raw_after&quot;: {
+        &quot;77e7968dcb6541d1838dc88556f20d80&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;60c7231d755d5f938d3aa67d976133ffb6564155c387c4b444bf93c2f8deacf3&quot;
+        },
+        &quot;553c3e1b7afe42a3983aadd6d65a0b78&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;be302461cda285db3ed2d45fb767b23e08ca8808b35a638009937df22b332d73&quot;
+        },
+        &quot;7f27975c1309460598d456dd8f457add&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;1316214caf24b4f261706d5cf8b181aa9209de5abf7f02352dd55ba78e70569b&quot;
+        },
+        &quot;5b10b7a077b745329383569536dad6a9&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+        },
+        &quot;b409cca829174925b2d9d4132abcda29&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;3f06bfd9cb2f5ccd9dc24d99e25160486a1e85f03e2cfd0b86cd1c853dd4fdf2&quot;
+        },
+        &quot;46a0515939f54fb6a67834bfff752b70&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;bb5aef103f956c02fcb26c51e0af588ce46dcabab1e422c4e5976dd45d4e5193&quot;
+        },
+        &quot;null&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;7c6c9de4155f56f1f812cf04b361c5b1860ed3d0066c4902ebdde93cf83e14c0&quot;
+        },
+        &quot;d691c5320dc2486f86a550d197cfe0f0&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;96ad0f711218246977cbdc57c6102fe660ead3fe923f02aa38722fc495933ca5&quot;
+        },
+        &quot;49a1349763c24f1ebc3ce0b9260544f4&quot;: {
+          &quot;type&quot;: &quot;bytes&quot;,
+          &quot;sha256&quot;: &quot;e738be0128f9d141707e3561fcbf8c1d16848981d5e9953e96a67c2225f569b6&quot;
+        },
+        &quot;caf34d7518ba442a83014f535c1dafcd&quot;: {
+          &quot;type&quot;: &quot;str&quot;,
+          &quot;sha256&quot;: &quot;3d5787f06d64ca2088f540f5912f547dce477fee7096216228e94120ba441c59&quot;
+        }
+      },
+      &quot;immutable_versions_before_sha256&quot;: &quot;f7077ee6ebeb40f8898ecc8297b4298d8b5836044d096486b0adb3f15c5252d4&quot;,
+      &quot;immutable_versions_after_sha256&quot;: &quot;f7077ee6ebeb40f8898ecc8297b4298d8b5836044d096486b0adb3f15c5252d4&quot;,
+      &quot;original_draft_rows_unchanged&quot;: true
+    },
+    &quot;lifespan_processes&quot;: [
+      [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 40704,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 40704,
+          &quot;method&quot;: &quot;recover&quot;
+        }
+      ],
+      [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 37640,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 37640,
+          &quot;method&quot;: &quot;recover&quot;
+        }
+      ]
+    ],
+    &quot;select-io&quot;: {
+      &quot;injected_at&quot;: &quot;SELECT id FROM clarification_outbox WHERE state=&#x27;prepared&#x27;&quot;,
+      &quot;hits&quot;: 1,
+      &quot;propagated&quot;: true,
+      &quot;rollback_preserved&quot;: true,
+      &quot;reacquire_succeeded&quot;: true
+    },
+    &quot;update-io&quot;: {
+      &quot;injected_at&quot;: &quot;UPDATE clarification_outbox SET state=&#x27;quarantined&#x27;&quot;,
+      &quot;hits&quot;: 1,
+      &quot;propagated&quot;: true,
+      &quot;rollback_preserved&quot;: true,
+      &quot;reacquire_succeeded&quot;: true
+    }
+  },
+  &quot;network_attempts&quot;: [],
+  &quot;runtime_dir&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-049-run-d0167577&quot;,
+  &quot;scoped_verdict&quot;: &quot;Both targeted P2 defects pass independent retest at f53a188; old048/root052 failure records retained&quot;,
+  &quot;release_verdict&quot;: &quot;not_full_release_acceptance&quot;,
+  &quot;limits&quot;: [
+    &quot;Actual parser and original43095f1 legacy fixture; new frozen f53a188 ASGI TestClient including actual lifespan; no production DB or8765/8766&quot;,
+    &quot;Recovery uses two separate real child processes with actual lifespan and API reads; no fake replacement of recover/materialize&quot;,
+    &quot;Worker replaced by spy for authorized corrected start; no live source/model/planner capability claim&quot;,
+    &quot;DB I/O and decoder system failures deliberately injected at stated boundaries; not physical disk corruption&quot;,
+    &quot;Eight promised corrupt record classes verified, not arbitrary repair of all databases or UI/host behavior&quot;,
+    &quot;Direct research API compatibility, existing consumed tasks and real-host query generation are not re-certified by these draft-specific checks&quot;
+  ]
+}</pre>
