@@ -1,0 +1,12 @@
+{
+  "task_id": "beb9868ffb9f49c6aa417b7810a040c7",
+  "json_equals_saved_task": true,
+  "markdown_equals_report_bytes": true,
+  "platforms": [
+    "bilibili",
+    "arxiv"
+  ],
+  "source_run_count": 4,
+  "json_sha256": "11571312945d8b0f47facb3518740c58f2def1006ecb35e90f7142ca8f6ab792",
+  "md_sha256": "9573c7265fddc0a33e043c92be5eb477224e1b15bc9c057b7d41ae83317459b2"
+}
