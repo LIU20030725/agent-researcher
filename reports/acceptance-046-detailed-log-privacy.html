@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 046 Detailed日志P1</title><h1>Detailed日志泄露P1开放，U02不关闭</h1><p>testing039稳定快照7项中6通过、1失败：无效Subtopics两次模型调用后正确失败，无完整报告且草稿不受信，但stderr含模拟模型响应哨兵两次。仅合成数据复现，不声称真实密钥或用户资料泄露；原失败保留，等待独立privacy修复验证。</p><p>039线程profiler补足037线程池观察限制，实际观察PydanticOutputParser.parse_result/_parse_obj及原Detailed链；单子主题7调用共享账本完成路径通过。不能将037早期仅见format instructions的观测当成解析执行证明。037预算6零调用、取消unknown与严格草稿恢复等局部证据及038 Summary/Resource17项回归另列保留；未把037失败覆盖成全通过。</p><p>独立privacy关闭要求覆盖最终stderr/log和异常链，保留真实parser、无效输出失败/无重试/无假成功及原成功链。U02仍partial，Detailed仅受控1子主题，Deep禁用，真实报告质量未验。</p><p>root拟以037真实fake-worker中断夹具放入隔离8766库并使用实际原UI只读观察，当前未收到显示结果，主DB不修改。夹具草稿不是live模型报告。本验收只读报告，无应用/测试修改或模型/来源调用。</p><pre>{
+  &quot;status&quot;: &quot;open_pending_independent_privacy_fix&quot;,
+  &quot;severity&quot;: &quot;P1&quot;,
+  &quot;evidence&quot;: &quot;reports/testing-039.html&quot;,
+  &quot;original_report_sha256&quot;: &quot;17d2d75a11bc4e9de18ed09492a0acfa63c62de50092ff19d13496183f1f449f&quot;,
+  &quot;observed&quot;: &quot;Invalid Subtopics synthetic model response text appears twice in stderr; no actual credential exposure demonstrated&quot;,
+  &quot;failure&quot;: {
+    &quot;severity&quot;: &quot;P1&quot;,
+    &quot;status&quot;: &quot;open&quot;,
+    &quot;marker&quot;: &quot;PRIVATE_MODEL_RESPONSE_SENTINEL&quot;,
+    &quot;occurrences&quot;: 2,
+    &quot;log&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\detailed-039-96afaffe\\invalid\\stderr-synthetic-only.txt&quot;
+  },
+  &quot;closure_requires&quot;: [
+    &quot;Invalid parser paths emit no response/prompt/source text or sensitive exception chain to stderr/logs&quot;,
+    &quot;Original parser and failure behavior preserved; no fake success/retries&quot;,
+    &quot;Actual worker transport synthetic marker regression and valid original-chain regression with stable hashes&quot;
+  ],
+  &quot;limits&quot;: &quot;Synthetic model only; no real model privacy incident asserted&quot;
+}</pre>

@@ -1,0 +1,444 @@
+{
+  "testing011": {
+    "status": "resolved_in_testing015_snapshot_not_release",
+    "last_executed": {
+      "run": 7,
+      "failed": 4
+    },
+    "items": [
+      "content hash changes with text",
+      "distinct local content hashes",
+      "page quote locator",
+      "line quote locator"
+    ],
+    "history": [],
+    "previous_status": "open_pending_independent_retest",
+    "resolution_evidence": "reports/testing-015.html",
+    "resolution_scope": "011 7/7 + hash/locator semantics 2/2; 012 8/8; stable before/after hashes. Original failures preserved. No live/platform/release claim."
+  },
+  "supplement_budget_p1": {
+    "status": "resolved_in_testing015_snapshot_not_release",
+    "observed_latest": "reports/leader-supplement-010.json status=not_reproduced, requested1 actual1",
+    "closure_requires": [
+      "冻结源码hash前后相同",
+      "旧预算余量0/正数 × 新预算0/1/N",
+      "search+fetch及重定向逐跳预算",
+      "并发/取消/失败和重复revision",
+      "dispatch数不超过追加上限，旧余量不能扩大本轮许可",
+      "记录初始计数/许可/每次dispatch/最终台账"
+    ],
+    "history": "reports/leader-supplement-010-history.json",
+    "original": {
+      "source_sha": "f063647ef85b59df2aad416f4127089919beed3bdb7db9d54cdddeb9a3217518",
+      "allowed": 1,
+      "actual_fixture_dispatches": 2,
+      "outcome": "reproduced"
+    },
+    "simple_post_fix": {
+      "source_sha": "c29926f7c6f5f3be0fd2c04c21cf2d4468f9428f66aea2899f3cfffc04dbc791",
+      "allowed": 1,
+      "actual_fixture_dispatches": 1,
+      "outcome": "simple_case_not_reproduced"
+    },
+    "independent_retest": {
+      "report": "reports/testing-012.html",
+      "run": 8,
+      "failed": 1,
+      "remaining": "one-call revision starts patent preflight although two-call operation cannot fit; mock preflight awaited once, expected zero",
+      "remote_calls": 0
+    },
+    "previous_status": "open_testing012_patent_preflight_boundary_failed",
+    "resolution_evidence": "reports/testing-015.html",
+    "resolution_scope": "011 7/7 + hash/locator semantics 2/2; 012 8/8; stable before/after hashes. Original failures preserved. No live/platform/release claim."
+  },
+  "web_live": {
+    "status": "blocked_challenged_http202",
+    "search": "no HTTP response",
+    "proxy_head": "302 only; not search success",
+    "latest_evidence": "reports/leader-web-hostname-019.json",
+    "latest_phase": "http_response",
+    "latest_exception": null,
+    "elapsed_seconds": 1.312,
+    "source_stable": true,
+    "search_http_response": true,
+    "fetch_executed": false,
+    "closure": "必须取得真实搜索结果并验证正文读取；不得以HEAD/CONNECT/TLS握手或fixture替代。保留前次失败记录。",
+    "previous_path_status": {
+      "public_ip_connect": "016 TLS ConnectTimeout; no search HTTP response; preserved",
+      "initial_direct": "no HTTP response; phase unknown",
+      "historical_head": "302 only, not search"
+    },
+    "search_results_obtained": false,
+    "route": "trusted_search_hostname; proxy_resolves_destination"
+  },
+  "tavily_null_limit": {
+    "status": "resolved_in_testing024_snapshot",
+    "severity": "P1",
+    "evidence": "reports/tavily-audit-initial.html",
+    "source_sha": "3c4a9f9ab752192c08a59818b8799410bbbac217610abed54860d799bde2b6ca",
+    "expected": "显式key.limit=null按key无限额处理，仍受账号剩余额度/本地预算与PAYGO确认约束；不能等同账号无限免费",
+    "actual": "合成usage preflight误拒绝，未search",
+    "close_requires": [
+      "null与缺失分开，负值/bool拒绝",
+      "账户剩余额度和本地预留限制仍生效",
+      "PAYGO未知拒绝策略未削弱",
+      "稳定快照回归证据"
+    ],
+    "previous_status": "open_auditor_mock_reproduced",
+    "resolution": "null uses account remaining test passed; missing/invalid and PAYGO null rejection tests passed; no account live"
+  },
+  "tavily_paygo_proof": {
+    "status": "unverified_account_setting_not_provable_by_usage_alone",
+    "actual": "usage公开字段没有已核实enabled开关映射，usage=0不是关闭证明",
+    "required": "保留用户账户侧关闭PAYGO的显式确认及配置来源；不得读取凭据或改账户；null/缺失不当0；声明快照并发局限",
+    "live_account_test": "not_run"
+  },
+  "tavily_active_reservations": {
+    "severity": "P1",
+    "status": "resolved_local_scope_testing027_stable_snapshot",
+    "expected": "账号观察剩余1时串行/并发preflight至多签发1个有效许可；跨任务共享未消费预留",
+    "actual": "串行与并发均允许2；15项13过2失败",
+    "evidence": "reports/testing-024.html",
+    "source_hashes": {
+      "tavily": "ffc6f943aa2a69ff4971d290487d731d4fc7013f866f51a699bc08d95a76b8ec",
+      "service": "8de1d5ee4dc5eba77b707010ba3f73e38bf9caf61d3523666114c2ce13b941f3"
+    },
+    "class": "actual adapter/service/SQLite with MockTransport, no live billing event",
+    "closure_requires": [
+      "串行/并发最后1额度",
+      "跨任务/多适配器实例共享active预留",
+      "permit消费/过期/失败/取消的生命周期",
+      "派发前持久化与usage/search两次HTTP计数",
+      "稳定快照复跑原15项并新增跨任务边界",
+      "不以局部锁声称解决其他客户端账户消费竞争"
+    ],
+    "previous_status": "open_testing024_stable_snapshot",
+    "resolution_evidence": "reports/testing-027.html",
+    "resolution": "17/17 including last-credit serial/concurrent and two connections/reopened DB; no live billing guarantee"
+  },
+  "patent_public_candidate": {
+    "status": "inconclusive_process_timeout",
+    "source": "patent-client-agents",
+    "upstream_sha": "b06f8077baa541f8205a28b729744d86e8b9f776",
+    "license": "Apache-2.0 per auditor source review",
+    "evidence": "reports/patent-public-audit-evidence.json",
+    "http_status": null,
+    "confirmed_http_requests": null,
+    "read_depth": "none",
+    "live_gate": "not_passed",
+    "limits": "不确定是否进入HTTP；不能说Google封禁/失败/空结果；未搜索结果、摘要或claims；不重复probe",
+    "latest_diagnostic": {
+      "evidence": "reports/patent-public-audit-002-live.jsonl",
+      "status": "inconclusive_hard_timeout_after_request_start",
+      "imports_seconds": 0.393,
+      "deadline_seconds": 30,
+      "headers_received": false,
+      "child_reaped": true,
+      "limits": "one GET attempt; server receipt/DNS/TCP/TLS phase unconfirmed; no search/claims; no ban conclusion"
+    }
+  },
+  "mcp_task_id_route": {
+    "severity": "P1",
+    "status": "resolved_source_snapshot_testing029_installed_cache_not_independently_attested",
+    "report": "reports/testing-028.html",
+    "run": 5,
+    "failed": 2,
+    "actual": "未验证task_id拼入URL；get_results(id + /export?format=markdown)转路由返回report",
+    "scope": "临时SQLite+本地ASGI真实路由离线；无外网/真实用户数据攻击；未证明任意远端访问",
+    "closure_requires": [
+      "所有接收task_id的MCP工具采用明确合法ID契约",
+      "path/query/fragment/编码分隔符在HTTP派发前拒绝",
+      "合法ID/不存在ID正常语义保留",
+      "稳定快照复跑028及新增边界",
+      "JSON完整任务账本与Markdown仅report的用户文档明确"
+    ],
+    "previous_status": "open_testing028_stable_snapshot",
+    "resolution": "8/8;45非法HTTP segment422；真实MCP dispatcher非法ID零HTTP拒绝，合法读取/导出保留；028历史保留",
+    "resolution_evidence": "reports/testing-029.html",
+    "limits": "direct encoded slash URL may normalize to export route200; MCP original ID rejected before dispatch. No installed-cache stdio proof in this independent round"
+  },
+  "u02_original_prompt": {
+    "status": "resolved_testing032_native_prompt_scope_not_full_U02",
+    "severity": "P1",
+    "observed": "Fixed custom_prompt bypasses native report-type/question/tone template; Resource template ignores tone argument",
+    "evidence": "reports/acceptance-028-installer-u02-review.html",
+    "closure": "Actual captured Summary/Resource prompts, effective tone, domain/results/source presets and bounded execution; Detailed/Deep remain separate incomplete modes",
+    "previous_status": "open_restore_and_independent_validation_pending",
+    "resolution_evidence": "reports/acceptance-030-u02-basic-review.html",
+    "remaining": "Full U02/local-hybrid UI, Detailed/Deep, real model behavior remain unaccepted"
+  },
+  "historical_revision_evidence_loss": {
+    "status": "resolved_testing034_recorded_hash_snapshot_not_pure_082dfbb",
+    "severity": "P1",
+    "observed_at": "2026-11-22T01:23:52.092653+08:00",
+    "evidence_commit": "b82873eb481e30fc5f8fe90db2a6e6a95cfae961",
+    "evidence_class": "leader_offline_actual_service_revise_materialize_simulated_refresh_independently_reviewed_not_rerun",
+    "original_evidence_hashes": {
+      "reports/leader-revision-evidence-029.html": "8ed077a8cc0584baa9751bec37f6e37dde1336e7b758b359705fb52b7514edbb",
+      "reports/leader-revision-evidence-029.json": "53a67a3c8664a9de3e83de25c3b4b0512c563a614b4155875c31d1a8116324c8",
+      "coordination/leader-revision-evidence-029.py": "7bdeb622dc32278b67013d50035c6502180014ac2e54318fb9d2250aae21cc93"
+    },
+    "actual": {
+      "mode": "offline_actual_service_revision_and_materialize_simulated_refresh",
+      "revision_id": 2,
+      "prior_report_kept": true,
+      "old_quote_retained_anywhere_in_export": false,
+      "current_evidence_resolves_old_id": false,
+      "revision_fields": [
+        "revision_id",
+        "brief",
+        "report",
+        "assessments",
+        "model_run",
+        "assessment_run",
+        "retrieval_coverage"
+      ],
+      "old_evidence_id": "a8862af23b28e40e3ab65866",
+      "calls_reserved": 0
+    },
+    "acceptance_report": "reports/acceptance-031-revision-evidence-loss.html",
+    "closure_requires": [
+      "Deep independent snapshot of ALL prior documents/evidence/source_groups before revision mutation, including ungrouped documents",
+      "Same document ID/URL refreshed content preserves old report citation text, locator, read depth and content hash resolvable within old revision",
+      "Mutating current nested objects cannot mutate prior revision snapshots; persist/reopen/export preserve history",
+      "Existing historical missing evidence remains explicitly unknown; no fabricated backfill",
+      "Independent stable-source regression evidence including empty-group and multi-revision cases"
+    ],
+    "limits": "Group excerpts alone insufficient; current evidence need not resolve historical ID if revision-scoped evidence does. Evidence commit records reproduction, not application release attestation.",
+    "previous_status": "open_pending_independent_fix_evidence",
+    "resolution": {
+      "report": "reports/acceptance-034-history-fix.html",
+      "tests": 6,
+      "worker_checks": 3,
+      "stable": true,
+      "commit_boundary": "Core history files match 082dfbb; three other tested files differ, so recorded per-file hashes govern",
+      "files_differing_from_082dfbb": [
+        "research_service/domains.py",
+        "research_service/source_associations.py",
+        "research_service/tavily.py"
+      ],
+      "tested_hashes": {
+        "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+        "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+        "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+        "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+        "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+        "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+        "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+        "research_service\\gptr.py": "255acb5d530f52c735858d41633b45443f25f150a8782c6831c40bb7d2039270",
+        "research_service\\gptr_worker.py": "acd9fc1ca9f901bfc572d7aef5150a3f3d2fa83fcafc459b49a896c1f50c3c73",
+        "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+        "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+        "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+        "research_service\\models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+        "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+        "research_service\\service.py": "e8e65058b2c0230cfa68b98517ebcbf3e445da2dde8a222ead25655d3cc139b8",
+        "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+        "research_service\\storage.py": "0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250",
+        "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+        "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+        "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+        "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+      },
+      "scope": "no-group/grouped full deep snapshots; same-ID/nested mutation; DB reopen/JSON export; legacy unknown",
+      "excluded": "historical UI; live model; full repost detection"
+    }
+  },
+  "source_groups_uncomputed_display": {
+    "status": "resolved_testing035_UI_hash_685a2e9e",
+    "severity": "P2",
+    "observed_at": "2026-11-22T01:28:04.794532+08:00",
+    "task_id": "beb9868ffb9f49c6aa417b7810a040c7",
+    "evidence_class": "leader_actual_CUA_readonly_JSON_AX_screenshot_independently_reviewed",
+    "evidence": [
+      "reports/leader-ui-030.html",
+      "reports/leader-ui-030.json",
+      "reports/leader-ui-030-ax.txt",
+      "reports/leader-ui-030.jpg"
+    ],
+    "hashes": {
+      "reports/leader-ui-030.html": "0915460eaaeb142f9bcff4e85833df8e7efca5b14dafb8273d40fd74aa3554ab",
+      "reports/leader-ui-030.json": "b0f6a8b8c7fc3f87d379c569244bd600f9db3fa7881d3bc99701a646457eab3d",
+      "reports/leader-ui-030-ax.txt": "47536ce735e508d77c686806793b52ae217094513b87f00ec039d7928184d1f3",
+      "reports/leader-ui-030.jpg": "bed10fe5d6e3d9ee8060a804cebee90e6fb8d17587a6a8358ea35a9827233a70"
+    },
+    "runtime": {
+      "health": {
+        "status": "ok",
+        "mode": "metadata-default-model-opt-in",
+        "paid_sources": false,
+        "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
+        "ui_build_hash": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f",
+        "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+      },
+      "has_source_groups": false,
+      "source_groups_revision_id": null,
+      "calls_reserved": 4,
+      "revision": 1
+    },
+    "actual": "Missing source_groups and no revision marker rendered as no qualifying groups found",
+    "expected": "Uncomputed/unrecorded, computed-empty for matching revision, computed-nonempty, and stale/mismatched revision states must be distinguished; independence remains unknown",
+    "closure_requires": [
+      "Legacy missing/null group data must say not computed/not recorded, not no groups found",
+      "Only valid explicit empty result tied to displayed revision may say no qualifying groups found",
+      "Nonempty group membership and stale revision state rendered accurately; independence not inferred",
+      "Read-only opening does not initiate sources/models, silently migrate, or alter original stored task"
+    ],
+    "acceptance_report": "reports/acceptance-033-source-group-unknown.html",
+    "previous_status": "open_pending_UI_fix_and_independent_validation",
+    "resolution": {
+      "status": "resolved_testing035_UI_hash_685a2e9e",
+      "report": "reports/acceptance-038-history-ui-regression.html",
+      "ui_hash": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
+      "independent_checks": 9,
+      "limits": "Real headless Edge with synthetic local responses and original scripts removed; leader033 covers integrated real task switching but not legacy030 exact task recheck"
+    }
+  },
+  "candidate_relevance_unscreened": {
+    "status": "open_product_quality_gap",
+    "evidence": "reports/acceptance-035-five-topics.html",
+    "findings": [
+      {
+        "document_id": "bilibili:BV1cMVE6oEf8",
+        "finding": "robot grasping result is Dont Starve Together game, not robotics engineering evidence",
+        "basis": "saved title/description only"
+      },
+      {
+        "document_id": "arxiv:2402.11651v2",
+        "finding": "abstract discusses negative trajectories for agent fine-tuning; no direct inference acceleration support",
+        "basis": "saved full abstract, not full paper"
+      }
+    ],
+    "boundary": "collection completed is not research success; no general precision estimate; no model failure attribution",
+    "closure_requires": [
+      "preserve raw candidates and exclusion reasons with evidence depth",
+      "independent relevance checks on controlled tasks",
+      "any clarification or supplementary search remains explicitly budgeted"
+    ],
+    "excluded_payload_audit": "resolved_testing036_recorded_hashes_core_fix_matches_e39a42d"
+  },
+  "excluded_documents_in_model_payload": {
+    "status": "resolved_testing036_recorded_hashes_core_fix_matches_e39a42d",
+    "severity": "P1",
+    "evidence": "reports/leader-exclusion-payload-034.json",
+    "evidence_sha256": "1902fad8c5c635ad4611d84455e670497d67f4fa4f27532ff7807c1b303f0b80",
+    "actual": {
+      "task_id": "26b66aa8c37b419a92b70957492f4d25",
+      "revision_id": 2,
+      "kind": "read_existing_task_and_build_model_payload_only",
+      "excluded_document_ids": [
+        "bilibili:BV1cMVE6oEf8"
+      ],
+      "model_payload_document_ids": [
+        "bilibili:BV1cMVE6oEf8",
+        "arxiv:2104.02271v1"
+      ],
+      "excluded_still_in_payload": [
+        "bilibili:BV1cMVE6oEf8"
+      ],
+      "payload_has_per_document_exclusion_status": false,
+      "source_calls_added": 0,
+      "model_calls": 0,
+      "claim_limit": "Payload admission only; no actual model report generated."
+    },
+    "report": "reports/acceptance-039-exclusion-payload.html",
+    "scope": "Payload admission only; no observed model use or generated wrong report",
+    "closure_requires": [
+      "New report payload documents/evidence/group members consistently exclude deterministic literal/date exclusions",
+      "Retain excluded IDs and reasons as coverage metadata, not qualified content",
+      "Original task docs and prior revision/report/evidence stay intact",
+      "Assessment-only handles historical citations versus current constraints explicitly without false missing-citation claims",
+      "Independent actual worker mocked final request inspection, stable source hashes; semantic relevance unknown remains unknown"
+    ],
+    "previous_status": "open_pending_independent_fix_test",
+    "resolution": {
+      "report": "reports/acceptance-040-exclusion-fix.html",
+      "checks": 9,
+      "stable": true,
+      "commit_boundary": "fix files match e39a42d; domains/source_associations/tavily differ even after newline normalization, recorded hashes authoritative",
+      "tested_hashes": {
+        "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+        "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+        "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+        "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+        "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+        "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+        "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+        "research_service\\gptr.py": "122476ecee56a55c0c090952e101ca28506b368c8a158f42f9606bd642dd09f2",
+        "research_service\\gptr_worker.py": "5bb05cd77b92ec989bb6c0560f18e2ff0bb371e313b2966410c787fdbcd2f729",
+        "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+        "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+        "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+        "research_service\\models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+        "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+        "research_service\\service.py": "e158b10ad53a29ae8d50b0b022ffeafaf92cd5fd79f7fa403f7786a0c49784bd",
+        "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+        "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+        "research_service\\storage.py": "0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250",
+        "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+        "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+        "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+        "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+      },
+      "scope": "deterministic current filters through actual worker mocked final HTTP; all excluded zero dispatch; assessment-only historical relationship explicit",
+      "limits": "no live model or semantic relevance guarantee; no UI test"
+    }
+  },
+  "detailed_invalid_parser_stderr": {
+    "status": "resolved_testing040_recorded_hash_scope_not_live_model",
+    "severity": "P1",
+    "evidence": "reports/testing-039.html",
+    "original_report_sha256": "17d2d75a11bc4e9de18ed09492a0acfa63c62de50092ff19d13496183f1f449f",
+    "observed": "Invalid Subtopics synthetic model response text appears twice in stderr; no actual credential exposure demonstrated",
+    "failure": {
+      "severity": "P1",
+      "status": "open",
+      "marker": "PRIVATE_MODEL_RESPONSE_SENTINEL",
+      "occurrences": 2,
+      "log": "H:\\codex\\skill插件安装\\research-codex\\tests\\detailed-039-96afaffe\\invalid\\stderr-synthetic-only.txt"
+    },
+    "closure_requires": [
+      "Invalid parser paths emit no response/prompt/source text or sensitive exception chain to stderr/logs",
+      "Original parser and failure behavior preserved; no fake success/retries",
+      "Actual worker transport synthetic marker regression and valid original-chain regression with stable hashes"
+    ],
+    "limits": "Synthetic model only; no real model privacy incident asserted",
+    "previous_status": "open_pending_independent_privacy_fix",
+    "resolution": {
+      "report": "reports/acceptance-048-detailed-privacy-fix.html",
+      "checks": 16,
+      "source_stable": true,
+      "tested_hashes": {
+        "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+        "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+        "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+        "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+        "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+        "research_service\\detailed.py": "2bce8ab638abf65abad080aaa5e64bfcfcb572c233324da9d1978893b1c26715",
+        "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+        "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+        "research_service\\gptr.py": "93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4",
+        "research_service\\gptr_worker.py": "a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2",
+        "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+        "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+        "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+        "research_service\\models.py": "7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1",
+        "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+        "research_service\\service.py": "eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7",
+        "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+        "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+        "research_service\\storage.py": "ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751",
+        "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+        "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+        "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+        "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+      },
+      "scope": "actual original parser and executor thread, stdout/stderr/prebound logger; success7 invalid2 no retry; cancellation restores streams/logging; SQLite unknown display-only draft",
+      "limits": "mock model; diagnostic sentinels only, legitimate structured content allowed; not exhaustive arbitrary library logging proof",
+      "original_failures_retained": [
+        "reports/testing-037.html",
+        "reports/testing-039.html"
+      ]
+    }
+  }
+}

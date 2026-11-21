@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 035 五主题采集与相关性</title><h1>两来源五主题采集成功；研究质量未通过</h1><p>2026-11-22（Asia/Shanghai）。独立复核leader031固定JSON/HTML：五任务各B站Raw prepare/search/fetch三次与arxiv search一次，共20个成功操作、20次HTTP预留、10份资料；每主题每平台上限一条，generate_report=false，无model_run。限定leader记录的f3cb2344运行build；本验收未重跑平台、创建任务或调用模型。</p><p>S07仅补充B站与arxiv在机器人抓取、固态电池、大模型推理加速、工业数字孪生、激光雷达定位五主题的成功路径小样本。没有分页、日期范围筛选、空结果、失败矩阵或全部来源覆盖；不得将5个completed状态等同研究任务成功。每次请求数是服务记录的操作/预留，未额外做网络抓包。</p><h2>相关性缺口保留</h2><p>已审阅保存的标题/简介和推理加速论文摘要：机器人抓取B站首条是《饥荒联机》游戏，不能作为机器人技术证据；arxiv:2402.11651v2讨论失败轨迹用于agent微调，摘要未直接支持推理加速。当前采集路径没有完成候选语义相关性筛选。此为两个具体观察，不计算整体准确率，不认定其余八条均合格，也不据摘要断言全文绝无相关内容。</p><p>应保留原始候选和读取层级，单列相关性状态、证据及排除理由；上游排名不等于验证，必要消歧/补搜须显式受预算约束。此次未生成模型报告，不能归因于模型判断失败或视为三组对照结果。固态电池B站仅metadata，其余B站description、arxiv abstract；字幕未请求，不表示无字幕，均非全文/视频内容验证。</p><p>总体及S07/S03/S04仍partial。原任务与leader证据保持不变，后续服务重启不扩展本快照结论。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T01:31:28.757940+08:00&quot;,
+  &quot;evidence&quot;: &quot;reports/leader-five-topics-031.json&quot;,
+  &quot;evidence_sha256&quot;: &quot;af7c3d73cce0ffd1286a8717cb51b41b396a6e3ad838d2691b39cb5c71d0cfe8&quot;,
+  &quot;evidence_class&quot;: &quot;leader_live_service_evidence_independently_reviewed_not_reexecuted&quot;,
+  &quot;tasks&quot;: [
+    &quot;26b66aa8c37b419a92b70957492f4d25&quot;,
+    &quot;6cb32a46699544da9bdfc1f6235f291d&quot;,
+    &quot;fa4f1bf856a64dee8935820e5c8c5ca3&quot;,
+    &quot;6663ca8c9f8e412482aed55a7c1f5cab&quot;,
+    &quot;ef5588cb66e2427fa2306b07318fbd78&quot;
+  ],
+  &quot;counts&quot;: {
+    &quot;tasks&quot;: 5,
+    &quot;documents&quot;: 10,
+    &quot;reserved_http&quot;: 20,
+    &quot;successful_operations&quot;: 20
+  },
+  &quot;health_before&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a&quot;,
+    &quot;ui_build_hash&quot;: &quot;685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;model_calls_this_review&quot;: 0,
+  &quot;source_calls_this_review&quot;: 0,
+  &quot;quality_findings&quot;: [
+    {
+      &quot;document_id&quot;: &quot;bilibili:BV1cMVE6oEf8&quot;,
+      &quot;finding&quot;: &quot;robot grasping result is Dont Starve Together game, not robotics engineering evidence&quot;,
+      &quot;basis&quot;: &quot;saved title/description only&quot;
+    },
+    {
+      &quot;document_id&quot;: &quot;arxiv:2402.11651v2&quot;,
+      &quot;finding&quot;: &quot;abstract discusses negative trajectories for agent fine-tuning; no direct inference acceleration support&quot;,
+      &quot;basis&quot;: &quot;saved full abstract, not full paper&quot;
+    }
+  ]
+}</pre>

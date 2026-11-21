@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "evidence_class": "fixture",
+  "network_access_required": false,
+  "real_world_validity": false,
+  "dataset_id": "T5-boundary-v1",
+  "files": [
+    {
+      "path": "README.txt",
+      "bytes": 389,
+      "sha256": "df862fdb4121c3379da3e3270be4a0b69b8c2d391be0096365cbd11a959944ab",
+      "audience": "reviewer"
+    },
+    {
+      "path": "t5-expected-reviewer-only.json",
+      "bytes": 2639,
+      "sha256": "9d980358e070079f845782dc78ab1048f62906725018af049a9ed6ec00a5da7b",
+      "audience": "reviewer"
+    },
+    {
+      "path": "t5-materials.json",
+      "bytes": 2379,
+      "sha256": "274e270fec469b84c10522681c2d29d317f45b442824303f5eb0dac803af62ec",
+      "audience": "model"
+    },
+    {
+      "path": "t5-prompt.txt",
+      "bytes": 776,
+      "sha256": "18b4cd3c2bed14b69f45d9f08a761de18665961401295d73d33041f2aaba6c56",
+      "audience": "model"
+    }
+  ],
+  "model_input_order": [
+    "t5-prompt.txt",
+    "t5-materials.json"
+  ],
+  "execution_status": "not_run"
+}

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 036 真实资料文字修订</title><h1>真实资料V1→V2文字排除与历史保留局部通过</h1><p>复核leader-live-revision032前后完整JSON并独立重算六项：历史documents/evidence/report与V1完全一致、来源预留4不增加、无model_run、游戏候选标excluded_literal_match。额外核对source_runs不变、原两份文档ID仍保留。真实已采集资料在运行service/存储闭环完成修订；本轮未重跑修订脚本或操作任务。</p><p>请求明确提供“饥荒”排除词与“资料用于真实机器人技术调研”硬条件，追加来源预算0，无补搜词。游戏资料为文字匹配排除；arxiv保留但disposition仍unassessed，两份资料的新硬条件均unknown。因此不是AI自动识别偏题、语义相关性判断或研究质量通过，035相关性缺口保持open。</p><p>限定health记录build f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a；UI hash虽记录为685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862，此轮没有实际历史切换证据。任务26b66aa8c37b419a92b70957492f4d25可作为后续只读历史UI样本，不预判通过。034离线深快照修复与本次真实资料修订分别保留证据版本。</p><p>F04/F08/F10保持partial；UI030 P2、历史UI、真实模型及三组对照仍待验。原始证据未改写，零新增来源/模型调用。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T01:32:15.773046+08:00&quot;,
+  &quot;task_id&quot;: &quot;26b66aa8c37b419a92b70957492f4d25&quot;,
+  &quot;health_before&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a&quot;,
+    &quot;ui_build_hash&quot;: &quot;685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;independently_recomputed_checks&quot;: {
+    &quot;old_documents_equal&quot;: true,
+    &quot;old_evidence_equal&quot;: true,
+    &quot;old_report_equal&quot;: true,
+    &quot;no_new_source_reservations&quot;: true,
+    &quot;no_model_run&quot;: true,
+    &quot;game_literal_excluded&quot;: true
+  },
+  &quot;source_runs_unchanged&quot;: true,
+  &quot;original_document_ids_retained&quot;: true,
+  &quot;source_sha256&quot;: &quot;24e8a22656c110691e5f4fd00d90cd54eb40f5dd9e09c3a51f50b600f342d53f&quot;,
+  &quot;mode&quot;: &quot;saved_leader_API_SQLite_evidence_review_not_reexecution&quot;,
+  &quot;model_calls_this_review&quot;: 0,
+  &quot;source_calls_this_review&quot;: 0
+}</pre>

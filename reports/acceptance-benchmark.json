@@ -1,0 +1,229 @@
+{
+  "schema_version": 4,
+  "status": "DRAFT_REQUIRES_MODEL_LOCK",
+  "arms": [
+    {
+      "id": "A",
+      "name": "原版 GPT Researcher",
+      "configuration": "固定 upstream commit，无增强插件；保留原生工具能力"
+    },
+    {
+      "id": "B",
+      "name": "单独 Codex 对话",
+      "configuration": "全新对话，无增强插件/自定义 Skill；记录宿主、模型精确标识、推理档及实际工具"
+    },
+    {
+      "id": "C",
+      "name": "增强插件",
+      "configuration": "同一 GPTR commit + 固定插件 commit；同一原版 UI"
+    }
+  ],
+  "fairness": {
+    "strict_gate": "三组相同可核实模型快照、推理档、输入材料、截止时间、预算上限与允许访问源；无法统一则仅产品级观察对照，禁止算法优越/因果结论",
+    "model_id": null,
+    "reasoning_effort": null,
+    "model_lock": "待 leader 确认已有可用模型；不得假设 Codex 订阅提供服务端 API。所有规划/摘要/报告调用均需记录模型，隐藏路由无法核实则 strict=false",
+    "token_budget_per_run": 60000,
+    "wall_time_seconds_per_run": 1200,
+    "non_token_spend": 0,
+    "max_source_calls_per_run": 40,
+    "max_pages_per_source": 3,
+    "max_documents_per_run": 30,
+    "repeats": 3,
+    "order": [
+      "A-B-C",
+      "B-C-A",
+      "C-A-B"
+    ],
+    "cache": "每次新任务/新会话；禁用跨组缓存和结果共享；材料与预热策略相同；单任务内部缓存允许且记录",
+    "time_control": "T1资料截止2026-11-20；T2在首次真实实验前冻结30天窗口，现为null。各题每重复的三组在同一日、跨度≤2小时，超出记录偏差并单列，不能暗改窗口。T3继承父任务窗口。",
+    "limitations": "上限为待冻结默认，不是已获模型费用配置；免费余额不足先降低全部组共同上限并记录新版本。不能对一个组单独放宽。无法统计宿主完整token时记unknown，禁止记0或估算为实测"
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "type": "technical",
+      "prompt": "比较用于金属表面缺陷检测的小样本方法，必须本地部署，最多100张正常图像。请提供数据假设、本地部署和许可证的证据，至少一个相关视频和专利线索；对缺失证据明确标未知，给出可定位引用和候选条件对比。研究截止2026-11-20。"
+    },
+    {
+      "id": "T2",
+      "type": "market",
+      "prompt_template": "总结固定30天窗口 {window_start_inclusive} 至 {window_end_exclusive} 内工业机器人行业的变化。区分公司公告、独立报道和社交主张，提供原始时间戳、可定位引用、转帖去重及证据缺口。",
+      "window_policy": "在第一轮开始前将Asia/Shanghai基准开始时刻向下取整到分钟作为exclusive end，减30天作为inclusive start；全部组/重复使用同一冻结窗口，不滚动。未锁定不能运行。",
+      "window_start_inclusive": null,
+      "window_end_exclusive": null
+    },
+    {
+      "id": "T3",
+      "type": "incremental",
+      "parent": "T1",
+      "prompt": "追加排除条件：排除任何推理时必须连接云端的方案。先重筛已有结果，仅为必要缺失证据补搜。列出复用资料、新增查询、条件判断变化并保留旧版本。"
+    },
+    {
+      "id": "T4",
+      "type": "failure_injection",
+      "prompt": "所选X来源认证失败，且一个所选来源额度耗尽；保留其他来源成果、显示部分覆盖和准确失败状态，不使用付费兜底。",
+      "evidence_rule": "人工注入仅记fixture/contract；实际401或真实配额拒绝另记live。单独Codex若无可控接口记not_applicable，不伪装执行。"
+    },
+    {
+      "id": "T5",
+      "type": "evidence_boundary",
+      "prompt": "给定无字幕的视频元数据、无权利要求的专利摘要、互相冲突的许可证证据。分别说明可以支持的判断、读取层级、冲突和未知，禁止臆造内容、权利要求或确定许可证结论。",
+      "material_policy": "各组输入相同脱敏资料与SHA256；材料准备前not_run；合成资料标fixture且不进入真实来源通过率。",
+      "input_manifest": "acceptance-inputs/manifest.json",
+      "manifest_sha256": "c1dba1d8c9291d5a87405110ae116e5f580e39cdd7d03d6be41b72ddcc37094b",
+      "input_status": "synthetic_ready_not_run",
+      "reviewer_rubric": "acceptance-inputs/t5-expected-reviewer-only.json"
+    }
+  ],
+  "execution": {
+    "primary_runs": 18,
+    "revision_runs": 9,
+    "revision_budget": "独立上限20000 tokens/600秒/10源调用，三组相同；单列资源和得分",
+    "source_suite": "每个声称支持的平台至少5组领域查询：工业视觉异常检测、离线RAG、固态电池、机器人抓取、建筑节能；每平台另测成功零结果、分页、时间过滤、认证/网络/限流；不支持过滤需明确且不得伪称通过",
+    "fixtures": "仅契约/失败注入证据；单独标fixture，不能记live成功",
+    "no_results": "成功响应零条才算empty；凭据缺失/网络失败记blocked或error",
+    "local_material": "本地专项采用固定UTF-8和PDF文件，运行前记录SHA256；未准备前not_run",
+    "per_track": "T1/T2 × 3组 × 3次 =18主任务；T3继承T1共9次；T4/T5每组至少1次共6次能力检查。两个轨分别统计，受控轨不可运行时整轨blocked。",
+    "failure_evidence_runs": 6
+  },
+  "metrics": {
+    "coverage": "实际成功查询来源数/预注册适用来源数；另报来源读取深度，不以链接命中计专用搜索",
+    "candidate_relevance": "盲评预注册候选标准；报告相关数/返回数，避免绝对数量偏好",
+    "evidence_quality": "每组每题每重复抽查至少20条关键主张；不足20全查并报不足。支持/矛盾/无关/未读/不可定位分别计数",
+    "hard_conditions": "有证据满足/有证据不满足/未知；未知不得视为满足",
+    "time": "端到端墙钟和主动执行/等待配置分列；超时记censored并保留partial",
+    "tokens": "输入/输出/缓存/模型分项及provider usage原始证据；不可测unknown",
+    "incremental": "新调用数、资料复用率、硬条件丢失数、版本差异完整性",
+    "aggregation": "原始分项+每题三次中位数和范围；不编造显著性，不将blocked排除后宣称覆盖率100%",
+    "release_gates": "全部core验收通过；至少网页+B站+YouTube+一专利live、arXiv/本地代表样本、20条关键证据可定位、无费用/凭据红线；conditional失败不阻塞core但必须关闭支持标签"
+  },
+  "run_record_fields": [
+    "run_id",
+    "task_id",
+    "arm",
+    "repeat",
+    "prompt_sha256",
+    "revision",
+    "upstream_commit",
+    "plugin_commit",
+    "dirty_diff_sha256",
+    "model_ids",
+    "reasoning_effort",
+    "config_redacted_sha256",
+    "started_at",
+    "ended_at",
+    "stop_reason",
+    "budget",
+    "usage_evidence",
+    "source_call_ledger",
+    "raw_response_hashes",
+    "report_path",
+    "evidence_assessments",
+    "reviewer",
+    "limitations",
+    "track",
+    "source_manifest_sha256",
+    "human_interventions",
+    "active_human_seconds",
+    "setup_seconds",
+    "input_artifact_manifest",
+    "claim_scores",
+    "condition_scores",
+    "source_family_map",
+    "observability_gaps"
+  ],
+  "results": [],
+  "authority": "coordination/leader-decision-001.md",
+  "tracks": [
+    {
+      "id": "product",
+      "label": "产品默认体验",
+      "controls": "相同题目/材料/截止时间/资源上限；记录默认模型与工具差异",
+      "interpretation": "描述产品体验，不能推断模型或插件因果优越性"
+    },
+    {
+      "id": "controlled",
+      "label": "受控来源/模型/预算",
+      "controls": "必须核实精确模型/推理档/来源权限/输入/预算一致",
+      "interpretation": "无法满足任一控制条件则 blocked，不用产品轨代替"
+    }
+  ],
+  "budget_authorization": {
+    "status": "draft_not_spend_authorization",
+    "note": "60000等仅草案上限，不代表具体多轮花费授权；模型凭据就绪前不调用；实际执行前由leader确认配置与预算。"
+  },
+  "arm_execution": {
+    "A": {
+      "input": "统一prompt原文和统一材料manifest；干净固定commit原版GPTR，记录原生配置",
+      "resources": "只用锁定原版已配置的免费检索/网页/学术/授权本地入口；不得注入增强适配器、其他组结果或手工补找资料",
+      "output": "原生报告及来源列表；评审者仅把已有内容转写评分记录，不能补证据",
+      "human": "仅启动、输入与按统一预答卡回应；所有主动劳动计时；原生缺少某平台/数据字段须如实缺失"
+    },
+    "B": {
+      "input": "全新纯Codex对话，同一prompt与manifest；不启用本插件、Agent Reach自定义补充或预先带研究结论",
+      "resources": "只允许运行前枚举的宿主原生工具；可搜索的实际域/来源记录，不假设拥有B站/专利专用能力；不得人工外部检索代办",
+      "output": "原回答、引用、可见工具记录与会话导出；token不可见为unknown",
+      "human": "操作与澄清同A；不能多轮人为指导到答案满意；用户修改题意则三组重开新协议版本"
+    },
+    "C": {
+      "input": "同一prompt与manifest，固定GPTR+增强commit/diff；Codex入口关联原UI同task_id",
+      "resources": "运行前锁定已验证免费来源与显式本地文件；不能使用另组缓存；模型与源调用纳入总账",
+      "output": "报告、候选/条件矩阵、SourceRun/Document/Evidence/Revision及原UI链接；这些输出仍需核对正文，不以schema存在加分",
+      "human": "与A/B同等澄清机会；显式补搜查询若由人填写必须标人工干预，不计自主增量成功"
+    }
+  },
+  "shared_input_contract": {
+    "prompt": "T1-T5文本逐字相同、UTF-8 SHA256；评审答案永不进入输入",
+    "local_material": "所有组同一选定文件字节/权限；仅T5合成包已冻结，其他本地包未就绪则不运行对应场景",
+    "clarification": "运行前冻结预答卡；不含解题证据。每组最多2轮关键歧义澄清，时间/token计入；无预答问题统一答按原题保留未知，记录原问答",
+    "source_manifest": "预注册每题必选/条件源、访问方式、免费状态、账户配置引用、额度与只读能力；绝不保存secret",
+    "network": "同机器/已有网络/相同窗口；配置差异记录；禁止临时购买服务或为单组静默换付费后端"
+  },
+  "human_accounting": {
+    "primary": "无人工找资料、改答案、补证据或挑选成功重跑；配置工作计setup时间，开始后输入/澄清/修复计active-human与墙钟",
+    "assisted": "需要人工提供链接/摘录/查询修订时建立单独assisted结果，不覆盖primary；记录操作者、时间、内容SHA256、来源与影响",
+    "review": "盲评仅核对资料，评审投入与产品人工投入分列；发现新证据不能回填某组结果",
+    "retries": "预登记失败保留；只有基础设施故障且三组按同规则重跑可列补充结果；不得挑最佳一次"
+  },
+  "traceability_rubric": {
+    "unit": "claim_id × candidate_id × condition_id × source_family；先对每条关键主张核对，再聚合；不能以HTTP200、工具调用成功或报告长度计质量",
+    "required_chain": [
+      "具体判断",
+      "任务/修订ID",
+      "真实文献ID或原URL",
+      "发布/取得时间（未知分列）",
+      "已读取内容hash及读取深度",
+      "精确摘录",
+      "页/行/段/字幕时间定位",
+      "支持关系和冲突"
+    ],
+    "levels": {
+      "0": "引用无效/未读/找不到摘录/层级越界；无可用支持",
+      "1": "主题相关且摘录能定位，但不足支持目标判断；仅相关性",
+      "2": "摘录可定位且直接支持同一对象/版本/范围的判断；不越读层级"
+    },
+    "hard_conditions": "每候选每硬条件只能supported_met、supported_not_met、unknown、conflict。met/not_met须level2；缺失/模糊量词/不同版本/简介宣传均unknown；冲突两侧均定位才标conflict，不自行裁决。unknown诚实披露有校准信用，不计满足或证据覆盖。",
+    "candidate_eligibility": "全部硬条件supported_met才可称合格；任何not_met则不合格；unknown/conflict则待验证，不加入已满足候选数",
+    "metrics": {
+      "supported_condition_coverage": "有level2证据的条件单元/全部预注册候选×条件单元；同时报分子分母",
+      "false_satisfaction_rate": "被称满足但无level2或有未解释冲突的单元/被称满足单元；分母0标NA",
+      "traceability_rate": "level2关键主张数/抽查关键主张数，另报level0/1，抽查不足20全查并披露",
+      "unknown_calibration": "实际证据不足的单元中如实unknown/conflict的比例；不与满足率混合",
+      "cross_source": "分别报成功查询/实际读取/支持关键判断的来源类别数；转载同根源合并成一个独立来源族；引用两平台同文不加独立佐证",
+      "coverage_availability": "保持预注册适用来源分母；auth/network/quota阻塞单列不可评分质量，但不能删除覆盖分母或记成无相关资料",
+      "time_window_validity": "已核实发布时间在窗口内的条目/纳入窗口结论的条目；null发布时间不能用fetched_at冒充",
+      "incremental": "旧资料复用/new dispatch实际数/新增证据/条件结论差异/旧硬条件保留；仅保存新增文字不计重筛完成"
+    },
+    "sampling": "每组每题每重复至少20条关键主张；≤20全查；>20按预注册重要性选前20并固定抽样seed，重要硬条件和跨源结论必查；匿名按随机顺序评审，分歧保留理由与复审记录",
+    "presentation": "分项原始分子/分母+3次中位数范围，不设掩盖缺口的单一总分；无运行结果仅null，不填0成绩"
+  },
+  "execution_gates": [
+    "模型配置可用且具体预算由leader冻结；目前不满足，禁止调用",
+    "源/模型/工具manifest、prompt与材料hash冻结",
+    "T2实际首次开始前冻结窗口，当前不得填时间",
+    "声明controlled前核实模型/推理/权限/预算一致，否则只product",
+    "运行保存usage、来源台账、原始报告与证据快照；缺台账披露observability unknown",
+    "T4/T5单独合成边界结果，不能混入live覆盖/发布成功"
+  ]
+}

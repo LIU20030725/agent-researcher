@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 033 来源关联未知状态</title><h1>P2开放：未记录关联被显示为未发现关联</h1><p>已复核leader-ui030 HTML/JSON/AX/JPG：旧026任务V1无source_groups字段、版本标记为空，真实页面却显示“当前未发现满足保守规则的关联组”。截图与AX一致，不能据此声称该任务已执行关联算法。保留leader所记只读打开、原calls_reserved=4不变，无新来源或模型调用；本轮未重新操作浏览器。</p><p>页面“不删除资料或引用”“同组不应计为多份独立支持，未分组也不代表独立”的说明实际可见，属于说明展示证据，不是算法正确性或历史完整性通过。build f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a，UI fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f。</p><p>修复验收需区分未计算/未记录、对应当前查看revision已计算空组、非空组和版本不匹配；任何状态都不自动证明来源独立。旧任务只读打开不得触发采集/模型、隐式迁移或修改记录。与后续历史版本选择器一起复验，当前F09独测冻结不动。</p><p>F09保持partial，历史引用P1单独开放。本轮仅更新验收文件；未修改应用、原报告或任务。</p><pre>{
+  &quot;status&quot;: &quot;open_pending_UI_fix_and_independent_validation&quot;,
+  &quot;severity&quot;: &quot;P2&quot;,
+  &quot;observed_at&quot;: &quot;2026-11-22T01:28:04.794532+08:00&quot;,
+  &quot;task_id&quot;: &quot;beb9868ffb9f49c6aa417b7810a040c7&quot;,
+  &quot;evidence_class&quot;: &quot;leader_actual_CUA_readonly_JSON_AX_screenshot_independently_reviewed&quot;,
+  &quot;evidence&quot;: [
+    &quot;reports/leader-ui-030.html&quot;,
+    &quot;reports/leader-ui-030.json&quot;,
+    &quot;reports/leader-ui-030-ax.txt&quot;,
+    &quot;reports/leader-ui-030.jpg&quot;
+  ],
+  &quot;hashes&quot;: {
+    &quot;reports/leader-ui-030.html&quot;: &quot;0915460eaaeb142f9bcff4e85833df8e7efca5b14dafb8273d40fd74aa3554ab&quot;,
+    &quot;reports/leader-ui-030.json&quot;: &quot;b0f6a8b8c7fc3f87d379c569244bd600f9db3fa7881d3bc99701a646457eab3d&quot;,
+    &quot;reports/leader-ui-030-ax.txt&quot;: &quot;47536ce735e508d77c686806793b52ae217094513b87f00ec039d7928184d1f3&quot;,
+    &quot;reports/leader-ui-030.jpg&quot;: &quot;bed10fe5d6e3d9ee8060a804cebee90e6fb8d17587a6a8358ea35a9827233a70&quot;
+  },
+  &quot;runtime&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a&quot;,
+      &quot;ui_build_hash&quot;: &quot;fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;has_source_groups&quot;: false,
+    &quot;source_groups_revision_id&quot;: null,
+    &quot;calls_reserved&quot;: 4,
+    &quot;revision&quot;: 1
+  },
+  &quot;actual&quot;: &quot;Missing source_groups and no revision marker rendered as no qualifying groups found&quot;,
+  &quot;expected&quot;: &quot;Uncomputed/unrecorded, computed-empty for matching revision, computed-nonempty, and stale/mismatched revision states must be distinguished; independence remains unknown&quot;,
+  &quot;closure_requires&quot;: [
+    &quot;Legacy missing/null group data must say not computed/not recorded, not no groups found&quot;,
+    &quot;Only valid explicit empty result tied to displayed revision may say no qualifying groups found&quot;,
+    &quot;Nonempty group membership and stale revision state rendered accurately; independence not inferred&quot;,
+    &quot;Read-only opening does not initiate sources/models, silently migrate, or alter original stored task&quot;
+  ],
+  &quot;acceptance_report&quot;: &quot;reports/acceptance-033-source-group-unknown.html&quot;
+}</pre>

@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 031 历史引用证据丢失</title><h1>P1 开放：旧报告保留但旧引用原文丢失</h1><p>预期：历史报告可在其revision中解析当时的原始文档、引用摘录、位置、读取层级与内容hash。实际：leader029在临时SQLite调用真实service.revise/materialize，直接模拟同ID/URL正文更新；V1报告引用仍保存，任务JSON所有位置均无旧quote，当前证据不解析旧ID，历史revision缺documents/evidence快照。零网络、零模型，非真实平台刷新；本轮独立审阅脚本及固定结果，未重跑。</p><p>影响F08证据追溯、F10版本、F13 JSON历史完整性，并约束F09关联组修复。已有当前任务导出一致性通过不撤销，但不能推出历史证据完整。现有document_id去重或仅保存source_group_history摘录均不足以修复未分组文档历史。</p><p>关闭要求：修订前对全部documents/evidence/source_groups做独立深快照；同ID变化、多次revision、无关联组、嵌套对象后续修改、持久化重开和JSON导出后仍按旧revision解析引用。旧ID无需继续存在于当前evidence，但必须在对应历史revision可追溯。既有缺失历史明确unknown，不从新内容反造旧证据。等待独立稳定源码测试，P1不得仅凭作者修复声明关闭。</p><p>复现脚本：coordination/leader-revision-evidence-029.py；它会写原始结果，验收本轮只读未执行，未覆盖root原失败HTML/JSON。b82873e是复现证据提交，不宣称其代表完整应用发布快照。未修改应用或真实用户任务。</p><pre>{
+  &quot;status&quot;: &quot;open_pending_independent_fix_evidence&quot;,
+  &quot;severity&quot;: &quot;P1&quot;,
+  &quot;observed_at&quot;: &quot;2026-11-22T01:23:52.092653+08:00&quot;,
+  &quot;evidence_commit&quot;: &quot;b82873eb481e30fc5f8fe90db2a6e6a95cfae961&quot;,
+  &quot;evidence_class&quot;: &quot;leader_offline_actual_service_revise_materialize_simulated_refresh_independently_reviewed_not_rerun&quot;,
+  &quot;original_evidence_hashes&quot;: {
+    &quot;reports/leader-revision-evidence-029.html&quot;: &quot;8ed077a8cc0584baa9751bec37f6e37dde1336e7b758b359705fb52b7514edbb&quot;,
+    &quot;reports/leader-revision-evidence-029.json&quot;: &quot;53a67a3c8664a9de3e83de25c3b4b0512c563a614b4155875c31d1a8116324c8&quot;,
+    &quot;coordination/leader-revision-evidence-029.py&quot;: &quot;7bdeb622dc32278b67013d50035c6502180014ac2e54318fb9d2250aae21cc93&quot;
+  },
+  &quot;actual&quot;: {
+    &quot;mode&quot;: &quot;offline_actual_service_revision_and_materialize_simulated_refresh&quot;,
+    &quot;revision_id&quot;: 2,
+    &quot;prior_report_kept&quot;: true,
+    &quot;old_quote_retained_anywhere_in_export&quot;: false,
+    &quot;current_evidence_resolves_old_id&quot;: false,
+    &quot;revision_fields&quot;: [
+      &quot;revision_id&quot;,
+      &quot;brief&quot;,
+      &quot;report&quot;,
+      &quot;assessments&quot;,
+      &quot;model_run&quot;,
+      &quot;assessment_run&quot;,
+      &quot;retrieval_coverage&quot;
+    ],
+    &quot;old_evidence_id&quot;: &quot;a8862af23b28e40e3ab65866&quot;,
+    &quot;calls_reserved&quot;: 0
+  },
+  &quot;acceptance_report&quot;: &quot;reports/acceptance-031-revision-evidence-loss.html&quot;,
+  &quot;closure_requires&quot;: [
+    &quot;Deep independent snapshot of ALL prior documents/evidence/source_groups before revision mutation, including ungrouped documents&quot;,
+    &quot;Same document ID/URL refreshed content preserves old report citation text, locator, read depth and content hash resolvable within old revision&quot;,
+    &quot;Mutating current nested objects cannot mutate prior revision snapshots; persist/reopen/export preserve history&quot;,
+    &quot;Existing historical missing evidence remains explicitly unknown; no fabricated backfill&quot;,
+    &quot;Independent stable-source regression evidence including empty-group and multi-revision cases&quot;
+  ],
+  &quot;limits&quot;: &quot;Group excerpts alone insufficient; current evidence need not resolve historical ID if revision-scoped evidence does. Evidence commit records reproduction, not application release attestation.&quot;
+}</pre>

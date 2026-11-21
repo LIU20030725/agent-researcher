@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 029 F15 独立复核</title><h1>F15 本地 ready-checkout 重建子门槛通过；整体 partial</h1><p>预期：中文空格路径、不同 cwd 可重建；相同输出不改写；拒绝覆盖已有内容及无效运行环境；不复制或修改用户数据。实际：testing031 独立 6/6 通过，记录的安装器与三个锁文件前后哈希一致；本轮核对安装器当前原始字节哈希与记录相同，规范化换行后与66e924c一致。前轮 git blob 哈希与本轮原始文件哈希的差异是换行差异，不据此误报代码变更。</p><p>真实 CLI 正向：独立中文空格 checkout、不同 cwd、201项依赖/模块路径探测、生成5个文件；重复运行 unchanged，文件字节与纳秒mtime均未变化，MCP command指向目标解释器。已有普通文件、修改过/额外内容的输出拒绝且字节保留。</p><p>边界：错误 upstream HEAD 使用注入 Git 返回值；缺依赖、错误两类module origin及缺entrypoint使用注入probe结果，证明拒绝逻辑，不代表真实卸包/损坏环境修复。state/.env使用合成根执行prepare，验证未修改/未复制，不等于真实用户数据库迁移或卸载验收。隔离venv共享现有依赖，非新机器依赖安装。父进程无未模拟网络尝试，probe子进程设socket/DNS拒绝；未启动服务、注册插件或模型调用。</p><p>裁决：由作者隔离通过提升为独立测试支持的本地已有环境重建子门槛通过。F15仍partial；clean-machine发行、目标宿主动态工具发现/E2E、真实模型和原版/普通Codex/增强版三组对照仍未通过。U02 prompt P1及Detailed/Deep未完成状态不变。</p><h2>复核步骤及剩余项</h2><p>读取固定testing031 HTML/JSON和测试源码，核对断言与实际/注入边界，计算当前源码hash并比较66e924c。未重新执行测试或安装器，未修改应用。复现命令由测试报告提供：.venv/Scripts/python.exe tests/testing_installer_031.py。严重性：F15整体P1门槛保留；本轮无新增失败。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T01:01:20.569306+08:00&quot;,
+  &quot;source_sha256_raw&quot;: &quot;0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc&quot;,
+  &quot;run&quot;: 6,
+  &quot;failures&quot;: 0,
+  &quot;source_stable&quot;: true,
+  &quot;source_matches_current&quot;: true,
+  &quot;matches_66e924c_after_newline_normalization&quot;: true,
+  &quot;evidence_class&quot;: &quot;independent_testing_report_and_test_source_review_not_acceptance_reexecution&quot;,
+  &quot;evidence&quot;: [
+    &quot;reports/testing-031.html&quot;,
+    &quot;reports/testing-031-evidence.json&quot;,
+    &quot;tests/testing_installer_031.py&quot;
+  ],
+  &quot;model_calls&quot;: 0,
+  &quot;network_calls&quot;: 0,
+  &quot;installer_executions_this_review&quot;: 0
+}</pre>

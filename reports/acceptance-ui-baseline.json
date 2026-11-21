@@ -1,0 +1,31 @@
+{
+  "evidence_class": "static",
+  "commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "status_porcelain": "",
+  "files": [
+    {
+      "path": "frontend/README.md",
+      "sha256": "10a49dccb486b348e1ad182e1f6ee9919c356e82ce73c83e964c686973d0ee8b"
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "d60a9b05ecc0eb3f9f129b8ac7ac8ca4c0429c3b3bb7a7ccdb024595772b2e05"
+    },
+    {
+      "path": "frontend/scripts.js",
+      "sha256": "ed4902b96dc3e6463410437cbdfddf8f00f88894e26f006dd9c4efbee76a61ac"
+    },
+    {
+      "path": "frontend/styles.css",
+      "sha256": "3e6ffb751a1e64699f96b5ef24dc5715524b90d6a94c75b6964076f911720666"
+    },
+    {
+      "path": "frontend/nextjs/app/(gr)/page.tsx",
+      "sha256": "829525abf71f79eda37e12f9210fed503ccef0d9a6f9cf48c7dc29a2e0346fef"
+    },
+    {
+      "path": "frontend/nextjs/app/(gr)/_components/HomeScreen.tsx",
+      "sha256": "3c4b23615bce00569a0199dd2e8c57df5bbf71fae2c003ff442ad382c3d84e73"
+    }
+  ]
+}

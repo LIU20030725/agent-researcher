@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 030 U02 基础修复</title><h1>原生 prompt P1 在测试快照局部关闭；U02 保持 partial</h1><h2>预期与实际</h2><p>testing032：17/17记录通过，真实GPTR子进程和上游原模板函数执行，由profiler观察而非替换模板；最终模型HTTP为mock，socket/DNS禁止外联。Summary/Objective、Resource/Analytical、Resource/Formal最终请求包含原模板、问题、条件、目录、语气、证据约束和两个来源。每来源上限1不截断全局2条候选；3/4、3/4、2/2调用预算，最后一例评估因预算跳过；仅评估保持报告字节、一次dispatch及旧unknown。证明提示进入请求，不证明真实模型遵循或事实正确。</p><p>testing033：5/5，真实service/SQLite、adapter方法mock。点边界允许example.com及子域，拒绝evil-example.com及example.com.evil.com；非法域名/类型/语气拒绝；指定URL含越界项时整批不发请求；越界搜索候选不fetch；payload/retriever分别过滤越界web而保留非web。仅证明这些层的离线约束，不把mock扩展为实际供应商查询参数、DNS/重定向或live召回通过。</p><h2>真实界面证据复核</h2><p>leader-ui028的JSON、AX和JPG已核对。记录task97024a037c3a44758ddc4420ebd15365 V1 partial，Resource/Analytical/example.com/每来源1/仅web已保存并重新打开恢复。AX证明Resource选中及控件可设；截图显示Analytical、在线预设、1和example.com，Resource不在截图可见区域，依据AX和JSON。来源预算0、generate_report=false、calls_reserved=0、provider_requests=0、无documents。JSON未包含model_run键，按缺省读取为None，不能写成显式null字段。</p><p>保留浏览器提交后读取超时的过程：leader先API确认已创建，再只读重开，未重复提交。唯一创建及操作过程依据leader记录，本验收未重演。限定记录build fa42b31ce70087d19bed35d2c6a607687bc7d77e3543717d1f906e78b530bf4a、UI199c7970c3955a7b65c3cbf979a8048c6ab406da0a4415df2dd6201475f34eae。</p><h2>裁决与剩余项</h2><p>原固定custom_prompt绕过Summary/Resource模板与语气的P1在032快照范围局部关闭，历史缺陷保留。基础字段可操作/保存/重开恢复及033域名边界子门槛通过。没有证明全部15种语气、local/hybrid真实交互、全部预算取消路径或完整原版回归。Detailed/Deep完整流程仍未完成；任意外部MCP/Azure仍未支持；真实模型、宿主动态发现、clean-machine发行和三组对照仍未通过。U02总体partial。</p><p>复核步骤：读取032/033 HTML与测试源码、比较前后hash及当前文件，读取028任务JSON/AX并查看JPG；未执行测试、创建任务、修改应用或调用模型/来源。严重性：既有prompt P1局部解决，完整U02核心门槛保留。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T01:14:03.170629+08:00&quot;,
+  &quot;tests&quot;: [
+    {
+      &quot;test&quot;: &quot;032&quot;,
+      &quot;passed&quot;: 17,
+      &quot;stable_during_test&quot;: true,
+      &quot;current_hash_mismatches&quot;: []
+    },
+    {
+      &quot;test&quot;: &quot;033&quot;,
+      &quot;passed&quot;: 5,
+      &quot;stable_during_test&quot;: true,
+      &quot;current_hash_mismatches&quot;: []
+    }
+  ],
+  &quot;ui_task_id&quot;: &quot;97024a037c3a44758ddc4420ebd15365&quot;,
+  &quot;health&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;fa42b31ce70087d19bed35d2c6a607687bc7d77e3543717d1f906e78b530bf4a&quot;,
+    &quot;ui_build_hash&quot;: &quot;199c7970c3955a7b65c3cbf979a8048c6ab406da0a4415df2dd6201475f34eae&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;ui_evidence_class&quot;: &quot;leader_actual_IAB_evidence_independently_reviewed_not_acceptance_click&quot;,
+  &quot;model_run_field&quot;: &quot;absent; get(model_run) is None, not an explicit JSON null&quot;,
+  &quot;model_calls_this_review&quot;: 0,
+  &quot;network_calls_this_review&quot;: 0
+}</pre><h2>后续F09边界记录</h2><p>来源关联/精确重复组开发中，待独立测试。保留原docs和引用，默认来源独立性unknown；足够长已读文本精确相同、安全规范URL或真实family字段仅能支持保守可解释关联，不能等价为全量转载识别或独立来源佐证。既有document_id去重不足以关闭F09。</p>

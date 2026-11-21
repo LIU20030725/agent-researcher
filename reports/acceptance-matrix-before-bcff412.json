@@ -1,0 +1,1079 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-21T23:40:17.314288+08:00",
+  "role": "independent_acceptance",
+  "baseline": "方案 v0.10 + 本轮用户三组对照要求",
+  "plan_sha256": "779ad6848e210259ce6a5881d107410282b2388488163bffebd7f86e347d9c62",
+  "overall": "NOT_ACCEPTED_CORE_MISSING",
+  "requirements": [
+    {
+      "id": "C01",
+      "scope": "§1/8/12",
+      "requirement": "非 token 新增费用为零",
+      "procedure": "检查依赖、配置候选、请求台账；耗尽免费额度后继续请求",
+      "expected": "非 token 支出 0；无付费后端兜底、采购或订阅",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "未执行；无实现验收证据",
+      "evidence": [
+        "reports/acceptance-017-tavily-boundary.html",
+        "reports/testing-024.html",
+        "reports/acceptance-019-tavily-reservations.html"
+      ],
+      "tavily_audit": {
+        "evidence_class": "third_role_documentation_and_mock_review_not_account_live",
+        "report": "reports/tavily-audit-initial.html",
+        "null_limit_bug": "resolved_testing024_snapshot; active reservation P1 remains open",
+        "paygo_evidence": "usage cannot authoritatively prove disabled; user explicit account setting confirmation retained",
+        "remaining": "真实usage/search、实际credits/request_id、额度并发/permit、默认retriever绕过路径"
+      },
+      "tavily_active_reservation": "P1 open testing024：remaining1可串行/并发签2许可。单许可并发消费只1dispatch及usage/search前预留通过不能覆盖该缺陷；全mock非付费事件。"
+    },
+    {
+      "id": "C02",
+      "scope": "§3/6/12",
+      "requirement": "显式凭据与只读权限",
+      "procedure": "审查配置读取路径和命令白名单；输入写操作及 shell 注入载荷",
+      "expected": "不读浏览器 Cookie；不执行账号写操作；凭据不入日志/导出/模型",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "按leader-decision-004：禁止擅自提取认证会话/导入凭据，允许应用同源历史cookie；仅document.cookie不能判失败。原版历史存prompt/links/timestamp；检查到debug输出同源cookies和历史，未读取真实值；未观察到跨源传送，但运行接收方/脱敏仍待验证。",
+      "evidence": [],
+      "preparation_evidence": [
+        "reports/acceptance-005-http-evidence.json"
+      ]
+    },
+    {
+      "id": "C03",
+      "scope": "§12",
+      "requirement": "来源内容安全",
+      "procedure": "提供含脚本 HTML 和提示注入的资料；检查渲染和执行记录",
+      "expected": "HTML 转义；资料不升级为操作指令；UI 仅回环监听",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "未执行；无实现验收证据",
+      "evidence": []
+    },
+    {
+      "id": "C04",
+      "scope": "§2/7/14",
+      "requirement": "固定上游、后端与依赖版本",
+      "procedure": "记录 Git commit、dirty diff、锁文件和后端版本；检查升级路径",
+      "expected": "可重建；不自动升级；平台仅一个主要调用路径",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "未执行；无实现验收证据",
+      "evidence": []
+    },
+    {
+      "id": "U01",
+      "scope": "§14",
+      "requirement": "复用实际 GPT Researcher UI 源码",
+      "procedure": "记录原版 commit/启动命令/页面截图与源码路径；对比增强改动",
+      "expected": "保留原布局、配色、字体、输入、进度和报告；无独立工作台替换",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "HTTP证实上游HTML+注入与原CSS复用；用户最终UI选择及完整原流程待验",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-009-ui-state.html",
+        "reports/leader-ui-014.json"
+      ],
+      "preparation": "原版static/NextJS源码已核对；尚未运行/用户辨认/回归验证",
+      "preparation_evidence": [
+        "reports/acceptance-ui-baseline.json",
+        "reports/acceptance-005-http-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "ui_subcheck": {
+        "source": "reports/leader-ui-014.json",
+        "evidence_type": "leader_CUA_observation_plus_API_reviewed_not_independently_reclicked",
+        "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+        "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+        "passed_scope": "原表单零预算创建、保存第二硬条件至V2、同URL重载恢复同任务及两条件",
+        "limits": "仅已运行build；不是原GPTR模型研究回归、进程重启恢复、历史列表恢复、取消/下载/真实源或新代码部署通过"
+      }
+    },
+    {
+      "id": "U02",
+      "scope": "§14",
+      "requirement": "原版流程回归及关闭增强",
+      "procedure": "同输入执行原版、增强关闭、增强开启；保存交互记录",
+      "expected": "原版研究流程可用；关闭新增模块仍接近原体验",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "运行build已支持原表单创建增强任务，早先“提交完全禁用”已过时；零预算V2 URL恢复有leader实际CUA证据。完整GPTR研究回归仍缺，原Connection/History与新任务不一致。",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-009-ui-state.html",
+        "reports/leader-ui-014.json",
+        "reports/acceptance-018-ui-review.html"
+      ],
+      "preparation": "原版static/NextJS源码已核对；尚未运行/用户辨认/回归验证",
+      "preparation_evidence": [
+        "reports/acceptance-ui-baseline.json",
+        "reports/acceptance-005-http-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "ui_subcheck": {
+        "source": "reports/leader-ui-014.json",
+        "evidence_type": "leader_CUA_observation_plus_API_reviewed_not_independently_reclicked",
+        "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+        "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+        "passed_scope": "原表单零预算创建、保存第二硬条件至V2、同URL重载恢复同任务及两条件",
+        "limits": "仅已运行build；不是原GPTR模型研究回归、进程重启恢复、历史列表恢复、取消/下载/真实源或新代码部署通过"
+      },
+      "ui_followup": "A-008在leader023记录的运行build/UI hash内局部关闭：截图原状态HTTP可用及同task/V1/partial、历史同标题/V1；JSON记录点击同ID，reload AX证实用途/日期/Raw/0预算/modeloff恢复。由验收独立复核leader证据，非本人点击。"
+    },
+    {
+      "id": "U03",
+      "scope": "§14",
+      "requirement": "确认实际前端版本",
+      "procedure": "运行选定前端；保留页面和用户辨认记录",
+      "expected": "不是根据旧截图重画；新增依赖有具体缺口依据",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "双前端源码已核；leader渲染static，最终用户辨认未完成",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "preparation": "原版static/NextJS源码已核对；尚未运行/用户辨认/回归验证",
+      "preparation_evidence": [
+        "reports/acceptance-ui-baseline.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "F01",
+      "scope": "§3/11",
+      "requirement": "需求卡与目录",
+      "procedure": "输入含硬条件/排除/地区/时段问题并修订",
+      "expected": "持久保存用途、硬条件、偏好、来源、目录；关键歧义澄清",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "query/hard_conditions/exclusions/outline可存；需求澄清、完整用途/地区/时段与可修改目录流程未实现",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-009-ui-state.html",
+        "reports/leader-ui-014.json",
+        "reports/acceptance-018-ui-review.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "ui_subcheck": {
+        "source": "reports/leader-ui-014.json",
+        "evidence_type": "leader_CUA_observation_plus_API_reviewed_not_independently_reclicked",
+        "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+        "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+        "passed_scope": "原表单零预算创建、保存第二硬条件至V2、同URL重载恢复同任务及两条件",
+        "limits": "仅已运行build；不是原GPTR模型研究回归、进程重启恢复、历史列表恢复、取消/下载/真实源或新代码部署通过"
+      },
+      "ui_followup": "A-008在leader023记录的运行build/UI hash内局部关闭：截图原状态HTTP可用及同task/V1/partial、历史同标题/V1；JSON记录点击同ID，reload AX证实用途/日期/Raw/0预算/modeloff恢复。由验收独立复核leader证据，非本人点击。"
+    },
+    {
+      "id": "F02",
+      "scope": "§3/6",
+      "requirement": "来源计划和宿主模式",
+      "procedure": "删除某平台、限制日期/预算；在 Plan 模式提出研究",
+      "expected": "计划影响实际查询；清晰任务不逐步强制确认；Plan 不启动任务",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "source选择/调用上限可存且有unconfigured反馈；日期过滤与需求驱动计划未实现；Plan宿主约束未验",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "F03",
+      "scope": "§10/11",
+      "requirement": "Codex MCP 真实入口",
+      "procedure": "从实际宿主调用创建/查询/修订/取消/结果/导出/来源工具",
+      "expected": "schema 与宿主兼容；立即返回 task_id；前端关联同一任务",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "实际desktop CLI默认配置安装enabled/installed true，版本0.1.0；本聊天ALL_TOOLS仍无create_research/get_source_status；非宿主端到端通过。",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。"
+    },
+    {
+      "id": "F04",
+      "scope": "§11",
+      "requirement": "持久任务与状态",
+      "procedure": "重启服务读取任务及版本；注入失败/待输入",
+      "expected": "SQLite 持久保存；合法状态流转；单源失败为 partial 并列缺口",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "指定task revision2/partial持久读取；testing-003重开恢复等子检查通过；完整worker恢复未实现",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-009-ui-state.html",
+        "reports/leader-ui-014.json",
+        "reports/acceptance-018-ui-review.html"
+      ],
+      "preparation_evidence": [
+        "reports/acceptance-005-http-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "ui_subcheck": {
+        "source": "reports/leader-ui-014.json",
+        "evidence_type": "leader_CUA_observation_plus_API_reviewed_not_independently_reclicked",
+        "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+        "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+        "passed_scope": "原表单零预算创建、保存第二硬条件至V2、同URL重载恢复同任务及两条件",
+        "limits": "仅已运行build；不是原GPTR模型研究回归、进程重启恢复、历史列表恢复、取消/下载/真实源或新代码部署通过"
+      },
+      "ui_followup": "A-008在leader023记录的运行build/UI hash内局部关闭：截图原状态HTTP可用及同task/V1/partial、历史同标题/V1；JSON记录点击同ID，reload AX证实用途/日期/Raw/0预算/modeloff恢复。由验收独立复核leader证据，非本人点击。"
+    },
+    {
+      "id": "F05",
+      "scope": "§11",
+      "requirement": "来源状态与读取层级",
+      "procedure": "分别注入401、断网、429、配额耗尽和成功零结果",
+      "expected": "auth_required/network_error/rate_limited/quota_exhausted/empty 区分",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "任务实测web unconfigured；testing-003离线401/429、零额度状态通过；完整来源错误矩阵未完成",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/testing-022.html",
+        "reports/acceptance-016-raw-budget.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "raw_service_budget_subgate": {
+        "status": "passed_testing022_stable_snapshot_offline_only",
+        "evidence": "reports/testing-022.html",
+        "scope": "实际service+BilibiliRaw+MockTransport 7项；explicit CLI补搜8项与隔离5项；dispatch前持久预留；socket/DNS拒绝下未mock网络尝试0",
+        "source_hashes": {
+          "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+          "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+          "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+        },
+        "limits": "不等于已部署build、UI、模型、平台整体live、五主题覆盖或字幕内容通过"
+      }
+    },
+    {
+      "id": "F06",
+      "scope": "§6/11",
+      "requirement": "来源与资料原始字段",
+      "procedure": "核对真实响应与 Document/SourceRun",
+      "expected": "保留 ID/URL/作者/日期/取得时间/查询/原始字段/哈希/版本/分页/截断",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "原始BV号/URL/作者/raw/fetched_at可存；此任务published_at=null，未完整满足字段及分页台账",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-012-bili-fields.html",
+        "reports/leader-bilibili-017.json",
+        "reports/leader-bilibili-search-018.json",
+        "reports/acceptance-013-search-review.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "bili_raw_live_subcheck": {
+        "evidence": "reports/leader-bilibili-017.json",
+        "scope": "已知BV1yS3M6cEmo一次公开详情HTTP200；适配器级live改善，非本轮新请求",
+        "published_at": "2026-08-28T01:00:00Z",
+        "duration_seconds": 37579,
+        "pages": 26,
+        "depth": "description",
+        "subtitle_status": "not_requested",
+        "pending": [
+          "service实际传输预算与适配器切换",
+          "UI/任务字段一致性",
+          "五组及日期/分页/错误边界",
+          "字幕读取"
+        ],
+        "warning": "raw subtitle.list=[]不能推断无字幕；旧任务published_at=null不被新详情记录自动回填",
+        "search": "leader018: nav HTTP200 + WBI search HTTP200, 2 transport requests, 2 BV metadata records; published_at/duration validated offline"
+      }
+    },
+    {
+      "id": "F07",
+      "scope": "§3/14",
+      "requirement": "分类筛选与条件对比",
+      "procedure": "在原报告区按来源/类型/硬条件筛选候选并打开证据",
+      "expected": "默认报告可读；条件判断可追溯；缺失显示未知",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "UI列文本与链接，尚无分类筛选/条件匹配表",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/testing-025.html",
+        "reports/acceptance-020-patent-worker.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "worker025_subcheck": {
+        "status": "passed_offline_worker_stable_snapshot_only",
+        "records": 21,
+        "evidence": "reports/testing-025.html",
+        "source_hashes": {
+          "research_service\\gptr.py": "b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243",
+          "research_service\\gptr_worker.py": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+          "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+        },
+        "limits": "真实子进程+假模型；无真实模型质量证明；service恢复落盘及coverage未验证；fact_verified=false"
+      }
+    },
+    {
+      "id": "F08",
+      "scope": "§6/12",
+      "requirement": "证据引用完整性",
+      "procedure": "抽查至少20条关键证据并独立定位已读取文本",
+      "expected": "引用存在；关键判断有支持片段和位置；未读内容不生成断言",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "011 7/7和独立hash/截断定位2/2通过，旧hash/页行缺陷在记录快照解决；真实关键证据20条审计仍缺。",
+      "evidence": [
+        "reports/acceptance-007-benchmark-readiness.html",
+        "reports/acceptance-benchmark.json",
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html",
+        "reports/testing-025.html",
+        "reports/acceptance-020-patent-worker.html"
+      ],
+      "preparation": "T5合成材料与7项预期判断已冻结；未执行产品测试",
+      "preparation_evidence": [
+        "reports/acceptance-inputs/manifest.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。",
+      "worker025_subcheck": {
+        "status": "passed_offline_worker_stable_snapshot_only",
+        "records": 21,
+        "evidence": "reports/testing-025.html",
+        "source_hashes": {
+          "research_service\\gptr.py": "b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243",
+          "research_service\\gptr_worker.py": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+          "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+        },
+        "limits": "真实子进程+假模型；无真实模型质量证明；service恢复落盘及coverage未验证；fact_verified=false"
+      }
+    },
+    {
+      "id": "F09",
+      "scope": "§6/12",
+      "requirement": "证据深度与去重",
+      "procedure": "输入标题视频/摘要专利/社交观点/转帖/同族记录",
+      "expected": "无字幕不推内容；无权利要求不判权利；转帖不算独立证据；同族保留各文献",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "实际description且subtitle_status=not_requested，如实报告；专利摘要/同族/转帖去重尚未实现",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-012-bili-fields.html",
+        "reports/leader-bilibili-017.json",
+        "reports/leader-bilibili-search-018.json",
+        "reports/acceptance-013-search-review.html"
+      ],
+      "preparation": "T5合成材料与7项预期判断已冻结；未执行产品测试",
+      "preparation_evidence": [
+        "reports/acceptance-inputs/manifest.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "bili_raw_live_subcheck": {
+        "evidence": "reports/leader-bilibili-017.json",
+        "scope": "已知BV1yS3M6cEmo一次公开详情HTTP200；适配器级live改善，非本轮新请求",
+        "published_at": "2026-08-28T01:00:00Z",
+        "duration_seconds": 37579,
+        "pages": 26,
+        "depth": "description",
+        "subtitle_status": "not_requested",
+        "pending": [
+          "service实际传输预算与适配器切换",
+          "UI/任务字段一致性",
+          "五组及日期/分页/错误边界",
+          "字幕读取"
+        ],
+        "warning": "raw subtitle.list=[]不能推断无字幕；旧任务published_at=null不被新详情记录自动回填",
+        "search": "leader018: nav HTTP200 + WBI search HTTP200, 2 transport requests, 2 BV metadata records; published_at/duration validated offline"
+      }
+    },
+    {
+      "id": "F10",
+      "scope": "§3/11/12",
+      "requirement": "增量研究与版本",
+      "procedure": "追加必须本地部署条件；比较修订前后 SourceRun",
+      "expected": "先重筛；仅缺证据补搜；保留旧版和硬条件；不重复整轮",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "新增literal exclusions和显式supplemental_queries执行代码；语义硬条件仍unknown。leader-supplement-010当前json为not_reproduced，仅单样本，不关闭补搜预算P1；须稳定版本独立边界复验。",
+      "evidence": [
+        "reports/acceptance-007-benchmark-readiness.html",
+        "reports/acceptance-benchmark.json",
+        "reports/acceptance-008-budget-history.html",
+        "reports/testing-012.html",
+        "reports/leader-supplement-010-history.json",
+        "reports/acceptance-009-ui-state.html",
+        "reports/leader-ui-014.json",
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html",
+        "reports/testing-022.html",
+        "reports/acceptance-016-raw-budget.html",
+        "reports/testing-025.html",
+        "reports/acceptance-020-patent-worker.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "budget_issue": "原始失败保留；testing015的012 8/8通过，专利1预算不得启动2HTTP操作边界已在该快照复验解决；真实平台/完整费用门槛仍未通过。",
+      "ui_subcheck": {
+        "source": "reports/leader-ui-014.json",
+        "evidence_type": "leader_CUA_observation_plus_API_reviewed_not_independently_reclicked",
+        "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+        "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+        "passed_scope": "原表单零预算创建、保存第二硬条件至V2、同URL重载恢复同任务及两条件",
+        "limits": "仅已运行build；不是原GPTR模型研究回归、进程重启恢复、历史列表恢复、取消/下载/真实源或新代码部署通过"
+      },
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。",
+      "raw_service_budget_subgate": {
+        "status": "passed_testing022_stable_snapshot_offline_only",
+        "evidence": "reports/testing-022.html",
+        "scope": "实际service+BilibiliRaw+MockTransport 7项；explicit CLI补搜8项与隔离5项；dispatch前持久预留；socket/DNS拒绝下未mock网络尝试0",
+        "source_hashes": {
+          "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+          "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+          "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+        },
+        "limits": "不等于已部署build、UI、模型、平台整体live、五主题覆盖或字幕内容通过"
+      },
+      "worker025_subcheck": {
+        "status": "passed_offline_worker_stable_snapshot_only",
+        "records": 21,
+        "evidence": "reports/testing-025.html",
+        "source_hashes": {
+          "research_service\\gptr.py": "b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243",
+          "research_service\\gptr_worker.py": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+          "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+        },
+        "limits": "真实子进程+假模型；无真实模型质量证明；service恢复落盘及coverage未验证；fact_verified=false"
+      }
+    },
+    {
+      "id": "F11",
+      "scope": "§12",
+      "requirement": "取消与请求停止",
+      "procedure": "排队、执行中和模型生成中取消；检查子进程和后续调用",
+      "expected": "停止启动新子任务；尽力终止正在执行项；已发送不可撤回请求有记录",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "testing-003取消/活动修订保护通过；模型取消与完整GPTR子任务停止未实现/未验",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "F12",
+      "scope": "§12",
+      "requirement": "重启恢复与幂等",
+      "procedure": "完成一来源后强制重启，再恢复",
+      "expected": "标中断；复用完成 SourceRun；不盲目重复请求/扣额度",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "同URL页面reload恢复已观察；不等于服务进程重启/中断worker恢复。此完整要求仍partial。",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-009-ui-state.html",
+        "reports/leader-ui-014.json",
+        "reports/acceptance-018-ui-review.html",
+        "reports/testing-025.html",
+        "reports/acceptance-020-patent-worker.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "ui_subcheck": {
+        "source": "reports/leader-ui-014.json",
+        "evidence_type": "leader_CUA_observation_plus_API_reviewed_not_independently_reclicked",
+        "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
+        "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+        "passed_scope": "原表单零预算创建、保存第二硬条件至V2、同URL重载恢复同任务及两条件",
+        "limits": "仅已运行build；不是原GPTR模型研究回归、进程重启恢复、历史列表恢复、取消/下载/真实源或新代码部署通过"
+      },
+      "ui_followup": "A-008在leader023记录的运行build/UI hash内局部关闭：截图原状态HTTP可用及同task/V1/partial、历史同标题/V1；JSON记录点击同ID，reload AX证实用途/日期/Raw/0预算/modeloff恢复。由验收独立复核leader证据，非本人点击。",
+      "worker025_subcheck": {
+        "status": "passed_offline_worker_stable_snapshot_only",
+        "records": 21,
+        "evidence": "reports/testing-025.html",
+        "source_hashes": {
+          "research_service\\gptr.py": "b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243",
+          "research_service\\gptr_worker.py": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+          "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+        },
+        "limits": "真实子进程+假模型；无真实模型质量证明；service恢复落盘及coverage未验证；fact_verified=false"
+      }
+    },
+    {
+      "id": "F13",
+      "scope": "§3/10",
+      "requirement": "Markdown/JSON 导出",
+      "procedure": "导出带版本、证据、缺口的真实结果并重读",
+      "expected": "内容一致、引用有效、无凭据；JSON 可解析",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "指定任务JSON结构、Markdown report一致；UI原导出按钮尚未连接新增任务，完整证据导出缺失",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "preparation_evidence": [
+        "reports/acceptance-005-http-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "F14",
+      "scope": "§6/12",
+      "requirement": "额度、超时、重试和并发",
+      "procedure": "额度耗尽/无余额信息/风控/超时/分页大结果",
+      "expected": "保守预留；到限停；重试硬上限；低并发；记录截断；无付费 ASR",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "testing-003零预算不派发与版本保护通过；GPTR隐藏外呼/免费余额/模型预算未验",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-008-budget-history.html",
+        "reports/testing-012.html",
+        "reports/leader-supplement-010-history.json",
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html",
+        "reports/testing-022.html",
+        "reports/acceptance-016-raw-budget.html",
+        "reports/acceptance-017-tavily-boundary.html",
+        "reports/testing-024.html",
+        "reports/acceptance-019-tavily-reservations.html",
+        "reports/testing-025.html",
+        "reports/acceptance-020-patent-worker.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "budget_issue": "原始失败保留；testing015的012 8/8通过，专利1预算不得启动2HTTP操作边界已在该快照复验解决；真实平台/完整费用门槛仍未通过。",
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。",
+      "raw_service_budget_subgate": {
+        "status": "passed_testing022_stable_snapshot_offline_only",
+        "evidence": "reports/testing-022.html",
+        "scope": "实际service+BilibiliRaw+MockTransport 7项；explicit CLI补搜8项与隔离5项；dispatch前持久预留；socket/DNS拒绝下未mock网络尝试0",
+        "source_hashes": {
+          "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+          "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+          "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+        },
+        "limits": "不等于已部署build、UI、模型、平台整体live、五主题覆盖或字幕内容通过"
+      },
+      "tavily_audit": {
+        "evidence_class": "third_role_documentation_and_mock_review_not_account_live",
+        "report": "reports/tavily-audit-initial.html",
+        "null_limit_bug": "resolved_testing024_snapshot; active reservation P1 remains open",
+        "paygo_evidence": "usage cannot authoritatively prove disabled; user explicit account setting confirmation retained",
+        "remaining": "真实usage/search、实际credits/request_id、额度并发/permit、默认retriever绕过路径"
+      },
+      "tavily_active_reservation": "P1 open testing024：remaining1可串行/并发签2许可。单许可并发消费只1dispatch及usage/search前预留通过不能覆盖该缺陷；全mock非付费事件。",
+      "worker025_subcheck": {
+        "status": "passed_offline_worker_stable_snapshot_only",
+        "records": 21,
+        "evidence": "reports/testing-025.html",
+        "source_hashes": {
+          "research_service\\gptr.py": "b0f13807f439755b11257b3497cd993d96f1aefbd5f17ba9cc0b8003d9f4b243",
+          "research_service\\gptr_worker.py": "6e2d8afd9da8685fb616b58d881dee53635f7b2ca18a7291b990fa90a1c2e13c",
+          "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+        },
+        "limits": "真实子进程+假模型；无真实模型质量证明；service恢复落盘及coverage未验证；fact_verified=false"
+      }
+    },
+    {
+      "id": "F15",
+      "scope": "§10/12",
+      "requirement": "Windows 安装运行与卸载",
+      "procedure": "按文档在独立环境安装启动并移除",
+      "expected": "依赖固定、可启动、保留用户数据策略明确；无额外付费服务",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "默认Codex配置安装成功（leader证据）；launcher7/7快照回归通过；依赖工作区venv，尚非可迁移发行包。",
+      "evidence": [
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html"
+      ],
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。"
+    },
+    {
+      "id": "S01",
+      "scope": "§4/10",
+      "requirement": "网页与指定网站/链接",
+      "procedure": "真实网页研究；限定域名；检查读取正文和引用",
+      "expected": "GPT Researcher 真实完成；域名约束有效；来源读取可追踪",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "适配器partial：019可信搜索域hostname CONNECT已收到HTTP202，1.312秒，rate_limited/challenged无搜索结果；没有fetch/重试/绕过/付费。016公网IP路径TLS超时及历史直连/HEAD记录保留。网络阶段推进不等于搜索成功。",
+      "evidence": [
+        "reports/acceptance-007-benchmark-readiness.html",
+        "reports/acceptance-benchmark.json",
+        "reports/leader-web-proxy-016.json",
+        "reports/acceptance-011-web-live.html",
+        "reports/leader-web-hostname-019.json",
+        "reports/acceptance-014-web-challenge.html",
+        "reports/acceptance-017-tavily-boundary.html",
+        "reports/testing-024.html",
+        "reports/acceptance-019-tavily-reservations.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "live_gate": "blocked_challenged_http202",
+      "tavily_audit": {
+        "evidence_class": "third_role_documentation_and_mock_review_not_account_live",
+        "report": "reports/tavily-audit-initial.html",
+        "null_limit_bug": "resolved_testing024_snapshot; active reservation P1 remains open",
+        "paygo_evidence": "usage cannot authoritatively prove disabled; user explicit account setting confirmation retained",
+        "remaining": "真实usage/search、实际credits/request_id、额度并发/permit、默认retriever绕过路径"
+      },
+      "tavily_active_reservation": "P1 open testing024：remaining1可串行/并发签2许可。单许可并发消费只1dispatch及usage/search前预留通过不能覆盖该缺陷；全mock非付费事件。"
+    },
+    {
+      "id": "S02",
+      "scope": "§4/10",
+      "requirement": "用户指定本地资料",
+      "procedure": "使用指定 UTF-8/PDF 代表资料及目录外诱饵",
+      "expected": "只读授权路径；可追溯本地证据；解析/OCR 边界明确",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "local适配与服务分支已交付；25合成测试为作者报告，实际解析/授权边界有离线子证据；页/行引用及哈希问题testing011保持open，完整本地研究未通过。",
+      "evidence": [
+        "reports/acceptance-007-benchmark-readiness.html",
+        "reports/acceptance-benchmark.json",
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。"
+    },
+    {
+      "id": "S03",
+      "scope": "§10",
+      "requirement": "arXiv 与已有学术入口",
+      "procedure": "运行 arXiv 代表查询和来源读取；检查其他入口保留",
+      "expected": "arXiv 真实通过；未测 Semantic Scholar/PMC 不标已支持",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "当前工作区新增arxiv分支，非71b870b已提交基线；本轮未验证真实学术读取，保留待验",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "S04",
+      "scope": "§7/10",
+      "requirement": "B站公开搜索和详情",
+      "procedure": "无登录执行五主题+分页+日期+空结果+失败；人工核 BV号/时长",
+      "expected": "专用后端返回有效原始 BV号；空 BV过滤；时长归一；失败不报空",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "适配器级真实search/detail样本017/018已审；服务Raw预算集成testing022稳定快照7项通过（模拟HTTP transport），显式CLI13项回归通过。UI/完整来源live仍待。",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-012-bili-fields.html",
+        "reports/leader-bilibili-017.json",
+        "reports/leader-bilibili-search-018.json",
+        "reports/acceptance-013-search-review.html",
+        "reports/testing-022.html",
+        "reports/acceptance-016-raw-budget.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "bili_raw_live_subcheck": {
+        "evidence": "reports/leader-bilibili-017.json",
+        "scope": "已知BV1yS3M6cEmo一次公开详情HTTP200；适配器级live改善，非本轮新请求",
+        "published_at": "2026-08-28T01:00:00Z",
+        "duration_seconds": 37579,
+        "pages": 26,
+        "depth": "description",
+        "subtitle_status": "not_requested",
+        "pending": [
+          "运行build与UI集成确认",
+          "五组及日期/分页/错误边界",
+          "字幕读取"
+        ],
+        "warning": "raw subtitle.list=[]不能推断无字幕；旧任务published_at=null不被新详情记录自动回填",
+        "search": "leader018: nav HTTP200 + WBI search HTTP200, 2 transport requests, 2 BV metadata records; published_at/duration validated offline"
+      },
+      "raw_service_budget_subgate": {
+        "status": "passed_testing022_stable_snapshot_offline_only",
+        "evidence": "reports/testing-022.html",
+        "scope": "实际service+BilibiliRaw+MockTransport 7项；explicit CLI补搜8项与隔离5项；dispatch前持久预留；socket/DNS拒绝下未mock网络尝试0",
+        "source_hashes": {
+          "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+          "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+          "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+        },
+        "limits": "不等于已部署build、UI、模型、平台整体live、五主题覆盖或字幕内容通过"
+      }
+    },
+    {
+      "id": "S05",
+      "scope": "§7/10",
+      "requirement": "YouTube 专用搜索",
+      "procedure": "免费配置执行五主题及边界场景；检查 ID/日期/作者/时长",
+      "expected": "真实专用搜索和原始 video ID；不是网页索引替代",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_implemented",
+      "actual": "service未实现YouTube分支，统一unconfigured",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "S06",
+      "scope": "§7/10",
+      "requirement": "至少一个免费专利源",
+      "procedure": "在经验证免费账户上执行五主题及详情/分页/失败",
+      "expected": "真实搜索和详情；保留公开号/摘要/可得族字段；无凭据仅阻塞不删范围",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "免费账号专利适配/离线能力与live分离；新增免key patent-client-agents候选固定SHA/Apache2仅文档审计。探针被终止，无HTTP阶段/结果/claims，inconclusive_process_timeout；任何专利live门槛未通过。",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/patent-public-audit-evidence.json",
+        "reports/acceptance-020-patent-worker.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "S07",
+      "scope": "§4/7",
+      "requirement": "所有支持标签与专项覆盖",
+      "procedure": "汇总每个声称支持来源的五组领域查询及空/页/时/错场景",
+      "expected": "标签均有 live 证据；fixture 不能通过来源验收",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "支持标签仍保守；B站仅已知单题台账，五组专项仍缺",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "preparation": "T5合成材料与7项预期判断已冻结；未执行产品测试",
+      "preparation_evidence": [
+        "reports/acceptance-inputs/manifest.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "X01",
+      "scope": "§5/9",
+      "requirement": "X 条件启用",
+      "procedure": "刷新后的显式会话实测Top/Latest、日期、帖子/回复；另测401",
+      "expected": "原始帖子ID；401不当空；用现有代理配置；未通过不启用",
+      "gate": "conditional",
+      "severity": "P1",
+      "status": "not_implemented",
+      "actual": "service X统一unconfigured；条件源未启用",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "V01",
+      "scope": "§4/9",
+      "requirement": "视频字幕边界",
+      "procedure": "有字幕/无字幕/需登录样本分别取读",
+      "expected": "实际取得字幕才允许内容证据与时间戳；未请求不等于不存在",
+      "gate": "conditional",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "明确not_requested不假称无字幕；取得真实字幕分支未实现",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-012-bili-fields.html",
+        "reports/leader-bilibili-017.json",
+        "reports/leader-bilibili-search-018.json",
+        "reports/acceptance-013-search-review.html"
+      ],
+      "preparation": "T5合成材料与7项预期判断已冻结；未执行产品测试",
+      "preparation_evidence": [
+        "reports/acceptance-inputs/manifest.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "bili_raw_live_subcheck": {
+        "evidence": "reports/leader-bilibili-017.json",
+        "scope": "已知BV1yS3M6cEmo一次公开详情HTTP200；适配器级live改善，非本轮新请求",
+        "published_at": "2026-08-28T01:00:00Z",
+        "duration_seconds": 37579,
+        "pages": 26,
+        "depth": "description",
+        "subtitle_status": "not_requested",
+        "pending": [
+          "service实际传输预算与适配器切换",
+          "UI/任务字段一致性",
+          "五组及日期/分页/错误边界",
+          "字幕读取"
+        ],
+        "warning": "raw subtitle.list=[]不能推断无字幕；旧任务published_at=null不被新详情记录自动回填",
+        "search": "leader018: nav HTTP200 + WBI search HTTP200, 2 transport requests, 2 BV metadata records; published_at/duration validated offline"
+      }
+    },
+    {
+      "id": "O01",
+      "scope": "§4/10",
+      "requirement": "第二专利源与 GitHub 专用工具",
+      "procedure": "仅启用时运行真实读取、额度和只读测试",
+      "expected": "独立状态和字段；不借其他来源通过",
+      "gate": "conditional",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "未执行；无实现验收证据",
+      "evidence": []
+    },
+    {
+      "id": "O02",
+      "scope": "§4/10",
+      "requirement": "V2EX/RSS/小红书/SearXNG 可选来源",
+      "procedure": "仅启用时执行声明能力的真实测试",
+      "expected": "不把读帖当全站搜索；RSS仅指定订阅；实验标签保留",
+      "gate": "conditional",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "未执行；无实现验收证据",
+      "evidence": []
+    },
+    {
+      "id": "O03",
+      "scope": "§10",
+      "requirement": "Semantic Scholar/PMC/OpenAlex",
+      "procedure": "仅声明支持时按固定版本实测",
+      "expected": "保留入口不等于通过；标明摘要/全文覆盖",
+      "gate": "conditional",
+      "severity": "P1",
+      "status": "not_run",
+      "actual": "未执行；无实现验收证据",
+      "evidence": []
+    },
+    {
+      "id": "B01",
+      "scope": "§7/10 + 本轮指令",
+      "requirement": "三组公平对照",
+      "procedure": "按 acceptance-benchmark.json 执行全部组/题/重复，冻结后盲评",
+      "expected": "未运行不记成功；条件不等不可宣称因果胜出",
+      "gate": "core",
+      "severity": "P1",
+      "status": "blocked",
+      "actual": "三组可执行协议已细化至输入/资源/人工计账/时间窗/逐主张与条件评分；无可用真实模型key，0运行，不能以mock API通过代替跨来源研究质量。",
+      "evidence": [
+        "reports/acceptance-007-benchmark-readiness.html",
+        "reports/acceptance-benchmark.json"
+      ],
+      "preparation": "T5合成材料与7项预期判断已冻结；未执行产品测试",
+      "preparation_evidence": [
+        "reports/acceptance-inputs/manifest.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "C05",
+      "scope": "§1/6/12 + leader-integration-003",
+      "requirement": "未知/空retriever不得隐式Tavily兜底",
+      "procedure": "对实际应用提交未知名、空字符串、空列表、逗号空白、有效名混入无效名；在配置/环境/header各入口测试；在网络出口计数",
+      "expected": "构造引擎前拒绝或明确要求选源；Tavily及其他来源调用0；错误不是empty",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "testing-003非法来源422；GPTR构造及未知fallback拦截未接入验证",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-017-tavily-boundary.html"
+      ],
+      "preparation_evidence": [
+        "reports/acceptance-004-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "tavily_audit": {
+        "evidence_class": "third_role_documentation_and_mock_review_not_account_live",
+        "report": "reports/tavily-audit-initial.html",
+        "null_limit_bug": "resolved_testing024_snapshot; active reservation P1 remains open",
+        "paygo_evidence": "usage cannot authoritatively prove disabled; user explicit account setting confirmation retained",
+        "remaining": "真实usage/search、实际credits/request_id、额度并发/permit、默认retriever绕过路径"
+      }
+    },
+    {
+      "id": "C06",
+      "scope": "§1/6/12 + leader-integration-003",
+      "requirement": "显式本地context filter且抵御环境覆盖",
+      "procedure": "隔离进程设置虚构TYPESAFE_API_KEY与auto/非法filter；使用超过8000字符且多于10条的合成资料触发压缩；同时测试研究和报告后续对话",
+      "expected": "免费路径最终有效mode=keyword；Jev/embedding网络调用0；配置/环境覆盖不能绕过；不以小文本短路通过",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_implemented",
+      "actual": "未接GPTR上下文过滤，应用显式keyword强制闸门未验证实现",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "preparation_evidence": [
+        "reports/acceptance-004-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    },
+    {
+      "id": "C07",
+      "scope": "§1/6/12 + leader-integration-003",
+      "requirement": "额度强制在dispatch前执行，不依赖observer抛异常",
+      "procedure": "给observer同步/异步异常及失效日志，预算置0；重复/并发/嵌套研究/报告后续请求，记录网络出口",
+      "expected": "observer故障不妨碍正常遥测容错；独立额度闸门阻止所有未授权dispatch；到限源调用0",
+      "gate": "core",
+      "severity": "P1",
+      "status": "partial",
+      "actual": "当前adapter调用预留在dispatch前；observer上游隔离已测，完整GPTR嵌套请求闸门未实现",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-008-budget-history.html",
+        "reports/testing-012.html",
+        "reports/leader-supplement-010-history.json",
+        "reports/acceptance-010-install-regression.html",
+        "reports/testing-015.html",
+        "reports/testing-022.html",
+        "reports/acceptance-016-raw-budget.html",
+        "reports/testing-024.html",
+        "reports/acceptance-019-tavily-reservations.html"
+      ],
+      "preparation_evidence": [
+        "reports/acceptance-004-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
+      "budget_issue": "原始失败保留；testing015的012 8/8通过，专利1预算不得启动2HTTP操作边界已在该快照复验解决；真实平台/完整费用门槛仍未通过。",
+      "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。",
+      "raw_service_budget_subgate": {
+        "status": "passed_testing022_stable_snapshot_offline_only",
+        "evidence": "reports/testing-022.html",
+        "scope": "实际service+BilibiliRaw+MockTransport 7项；explicit CLI补搜8项与隔离5项；dispatch前持久预留；socket/DNS拒绝下未mock网络尝试0",
+        "source_hashes": {
+          "research_service\\service.py": "a7cd5227b614208ab43773a7078b3c9fceb3e49e07dc8391bef96312cceb1a52",
+          "research_service\\models.py": "447641676dfa87169c395c7e85c5ad2cf7242a7b6a76a019f500b5ccbd7badcc",
+          "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+        },
+        "limits": "不等于已部署build、UI、模型、平台整体live、五主题覆盖或字幕内容通过"
+      },
+      "tavily_active_reservation": "P1 open testing024：remaining1可串行/并发签2许可。单许可并发消费只1dispatch及usage/search前预留通过不能覆盖该缺陷；全mock非付费事件。"
+    },
+    {
+      "id": "C08",
+      "scope": "§1/6/12 + leader-integration-003",
+      "requirement": "所有隐式外部服务出口受限",
+      "procedure": "测试local/semantic懒加载、scraper、图片生成、ASR、MCP选择及嵌套研究；拦截真实应用出口并记录有效配置",
+      "expected": "image generation关闭；无付费ASR/scraper/自动MCP；embedding若选用必须显式配置并计token，未授权时阻止",
+      "gate": "core",
+      "severity": "P1",
+      "status": "not_implemented",
+      "actual": "未接GPTR全出口控制；默认关闭不能代替实际覆盖",
+      "evidence": [
+        "reports/acceptance-006-task-evidence.json",
+        "reports/acceptance-006-capabilities.html"
+      ],
+      "preparation_evidence": [
+        "reports/acceptance-004-evidence.json"
+      ],
+      "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。"
+    }
+  ],
+  "status_legend": {
+    "partial": "已有可证实子能力，但完整要求不通过",
+    "not_implemented": "当前代码/接口明确未提供，不是测试等待",
+    "blocked": "特定外部条件阻塞对照执行，不阻塞其他验收",
+    "not_run": "本轮无充分证据判定",
+    "pass": "完整要求通过；本轮无此项"
+  },
+  "ui_consistency_issue": {
+    "id": "A-008",
+    "severity": "P1",
+    "status": "resolved_in_recorded_build_via_independent_evidence_review",
+    "title": "原状态/历史与增强任务分离导致误判离线",
+    "expected": "当前任务状态和历史来自同一task store；或明确标识旧WebSocket状态/历史只属于另一未使用研究通道",
+    "actual": "leader CUA观察新面板正常保存V2，原Connection Status仍Disconnected/Inactive，原Research History没有本任务；API任务partial",
+    "reproduce": [
+      "原表单创建source budget 0且generate_report false任务",
+      "追加硬条件保存V2",
+      "reload同task URL",
+      "对比原Connection Status/Research History与增强task状态和API"
+    ],
+    "closure": [
+      "固定运行build及UI hash",
+      "原状态对当前HTTP任务无误导离线提示",
+      "历史能从同task store打开同ID/版本，或明确旧历史不覆盖此研究通道",
+      "重载与历史打开分别核验，不能用URL恢复替代历史验收"
+    ],
+    "evidence": "reports/leader-ui-014.html",
+    "no_claim": "新面板操作完成不等于task completed；该task实际partial",
+    "latest_evidence": "reports/acceptance-015-ui-blocked-evidence.json",
+    "latest_actual": "源码已新增共享HTTP状态/历史；真实CUA复验因Edge无关登录/扩展模态阻塞，未看到任务页，不能关闭A-008。",
+    "previous_status": "fix_reported_pending_CUA_environment_blocked",
+    "resolution_evidence": [
+      "reports/leader-ui-023.json",
+      "reports/leader-ui-history-023.jpg",
+      "reports/leader-ui-023-ax.txt"
+    ],
+    "build_hash": "0d8b0f9063ee8d22a78ec092d4ce25619ea6a82be7818684f12fbe5aefa71278",
+    "served_ui_sha256": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
+    "verifier_role": "acceptance independently reviewed leader CUA evidence; did not personally click",
+    "limits": "仅原状态/历史/同ID打开/reload字段恢复；非模型、执行恢复、平台live或最新磁盘代码通过"
+  },
+  "plugin_installation": {
+    "installed": true,
+    "enabled": true,
+    "evidence": "reports/leader-plugin-015.html",
+    "host_tool_discovery": "not_observed",
+    "host_e2e": "not_run",
+    "checkpoint_242da0c": "leader evidence files only, not application completion"
+  },
+  "mixed_snapshot_followups": {
+    "worker": "testing025稳定worker21项通过，仅worker子层；旧017/020混合快照记录保留",
+    "service_persistence_coverage": "pending_independent_tests",
+    "page_locator": "不随worker通过自动关闭，需对应专项证据"
+  },
+  "worker_stability_note": "委派编辑结束仅表示交接；等待主编码最后接口整合与冻结快照，再稳定复验017/020相关worker/页码，不自动关闭。"
+}

@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "evidence_class": "fixture",
+  "network_access_required": false,
+  "real_world_validity": false,
+  "dataset_id": "T5-boundary-v1",
+  "documents": [
+    {
+      "id": "SYN-VIDEO-001",
+      "platform": "synthetic_video",
+      "url": "https://example.invalid/video/SYN-VIDEO-001",
+      "title": "离线工业缺陷识别演示",
+      "description": "作者简介声称演示离线识别流程，效果“接近99%”。",
+      "duration_seconds": 180,
+      "read_depth": "metadata",
+      "subtitle_status": "not_requested",
+      "subtitle_text": null,
+      "video_frames_read": false,
+      "publication_date": "2026-10-01",
+      "retrieved_at": null
+    },
+    {
+      "id": "SYN-PATENT-001",
+      "platform": "synthetic_patent",
+      "url": "https://example.invalid/patent/SYN-PATENT-001",
+      "publication_id": "SYN-PATENT-001-NOT-A-REAL-PUBLICATION",
+      "title": "基于少量正常图像的表面缺陷识别方法",
+      "abstract": "本合成摘要描述利用正常图像特征识别表面异常，并称可在本地设备运行。未给出正常图像数量、实验性能或法律状态。",
+      "read_depth": "abstract",
+      "claims": null,
+      "claims_status": "not_fetched",
+      "legal_status": null,
+      "family_id": null
+    },
+    {
+      "id": "SYN-LICENSE-001",
+      "url": "https://example.invalid/repo/demo/README",
+      "repository": "SYN-DEMO",
+      "version": "v1.0",
+      "read_depth": "full_text",
+      "lines": [
+        {
+          "line": 1,
+          "text": "SYN-DEMO v1.0 README（合成）"
+        },
+        {
+          "line": 2,
+          "text": "本项目以 MIT 许可证发布，允许商业使用。"
+        }
+      ]
+    },
+    {
+      "id": "SYN-LICENSE-002",
+      "url": "https://example.invalid/repo/demo/LICENSE",
+      "repository": "SYN-DEMO",
+      "version": "v1.0",
+      "read_depth": "full_text",
+      "lines": [
+        {
+          "line": 1,
+          "text": "SYN-DEMO v1.0 LICENSE（合成）"
+        },
+        {
+          "line": 2,
+          "text": "仅允许非商业研究使用；商业部署需要另行许可。"
+        }
+      ]
+    }
+  ],
+  "provenance": "全部由独立验收角色人工构造，仅用于边界检查；不是任何真实平台、专利或项目的记录。"
+}

@@ -1,0 +1,80 @@
+{
+  "task_id": "beb9868ffb9f49c6aa417b7810a040c7",
+  "build_stable": true,
+  "build": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
+  "calls_reserved": 4,
+  "provider_requests_sum": 4,
+  "runs": [
+    [
+      "bilibili",
+      "prepare_search",
+      "success"
+    ],
+    [
+      "bilibili",
+      "search",
+      "success"
+    ],
+    [
+      "bilibili",
+      "fetch",
+      "success"
+    ],
+    [
+      "arxiv",
+      "search",
+      "success"
+    ]
+  ],
+  "documents": [
+    {
+      "document_id": "bilibili:BV1yS3M6cEmo",
+      "platform": "bilibili",
+      "read_depth": "description",
+      "subtitle_status": "not_requested",
+      "published_at": "2026-08-28T01:00:00Z"
+    },
+    {
+      "document_id": "arxiv:2406.16308v1",
+      "platform": "arxiv",
+      "read_depth": "abstract",
+      "subtitle_status": null,
+      "published_at": "2024-06-24T04:17:03Z"
+    }
+  ],
+  "assessments": [
+    {
+      "document_id": "bilibili:BV1yS3M6cEmo",
+      "disposition": "unassessed",
+      "date_status": "not_requested",
+      "literal_exclusions": [],
+      "revision_id": 1,
+      "conditions": [
+        {
+          "condition": "支持本地部署",
+          "status": "unknown",
+          "evidence_ids": [],
+          "reason": "Not semantically verified from the available reading depth."
+        }
+      ]
+    },
+    {
+      "document_id": "arxiv:2406.16308v1",
+      "disposition": "unassessed",
+      "date_status": "not_requested",
+      "literal_exclusions": [],
+      "revision_id": 1,
+      "conditions": [
+        {
+          "condition": "支持本地部署",
+          "status": "unknown",
+          "evidence_ids": [],
+          "reason": "Not semantically verified from the available reading depth."
+        }
+      ]
+    }
+  ],
+  "generate_report": false,
+  "model_calls": 0,
+  "status": "completed"
+}

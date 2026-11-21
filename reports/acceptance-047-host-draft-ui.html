@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 047 宿主与草稿UI</title><h1>CLI发现改善、宿主E2E未过；隔离草稿显示局部通过</h1><p>复核038脱敏JSONL：一次get_research调用开始/失败事件属于同一item；原生CLI确已发现并选择插件工具，never策略拒绝派发，无任务数据。039内置审批模式仅turn.started及workspace routing失败，60秒终止，无工具/审批事件，不能称自动审批拒绝。当前桌面聊天发现与宿主读取E2E均未证明。</p><p>038宿主usage input95146（cached84352）、output216；不是研究服务模型调用，实际金额未知。039无usage，不能计零。验收本轮无新模型调用。原始stderr含其他连接器认证参数未保存，不读取、恢复或传播该内容；仅审阅已脱敏事件。</p><p>040实际原UI+FastAPI隔离8766展示testing037真实fake-worker中断夹具。已看AX与JPG：展开AX为introduction/INTRO_TEST；截图停在折叠帧，仅证明入口、unknown六条记录和非完整报告提示。API记录report空、草稿等于fixture、主库404、临时写405由leader观察。不是本人重新CUA或重新探测隔离服务。</p><p>临时后台build837b65a1处日志修复批，与冻结版不同；UI2cbf32d5一致。只接受静态草稿显示，不能关闭日志P1或声称引擎/真实模型质量通过；图标资源不全，不作完整视觉验收。原类单主题/Deep及整体仍未通过。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T02:05:15.488995+08:00&quot;,
+  &quot;host038&quot;: &quot;native CLI discovered get_research; approval policy never blocked; no data&quot;,
+  &quot;host038_usage&quot;: {
+    &quot;input_tokens&quot;: 95146,
+    &quot;cached_input_tokens&quot;: 84352,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;output_tokens&quot;: 216,
+    &quot;reasoning_output_tokens&quot;: 0
+  },
+  &quot;host039&quot;: &quot;workspace routing failure; timeout terminated; no tool or approval decision observed; usage unknown&quot;,
+  &quot;desktop_chat_discovery&quot;: &quot;unproven&quot;,
+  &quot;host_e2e&quot;: &quot;not_passed&quot;,
+  &quot;draft_ui&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f&quot;,
+      &quot;ui_build_hash&quot;: &quot;2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;fixture&quot;: &quot;reports/testing-037-interrupted-task.json&quot;,
+    &quot;viewer_port&quot;: 8766,
+    &quot;task_id&quot;: &quot;dddddddddddddddddddddddddddddddd&quot;,
+    &quot;report_is_empty&quot;: true,
+    &quot;stage_draft_equals_fixture&quot;: true,
+    &quot;readonly_post_status&quot;: 405,
+    &quot;primary_service_fixture_status&quot;: 404,
+    &quot;source_calls&quot;: 0,
+    &quot;model_status&quot;: &quot;unknown&quot;,
+    &quot;fixture_ledger_entries&quot;: 6
+  },
+  &quot;evidence_class&quot;: &quot;independent review of sanitized leader events and AX/JPG; no reexecution&quot;,
+  &quot;source_calls_this_review&quot;: 0,
+  &quot;model_calls_this_review&quot;: 0
+}</pre>

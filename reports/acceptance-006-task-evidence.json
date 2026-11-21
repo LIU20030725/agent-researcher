@@ -1,0 +1,151 @@
+{
+  "task_id": "ad9bbe7a556d42f78717eba049bd0cf2",
+  "status": "partial",
+  "revision_id": 2,
+  "calls_reserved": 3,
+  "brief": {
+    "query": "工业视觉",
+    "hard_conditions": [
+      "必须本地部署",
+      "<=100张正常图像"
+    ],
+    "exclusions": [],
+    "outline": [],
+    "sources": [
+      "bilibili",
+      "web"
+    ],
+    "max_source_calls": 3,
+    "max_results": 2
+  },
+  "gaps": [
+    "web: not enabled; no request sent.",
+    "Revision reuses saved documents; condition assessment and supplemental search not yet implemented."
+  ],
+  "revisions": [
+    {
+      "revision_id": 1,
+      "brief": {
+        "query": "工业视觉",
+        "hard_conditions": [
+          "必须本地部署"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "sources": [
+          "bilibili",
+          "web"
+        ],
+        "max_source_calls": 3,
+        "max_results": 2
+      },
+      "report": "# 工业视觉\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n- 必须本地部署\n\n## Sources\n- 海康工业视觉快速入门 — https://www.bilibili.com/video/BV1yS3M6cEmo (description; subtitles not requested)\n- 强推！这可能是B站最好的机器视觉Halcon教程了，6小时从软件安装到项目实战，通俗易懂，让你一口气吃透机器视觉的所有核心知识！人工智能|深度学习|计算机视觉 — https://www.bilibili.com/video/BV1ghtRzZEHu (description; subtitles not requested)\n\n## Gaps\n- web: not enabled; no request sent."
+    }
+  ],
+  "source_runs": [
+    {
+      "platform": "bilibili",
+      "operation": "search",
+      "query": "工业视觉",
+      "status": "success",
+      "started_at": "2026-11-21T15:47:07.791474+00:00",
+      "backend_version": "bilibili-cli 0.6.2",
+      "result_count": 2,
+      "retries": 0,
+      "finished_at": "2026-11-21T15:47:12.233971+00:00"
+    },
+    {
+      "platform": "bilibili",
+      "operation": "fetch",
+      "query": "工业视觉",
+      "status": "success",
+      "started_at": "2026-11-21T15:47:12.248473+00:00",
+      "backend_version": "bilibili-cli 0.6.2",
+      "result_count": 1,
+      "retries": 0,
+      "finished_at": "2026-11-21T15:47:14.174473+00:00"
+    },
+    {
+      "platform": "bilibili",
+      "operation": "fetch",
+      "query": "工业视觉",
+      "status": "success",
+      "started_at": "2026-11-21T15:47:14.178984+00:00",
+      "backend_version": "bilibili-cli 0.6.2",
+      "result_count": 1,
+      "retries": 0,
+      "finished_at": "2026-11-21T15:47:16.258976+00:00"
+    },
+    {
+      "platform": "web",
+      "status": "unconfigured",
+      "result_count": 0,
+      "error": "Not enabled: validated free configuration and adapter required."
+    }
+  ],
+  "documents": [
+    {
+      "original_id": "BV1yS3M6cEmo",
+      "url": "https://www.bilibili.com/video/BV1yS3M6cEmo",
+      "title": "海康工业视觉快速入门",
+      "read_depth": "description",
+      "subtitle_status": "not_requested",
+      "published_at": null,
+      "description": "海康工业视觉快速入门",
+      "fetched_at": "2026-11-21T15:47:14.174025+00:00"
+    },
+    {
+      "original_id": "BV1ghtRzZEHu",
+      "url": "https://www.bilibili.com/video/BV1ghtRzZEHu",
+      "title": "强推！这可能是B站最好的机器视觉Halcon教程了，6小时从软件安装到项目实战，通俗易懂，让你一口气吃透机器视觉的所有核心知识！人工智能|深度学习|计算机视觉",
+      "read_depth": "description",
+      "subtitle_status": "not_requested",
+      "published_at": null,
+      "description": "本课程聚焦工业级机器视觉开发，以Halcon为核心工具，系统讲解图像处理、缺陷检测、尺寸测量等核心算法应用。课程从Halcon基础语法与开发环境搭建入手，深度解析图像预处理（滤波、边缘提取）、标定定位、OCR识别等关键技术，结合工业场景案例（如电子元件检测、包装印刷品瑕疵识别）演示完整项目开发流程。学员将通过实战掌握Halcon与C#/Python的集成开发方法，并学习如何优化算法效率以适应产线实时检测需求，最终具备独立开发高效、稳定工业视觉系统的能力。",
+      "fetched_at": "2026-11-21T15:47:16.258976+00:00"
+    }
+  ],
+  "evidence_count": 0,
+  "export_json_equal": true,
+  "export_md_equal": true,
+  "report": "# 工业视觉\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n- 必须本地部署\n- <=100张正常图像\n\n## Sources\n- 海康工业视觉快速入门 — https://www.bilibili.com/video/BV1yS3M6cEmo (description; subtitles not requested)\n- 强推！这可能是B站最好的机器视觉Halcon教程了，6小时从软件安装到项目实战，通俗易懂，让你一口气吃透机器视觉的所有核心知识！人工智能|深度学习|计算机视觉 — https://www.bilibili.com/video/BV1ghtRzZEHu (description; subtitles not requested)\n\n## Gaps\n- web: not enabled; no request sent.\n- Revision reuses saved documents; condition assessment and supplemental search not yet implemented.",
+  "requests": [
+    {
+      "path": "/api/research/ad9bbe7a556d42f78717eba049bd0cf2",
+      "status": 200,
+      "sha256": "54ebf782f3ee90c881092707dd0446ff7f290c09058eda6e3412081f04d1347b"
+    },
+    {
+      "path": "/api/research/ad9bbe7a556d42f78717eba049bd0cf2/export?format=json",
+      "status": 200,
+      "sha256": "54ebf782f3ee90c881092707dd0446ff7f290c09058eda6e3412081f04d1347b"
+    },
+    {
+      "path": "/api/research/ad9bbe7a556d42f78717eba049bd0cf2/export?format=markdown",
+      "status": 200,
+      "sha256": "de7804f6bfc106da43f909535b209e9f5fedef7db5125ef2a4dcc4c47ed7e3bb"
+    },
+    {
+      "path": "/?task_id=ad9bbe7a556d42f78717eba049bd0cf2",
+      "status": 200,
+      "sha256": "b80047d7574072692a305da5ba40496d2d28d518db72ed6a92eaa29149f5e1b3"
+    },
+    {
+      "path": "/extension/research.js",
+      "status": 200,
+      "sha256": "0982ddc18cfb71f95c752349db22adfcee0ad64c0b2542ae65accc176b893dfe"
+    }
+  ],
+  "served_js_equals_disk": true,
+  "page_equals_upstream_plus_extension": true,
+  "evidence_class": "existing_task_readback_not_new_live_execution",
+  "root_commit": "71b870ba97ff9851145b209274af3f41131d3e89",
+  "runtime_commit_attested": false,
+  "working_tree_changed": true,
+  "source_hashes": {
+    "research_service\\service.py": "7be13ba3f16d604d87819bbd1c799f58d1154c3bdca38b00f764cf87bd99dd45",
+    "research_service\\models.py": "61a433de90c548f9cf1da5e4c7e0ba6005db31024aff87012ee46f985d929a20",
+    "research_service\\static\\research.js": "0982ddc18cfb71f95c752349db22adfcee0ad64c0b2542ae65accc176b893dfe"
+  },
+  "query_unicode_verified": true
+}

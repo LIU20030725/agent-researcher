@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "NOT_RUN",
+  "run_id": null,
+  "arm": null,
+  "track": null,
+  "task_id": null,
+  "repeat": null,
+  "model_snapshot": null,
+  "prompt_sha256": null,
+  "input_manifest_sha256": null,
+  "source_manifest_sha256": null,
+  "window": {
+    "start": null,
+    "end": null
+  },
+  "budget_authorized": false,
+  "started_at": null,
+  "ended_at": null,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "evidence": null
+  },
+  "human_interventions": [],
+  "claim_scores": [],
+  "condition_scores": [],
+  "source_family_map": [],
+  "failures": [],
+  "scores": null,
+  "reviewer": null
+}

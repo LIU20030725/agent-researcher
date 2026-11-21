@@ -1,0 +1,33 @@
+{
+  "evidence_class": "isolated_local_contract_not_live",
+  "check": "upstream observer sync/async RuntimeError isolation",
+  "actual": [
+    "continued_after_observer_exception",
+    "continued_after_observer_exception"
+  ],
+  "expected": "both calls return without propagating RuntimeError",
+  "result": "PASS_UPSTREAM_ISOLATION_ONLY",
+  "limits": "直接加载observability模块；未实例化GPTR、未运行研究、未验证应用额度闸门；无网络和模型调用",
+  "files": [
+    {
+      "path": "gpt_researcher/observability.py",
+      "sha256": "15875aed17d642faf4bcd9d5821f65a0c70a5a8d921f73df17357f42a3e1dfad"
+    },
+    {
+      "path": "gpt_researcher/actions/retriever.py",
+      "sha256": "b40b42489bedadf536180b74868ed000a1bf1d80bf48382de977205c0b753455"
+    },
+    {
+      "path": "gpt_researcher/config/config.py",
+      "sha256": "1f5b355f99ac200bd1a668356ebb3cb7f0439b7fe72f20b44c30858c05b59961"
+    },
+    {
+      "path": "gpt_researcher/context/select.py",
+      "sha256": "10ecdebdb4c58a9ddd8e1be0e5935837585d55b94d0f90bdd8ee5d2f79fa11f4"
+    },
+    {
+      "path": "gpt_researcher/config/variables/default.py",
+      "sha256": "52f07bb056012ea2016e3a67c50c2d3279984fd35f2310c8386daf392b4fa2f7"
+    }
+  ]
+}

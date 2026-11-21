@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 038 历史UI独立回归</title><h1>历史UI局部门槛通过；030三态提示P2局部关闭</h1><p>testing035九项独立检查通过，JS/CSS/原HTML前后hash稳定。JS hash685a2e9e与leader033真实CUA记录一致；两者结合支持该UI版本历史选择、状态隔离、禁止变更、保留当前未保存表单、按版本Markdown与完整JSON导出。</p><p>三态缺陷覆盖：缺失legacy显示未计算或未记录且不回填当前数据；版本不符拒绝显示陈旧组；当前版本已计算空组明确显示已计算未发现且来源独立性仍未知。030 P2在035记录UI哈希范围关闭，原失败保留，不声称重新点击了030旧任务。</p><p>035使用真实安装Edge headless及原DOM/实际extension，原上游脚本为隔离测试移除，请求全部本地响应或阻断，合成不可变任务，无SQLite。033另补实际集成CUA，034另补持久化。三类证据分开，不冒称单轮端到端覆盖。同ID正文变化仅034/035合成离线场景，033真实任务正文相同。</p><p>root正在审查排除资料是否进入模型payload，本轮没有此结论；相关性缺口保持开放，UI文字排除通过不能证明模型不会引用排除资料。总体partial，真实模型、完整发行/对照未通过。本轮只读复核报告及测试断言，无应用修改或新调用。</p><pre>{
+  &quot;status&quot;: &quot;resolved_testing035_UI_hash_685a2e9e&quot;,
+  &quot;report&quot;: &quot;reports/acceptance-038-history-ui-regression.html&quot;,
+  &quot;ui_hash&quot;: &quot;685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862&quot;,
+  &quot;independent_checks&quot;: 9,
+  &quot;limits&quot;: &quot;Real headless Edge with synthetic local responses and original scripts removed; leader033 covers integrated real task switching but not legacy030 exact task recheck&quot;
+}</pre>

@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 032 当前描述同步</title><h1>九项actual去除滞后描述，状态不升级</h1><p>仅依据已复核固定证据更新摘要；保留原actual至actual_history及本报告。Tavily027本地17/17、leader026真实服务采集、leader027真实UI/导出、leader029历史引用失败分别记录，不合并为同一发布快照。未重跑、未修改应用、零网络/模型调用。</p><p>F09独立测试冻结期间不修改应用；原UI历史版本只读回看记为后续待开发/验收。历史引用P1保持开放；35 partial、3 not_implemented、1 blocked，总体NOT_ACCEPTED_CORE_MISSING不变。</p><pre>[
+  {
+    &quot;id&quot;: &quot;C01&quot;,
+    &quot;previous_actual&quot;: &quot;免费配置/预留/高水位额度及无自动付费回退已实现；剩余：Tavily024 P1修复由coding010声明，独立复验待；账号PAYGO和实际费用未验证&quot;,
+    &quot;current_actual&quot;: &quot;免费配置/预留/高水位记账及无自动付费回退已实现；testing027稳定17/17支持Tavily活动许可重复消费P1在本地范围关闭。真实账户免费额度/PAYGO及外部客户端并发消费未验证，仍需显式账户侧确认。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/testing-027.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;F04&quot;,
+    &quot;previous_actual&quot;: &quot;SQLite任务/版本/来源记录，乐观并发及恢复状态代码存在；剩余：最终稳定service报告/assessment落盘专项仍待&quot;,
+    &quot;current_actual&quot;: &quot;SQLite任务/版本/来源记录已实现；testing026稳定7/7支持受信旧报告补评估持久化和候选覆盖，leader026实际多源采集已保存。新增leader029历史引用P1：旧报告保留但同ID正文更新后旧文档/证据缺快照，等待独立修复；原UI历史版本只读回看待开发验收。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/testing-026.html&quot;,
+      &quot;reports/leader-multisource-026.html&quot;,
+      &quot;reports/leader-revision-evidence-029.html&quot;,
+      &quot;reports/acceptance-031-revision-evidence-loss.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;F07&quot;,
+    &quot;previous_actual&quot;: &quot;UI来源筛选、资料卡、条件对比和模型建议展示存在；剩余：未独立点击数据丰富任务；事实条件语义与完整分类交互未验&quot;,
+    &quot;current_actual&quot;: &quot;leader027实际IAB在同一BiliRaw+arxiv任务验证两源资料卡/条件表筛选，验收026复核AX与截图通过。条件未知展示及局部展开证据已有记录；真实语义判断、全部交互/条件组合仍未验，候选覆盖不等于事实验证。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/leader-ui-027.html&quot;,
+      &quot;reports/acceptance-026-filter-export.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;F08&quot;,
+    &quot;previous_actual&quot;: &quot;文档/证据关联、页/行摘录及assessment来源校验实现；剩余：011曾修复；后续017/020页码问题需对应稳定复验；20条真实关键证据未验&quot;,
+    &quot;current_actual&quot;: &quot;文档/证据关联、页/行摘录及评估来源校验已实现，011缺陷在015快照关闭；后续页定位问题仍需对应稳定证据，20条真实关键证据未验。新增leader029同ID刷新丢失旧引用原文P1开放；须保存全量历史documents/evidence/source_groups并按revision追溯，缺失历史保持unknown。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/leader-revision-evidence-029.html&quot;,
+      &quot;reports/acceptance-031-revision-evidence-loss.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;F10&quot;,
+    &quot;previous_actual&quot;: &quot;版本保存、文字排除/日期、显式定向补搜与单轮预算存在；剩余：自动语义重筛/必要补搜质量未验；不能只凭新增条件存储通过&quot;,
+    &quot;current_actual&quot;: &quot;版本保存、文字排除/日期过滤、显式补搜与独立新增预算已实现，015/022局部预算及026可信旧报告补评估持久化已有证据。新增leader029历史引用P1开放；全量深快照、历史版本只读回看待验，自动语义重筛/必要补充搜索及真实增量研究质量未通过。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/testing-026.html&quot;,
+      &quot;reports/leader-revision-evidence-029.html&quot;,
+      &quot;reports/acceptance-031-revision-evidence-loss.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;F13&quot;,
+    &quot;previous_actual&quot;: &quot;testing028丰富任务JSON完整返回存储账本、Markdown字节等于report通过；Markdown不包含完整审计账，用户文档需明确。完整UI下载与字段语义仍局部验收。&quot;,
+    &quot;current_actual&quot;: &quot;leader027真实JSON/Markdown按钮下载已复核：JSON与保存任务一致由leader比较，验收独立匹配Markdown与报告UTF-8哈希；Markdown仅报告，不含全量审计。该当前任务导出子项通过；leader029同ID刷新导致旧引用原文在JSON全局丢失P1开放，历史证据完整性未通过。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/leader-ui-027.html&quot;,
+      &quot;reports/acceptance-026-filter-export.html&quot;,
+      &quot;reports/leader-revision-evidence-029.html&quot;,
+      &quot;reports/acceptance-031-revision-evidence-loss.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;F14&quot;,
+    &quot;previous_actual&quot;: &quot;逐次持久预留、Raw准备/搜/取、专利双请求、模型上限实现；剩余：Raw022局部过；Tavily活动许可修复独立复验及账号live待&quot;,
+    &quot;current_actual&quot;: &quot;Raw022逐请求预算局部通过；testing027稳定17/17验证Tavily跨连接/实例持久预留、重开DB与超时保留许可，本地重复消费P1关闭。leader026实际服务BiliRaw3+arxiv1共4调用样例通过；真实账户额度、全部平台超时/重试边界仍未完整验收。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/testing-027.html&quot;,
+      &quot;reports/leader-multisource-026.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;S04&quot;,
+    &quot;previous_actual&quot;: &quot;Raw默认与显式CLI、017/018适配器live、022服务预算离线通过；剩余：服务UI完整live任务、五主题/分页/日期/字幕待&quot;,
+    &quot;current_actual&quot;: &quot;Raw默认、适配器017/018 live与022服务预算通过；leader026真实服务完成BiliRaw nav/search/fetch三调用并与arxiv组成两源采集，leader027实际UI筛选及导出通过。仅元数据/简介，字幕未请求；五主题、分页/时序/字幕覆盖和真实研究质量仍待验。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/leader-multisource-026.html&quot;,
+      &quot;reports/leader-ui-027.html&quot;,
+      &quot;reports/acceptance-025-multisource-review.html&quot;,
+      &quot;reports/acceptance-026-filter-export.html&quot;
+    ]
+  },
+  {
+    &quot;id&quot;: &quot;C07&quot;,
+    &quot;previous_actual&quot;: &quot;dispatch前预算持久化，独立ModelDispatcher，不依靠observer异常；剩余：Tavily跨任务修复独立复验及整个GPTR隐藏出口覆盖待&quot;,
+    &quot;current_actual&quot;: &quot;dispatch前持久预留与共享ModelDispatcher已实现；testing027稳定17/17关闭Tavily本地并发重复预留问题，032真实GPTR子进程/mock模型请求预算局部通过。真实模型及全部受控出口覆盖仍待验，不扩展为真实账户/供应商额度通过。&quot;,
+    &quot;status_unchanged&quot;: &quot;partial&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/testing-027.html&quot;,
+      &quot;reports/testing-032.html&quot;
+    ]
+  }
+]</pre>

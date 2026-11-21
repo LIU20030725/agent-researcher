@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 028 安装器与原流程审阅</title><h1>F15 / U02 只读审阅：均保持 partial</h1><h2>F15：已实现本地重建入口，发行未通过</h2><p>预期：声明与实现一致，目标运行环境明确，已有数据不受影响，安装/启动/卸载分别验证。实际：66e924c 的安装器及 README 与当前文件按换行规范化后一致；检查目标 Git 根、固定 upstream 与其 tracked clean、Python/venv、锁定依赖元数据、模块解析路径及 retriever entry point。注意 tracked clean 检查针对 upstream，不是目标应用仓库全部文件。</p><p>生成的是引用目标绝对解释器和源码的本地 marketplace。无下载、依赖安装、注册、服务启动或删除；已存在相同输出不改写，不同/未知内容拒绝。移动 checkout 后需重建。只读代码审阅不能代替实际拒绝路径和数据保留测试。</p><p>coding013 是作者隔离证据：中文空格路径、不同 cwd、重复生成、修改输出拒绝、缺依赖、错误 pin 和模拟数据保留；隔离 venv 通过 .pth 共享已有依赖，未启动隔离 launcher。独立测试仍待回传；clean-machine 依赖准备、目标宿主启动/发现/E2E及卸载保留数据未验。不得把此包称为可搬迁独立发行包。文档/实现声明边界基本一致；F15 发布门槛仍未通过。</p><h2>U02 P1：原 prompt 分支被绕过，保持 open</h2><p>已独立核对审计与源码：worker 创建 GPTResearcher 未传 report_type/tone，write_report 传固定 custom_prompt；上游 report_generation.py:255–258 将其直接作为内容并附 Context，绕过按 report_type 生成的原问题写作模板及 tone 注入。Resource 模板虽接受 tone 参数，返回文本未引用它。只恢复下拉框或构造参数不足以关闭缺陷。</p><p>关闭条件：Summary/Resource 的实际提示有类型差异、完整问题和证据约束；非默认 Tone 确实进入提示（包括 Resource）；结果上限 1..5 前后端一致；域名在请求/最终 host/读取/已存网页证据全链约束且拒绝 evil-example.com 冒充 example.com；web/local/hybrid 预设与真实 sources 一致。保留 SavedEvidenceRetriever、共享模型/来源预算、默认不开模型、取消和网络防绕行。以上是待验条件，不是本轮通过结果。</p><h2>模式范围不能合并</h2><p>Summary/Resource 基础流程恢复仍待实现验收。Detailed 子主题/并发章节链和 Deep 递归研究链必须分别接入同一预算、取消和检查点并验收；二者继续未完成，不能用普通 report_type 参数或基础流程通过替代。任意外部 MCP 与 Azure 仍未支持，不计通过。真实模型输出质量另行验收。</p><h2>复核步骤与限制</h2><p>只读 git show 66e924c、对照安装脚本/README 与 coding013；检查 worker、上游报告分支和 Resource prompt；读取审计报告。未执行安装器、修改应用、启动服务或发起模型/平台请求。测试角色独立结果到达后再裁决对应子门槛。总体仍 NOT_ACCEPTED_CORE_MISSING。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T01:00:16.590109+08:00&quot;,
+  &quot;mode&quot;: &quot;read_only_source_and_author_evidence_review&quot;,
+  &quot;installer_commit&quot;: &quot;66e924c57ccc9d7c28adbb4da0e3371ba9be85b7&quot;,
+  &quot;installer_git_blob_sha256&quot;: &quot;21fa774bcad4a23d0f51d3bd4a999d06de9e1d0d079d47662693ae3a28b52acd&quot;,
+  &quot;evidence&quot;: [
+    &quot;reports/coding-013.html&quot;,
+    &quot;reports/ui-original-controls-audit.html&quot;,
+    &quot;coordination/ui-original-controls-audit-status.json&quot;
+  ],
+  &quot;source_hashes&quot;: {
+    &quot;research_service/gptr_worker.py&quot;: &quot;f360b60d4accf08e8b7118081345cbae3830745cd362320a678422d55dc63870&quot;,
+    &quot;upstream/gpt_researcher/actions/report_generation.py&quot;: &quot;7dde8e861f26d49ed14d79f8845678eedb5d6563ee12db5b922a4e1ef74c7c59&quot;,
+    &quot;upstream/gpt_researcher/prompts.py&quot;: &quot;d1dae4d4e6eba8930ef7be07d56101e745fe4aadc7faaf2be3ef645c959d492b&quot;
+  },
+  &quot;model_calls&quot;: 0,
+  &quot;network_calls&quot;: 0,
+  &quot;application_changes&quot;: 0,
+  &quot;installer_executions&quot;: 0
+}</pre>

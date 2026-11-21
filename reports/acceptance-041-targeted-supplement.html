@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 041 真实定向补搜</title><h1>V2→V3显式定向补搜局部通过；研究仍partial</h1><p>独立读取leader035前后JSON并重算9项全部true。新增仅B站prepare/search/fetch三项，各success、provider_requests=1，预留4→7；旧run前缀不变，无重复arxiv搜索。旧论文内容及V2历史report/documents完全相等，既有硬条件/排除词保留，model_run缺省为空。前后health完全一致，运行build e3cf20b8、UI fd86caab完整hash见下。未重新执行补搜。</p><p>新增机械臂视觉抓取教程只读description，简介含项目代码链接；未读字幕、代码或许可证，不验技术质量。当前partial及语义unknown缺口保留，新元数据Markdown明确旧游戏的排除理由。资料采集成功不表示全部硬条件成立或研究完成。</p><p>“机械臂 抓取”查询由leader根据偏题样本明确选择，属于外部辅助消歧；不能归因于服务自动语义筛选/自动补搜，也不计原版/普通Codex/增强版对照成绩。035相关性缺口继续open。当前API/服务/存储增量路径通过，不将旧033 UI版本操作推及本新V3页面。</p><p>F04/F10/F14/S04仍partial。原证据不变，验收无来源/模型调用或应用修改。</p><pre>{
+  &quot;reviewed_at&quot;: &quot;2026-11-22T01:43:21.034441+08:00&quot;,
+  &quot;task_id&quot;: &quot;26b66aa8c37b419a92b70957492f4d25&quot;,
+  &quot;health&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;e3cf20b8d74481a193097bef471e20001a54b9597029b779c7ee84a3ee5bbcd2&quot;,
+    &quot;ui_build_hash&quot;: &quot;fd86caab8fd66700d333abd42088043b692db00e21a621ca28c430c846c6fe06&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;checks_recomputed&quot;: {
+    &quot;new_request_reservations_at_most_three&quot;: true,
+    &quot;only_bilibili_new_runs&quot;: true,
+    &quot;old_source_runs_unchanged&quot;: true,
+    &quot;old_paper_unchanged&quot;: true,
+    &quot;old_report_unchanged&quot;: true,
+    &quot;old_documents_unchanged&quot;: true,
+    &quot;hard_conditions_retained&quot;: true,
+    &quot;exclusions_retained&quot;: true,
+    &quot;no_model_run&quot;: true
+  },
+  &quot;added_document&quot;: {
+    &quot;document_id&quot;: &quot;bilibili:BV1zP4y1S7yy&quot;,
+    &quot;title&quot;: &quot;【机械臂入门教程】机械臂视觉抓取从理论到实战&quot;,
+    &quot;description&quot;: &quot;此内容为本人研究生生涯的阶段性成果展示和技术分享，所有数据和代码均开源。希望能够遇到志同道合的你们！一起成长，一起进步！~\n\n本项目代码：https://github.com/littlefive-robot/open_source_project_list&quot;,
+    &quot;read_depth&quot;: &quot;description&quot;,
+    &quot;subtitle_status&quot;: &quot;not_requested&quot;
+  },
+  &quot;source_sha256&quot;: &quot;8708c9289f38637c803ed357ac61e743f87da420d85ba8f52a6e4cc45f30321b&quot;,
+  &quot;source_calls_this_review&quot;: 0,
+  &quot;model_calls_this_review&quot;: 0,
+  &quot;benchmark_attribution&quot;: &quot;leader-assisted explicit query disambiguation; not autonomous service or comparative run&quot;
+}</pre>

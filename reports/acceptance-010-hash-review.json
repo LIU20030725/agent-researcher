@@ -1,0 +1,32 @@
+{
+  "research_service\\assessment.py": {
+    "recorded_stable": true,
+    "current_matches": false,
+    "tested_sha": "44979b4d613ed873a72337cd39168aff78f4375db2158f21f6f0de74f91eabae"
+  },
+  "research_service\\bilibili_raw.py": {
+    "recorded_stable": true,
+    "current_matches": true,
+    "tested_sha": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+  },
+  "research_service\\evidence.py": {
+    "recorded_stable": true,
+    "current_matches": true,
+    "tested_sha": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d"
+  },
+  "research_service\\launcher.py": {
+    "recorded_stable": true,
+    "current_matches": true,
+    "tested_sha": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c"
+  },
+  "research_service\\models.py": {
+    "recorded_stable": true,
+    "current_matches": true,
+    "tested_sha": "dcae4d25ae2967df6d3536cf5d0ed739b01ef73c9542889f94d6f1f540328990"
+  },
+  "research_service\\service.py": {
+    "recorded_stable": true,
+    "current_matches": true,
+    "tested_sha": "c7c8aafedd8117e70428cfe58d7403b56d588fe47d8a649162a2c80533e6be0a"
+  }
+}

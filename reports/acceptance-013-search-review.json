@@ -1,0 +1,26 @@
+{
+  "evidence_type": "review_of_leader_live_adapter_record_not_new_request",
+  "requests": 2,
+  "http_statuses": [
+    200,
+    200
+  ],
+  "source_stable": true,
+  "documents": [
+    {
+      "bvid": "BV1yS3M6cEmo",
+      "pubdate_correct": true,
+      "duration_correct": true,
+      "read_depth": "metadata",
+      "subtitle_status": "not_requested"
+    },
+    {
+      "bvid": "BV1ghtRzZEHu",
+      "pubdate_correct": true,
+      "duration_correct": true,
+      "read_depth": "metadata",
+      "subtitle_status": "not_requested"
+    }
+  ],
+  "remaining": "service actual transport budget, UI, five-domain edge cases, subtitles"
+}

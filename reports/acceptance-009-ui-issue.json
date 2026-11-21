@@ -1,0 +1,56 @@
+{
+  "id": "A-008",
+  "severity": "P1",
+  "status": "resolved_in_recorded_build_via_independent_evidence_review",
+  "title": "原状态/历史与增强任务分离导致误判离线",
+  "expected": "当前任务状态和历史来自同一task store；或明确标识旧WebSocket状态/历史只属于另一未使用研究通道",
+  "actual": "leader CUA观察新面板正常保存V2，原Connection Status仍Disconnected/Inactive，原Research History没有本任务；API任务partial",
+  "reproduce": [
+    "原表单创建source budget 0且generate_report false任务",
+    "追加硬条件保存V2",
+    "reload同task URL",
+    "对比原Connection Status/Research History与增强task状态和API"
+  ],
+  "closure": [
+    "固定运行build及UI hash",
+    "原状态对当前HTTP任务无误导离线提示",
+    "历史能从同task store打开同ID/版本，或明确旧历史不覆盖此研究通道",
+    "重载与历史打开分别核验，不能用URL恢复替代历史验收"
+  ],
+  "evidence": "reports/leader-ui-014.html",
+  "no_claim": "新面板操作完成不等于task completed；该task实际partial",
+  "resolution": {
+    "id": "A-008",
+    "severity": "P1",
+    "status": "resolved_in_recorded_build_via_independent_evidence_review",
+    "title": "原状态/历史与增强任务分离导致误判离线",
+    "expected": "当前任务状态和历史来自同一task store；或明确标识旧WebSocket状态/历史只属于另一未使用研究通道",
+    "actual": "leader CUA观察新面板正常保存V2，原Connection Status仍Disconnected/Inactive，原Research History没有本任务；API任务partial",
+    "reproduce": [
+      "原表单创建source budget 0且generate_report false任务",
+      "追加硬条件保存V2",
+      "reload同task URL",
+      "对比原Connection Status/Research History与增强task状态和API"
+    ],
+    "closure": [
+      "固定运行build及UI hash",
+      "原状态对当前HTTP任务无误导离线提示",
+      "历史能从同task store打开同ID/版本，或明确旧历史不覆盖此研究通道",
+      "重载与历史打开分别核验，不能用URL恢复替代历史验收"
+    ],
+    "evidence": "reports/leader-ui-014.html",
+    "no_claim": "新面板操作完成不等于task completed；该task实际partial",
+    "latest_evidence": "reports/acceptance-015-ui-blocked-evidence.json",
+    "latest_actual": "源码已新增共享HTTP状态/历史；真实CUA复验因Edge无关登录/扩展模态阻塞，未看到任务页，不能关闭A-008。",
+    "previous_status": "fix_reported_pending_CUA_environment_blocked",
+    "resolution_evidence": [
+      "reports/leader-ui-023.json",
+      "reports/leader-ui-history-023.jpg",
+      "reports/leader-ui-023-ax.txt"
+    ],
+    "build_hash": "0d8b0f9063ee8d22a78ec092d4ce25619ea6a82be7818684f12fbe5aefa71278",
+    "served_ui_sha256": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
+    "verifier_role": "acceptance independently reviewed leader CUA evidence; did not personally click",
+    "limits": "仅原状态/历史/同ID打开/reload字段恢复；非模型、执行恢复、平台live或最新磁盘代码通过"
+  }
+}

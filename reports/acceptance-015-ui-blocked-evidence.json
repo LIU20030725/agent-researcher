@@ -1,0 +1,46 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "0d8b0f9063ee8d22a78ec092d4ce25619ea6a82be7818684f12fbe5aefa71278",
+    "ui_build_hash": "09843cb3431603f639042db2adb665d7c08707f15dd989e20ce9ff6adf502a68",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "disk_build_hash": "603a31e785e8ef816b1affc517046a92fcbf0b8996160d165a028f2db89147ab",
+  "runtime_matches_disk": false,
+  "disk_ui_hash": "09843cb3431603f639042db2adb665d7c08707f15dd989e20ce9ff6adf502a68",
+  "task": {
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "revision_id": 1,
+    "status": "partial",
+    "brief": {
+      "query": "Zero-budget UI acceptance: raw, dates, purpose",
+      "purpose": "验收需求字段与持久历史",
+      "preferences": [
+        "中文"
+      ],
+      "region": "",
+      "language": "",
+      "date_from": "2026-01-01",
+      "date_to": "2026-11-22",
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "bilibili_backend": "raw",
+      "local_files": [],
+      "source_urls": [],
+      "sources": [
+        "bilibili"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "calls_reserved": 0
+  },
+  "cua_result": "blocked by Edge extension/login modal; no research page DOM inspected; no unrelated modal dismissed",
+  "ui_acceptance": "NOT_EXECUTED_ENVIRONMENT_BLOCKED",
+  "source_review": "served UI implementation includes shared history and HTTP task status; static evidence only"
+}

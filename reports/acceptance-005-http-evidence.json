@@ -1,0 +1,128 @@
+{
+  "evidence_class": "local_http_read_only_not_live_research",
+  "requests": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 23112,
+      "sha256": "b80047d7574072692a305da5ba40496d2d28d518db72ed6a92eaa29149f5e1b3"
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "bytes": 59,
+      "sha256": "20d7cb8cd3011afd5f3367113174c74fd067450892b2c361e4df731a142fedfc"
+    },
+    {
+      "path": "/api/sources",
+      "status": 200,
+      "bytes": 331,
+      "sha256": "b6cadb383370222c5f634f3a3ceaecfa78517288b54b12ab17dfcd5278c80ed0"
+    },
+    {
+      "path": "/extension/research.js",
+      "status": 200,
+      "bytes": 2583,
+      "sha256": "afaa3e6060d78ea77e2e035d4cbec89b76a2cb80d4ffaef32a5c173a8c29cdce"
+    },
+    {
+      "path": "/site/styles.css",
+      "status": 200,
+      "bytes": 50325,
+      "sha256": "3e6ffb751a1e64699f96b5ef24dc5715524b90d6a94c75b6964076f911720666"
+    },
+    {
+      "path": "/api/research/46880244071f4e098385c2b78a4dccf2",
+      "status": 200,
+      "bytes": 6427,
+      "sha256": "50d6dd7d997e3308abdc90bf051a31e27156c6ddf0fbf48cbe9850e05a9afbc9"
+    },
+    {
+      "path": "/api/research/46880244071f4e098385c2b78a4dccf2/export?format=json",
+      "status": 200,
+      "bytes": 6427,
+      "sha256": "50d6dd7d997e3308abdc90bf051a31e27156c6ddf0fbf48cbe9850e05a9afbc9"
+    },
+    {
+      "path": "/api/research/46880244071f4e098385c2b78a4dccf2/export?format=markdown",
+      "status": 200,
+      "bytes": 751,
+      "sha256": "de7804f6bfc106da43f909535b209e9f5fedef7db5125ef2a4dcc4c47ed7e3bb"
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "mode": "metadata-only",
+    "paid_sources": false
+  },
+  "sources": {
+    "bilibili": {
+      "status": "unverified",
+      "backend_version": "0.6.2",
+      "capabilities": [
+        "search",
+        "fetch"
+      ],
+      "read_depth": "metadata/description",
+      "paid": false
+    },
+    "web": {
+      "status": "unconfigured",
+      "paid": false
+    },
+    "youtube": {
+      "status": "unconfigured",
+      "paid": false
+    },
+    "patents": {
+      "status": "unconfigured",
+      "paid": false
+    },
+    "x": {
+      "status": "unconfigured",
+      "paid": false
+    }
+  },
+  "html_equals_upstream_plus_injection": true,
+  "styles_equal_upstream": true,
+  "extension_equals_disk": true,
+  "browser_executed": false,
+  "existing_task_probe": {
+    "db_exists": true,
+    "ids_found": 2,
+    "task_id": "46880244071f4e098385c2b78a4dccf2",
+    "status": "partial",
+    "revision_id": 2,
+    "document_count": 2,
+    "evidence_count": 0,
+    "source_runs": [
+      {
+        "platform": "bilibili",
+        "status": "success",
+        "operation": "search",
+        "result_count": 2
+      },
+      {
+        "platform": "bilibili",
+        "status": "success",
+        "operation": "fetch",
+        "result_count": 1
+      },
+      {
+        "platform": "bilibili",
+        "status": "success",
+        "operation": "fetch",
+        "result_count": 1
+      },
+      {
+        "platform": "web",
+        "status": "unconfigured",
+        "operation": null,
+        "result_count": 0
+      }
+    ],
+    "json_export_equals_task": true,
+    "markdown_export_equals_report": true,
+    "provenance": "Existing task; origin/live authenticity not independently verified; no new task created"
+  }
+}

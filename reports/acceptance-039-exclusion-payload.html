@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Acceptance 039 排除资料包P1</title><h1>P1开放：明确排除资料仍进入新报告资料包</h1><p>复核leader034固定HTML/JSON：真实032任务V2游戏资料已标excluded_literal_match，safe_source_payload仍包含该文档及对应证据，未带逐条排除状态。仅已有任务读取和纯打包函数复现，来源/模型新增均0；不是实际worker发送或模型采用的证据，不宣称生成过错误报告。</p><p>新报告需要确定性筛除资料/证据/组成员并保留排除ID与理由；任务及历史快照不删。仅补评估需区分历史引用与当前条件，不能误报旧引用缺失或改变旧报告。待独立测试实际worker最终mock请求，不能仅凭UI已排除或brief提示关闭。相关性未知仍未知，字面排除与语义判断分开。</p><p>历史UI035/真实CUA033局部通过、030三态P2关闭保持独立；不撤销其有效证据，也不能用其关闭本P1。F07/F08/F10及整体仍partial。验收仅记录，未改应用、原证据或真实任务。</p><pre>{
+  &quot;status&quot;: &quot;open_pending_independent_fix_test&quot;,
+  &quot;severity&quot;: &quot;P1&quot;,
+  &quot;evidence&quot;: &quot;reports/leader-exclusion-payload-034.json&quot;,
+  &quot;evidence_sha256&quot;: &quot;1902fad8c5c635ad4611d84455e670497d67f4fa4f27532ff7807c1b303f0b80&quot;,
+  &quot;actual&quot;: {
+    &quot;task_id&quot;: &quot;26b66aa8c37b419a92b70957492f4d25&quot;,
+    &quot;revision_id&quot;: 2,
+    &quot;kind&quot;: &quot;read_existing_task_and_build_model_payload_only&quot;,
+    &quot;excluded_document_ids&quot;: [
+      &quot;bilibili:BV1cMVE6oEf8&quot;
+    ],
+    &quot;model_payload_document_ids&quot;: [
+      &quot;bilibili:BV1cMVE6oEf8&quot;,
+      &quot;arxiv:2104.02271v1&quot;
+    ],
+    &quot;excluded_still_in_payload&quot;: [
+      &quot;bilibili:BV1cMVE6oEf8&quot;
+    ],
+    &quot;payload_has_per_document_exclusion_status&quot;: false,
+    &quot;source_calls_added&quot;: 0,
+    &quot;model_calls&quot;: 0,
+    &quot;claim_limit&quot;: &quot;Payload admission only; no actual model report generated.&quot;
+  },
+  &quot;report&quot;: &quot;reports/acceptance-039-exclusion-payload.html&quot;,
+  &quot;scope&quot;: &quot;Payload admission only; no observed model use or generated wrong report&quot;,
+  &quot;closure_requires&quot;: [
+    &quot;New report payload documents/evidence/group members consistently exclude deterministic literal/date exclusions&quot;,
+    &quot;Retain excluded IDs and reasons as coverage metadata, not qualified content&quot;,
+    &quot;Original task docs and prior revision/report/evidence stay intact&quot;,
+    &quot;Assessment-only handles historical citations versus current constraints explicitly without false missing-citation claims&quot;,
+    &quot;Independent actual worker mocked final request inspection, stable source hashes; semantic relevance unknown remains unknown&quot;
+  ]
+}</pre>
