@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "layer": "fixed-snapshot FastAPI ASGI TestClient + real ResearchService + SQLite",
+  "provenance": {
+    "project_commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+    "source_path": "README.md",
+    "sha256": "56d6ed0327b47e8e0986ff08af8db3e1b46ab2edbb83ad2427c67888e8ef9fac",
+    "bytes": 19389
+  },
+  "task_id": "141fceaed5224678b8f6403217fe27f8",
+  "source_bytes": 19389,
+  "source_lines": 379,
+  "read_depth": "full_text",
+  "truncation": [],
+  "excerpt_count": 1,
+  "network_attempts": 0,
+  "source_calls_reserved": 0,
+  "model_calls": 0,
+  "event_loop_local_ipc_connections": 2,
+  "reopened_identical": true,
+  "json_export_identical": true,
+  "markdown_export_identical": true,
+  "model_reading_quality": "NOT_TESTED; S02 model synthesis acceptance remains open"
+}

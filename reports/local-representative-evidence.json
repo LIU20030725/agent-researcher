@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "layer": "fixed-snapshot FastAPI ASGI TestClient + real ResearchService + SQLite",
+  "provenance": {
+    "project_commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+    "source_path": "README.md",
+    "sha256": "56d6ed0327b47e8e0986ff08af8db3e1b46ab2edbb83ad2427c67888e8ef9fac",
+    "bytes": 19389
+  },
+  "task_id": "141fceaed5224678b8f6403217fe27f8",
+  "source_bytes": 19389,
+  "source_lines": 379,
+  "read_depth": "full_text",
+  "truncation": [],
+  "excerpt_count": 1,
+  "excerpt_evidence": [
+    {
+      "evidence_id": "342313f6af243df636233b00",
+      "locator": {
+        "field": "segments[0].text",
+        "start": 0,
+        "end": 1200,
+        "line_start": 1,
+        "line_end": 15
+      },
+      "quote": "<div align=\"center\" id=\"top\">\n\n<img src=\"https://raw.githubusercontent.com/assafelovic/gpt-researcher/main/docs/static/img/gptr-logo-tile.png\" alt=\"GPT Researcher logo\" width=\"80\">\n\n####\n\n[![Website](https://img.shields.io/badge/Official%20Website-gptr.dev-teal?style=for-the-badge&logo=world&logoColor=white&color=0891b2)](https://gptr.dev)\n[![Documentation](https://img.shields.io/badge/Documentation-DOCS-f472b6?logo=googledocs&logoColor=white&style=for-the-badge)](https://docs.gptr.dev)\n[![Discord](https://img.shields.io/discord/1127851779011391548?logo=discord&logoColor=white&label=Discord&color=34b76a&style=for-the-badge)](https://discord.gg/QgZXvJAccX)\n\n\n[![PyPI version](https://img.shields.io/pypi/v/gpt-researcher?logo=pypi&logoColor=white&style=flat)](https://badge.fury.io/py/gpt-researcher)\n![GitHub Release](https://img.shields.io/github/v/release/assafelovic/gpt-researcher?style=flat&logo=github)\n[![Open In Colab](https://img.shields.io/static/v1?message=Open%20in%20Colab&logo=googlecolab&labelColor=grey&color=yellow&label=%20&style=flat&logoSize=40)](https://colab.research.google.com/github/assafelovic/gpt-researcher/blob/master/docs/docs/examples/pip-run.ipynb)\n[![Docker I"
+    }
+  ],
+  "network_attempts": 0,
+  "source_calls_reserved": 0,
+  "model_calls": 0,
+  "event_loop_local_ipc_connections": 2,
+  "reopened_identical": true,
+  "json_export_identical": true,
+  "markdown_export_identical": true,
+  "model_reading_quality": "NOT_TESTED; S02 model synthesis acceptance remains open"
+}
