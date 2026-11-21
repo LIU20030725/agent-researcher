@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "ownership_released": true,
+  "report": "reports/architecture-original-ui-scope-001.html",
+  "fixed_commit": "43095f1",
+  "observed_head": "6590ef1",
+  "fixed_js_sha256": "a3689b8abb7e8ae0d4a462fffa2f9259cd504aced8a9264116a1f60ffa9c1960",
+  "fixed_css_sha256": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802",
+  "application_changes": false,
+  "live_calls": 0,
+  "finding": "P2 no actual collapse/close path for input enhancement section; conditional advanced controls missing",
+  "positive": "clear request can directly submit; result details collapse exists; upstream visual layout retained",
+  "evidence": [
+    "root050 AX",
+    "root050 bottom viewport screenshot",
+    "fixed commit source"
+  ]
+}
