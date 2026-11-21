@@ -1,0 +1,42 @@
+{
+  "before": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
+      "ui_build_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "selected_tasks": [
+      {
+        "task_id": "26b66aa8c37b419a92b70957492f4d25",
+        "status": "partial",
+        "revision_id": 3,
+        "full_response_sha256": "21b74dc0d2020edeb79113119af2fd7ba9637debbb687d840e9769e362904022",
+        "calls_reserved": 7,
+        "document_count": 3,
+        "evidence_count": 6
+      },
+      {
+        "task_id": "7ed4b164080c405cbd1ac386b2ff082b",
+        "status": "partial",
+        "revision_id": 1,
+        "full_response_sha256": "6fc2e0323857e16b241bbe1e929b7ca24690043efb10e1f7dcae8ef4c1352f41",
+        "calls_reserved": 0,
+        "document_count": 0,
+        "evidence_count": 0
+      },
+      {
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "status": "partial",
+        "revision_id": 1,
+        "full_response_sha256": "0c13300f1c227b56f84a44063812e12589bf8d59efd07a61f297a5b0d972aa0f",
+        "calls_reserved": 0,
+        "document_count": 0,
+        "evidence_count": 0
+      }
+    ]
+  },
+  "scope": "Selected public/synthetic stopped tasks only; not all database state or active-task migration"
+}
