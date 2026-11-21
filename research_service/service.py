@@ -7,7 +7,8 @@ from .bilibili_raw import BilibiliRaw
 from .models import Revision
 from .storage import now, StaleTaskError
 from .arxiv import Arxiv, build_query
-from .gptr import synthesize, model_config, read_ledger
+from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint
+from .assessment import unknown_assessments
 from .youtube import YouTube
 from .patents import Patents
 from datetime import datetime
@@ -15,6 +16,7 @@ from zoneinfo import ZoneInfo
 from .evidence import materialize
 from .local import LocalFiles
 from .web import Web, PublicNetworkBackend, validate_url
+from .tavily import Tavily
 
 
 class ResearchService:
@@ -26,13 +28,14 @@ class ResearchService:
         self.youtube = YouTube.from_env()
         self.patents = Patents()
         self.web = Web(network_backend=PublicNetworkBackend(proxy_url=os.environ.get('RESEARCH_WEB_PROXY')))
+        self.tavily = Tavily.from_env()
 
     def create(self, brief):
         task = self.store.create(brief.model_dump())
         self.workers[task['task_id']] = asyncio.create_task(self.run(task['task_id']))
         return task
 
-    async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None):
+    async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
             raise SourceError('quota_exhausted', 'Task call limit reached; no request sent.')
         if task['calls_reserved'] >= task.get('revision_call_limit', task['brief']['max_source_calls']):
@@ -46,6 +49,8 @@ class ResearchService:
             run.update(provider_requests=None, command_operation_count=1, request_accounting='cli_operation_only; internal SDK HTTP count/retries not yet bounded')
         elif platform == 'bilibili':
             run.update(backend_version='bilibili-public-raw-v1', request_accounting='at_most_one_http_per_reserved_operation; no_retry')
+        if backend_version:
+            run['backend_version'] = backend_version
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
         try:
@@ -137,7 +142,16 @@ class ResearchService:
                 doc = await self.invoke(task, 'fetch', lambda url=url: self.web.fetch(url, query), platform='web', query=query)
                 task['documents'].append(doc)
         else:
-            docs = await self.invoke(task, 'search', lambda: self.web.search(query, task['brief']['max_results']), platform='web', query=query)
+            if task['brief'].get('web_backend') == 'tavily':
+                self.tavily.require_configured()
+                ceiling = min(task['brief']['max_source_calls'], task.get('revision_call_limit', task['brief']['max_source_calls']))
+                if ceiling - task['calls_reserved'] < 2:
+                    raise SourceError('quota_exhausted', 'Tavily requires separately budgeted usage check and basic search.')
+                permit = await self.invoke(task, 'free_usage_check', self.tavily.preflight, platform='web', query=query, backend_version='tavily-basic-v1')
+                docs = await self.invoke(task, 'search', lambda: self.tavily.search(query, task['brief']['max_results'], permit=permit['permit']), platform='web', query=query, backend_version='tavily-basic-v1',
+                                         quota=dict(bucket='tavily:basic_search', period='verified-reset-not-yet-available', limit=1000))
+            else:
+                docs = await self.invoke(task, 'search', lambda: self.web.search(query, task['brief']['max_results']), platform='web', query=query)
             offset = len(task['documents'])
             task['documents'].extend(docs)
             for index, doc in enumerate(docs):
@@ -155,7 +169,7 @@ class ResearchService:
                         await self.web_source(task)
                     except SourceError as exc:
                         task['gaps'].append('web: ' + exc.message)
-                        if exc.status in ('quota_exhausted', 'blocked_url'):
+                        if exc.status in ('quota_exhausted', 'blocked_url', 'unconfigured'):
                             task['source_runs'].append(dict(platform=source, status=exc.status, result_count=0, provider_requests=0, error=exc.message))
                     continue
                 if source == 'local':
@@ -222,14 +236,22 @@ class ResearchService:
                     if not task['documents']:
                         raise SourceError('failed', 'No source material available for GPTR synthesis.')
                     configured = model_config()
+                    if task.get('model_resume_max_calls') is not None:
+                        config_copy = dict(configured[0])
+                        config_copy['max_model_calls'] = min(config_copy['max_model_calls'], task['model_resume_max_calls'])
+                        configured = (config_copy, configured[1])
                     config = configured[0]
                     task['model_run']['reserved_budget'] = {'max_calls': config['max_model_calls'], 'max_total_input_bytes': config['max_total_input_bytes'], 'max_total_output_tokens': config['max_model_calls'] * config['max_output_tokens']}
                     self.store.save(task)
                     result = await synthesize(task, configured)
+                    if result.get('assessment_run'):
+                        task['assessment_run'] = result['assessment_run']
                     task['model_run'].update(status='success' if result.get('ok') else 'failed', ledger=result.get('model_ledger', []), engine='GPTResearcher 0.17.0')
                     if not result.get('ok'):
                         raise SourceError('failed', 'GPTR synthesis did not complete; collected sources retained.')
                     task['report'] = result['report']
+                    if task.get('assessment_run', {}).get('status') not in (None, 'completed', 'not_applicable'):
+                        task['gaps'].append('Condition assessment incomplete; retained report and unknown judgments. See assessment_run.')
                     task['status'] = 'partial' if task['gaps'] else 'completed'
                 except SourceError as exc:
                     task['status'] = 'partial'
@@ -258,6 +280,14 @@ class ResearchService:
                 journal = read_ledger(task)
                 if journal:
                     task['model_run']['ledger'] = journal
+                if task['model_run'].get('status') != 'success':
+                    checkpoint = read_report_checkpoint(task)
+                    if checkpoint:
+                        task['report'] = checkpoint['report']
+                        task['model_run']['report_checkpoint_recovered'] = True
+                        task['assessment_run'] = {'status': 'unknown', 'report_checkpoint': 'recovered',
+                                                  'result': unknown_assessments(task['brief'], task['documents'], task.get('evidence', []))}
+                        task['gaps'].append('Completed report recovered from this revision checkpoint; assessment outcome remains unknown; no automatic retry.')
             try:
                 self.store.save(task)
             finally:
@@ -288,15 +318,35 @@ class ResearchService:
 
     def resume(self, task_id, resume):
         task = self.store.get(task_id)
-        if task_id in self.workers or task['status'] not in ('waiting_for_input', 'cancelled', 'failed', 'interrupted'):
+        if task_id in self.workers or task['status'] not in (('waiting_for_input', 'cancelled', 'failed', 'interrupted', 'partial') if resume.mode == 'report' else ('waiting_for_input', 'cancelled', 'failed', 'interrupted')):
             raise ValueError('Only stopped or interrupted tasks can resume; completed tasks use explicit supplemental revision.')
-        return self.revise(task_id, Revision(hard_conditions=[], **resume.model_dump()), resume_from=task['status'])
+        if resume.mode == 'report':
+            if not task['documents']:
+                raise ValueError('Report resume requires already collected source material.')
+            try:
+                config, _ = model_config()
+            except SourceError as exc:
+                raise ValueError(exc.message) from None
+            if resume.model_call_limit > config['max_model_calls']:
+                raise ValueError('Requested model call limit exceeds configured hard ceiling.')
+            resumed = self.revise(task_id, Revision(hard_conditions=[]), resume_from=task['status'])
+            resumed.update(pending_sources=[], model_resume_max_calls=resume.model_call_limit, status='queued')
+            resumed['brief']['generate_report'] = True
+            resumed['revision_delta']['resume_policy'] = 'Explicit report regeneration from saved sources; new model ledger; no source calls.'
+            resumed['revision_delta']['model_call_limit'] = resume.model_call_limit
+            self.store.save(resumed)
+            self.workers[task_id] = asyncio.create_task(self.run(task_id))
+            return resumed
+        return self.revise(task_id, Revision(hard_conditions=[], supplemental_queries=resume.supplemental_queries, additional_source_calls=resume.additional_source_calls), resume_from=task['status'])
 
     def revise(self, task_id, revision, *, resume_from=None):
         task = self.store.get(task_id)
         if task_id in self.workers:
             raise ValueError('Cancel or wait for the active task before revising.')
-        task['revisions'].append(dict(revision_id=task['revision_id'], brief=task['brief'].copy(), report=task['report'], assessments=task.get('assessments', [])))
+        task['revisions'].append(dict(revision_id=task['revision_id'], brief=task['brief'].copy(), report=task['report'], assessments=task.get('assessments', []), model_run=task.get('model_run'), assessment_run=task.get('assessment_run')))
+        task.pop('assessment_run', None)
+        task.pop('model_run', None)
+        task.pop('model_resume_max_calls', None)
         task['revision_id'] += 1
         if resume_from:
             task['brief']['generate_report'] = False

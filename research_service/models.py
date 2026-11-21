@@ -17,6 +17,7 @@ class ResearchBrief(BaseModel):
     source_queries: dict[str, str] = Field(default_factory=dict, max_length=7)
     generate_report: bool = False
     bilibili_backend: Literal['raw', 'cli'] = 'raw'
+    web_backend: Literal['public', 'tavily'] = 'public'
     local_files: list[str] = Field(default_factory=list, max_length=10)
     source_urls: list[str] = Field(default_factory=list, max_length=5)
     sources: list[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local']] = Field(default_factory=lambda: ['bilibili'], min_length=1, max_length=7)
@@ -45,5 +46,16 @@ class Revision(BaseModel):
 
 
 class Resume(BaseModel):
-    supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(min_length=1, max_length=7)
-    additional_source_calls: int = Field(ge=1, le=10)
+    mode: Literal['sources', 'report'] = 'sources'
+    supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(default_factory=dict, max_length=7)
+    additional_source_calls: int = Field(default=0, ge=0, le=10)
+    model_call_limit: int | None = Field(default=None, ge=1, le=10)
+
+    @model_validator(mode='after')
+    def explicit_stage_budget(self):
+        if self.mode == 'sources':
+            if not self.supplemental_queries or not self.additional_source_calls or self.model_call_limit is not None:
+                raise ValueError('Source resume requires explicit queries/source budget and no model budget.')
+        elif self.model_call_limit is None or self.supplemental_queries or self.additional_source_calls:
+            raise ValueError('Report resume requires explicit model_call_limit and no source requests.')
+        return self

@@ -177,5 +177,25 @@
       "real model benchmark; user key absent"
     ],
     "ownership": "assessment.py/gptr.py/gptr_worker.py remain delegated; not modified by coding"
+  },
+  "integration_008": {
+    "report": "reports/coding-008.html",
+    "status": "implemented offline; current running service stale while delegated worker edits continue",
+    "model_resume": "mode=report + explicit model_call_limit; saved docs/no source calls, config hard ceiling, new revision ledger and old ledger history",
+    "checkpoint": "timeout/cancel + service restart recover completed report without successful assessment assertion",
+    "assessment": "result.assessment_run persisted, model-suggestion matrix with references and fact-not-verified label; revision clears old judgments",
+    "tavily": "explicit web_backend=tavily, free-only config and usage check, no automatic fallback; no live key/call",
+    "checks": [
+      "raw service own fixtures pass under hard socket/DNS network denial",
+      "report resume/checkpoint fixtures pass under hard socket/DNS denial",
+      "Tavily MockTransport adapter/service pass under hard socket/DNS denial",
+      "15 independent assessment tests pass"
+    ],
+    "pending": [
+      "assessment-only worker and coverage interfaces",
+      "safe restart once worker handoff stable",
+      "browser zero-budget acceptance and cache re-refresh after final workflow change",
+      "Tavily independent audit"
+    ]
   }
 }

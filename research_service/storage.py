@@ -101,6 +101,15 @@ class Store:
                             run['status'] = 'unknown'
                     if task.get('model_run', {}).get('status') == 'running':
                         task['model_run']['status'] = 'unknown'
+                        from .gptr import read_report_checkpoint, read_ledger
+                        checkpoint = read_report_checkpoint(task)
+                        if checkpoint:
+                            task['report'] = checkpoint['report']
+                            task['model_run']['report_checkpoint_recovered'] = True
+                            task['assessment_run'] = {'status': 'unknown', 'report_checkpoint': 'recovered_after_restart'}
+                        journal = read_ledger(task)
+                        if journal:
+                            task['model_run']['ledger'] = journal
                     changed = True
                 if changed:
                     self.save(task)

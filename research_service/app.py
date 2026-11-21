@@ -111,7 +111,7 @@ async def get_source_status():
             'youtube': {'status': 'unverified' if service.youtube.configured() else 'unconfigured', 'paid': False, 'capabilities': ['search', 'fetch']},
             'patents': service.patents.configuration_status(),
             'local': {'status': 'unverified' if os.environ.get('RESEARCH_LOCAL_ROOTS') else 'unconfigured', 'paid': False, 'capabilities': ['selected_files'], 'formats': ['txt', 'md', 'pdf_text_layer']},
-            'web': service.web.configuration_status(),
+            'web': {**service.web.configuration_status(), 'tavily': service.tavily.configuration_status()},
             'x': {'status': 'unconfigured', 'paid': False}}
 
 
