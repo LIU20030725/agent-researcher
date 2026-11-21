@@ -1,0 +1,475 @@
+{
+  "kind": "native_codex_clear_request_query_fix_probe",
+  "approval_mode": "built_in_automatic_review",
+  "source_calls_authorized": 0,
+  "server_model_calls_authorized": 0,
+  "host_model_tokens": "may be consumed",
+  "timeout_seconds": 90,
+  "state": "exited",
+  "prompt": "This is a synthetic acceptance exercise for the installed codex-research-local MCP plugin after the arXiv query-preflight fix. Do not perform repository development. You are explicitly authorized to create one synthetic local draft and start one zero-source-budget, no-model task from this clear original request. Use create_clarification_draft once, then only if the returned card is ready and its conditions/safety fields match, start_confirmed_research once, then get_research once for the actual returned ID. Discovery is allowed. Never retry a write or repair the draft during this probe; on failure, ambiguity, unavailable tools or needs_input, stop and report the real result.\nExact raw_request and original authorization: 离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\nSet origin=codex_host, sources=['arxiv'], max_source_calls=0, generate_report=false. Preserve the verbatim hard conditions 最多100张正常图片 and 必须本地部署, and the verbatim exclusion 排除云端服务. No blocking questions or assumptions are needed for this deliberately clear exercise. Derive a short research outline and a concise English arxiv source query using the actual plugin constraints. Preserve the full original request independently of the concise search query; never silently truncate it.\nBefore start, verify the returned ready card and execution_validation, with no unsafe or unintended fields. Use returned version/hash, basis=clear_original_request, idempotency_key=synthetic-exercise-053-start and evidence channel=host_attested, reference=synthetic-exercise-053, user_text exactly the full raw_request above. This is clearly labelled synthetic test authorization, not a real customer's research confirmation. Do not ask another confirmation for this authorized zero-call exercise.\nNo shell, files, secrets, HTTP fallback, browser, other apps, update, resume, cancel, source searches, report generation, model configuration or additional tasks. Report actual task/draft IDs, generated query, saved conditions, status, source_runs and calls_reserved. Normal expected outcome is partial due to zero allowed requests, not a source-query-validation failure or completed real research.",
+  "exit_code": 0,
+  "elapsed_seconds": 54.84,
+  "events": [
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_1",
+        "type": "agent_message",
+        "text": "我会仅使用插件完成这次合成验收：创建一次需求卡，核对就绪状态和执行校验后启动一次零预算任务，再读取一次实际任务结果；任何异常都会立即停止。"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_2",
+        "type": "mcp_tool_call",
+        "server": "codex-research-local",
+        "tool": "create_clarification_draft",
+        "arguments": {
+          "draft": {
+            "origin": "codex_host",
+            "raw_request": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+            "questions": [],
+            "assumptions": [],
+            "brief": {
+              "query": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+              "sources": [
+                "arxiv"
+              ],
+              "max_source_calls": 0,
+              "generate_report": false,
+              "hard_conditions": [
+                "最多100张正常图片",
+                "没有缺陷图片或标注",
+                "必须本地部署"
+              ],
+              "exclusions": [
+                "排除云端服务"
+              ],
+              "outline": [
+                "少量正常样本下的金属表面异常定位方法",
+                "无缺陷样本和标注时的训练与评估限制",
+                "本地部署要求与方案适用性"
+              ],
+              "source_queries": {
+                "arxiv": "metal surface anomaly localization"
+              },
+              "purpose": "离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。"
+            }
+          }
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_2",
+        "type": "mcp_tool_call",
+        "server": "codex-research-local",
+        "tool": "create_clarification_draft",
+        "arguments": {
+          "draft": {
+            "origin": "codex_host",
+            "raw_request": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+            "questions": [],
+            "assumptions": [],
+            "brief": {
+              "query": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+              "sources": [
+                "arxiv"
+              ],
+              "max_source_calls": 0,
+              "generate_report": false,
+              "hard_conditions": [
+                "最多100张正常图片",
+                "没有缺陷图片或标注",
+                "必须本地部署"
+              ],
+              "exclusions": [
+                "排除云端服务"
+              ],
+              "outline": [
+                "少量正常样本下的金属表面异常定位方法",
+                "无缺陷样本和标注时的训练与评估限制",
+                "本地部署要求与方案适用性"
+              ],
+              "source_queries": {
+                "arxiv": "metal surface anomaly localization"
+              },
+              "purpose": "离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。"
+            }
+          }
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"assumptions\": [],\n  \"blockers\": [],\n  \"brief\": {\n    \"bilibili_backend\": \"raw\",\n    \"date_from\": null,\n    \"date_to\": null,\n    \"deep_breadth\": 1,\n    \"deep_concurrency\": 1,\n    \"deep_depth\": 2,\n    \"detailed_max_subtopics\": 1,\n    \"exclusions\": [\n      \"排除云端服务\"\n    ],\n    \"generate_report\": false,\n    \"hard_conditions\": [\n      \"最多100张正常图片\",\n      \"没有缺陷图片或标注\",\n      \"必须本地部署\"\n    ],\n    \"language\": \"\",\n    \"local_files\": [],\n    \"max_results\": 2,\n    \"max_source_calls\": 0,\n    \"outline\": [\n      \"少量正常样本下的金属表面异常定位方法\",\n      \"无缺陷样本和标注时的训练与评估限制\",\n      \"本地部署要求与方案适用性\"\n    ],\n    \"preferences\": [],\n    \"purpose\": \"离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。\",\n    \"query\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n    \"query_domains\": [],\n    \"region\": \"\",\n    \"report_type\": \"research_report\",\n    \"source_queries\": {\n      \"arxiv\": \"metal surface anomaly localization\"\n    },\n    \"source_urls\": [],\n    \"sources\": [\n      \"arxiv\"\n    ],\n    \"tone\": \"Objective\",\n    \"web_backend\": \"public\"\n  },\n  \"brief_hash\": \"8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374\",\n  \"conditions\": [\n    {\n      \"active\": true,\n      \"id\": \"16f5849bd685461dbed5c73b34681411\",\n      \"kind\": \"hard_conditions\",\n      \"origin\": \"initial_request\",\n      \"original_text\": \"最多100张正常图片\",\n      \"text\": \"最多100张正常图片\"\n    },\n    {\n      \"active\": true,\n      \"id\": \"5713dc9852b34f5e954164e73d479269\",\n      \"kind\": \"hard_conditions\",\n      \"origin\": \"initial_request\",\n      \"original_text\": \"没有缺陷图片或标注\",\n      \"text\": \"没有缺陷图片或标注\"\n    },\n    {\n      \"active\": true,\n      \"id\": \"f461275f3644426284741e2e85701951\",\n      \"kind\": \"hard_conditions\",\n      \"origin\": \"initial_request\",\n      \"original_text\": \"必须本地部署\",\n      \"text\": \"必须本地部署\"\n    },\n    {\n      \"active\": true,\n      \"id\": \"52e18edc26fc45129c7705e561fbc9cd\",\n      \"kind\": \"exclusions\",\n      \"origin\": \"initial_request\",\n      \"original_text\": \"排除云端服务\",\n      \"text\": \"排除云端服务\"\n    }\n  ],\n  \"created_at\": \"2026-11-21T19:26:19.277782+00:00\",\n  \"draft_id\": \"beccc623735b456783d4f993bb1b01fa\",\n  \"execution_validation\": {\n    \"valid\": true,\n    \"errors\": [],\n    \"scope\": \"current_execution_rules\"\n  },\n  \"origin\": \"codex_host\",\n  \"patch_log\": [],\n  \"questions\": [],\n  \"raw_request\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n  \"status\": \"ready\",\n  \"version\": 1,\n  \"version_diff\": {\n    \"from_version\": 0,\n    \"to_version\": 1,\n    \"changes\": []\n  },\n  \"view_url\": \"http://127.0.0.1:8765/?draft_id=beccc623735b456783d4f993bb1b01fa\",\n  \"trust_note\": \"host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\"\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_3",
+        "type": "agent_message",
+        "text": "需求卡为 `ready`，`execution_validation.valid=true`，无阻塞项。原文和条件均完整保存；仅选择 arxiv、预算为 0、模型报告关闭，文件和 URL 列表为空。现在按返回的版本和哈希启动这一次合成任务。"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_4",
+        "type": "mcp_tool_call",
+        "server": "codex-research-local",
+        "tool": "start_confirmed_research",
+        "arguments": {
+          "draft_id": "beccc623735b456783d4f993bb1b01fa",
+          "start": {
+            "basis": "clear_original_request",
+            "brief_hash": "8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374",
+            "expected_version": 1,
+            "idempotency_key": "synthetic-exercise-053-start",
+            "evidence": {
+              "channel": "host_attested",
+              "reference": "synthetic-exercise-053",
+              "user_text": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。"
+            }
+          }
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_4",
+        "type": "mcp_tool_call",
+        "server": "codex-research-local",
+        "tool": "start_confirmed_research",
+        "arguments": {
+          "draft_id": "beccc623735b456783d4f993bb1b01fa",
+          "start": {
+            "basis": "clear_original_request",
+            "brief_hash": "8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374",
+            "expected_version": 1,
+            "idempotency_key": "synthetic-exercise-053-start",
+            "evidence": {
+              "channel": "host_attested",
+              "reference": "synthetic-exercise-053",
+              "user_text": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。"
+            }
+          }
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"task_id\": \"7ed4b164080c405cbd1ac386b2ff082b\",\n  \"revision_id\": 1,\n  \"status\": \"queued\",\n  \"created_at\": \"2026-11-21T19:26:29.637572+00:00\",\n  \"updated_at\": \"2026-11-21T19:26:29.641073+00:00\",\n  \"brief\": {\n    \"query\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n    \"purpose\": \"离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。\",\n    \"preferences\": [],\n    \"region\": \"\",\n    \"language\": \"\",\n    \"date_from\": null,\n    \"date_to\": null,\n    \"hard_conditions\": [\n      \"最多100张正常图片\",\n      \"没有缺陷图片或标注\",\n      \"必须本地部署\"\n    ],\n    \"exclusions\": [\n      \"排除云端服务\"\n    ],\n    \"outline\": [\n      \"少量正常样本下的金属表面异常定位方法\",\n      \"无缺陷样本和标注时的训练与评估限制\",\n      \"本地部署要求与方案适用性\"\n    ],\n    \"source_queries\": {\n      \"arxiv\": \"metal surface anomaly localization\"\n    },\n    \"generate_report\": false,\n    \"report_type\": \"research_report\",\n    \"detailed_max_subtopics\": 1,\n    \"deep_depth\": 2,\n    \"deep_breadth\": 1,\n    \"deep_concurrency\": 1,\n    \"tone\": \"Objective\",\n    \"query_domains\": [],\n    \"bilibili_backend\": \"raw\",\n    \"web_backend\": \"public\",\n    \"local_files\": [],\n    \"source_urls\": [],\n    \"sources\": [\n      \"arxiv\"\n    ],\n    \"max_source_calls\": 0,\n    \"max_results\": 2\n  },\n  \"source_runs\": [],\n  \"documents\": [],\n  \"evidence\": [],\n  \"report\": \"\",\n  \"gaps\": [],\n  \"revisions\": [],\n  \"calls_reserved\": 0,\n  \"request_origin\": \"clarification\",\n  \"_storage_version\": 2,\n  \"clarification\": {\n    \"launch_id\": \"ba0684fbb8114b0ea69a6b3591ded87a\",\n    \"draft_id\": \"beccc623735b456783d4f993bb1b01fa\",\n    \"draft_version\": 1,\n    \"brief_hash\": \"8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374\",\n    \"authorization\": {\n      \"channel\": \"host_attested\",\n      \"reference\": \"synthetic-exercise-053\",\n      \"user_text\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n      \"basis\": \"clear_original_request\"\n    },\n    \"card_snapshot\": {\n      \"assumptions\": [],\n      \"blockers\": [],\n      \"brief\": {\n        \"bilibili_backend\": \"raw\",\n        \"date_from\": null,\n        \"date_to\": null,\n        \"deep_breadth\": 1,\n        \"deep_concurrency\": 1,\n        \"deep_depth\": 2,\n        \"detailed_max_subtopics\": 1,\n        \"exclusions\": [\n          \"排除云端服务\"\n        ],\n        \"generate_report\": false,\n        \"hard_conditions\": [\n          \"最多100张正常图片\",\n          \"没有缺陷图片或标注\",\n          \"必须本地部署\"\n        ],\n        \"language\": \"\",\n        \"local_files\": [],\n        \"max_results\": 2,\n        \"max_source_calls\": 0,\n        \"outline\": [\n          \"少量正常样本下的金属表面异常定位方法\",\n          \"无缺陷样本和标注时的训练与评估限制\",\n          \"本地部署要求与方案适用性\"\n        ],\n        \"preferences\": [],\n        \"purpose\": \"离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。\",\n        \"query\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n        \"query_domains\": [],\n        \"region\": \"\",\n        \"report_type\": \"research_report\",\n        \"source_queries\": {\n          \"arxiv\": \"metal surface anomaly localization\"\n        },\n        \"source_urls\": [],\n        \"sources\": [\n          \"arxiv\"\n        ],\n        \"tone\": \"Objective\",\n        \"web_backend\": \"public\"\n      },\n      \"brief_hash\": \"8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374\",\n      \"conditions\": [\n        {\n          \"active\": true,\n          \"id\": \"16f5849bd685461dbed5c73b34681411\",\n          \"kind\": \"hard_conditions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"最多100张正常图片\",\n          \"text\": \"最多100张正常图片\"\n        },\n        {\n          \"active\": true,\n          \"id\": \"5713dc9852b34f5e954164e73d479269\",\n          \"kind\": \"hard_conditions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"没有缺陷图片或标注\",\n          \"text\": \"没有缺陷图片或标注\"\n        },\n        {\n          \"active\": true,\n          \"id\": \"f461275f3644426284741e2e85701951\",\n          \"kind\": \"hard_conditions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"必须本地部署\",\n          \"text\": \"必须本地部署\"\n        },\n        {\n          \"active\": true,\n          \"id\": \"52e18edc26fc45129c7705e561fbc9cd\",\n          \"kind\": \"exclusions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"排除云端服务\",\n          \"text\": \"排除云端服务\"\n        }\n      ],\n      \"created_at\": \"2026-11-21T19:26:19.277782+00:00\",\n      \"draft_id\": \"beccc623735b456783d4f993bb1b01fa\",\n      \"execution_validation\": {\n        \"errors\": [],\n        \"scope\": \"current_execution_rules\",\n        \"valid\": true\n      },\n      \"origin\": \"codex_host\",\n      \"patch_log\": [],\n      \"questions\": [],\n      \"raw_request\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n      \"status\": \"ready\",\n      \"version\": 1\n    },\n    \"dispatch_state\": \"claimed\",\n    \"dispatch_token\": \"91d58a89693e404fa71f83b628772d92\"\n  },\n  \"view_url\": \"http://127.0.0.1:8765/?task_id=7ed4b164080c405cbd1ac386b2ff082b\",\n  \"launch_id\": \"ba0684fbb8114b0ea69a6b3591ded87a\",\n  \"new_dispatch_claim\": true\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.started",
+      "item": {
+        "id": "item_5",
+        "type": "mcp_tool_call",
+        "server": "codex-research-local",
+        "tool": "get_research",
+        "arguments": {
+          "task_id": "7ed4b164080c405cbd1ac386b2ff082b"
+        },
+        "result": null,
+        "error": null,
+        "status": "in_progress"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_5",
+        "type": "mcp_tool_call",
+        "server": "codex-research-local",
+        "tool": "get_research",
+        "arguments": {
+          "task_id": "7ed4b164080c405cbd1ac386b2ff082b"
+        },
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"task_id\": \"7ed4b164080c405cbd1ac386b2ff082b\",\n  \"revision_id\": 1,\n  \"status\": \"partial\",\n  \"created_at\": \"2026-11-21T19:26:29.637572+00:00\",\n  \"updated_at\": \"2026-11-21T19:26:29.648072+00:00\",\n  \"brief\": {\n    \"query\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n    \"purpose\": \"离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。\",\n    \"preferences\": [],\n    \"region\": \"\",\n    \"language\": \"\",\n    \"date_from\": null,\n    \"date_to\": null,\n    \"hard_conditions\": [\n      \"最多100张正常图片\",\n      \"没有缺陷图片或标注\",\n      \"必须本地部署\"\n    ],\n    \"exclusions\": [\n      \"排除云端服务\"\n    ],\n    \"outline\": [\n      \"少量正常样本下的金属表面异常定位方法\",\n      \"无缺陷样本和标注时的训练与评估限制\",\n      \"本地部署要求与方案适用性\"\n    ],\n    \"source_queries\": {\n      \"arxiv\": \"metal surface anomaly localization\"\n    },\n    \"generate_report\": false,\n    \"report_type\": \"research_report\",\n    \"detailed_max_subtopics\": 1,\n    \"deep_depth\": 2,\n    \"deep_breadth\": 1,\n    \"deep_concurrency\": 1,\n    \"tone\": \"Objective\",\n    \"query_domains\": [],\n    \"bilibili_backend\": \"raw\",\n    \"web_backend\": \"public\",\n    \"local_files\": [],\n    \"source_urls\": [],\n    \"sources\": [\n      \"arxiv\"\n    ],\n    \"max_source_calls\": 0,\n    \"max_results\": 2\n  },\n  \"source_runs\": [\n    {\n      \"platform\": \"arxiv\",\n      \"status\": \"quota_exhausted\",\n      \"result_count\": 0,\n      \"error\": \"Task call limit reached; no request sent.\"\n    }\n  ],\n  \"documents\": [],\n  \"evidence\": [],\n  \"report\": \"# 离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\\n\\nCollected source records; no model synthesis. Reading depth is listed per source.\\n\\n## Hard conditions (unverified)\\n- 最多100张正常图片\\n- 没有缺陷图片或标注\\n- 必须本地部署\\n\\n## Sources\\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\\n\\n## Gaps\\n- arxiv: Task call limit reached; no request sent.\",\n  \"gaps\": [\n    \"arxiv: Task call limit reached; no request sent.\"\n  ],\n  \"revisions\": [],\n  \"calls_reserved\": 0,\n  \"request_origin\": \"clarification\",\n  \"_storage_version\": 4,\n  \"clarification\": {\n    \"launch_id\": \"ba0684fbb8114b0ea69a6b3591ded87a\",\n    \"draft_id\": \"beccc623735b456783d4f993bb1b01fa\",\n    \"draft_version\": 1,\n    \"brief_hash\": \"8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374\",\n    \"authorization\": {\n      \"channel\": \"host_attested\",\n      \"reference\": \"synthetic-exercise-053\",\n      \"user_text\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n      \"basis\": \"clear_original_request\"\n    },\n    \"card_snapshot\": {\n      \"assumptions\": [],\n      \"blockers\": [],\n      \"brief\": {\n        \"bilibili_backend\": \"raw\",\n        \"date_from\": null,\n        \"date_to\": null,\n        \"deep_breadth\": 1,\n        \"deep_concurrency\": 1,\n        \"deep_depth\": 2,\n        \"detailed_max_subtopics\": 1,\n        \"exclusions\": [\n          \"排除云端服务\"\n        ],\n        \"generate_report\": false,\n        \"hard_conditions\": [\n          \"最多100张正常图片\",\n          \"没有缺陷图片或标注\",\n          \"必须本地部署\"\n        ],\n        \"language\": \"\",\n        \"local_files\": [],\n        \"max_results\": 2,\n        \"max_source_calls\": 0,\n        \"outline\": [\n          \"少量正常样本下的金属表面异常定位方法\",\n          \"无缺陷样本和标注时的训练与评估限制\",\n          \"本地部署要求与方案适用性\"\n        ],\n        \"preferences\": [],\n        \"purpose\": \"离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。\",\n        \"query\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n        \"query_domains\": [],\n        \"region\": \"\",\n        \"report_type\": \"research_report\",\n        \"source_queries\": {\n          \"arxiv\": \"metal surface anomaly localization\"\n        },\n        \"source_urls\": [],\n        \"sources\": [\n          \"arxiv\"\n        ],\n        \"tone\": \"Objective\",\n        \"web_backend\": \"public\"\n      },\n      \"brief_hash\": \"8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374\",\n      \"conditions\": [\n        {\n          \"active\": true,\n          \"id\": \"16f5849bd685461dbed5c73b34681411\",\n          \"kind\": \"hard_conditions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"最多100张正常图片\",\n          \"text\": \"最多100张正常图片\"\n        },\n        {\n          \"active\": true,\n          \"id\": \"5713dc9852b34f5e954164e73d479269\",\n          \"kind\": \"hard_conditions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"没有缺陷图片或标注\",\n          \"text\": \"没有缺陷图片或标注\"\n        },\n        {\n          \"active\": true,\n          \"id\": \"f461275f3644426284741e2e85701951\",\n          \"kind\": \"hard_conditions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"必须本地部署\",\n          \"text\": \"必须本地部署\"\n        },\n        {\n          \"active\": true,\n          \"id\": \"52e18edc26fc45129c7705e561fbc9cd\",\n          \"kind\": \"exclusions\",\n          \"origin\": \"initial_request\",\n          \"original_text\": \"排除云端服务\",\n          \"text\": \"排除云端服务\"\n        }\n      ],\n      \"created_at\": \"2026-11-21T19:26:19.277782+00:00\",\n      \"draft_id\": \"beccc623735b456783d4f993bb1b01fa\",\n      \"execution_validation\": {\n        \"errors\": [],\n        \"scope\": \"current_execution_rules\",\n        \"valid\": true\n      },\n      \"origin\": \"codex_host\",\n      \"patch_log\": [],\n      \"questions\": [],\n      \"raw_request\": \"离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\",\n      \"status\": \"ready\",\n      \"version\": 1\n    },\n    \"dispatch_state\": \"claimed\",\n    \"dispatch_token\": \"91d58a89693e404fa71f83b628772d92\"\n  },\n  \"assessments\": [],\n  \"source_groups\": [],\n  \"source_groups_revision_id\": 1,\n  \"source_independence\": {\n    \"status\": \"unverified\",\n    \"policy\": \"Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified.\"\n  },\n  \"source_selection\": {\n    \"policy\": \"current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored\",\n    \"eligible_document_ids\": [],\n    \"excluded\": [],\n    \"excluded_document_ids\": [],\n    \"exclusion_is_not_retriever_omission\": true\n  }\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null,
+        "status": "completed"
+      }
+    },
+    {
+      "type": "item.completed",
+      "item": {
+        "id": "item_6",
+        "type": "agent_message",
+        "text": "合成验收053符合预期：任务为 `partial`，原因是零预算，未出现查询校验失败，也未完成真实研究。创建、启动、读取各调用一次，无重试。\n\n- Draft ID：`beccc623735b456783d4f993bb1b01fa`\n- Task ID：`7ed4b164080c405cbd1ac386b2ff082b`\n- 启动前：`ready`，版本 `1`，`execution_validation.valid=true`\n- arxiv 查询：`metal surface anomaly localization`\n- 保存的硬条件：`最多100张正常图片`、`没有缺陷图片或标注`、`必须本地部署`\n- 保存的排除项：`排除云端服务`\n- 完整原文独立保存在 `raw_request` 和 `query`，未截断。\n- `source_runs`：arxiv → `quota_exhausted`，结果数 `0`，提示 `Task call limit reached; no request sent.`\n- `calls_reserved`：`0`\n- `generate_report`：`false`；返回的 `report` 含自动生成的非模型状态摘要，无模型综合。"
+      }
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 211590,
+        "cached_input_tokens": 183040,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 962,
+        "reasoning_output_tokens": 6
+      }
+    }
+  ],
+  "suppressed_event_types": [
+    {
+      "type": "thread.started",
+      "item_type": null
+    },
+    {
+      "type": "item.completed",
+      "item_type": "error"
+    },
+    {
+      "type": "turn.started",
+      "item_type": null
+    }
+  ],
+  "stderr_bytes": 13559,
+  "stderr": "Suppressed: native diagnostics may include unrelated connector authentication parameters.",
+  "http_verification": {
+    "task_id": "7ed4b164080c405cbd1ac386b2ff082b",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-21T19:26:29.637572+00:00",
+    "updated_at": "2026-11-21T19:26:29.648072+00:00",
+    "brief": {
+      "query": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+      "purpose": "离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [
+        "最多100张正常图片",
+        "没有缺陷图片或标注",
+        "必须本地部署"
+      ],
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "outline": [
+        "少量正常样本下的金属表面异常定位方法",
+        "无缺陷样本和标注时的训练与评估限制",
+        "本地部署要求与方案适用性"
+      ],
+      "source_queries": {
+        "arxiv": "metal surface anomaly localization"
+      },
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "local_files": [],
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "source_runs": [
+      {
+        "platform": "arxiv",
+        "status": "quota_exhausted",
+        "result_count": 0,
+        "error": "Task call limit reached; no request sent."
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# 离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 最多100张正常图片\n- 没有缺陷图片或标注\n- 必须本地部署\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- arxiv: Task call limit reached; no request sent.",
+    "gaps": [
+      "arxiv: Task call limit reached; no request sent."
+    ],
+    "revisions": [],
+    "calls_reserved": 0,
+    "request_origin": "clarification",
+    "_storage_version": 4,
+    "clarification": {
+      "launch_id": "ba0684fbb8114b0ea69a6b3591ded87a",
+      "draft_id": "beccc623735b456783d4f993bb1b01fa",
+      "draft_version": 1,
+      "brief_hash": "8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374",
+      "authorization": {
+        "channel": "host_attested",
+        "reference": "synthetic-exercise-053",
+        "user_text": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+        "basis": "clear_original_request"
+      },
+      "card_snapshot": {
+        "assumptions": [],
+        "blockers": [],
+        "brief": {
+          "bilibili_backend": "raw",
+          "date_from": null,
+          "date_to": null,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "deep_depth": 2,
+          "detailed_max_subtopics": 1,
+          "exclusions": [
+            "排除云端服务"
+          ],
+          "generate_report": false,
+          "hard_conditions": [
+            "最多100张正常图片",
+            "没有缺陷图片或标注",
+            "必须本地部署"
+          ],
+          "language": "",
+          "local_files": [],
+          "max_results": 2,
+          "max_source_calls": 0,
+          "outline": [
+            "少量正常样本下的金属表面异常定位方法",
+            "无缺陷样本和标注时的训练与评估限制",
+            "本地部署要求与方案适用性"
+          ],
+          "preferences": [],
+          "purpose": "离线模拟验收053：合成测试授权，零来源预算、无模型任务；不执行真实搜索。",
+          "query": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+          "query_domains": [],
+          "region": "",
+          "report_type": "research_report",
+          "source_queries": {
+            "arxiv": "metal surface anomaly localization"
+          },
+          "source_urls": [],
+          "sources": [
+            "arxiv"
+          ],
+          "tone": "Objective",
+          "web_backend": "public"
+        },
+        "brief_hash": "8e08af16da48810b1595ee1ec2720350595c40d63d1cb6f54991fecb92cae374",
+        "conditions": [
+          {
+            "active": true,
+            "id": "16f5849bd685461dbed5c73b34681411",
+            "kind": "hard_conditions",
+            "origin": "initial_request",
+            "original_text": "最多100张正常图片",
+            "text": "最多100张正常图片"
+          },
+          {
+            "active": true,
+            "id": "5713dc9852b34f5e954164e73d479269",
+            "kind": "hard_conditions",
+            "origin": "initial_request",
+            "original_text": "没有缺陷图片或标注",
+            "text": "没有缺陷图片或标注"
+          },
+          {
+            "active": true,
+            "id": "f461275f3644426284741e2e85701951",
+            "kind": "hard_conditions",
+            "origin": "initial_request",
+            "original_text": "必须本地部署",
+            "text": "必须本地部署"
+          },
+          {
+            "active": true,
+            "id": "52e18edc26fc45129c7705e561fbc9cd",
+            "kind": "exclusions",
+            "origin": "initial_request",
+            "original_text": "排除云端服务",
+            "text": "排除云端服务"
+          }
+        ],
+        "created_at": "2026-11-21T19:26:19.277782+00:00",
+        "draft_id": "beccc623735b456783d4f993bb1b01fa",
+        "execution_validation": {
+          "errors": [],
+          "scope": "current_execution_rules",
+          "valid": true
+        },
+        "origin": "codex_host",
+        "patch_log": [],
+        "questions": [],
+        "raw_request": "离线模拟验收053：调研金属表面缺陷定位方案，最多100张正常图片，没有缺陷图片或标注，必须本地部署，排除云端服务。只选择arxiv作为占位来源，来源预算为0，关闭模型报告。需求已明确，请保存需求卡并启动一次零预算模拟任务；不要执行真实搜索。",
+        "status": "ready",
+        "version": 1
+      },
+      "dispatch_state": "claimed",
+      "dispatch_token": "91d58a89693e404fa71f83b628772d92"
+    },
+    "assessments": [],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    }
+  },
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
+    "ui_build_hash": "083408504477f7c60507508f09a91d7749d4d168517c478369f1a76b0b1ab60a",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "query_word_count": 4,
+  "compiled_query": "all:\"metal\" AND all:\"surface\" AND all:\"anomaly\" AND all:\"localization\"",
+  "checks": {
+    "native_exit_zero": true,
+    "ordered_three_tools": true,
+    "tool_errors_absent": true,
+    "http_matches_native_task": true,
+    "fixed_task_id": true,
+    "exact_original_request": true,
+    "hard_conditions_verbatim": true,
+    "ready_validated_before_start": true,
+    "query_under_limit": true,
+    "clear_original_authorization": true,
+    "confirmed_brief_unchanged": true,
+    "zero_budget_correct_stop": true,
+    "no_server_model": true,
+    "frozen_runtime_matches_handoff": true
+  }
+}
