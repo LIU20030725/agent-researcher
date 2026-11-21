@@ -1,0 +1,6 @@
+{
+  "status": "invalid_harness_run_interrupted",
+  "reason": "HTTP observation middleware passed path twice to test log helper, TypeError; server requests failed before application handler. No application failure conclusion. Fixed helper parameter event_path.",
+  "scope": "Initial047 only,046 results unaffected",
+  "app_files_changed": false
+}

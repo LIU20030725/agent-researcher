@@ -1,0 +1,263 @@
+{
+  "checks": [
+    {
+      "name": "actual original HTML scripts controls and host draft open read-only",
+      "status": "pass"
+    },
+    {
+      "name": "nonempty uncertain answer remains needs_followup",
+      "status": "fail",
+      "error": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded."
+    },
+    {
+      "name": "explicit resolution alone still blocked by assumption",
+      "status": "fail",
+      "error": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded."
+    },
+    {
+      "name": "explicit assumption acceptance stable-ID patch outline become ready",
+      "status": "fail",
+      "error": "TimeoutError: page.waitForFunction: Timeout 5000ms exceeded."
+    },
+    {
+      "name": "historical version readonly preserves current unsaved form and start guard",
+      "status": "fail",
+      "error": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '确认启动已保存的当前草稿', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" class=\"btn btn-secondary rx-button\">确认启动已保存的当前草稿</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  9 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "actual UI double click fixed task with persisted start authorization",
+      "status": "fail",
+      "error": "TimeoutError: page.waitForURL: Timeout 5000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+    },
+    {
+      "name": "reopen consumed draft opens same task without another dispatch POST",
+      "status": "fail",
+      "error": "TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '打开已启动任务', exact: true }) to be visible\u001b[22m\n"
+    },
+    {
+      "name": "original scripts no page errors or external requests",
+      "status": "pass"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/b7b89f4038274515988f6b9a262707cf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/clarifications/b7b89f4038274515988f6b9a262707cf/update",
+      "body": "{\"expected_version\":1,\"brief\":{\"report_type\":\"research_report\",\"detailed_max_subtopics\":1,\"deep_depth\":2,\"deep_breadth\":1,\"deep_concurrency\":1,\"tone\":\"Objective\",\"query_domains\":[],\"purpose\":\"\",\"region\":\"\",\"language\":\"\",\"date_from\":null,\"date_to\":null,\"bilibili_backend\":\"raw\",\"web_backend\":\"public\",\"preferences\":[],\"source_urls\":[],\"query\":\"OFFLINE independent fixture\",\"hard_conditions\":[\"Offline\"],\"exclusions\":[],\"outline\":[],\"local_files\":[],\"sources\":[\"arxiv\"],\"source_queries\":{},\"max_source_calls\":0,\"max_results\":2,\"generate_report\":false},\"condition_patches\":[],\"answers\":[{\"id\":\"q\",\"resolution\":\"needs_followup\",\"evidence\":{\"channel\":\"direct_ui\",\"reference\":\"ui:6a2527f2-6538-4c9a-8d7e-8b590ce66e03\",\"user_text\":\"Not sure yet\"}}],\"accept_assumptions\":[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clarifications/b7b89f4038274515988f6b9a262707cf/update",
+      "body": "{\"expected_version\":1,\"brief\":{\"report_type\":\"research_report\",\"detailed_max_subtopics\":1,\"deep_depth\":2,\"deep_breadth\":1,\"deep_concurrency\":1,\"tone\":\"Objective\",\"query_domains\":[],\"purpose\":\"\",\"region\":\"\",\"language\":\"\",\"date_from\":null,\"date_to\":null,\"bilibili_backend\":\"raw\",\"web_backend\":\"public\",\"preferences\":[],\"source_urls\":[],\"query\":\"OFFLINE independent fixture\",\"hard_conditions\":[\"Offline\"],\"exclusions\":[],\"outline\":[],\"local_files\":[],\"sources\":[\"arxiv\"],\"source_queries\":{},\"max_source_calls\":0,\"max_results\":2,\"generate_report\":false},\"condition_patches\":[],\"answers\":[{\"id\":\"q\",\"resolution\":\"resolved\",\"evidence\":{\"channel\":\"direct_ui\",\"reference\":\"ui:ea6b42cb-9930-4fcd-bb74-0d9c3496a485\",\"user_text\":\"Metadata scope accepted\"}}],\"accept_assumptions\":[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/clarifications/b7b89f4038274515988f6b9a262707cf/update",
+      "body": "{\"expected_version\":1,\"brief\":{\"report_type\":\"research_report\",\"detailed_max_subtopics\":1,\"deep_depth\":2,\"deep_breadth\":1,\"deep_concurrency\":1,\"tone\":\"Objective\",\"query_domains\":[],\"purpose\":\"\",\"region\":\"\",\"language\":\"\",\"date_from\":null,\"date_to\":null,\"bilibili_backend\":\"raw\",\"web_backend\":\"public\",\"preferences\":[],\"source_urls\":[],\"query\":\"OFFLINE independent fixture\",\"hard_conditions\":[\"Offline\"],\"exclusions\":[],\"outline\":[\"Scope\",\"Evidence gaps\"],\"local_files\":[],\"sources\":[\"arxiv\"],\"source_queries\":{},\"max_source_calls\":0,\"max_results\":2,\"generate_report\":false},\"condition_patches\":[{\"operation\":\"replace\",\"condition_id\":\"17ade4290a0f4efaaaddbaacd0dc9601\",\"text\":\"Offline inference\",\"evidence\":{\"channel\":\"direct_ui\",\"reference\":\"ui:eb21caab-3493-4cdf-819f-805b4dbc1d56\",\"user_text\":\"Training may be online; inference stays Offline\"}}],\"answers\":[{\"id\":\"q\",\"resolution\":\"resolved\",\"evidence\":{\"channel\":\"direct_ui\",\"reference\":\"ui:78777e52-4c95-4468-a060-276c3714dad2\",\"user_text\":\"Metadata scope accepted\"}}],\"accept_assumptions\":[{\"id\":\"a\",\"resolution\":\"resolved\",\"evidence\":{\"channel\":\"direct_ui\",\"reference\":\"ui:a8ae6819-fcb7-41d4-a6bc-a5b3928a5e1a\",\"user_text\":\"我接受此假设：Metadata only\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/b7b89f4038274515988f6b9a262707cf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/showdown.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/js/purify.min.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/scripts.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/static/gptr-logo.png",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.woff2",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/api/clarifications/b7b89f4038274515988f6b9a262707cf",
+      "body": null
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/webfonts/fa-solid-900.ttf",
+      "body": null
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:9378/api/sources",
+      "status": 200,
+      "body": "{\"bilibili\":{\"status\":\"unconfigured\",\"backend_version\":\"bilibili-public-raw-v1\",\"default_backend\":\"raw\",\"capabilities\":[\"prepare_search\",\"search\",\"fetch\"],\"read_depth\":\"metadata/description\",\"paid\":false,\"legacy_cli\":{\"available\":true,\"request_accounting\":\"command operations only; internal HTTP count unknown\"},\"note\":\"Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.\"},\"arxiv\":{\"status\":\"unverified\",\"backend_version\":\"arxiv-atom-v1\",\"capabilities\":[\"search\",\"fetch\"],\"read_depth\":\"abstract\",\"paid\":false},\"youtube\":{\"status\":\"unconfigured\",\"paid\":false,\"capabilities\":[\"search\",\"fetch\"]},\"patents\":{\"status\":\"unconfigured\",\"provider\":\"serpapi\",\"free_only\":true,\"capabilities\":[\"search\",\"fetch\"],\"note\":\"Explicit free account preflight required before every search/fetch.\"},\"local\":{\"status\":\"unconfigured\",\"paid\":false,\"capabilities\":[\"selected_files\"],\"formats\":[\"txt\",\"md\",\"pdf_text_layer\"]},\"web\":{\"status\":\"unverified\",\"provider\":\"duckduckgo_html\",\"paid\":false,\"capabilities\":[\"search\",\"fetch\"],\"api_key_required\":false,\"max_http_requests_per_operation\":1,\"note\":\"Public HTML search may be blocked; no fallback or browser login.\",\"tavily\":{\"status\":\"unconfigured\",\"provider\":\"tavily_basic_free_only\",\"paid\":false,\"note\":\"Explicit key/free-only/paygo-disabled confirmation required; authoritative usage check before each search. No fallback.\"}},\"x\":{\"status\":\"unconfigured\",\"paid\":false}}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf",
+      "status": 200,
+      "body": "{\"assumptions\":[{\"acceptance\":null,\"id\":\"a\",\"text\":\"Metadata only\"}],\"blockers\":[\"q\",\"a\"],\"brief\":{\"bilibili_backend\":\"raw\",\"date_from\":null,\"date_to\":null,\"deep_breadth\":1,\"deep_concurrency\":1,\"deep_depth\":2,\"detailed_max_subtopics\":1,\"exclusions\":[],\"generate_report\":false,\"hard_conditions\":[\"Offline\"],\"language\":\"\",\"local_files\":[],\"max_results\":2,\"max_source_calls\":0,\"outline\":[],\"preferences\":[],\"purpose\":\"\",\"query\":\"OFFLINE independent fixture\",\"query_domains\":[],\"region\":\"\",\"report_type\":\"research_report\",\"source_queries\":{},\"source_urls\":[],\"sources\":[\"arxiv\"],\"tone\":\"Objective\",\"web_backend\":\"public\"},\"brief_hash\":\"dd9d77bad5eb6d997f9158dadda07993885fe4c437a38f9a81422b0d16fbe2fb\",\"conditions\":[{\"active\":true,\"id\":\"17ade4290a0f4efaaaddbaacd0dc9601\",\"kind\":\"hard_conditions\",\"origin\":\"initial_request\",\"original_text\":\"Offline\",\"text\":\"Offline\"}],\"created_at\":\"2026-11-21T19:11:20.836171+00:00\",\"draft_id\":\"b7b89f4038274515988f6b9a262707cf\",\"origin\":\"codex_host\",\"patch_log\":[],\"questions\":[{\"answer\":null,\"blocking\":true,\"id\":\"q\",\"reason\":\"Ambiguous scope\",\"text\":\"Scope?\"}],\"raw_request\":\"Research now: Offline independent fixture, zero source and model budget.\",\"status\":\"needs_input\",\"version\":1,\"version_diff\":{\"from_version\":0,\"to_version\":1,\"changes\":[]},\"view_url\":\"http://127.0.0.1:8765/?draft_id=b7b89f4038274515988f6b9a262707cf\",\"trust_note\":\"host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\"}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf/update",
+      "status": 403,
+      "body": "{\"error\":\"Same origin required\"}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf/update",
+      "status": 403,
+      "body": "{\"error\":\"Same origin required\"}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf/update",
+      "status": 403,
+      "body": "{\"error\":\"Same origin required\"}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf?version=1",
+      "status": 200,
+      "body": "{\"assumptions\":[{\"acceptance\":null,\"id\":\"a\",\"text\":\"Metadata only\"}],\"blockers\":[\"q\",\"a\"],\"brief\":{\"bilibili_backend\":\"raw\",\"date_from\":null,\"date_to\":null,\"deep_breadth\":1,\"deep_concurrency\":1,\"deep_depth\":2,\"detailed_max_subtopics\":1,\"exclusions\":[],\"generate_report\":false,\"hard_conditions\":[\"Offline\"],\"language\":\"\",\"local_files\":[],\"max_results\":2,\"max_source_calls\":0,\"outline\":[],\"preferences\":[],\"purpose\":\"\",\"query\":\"OFFLINE independent fixture\",\"query_domains\":[],\"region\":\"\",\"report_type\":\"research_report\",\"source_queries\":{},\"source_urls\":[],\"sources\":[\"arxiv\"],\"tone\":\"Objective\",\"web_backend\":\"public\"},\"brief_hash\":\"dd9d77bad5eb6d997f9158dadda07993885fe4c437a38f9a81422b0d16fbe2fb\",\"conditions\":[{\"active\":true,\"id\":\"17ade4290a0f4efaaaddbaacd0dc9601\",\"kind\":\"hard_conditions\",\"origin\":\"initial_request\",\"original_text\":\"Offline\",\"text\":\"Offline\"}],\"created_at\":\"2026-11-21T19:11:20.836171+00:00\",\"draft_id\":\"b7b89f4038274515988f6b9a262707cf\",\"origin\":\"codex_host\",\"patch_log\":[],\"questions\":[{\"answer\":null,\"blocking\":true,\"id\":\"q\",\"reason\":\"Ambiguous scope\",\"text\":\"Scope?\"}],\"raw_request\":\"Research now: Offline independent fixture, zero source and model budget.\",\"status\":\"needs_input\",\"version\":1,\"version_diff\":{\"from_version\":0,\"to_version\":1,\"changes\":[]},\"view_url\":\"http://127.0.0.1:8765/?draft_id=b7b89f4038274515988f6b9a262707cf\",\"trust_note\":\"host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\"}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/sources",
+      "status": 200,
+      "body": "{\"bilibili\":{\"status\":\"unconfigured\",\"backend_version\":\"bilibili-public-raw-v1\",\"default_backend\":\"raw\",\"capabilities\":[\"prepare_search\",\"search\",\"fetch\"],\"read_depth\":\"metadata/description\",\"paid\":false,\"legacy_cli\":{\"available\":true,\"request_accounting\":\"command operations only; internal HTTP count unknown\"},\"note\":\"Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.\"},\"arxiv\":{\"status\":\"unverified\",\"backend_version\":\"arxiv-atom-v1\",\"capabilities\":[\"search\",\"fetch\"],\"read_depth\":\"abstract\",\"paid\":false},\"youtube\":{\"status\":\"unconfigured\",\"paid\":false,\"capabilities\":[\"search\",\"fetch\"]},\"patents\":{\"status\":\"unconfigured\",\"provider\":\"serpapi\",\"free_only\":true,\"capabilities\":[\"search\",\"fetch\"],\"note\":\"Explicit free account preflight required before every search/fetch.\"},\"local\":{\"status\":\"unconfigured\",\"paid\":false,\"capabilities\":[\"selected_files\"],\"formats\":[\"txt\",\"md\",\"pdf_text_layer\"]},\"web\":{\"status\":\"unverified\",\"provider\":\"duckduckgo_html\",\"paid\":false,\"capabilities\":[\"search\",\"fetch\"],\"api_key_required\":false,\"max_http_requests_per_operation\":1,\"note\":\"Public HTML search may be blocked; no fallback or browser login.\",\"tavily\":{\"status\":\"unconfigured\",\"provider\":\"tavily_basic_free_only\",\"paid\":false,\"note\":\"Explicit key/free-only/paygo-disabled confirmation required; authoritative usage check before each search. No fallback.\"}},\"x\":{\"status\":\"unconfigured\",\"paid\":false}}"
+    },
+    {
+      "url": "http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf",
+      "status": 200,
+      "body": "{\"assumptions\":[{\"acceptance\":null,\"id\":\"a\",\"text\":\"Metadata only\"}],\"blockers\":[\"q\",\"a\"],\"brief\":{\"bilibili_backend\":\"raw\",\"date_from\":null,\"date_to\":null,\"deep_breadth\":1,\"deep_concurrency\":1,\"deep_depth\":2,\"detailed_max_subtopics\":1,\"exclusions\":[],\"generate_report\":false,\"hard_conditions\":[\"Offline\"],\"language\":\"\",\"local_files\":[],\"max_results\":2,\"max_source_calls\":0,\"outline\":[],\"preferences\":[],\"purpose\":\"\",\"query\":\"OFFLINE independent fixture\",\"query_domains\":[],\"region\":\"\",\"report_type\":\"research_report\",\"source_queries\":{},\"source_urls\":[],\"sources\":[\"arxiv\"],\"tone\":\"Objective\",\"web_backend\":\"public\"},\"brief_hash\":\"dd9d77bad5eb6d997f9158dadda07993885fe4c437a38f9a81422b0d16fbe2fb\",\"conditions\":[{\"active\":true,\"id\":\"17ade4290a0f4efaaaddbaacd0dc9601\",\"kind\":\"hard_conditions\",\"origin\":\"initial_request\",\"original_text\":\"Offline\",\"text\":\"Offline\"}],\"created_at\":\"2026-11-21T19:11:20.836171+00:00\",\"draft_id\":\"b7b89f4038274515988f6b9a262707cf\",\"origin\":\"codex_host\",\"patch_log\":[],\"questions\":[{\"answer\":null,\"blocking\":true,\"id\":\"q\",\"reason\":\"Ambiguous scope\",\"text\":\"Scope?\"}],\"raw_request\":\"Research now: Offline independent fixture, zero source and model budget.\",\"status\":\"needs_input\",\"version\":1,\"version_diff\":{\"from_version\":0,\"to_version\":1,\"changes\":[]},\"view_url\":\"http://127.0.0.1:8765/?draft_id=b7b89f4038274515988f6b9a262707cf\",\"trust_note\":\"host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\"}"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "screenshots": [
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-047-ui-ready.png",
+    "H:\\codex\\skill插件安装\\research-codex\\reports\\testing-047-ui-task.png"
+  ],
+  "scope": "Actual pinned upstream index/scripts/styles plus frozen extension served by real Uvicorn/ASGI and SQLite. Only worker replaced by spy. Browser POST Origin rewritten to configured http://127.0.0.1:8765 while random loopback transport isolates primary service; this does not validate arbitrary-port deployment or host conversations."
+}

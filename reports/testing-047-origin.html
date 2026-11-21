@@ -1,0 +1,2499 @@
+<!doctype html><meta charset="utf-8"><p>保留的隔离端口403：Chromium未采用route.continue的Origin改写，实际服务器收到随机端口Origin并按策略拒绝；后续依赖步骤失败不能视为应用缺陷。最终修正仅测试代理，未改生产Origin策略。</p><h1>047 澄清真实stdio/ASGI/原版UI独立验收</h1><p>复现：.venv/Scripts/python.exe tests/testing_clarification_transport_047.py。先按046准备固定归档。仅合成数据库、随机loopback端口、worker spy。预期和实际结果如下，失败保留open。</p><img style="max-width:100%" src="testing-047-origin-ui-ready.png"><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 47,
+  &quot;snapshot&quot;: {
+    &quot;commit&quot;: &quot;43095f1&quot;,
+    &quot;handoff&quot;: &quot;73ab58e&quot;,
+    &quot;hashes&quot;: {
+      &quot;research_service/__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+      &quot;research_service/app.py&quot;: &quot;adb293da1d8390e99d74753f45933d975fe474ee874df14d5fee81aeb31371ea&quot;,
+      &quot;research_service/arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+      &quot;research_service/assessment.py&quot;: &quot;599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97&quot;,
+      &quot;research_service/bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+      &quot;research_service/bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+      &quot;research_service/clarification.py&quot;: &quot;262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab&quot;,
+      &quot;research_service/deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+      &quot;research_service/detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+      &quot;research_service/domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+      &quot;research_service/evidence.py&quot;: &quot;c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca&quot;,
+      &quot;research_service/gptr.py&quot;: &quot;166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed&quot;,
+      &quot;research_service/gptr_worker.py&quot;: &quot;2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203&quot;,
+      &quot;research_service/launcher.py&quot;: &quot;95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa&quot;,
+      &quot;research_service/local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+      &quot;research_service/mcp_server.py&quot;: &quot;d9171af03d7ef9fe32074683685bf28dfab7d08732dd99878e28dd99ade4ede6&quot;,
+      &quot;research_service/models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+      &quot;research_service/ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+      &quot;research_service/patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+      &quot;research_service/service.py&quot;: &quot;47e54b9503b62e7591606f3e3b8774a00cf62b35ccc1a17bfbdd06b4250390db&quot;,
+      &quot;research_service/source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+      &quot;research_service/source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+      &quot;research_service/static/research.css&quot;: &quot;bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4&quot;,
+      &quot;research_service/static/research.js&quot;: &quot;a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa&quot;,
+      &quot;research_service/storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+      &quot;research_service/tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+      &quot;research_service/web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+      &quot;research_service/x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+      &quot;research_service/youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;
+    },
+    &quot;author_worktree_mismatch&quot;: {
+      &quot;research_service/__init__.py&quot;: {
+        &quot;snapshot&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+        &quot;author_worktree&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+      },
+      &quot;research_service/arxiv.py&quot;: {
+        &quot;snapshot&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+        &quot;author_worktree&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;
+      },
+      &quot;research_service/assessment.py&quot;: {
+        &quot;snapshot&quot;: &quot;599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97&quot;,
+        &quot;author_worktree&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;
+      },
+      &quot;research_service/bilibili.py&quot;: {
+        &quot;snapshot&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+        &quot;author_worktree&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;
+      },
+      &quot;research_service/bilibili_raw.py&quot;: {
+        &quot;snapshot&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+        &quot;author_worktree&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;
+      },
+      &quot;research_service/domains.py&quot;: {
+        &quot;snapshot&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+        &quot;author_worktree&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;
+      },
+      &quot;research_service/evidence.py&quot;: {
+        &quot;snapshot&quot;: &quot;c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca&quot;,
+        &quot;author_worktree&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;
+      },
+      &quot;research_service/launcher.py&quot;: {
+        &quot;snapshot&quot;: &quot;95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa&quot;,
+        &quot;author_worktree&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;
+      },
+      &quot;research_service/local.py&quot;: {
+        &quot;snapshot&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+        &quot;author_worktree&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;
+      },
+      &quot;research_service/ownership.py&quot;: {
+        &quot;snapshot&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+        &quot;author_worktree&quot;: &quot;6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec&quot;
+      },
+      &quot;research_service/patents.py&quot;: {
+        &quot;snapshot&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+        &quot;author_worktree&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;
+      },
+      &quot;research_service/source_associations.py&quot;: {
+        &quot;snapshot&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+        &quot;author_worktree&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;
+      },
+      &quot;research_service/tavily.py&quot;: {
+        &quot;snapshot&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+        &quot;author_worktree&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;
+      },
+      &quot;research_service/web.py&quot;: {
+        &quot;snapshot&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+        &quot;author_worktree&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;
+      },
+      &quot;research_service/x.py&quot;: {
+        &quot;snapshot&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+        &quot;author_worktree&quot;: &quot;1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493&quot;
+      },
+      &quot;research_service/youtube.py&quot;: {
+        &quot;snapshot&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+        &quot;author_worktree&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;
+      }
+    },
+    &quot;normalized_worktree_mismatches&quot;: [],
+    &quot;hash_note&quot;: &quot;git archive bytes authoritative; author Windows worktree hashes may differ solely CRLF/LF; normalized comparison separately recorded&quot;,
+    &quot;unchanged&quot;: true
+  },
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;real subprocess stdio initialization 13 tools typed schemas mutation annotations&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;stdio real HTTP create/get historical reads zero tasks dispatch and GET row mutations&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;stdio strict bool extra opaque ID rejects before HTTP&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;stdio actual HTTP unresolved refusal then explicit update fixed ID duplicate start one worker spy&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual original HTML scripts controls and host draft open read-only&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;nonempty uncertain answer remains needs_followup&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;explicit resolution alone still blocked by assumption&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;explicit assumption acceptance stable-ID patch outline become ready&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.&quot;
+    },
+    {
+      &quot;name&quot;: &quot;historical version readonly preserves current unsaved form and start guard&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(&#x27;button&#x27;, { name: &#x27;确认启动已保存的当前草稿&#x27;, exact: true })\u001b[22m\n\u001b[2m    - locator resolved to &lt;button disabled type=\&quot;button\&quot; class=\&quot;btn btn-secondary rx-button\&quot;&gt;确认启动已保存的当前草稿&lt;/button&gt;\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  9 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual UI double click fixed task with persisted start authorization&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TimeoutError: page.waitForURL: Timeout 5000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \&quot;load\&quot;\n============================================================&quot;
+    },
+    {
+      &quot;name&quot;: &quot;reopen consumed draft opens same task without another dispatch POST&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(&#x27;button&#x27;, { name: &#x27;打开已启动任务&#x27;, exact: true }) to be visible\u001b[22m\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;original scripts no page errors or external requests&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;transport integration batch&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;[]&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_clarification_transport_047.py\&quot;, line 64, in main\n    assert len(ui_workers)==1,ui_workers\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: []\n&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;3900f6c8ec20934f0a4b4b0daf2309f15bc327e773c72fd3c50190df1d28f543&quot;,
+      &quot;ui_build_hash&quot;: &quot;a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;tools&quot;: [
+      {
+        &quot;name&quot;: &quot;create_research&quot;,
+        &quot;description&quot;: &quot;Start bounded public metadata research; returns persistent task ID and original UI URL.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;query&quot;: {
+              &quot;title&quot;: &quot;Query&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;hard_conditions&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Hard Conditions&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;sources&quot;: {
+              &quot;default&quot;: [
+                &quot;bilibili&quot;
+              ],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Sources&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;max_source_calls&quot;: {
+              &quot;default&quot;: 3,
+              &quot;title&quot;: &quot;Max Source Calls&quot;,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;source_queries&quot;: {
+              &quot;additionalProperties&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;default&quot;: {},
+              &quot;title&quot;: &quot;Source Queries&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;generate_report&quot;: {
+              &quot;default&quot;: false,
+              &quot;title&quot;: &quot;Generate Report&quot;,
+              &quot;type&quot;: &quot;boolean&quot;
+            },
+            &quot;exclusions&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Exclusions&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;outline&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Outline&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;local_files&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Local Files&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;source_urls&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Source Urls&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;purpose&quot;: {
+              &quot;default&quot;: &quot;&quot;,
+              &quot;title&quot;: &quot;Purpose&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;preferences&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Preferences&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;region&quot;: {
+              &quot;default&quot;: &quot;&quot;,
+              &quot;title&quot;: &quot;Region&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;language&quot;: {
+              &quot;default&quot;: &quot;&quot;,
+              &quot;title&quot;: &quot;Language&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;date_from&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;default&quot;: null,
+              &quot;title&quot;: &quot;Date From&quot;
+            },
+            &quot;date_to&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;default&quot;: null,
+              &quot;title&quot;: &quot;Date To&quot;
+            },
+            &quot;bilibili_backend&quot;: {
+              &quot;default&quot;: &quot;raw&quot;,
+              &quot;title&quot;: &quot;Bilibili Backend&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;max_results&quot;: {
+              &quot;default&quot;: 2,
+              &quot;title&quot;: &quot;Max Results&quot;,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;web_backend&quot;: {
+              &quot;default&quot;: &quot;public&quot;,
+              &quot;title&quot;: &quot;Web Backend&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;report_type&quot;: {
+              &quot;default&quot;: &quot;research_report&quot;,
+              &quot;title&quot;: &quot;Report Type&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;tone&quot;: {
+              &quot;default&quot;: &quot;Objective&quot;,
+              &quot;title&quot;: &quot;Tone&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;query_domains&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Query Domains&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;query&quot;
+          ],
+          &quot;title&quot;: &quot;create_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: false,
+          &quot;openWorldHint&quot;: true
+        }
+      },
+      {
+        &quot;name&quot;: &quot;get_research&quot;,
+        &quot;description&quot;: &quot;Read task state, source runs, and evidence depth.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;task_id&quot;: {
+              &quot;title&quot;: &quot;Task Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;task_id&quot;
+          ],
+          &quot;title&quot;: &quot;get_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: true,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;get_results&quot;,
+        &quot;description&quot;: &quot;Read collected results; metadata is not transcript evidence.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;task_id&quot;: {
+              &quot;title&quot;: &quot;Task Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;task_id&quot;
+          ],
+          &quot;title&quot;: &quot;get_resultsArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: true,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;cancel_research&quot;,
+        &quot;description&quot;: &quot;Cancel active work, retaining already collected sources.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;task_id&quot;: {
+              &quot;title&quot;: &quot;Task Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;task_id&quot;
+          ],
+          &quot;title&quot;: &quot;cancel_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;revise_research&quot;,
+        &quot;description&quot;: &quot;Append conditions while preserving old ones; reuses documents, marks assessment pending.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;task_id&quot;: {
+              &quot;title&quot;: &quot;Task Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;hard_conditions&quot;: {
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Hard Conditions&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;exclusions&quot;: {
+              &quot;default&quot;: [],
+              &quot;items&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: &quot;Exclusions&quot;,
+              &quot;type&quot;: &quot;array&quot;
+            },
+            &quot;supplemental_queries&quot;: {
+              &quot;additionalProperties&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;default&quot;: {},
+              &quot;title&quot;: &quot;Supplemental Queries&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;additional_source_calls&quot;: {
+              &quot;default&quot;: 0,
+              &quot;title&quot;: &quot;Additional Source Calls&quot;,
+              &quot;type&quot;: &quot;integer&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;task_id&quot;,
+            &quot;hard_conditions&quot;
+          ],
+          &quot;title&quot;: &quot;revise_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: false,
+          &quot;openWorldHint&quot;: true
+        }
+      },
+      {
+        &quot;name&quot;: &quot;resume_research&quot;,
+        &quot;description&quot;: &quot;Resume stopped work: sources needs new queries/budget; report/assessment require explicit model_call_limit and use saved material, zero source calls; assessment preserves a trusted report. Never auto-replays unknown calls.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;task_id&quot;: {
+              &quot;title&quot;: &quot;Task Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;supplemental_queries&quot;: {
+              &quot;additionalProperties&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;default&quot;: {},
+              &quot;title&quot;: &quot;Supplemental Queries&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;additional_source_calls&quot;: {
+              &quot;default&quot;: 0,
+              &quot;title&quot;: &quot;Additional Source Calls&quot;,
+              &quot;type&quot;: &quot;integer&quot;
+            },
+            &quot;mode&quot;: {
+              &quot;default&quot;: &quot;sources&quot;,
+              &quot;title&quot;: &quot;Mode&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;model_call_limit&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;default&quot;: null,
+              &quot;title&quot;: &quot;Model Call Limit&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;task_id&quot;
+          ],
+          &quot;title&quot;: &quot;resume_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: false,
+          &quot;openWorldHint&quot;: true
+        }
+      },
+      {
+        &quot;name&quot;: &quot;list_research&quot;,
+        &quot;description&quot;: &quot;Read up to 100 recent persistent task summaries, without issuing source requests.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {},
+          &quot;title&quot;: &quot;list_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: true,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;export_results&quot;,
+        &quot;description&quot;: &quot;Export JSON or Markdown.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;task_id&quot;: {
+              &quot;title&quot;: &quot;Task Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;format&quot;: {
+              &quot;default&quot;: &quot;json&quot;,
+              &quot;title&quot;: &quot;Format&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;task_id&quot;
+          ],
+          &quot;title&quot;: &quot;export_resultsArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: true,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;get_source_status&quot;,
+        &quot;description&quot;: &quot;Read configuration status without exposing secrets.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {},
+          &quot;title&quot;: &quot;get_source_statusArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: true,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;create_clarification_draft&quot;,
+        &quot;description&quot;: &quot;Save an offline requirement draft. No source/model/file-content reads; does not start research. Host questions/answers must come from actual conversation, not fabricated user evidence.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;$defs&quot;: {
+            &quot;Assumption&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;id&quot;: {
+                  &quot;pattern&quot;: &quot;^[a-zA-Z0-9_-]{1,64}$&quot;,
+                  &quot;title&quot;: &quot;Id&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;text&quot;: {
+                  &quot;maxLength&quot;: 1000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Text&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;id&quot;,
+                &quot;text&quot;
+              ],
+              &quot;title&quot;: &quot;Assumption&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;CreateDraft&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;raw_request&quot;: {
+                  &quot;maxLength&quot;: 12000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Raw Request&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;origin&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;codex_host&quot;,
+                    &quot;manual&quot;
+                  ],
+                  &quot;title&quot;: &quot;Origin&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;brief&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/DraftBrief&quot;
+                },
+                &quot;questions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Question&quot;
+                  },
+                  &quot;maxItems&quot;: 12,
+                  &quot;title&quot;: &quot;Questions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;assumptions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Assumption&quot;
+                  },
+                  &quot;maxItems&quot;: 12,
+                  &quot;title&quot;: &quot;Assumptions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;raw_request&quot;,
+                &quot;origin&quot;,
+                &quot;brief&quot;
+              ],
+              &quot;title&quot;: &quot;CreateDraft&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;DraftBrief&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;query&quot;: {
+                  &quot;maxLength&quot;: 2000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Query&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;purpose&quot;: {
+                  &quot;default&quot;: &quot;&quot;,
+                  &quot;maxLength&quot;: 500,
+                  &quot;title&quot;: &quot;Purpose&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;preferences&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Preferences&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;region&quot;: {
+                  &quot;default&quot;: &quot;&quot;,
+                  &quot;maxLength&quot;: 100,
+                  &quot;title&quot;: &quot;Region&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;language&quot;: {
+                  &quot;default&quot;: &quot;&quot;,
+                  &quot;maxLength&quot;: 50,
+                  &quot;title&quot;: &quot;Language&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;date_from&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Date From&quot;
+                },
+                &quot;date_to&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Date To&quot;
+                },
+                &quot;hard_conditions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Hard Conditions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;exclusions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Exclusions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;outline&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Outline&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;source_queries&quot;: {
+                  &quot;additionalProperties&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxProperties&quot;: 7,
+                  &quot;title&quot;: &quot;Source Queries&quot;,
+                  &quot;type&quot;: &quot;object&quot;
+                },
+                &quot;generate_report&quot;: {
+                  &quot;default&quot;: false,
+                  &quot;title&quot;: &quot;Generate Report&quot;,
+                  &quot;type&quot;: &quot;boolean&quot;
+                },
+                &quot;report_type&quot;: {
+                  &quot;default&quot;: &quot;research_report&quot;,
+                  &quot;enum&quot;: [
+                    &quot;research_report&quot;,
+                    &quot;resource_report&quot;,
+                    &quot;detailed_report&quot;,
+                    &quot;deep&quot;
+                  ],
+                  &quot;title&quot;: &quot;Report Type&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;detailed_max_subtopics&quot;: {
+                  &quot;const&quot;: 1,
+                  &quot;default&quot;: 1,
+                  &quot;title&quot;: &quot;Detailed Max Subtopics&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;deep_depth&quot;: {
+                  &quot;const&quot;: 2,
+                  &quot;default&quot;: 2,
+                  &quot;title&quot;: &quot;Deep Depth&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;deep_breadth&quot;: {
+                  &quot;const&quot;: 1,
+                  &quot;default&quot;: 1,
+                  &quot;title&quot;: &quot;Deep Breadth&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;deep_concurrency&quot;: {
+                  &quot;const&quot;: 1,
+                  &quot;default&quot;: 1,
+                  &quot;title&quot;: &quot;Deep Concurrency&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;tone&quot;: {
+                  &quot;default&quot;: &quot;Objective&quot;,
+                  &quot;enum&quot;: [
+                    &quot;Objective&quot;,
+                    &quot;Formal&quot;,
+                    &quot;Analytical&quot;,
+                    &quot;Persuasive&quot;,
+                    &quot;Informative&quot;,
+                    &quot;Explanatory&quot;,
+                    &quot;Descriptive&quot;,
+                    &quot;Critical&quot;,
+                    &quot;Comparative&quot;,
+                    &quot;Speculative&quot;,
+                    &quot;Reflective&quot;,
+                    &quot;Narrative&quot;,
+                    &quot;Humorous&quot;,
+                    &quot;Optimistic&quot;,
+                    &quot;Pessimistic&quot;
+                  ],
+                  &quot;title&quot;: &quot;Tone&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;query_domains&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 10,
+                  &quot;title&quot;: &quot;Query Domains&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;bilibili_backend&quot;: {
+                  &quot;default&quot;: &quot;raw&quot;,
+                  &quot;enum&quot;: [
+                    &quot;raw&quot;,
+                    &quot;cli&quot;
+                  ],
+                  &quot;title&quot;: &quot;Bilibili Backend&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;web_backend&quot;: {
+                  &quot;default&quot;: &quot;public&quot;,
+                  &quot;enum&quot;: [
+                    &quot;public&quot;,
+                    &quot;tavily&quot;
+                  ],
+                  &quot;title&quot;: &quot;Web Backend&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;local_files&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 10,
+                  &quot;title&quot;: &quot;Local Files&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;source_urls&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 5,
+                  &quot;title&quot;: &quot;Source Urls&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;sources&quot;: {
+                  &quot;items&quot;: {
+                    &quot;enum&quot;: [
+                      &quot;bilibili&quot;,
+                      &quot;web&quot;,
+                      &quot;x&quot;,
+                      &quot;youtube&quot;,
+                      &quot;patents&quot;,
+                      &quot;arxiv&quot;,
+                      &quot;local&quot;
+                    ],
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 7,
+                  &quot;title&quot;: &quot;Sources&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;max_source_calls&quot;: {
+                  &quot;default&quot;: 3,
+                  &quot;maximum&quot;: 10,
+                  &quot;minimum&quot;: 0,
+                  &quot;title&quot;: &quot;Max Source Calls&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;max_results&quot;: {
+                  &quot;default&quot;: 2,
+                  &quot;maximum&quot;: 5,
+                  &quot;minimum&quot;: 1,
+                  &quot;title&quot;: &quot;Max Results&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;query&quot;
+              ],
+              &quot;title&quot;: &quot;DraftBrief&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;Question&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;id&quot;: {
+                  &quot;pattern&quot;: &quot;^[a-zA-Z0-9_-]{1,64}$&quot;,
+                  &quot;title&quot;: &quot;Id&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;text&quot;: {
+                  &quot;maxLength&quot;: 1000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Text&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;reason&quot;: {
+                  &quot;maxLength&quot;: 1000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Reason&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;blocking&quot;: {
+                  &quot;default&quot;: true,
+                  &quot;title&quot;: &quot;Blocking&quot;,
+                  &quot;type&quot;: &quot;boolean&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;id&quot;,
+                &quot;text&quot;,
+                &quot;reason&quot;
+              ],
+              &quot;title&quot;: &quot;Question&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;properties&quot;: {
+            &quot;draft&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/CreateDraft&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;draft&quot;
+          ],
+          &quot;title&quot;: &quot;create_clarification_draftArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: false,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;get_clarification_draft&quot;,
+        &quot;description&quot;: &quot;Read current or immutable historical card, unresolved questions and version differences. ready is not proof of AI understanding.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;properties&quot;: {
+            &quot;draft_id&quot;: {
+              &quot;title&quot;: &quot;Draft Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;version&quot;: {
+              &quot;anyOf&quot;: [
+                {
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                {
+                  &quot;type&quot;: &quot;null&quot;
+                }
+              ],
+              &quot;default&quot;: null,
+              &quot;title&quot;: &quot;Version&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;draft_id&quot;
+          ],
+          &quot;title&quot;: &quot;get_clarification_draftArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: true,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;update_clarification_draft&quot;,
+        &quot;description&quot;: &quot;Version-checked offline update. Conditions require explicit user-evidenced patches. Nonempty answers default to needs_followup; resolved must reflect actual user intent.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;$defs&quot;: {
+            &quot;Answer&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;resolution&quot;: {
+                  &quot;default&quot;: &quot;needs_followup&quot;,
+                  &quot;enum&quot;: [
+                    &quot;resolved&quot;,
+                    &quot;needs_followup&quot;
+                  ],
+                  &quot;title&quot;: &quot;Resolution&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;id&quot;: {
+                  &quot;maxLength&quot;: 64,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Id&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;evidence&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/UserEvidence&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;id&quot;,
+                &quot;evidence&quot;
+              ],
+              &quot;title&quot;: &quot;Answer&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;Assumption&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;id&quot;: {
+                  &quot;pattern&quot;: &quot;^[a-zA-Z0-9_-]{1,64}$&quot;,
+                  &quot;title&quot;: &quot;Id&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;text&quot;: {
+                  &quot;maxLength&quot;: 1000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Text&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;id&quot;,
+                &quot;text&quot;
+              ],
+              &quot;title&quot;: &quot;Assumption&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;ConditionPatch&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;operation&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;add&quot;,
+                    &quot;replace&quot;,
+                    &quot;remove&quot;
+                  ],
+                  &quot;title&quot;: &quot;Operation&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;condition_id&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;maxLength&quot;: 64,
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Condition Id&quot;
+                },
+                &quot;kind&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;enum&quot;: [
+                        &quot;hard_conditions&quot;,
+                        &quot;exclusions&quot;
+                      ],
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Kind&quot;
+                },
+                &quot;text&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;maxLength&quot;: 2000,
+                      &quot;minLength&quot;: 1,
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Text&quot;
+                },
+                &quot;evidence&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/UserEvidence&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;operation&quot;,
+                &quot;evidence&quot;
+              ],
+              &quot;title&quot;: &quot;ConditionPatch&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;DraftBrief&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;query&quot;: {
+                  &quot;maxLength&quot;: 2000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Query&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;purpose&quot;: {
+                  &quot;default&quot;: &quot;&quot;,
+                  &quot;maxLength&quot;: 500,
+                  &quot;title&quot;: &quot;Purpose&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;preferences&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Preferences&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;region&quot;: {
+                  &quot;default&quot;: &quot;&quot;,
+                  &quot;maxLength&quot;: 100,
+                  &quot;title&quot;: &quot;Region&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;language&quot;: {
+                  &quot;default&quot;: &quot;&quot;,
+                  &quot;maxLength&quot;: 50,
+                  &quot;title&quot;: &quot;Language&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;date_from&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Date From&quot;
+                },
+                &quot;date_to&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null,
+                  &quot;title&quot;: &quot;Date To&quot;
+                },
+                &quot;hard_conditions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Hard Conditions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;exclusions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Exclusions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;outline&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Outline&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;source_queries&quot;: {
+                  &quot;additionalProperties&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxProperties&quot;: 7,
+                  &quot;title&quot;: &quot;Source Queries&quot;,
+                  &quot;type&quot;: &quot;object&quot;
+                },
+                &quot;generate_report&quot;: {
+                  &quot;default&quot;: false,
+                  &quot;title&quot;: &quot;Generate Report&quot;,
+                  &quot;type&quot;: &quot;boolean&quot;
+                },
+                &quot;report_type&quot;: {
+                  &quot;default&quot;: &quot;research_report&quot;,
+                  &quot;enum&quot;: [
+                    &quot;research_report&quot;,
+                    &quot;resource_report&quot;,
+                    &quot;detailed_report&quot;,
+                    &quot;deep&quot;
+                  ],
+                  &quot;title&quot;: &quot;Report Type&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;detailed_max_subtopics&quot;: {
+                  &quot;const&quot;: 1,
+                  &quot;default&quot;: 1,
+                  &quot;title&quot;: &quot;Detailed Max Subtopics&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;deep_depth&quot;: {
+                  &quot;const&quot;: 2,
+                  &quot;default&quot;: 2,
+                  &quot;title&quot;: &quot;Deep Depth&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;deep_breadth&quot;: {
+                  &quot;const&quot;: 1,
+                  &quot;default&quot;: 1,
+                  &quot;title&quot;: &quot;Deep Breadth&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;deep_concurrency&quot;: {
+                  &quot;const&quot;: 1,
+                  &quot;default&quot;: 1,
+                  &quot;title&quot;: &quot;Deep Concurrency&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;tone&quot;: {
+                  &quot;default&quot;: &quot;Objective&quot;,
+                  &quot;enum&quot;: [
+                    &quot;Objective&quot;,
+                    &quot;Formal&quot;,
+                    &quot;Analytical&quot;,
+                    &quot;Persuasive&quot;,
+                    &quot;Informative&quot;,
+                    &quot;Explanatory&quot;,
+                    &quot;Descriptive&quot;,
+                    &quot;Critical&quot;,
+                    &quot;Comparative&quot;,
+                    &quot;Speculative&quot;,
+                    &quot;Reflective&quot;,
+                    &quot;Narrative&quot;,
+                    &quot;Humorous&quot;,
+                    &quot;Optimistic&quot;,
+                    &quot;Pessimistic&quot;
+                  ],
+                  &quot;title&quot;: &quot;Tone&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;query_domains&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 10,
+                  &quot;title&quot;: &quot;Query Domains&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;bilibili_backend&quot;: {
+                  &quot;default&quot;: &quot;raw&quot;,
+                  &quot;enum&quot;: [
+                    &quot;raw&quot;,
+                    &quot;cli&quot;
+                  ],
+                  &quot;title&quot;: &quot;Bilibili Backend&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;web_backend&quot;: {
+                  &quot;default&quot;: &quot;public&quot;,
+                  &quot;enum&quot;: [
+                    &quot;public&quot;,
+                    &quot;tavily&quot;
+                  ],
+                  &quot;title&quot;: &quot;Web Backend&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;local_files&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 10,
+                  &quot;title&quot;: &quot;Local Files&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;source_urls&quot;: {
+                  &quot;items&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 5,
+                  &quot;title&quot;: &quot;Source Urls&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;sources&quot;: {
+                  &quot;items&quot;: {
+                    &quot;enum&quot;: [
+                      &quot;bilibili&quot;,
+                      &quot;web&quot;,
+                      &quot;x&quot;,
+                      &quot;youtube&quot;,
+                      &quot;patents&quot;,
+                      &quot;arxiv&quot;,
+                      &quot;local&quot;
+                    ],
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;maxItems&quot;: 7,
+                  &quot;title&quot;: &quot;Sources&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;max_source_calls&quot;: {
+                  &quot;default&quot;: 3,
+                  &quot;maximum&quot;: 10,
+                  &quot;minimum&quot;: 0,
+                  &quot;title&quot;: &quot;Max Source Calls&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;max_results&quot;: {
+                  &quot;default&quot;: 2,
+                  &quot;maximum&quot;: 5,
+                  &quot;minimum&quot;: 1,
+                  &quot;title&quot;: &quot;Max Results&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;query&quot;
+              ],
+              &quot;title&quot;: &quot;DraftBrief&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;Question&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;id&quot;: {
+                  &quot;pattern&quot;: &quot;^[a-zA-Z0-9_-]{1,64}$&quot;,
+                  &quot;title&quot;: &quot;Id&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;text&quot;: {
+                  &quot;maxLength&quot;: 1000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Text&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;reason&quot;: {
+                  &quot;maxLength&quot;: 1000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Reason&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;blocking&quot;: {
+                  &quot;default&quot;: true,
+                  &quot;title&quot;: &quot;Blocking&quot;,
+                  &quot;type&quot;: &quot;boolean&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;id&quot;,
+                &quot;text&quot;,
+                &quot;reason&quot;
+              ],
+              &quot;title&quot;: &quot;Question&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;UpdateDraft&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;expected_version&quot;: {
+                  &quot;minimum&quot;: 1,
+                  &quot;title&quot;: &quot;Expected Version&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;brief&quot;: {
+                  &quot;anyOf&quot;: [
+                    {
+                      &quot;$ref&quot;: &quot;#/$defs/DraftBrief&quot;
+                    },
+                    {
+                      &quot;type&quot;: &quot;null&quot;
+                    }
+                  ],
+                  &quot;default&quot;: null
+                },
+                &quot;condition_patches&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/ConditionPatch&quot;
+                  },
+                  &quot;maxItems&quot;: 30,
+                  &quot;title&quot;: &quot;Condition Patches&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;add_questions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Question&quot;
+                  },
+                  &quot;maxItems&quot;: 12,
+                  &quot;title&quot;: &quot;Add Questions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;add_assumptions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Assumption&quot;
+                  },
+                  &quot;maxItems&quot;: 12,
+                  &quot;title&quot;: &quot;Add Assumptions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;answers&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Answer&quot;
+                  },
+                  &quot;maxItems&quot;: 12,
+                  &quot;title&quot;: &quot;Answers&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                },
+                &quot;accept_assumptions&quot;: {
+                  &quot;items&quot;: {
+                    &quot;$ref&quot;: &quot;#/$defs/Answer&quot;
+                  },
+                  &quot;maxItems&quot;: 12,
+                  &quot;title&quot;: &quot;Accept Assumptions&quot;,
+                  &quot;type&quot;: &quot;array&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;expected_version&quot;
+              ],
+              &quot;title&quot;: &quot;UpdateDraft&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;UserEvidence&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;channel&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;host_attested&quot;,
+                    &quot;direct_ui&quot;
+                  ],
+                  &quot;title&quot;: &quot;Channel&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;reference&quot;: {
+                  &quot;maxLength&quot;: 300,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Reference&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;user_text&quot;: {
+                  &quot;maxLength&quot;: 4000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;User Text&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;channel&quot;,
+                &quot;reference&quot;,
+                &quot;user_text&quot;
+              ],
+              &quot;title&quot;: &quot;UserEvidence&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;properties&quot;: {
+            &quot;draft_id&quot;: {
+              &quot;title&quot;: &quot;Draft Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;update&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/UpdateDraft&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;draft_id&quot;,
+            &quot;update&quot;
+          ],
+          &quot;title&quot;: &quot;update_clarification_draftArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: false,
+          &quot;openWorldHint&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;start_confirmed_research&quot;,
+        &quot;description&quot;: &quot;Start the exact authorized card/version/hash under a stable idempotency key. May execute sources/model using its explicit budget. Same request retries return one fixed task; interrupted dispatch is never automatically replayed.&quot;,
+        &quot;inputSchema&quot;: {
+          &quot;$defs&quot;: {
+            &quot;StartDraft&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;expected_version&quot;: {
+                  &quot;minimum&quot;: 1,
+                  &quot;title&quot;: &quot;Expected Version&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;brief_hash&quot;: {
+                  &quot;pattern&quot;: &quot;^[a-f0-9]{64}$&quot;,
+                  &quot;title&quot;: &quot;Brief Hash&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;idempotency_key&quot;: {
+                  &quot;pattern&quot;: &quot;^[a-zA-Z0-9_-]{1,100}$&quot;,
+                  &quot;title&quot;: &quot;Idempotency Key&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;basis&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;clear_original_request&quot;,
+                    &quot;explicit_current_card&quot;
+                  ],
+                  &quot;title&quot;: &quot;Basis&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;evidence&quot;: {
+                  &quot;$ref&quot;: &quot;#/$defs/UserEvidence&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;expected_version&quot;,
+                &quot;brief_hash&quot;,
+                &quot;idempotency_key&quot;,
+                &quot;basis&quot;,
+                &quot;evidence&quot;
+              ],
+              &quot;title&quot;: &quot;StartDraft&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;UserEvidence&quot;: {
+              &quot;additionalProperties&quot;: false,
+              &quot;properties&quot;: {
+                &quot;channel&quot;: {
+                  &quot;enum&quot;: [
+                    &quot;host_attested&quot;,
+                    &quot;direct_ui&quot;
+                  ],
+                  &quot;title&quot;: &quot;Channel&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;reference&quot;: {
+                  &quot;maxLength&quot;: 300,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;Reference&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;user_text&quot;: {
+                  &quot;maxLength&quot;: 4000,
+                  &quot;minLength&quot;: 1,
+                  &quot;title&quot;: &quot;User Text&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;channel&quot;,
+                &quot;reference&quot;,
+                &quot;user_text&quot;
+              ],
+              &quot;title&quot;: &quot;UserEvidence&quot;,
+              &quot;type&quot;: &quot;object&quot;
+            }
+          },
+          &quot;properties&quot;: {
+            &quot;draft_id&quot;: {
+              &quot;title&quot;: &quot;Draft Id&quot;,
+              &quot;type&quot;: &quot;string&quot;
+            },
+            &quot;start&quot;: {
+              &quot;$ref&quot;: &quot;#/$defs/StartDraft&quot;
+            }
+          },
+          &quot;required&quot;: [
+            &quot;draft_id&quot;,
+            &quot;start&quot;
+          ],
+          &quot;title&quot;: &quot;start_confirmed_researchArguments&quot;,
+          &quot;type&quot;: &quot;object&quot;
+        },
+        &quot;annotations&quot;: {
+          &quot;title&quot;: null,
+          &quot;readOnlyHint&quot;: false,
+          &quot;destructiveHint&quot;: false,
+          &quot;idempotentHint&quot;: true,
+          &quot;openWorldHint&quot;: true
+        }
+      }
+    ],
+    &quot;stdio_task_id&quot;: &quot;4ea08a21bc8f4f7d84510210542afed9&quot;,
+    &quot;ui_draft_id&quot;: &quot;b7b89f4038274515988f6b9a262707cf&quot;,
+    &quot;browser_exit&quot;: 1,
+    &quot;browser_stdout&quot;: &quot;[\n  {\n    \&quot;name\&quot;: \&quot;actual original HTML scripts controls and host draft open read-only\&quot;,\n    \&quot;status\&quot;: \&quot;pass\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;nonempty uncertain answer remains needs_followup\&quot;,\n    \&quot;status\&quot;: \&quot;fail\&quot;,\n    \&quot;error\&quot;: \&quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;explicit resolution alone still blocked by assumption\&quot;,\n    \&quot;status\&quot;: \&quot;fail\&quot;,\n    \&quot;error\&quot;: \&quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;explicit assumption acceptance stable-ID patch outline become ready\&quot;,\n    \&quot;status\&quot;: \&quot;fail\&quot;,\n    \&quot;error\&quot;: \&quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;historical version readonly preserves current unsaved form and start guard\&quot;,\n    \&quot;status\&quot;: \&quot;fail\&quot;,\n    \&quot;error\&quot;: \&quot;TimeoutError: locator.click: Timeout 5000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByRole(&#x27;button&#x27;, { name: &#x27;确认启动已保存的当前草稿&#x27;, exact: true })\\u001b[22m\\n\\u001b[2m    - locator resolved to &lt;button disabled type=\\\&quot;button\\\&quot; class=\\\&quot;btn btn-secondary rx-button\\\&quot;&gt;确认启动已保存的当前草稿&lt;/button&gt;\\u001b[22m\\n\\u001b[2m  - attempting click action\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not stable\\u001b[22m\\n\\u001b[2m    - retrying click action\\u001b[22m\\n\\u001b[2m    - waiting 20ms\\u001b[22m\\n\\u001b[2m    2 × waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not stable\\u001b[22m\\n\\u001b[2m    - retrying click action\\u001b[22m\\n\\u001b[2m      - waiting 100ms\\u001b[22m\\n\\u001b[2m    - waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m    - element is not stable\\u001b[22m\\n\\u001b[2m  9 × retrying click action\\u001b[22m\\n\\u001b[2m      - waiting 500ms\\u001b[22m\\n\\u001b[2m      - waiting for element to be visible, enabled and stable\\u001b[22m\\n\\u001b[2m      - element is not enabled\\u001b[22m\\n\\u001b[2m  - retrying click action\\u001b[22m\\n\\u001b[2m    - waiting 500ms\\u001b[22m\\n\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;actual UI double click fixed task with persisted start authorization\&quot;,\n    \&quot;status\&quot;: \&quot;fail\&quot;,\n    \&quot;error\&quot;: \&quot;TimeoutError: page.waitForURL: Timeout 5000ms exceeded.\\n=========================== logs ===========================\\nwaiting for navigation until \\\&quot;load\\\&quot;\\n============================================================\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;reopen consumed draft opens same task without another dispatch POST\&quot;,\n    \&quot;status\&quot;: \&quot;fail\&quot;,\n    \&quot;error\&quot;: \&quot;TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\\nCall log:\\n\\u001b[2m  - waiting for getByRole(&#x27;button&#x27;, { name: &#x27;打开已启动任务&#x27;, exact: true }) to be visible\\u001b[22m\\n\&quot;\n  },\n  {\n    \&quot;name\&quot;: \&quot;original scripts no page errors or external requests\&quot;,\n    \&quot;status\&quot;: \&quot;pass\&quot;\n  }\n]\n&quot;,
+    &quot;browser_stderr&quot;: &quot;&quot;,
+    &quot;ui&quot;: {
+      &quot;checks&quot;: [
+        {
+          &quot;name&quot;: &quot;actual original HTML scripts controls and host draft open read-only&quot;,
+          &quot;status&quot;: &quot;pass&quot;
+        },
+        {
+          &quot;name&quot;: &quot;nonempty uncertain answer remains needs_followup&quot;,
+          &quot;status&quot;: &quot;fail&quot;,
+          &quot;error&quot;: &quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;explicit resolution alone still blocked by assumption&quot;,
+          &quot;status&quot;: &quot;fail&quot;,
+          &quot;error&quot;: &quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;explicit assumption acceptance stable-ID patch outline become ready&quot;,
+          &quot;status&quot;: &quot;fail&quot;,
+          &quot;error&quot;: &quot;TimeoutError: page.waitForFunction: Timeout 5000ms exceeded.&quot;
+        },
+        {
+          &quot;name&quot;: &quot;historical version readonly preserves current unsaved form and start guard&quot;,
+          &quot;status&quot;: &quot;fail&quot;,
+          &quot;error&quot;: &quot;TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(&#x27;button&#x27;, { name: &#x27;确认启动已保存的当前草稿&#x27;, exact: true })\u001b[22m\n\u001b[2m    - locator resolved to &lt;button disabled type=\&quot;button\&quot; class=\&quot;btn btn-secondary rx-button\&quot;&gt;确认启动已保存的当前草稿&lt;/button&gt;\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  9 × retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m      - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n&quot;
+        },
+        {
+          &quot;name&quot;: &quot;actual UI double click fixed task with persisted start authorization&quot;,
+          &quot;status&quot;: &quot;fail&quot;,
+          &quot;error&quot;: &quot;TimeoutError: page.waitForURL: Timeout 5000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \&quot;load\&quot;\n============================================================&quot;
+        },
+        {
+          &quot;name&quot;: &quot;reopen consumed draft opens same task without another dispatch POST&quot;,
+          &quot;status&quot;: &quot;fail&quot;,
+          &quot;error&quot;: &quot;TimeoutError: locator.waitFor: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole(&#x27;button&#x27;, { name: &#x27;打开已启动任务&#x27;, exact: true }) to be visible\u001b[22m\n&quot;
+        },
+        {
+          &quot;name&quot;: &quot;original scripts no page errors or external requests&quot;,
+          &quot;status&quot;: &quot;pass&quot;
+        }
+      ],
+      &quot;requests&quot;: [
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/styles.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/js/showdown.min.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/js/purify.min.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/scripts.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/extension/research.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/static/gptr-logo.png&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/extension/research.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/api/sources&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+          &quot;body&quot;: &quot;{\&quot;expected_version\&quot;:1,\&quot;brief\&quot;:{\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;detailed_max_subtopics\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;query_domains\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;region\&quot;:\&quot;\&quot;,\&quot;language\&quot;:\&quot;\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;,\&quot;preferences\&quot;:[],\&quot;source_urls\&quot;:[],\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;exclusions\&quot;:[],\&quot;outline\&quot;:[],\&quot;local_files\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;source_queries\&quot;:{},\&quot;max_source_calls\&quot;:0,\&quot;max_results\&quot;:2,\&quot;generate_report\&quot;:false},\&quot;condition_patches\&quot;:[],\&quot;answers\&quot;:[{\&quot;id\&quot;:\&quot;q\&quot;,\&quot;resolution\&quot;:\&quot;needs_followup\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:6a2527f2-6538-4c9a-8d7e-8b590ce66e03\&quot;,\&quot;user_text\&quot;:\&quot;Not sure yet\&quot;}}],\&quot;accept_assumptions\&quot;:[]}&quot;
+        },
+        {
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+          &quot;body&quot;: &quot;{\&quot;expected_version\&quot;:1,\&quot;brief\&quot;:{\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;detailed_max_subtopics\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;query_domains\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;region\&quot;:\&quot;\&quot;,\&quot;language\&quot;:\&quot;\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;,\&quot;preferences\&quot;:[],\&quot;source_urls\&quot;:[],\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;exclusions\&quot;:[],\&quot;outline\&quot;:[],\&quot;local_files\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;source_queries\&quot;:{},\&quot;max_source_calls\&quot;:0,\&quot;max_results\&quot;:2,\&quot;generate_report\&quot;:false},\&quot;condition_patches\&quot;:[],\&quot;answers\&quot;:[{\&quot;id\&quot;:\&quot;q\&quot;,\&quot;resolution\&quot;:\&quot;resolved\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:ea6b42cb-9930-4fcd-bb74-0d9c3496a485\&quot;,\&quot;user_text\&quot;:\&quot;Metadata scope accepted\&quot;}}],\&quot;accept_assumptions\&quot;:[]}&quot;
+        },
+        {
+          &quot;method&quot;: &quot;POST&quot;,
+          &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+          &quot;body&quot;: &quot;{\&quot;expected_version\&quot;:1,\&quot;brief\&quot;:{\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;detailed_max_subtopics\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;query_domains\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;region\&quot;:\&quot;\&quot;,\&quot;language\&quot;:\&quot;\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;,\&quot;preferences\&quot;:[],\&quot;source_urls\&quot;:[],\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;exclusions\&quot;:[],\&quot;outline\&quot;:[\&quot;Scope\&quot;,\&quot;Evidence gaps\&quot;],\&quot;local_files\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;source_queries\&quot;:{},\&quot;max_source_calls\&quot;:0,\&quot;max_results\&quot;:2,\&quot;generate_report\&quot;:false},\&quot;condition_patches\&quot;:[{\&quot;operation\&quot;:\&quot;replace\&quot;,\&quot;condition_id\&quot;:\&quot;17ade4290a0f4efaaaddbaacd0dc9601\&quot;,\&quot;text\&quot;:\&quot;Offline inference\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:eb21caab-3493-4cdf-819f-805b4dbc1d56\&quot;,\&quot;user_text\&quot;:\&quot;Training may be online; inference stays Offline\&quot;}}],\&quot;answers\&quot;:[{\&quot;id\&quot;:\&quot;q\&quot;,\&quot;resolution\&quot;:\&quot;resolved\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:78777e52-4c95-4468-a060-276c3714dad2\&quot;,\&quot;user_text\&quot;:\&quot;Metadata scope accepted\&quot;}}],\&quot;accept_assumptions\&quot;:[{\&quot;id\&quot;:\&quot;a\&quot;,\&quot;resolution\&quot;:\&quot;resolved\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:a8ae6819-fcb7-41d4-a6bc-a5b3928a5e1a\&quot;,\&quot;user_text\&quot;:\&quot;我接受此假设：Metadata only\&quot;}}]}&quot;
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/styles.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/js/showdown.min.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/js/purify.min.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/scripts.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/extension/research.js&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/static/gptr-logo.png&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/extension/research.css&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/api/sources&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+          &quot;body&quot;: null
+        },
+        {
+          &quot;method&quot;: &quot;GET&quot;,
+          &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;,
+          &quot;body&quot;: null
+        }
+      ],
+      &quot;responses&quot;: [
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/sources&quot;,
+          &quot;status&quot;: 200,
+          &quot;body&quot;: &quot;{\&quot;bilibili\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;backend_version\&quot;:\&quot;bilibili-public-raw-v1\&quot;,\&quot;default_backend\&quot;:\&quot;raw\&quot;,\&quot;capabilities\&quot;:[\&quot;prepare_search\&quot;,\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;read_depth\&quot;:\&quot;metadata/description\&quot;,\&quot;paid\&quot;:false,\&quot;legacy_cli\&quot;:{\&quot;available\&quot;:true,\&quot;request_accounting\&quot;:\&quot;command operations only; internal HTTP count unknown\&quot;},\&quot;note\&quot;:\&quot;Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.\&quot;},\&quot;arxiv\&quot;:{\&quot;status\&quot;:\&quot;unverified\&quot;,\&quot;backend_version\&quot;:\&quot;arxiv-atom-v1\&quot;,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;read_depth\&quot;:\&quot;abstract\&quot;,\&quot;paid\&quot;:false},\&quot;youtube\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;paid\&quot;:false,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;]},\&quot;patents\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;provider\&quot;:\&quot;serpapi\&quot;,\&quot;free_only\&quot;:true,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;note\&quot;:\&quot;Explicit free account preflight required before every search/fetch.\&quot;},\&quot;local\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;paid\&quot;:false,\&quot;capabilities\&quot;:[\&quot;selected_files\&quot;],\&quot;formats\&quot;:[\&quot;txt\&quot;,\&quot;md\&quot;,\&quot;pdf_text_layer\&quot;]},\&quot;web\&quot;:{\&quot;status\&quot;:\&quot;unverified\&quot;,\&quot;provider\&quot;:\&quot;duckduckgo_html\&quot;,\&quot;paid\&quot;:false,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;api_key_required\&quot;:false,\&quot;max_http_requests_per_operation\&quot;:1,\&quot;note\&quot;:\&quot;Public HTML search may be blocked; no fallback or browser login.\&quot;,\&quot;tavily\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;provider\&quot;:\&quot;tavily_basic_free_only\&quot;,\&quot;paid\&quot;:false,\&quot;note\&quot;:\&quot;Explicit key/free-only/paygo-disabled confirmation required; authoritative usage check before each search. No fallback.\&quot;}},\&quot;x\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;paid\&quot;:false}}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+          &quot;status&quot;: 200,
+          &quot;body&quot;: &quot;{\&quot;assumptions\&quot;:[{\&quot;acceptance\&quot;:null,\&quot;id\&quot;:\&quot;a\&quot;,\&quot;text\&quot;:\&quot;Metadata only\&quot;}],\&quot;blockers\&quot;:[\&quot;q\&quot;,\&quot;a\&quot;],\&quot;brief\&quot;:{\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;detailed_max_subtopics\&quot;:1,\&quot;exclusions\&quot;:[],\&quot;generate_report\&quot;:false,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;language\&quot;:\&quot;\&quot;,\&quot;local_files\&quot;:[],\&quot;max_results\&quot;:2,\&quot;max_source_calls\&quot;:0,\&quot;outline\&quot;:[],\&quot;preferences\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;query_domains\&quot;:[],\&quot;region\&quot;:\&quot;\&quot;,\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;source_queries\&quot;:{},\&quot;source_urls\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;},\&quot;brief_hash\&quot;:\&quot;dd9d77bad5eb6d997f9158dadda07993885fe4c437a38f9a81422b0d16fbe2fb\&quot;,\&quot;conditions\&quot;:[{\&quot;active\&quot;:true,\&quot;id\&quot;:\&quot;17ade4290a0f4efaaaddbaacd0dc9601\&quot;,\&quot;kind\&quot;:\&quot;hard_conditions\&quot;,\&quot;origin\&quot;:\&quot;initial_request\&quot;,\&quot;original_text\&quot;:\&quot;Offline\&quot;,\&quot;text\&quot;:\&quot;Offline\&quot;}],\&quot;created_at\&quot;:\&quot;2026-11-21T19:11:20.836171+00:00\&quot;,\&quot;draft_id\&quot;:\&quot;b7b89f4038274515988f6b9a262707cf\&quot;,\&quot;origin\&quot;:\&quot;codex_host\&quot;,\&quot;patch_log\&quot;:[],\&quot;questions\&quot;:[{\&quot;answer\&quot;:null,\&quot;blocking\&quot;:true,\&quot;id\&quot;:\&quot;q\&quot;,\&quot;reason\&quot;:\&quot;Ambiguous scope\&quot;,\&quot;text\&quot;:\&quot;Scope?\&quot;}],\&quot;raw_request\&quot;:\&quot;Research now: Offline independent fixture, zero source and model budget.\&quot;,\&quot;status\&quot;:\&quot;needs_input\&quot;,\&quot;version\&quot;:1,\&quot;version_diff\&quot;:{\&quot;from_version\&quot;:0,\&quot;to_version\&quot;:1,\&quot;changes\&quot;:[]},\&quot;view_url\&quot;:\&quot;http://127.0.0.1:8765/?draft_id=b7b89f4038274515988f6b9a262707cf\&quot;,\&quot;trust_note\&quot;:\&quot;host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\&quot;}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+          &quot;status&quot;: 403,
+          &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Same origin required\&quot;}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+          &quot;status&quot;: 403,
+          &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Same origin required\&quot;}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+          &quot;status&quot;: 403,
+          &quot;body&quot;: &quot;{\&quot;error\&quot;:\&quot;Same origin required\&quot;}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf?version=1&quot;,
+          &quot;status&quot;: 200,
+          &quot;body&quot;: &quot;{\&quot;assumptions\&quot;:[{\&quot;acceptance\&quot;:null,\&quot;id\&quot;:\&quot;a\&quot;,\&quot;text\&quot;:\&quot;Metadata only\&quot;}],\&quot;blockers\&quot;:[\&quot;q\&quot;,\&quot;a\&quot;],\&quot;brief\&quot;:{\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;detailed_max_subtopics\&quot;:1,\&quot;exclusions\&quot;:[],\&quot;generate_report\&quot;:false,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;language\&quot;:\&quot;\&quot;,\&quot;local_files\&quot;:[],\&quot;max_results\&quot;:2,\&quot;max_source_calls\&quot;:0,\&quot;outline\&quot;:[],\&quot;preferences\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;query_domains\&quot;:[],\&quot;region\&quot;:\&quot;\&quot;,\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;source_queries\&quot;:{},\&quot;source_urls\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;},\&quot;brief_hash\&quot;:\&quot;dd9d77bad5eb6d997f9158dadda07993885fe4c437a38f9a81422b0d16fbe2fb\&quot;,\&quot;conditions\&quot;:[{\&quot;active\&quot;:true,\&quot;id\&quot;:\&quot;17ade4290a0f4efaaaddbaacd0dc9601\&quot;,\&quot;kind\&quot;:\&quot;hard_conditions\&quot;,\&quot;origin\&quot;:\&quot;initial_request\&quot;,\&quot;original_text\&quot;:\&quot;Offline\&quot;,\&quot;text\&quot;:\&quot;Offline\&quot;}],\&quot;created_at\&quot;:\&quot;2026-11-21T19:11:20.836171+00:00\&quot;,\&quot;draft_id\&quot;:\&quot;b7b89f4038274515988f6b9a262707cf\&quot;,\&quot;origin\&quot;:\&quot;codex_host\&quot;,\&quot;patch_log\&quot;:[],\&quot;questions\&quot;:[{\&quot;answer\&quot;:null,\&quot;blocking\&quot;:true,\&quot;id\&quot;:\&quot;q\&quot;,\&quot;reason\&quot;:\&quot;Ambiguous scope\&quot;,\&quot;text\&quot;:\&quot;Scope?\&quot;}],\&quot;raw_request\&quot;:\&quot;Research now: Offline independent fixture, zero source and model budget.\&quot;,\&quot;status\&quot;:\&quot;needs_input\&quot;,\&quot;version\&quot;:1,\&quot;version_diff\&quot;:{\&quot;from_version\&quot;:0,\&quot;to_version\&quot;:1,\&quot;changes\&quot;:[]},\&quot;view_url\&quot;:\&quot;http://127.0.0.1:8765/?draft_id=b7b89f4038274515988f6b9a262707cf\&quot;,\&quot;trust_note\&quot;:\&quot;host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\&quot;}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/sources&quot;,
+          &quot;status&quot;: 200,
+          &quot;body&quot;: &quot;{\&quot;bilibili\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;backend_version\&quot;:\&quot;bilibili-public-raw-v1\&quot;,\&quot;default_backend\&quot;:\&quot;raw\&quot;,\&quot;capabilities\&quot;:[\&quot;prepare_search\&quot;,\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;read_depth\&quot;:\&quot;metadata/description\&quot;,\&quot;paid\&quot;:false,\&quot;legacy_cli\&quot;:{\&quot;available\&quot;:true,\&quot;request_accounting\&quot;:\&quot;command operations only; internal HTTP count unknown\&quot;},\&quot;note\&quot;:\&quot;Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.\&quot;},\&quot;arxiv\&quot;:{\&quot;status\&quot;:\&quot;unverified\&quot;,\&quot;backend_version\&quot;:\&quot;arxiv-atom-v1\&quot;,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;read_depth\&quot;:\&quot;abstract\&quot;,\&quot;paid\&quot;:false},\&quot;youtube\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;paid\&quot;:false,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;]},\&quot;patents\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;provider\&quot;:\&quot;serpapi\&quot;,\&quot;free_only\&quot;:true,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;note\&quot;:\&quot;Explicit free account preflight required before every search/fetch.\&quot;},\&quot;local\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;paid\&quot;:false,\&quot;capabilities\&quot;:[\&quot;selected_files\&quot;],\&quot;formats\&quot;:[\&quot;txt\&quot;,\&quot;md\&quot;,\&quot;pdf_text_layer\&quot;]},\&quot;web\&quot;:{\&quot;status\&quot;:\&quot;unverified\&quot;,\&quot;provider\&quot;:\&quot;duckduckgo_html\&quot;,\&quot;paid\&quot;:false,\&quot;capabilities\&quot;:[\&quot;search\&quot;,\&quot;fetch\&quot;],\&quot;api_key_required\&quot;:false,\&quot;max_http_requests_per_operation\&quot;:1,\&quot;note\&quot;:\&quot;Public HTML search may be blocked; no fallback or browser login.\&quot;,\&quot;tavily\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;provider\&quot;:\&quot;tavily_basic_free_only\&quot;,\&quot;paid\&quot;:false,\&quot;note\&quot;:\&quot;Explicit key/free-only/paygo-disabled confirmation required; authoritative usage check before each search. No fallback.\&quot;}},\&quot;x\&quot;:{\&quot;status\&quot;:\&quot;unconfigured\&quot;,\&quot;paid\&quot;:false}}&quot;
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:9378/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+          &quot;status&quot;: 200,
+          &quot;body&quot;: &quot;{\&quot;assumptions\&quot;:[{\&quot;acceptance\&quot;:null,\&quot;id\&quot;:\&quot;a\&quot;,\&quot;text\&quot;:\&quot;Metadata only\&quot;}],\&quot;blockers\&quot;:[\&quot;q\&quot;,\&quot;a\&quot;],\&quot;brief\&quot;:{\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;detailed_max_subtopics\&quot;:1,\&quot;exclusions\&quot;:[],\&quot;generate_report\&quot;:false,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;language\&quot;:\&quot;\&quot;,\&quot;local_files\&quot;:[],\&quot;max_results\&quot;:2,\&quot;max_source_calls\&quot;:0,\&quot;outline\&quot;:[],\&quot;preferences\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;query_domains\&quot;:[],\&quot;region\&quot;:\&quot;\&quot;,\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;source_queries\&quot;:{},\&quot;source_urls\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;},\&quot;brief_hash\&quot;:\&quot;dd9d77bad5eb6d997f9158dadda07993885fe4c437a38f9a81422b0d16fbe2fb\&quot;,\&quot;conditions\&quot;:[{\&quot;active\&quot;:true,\&quot;id\&quot;:\&quot;17ade4290a0f4efaaaddbaacd0dc9601\&quot;,\&quot;kind\&quot;:\&quot;hard_conditions\&quot;,\&quot;origin\&quot;:\&quot;initial_request\&quot;,\&quot;original_text\&quot;:\&quot;Offline\&quot;,\&quot;text\&quot;:\&quot;Offline\&quot;}],\&quot;created_at\&quot;:\&quot;2026-11-21T19:11:20.836171+00:00\&quot;,\&quot;draft_id\&quot;:\&quot;b7b89f4038274515988f6b9a262707cf\&quot;,\&quot;origin\&quot;:\&quot;codex_host\&quot;,\&quot;patch_log\&quot;:[],\&quot;questions\&quot;:[{\&quot;answer\&quot;:null,\&quot;blocking\&quot;:true,\&quot;id\&quot;:\&quot;q\&quot;,\&quot;reason\&quot;:\&quot;Ambiguous scope\&quot;,\&quot;text\&quot;:\&quot;Scope?\&quot;}],\&quot;raw_request\&quot;:\&quot;Research now: Offline independent fixture, zero source and model budget.\&quot;,\&quot;status\&quot;:\&quot;needs_input\&quot;,\&quot;version\&quot;:1,\&quot;version_diff\&quot;:{\&quot;from_version\&quot;:0,\&quot;to_version\&quot;:1,\&quot;changes\&quot;:[]},\&quot;view_url\&quot;:\&quot;http://127.0.0.1:8765/?draft_id=b7b89f4038274515988f6b9a262707cf\&quot;,\&quot;trust_note\&quot;:\&quot;host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.\&quot;}&quot;
+        }
+      ],
+      &quot;external&quot;: [],
+      &quot;errors&quot;: [],
+      &quot;screenshots&quot;: [
+        &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\testing-047-ui-ready.png&quot;,
+        &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\testing-047-ui-task.png&quot;
+      ],
+      &quot;scope&quot;: &quot;Actual pinned upstream index/scripts/styles plus frozen extension served by real Uvicorn/ASGI and SQLite. Only worker replaced by spy. Browser POST Origin rewritten to configured http://127.0.0.1:8765 while random loopback transport isolates primary service; this does not validate arbitrary-port deployment or host conversations.&quot;
+    },
+    &quot;server_events&quot;: [
+      {
+        &quot;event&quot;: &quot;recovery_entry&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;recover_prepared_launches&quot;
+      },
+      {
+        &quot;event&quot;: &quot;recovery_entry&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;recover&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/health&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/health&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;{\&quot;raw_request\&quot;: \&quot;Research now: Offline independent fixture, zero source and model budget.\&quot;, \&quot;origin\&quot;: \&quot;codex_host\&quot;, \&quot;brief\&quot;: {\&quot;query\&quot;: \&quot;OFFLINE independent fixture\&quot;, \&quot;purpose\&quot;: \&quot;\&quot;, \&quot;preferences\&quot;: [], \&quot;region\&quot;: \&quot;\&quot;, \&quot;language\&quot;: \&quot;\&quot;, \&quot;date_from\&quot;: null, \&quot;date_to\&quot;: null, \&quot;hard_conditions\&quot;: [\&quot;Offline\&quot;], \&quot;exclusions\&quot;: [], \&quot;outline\&quot;: [], \&quot;source_queries\&quot;: {}, \&quot;generate_report\&quot;: false, \&quot;report_type\&quot;: \&quot;research_report\&quot;, \&quot;detailed_max_subtopics\&quot;: 1, \&quot;deep_depth\&quot;: 2, \&quot;deep_breadth\&quot;: 1, \&quot;deep_concurrency\&quot;: 1, \&quot;tone\&quot;: \&quot;Objective\&quot;, \&quot;query_domains\&quot;: [], \&quot;bilibili_backend\&quot;: \&quot;raw\&quot;, \&quot;web_backend\&quot;: \&quot;public\&quot;, \&quot;local_files\&quot;: [], \&quot;source_urls\&quot;: [], \&quot;sources\&quot;: [\&quot;arxiv\&quot;], \&quot;max_source_calls\&quot;: 0, \&quot;max_results\&quot;: 2}, \&quot;questions\&quot;: [{\&quot;id\&quot;: \&quot;q\&quot;, \&quot;text\&quot;: \&quot;Scope?\&quot;, \&quot;reason\&quot;: \&quot;Ambiguous scope\&quot;, \&quot;blocking\&quot;: true}], \&quot;assumptions\&quot;: [{\&quot;id\&quot;: \&quot;a\&quot;, \&quot;text\&quot;: \&quot;Metadata only\&quot;}]}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications&quot;,
+        &quot;status&quot;: 201
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/start&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;: 1, \&quot;brief_hash\&quot;: \&quot;441838b9ecfef11fba9672a4993552dce93a2ad9034626aa4ae7825fa40556e7\&quot;, \&quot;idempotency_key\&quot;: \&quot;once\&quot;, \&quot;basis\&quot;: \&quot;explicit_current_card\&quot;, \&quot;evidence\&quot;: {\&quot;channel\&quot;: \&quot;host_attested\&quot;, \&quot;reference\&quot;: \&quot;synthetic-test-user\&quot;, \&quot;user_text\&quot;: \&quot;Explicit synthetic acceptance\&quot;}}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/start&quot;,
+        &quot;status&quot;: 422
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/update&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;: 1, \&quot;brief\&quot;: null, \&quot;condition_patches\&quot;: [], \&quot;add_questions\&quot;: [], \&quot;add_assumptions\&quot;: [], \&quot;answers\&quot;: [{\&quot;resolution\&quot;: \&quot;resolved\&quot;, \&quot;id\&quot;: \&quot;q\&quot;, \&quot;evidence\&quot;: {\&quot;channel\&quot;: \&quot;host_attested\&quot;, \&quot;reference\&quot;: \&quot;synthetic-test-user\&quot;, \&quot;user_text\&quot;: \&quot;scope accepted\&quot;}}], \&quot;accept_assumptions\&quot;: [{\&quot;resolution\&quot;: \&quot;resolved\&quot;, \&quot;id\&quot;: \&quot;a\&quot;, \&quot;evidence\&quot;: {\&quot;channel\&quot;: \&quot;host_attested\&quot;, \&quot;reference\&quot;: \&quot;synthetic-test-user\&quot;, \&quot;user_text\&quot;: \&quot;metadata accepted\&quot;}}]}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/update&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/start&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;: 2, \&quot;brief_hash\&quot;: \&quot;734d20209c83302eafcc2d6f653601ed66148ae3c818285f84f69150942a4d5c\&quot;, \&quot;idempotency_key\&quot;: \&quot;stdio\&quot;, \&quot;basis\&quot;: \&quot;explicit_current_card\&quot;, \&quot;evidence\&quot;: {\&quot;channel\&quot;: \&quot;host_attested\&quot;, \&quot;reference\&quot;: \&quot;synthetic-test-user\&quot;, \&quot;user_text\&quot;: \&quot;Explicit synthetic acceptance\&quot;}}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;worker_spy&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;task_id&quot;: &quot;4ea08a21bc8f4f7d84510210542afed9&quot;,
+        &quot;dispatch_claim&quot;: &quot;1354865bb9ba47e78e2f31f973b37165&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/start&quot;,
+        &quot;status&quot;: 202
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/start&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;: 2, \&quot;brief_hash\&quot;: \&quot;734d20209c83302eafcc2d6f653601ed66148ae3c818285f84f69150942a4d5c\&quot;, \&quot;idempotency_key\&quot;: \&quot;stdio\&quot;, \&quot;basis\&quot;: \&quot;explicit_current_card\&quot;, \&quot;evidence\&quot;: {\&quot;channel\&quot;: \&quot;host_attested\&quot;, \&quot;reference\&quot;: \&quot;synthetic-test-user\&quot;, \&quot;user_text\&quot;: \&quot;Explicit synthetic acceptance\&quot;}}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/7d4ad725f092440db7f6c670a5b2592c/start&quot;,
+        &quot;status&quot;: 202
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;{\&quot;raw_request\&quot;: \&quot;Research now: Offline independent fixture, zero source and model budget.\&quot;, \&quot;origin\&quot;: \&quot;codex_host\&quot;, \&quot;brief\&quot;: {\&quot;query\&quot;: \&quot;OFFLINE independent fixture\&quot;, \&quot;sources\&quot;: [\&quot;arxiv\&quot;], \&quot;max_source_calls\&quot;: 0, \&quot;generate_report\&quot;: false, \&quot;hard_conditions\&quot;: [\&quot;Offline\&quot;]}, \&quot;questions\&quot;: [{\&quot;id\&quot;: \&quot;q\&quot;, \&quot;text\&quot;: \&quot;Scope?\&quot;, \&quot;reason\&quot;: \&quot;Ambiguous scope\&quot;}], \&quot;assumptions\&quot;: [{\&quot;id\&quot;: \&quot;a\&quot;, \&quot;text\&quot;: \&quot;Metadata only\&quot;}]}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications&quot;,
+        &quot;status&quot;: 201
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/styles.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/js/showdown.min.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/js/purify.min.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/styles.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/js/showdown.min.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/js/purify.min.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/scripts.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/scripts.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/extension/research.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/static/gptr-logo.png&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/static/gptr-logo.png&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/sources&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/extension/research.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;:1,\&quot;brief\&quot;:{\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;detailed_max_subtopics\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;query_domains\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;region\&quot;:\&quot;\&quot;,\&quot;language\&quot;:\&quot;\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;,\&quot;preferences\&quot;:[],\&quot;source_urls\&quot;:[],\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;exclusions\&quot;:[],\&quot;outline\&quot;:[],\&quot;local_files\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;source_queries\&quot;:{},\&quot;max_source_calls\&quot;:0,\&quot;max_results\&quot;:2,\&quot;generate_report\&quot;:false},\&quot;condition_patches\&quot;:[],\&quot;answers\&quot;:[{\&quot;id\&quot;:\&quot;q\&quot;,\&quot;resolution\&quot;:\&quot;needs_followup\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:6a2527f2-6538-4c9a-8d7e-8b590ce66e03\&quot;,\&quot;user_text\&quot;:\&quot;Not sure yet\&quot;}}],\&quot;accept_assumptions\&quot;:[]}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;:1,\&quot;brief\&quot;:{\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;detailed_max_subtopics\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;query_domains\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;region\&quot;:\&quot;\&quot;,\&quot;language\&quot;:\&quot;\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;,\&quot;preferences\&quot;:[],\&quot;source_urls\&quot;:[],\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;exclusions\&quot;:[],\&quot;outline\&quot;:[],\&quot;local_files\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;source_queries\&quot;:{},\&quot;max_source_calls\&quot;:0,\&quot;max_results\&quot;:2,\&quot;generate_report\&quot;:false},\&quot;condition_patches\&quot;:[],\&quot;answers\&quot;:[{\&quot;id\&quot;:\&quot;q\&quot;,\&quot;resolution\&quot;:\&quot;resolved\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:ea6b42cb-9930-4fcd-bb74-0d9c3496a485\&quot;,\&quot;user_text\&quot;:\&quot;Metadata scope accepted\&quot;}}],\&quot;accept_assumptions\&quot;:[]}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;{\&quot;expected_version\&quot;:1,\&quot;brief\&quot;:{\&quot;report_type\&quot;:\&quot;research_report\&quot;,\&quot;detailed_max_subtopics\&quot;:1,\&quot;deep_depth\&quot;:2,\&quot;deep_breadth\&quot;:1,\&quot;deep_concurrency\&quot;:1,\&quot;tone\&quot;:\&quot;Objective\&quot;,\&quot;query_domains\&quot;:[],\&quot;purpose\&quot;:\&quot;\&quot;,\&quot;region\&quot;:\&quot;\&quot;,\&quot;language\&quot;:\&quot;\&quot;,\&quot;date_from\&quot;:null,\&quot;date_to\&quot;:null,\&quot;bilibili_backend\&quot;:\&quot;raw\&quot;,\&quot;web_backend\&quot;:\&quot;public\&quot;,\&quot;preferences\&quot;:[],\&quot;source_urls\&quot;:[],\&quot;query\&quot;:\&quot;OFFLINE independent fixture\&quot;,\&quot;hard_conditions\&quot;:[\&quot;Offline\&quot;],\&quot;exclusions\&quot;:[],\&quot;outline\&quot;:[\&quot;Scope\&quot;,\&quot;Evidence gaps\&quot;],\&quot;local_files\&quot;:[],\&quot;sources\&quot;:[\&quot;arxiv\&quot;],\&quot;source_queries\&quot;:{},\&quot;max_source_calls\&quot;:0,\&quot;max_results\&quot;:2,\&quot;generate_report\&quot;:false},\&quot;condition_patches\&quot;:[{\&quot;operation\&quot;:\&quot;replace\&quot;,\&quot;condition_id\&quot;:\&quot;17ade4290a0f4efaaaddbaacd0dc9601\&quot;,\&quot;text\&quot;:\&quot;Offline inference\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:eb21caab-3493-4cdf-819f-805b4dbc1d56\&quot;,\&quot;user_text\&quot;:\&quot;Training may be online; inference stays Offline\&quot;}}],\&quot;answers\&quot;:[{\&quot;id\&quot;:\&quot;q\&quot;,\&quot;resolution\&quot;:\&quot;resolved\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:78777e52-4c95-4468-a060-276c3714dad2\&quot;,\&quot;user_text\&quot;:\&quot;Metadata scope accepted\&quot;}}],\&quot;accept_assumptions\&quot;:[{\&quot;id\&quot;:\&quot;a\&quot;,\&quot;resolution\&quot;:\&quot;resolved\&quot;,\&quot;evidence\&quot;:{\&quot;channel\&quot;:\&quot;direct_ui\&quot;,\&quot;reference\&quot;:\&quot;ui:a8ae6819-fcb7-41d4-a6bc-a5b3928a5e1a\&quot;,\&quot;user_text\&quot;:\&quot;我接受此假设：Metadata only\&quot;}}]}&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf/update&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/styles.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/js/showdown.min.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/js/purify.min.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/scripts.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/styles.css&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/scripts.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/js/showdown.min.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/js/purify.min.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.js&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/extension/research.js&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/static/gptr-logo.png&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/static/gptr-logo.png&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.css&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+        &quot;origin&quot;: null,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;,
+        &quot;origin&quot;: &quot;http://127.0.0.1:9378&quot;,
+        &quot;body&quot;: &quot;&quot;
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/sources&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/api/clarifications/b7b89f4038274515988f6b9a262707cf&quot;,
+        &quot;status&quot;: 200
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;,
+        &quot;status&quot;: 403
+      },
+      {
+        &quot;event&quot;: &quot;http_response&quot;,
+        &quot;pid&quot;: 38340,
+        &quot;path&quot;: &quot;/extension/research.css&quot;,
+        &quot;status&quot;: 200
+      }
+    ]
+  },
+  &quot;runtime_dir&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-047-run-9ecfe6d3&quot;,
+  &quot;base&quot;: &quot;http://127.0.0.1:9378&quot;,
+  &quot;limits&quot;: [
+    &quot;Actual stdio subprocess uses frozen MCP module with BASE redirected only to isolated random-port Uvicorn; not cached installed plugin or dynamic host discovery&quot;,
+    &quot;Actual original pinned HTML/scripts and frozen extension served unchanged; browser POST Origin mapped to configured fixed origin solely for isolated random port&quot;,
+    &quot;Actual service/SQLite and durable enqueue; only worker run replaced by spy, no source/model semantic execution or real conversation attestation&quot;,
+    &quot;046 separately covers process ownership and crash recovery; author tests not included&quot;
+  ]
+}</pre>

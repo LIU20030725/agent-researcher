@@ -1,0 +1,172 @@
+{
+  "role": "testing",
+  "iteration": 48,
+  "snapshot": {
+    "commit": "43095f1",
+    "handoff": "73ab58e",
+    "hashes": {
+      "research_service/__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
+      "research_service/app.py": "adb293da1d8390e99d74753f45933d975fe474ee874df14d5fee81aeb31371ea",
+      "research_service/arxiv.py": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+      "research_service/assessment.py": "599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97",
+      "research_service/bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+      "research_service/bilibili_raw.py": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+      "research_service/clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service/deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "research_service/detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "research_service/domains.py": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+      "research_service/evidence.py": "c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca",
+      "research_service/gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "research_service/gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "research_service/launcher.py": "95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa",
+      "research_service/local.py": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+      "research_service/mcp_server.py": "d9171af03d7ef9fe32074683685bf28dfab7d08732dd99878e28dd99ade4ede6",
+      "research_service/models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service/ownership.py": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+      "research_service/patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+      "research_service/service.py": "47e54b9503b62e7591606f3e3b8774a00cf62b35ccc1a17bfbdd06b4250390db",
+      "research_service/source_associations.py": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+      "research_service/source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "research_service/static/research.css": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+      "research_service/static/research.js": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+      "research_service/storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303",
+      "research_service/tavily.py": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+      "research_service/web.py": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+      "research_service/x.py": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+      "research_service/youtube.py": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8"
+    },
+    "author_worktree_mismatch": {
+      "research_service/__init__.py": {
+        "snapshot": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
+        "author_worktree": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+      },
+      "research_service/arxiv.py": {
+        "snapshot": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+        "author_worktree": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415"
+      },
+      "research_service/assessment.py": {
+        "snapshot": "599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97",
+        "author_worktree": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+      },
+      "research_service/bilibili.py": {
+        "snapshot": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+        "author_worktree": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820"
+      },
+      "research_service/bilibili_raw.py": {
+        "snapshot": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+        "author_worktree": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+      },
+      "research_service/domains.py": {
+        "snapshot": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+        "author_worktree": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2"
+      },
+      "research_service/evidence.py": {
+        "snapshot": "c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca",
+        "author_worktree": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e"
+      },
+      "research_service/launcher.py": {
+        "snapshot": "95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa",
+        "author_worktree": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c"
+      },
+      "research_service/local.py": {
+        "snapshot": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+        "author_worktree": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf"
+      },
+      "research_service/ownership.py": {
+        "snapshot": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+        "author_worktree": "6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec"
+      },
+      "research_service/patents.py": {
+        "snapshot": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+        "author_worktree": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af"
+      },
+      "research_service/source_associations.py": {
+        "snapshot": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+        "author_worktree": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3"
+      },
+      "research_service/tavily.py": {
+        "snapshot": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+        "author_worktree": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582"
+      },
+      "research_service/web.py": {
+        "snapshot": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+        "author_worktree": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463"
+      },
+      "research_service/x.py": {
+        "snapshot": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+        "author_worktree": "1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493"
+      },
+      "research_service/youtube.py": {
+        "snapshot": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8",
+        "author_worktree": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0"
+      }
+    },
+    "normalized_worktree_mismatches": [],
+    "hash_note": "git archive bytes authoritative; author Windows worktree hashes may differ solely CRLF/LF; normalized comparison separately recorded",
+    "unchanged": true
+  },
+  "checks": [
+    {
+      "name": "two independent SQLite connections consume materialize claim race one task one claim",
+      "status": "pass"
+    },
+    {
+      "name": "actual enqueue failure closes coroutine persists state retry never requeues",
+      "status": "pass"
+    },
+    {
+      "name": "actual worker cancelled-before-run and wrong claim token return without mutation",
+      "status": "pass"
+    },
+    {
+      "name": "post-crash same original request retries retain fixed ID without writes or replay all five windows",
+      "status": "pass"
+    },
+    {
+      "name": "actual ASGI create read update local selected file URL zero content reads source calls quota/tasks",
+      "status": "pass"
+    },
+    {
+      "name": "corrupt prepared row startup resilience",
+      "status": "fail",
+      "severity": "P2",
+      "error": "Known audit issue reproduced in actual lifespan: missing version KeyError"
+    },
+    {
+      "name": "known corrupt prepared startup failure reproduction",
+      "status": "pass",
+      "kind": "reproduction_control_not_product_pass"
+    }
+  ],
+  "observations": {
+    "independent_connection_race": {
+      "task_id": "82263230af7f44179b85d394691338bc",
+      "claims": 1
+    },
+    "enqueue_failed": {
+      "status": "waiting_for_input",
+      "state": "enqueue_failed",
+      "attempts": 1
+    },
+    "selected_file_probe": {
+      "read_attempts": [],
+      "task_count": 0,
+      "quota_rows": 0
+    },
+    "open_issue": {
+      "severity": "P2",
+      "status": "open",
+      "trigger": "Synthetic loss of immutable version referenced by prepared outbox",
+      "actual": "Actual ASGI lifespan fails KeyError before serving unrelated requests",
+      "expected": "Quarantine corrupt entry or explicitly handle per-record failure; no phantom dispatch",
+      "normal_api_trigger": false,
+      "launch_id": "b4b4ea8d1f6344ee85d5fe42831c3e0e"
+    }
+  },
+  "runtime_dir": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-048-run-923f0439",
+  "limits": [
+    "Frozen copied modules; no application edits or live providers",
+    "Corrupt-row failure is an existing audit P2 requiring explicit corruption; not normal user-input failure",
+    "Independent connections complement actual process ownership046; real worker invoked only cancellation/wrong-token early-return paths"
+  ]
+}

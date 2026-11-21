@@ -1,0 +1,729 @@
+<!doctype html><meta charset="utf-8"><h1>046 冻结澄清后端独立验收</h1><p>复现：先运行tests/testing_clarification_snapshot.py，再运行tests/testing_clarification_046.py。14项叶检查通过，另1项批次控制通过。进程日志、固定ID、精确持久化字节比较及实际ASGI结果如下；stdio/UI见047，剩余边界/P2见048。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 46,
+  &quot;state&quot;: &quot;backend_executed_see_047_stdio_ui_and_048_edges&quot;,
+  &quot;snapshot&quot;: {
+    &quot;commit&quot;: &quot;43095f1&quot;,
+    &quot;handoff&quot;: &quot;73ab58e&quot;,
+    &quot;hashes&quot;: {
+      &quot;research_service/__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+      &quot;research_service/app.py&quot;: &quot;adb293da1d8390e99d74753f45933d975fe474ee874df14d5fee81aeb31371ea&quot;,
+      &quot;research_service/arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+      &quot;research_service/assessment.py&quot;: &quot;599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97&quot;,
+      &quot;research_service/bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+      &quot;research_service/bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+      &quot;research_service/clarification.py&quot;: &quot;262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab&quot;,
+      &quot;research_service/deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+      &quot;research_service/detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+      &quot;research_service/domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+      &quot;research_service/evidence.py&quot;: &quot;c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca&quot;,
+      &quot;research_service/gptr.py&quot;: &quot;166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed&quot;,
+      &quot;research_service/gptr_worker.py&quot;: &quot;2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203&quot;,
+      &quot;research_service/launcher.py&quot;: &quot;95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa&quot;,
+      &quot;research_service/local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+      &quot;research_service/mcp_server.py&quot;: &quot;d9171af03d7ef9fe32074683685bf28dfab7d08732dd99878e28dd99ade4ede6&quot;,
+      &quot;research_service/models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+      &quot;research_service/ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+      &quot;research_service/patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+      &quot;research_service/service.py&quot;: &quot;47e54b9503b62e7591606f3e3b8774a00cf62b35ccc1a17bfbdd06b4250390db&quot;,
+      &quot;research_service/source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+      &quot;research_service/source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+      &quot;research_service/static/research.css&quot;: &quot;bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4&quot;,
+      &quot;research_service/static/research.js&quot;: &quot;a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa&quot;,
+      &quot;research_service/storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+      &quot;research_service/tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+      &quot;research_service/web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+      &quot;research_service/x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+      &quot;research_service/youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;
+    },
+    &quot;author_worktree_mismatch&quot;: {
+      &quot;research_service/__init__.py&quot;: {
+        &quot;snapshot&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+        &quot;author_worktree&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+      },
+      &quot;research_service/arxiv.py&quot;: {
+        &quot;snapshot&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+        &quot;author_worktree&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;
+      },
+      &quot;research_service/assessment.py&quot;: {
+        &quot;snapshot&quot;: &quot;599c56de5deef2cb9c63ef5a7be0e7c0f8ded6a5e6b6616fc6a4c0fef9613d97&quot;,
+        &quot;author_worktree&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;
+      },
+      &quot;research_service/bilibili.py&quot;: {
+        &quot;snapshot&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+        &quot;author_worktree&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;
+      },
+      &quot;research_service/bilibili_raw.py&quot;: {
+        &quot;snapshot&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+        &quot;author_worktree&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;
+      },
+      &quot;research_service/domains.py&quot;: {
+        &quot;snapshot&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+        &quot;author_worktree&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;
+      },
+      &quot;research_service/evidence.py&quot;: {
+        &quot;snapshot&quot;: &quot;c54638ad9d4a5c97c93a1017e6f8ad7479221cef4b8dc77ba44e9b533a3741ca&quot;,
+        &quot;author_worktree&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;
+      },
+      &quot;research_service/launcher.py&quot;: {
+        &quot;snapshot&quot;: &quot;95fa96390219887a8396cdfca9ab16dfa76b93b7c38f6f42aee042b75313a7aa&quot;,
+        &quot;author_worktree&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;
+      },
+      &quot;research_service/local.py&quot;: {
+        &quot;snapshot&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+        &quot;author_worktree&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;
+      },
+      &quot;research_service/ownership.py&quot;: {
+        &quot;snapshot&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+        &quot;author_worktree&quot;: &quot;6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec&quot;
+      },
+      &quot;research_service/patents.py&quot;: {
+        &quot;snapshot&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+        &quot;author_worktree&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;
+      },
+      &quot;research_service/source_associations.py&quot;: {
+        &quot;snapshot&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+        &quot;author_worktree&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;
+      },
+      &quot;research_service/tavily.py&quot;: {
+        &quot;snapshot&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+        &quot;author_worktree&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;
+      },
+      &quot;research_service/web.py&quot;: {
+        &quot;snapshot&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+        &quot;author_worktree&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;
+      },
+      &quot;research_service/x.py&quot;: {
+        &quot;snapshot&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+        &quot;author_worktree&quot;: &quot;1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493&quot;
+      },
+      &quot;research_service/youtube.py&quot;: {
+        &quot;snapshot&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+        &quot;author_worktree&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;
+      }
+    },
+    &quot;normalized_worktree_mismatches&quot;: [],
+    &quot;hash_note&quot;: &quot;git archive bytes authoritative; author Windows worktree hashes may differ solely CRLF/LF; normalized comparison separately recorded&quot;,
+    &quot;unchanged&quot;: true
+  },
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;real process lifespan same DB pre-recovery refusal active bytes aliases different DB owner death/reacquire startup-failure release&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;process crash recovery prepared&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;process crash recovery materialized&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;process crash recovery claimed&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;process crash recovery enqueued&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;process crash recovery outbound&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual ASGI repeated current history GET zero mutations/dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ASGI unresolved nonempty answer and assumptions independently gate start&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ASGI stale version hash strict bool extra rejected without mutation&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ASGI stable condition ID original text historical snapshot outline diff&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ASGI concurrent duplicate start one fixed ID one actual enqueue-worker spy conflict retries locked&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ASGI clear original V1 request starts without ritual reconfirmation&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;ASGI foreign/random-port origin rejected as configured&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual task insert ack transaction rollback retains fixed ID&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual ASGI/API transaction integration batch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;kind&quot;: &quot;batch_control_not_additional_leaf_check&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;same_db_active_payload_sha256&quot;: &quot;61aaa44403e35d48dcd1a26ee1058d159f1a147d550defee121a3e025ef3244a&quot;,
+    &quot;same_db_events&quot;: [
+      {
+        &quot;event&quot;: &quot;startup_error&quot;,
+        &quot;pid&quot;: 34416,
+        &quot;type&quot;: &quot;RuntimeError&quot;,
+        &quot;message&quot;: &quot;Another local research service owns this database; startup refused before recovery.&quot;
+      }
+    ],
+    &quot;crash_prepared&quot;: {
+      &quot;fixed_task_id&quot;: &quot;b847fd2d9616478aa1301647f43c4cf3&quot;,
+      &quot;status&quot;: &quot;waiting_for_input&quot;,
+      &quot;dispatch&quot;: &quot;recovered_unstarted&quot;,
+      &quot;worker_replayed&quot;: false
+    },
+    &quot;crash_materialized&quot;: {
+      &quot;fixed_task_id&quot;: &quot;9cd98caeaa434c8cb24119bc85cd4803&quot;,
+      &quot;status&quot;: &quot;waiting_for_input&quot;,
+      &quot;dispatch&quot;: &quot;recovered_unstarted&quot;,
+      &quot;worker_replayed&quot;: false
+    },
+    &quot;crash_claimed&quot;: {
+      &quot;fixed_task_id&quot;: &quot;492e398a2d9a4282b8404777bce17e03&quot;,
+      &quot;status&quot;: &quot;waiting_for_input&quot;,
+      &quot;dispatch&quot;: &quot;recovered_unknown&quot;,
+      &quot;worker_replayed&quot;: false
+    },
+    &quot;crash_enqueued&quot;: {
+      &quot;fixed_task_id&quot;: &quot;c2edd5ad16ad4c258fbae11624cfec62&quot;,
+      &quot;status&quot;: &quot;waiting_for_input&quot;,
+      &quot;dispatch&quot;: &quot;recovered_unknown&quot;,
+      &quot;worker_replayed&quot;: false
+    },
+    &quot;crash_outbound&quot;: {
+      &quot;fixed_task_id&quot;: &quot;614faeed30724480a6bf7723eb5e5be8&quot;,
+      &quot;status&quot;: &quot;waiting_for_input&quot;,
+      &quot;dispatch&quot;: &quot;recovered_unknown&quot;,
+      &quot;worker_replayed&quot;: false
+    },
+    &quot;corrupt_prepared&quot;: &quot;KeyError propagates: audit P2 remains open; synthetic corruption only&quot;,
+    &quot;api_events&quot;: [
+      {
+        &quot;event&quot;: &quot;recovery_entry&quot;,
+        &quot;pid&quot;: 31036,
+        &quot;method&quot;: &quot;recover_prepared_launches&quot;
+      },
+      {
+        &quot;event&quot;: &quot;recovery_entry&quot;,
+        &quot;pid&quot;: 31036,
+        &quot;method&quot;: &quot;recover&quot;
+      },
+      {
+        &quot;event&quot;: &quot;worker_spy&quot;,
+        &quot;pid&quot;: 31036,
+        &quot;task_id&quot;: &quot;cac91061d87d48ed9f9aeddddb9b1bec&quot;,
+        &quot;dispatch_claim&quot;: &quot;2f80c73f275f4d9c8219e7f153eb2df4&quot;
+      },
+      {
+        &quot;event&quot;: &quot;worker_spy&quot;,
+        &quot;pid&quot;: 31036,
+        &quot;task_id&quot;: &quot;34b61339cc2c43f18007f284d8a18afb&quot;,
+        &quot;dispatch_claim&quot;: &quot;e9ff4b0a11e14a469dda7d6b479f1d90&quot;
+      },
+      {
+        &quot;event&quot;: &quot;recovery_entry&quot;,
+        &quot;pid&quot;: 31036,
+        &quot;method&quot;: &quot;recover_prepared_launches&quot;
+      }
+    ],
+    &quot;process_journals&quot;: {
+      &quot;after-failure.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 27600,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 27600,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 27600,
+          &quot;tasks&quot;: []
+        }
+      ],
+      &quot;after-kill.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 2356,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 2356,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 2356,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;8691d26dc55349468d005bff9e65ea13&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:35.705043+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:37.265042+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            },
+            {
+              &quot;task_id&quot;: &quot;e8c23b1341a44e6aa49e1090ea1e357b&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:26.548045+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:33.920040+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;alias.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;startup_error&quot;,
+          &quot;pid&quot;: 32592,
+          &quot;type&quot;: &quot;RuntimeError&quot;,
+          &quot;message&quot;: &quot;Another local research service owns this database; startup refused before recovery.&quot;
+        }
+      ],
+      &quot;crash-claimed.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;crash_checkpoint&quot;,
+          &quot;pid&quot;: 43768,
+          &quot;phase&quot;: &quot;claimed&quot;,
+          &quot;task_id&quot;: &quot;492e398a2d9a4282b8404777bce17e03&quot;,
+          &quot;launch_id&quot;: &quot;46b91ea212e44fca9b5f926748caf504&quot;
+        }
+      ],
+      &quot;crash-enqueued.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;enqueue_spy&quot;,
+          &quot;pid&quot;: 43796,
+          &quot;task_id&quot;: &quot;c2edd5ad16ad4c258fbae11624cfec62&quot;
+        },
+        {
+          &quot;event&quot;: &quot;crash_checkpoint&quot;,
+          &quot;pid&quot;: 43796,
+          &quot;phase&quot;: &quot;enqueued&quot;,
+          &quot;task_id&quot;: &quot;c2edd5ad16ad4c258fbae11624cfec62&quot;,
+          &quot;launch_id&quot;: &quot;18cb11ad82e24c6b95398348c912f8c4&quot;
+        }
+      ],
+      &quot;crash-materialized.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;crash_checkpoint&quot;,
+          &quot;pid&quot;: 14308,
+          &quot;phase&quot;: &quot;materialized&quot;,
+          &quot;task_id&quot;: &quot;9cd98caeaa434c8cb24119bc85cd4803&quot;,
+          &quot;launch_id&quot;: &quot;cd2c1cfebeea4e939b1e8f12469f77fa&quot;
+        }
+      ],
+      &quot;crash-outbound.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;enqueue_spy&quot;,
+          &quot;pid&quot;: 17648,
+          &quot;task_id&quot;: &quot;614faeed30724480a6bf7723eb5e5be8&quot;
+        },
+        {
+          &quot;event&quot;: &quot;crash_checkpoint&quot;,
+          &quot;pid&quot;: 17648,
+          &quot;phase&quot;: &quot;outbound&quot;,
+          &quot;task_id&quot;: &quot;614faeed30724480a6bf7723eb5e5be8&quot;,
+          &quot;launch_id&quot;: &quot;cde9a74fd7994b359e563c948759b038&quot;
+        }
+      ],
+      &quot;crash-prepared.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;crash_checkpoint&quot;,
+          &quot;pid&quot;: 43776,
+          &quot;phase&quot;: &quot;prepared&quot;,
+          &quot;task_id&quot;: &quot;b847fd2d9616478aa1301647f43c4cf3&quot;,
+          &quot;launch_id&quot;: &quot;d2701b4458844e3b9217befd54102723&quot;
+        }
+      ],
+      &quot;failure.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;injected_recovery_failure&quot;,
+          &quot;pid&quot;: 17884
+        },
+        {
+          &quot;event&quot;: &quot;startup_error&quot;,
+          &quot;pid&quot;: 17884,
+          &quot;type&quot;: &quot;RuntimeError&quot;,
+          &quot;message&quot;: &quot;synthetic recovery failure&quot;
+        }
+      ],
+      &quot;graceful.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 43284,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 43284,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 43284,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;e8c23b1341a44e6aa49e1090ea1e357b&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:26.548045+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:33.920040+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;kill-owner.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 5520,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 5520,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 5520,
+          &quot;task_id&quot;: &quot;8691d26dc55349468d005bff9e65ea13&quot;
+        }
+      ],
+      &quot;other.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 14820,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 14820,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 14820,
+          &quot;tasks&quot;: []
+        }
+      ],
+      &quot;owner.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 42156,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 42156,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 42156,
+          &quot;task_id&quot;: &quot;e8c23b1341a44e6aa49e1090ea1e357b&quot;
+        },
+        {
+          &quot;event&quot;: &quot;owner_save_success&quot;,
+          &quot;pid&quot;: 42156,
+          &quot;task_id&quot;: &quot;e8c23b1341a44e6aa49e1090ea1e357b&quot;
+        }
+      ],
+      &quot;recover-claimed.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 42640,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 42640,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 42640,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;492e398a2d9a4282b8404777bce17e03&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:51.786541+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:53.198541+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover-enqueued.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 36636,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 36636,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 36636,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;c2edd5ad16ad4c258fbae11624cfec62&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:56.611042+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:58.090046+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover-materialized.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 43916,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 43916,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 43916,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;9cd98caeaa434c8cb24119bc85cd4803&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:47.093543+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:48.537043+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover-outbound.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 25240,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 25240,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 25240,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;614faeed30724480a6bf7723eb5e5be8&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:05:01.550541+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:05:02.883041+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover-prepared.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 17824,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 17824,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 17824,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;b847fd2d9616478aa1301647f43c4cf3&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:43.822044+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:43.838542+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover2-claimed.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 40072,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 40072,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 40072,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;492e398a2d9a4282b8404777bce17e03&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:51.786541+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:53.198541+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover2-enqueued.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 38556,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 38556,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 38556,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;c2edd5ad16ad4c258fbae11624cfec62&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:56.611042+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:58.090046+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover2-materialized.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 43360,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 43360,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 43360,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;9cd98caeaa434c8cb24119bc85cd4803&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:47.093543+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:48.537043+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover2-outbound.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 37444,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 37444,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 37444,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;614faeed30724480a6bf7723eb5e5be8&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:05:01.550541+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:05:02.883041+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;recover2-prepared.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 41344,
+          &quot;method&quot;: &quot;recover_prepared_launches&quot;
+        },
+        {
+          &quot;event&quot;: &quot;recovery_entry&quot;,
+          &quot;pid&quot;: 41344,
+          &quot;method&quot;: &quot;recover&quot;
+        },
+        {
+          &quot;event&quot;: &quot;ready&quot;,
+          &quot;pid&quot;: 41344,
+          &quot;tasks&quot;: [
+            {
+              &quot;task_id&quot;: &quot;b847fd2d9616478aa1301647f43c4cf3&quot;,
+              &quot;revision_id&quot;: 1,
+              &quot;status&quot;: &quot;waiting_for_input&quot;,
+              &quot;created_at&quot;: &quot;2026-11-21T19:04:43.822044+00:00&quot;,
+              &quot;updated_at&quot;: &quot;2026-11-21T19:04:43.838542+00:00&quot;,
+              &quot;query&quot;: &quot;OFFLINE independent fixture&quot;
+            }
+          ]
+        }
+      ],
+      &quot;same.jsonl&quot;: [
+        {
+          &quot;event&quot;: &quot;startup_error&quot;,
+          &quot;pid&quot;: 34416,
+          &quot;type&quot;: &quot;RuntimeError&quot;,
+          &quot;message&quot;: &quot;Another local research service owns this database; startup refused before recovery.&quot;
+        }
+      ]
+    }
+  },
+  &quot;blocked_network&quot;: [],
+  &quot;runtime_dir&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-046-run-160e3e9a&quot;,
+  &quot;limits&quot;: [
+    &quot;Independent subprocess/actual ASGI checks; worker replaced by spy; source/model calls prohibited&quot;,
+    &quot;Enqueued and outbound crash phases use durable synthetic markers, not actual providers&quot;,
+    &quot;MCP stdio and original UI evidence to be recorded separately; author22+7 not counted&quot;,
+    &quot;Corrupt prepared immutable-version loss is an additional known audit P2 resilience limitation, not normal API input&quot;
+  ]
+}</pre>

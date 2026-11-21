@@ -1,0 +1,55 @@
+{
+  "role": "testing",
+  "state": "frozen_independent_integration_complete_with_open_issues",
+  "snapshot_commit": "43095f1",
+  "handoff": "73ab58e",
+  "reports": [
+    "reports/testing-046.html",
+    "reports/testing-047.html",
+    "reports/testing-048.html"
+  ],
+  "normal_leaf_checks": {
+    "046_backend": 14,
+    "047_stdio_original_ui": 15,
+    "048_edges": 5
+  },
+  "control_checks_excluded_from_count": [
+    "046 ASGI batch control",
+    "048 known failure reproduction control"
+  ],
+  "passed_scope": [
+    "Actual separate-process DB ownership before recovery; same/alias DB denied with exact live task payload unchanged, different DB independent, killed owner and startup failure release locks",
+    "Five process crash checkpoints retain fixed IDs and never replay; exact retries after recovery unchanged",
+    "Actual ASGI current/history GET, strict stale/hash/schema gating, condition history, two-connection consume/materialize/claim race and enqueue/cancel guards",
+    "Real stdio subprocess -> actual loopback HTTP -> frozen ASGI/SQLite; 13 tools and annotations, invalid requests rejected before HTTP",
+    "Original upstream HTML/scripts plus frozen UI: unresolved/default answers, assumptions, condition patch, history unsaved guard, doubleclick one fixed task/worker, reopen consumed task",
+    "Draft local-file/URL content-read deny probe and zero external-source/model calls"
+  ],
+  "open_issues": [
+    {
+      "severity": "P2",
+      "status": "open",
+      "trigger": "Synthetic loss of immutable version referenced by prepared outbox",
+      "actual": "Actual ASGI lifespan fails KeyError before serving unrelated requests",
+      "expected": "Quarantine corrupt entry or explicitly handle per-record failure; no phantom dispatch",
+      "normal_api_trigger": false,
+      "launch_id": "b4b4ea8d1f6344ee85d5fe42831c3e0e"
+    },
+    {
+      "severity": "P2",
+      "status": "open_external_leader_evidence",
+      "reference": "reports/leader-codex-clarification-052.json",
+      "actual": "Host generated16-word arxiv source query; update ready/start accepted then task failed due build_query12-word maximum",
+      "scope": "Not independently rerun; root supplied real-host evidence. MCP transport pass is not planner executability acceptance."
+    }
+  ],
+  "limits": [
+    "Worker run is a spy except guarded cancellation/token early exits; zero real models/sources",
+    "047 browser POST proxy strictly restricted to its exact random loopback origin and sets configured8765 Origin; initial403 retained as expected guard, not app defect. Does not attest arbitrary-port or deployment Origin policy; root050 provides separate actual8765 CUA",
+    "Local frozen MCP subprocess with BASE changed only for loopback test; installed/cache host discovery and conversational meaning not independently attested here",
+    "Outbox enqueued/outbound crash windows use durable simulated dispatch markers; no real provider in flight",
+    "No application files modified;8765/8766 and main task DB unused"
+  ],
+  "snapshot_unchanged": true,
+  "release_verdict": "not_full_release_acceptance"
+}

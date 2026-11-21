@@ -1,6 +1,6 @@
 {
-  "state": "prepared_not_executed",
-  "awaiting": "Leader/coding explicit frozen commit and final handoff; no application tests before freeze",
+  "state": "executed_frozen43095f1_with_open_issues",
+  "awaiting": "No longer awaiting freeze; results046/047/048 complete for scoped mechanical integration; known P2s and real-host semantics remain separate",
   "scope": "isolated actual service/SQLite/API, actual MCP dispatcher/metadata and original rendered UI; no main DB/live sources/models",
   "cases": [
     "fixed outbox task_id atomically materialized once; two consumers race on independent SQLite connections",
@@ -54,5 +54,10 @@
       "method": "Inject synthetic failure after ownership but during lifespan recovery; exit child then retry same DB.",
       "expected": "New process acquires; failure details retained without live external calls"
     }
+  ],
+  "execution_reports": [
+    "reports/testing-046.html",
+    "reports/testing-047.html",
+    "reports/testing-048.html"
   ]
 }

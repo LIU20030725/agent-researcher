@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><h1>43095f1 澄清冻结独立验收汇总</h1><p>34项正常路径叶检查通过；2项控制检查不计入。坏prepared记录P2独立复现仍open；root052查询规划P2保留外部证据，不宣称完整planner可执行。应用未修改。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;state&quot;: &quot;frozen_independent_integration_complete_with_open_issues&quot;,
+  &quot;snapshot_commit&quot;: &quot;43095f1&quot;,
+  &quot;handoff&quot;: &quot;73ab58e&quot;,
+  &quot;reports&quot;: [
+    &quot;reports/testing-046.html&quot;,
+    &quot;reports/testing-047.html&quot;,
+    &quot;reports/testing-048.html&quot;
+  ],
+  &quot;normal_leaf_checks&quot;: {
+    &quot;046_backend&quot;: 14,
+    &quot;047_stdio_original_ui&quot;: 15,
+    &quot;048_edges&quot;: 5
+  },
+  &quot;control_checks_excluded_from_count&quot;: [
+    &quot;046 ASGI batch control&quot;,
+    &quot;048 known failure reproduction control&quot;
+  ],
+  &quot;passed_scope&quot;: [
+    &quot;Actual separate-process DB ownership before recovery; same/alias DB denied with exact live task payload unchanged, different DB independent, killed owner and startup failure release locks&quot;,
+    &quot;Five process crash checkpoints retain fixed IDs and never replay; exact retries after recovery unchanged&quot;,
+    &quot;Actual ASGI current/history GET, strict stale/hash/schema gating, condition history, two-connection consume/materialize/claim race and enqueue/cancel guards&quot;,
+    &quot;Real stdio subprocess -&gt; actual loopback HTTP -&gt; frozen ASGI/SQLite; 13 tools and annotations, invalid requests rejected before HTTP&quot;,
+    &quot;Original upstream HTML/scripts plus frozen UI: unresolved/default answers, assumptions, condition patch, history unsaved guard, doubleclick one fixed task/worker, reopen consumed task&quot;,
+    &quot;Draft local-file/URL content-read deny probe and zero external-source/model calls&quot;
+  ],
+  &quot;open_issues&quot;: [
+    {
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;status&quot;: &quot;open&quot;,
+      &quot;trigger&quot;: &quot;Synthetic loss of immutable version referenced by prepared outbox&quot;,
+      &quot;actual&quot;: &quot;Actual ASGI lifespan fails KeyError before serving unrelated requests&quot;,
+      &quot;expected&quot;: &quot;Quarantine corrupt entry or explicitly handle per-record failure; no phantom dispatch&quot;,
+      &quot;normal_api_trigger&quot;: false,
+      &quot;launch_id&quot;: &quot;b4b4ea8d1f6344ee85d5fe42831c3e0e&quot;
+    },
+    {
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;status&quot;: &quot;open_external_leader_evidence&quot;,
+      &quot;reference&quot;: &quot;reports/leader-codex-clarification-052.json&quot;,
+      &quot;actual&quot;: &quot;Host generated16-word arxiv source query; update ready/start accepted then task failed due build_query12-word maximum&quot;,
+      &quot;scope&quot;: &quot;Not independently rerun; root supplied real-host evidence. MCP transport pass is not planner executability acceptance.&quot;
+    }
+  ],
+  &quot;limits&quot;: [
+    &quot;Worker run is a spy except guarded cancellation/token early exits; zero real models/sources&quot;,
+    &quot;047 browser POST proxy strictly restricted to its exact random loopback origin and sets configured8765 Origin; initial403 retained as expected guard, not app defect. Does not attest arbitrary-port or deployment Origin policy; root050 provides separate actual8765 CUA&quot;,
+    &quot;Local frozen MCP subprocess with BASE changed only for loopback test; installed/cache host discovery and conversational meaning not independently attested here&quot;,
+    &quot;Outbox enqueued/outbound crash windows use durable simulated dispatch markers; no real provider in flight&quot;,
+    &quot;No application files modified;8765/8766 and main task DB unused&quot;
+  ],
+  &quot;snapshot_unchanged&quot;: true,
+  &quot;release_verdict&quot;: &quot;not_full_release_acceptance&quot;
+}</pre>
