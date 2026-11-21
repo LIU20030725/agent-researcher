@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>澄清草稿实际界面验收 050</title><style>body{font:16px/1.7 system-ui;max-width:1120px;margin:36px auto;color:#18333d;padding:20px}table{border-collapse:collapse;width:100%}td,th{padding:12px;border:1px solid #ccc;text-align:left}img{max-width:100%}.note{background:#fff4df;padding:16px}</style>
+<h1>原版 GPT Researcher：草稿回答、历史与启动实际操作通过</h1>
+<p class="note">固定代码 43095f1，正式本地服务 8765 的真实浏览器操作。问题是通过 API 创建的合成验收题，不是 AI 自动提出；所有文字带离线模拟标记。来源预算 0，生成报告关闭。此次证明流程和持久化，不证明模型理解、真实调研质量或 Codex 宿主写入。</p>
+<table><tr><th>步骤</th><th>预期与实际</th></tr><tr><td>模糊回答</td><td>填写“还不确定样本数量。”并保存。V2 保持 needs_input，回答状态 needs_followup，启动禁用。</td></tr><tr><td>明确回答和条件</td><td>改为“最多100张正常样本，无缺陷样本。”，明确选择已解决，新增“最多100张正常样本”。V3 为 ready；原“必须本地部署”和“排除云端服务”保留。</td></tr><tr><td>历史版本</td><td>切到 V1，原回答为空，条件原文和 hash 未变；回答、保存、启动均禁用。上方当前版本表单保持原状态，页面明确注明历史只读。</td></tr><tr><td>启动</td><td>返回当前 V3，点击确认启动。固定任务 b976dc623c0f48128a02e0c227ace904 指向草稿 V3 和 direct_ui 渠道；不是独立身份认证。状态 partial，如实显示零预算未请求来源。</td></tr><tr><td>后台核对</td><td>11项记录检查通过：运行版本不变、旧版本保留、确认版本一致、条件保留、0来源调用、无模型run、无文档等。UI启动与API持久状态一致。</td></tr></table>
+<h2>复现与边界</h2><p>从原版页面打开草稿，依次填写上述回答、保存、查看历史、返回当前版本、启动。草稿ID：561a26910fc444e8b30e226a4c6ee7c6。首次使用隔离快照端口8766保存得到403 Same origin required，原因是应用只允许8765同源；未改变安全检查，改在正式服务创建明确标记的零预算草稿。首次失败仍记录在JSON；隔离服务没有产生任务。</p><p>正常表单加载后首轮快速操作未立即产生新版本，重新核对V1后提交取得V2；未将此当成重复提交/双击验收。双击、跨进程锁、崩溃恢复由独立测试另验。此处截图展示启动后的零资料报告与保留条件，历史只读依据另存AX及API快照。临时快照目录保留，服务器按有界计时退出。</p>
+<p><a href="leader-clarification-ui-050.json">完整状态和检查JSON</a> · <a href="leader-clarification-ui-050-history-ax.txt">历史版本AX</a> · <a href="leader-clarification-ui-050-ax.txt">启动结果AX</a></p>
+<img src="leader-clarification-ui-050.jpg" alt="实际原版页面：保留本地部署和100张样本条件，零预算来源缺口清楚显示">
+</html>

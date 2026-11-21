@@ -1,0 +1,1368 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+    "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "commit": "43095f1",
+  "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+  "initial_draft": {
+    "assumptions": [],
+    "blockers": [
+      "sample_count"
+    ],
+    "brief": {
+      "bilibili_backend": "raw",
+      "date_from": null,
+      "date_to": null,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "deep_depth": 2,
+      "detailed_max_subtopics": 1,
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "generate_report": false,
+      "hard_conditions": [
+        "必须本地部署"
+      ],
+      "language": "",
+      "local_files": [],
+      "max_results": 2,
+      "max_source_calls": 0,
+      "outline": [],
+      "preferences": [],
+      "purpose": "",
+      "query": "离线模拟验收050：工业缺陷检测",
+      "query_domains": [],
+      "region": "",
+      "report_type": "research_report",
+      "source_queries": {},
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "tone": "Objective",
+      "web_backend": "public"
+    },
+    "brief_hash": "5402bf812320dec557e3499739fbd9c494c2c1d61105864f47846a8986335ce6",
+    "conditions": [
+      {
+        "active": true,
+        "id": "3cc85a315f494004b172617ee7eb089a",
+        "kind": "hard_conditions",
+        "origin": "initial_request",
+        "original_text": "必须本地部署",
+        "text": "必须本地部署"
+      },
+      {
+        "active": true,
+        "id": "f6440e346bbe468d9250421e567bee11",
+        "kind": "exclusions",
+        "origin": "initial_request",
+        "original_text": "排除云端服务",
+        "text": "排除云端服务"
+      }
+    ],
+    "created_at": "2026-11-21T19:03:16.635206+00:00",
+    "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+    "origin": "manual",
+    "patch_log": [],
+    "questions": [
+      {
+        "answer": null,
+        "blocking": true,
+        "id": "sample_count",
+        "reason": "样本规模会影响候选技术路线。",
+        "text": "可提供多少张正常样本？"
+      }
+    ],
+    "raw_request": "离线模拟验收050：调研工业缺陷检测方案，必须本地部署，排除云端服务。",
+    "status": "needs_input",
+    "version": 1,
+    "version_diff": {
+      "from_version": 0,
+      "to_version": 1,
+      "changes": []
+    },
+    "view_url": "http://127.0.0.1:8765/?draft_id=561a26910fc444e8b30e226a4c6ee7c6",
+    "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+  },
+  "tasks_before": {
+    "tasks": [
+      {
+        "task_id": "935e87411fb647899c28b95017bea2c5",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T18:25:38.868403+00:00",
+        "updated_at": "2026-11-21T18:25:38.883899+00:00",
+        "query": "离线模拟：Deep 设置保存与重新打开，零来源预算，关闭模型生成"
+      },
+      {
+        "task_id": "9839303a21ed495db896a21aeaefec25",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:51:43.689016+00:00",
+        "updated_at": "2026-11-21T17:51:45.429572+00:00",
+        "query": "arXiv空结果边界验收"
+      },
+      {
+        "task_id": "26b66aa8c37b419a92b70957492f4d25",
+        "revision_id": 3,
+        "status": "partial",
+        "created_at": "2026-11-21T17:29:16.264970+00:00",
+        "updated_at": "2026-11-21T17:42:00.929942+00:00",
+        "query": "机器人抓取公开资料小样本"
+      },
+      {
+        "task_id": "ef5588cb66e2427fa2306b07318fbd78",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:47.814296+00:00",
+        "updated_at": "2026-11-21T17:29:53.997837+00:00",
+        "query": "激光雷达定位公开资料小样本"
+      },
+      {
+        "task_id": "6663ca8c9f8e412482aed55a7c1f5cab",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:40.971837+00:00",
+        "updated_at": "2026-11-21T17:29:47.773294+00:00",
+        "query": "工业数字孪生公开资料小样本"
+      },
+      {
+        "task_id": "fa4f1bf856a64dee8935820e5c8c5ca3",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:33.623320+00:00",
+        "updated_at": "2026-11-21T17:29:40.044323+00:00",
+        "query": "大模型推理加速公开资料小样本"
+      },
+      {
+        "task_id": "6cb32a46699544da9bdfc1f6235f291d",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:24.618471+00:00",
+        "updated_at": "2026-11-21T17:29:32.800998+00:00",
+        "query": "固态电池公开资料小样本"
+      },
+      {
+        "task_id": "97024a037c3a44758ddc4420ebd15365",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T17:06:36.607465+00:00",
+        "updated_at": "2026-11-21T17:06:36.641967+00:00",
+        "query": "原版控件零请求持久化验收"
+      },
+      {
+        "task_id": "beb9868ffb9f49c6aa417b7810a040c7",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T16:51:07.885947+00:00",
+        "updated_at": "2026-11-21T16:51:14.475474+00:00",
+        "query": "工业视觉异常检测技术资料整合验证"
+      },
+      {
+        "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T16:29:48.139366+00:00",
+        "updated_at": "2026-11-21T16:29:48.146868+00:00",
+        "query": "Zero-budget UI acceptance: raw, dates, purpose"
+      },
+      {
+        "task_id": "18e4f1791d5c49409ac7c0520ce41d9c",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T16:18:57.643268+00:00",
+        "updated_at": "2026-11-21T16:18:57.649270+00:00",
+        "query": "零预算真实API验收"
+      },
+      {
+        "task_id": "ad9bbe7a556d42f78717eba049bd0cf2",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:07.772971+00:00",
+        "updated_at": "2026-11-21T16:17:26.065675+00:00",
+        "query": "工业视觉"
+      },
+      {
+        "task_id": "46880244071f4e098385c2b78a4dccf2",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T15:44:21.802206+00:00",
+        "updated_at": "2026-11-21T16:17:26.049676+00:00",
+        "query": "工业视觉"
+      },
+      {
+        "task_id": "384fad467b23492e99414507a3ac7e54",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T16:16:35.223766+00:00",
+        "updated_at": "2026-11-21T16:16:42.684837+00:00",
+        "query": "Leader UI zero-budget integration: local deployment evidence"
+      },
+      {
+        "task_id": "65fd51e4080347efb83a9dcc4c143b62",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T15:51:43.129577+00:00",
+        "updated_at": "2026-11-21T16:02:20.183107+00:00",
+        "query": "anomaly detection"
+      },
+      {
+        "task_id": "f7d9994656e249199530b946eac11946",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:16.971472+00:00",
+        "updated_at": "2026-11-21T15:47:16.980472+00:00",
+        "query": "zero-budget"
+      },
+      {
+        "task_id": "0cbcdad1ef6a4936ababb50cb6ee0325",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:14.373970+00:00",
+        "updated_at": "2026-11-21T15:47:14.379969+00:00",
+        "query": "testing-003 unavailable source"
+      },
+      {
+        "task_id": "0f6809dee1bc45b5a3828d641620a0a7",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:13.513472+00:00",
+        "updated_at": "2026-11-21T15:47:13.530971+00:00",
+        "query": "testing-003 zero budget"
+      },
+      {
+        "task_id": "8add4e7f5183443bbfc6603372c4fc30",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:44:27.891205+00:00",
+        "updated_at": "2026-11-21T15:44:27.899203+00:00",
+        "query": "zero-budget"
+      }
+    ],
+    "limit": 100
+  },
+  "fixture_origin": "synthetic question supplied through real API, not AI-generated",
+  "isolated_first_attempt": {
+    "port": 8766,
+    "draft_id": "bff0467c27054c83b5f2268520dea5c7",
+    "result": "403 Same origin required; no write; preserved security guard"
+  },
+  "allowed_source_calls": 0,
+  "allowed_server_model_calls": 0,
+  "ambiguous_answer_version": {
+    "assumptions": [],
+    "blockers": [
+      "sample_count"
+    ],
+    "brief": {
+      "bilibili_backend": "raw",
+      "date_from": null,
+      "date_to": null,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "deep_depth": 2,
+      "detailed_max_subtopics": 1,
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "generate_report": false,
+      "hard_conditions": [
+        "必须本地部署"
+      ],
+      "language": "",
+      "local_files": [],
+      "max_results": 2,
+      "max_source_calls": 0,
+      "outline": [],
+      "preferences": [],
+      "purpose": "",
+      "query": "离线模拟验收050：工业缺陷检测",
+      "query_domains": [],
+      "region": "",
+      "report_type": "research_report",
+      "source_queries": {},
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "tone": "Objective",
+      "web_backend": "public"
+    },
+    "brief_hash": "4a64945eeb30a819fc5fccbce06baacceb5ade7149f7e434f3dda5292b5cec5f",
+    "conditions": [
+      {
+        "active": true,
+        "id": "3cc85a315f494004b172617ee7eb089a",
+        "kind": "hard_conditions",
+        "origin": "initial_request",
+        "original_text": "必须本地部署",
+        "text": "必须本地部署"
+      },
+      {
+        "active": true,
+        "id": "f6440e346bbe468d9250421e567bee11",
+        "kind": "exclusions",
+        "origin": "initial_request",
+        "original_text": "排除云端服务",
+        "text": "排除云端服务"
+      }
+    ],
+    "created_at": "2026-11-21T19:03:16.635206+00:00",
+    "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+    "origin": "manual",
+    "patch_log": [],
+    "questions": [
+      {
+        "answer": {
+          "evidence": {
+            "channel": "direct_ui",
+            "reference": "ui:df772b37-7957-4b37-bf75-3ea0ba2f06a2",
+            "user_text": "还不确定样本数量。"
+          },
+          "resolution": "needs_followup"
+        },
+        "blocking": true,
+        "id": "sample_count",
+        "reason": "样本规模会影响候选技术路线。",
+        "text": "可提供多少张正常样本？"
+      }
+    ],
+    "raw_request": "离线模拟验收050：调研工业缺陷检测方案，必须本地部署，排除云端服务。",
+    "status": "needs_input",
+    "version": 2,
+    "version_diff": {
+      "from_version": 1,
+      "to_version": 2,
+      "changes": [
+        {
+          "field": "questions",
+          "before": [
+            {
+              "answer": null,
+              "blocking": true,
+              "id": "sample_count",
+              "reason": "样本规模会影响候选技术路线。",
+              "text": "可提供多少张正常样本？"
+            }
+          ],
+          "after": [
+            {
+              "answer": {
+                "evidence": {
+                  "channel": "direct_ui",
+                  "reference": "ui:df772b37-7957-4b37-bf75-3ea0ba2f06a2",
+                  "user_text": "还不确定样本数量。"
+                },
+                "resolution": "needs_followup"
+              },
+              "blocking": true,
+              "id": "sample_count",
+              "reason": "样本规模会影响候选技术路线。",
+              "text": "可提供多少张正常样本？"
+            }
+          ]
+        }
+      ]
+    },
+    "view_url": "http://127.0.0.1:8765/?draft_id=561a26910fc444e8b30e226a4c6ee7c6",
+    "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+  },
+  "final_draft": {
+    "assumptions": [],
+    "authorization": {
+      "basis": "explicit_current_card",
+      "channel": "direct_ui",
+      "reference": "ui:bd543b3c-54a3-4d94-a8d4-69fff17982b8",
+      "user_text": "确认启动已保存的当前草稿 V3；来源预算 0；生成模型报告 false；hash 154fe7b98d91c95a736ba7c94f5041522b3738b3b680f352b1344fe13737105d"
+    },
+    "blockers": [],
+    "brief": {
+      "bilibili_backend": "raw",
+      "date_from": null,
+      "date_to": null,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "deep_depth": 2,
+      "detailed_max_subtopics": 1,
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "generate_report": false,
+      "hard_conditions": [
+        "必须本地部署",
+        "最多100张正常样本"
+      ],
+      "language": "",
+      "local_files": [],
+      "max_results": 2,
+      "max_source_calls": 0,
+      "outline": [],
+      "preferences": [],
+      "purpose": "",
+      "query": "离线模拟验收050：工业缺陷检测",
+      "query_domains": [],
+      "region": "",
+      "report_type": "research_report",
+      "source_queries": {},
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "tone": "Objective",
+      "web_backend": "public"
+    },
+    "brief_hash": "154fe7b98d91c95a736ba7c94f5041522b3738b3b680f352b1344fe13737105d",
+    "conditions": [
+      {
+        "active": true,
+        "id": "3cc85a315f494004b172617ee7eb089a",
+        "kind": "hard_conditions",
+        "origin": "initial_request",
+        "original_text": "必须本地部署",
+        "text": "必须本地部署"
+      },
+      {
+        "active": true,
+        "id": "f6440e346bbe468d9250421e567bee11",
+        "kind": "exclusions",
+        "origin": "initial_request",
+        "original_text": "排除云端服务",
+        "text": "排除云端服务"
+      },
+      {
+        "active": true,
+        "id": "b05cbe4a23c244978e73a1eed4f123e2",
+        "kind": "hard_conditions",
+        "origin": "user_patch",
+        "original_text": "最多100张正常样本",
+        "text": "最多100张正常样本"
+      }
+    ],
+    "created_at": "2026-11-21T19:03:16.635206+00:00",
+    "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+    "launch_id": "67d3de6c27ad42e3bfccebf978dbaf96",
+    "origin": "manual",
+    "patch_log": [
+      {
+        "condition_id": null,
+        "evidence": {
+          "channel": "direct_ui",
+          "reference": "ui:598ba77f-2f63-4d26-bfe4-f0698aa3ff82",
+          "user_text": "最多100张正常样本"
+        },
+        "kind": "hard_conditions",
+        "operation": "add",
+        "text": "最多100张正常样本"
+      }
+    ],
+    "questions": [
+      {
+        "answer": {
+          "evidence": {
+            "channel": "direct_ui",
+            "reference": "ui:3ea0abf9-abbf-418a-99f8-e01ea498aa01",
+            "user_text": "最多100张正常样本，无缺陷样本。"
+          },
+          "resolution": "resolved"
+        },
+        "blocking": true,
+        "id": "sample_count",
+        "reason": "样本规模会影响候选技术路线。",
+        "text": "可提供多少张正常样本？"
+      }
+    ],
+    "raw_request": "离线模拟验收050：调研工业缺陷检测方案，必须本地部署，排除云端服务。",
+    "status": "consumed",
+    "version": 3,
+    "task_id": "b976dc623c0f48128a02e0c227ace904",
+    "version_diff": {
+      "from_version": 2,
+      "to_version": 3,
+      "changes": [
+        {
+          "field": "brief",
+          "before": {
+            "bilibili_backend": "raw",
+            "date_from": null,
+            "date_to": null,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "deep_depth": 2,
+            "detailed_max_subtopics": 1,
+            "exclusions": [
+              "排除云端服务"
+            ],
+            "generate_report": false,
+            "hard_conditions": [
+              "必须本地部署"
+            ],
+            "language": "",
+            "local_files": [],
+            "max_results": 2,
+            "max_source_calls": 0,
+            "outline": [],
+            "preferences": [],
+            "purpose": "",
+            "query": "离线模拟验收050：工业缺陷检测",
+            "query_domains": [],
+            "region": "",
+            "report_type": "research_report",
+            "source_queries": {},
+            "source_urls": [],
+            "sources": [
+              "arxiv"
+            ],
+            "tone": "Objective",
+            "web_backend": "public"
+          },
+          "after": {
+            "bilibili_backend": "raw",
+            "date_from": null,
+            "date_to": null,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "deep_depth": 2,
+            "detailed_max_subtopics": 1,
+            "exclusions": [
+              "排除云端服务"
+            ],
+            "generate_report": false,
+            "hard_conditions": [
+              "必须本地部署",
+              "最多100张正常样本"
+            ],
+            "language": "",
+            "local_files": [],
+            "max_results": 2,
+            "max_source_calls": 0,
+            "outline": [],
+            "preferences": [],
+            "purpose": "",
+            "query": "离线模拟验收050：工业缺陷检测",
+            "query_domains": [],
+            "region": "",
+            "report_type": "research_report",
+            "source_queries": {},
+            "source_urls": [],
+            "sources": [
+              "arxiv"
+            ],
+            "tone": "Objective",
+            "web_backend": "public"
+          }
+        },
+        {
+          "field": "conditions",
+          "before": [
+            {
+              "active": true,
+              "id": "3cc85a315f494004b172617ee7eb089a",
+              "kind": "hard_conditions",
+              "origin": "initial_request",
+              "original_text": "必须本地部署",
+              "text": "必须本地部署"
+            },
+            {
+              "active": true,
+              "id": "f6440e346bbe468d9250421e567bee11",
+              "kind": "exclusions",
+              "origin": "initial_request",
+              "original_text": "排除云端服务",
+              "text": "排除云端服务"
+            }
+          ],
+          "after": [
+            {
+              "active": true,
+              "id": "3cc85a315f494004b172617ee7eb089a",
+              "kind": "hard_conditions",
+              "origin": "initial_request",
+              "original_text": "必须本地部署",
+              "text": "必须本地部署"
+            },
+            {
+              "active": true,
+              "id": "f6440e346bbe468d9250421e567bee11",
+              "kind": "exclusions",
+              "origin": "initial_request",
+              "original_text": "排除云端服务",
+              "text": "排除云端服务"
+            },
+            {
+              "active": true,
+              "id": "b05cbe4a23c244978e73a1eed4f123e2",
+              "kind": "hard_conditions",
+              "origin": "user_patch",
+              "original_text": "最多100张正常样本",
+              "text": "最多100张正常样本"
+            }
+          ]
+        },
+        {
+          "field": "questions",
+          "before": [
+            {
+              "answer": {
+                "evidence": {
+                  "channel": "direct_ui",
+                  "reference": "ui:df772b37-7957-4b37-bf75-3ea0ba2f06a2",
+                  "user_text": "还不确定样本数量。"
+                },
+                "resolution": "needs_followup"
+              },
+              "blocking": true,
+              "id": "sample_count",
+              "reason": "样本规模会影响候选技术路线。",
+              "text": "可提供多少张正常样本？"
+            }
+          ],
+          "after": [
+            {
+              "answer": {
+                "evidence": {
+                  "channel": "direct_ui",
+                  "reference": "ui:3ea0abf9-abbf-418a-99f8-e01ea498aa01",
+                  "user_text": "最多100张正常样本，无缺陷样本。"
+                },
+                "resolution": "resolved"
+              },
+              "blocking": true,
+              "id": "sample_count",
+              "reason": "样本规模会影响候选技术路线。",
+              "text": "可提供多少张正常样本？"
+            }
+          ]
+        }
+      ]
+    },
+    "view_url": "http://127.0.0.1:8765/?draft_id=561a26910fc444e8b30e226a4c6ee7c6",
+    "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+  },
+  "version1_after": {
+    "assumptions": [],
+    "blockers": [
+      "sample_count"
+    ],
+    "brief": {
+      "bilibili_backend": "raw",
+      "date_from": null,
+      "date_to": null,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "deep_depth": 2,
+      "detailed_max_subtopics": 1,
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "generate_report": false,
+      "hard_conditions": [
+        "必须本地部署"
+      ],
+      "language": "",
+      "local_files": [],
+      "max_results": 2,
+      "max_source_calls": 0,
+      "outline": [],
+      "preferences": [],
+      "purpose": "",
+      "query": "离线模拟验收050：工业缺陷检测",
+      "query_domains": [],
+      "region": "",
+      "report_type": "research_report",
+      "source_queries": {},
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "tone": "Objective",
+      "web_backend": "public"
+    },
+    "brief_hash": "5402bf812320dec557e3499739fbd9c494c2c1d61105864f47846a8986335ce6",
+    "conditions": [
+      {
+        "active": true,
+        "id": "3cc85a315f494004b172617ee7eb089a",
+        "kind": "hard_conditions",
+        "origin": "initial_request",
+        "original_text": "必须本地部署",
+        "text": "必须本地部署"
+      },
+      {
+        "active": true,
+        "id": "f6440e346bbe468d9250421e567bee11",
+        "kind": "exclusions",
+        "origin": "initial_request",
+        "original_text": "排除云端服务",
+        "text": "排除云端服务"
+      }
+    ],
+    "created_at": "2026-11-21T19:03:16.635206+00:00",
+    "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+    "origin": "manual",
+    "patch_log": [],
+    "questions": [
+      {
+        "answer": null,
+        "blocking": true,
+        "id": "sample_count",
+        "reason": "样本规模会影响候选技术路线。",
+        "text": "可提供多少张正常样本？"
+      }
+    ],
+    "raw_request": "离线模拟验收050：调研工业缺陷检测方案，必须本地部署，排除云端服务。",
+    "status": "needs_input",
+    "version": 1,
+    "version_diff": {
+      "from_version": 0,
+      "to_version": 1,
+      "changes": []
+    },
+    "view_url": "http://127.0.0.1:8765/?draft_id=561a26910fc444e8b30e226a4c6ee7c6",
+    "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+  },
+  "version3": {
+    "assumptions": [],
+    "blockers": [],
+    "brief": {
+      "bilibili_backend": "raw",
+      "date_from": null,
+      "date_to": null,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "deep_depth": 2,
+      "detailed_max_subtopics": 1,
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "generate_report": false,
+      "hard_conditions": [
+        "必须本地部署",
+        "最多100张正常样本"
+      ],
+      "language": "",
+      "local_files": [],
+      "max_results": 2,
+      "max_source_calls": 0,
+      "outline": [],
+      "preferences": [],
+      "purpose": "",
+      "query": "离线模拟验收050：工业缺陷检测",
+      "query_domains": [],
+      "region": "",
+      "report_type": "research_report",
+      "source_queries": {},
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "tone": "Objective",
+      "web_backend": "public"
+    },
+    "brief_hash": "154fe7b98d91c95a736ba7c94f5041522b3738b3b680f352b1344fe13737105d",
+    "conditions": [
+      {
+        "active": true,
+        "id": "3cc85a315f494004b172617ee7eb089a",
+        "kind": "hard_conditions",
+        "origin": "initial_request",
+        "original_text": "必须本地部署",
+        "text": "必须本地部署"
+      },
+      {
+        "active": true,
+        "id": "f6440e346bbe468d9250421e567bee11",
+        "kind": "exclusions",
+        "origin": "initial_request",
+        "original_text": "排除云端服务",
+        "text": "排除云端服务"
+      },
+      {
+        "active": true,
+        "id": "b05cbe4a23c244978e73a1eed4f123e2",
+        "kind": "hard_conditions",
+        "origin": "user_patch",
+        "original_text": "最多100张正常样本",
+        "text": "最多100张正常样本"
+      }
+    ],
+    "created_at": "2026-11-21T19:03:16.635206+00:00",
+    "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+    "origin": "manual",
+    "patch_log": [
+      {
+        "condition_id": null,
+        "evidence": {
+          "channel": "direct_ui",
+          "reference": "ui:598ba77f-2f63-4d26-bfe4-f0698aa3ff82",
+          "user_text": "最多100张正常样本"
+        },
+        "kind": "hard_conditions",
+        "operation": "add",
+        "text": "最多100张正常样本"
+      }
+    ],
+    "questions": [
+      {
+        "answer": {
+          "evidence": {
+            "channel": "direct_ui",
+            "reference": "ui:3ea0abf9-abbf-418a-99f8-e01ea498aa01",
+            "user_text": "最多100张正常样本，无缺陷样本。"
+          },
+          "resolution": "resolved"
+        },
+        "blocking": true,
+        "id": "sample_count",
+        "reason": "样本规模会影响候选技术路线。",
+        "text": "可提供多少张正常样本？"
+      }
+    ],
+    "raw_request": "离线模拟验收050：调研工业缺陷检测方案，必须本地部署，排除云端服务。",
+    "status": "ready",
+    "version": 3,
+    "version_diff": {
+      "from_version": 2,
+      "to_version": 3,
+      "changes": [
+        {
+          "field": "brief",
+          "before": {
+            "bilibili_backend": "raw",
+            "date_from": null,
+            "date_to": null,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "deep_depth": 2,
+            "detailed_max_subtopics": 1,
+            "exclusions": [
+              "排除云端服务"
+            ],
+            "generate_report": false,
+            "hard_conditions": [
+              "必须本地部署"
+            ],
+            "language": "",
+            "local_files": [],
+            "max_results": 2,
+            "max_source_calls": 0,
+            "outline": [],
+            "preferences": [],
+            "purpose": "",
+            "query": "离线模拟验收050：工业缺陷检测",
+            "query_domains": [],
+            "region": "",
+            "report_type": "research_report",
+            "source_queries": {},
+            "source_urls": [],
+            "sources": [
+              "arxiv"
+            ],
+            "tone": "Objective",
+            "web_backend": "public"
+          },
+          "after": {
+            "bilibili_backend": "raw",
+            "date_from": null,
+            "date_to": null,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "deep_depth": 2,
+            "detailed_max_subtopics": 1,
+            "exclusions": [
+              "排除云端服务"
+            ],
+            "generate_report": false,
+            "hard_conditions": [
+              "必须本地部署",
+              "最多100张正常样本"
+            ],
+            "language": "",
+            "local_files": [],
+            "max_results": 2,
+            "max_source_calls": 0,
+            "outline": [],
+            "preferences": [],
+            "purpose": "",
+            "query": "离线模拟验收050：工业缺陷检测",
+            "query_domains": [],
+            "region": "",
+            "report_type": "research_report",
+            "source_queries": {},
+            "source_urls": [],
+            "sources": [
+              "arxiv"
+            ],
+            "tone": "Objective",
+            "web_backend": "public"
+          }
+        },
+        {
+          "field": "conditions",
+          "before": [
+            {
+              "active": true,
+              "id": "3cc85a315f494004b172617ee7eb089a",
+              "kind": "hard_conditions",
+              "origin": "initial_request",
+              "original_text": "必须本地部署",
+              "text": "必须本地部署"
+            },
+            {
+              "active": true,
+              "id": "f6440e346bbe468d9250421e567bee11",
+              "kind": "exclusions",
+              "origin": "initial_request",
+              "original_text": "排除云端服务",
+              "text": "排除云端服务"
+            }
+          ],
+          "after": [
+            {
+              "active": true,
+              "id": "3cc85a315f494004b172617ee7eb089a",
+              "kind": "hard_conditions",
+              "origin": "initial_request",
+              "original_text": "必须本地部署",
+              "text": "必须本地部署"
+            },
+            {
+              "active": true,
+              "id": "f6440e346bbe468d9250421e567bee11",
+              "kind": "exclusions",
+              "origin": "initial_request",
+              "original_text": "排除云端服务",
+              "text": "排除云端服务"
+            },
+            {
+              "active": true,
+              "id": "b05cbe4a23c244978e73a1eed4f123e2",
+              "kind": "hard_conditions",
+              "origin": "user_patch",
+              "original_text": "最多100张正常样本",
+              "text": "最多100张正常样本"
+            }
+          ]
+        },
+        {
+          "field": "questions",
+          "before": [
+            {
+              "answer": {
+                "evidence": {
+                  "channel": "direct_ui",
+                  "reference": "ui:df772b37-7957-4b37-bf75-3ea0ba2f06a2",
+                  "user_text": "还不确定样本数量。"
+                },
+                "resolution": "needs_followup"
+              },
+              "blocking": true,
+              "id": "sample_count",
+              "reason": "样本规模会影响候选技术路线。",
+              "text": "可提供多少张正常样本？"
+            }
+          ],
+          "after": [
+            {
+              "answer": {
+                "evidence": {
+                  "channel": "direct_ui",
+                  "reference": "ui:3ea0abf9-abbf-418a-99f8-e01ea498aa01",
+                  "user_text": "最多100张正常样本，无缺陷样本。"
+                },
+                "resolution": "resolved"
+              },
+              "blocking": true,
+              "id": "sample_count",
+              "reason": "样本规模会影响候选技术路线。",
+              "text": "可提供多少张正常样本？"
+            }
+          ]
+        }
+      ]
+    },
+    "view_url": "http://127.0.0.1:8765/?draft_id=561a26910fc444e8b30e226a4c6ee7c6",
+    "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+  },
+  "task": {
+    "task_id": "b976dc623c0f48128a02e0c227ace904",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-21T19:04:23.442519+00:00",
+    "updated_at": "2026-11-21T19:04:23.455519+00:00",
+    "brief": {
+      "bilibili_backend": "raw",
+      "date_from": null,
+      "date_to": null,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "deep_depth": 2,
+      "detailed_max_subtopics": 1,
+      "exclusions": [
+        "排除云端服务"
+      ],
+      "generate_report": false,
+      "hard_conditions": [
+        "必须本地部署",
+        "最多100张正常样本"
+      ],
+      "language": "",
+      "local_files": [],
+      "max_results": 2,
+      "max_source_calls": 0,
+      "outline": [],
+      "preferences": [],
+      "purpose": "",
+      "query": "离线模拟验收050：工业缺陷检测",
+      "query_domains": [],
+      "region": "",
+      "report_type": "research_report",
+      "source_queries": {},
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "tone": "Objective",
+      "web_backend": "public"
+    },
+    "source_runs": [
+      {
+        "platform": "arxiv",
+        "status": "quota_exhausted",
+        "result_count": 0,
+        "error": "Task call limit reached; no request sent."
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# 离线模拟验收050：工业缺陷检测\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须本地部署\n- 最多100张正常样本\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- arxiv: Task call limit reached; no request sent.",
+    "gaps": [
+      "arxiv: Task call limit reached; no request sent."
+    ],
+    "revisions": [],
+    "calls_reserved": 0,
+    "request_origin": "clarification",
+    "_storage_version": 4,
+    "clarification": {
+      "launch_id": "67d3de6c27ad42e3bfccebf978dbaf96",
+      "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+      "draft_version": 3,
+      "brief_hash": "154fe7b98d91c95a736ba7c94f5041522b3738b3b680f352b1344fe13737105d",
+      "authorization": {
+        "basis": "explicit_current_card",
+        "channel": "direct_ui",
+        "reference": "ui:bd543b3c-54a3-4d94-a8d4-69fff17982b8",
+        "user_text": "确认启动已保存的当前草稿 V3；来源预算 0；生成模型报告 false；hash 154fe7b98d91c95a736ba7c94f5041522b3738b3b680f352b1344fe13737105d"
+      },
+      "card_snapshot": {
+        "assumptions": [],
+        "blockers": [],
+        "brief": {
+          "bilibili_backend": "raw",
+          "date_from": null,
+          "date_to": null,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "deep_depth": 2,
+          "detailed_max_subtopics": 1,
+          "exclusions": [
+            "排除云端服务"
+          ],
+          "generate_report": false,
+          "hard_conditions": [
+            "必须本地部署",
+            "最多100张正常样本"
+          ],
+          "language": "",
+          "local_files": [],
+          "max_results": 2,
+          "max_source_calls": 0,
+          "outline": [],
+          "preferences": [],
+          "purpose": "",
+          "query": "离线模拟验收050：工业缺陷检测",
+          "query_domains": [],
+          "region": "",
+          "report_type": "research_report",
+          "source_queries": {},
+          "source_urls": [],
+          "sources": [
+            "arxiv"
+          ],
+          "tone": "Objective",
+          "web_backend": "public"
+        },
+        "brief_hash": "154fe7b98d91c95a736ba7c94f5041522b3738b3b680f352b1344fe13737105d",
+        "conditions": [
+          {
+            "active": true,
+            "id": "3cc85a315f494004b172617ee7eb089a",
+            "kind": "hard_conditions",
+            "origin": "initial_request",
+            "original_text": "必须本地部署",
+            "text": "必须本地部署"
+          },
+          {
+            "active": true,
+            "id": "f6440e346bbe468d9250421e567bee11",
+            "kind": "exclusions",
+            "origin": "initial_request",
+            "original_text": "排除云端服务",
+            "text": "排除云端服务"
+          },
+          {
+            "active": true,
+            "id": "b05cbe4a23c244978e73a1eed4f123e2",
+            "kind": "hard_conditions",
+            "origin": "user_patch",
+            "original_text": "最多100张正常样本",
+            "text": "最多100张正常样本"
+          }
+        ],
+        "created_at": "2026-11-21T19:03:16.635206+00:00",
+        "draft_id": "561a26910fc444e8b30e226a4c6ee7c6",
+        "origin": "manual",
+        "patch_log": [
+          {
+            "condition_id": null,
+            "evidence": {
+              "channel": "direct_ui",
+              "reference": "ui:598ba77f-2f63-4d26-bfe4-f0698aa3ff82",
+              "user_text": "最多100张正常样本"
+            },
+            "kind": "hard_conditions",
+            "operation": "add",
+            "text": "最多100张正常样本"
+          }
+        ],
+        "questions": [
+          {
+            "answer": {
+              "evidence": {
+                "channel": "direct_ui",
+                "reference": "ui:3ea0abf9-abbf-418a-99f8-e01ea498aa01",
+                "user_text": "最多100张正常样本，无缺陷样本。"
+              },
+              "resolution": "resolved"
+            },
+            "blocking": true,
+            "id": "sample_count",
+            "reason": "样本规模会影响候选技术路线。",
+            "text": "可提供多少张正常样本？"
+          }
+        ],
+        "raw_request": "离线模拟验收050：调研工业缺陷检测方案，必须本地部署，排除云端服务。",
+        "status": "ready",
+        "version": 3
+      },
+      "dispatch_state": "claimed",
+      "dispatch_token": "386a1972166147499d1017f4a6602b66"
+    },
+    "assessments": [],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    }
+  },
+  "health_after": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef",
+    "ui_build_hash": "a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "tasks_after": {
+    "tasks": [
+      {
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T19:04:23.442519+00:00",
+        "updated_at": "2026-11-21T19:04:23.455519+00:00",
+        "query": "离线模拟验收050：工业缺陷检测"
+      },
+      {
+        "task_id": "935e87411fb647899c28b95017bea2c5",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T18:25:38.868403+00:00",
+        "updated_at": "2026-11-21T18:25:38.883899+00:00",
+        "query": "离线模拟：Deep 设置保存与重新打开，零来源预算，关闭模型生成"
+      },
+      {
+        "task_id": "9839303a21ed495db896a21aeaefec25",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:51:43.689016+00:00",
+        "updated_at": "2026-11-21T17:51:45.429572+00:00",
+        "query": "arXiv空结果边界验收"
+      },
+      {
+        "task_id": "26b66aa8c37b419a92b70957492f4d25",
+        "revision_id": 3,
+        "status": "partial",
+        "created_at": "2026-11-21T17:29:16.264970+00:00",
+        "updated_at": "2026-11-21T17:42:00.929942+00:00",
+        "query": "机器人抓取公开资料小样本"
+      },
+      {
+        "task_id": "ef5588cb66e2427fa2306b07318fbd78",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:47.814296+00:00",
+        "updated_at": "2026-11-21T17:29:53.997837+00:00",
+        "query": "激光雷达定位公开资料小样本"
+      },
+      {
+        "task_id": "6663ca8c9f8e412482aed55a7c1f5cab",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:40.971837+00:00",
+        "updated_at": "2026-11-21T17:29:47.773294+00:00",
+        "query": "工业数字孪生公开资料小样本"
+      },
+      {
+        "task_id": "fa4f1bf856a64dee8935820e5c8c5ca3",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:33.623320+00:00",
+        "updated_at": "2026-11-21T17:29:40.044323+00:00",
+        "query": "大模型推理加速公开资料小样本"
+      },
+      {
+        "task_id": "6cb32a46699544da9bdfc1f6235f291d",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T17:29:24.618471+00:00",
+        "updated_at": "2026-11-21T17:29:32.800998+00:00",
+        "query": "固态电池公开资料小样本"
+      },
+      {
+        "task_id": "97024a037c3a44758ddc4420ebd15365",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T17:06:36.607465+00:00",
+        "updated_at": "2026-11-21T17:06:36.641967+00:00",
+        "query": "原版控件零请求持久化验收"
+      },
+      {
+        "task_id": "beb9868ffb9f49c6aa417b7810a040c7",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-21T16:51:07.885947+00:00",
+        "updated_at": "2026-11-21T16:51:14.475474+00:00",
+        "query": "工业视觉异常检测技术资料整合验证"
+      },
+      {
+        "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T16:29:48.139366+00:00",
+        "updated_at": "2026-11-21T16:29:48.146868+00:00",
+        "query": "Zero-budget UI acceptance: raw, dates, purpose"
+      },
+      {
+        "task_id": "18e4f1791d5c49409ac7c0520ce41d9c",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T16:18:57.643268+00:00",
+        "updated_at": "2026-11-21T16:18:57.649270+00:00",
+        "query": "零预算真实API验收"
+      },
+      {
+        "task_id": "ad9bbe7a556d42f78717eba049bd0cf2",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:07.772971+00:00",
+        "updated_at": "2026-11-21T16:17:26.065675+00:00",
+        "query": "工业视觉"
+      },
+      {
+        "task_id": "46880244071f4e098385c2b78a4dccf2",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T15:44:21.802206+00:00",
+        "updated_at": "2026-11-21T16:17:26.049676+00:00",
+        "query": "工业视觉"
+      },
+      {
+        "task_id": "384fad467b23492e99414507a3ac7e54",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T16:16:35.223766+00:00",
+        "updated_at": "2026-11-21T16:16:42.684837+00:00",
+        "query": "Leader UI zero-budget integration: local deployment evidence"
+      },
+      {
+        "task_id": "65fd51e4080347efb83a9dcc4c143b62",
+        "revision_id": 2,
+        "status": "partial",
+        "created_at": "2026-11-21T15:51:43.129577+00:00",
+        "updated_at": "2026-11-21T16:02:20.183107+00:00",
+        "query": "anomaly detection"
+      },
+      {
+        "task_id": "f7d9994656e249199530b946eac11946",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:16.971472+00:00",
+        "updated_at": "2026-11-21T15:47:16.980472+00:00",
+        "query": "zero-budget"
+      },
+      {
+        "task_id": "0cbcdad1ef6a4936ababb50cb6ee0325",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:14.373970+00:00",
+        "updated_at": "2026-11-21T15:47:14.379969+00:00",
+        "query": "testing-003 unavailable source"
+      },
+      {
+        "task_id": "0f6809dee1bc45b5a3828d641620a0a7",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:47:13.513472+00:00",
+        "updated_at": "2026-11-21T15:47:13.530971+00:00",
+        "query": "testing-003 zero budget"
+      },
+      {
+        "task_id": "8add4e7f5183443bbfc6603372c4fc30",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-21T15:44:27.891205+00:00",
+        "updated_at": "2026-11-21T15:44:27.899203+00:00",
+        "query": "zero-budget"
+      }
+    ],
+    "limit": 100
+  },
+  "checks": {
+    "same_build": true,
+    "ambiguous_answer_stays_blocked": true,
+    "explicit_resolved_ready": true,
+    "initial_version_preserved": true,
+    "one_fixed_task": true,
+    "correct_card_version": true,
+    "conditions_preserved": true,
+    "zero_source_calls": true,
+    "no_model_run": true,
+    "no_documents": true,
+    "ui_history_read_only": true
+  }
+}
