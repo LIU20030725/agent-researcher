@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第一版真实接入验收缺口</title><style>body{font:16px/1.7 system-ui;max-width:1100px;margin:36px auto;padding:20px;color:#19333d}table{border-collapse:collapse;width:100%}td,th{padding:12px;text-align:left;vertical-align:top;border:1px solid #ddd}a{color:#235cd0}</style>
+<h1>第一版真实接入验收缺口</h1><p>2026-11-22 · Leader 检查记录。这里区分实际取得的内容与离线适配能力，不将源码、测试通过或链接视为平台接通。</p>
+<table><tr><th>能力</th><th>已取得证据</th><th>仍需满足的验收</th></tr>
+<tr><td>B站</td><td><a href="leader-bilibili-search-018.html">公开站内搜索成功</a>；详情有描述、发布时间与分P总时长，无密钥。</td><td>真实模型引用来源及条件判断仍未测试；不能声称读取视频画面或字幕。</td></tr>
+<tr><td>网页搜索</td><td><a href="leader-web-hostname-019.html">既有代理路线探针</a>返回挑战状态，未得到搜索结果。</td><td>不能标为可用。Tavily 备选仍需用户配置免费账号；免费额度并发预留需独立复验。</td></tr>
+<tr><td>专利</td><td><a href="patent-public-audit-001.html">免密钥候选审计</a>找到可复用的查询构造与摘要/权利要求解析，固定上游版本。</td><td>进程探针无输出后终止，无法判定阻塞阶段，不能声称搜索或 claims 已可用。收费接口不作为自动后备。</td></tr>
+<tr><td>YouTube</td><td>官方接口适配及预算离线测试已有记录。</td><td>缺免费 API key，未完成真实搜索；不可由元数据推断视频内容。</td></tr>
+<tr><td>模型调研</td><td><a href="testing-025.html">21 项独立 worker 测试通过</a>，仅评估恢复保留报告并限制派发。</td><td>缺用户的模型 ID 与显式本地凭据。服务层落盘与真实模型任务另验；不使用 Codex 登录凭据替代。</td></tr>
+</table><p>下一步：独立复验额度预留修复、恢复落盘和检索覆盖记录。原版 GPT Researcher、纯 Codex、增强版三组真实对照仍未运行，不能据此宣称增强版效果更优。</p>
