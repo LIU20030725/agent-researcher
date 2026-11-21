@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>启动器实例身份审计 001</title><style>body{font:16px/1.7 system-ui;max-width:1100px;margin:36px auto;color:#192438}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3dc;padding:10px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:16px}</style><h1>代码相同，数据实例不同：启动器仍接受复用</h1><p><strong>结论：已复现实际实例身份校验缺口，建议P1修复。</strong>实际 launcher.healthy / ensure_service 仅核对 status、upstream commit 和全部Python源码 build_hash。同版本另一 checkout 默认数据库，或同checkout不同 RESEARCH_DB，都会被接受。此为合成响应下真实函数行为，不是已证明真实任务串库、数据泄漏或恶意攻击。</p><h2>复现方式与隔离</h2><p>两个 reports 下的合成目录各包含相同一行Python文本，故代码哈希相同；数据库路径仅为合成字符串，从未创建或打开数据库。通过 mock build_opener 返回与真实 app.health 字段相同的JSON，调用原 launcher 函数；Popen被替换成禁止启动的mock。未导入app，避免其Store初始化；真实健康端口从未访问，没有启动/停止8765/8766。</p><pre>.venv/Scripts/python.exe reports/installation-launcher-probe.py</pre><table><tr><th>场景</th><th>healthy</th><th>ensure_service 无错误返回</th><th>实际</th></tr><tr><td>control_same_checkout_same_db</td><td>True</td><td>True</td><td>无拒绝；复用现有端口服务</td></tr><tr><td>same_code_different_checkout_defaults</td><td>True</td><td>True</td><td>无拒绝；复用现有端口服务</td></tr><tr><td>same_checkout_explicit_different_database</td><td>True</td><td>True</td><td>无拒绝；复用现有端口服务</td></tr><tr><td>control_changed_code_rejected</td><td>False</td><td>False</td><td>A different/stale service is listening on 8765. Finish or cancel active tasks and restart that service explicitly; no process was killed.</td></tr></table><p>第一行为同实例控制组；第四行为不同代码拒绝控制组。中间两行说明当前健康响应无法区分目录或DB，因此调用者指定的身份没有进入判定。后续 MCP 固定指向8765，理论上会操作该已运行服务的数据与配置；本测试没有实际调用任何任务工具验证这种影响。</p><h2>与设计约定的边界</h2><p>README 第29、168行明确使用单个8765端口，并要求改配置/切换checkout前自行处理旧服务。若严格遵守手动重启前提，可以避开复现条件；这并不是“支持两个实例并行运行”的缺陷要求。</p><p>另一方面 README 第156行说模块解析到目标checkout，第158行说服务数据库/账本留在目标checkout state；实际生成 local-install-record 也绑定目标路径，未声明“任意同代码服务均可共享”。当前启动器能拒绝不同代码服务，却静默接受不同数据实例。因此这是已有目标绑定承诺下的防误复用缺口，而不只是未实现多实例端口调度。第158行的默认state表述也没有写清 app.py 第18行实际支持 RESEARCH_DB 覆盖。</p><h2>最小修复建议（本次未改代码）</h2><ol><li>建立共享身份计算函数：规范化解析 checkout 根目录和实际数据库位置；相对 RESEARCH_DB 必须与服务的启动cwd语义一致。代码兼容哈希仍单独保留，不能拿它代替身份。</li><li>health 返回不含秘密的实例身份摘要；launcher 同时比较代码/upstream和预期实例身份。身份缺失或不同视为不健康，走现有“端口可达但不匹配”的明确拒绝分支。</li><li>不自动杀进程、不接管旧数据、不增加固定端口；仍让用户完成/取消活动任务后显式重启。</li><li>checkout/DB身份不是身份认证；不要向health加入API key、token或其原始衍生哈希。相同DB但模型/额度等配置变化，若要自动识别，需要另定义非秘密的配置profile/revision契约，不能声称仅比对DB就证明全部配置相同。</li><li>README明确默认数据库在所选checkout，显式 RESEARCH_DB 可覆盖；保留切换/配置变更需手动重启的要求。</li></ol><h2>建议独立回归矩阵</h2><p>同root/DB/代码允许复用；不同root、不同DB、缺身份字段、错误代码均拒绝且不启动/杀进程；路径大小写/规范化与相对路径解析一致；health不泄密。单端口被正确实例占用时不重复启动。尚未实现或执行修复后回归。</p><h2>不会撤销的先前证据</h2><p>installation-package-001 的真实Git克隆、独立venv、安装器ready/created/unchanged、输出哈希和stdio工具列举仍成立。该报告明确未启动完整launcher，因此没有证明跨checkout服务身份检查；本报告补出了那个边界，未修改旧环境或旧报告。</p><details><summary>完整证据、源码哈希和安装记录</summary><pre>{
+  &quot;verdict&quot;: &quot;reproduced_identity_validation_gap&quot;,
+  &quot;severity&quot;: &quot;P1 functional instance isolation&quot;,
+  &quot;scope&quot;: &quot;synthetic health replies through actual launcher.healthy/ensure_service; no actual task data or live service queried&quot;,
+  &quot;health_keys&quot;: [
+    &quot;status&quot;,
+    &quot;mode&quot;,
+    &quot;paid_sources&quot;,
+    &quot;build_hash&quot;,
+    &quot;ui_build_hash&quot;,
+    &quot;upstream_commit&quot;
+  ],
+  &quot;records&quot;: [
+    {
+      &quot;name&quot;: &quot;control_same_checkout_same_db&quot;,
+      &quot;caller_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a&quot;,
+      &quot;server_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a&quot;,
+      &quot;caller_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3&quot;,
+      &quot;server_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3&quot;,
+      &quot;healthy_returned&quot;: true,
+      &quot;ensure_service_returned_without_error&quot;: true,
+      &quot;error&quot;: null,
+      &quot;spawn_calls&quot;: 0,
+      &quot;mock_health_requests&quot;: [
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        }
+      ],
+      &quot;server_identity_fields_sent&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;same_code_different_checkout_defaults&quot;,
+      &quot;caller_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b&quot;,
+      &quot;server_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a&quot;,
+      &quot;caller_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b\\state\\research.sqlite3&quot;,
+      &quot;server_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3&quot;,
+      &quot;healthy_returned&quot;: true,
+      &quot;ensure_service_returned_without_error&quot;: true,
+      &quot;error&quot;: null,
+      &quot;spawn_calls&quot;: 0,
+      &quot;mock_health_requests&quot;: [
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        }
+      ],
+      &quot;server_identity_fields_sent&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;same_checkout_explicit_different_database&quot;,
+      &quot;caller_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a&quot;,
+      &quot;server_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a&quot;,
+      &quot;caller_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\selected-B.sqlite3&quot;,
+      &quot;server_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\server-A.sqlite3&quot;,
+      &quot;healthy_returned&quot;: true,
+      &quot;ensure_service_returned_without_error&quot;: true,
+      &quot;error&quot;: null,
+      &quot;spawn_calls&quot;: 0,
+      &quot;mock_health_requests&quot;: [
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        }
+      ],
+      &quot;server_identity_fields_sent&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;control_changed_code_rejected&quot;,
+      &quot;caller_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b&quot;,
+      &quot;server_checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a&quot;,
+      &quot;caller_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b\\state\\research.sqlite3&quot;,
+      &quot;server_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3&quot;,
+      &quot;healthy_returned&quot;: false,
+      &quot;ensure_service_returned_without_error&quot;: false,
+      &quot;error&quot;: &quot;A different/stale service is listening on 8765. Finish or cancel active tasks and restart that service explicitly; no process was killed.&quot;,
+      &quot;spawn_calls&quot;: 0,
+      &quot;mock_health_requests&quot;: [
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        },
+        {
+          &quot;url&quot;: &quot;http://127.0.0.1:8765/health&quot;,
+          &quot;timeout&quot;: 1
+        }
+      ],
+      &quot;server_identity_fields_sent&quot;: false
+    }
+  ],
+  &quot;source_hashes&quot;: {
+    &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service/app.py&quot;: &quot;c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66&quot;,
+    &quot;scripts/install_local.py&quot;: &quot;0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc&quot;,
+    &quot;README.md&quot;: &quot;c106ce749318ef2a6300213deb01063aa2b181b819c94e644322282ba649311f&quot;
+  },
+  &quot;actual_network_requests&quot;: 0,
+  &quot;processes_started&quot;: 0,
+  &quot;app_imported&quot;: false,
+  &quot;databases_opened&quot;: 0,
+  &quot;source_modified&quot;: false,
+  &quot;installation_record_evidence&quot;: {
+    &quot;path&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文\\local-install-record.json&quot;,
+    &quot;sha256&quot;: &quot;3f948782ff8e19e17124e010e6553760eb8cb837c262175af3ba6e51f213f0bb&quot;,
+    &quot;kind&quot;: &quot;local-checkout-reference-not-standalone&quot;,
+    &quot;checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot;,
+    &quot;python&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe&quot;,
+    &quot;state_policy&quot;: &quot;state stays in checkout; never copied or deleted&quot;
+  },
+  &quot;documentation&quot;: {
+    &quot;single_port_and_manual_restart&quot;: [
+      &quot;README.md:29&quot;,
+      &quot;README.md:168&quot;
+    ],
+    &quot;target_checkout_promise&quot;: [
+      &quot;README.md:156&quot;,
+      &quot;README.md:158&quot;
+    ],
+    &quot;shared_service&quot;: [
+      &quot;README.md:33&quot;
+    ],
+    &quot;database_override&quot;: &quot;research_service/app.py:18&quot;,
+    &quot;health_response&quot;: &quot;research_service/app.py:110&quot;,
+    &quot;code_only_acceptance&quot;: &quot;research_service/launcher.py:15-21&quot;,
+    &quot;early_return&quot;: &quot;research_service/launcher.py:26-28&quot;,
+    &quot;mcp_fixed_endpoint&quot;: &quot;research_service/mcp_server.py BASE http://127.0.0.1:8765&quot;
+  },
+  &quot;classification&quot;: &quot;Actual functional identity-validation gap under switching/override conditions; manual restart is documented precondition, and no real cross-database operation was demonstrated.&quot;,
+  &quot;minimal_fix_recommendation&quot;: [
+    &quot;Define a shared canonical instance identity from resolved checkout root and effective resolved database location; account for relative RESEARCH_DB consistently with service startup cwd.&quot;,
+    &quot;Include non-secret instance identity in health and compare in launcher along with code/upstream compatibility; missing or mismatched identity refuses reuse through existing reachable-service error branch.&quot;,
+    &quot;Do not terminate or restart an occupied port automatically; single fixed-port design can remain.&quot;,
+    &quot;Do not put keys/tokens/raw credential-derived hashes in health. Checkout/DB identity is not authentication. Other configuration freshness may need a separate explicit non-secret profile/revision contract.&quot;,
+    &quot;Clarify README: default state under selected checkout, explicit RESEARCH_DB may override it. Existing manual restart requirement remains.&quot;
+  ]
+}</pre></details></html>

@@ -1,0 +1,1 @@
+SYNTHETIC_CODE = 1

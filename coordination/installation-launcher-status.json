@@ -1,0 +1,21 @@
+{
+  "status": "reproduced_open_issue_read_only",
+  "report": "reports/installation-launcher-001.html",
+  "evidence": "reports/installation-launcher-001-evidence.json",
+  "severity": "P1 functional instance isolation, synthetic repro only",
+  "cases": 4,
+  "positive_controls": 2,
+  "wrong_identity_accepted": 2,
+  "real_network_requests": 0,
+  "processes_started": 0,
+  "databases_opened": 0,
+  "application_modified": false,
+  "files": [
+    "reports/installation-launcher-001.html",
+    "reports/installation-launcher-001-evidence.json",
+    "reports/installation-launcher-probe.py",
+    "reports/installation-launcher-fixtures/checkout-a/research_service/synthetic.py",
+    "reports/installation-launcher-fixtures/checkout-b/research_service/synthetic.py",
+    "coordination/installation-launcher-status.json"
+  ]
+}

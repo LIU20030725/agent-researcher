@@ -1,0 +1,153 @@
+{
+  "verdict": "reproduced_identity_validation_gap",
+  "severity": "P1 functional instance isolation",
+  "scope": "synthetic health replies through actual launcher.healthy/ensure_service; no actual task data or live service queried",
+  "health_keys": [
+    "status",
+    "mode",
+    "paid_sources",
+    "build_hash",
+    "ui_build_hash",
+    "upstream_commit"
+  ],
+  "records": [
+    {
+      "name": "control_same_checkout_same_db",
+      "caller_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a",
+      "server_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a",
+      "caller_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3",
+      "server_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3",
+      "healthy_returned": true,
+      "ensure_service_returned_without_error": true,
+      "error": null,
+      "spawn_calls": 0,
+      "mock_health_requests": [
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        },
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        }
+      ],
+      "server_identity_fields_sent": false
+    },
+    {
+      "name": "same_code_different_checkout_defaults",
+      "caller_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b",
+      "server_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a",
+      "caller_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b\\state\\research.sqlite3",
+      "server_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3",
+      "healthy_returned": true,
+      "ensure_service_returned_without_error": true,
+      "error": null,
+      "spawn_calls": 0,
+      "mock_health_requests": [
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        },
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        }
+      ],
+      "server_identity_fields_sent": false
+    },
+    {
+      "name": "same_checkout_explicit_different_database",
+      "caller_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a",
+      "server_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a",
+      "caller_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\selected-B.sqlite3",
+      "server_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\server-A.sqlite3",
+      "healthy_returned": true,
+      "ensure_service_returned_without_error": true,
+      "error": null,
+      "spawn_calls": 0,
+      "mock_health_requests": [
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        },
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        }
+      ],
+      "server_identity_fields_sent": false
+    },
+    {
+      "name": "control_changed_code_rejected",
+      "caller_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b",
+      "server_checkout": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a",
+      "caller_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-b\\state\\research.sqlite3",
+      "server_database": "H:\\codex\\skill插件安装\\research-codex\\reports\\installation-launcher-fixtures\\checkout-a\\state\\research.sqlite3",
+      "healthy_returned": false,
+      "ensure_service_returned_without_error": false,
+      "error": "A different/stale service is listening on 8765. Finish or cancel active tasks and restart that service explicitly; no process was killed.",
+      "spawn_calls": 0,
+      "mock_health_requests": [
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        },
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        },
+        {
+          "url": "http://127.0.0.1:8765/health",
+          "timeout": 1
+        }
+      ],
+      "server_identity_fields_sent": false
+    }
+  ],
+  "source_hashes": {
+    "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service/app.py": "c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2",
+    "research_service/mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+    "scripts/install_local.py": "0b4577a4cb1977560def1f0f9fc761062d5d7b3056ed0209e9e748ae45be2ecc",
+    "README.md": "c106ce749318ef2a6300213deb01063aa2b181b819c94e644322282ba649311f"
+  },
+  "actual_network_requests": 0,
+  "processes_started": 0,
+  "app_imported": false,
+  "databases_opened": 0,
+  "source_modified": false,
+  "installation_record_evidence": {
+    "path": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文\\local-install-record.json",
+    "sha256": "3f948782ff8e19e17124e010e6553760eb8cb837c262175af3ba6e51f213f0bb",
+    "kind": "local-checkout-reference-not-standalone",
+    "checkout": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+    "python": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+    "state_policy": "state stays in checkout; never copied or deleted"
+  },
+  "documentation": {
+    "single_port_and_manual_restart": [
+      "README.md:29",
+      "README.md:168"
+    ],
+    "target_checkout_promise": [
+      "README.md:156",
+      "README.md:158"
+    ],
+    "shared_service": [
+      "README.md:33"
+    ],
+    "database_override": "research_service/app.py:18",
+    "health_response": "research_service/app.py:110",
+    "code_only_acceptance": "research_service/launcher.py:15-21",
+    "early_return": "research_service/launcher.py:26-28",
+    "mcp_fixed_endpoint": "research_service/mcp_server.py BASE http://127.0.0.1:8765"
+  },
+  "classification": "Actual functional identity-validation gap under switching/override conditions; manual restart is documented precondition, and no real cross-database operation was demonstrated.",
+  "minimal_fix_recommendation": [
+    "Define a shared canonical instance identity from resolved checkout root and effective resolved database location; account for relative RESEARCH_DB consistently with service startup cwd.",
+    "Include non-secret instance identity in health and compare in launcher along with code/upstream compatibility; missing or mismatched identity refuses reuse through existing reachable-service error branch.",
+    "Do not terminate or restart an occupied port automatically; single fixed-port design can remain.",
+    "Do not put keys/tokens/raw credential-derived hashes in health. Checkout/DB identity is not authentication. Other configuration freshness may need a separate explicit non-secret profile/revision contract.",
+    "Clarify README: default state under selected checkout, explicit RESEARCH_DB may override it. Existing manual restart requirement remains."
+  ]
+}
