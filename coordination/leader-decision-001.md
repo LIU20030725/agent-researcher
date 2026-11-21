@@ -11,4 +11,4 @@ T5 Evidence: Video metadata without subtitles, patent abstract without claims, c
 
 Collect request/response IDs, model identifier, accessible tools, limits, runtime, input/output tokens where observable, source query counts, artifact hashes and human-checkable citations. Keep task/window fixed before live comparison. No secret values in reports. Tests must target actual application contracts, not only check hand-authored manifests.
 
-Shared root is not yet an independent git repo (git status ascends to parent). Coding owner should initialize root repo on codex/* and ignore venv/state/secrets, preserving upstream commit provenance; don't add parent workspace files. Leader does not modify application-owned files.
+Shared root is now an independent git repository on codex/m0-m1; the earlier initialization prerequisite has been fulfilled. Preserve upstream commit provenance and ignore venv/state/secrets. Each owner stages only their own deliverables; leader does not modify application-owned files.
