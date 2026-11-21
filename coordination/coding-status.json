@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T01:31:46.082247+08:00",
   "phase": "Read-only revision UI and legacy group display frozen for independent test/CUA",
-  "latest_commit": "082dfbb",
+  "latest_commit": "74cf94b",
   "latest_report": "reports/coding-016.html",
   "latest_snapshot": {
     "health": {
@@ -198,7 +198,9 @@
       "evidence": "reports/coding-016-evidence.json",
       "status": "author fixture passed; independent/CUA pending",
       "js_sha256": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
-      "backend_changed": false
+      "backend_changed": false,
+      "live_acceptance_task": "26b66aa8c37b419a92b70957492f4d25",
+      "live_acceptance_task_policy": "root032 fixture; coding did not mutate; await CUA"
     }
   },
   "history_snapshots": [
