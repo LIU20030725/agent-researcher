@@ -1,0 +1,10 @@
+{
+  "state":"prepared_not_executed",
+  "awaiting":"separate frozen whitelist fix commit",
+  "baseline":"reports/leader-content-probe-048.html/json/dom.json;3 actual loopback GETs import.css/svg.svg/inline.svg without click; no external destination",
+  "method":"actual browser DOM with original Markdown converter+sanitizer and extension; isolated local report fixture; own ephemeral loopback probe server hit counter; no manual clicks on hostile links; no external endpoints",
+  "attack_fixtures":["style tag @import loopback stylesheet","inline style background-image loopback SVG","svg image href/xlink:href loopback SVG","img/srcset/picture/source/passive image resources","iframe/object/embed/media/autoplay/poster","link stylesheet/preload and meta refresh","HTML event attributes and javascript/data navigation URLs"],
+  "assertions":["probe hit counter zero after rendering and bounded idle; actual DOM lacks executable/passive resource-bearing constructs","current report and historical report both use safe path; unknown/missing historical content not replaced","table rows/cells, headings/lists, fenced code exact text and normal http/https links retained","normal links do not auto-fetch, have safe target/rel; link preservation is not live navigation authorization","escaped HTML inside code remains visible text and never interpreted","saved Markdown/report bytes unaffected by render sanitization; exported bytes semantics explicit"],
+  "evidence":"loopback server request log + browser request log + serialized sanitized subtree + screenshot; compare source/served hashes before/after",
+  "limits":"Do not substitute source-string assertions for DOM/probe observations. No root baseline task mutation. Browser-level benign app asset requests distinguished from report-induced probe requests. Original048 failure retained."
+}

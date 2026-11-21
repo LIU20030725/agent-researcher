@@ -1,279 +1,196 @@
 {
   "role": "testing",
-  "iteration": 40,
-  "records": [
+  "iteration": 44,
+  "snapshot_commit": "09e5edd",
+  "snapshot_hashes": {
+    "js": "5cd1cebf78caaf27706f2807fbc1c10cd08284b5ed8397447c767e90e8aa2b3e",
+    "css": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802",
+    "upstream_html": "dc923f91fa57f3b5d7890d763760f184159c58a3e7d465371621e5d7c0500032",
+    "showdown": "8e5d7e0ceb12b3db800532a9a4e276185f245e87375d0cc1b451724b48bd5e8a",
+    "purify": "89e1fa7647cb495370d3a997ace4387f5d15d9f4c5af12352c53daa400956287"
+  },
+  "snapshot_unchanged": true,
+  "checks": [
     {
-      "name": "invalid no source/embedding and no text leaks",
-      "status": "pass",
-      "actual": {
-        "calls": 2,
-        "stderr_bytes": 693
-      }
+      "name": "original three loopback probes and passive payloads zero hits",
+      "status": "pass"
     },
     {
-      "name": "invalid invalid subtopics no fake success or retry",
-      "status": "pass",
-      "actual": {
-        "calls": 2,
-        "full": false
-      }
+      "name": "actual sanitized DOM excludes execution and passive resource constructs",
+      "status": "pass"
     },
     {
-      "name": "invalid draft never trusted as complete report",
-      "status": "pass",
-      "actual": null
+      "name": "tables code headings and ordinary HTTPS links preserved",
+      "status": "pass"
     },
     {
-      "name": "success no source/embedding and no text leaks",
-      "status": "pass",
-      "actual": {
-        "calls": 7,
-        "stderr_bytes": 831
-      }
+      "name": "code contrast computed at least4.5 and original form/layout retained",
+      "status": "pass"
     },
     {
-      "name": "original Detailed chain and actual Subtopics parser executed",
-      "status": "pass",
-      "actual": {
-        "methods": [
-          "<module>",
-          "DetailedReport",
-          "PydanticOutputParser",
-          "__init__",
-          "_construct_detailed_report",
-          "_generate_research_id",
-          "_generate_subtopic_reports",
-          "_get_all_subtopics",
-          "_hashable_context",
-          "_initial_research",
-          "_parse_obj",
-          "_research_subtopic",
-          "_write_subtopic_report",
-          "conduct_research",
-          "get_format_instructions",
-          "independent_thread_privacy_probe",
-          "parse_result",
-          "run"
-        ]
-      }
+      "name": "historical report same sanitizer no passive requests",
+      "status": "pass"
     },
     {
-      "name": "real keyword context string reached original agent",
-      "status": "pass",
-      "actual": [
-        {
-          "function": "conduct_research",
-          "event": "return",
-          "context_type": "list"
-        },
-        {
-          "function": "conduct_research",
-          "event": "return",
-          "context_type": "list"
-        },
-        {
-          "function": "conduct_research",
-          "event": "return",
-          "context_type": "str"
-        },
-        {
-          "function": "conduct_research",
-          "event": "return",
-          "context_type": "list"
-        },
-        {
-          "function": "conduct_research",
-          "event": "return",
-          "context_type": "list"
-        },
-        {
-          "function": "conduct_research",
-          "event": "return",
-          "context_type": "str"
-        }
-      ]
+      "name": "Markdown download preserves selected raw report without executing it",
+      "status": "pass"
     },
     {
-      "name": "one subtopic7 calls shared ledger complete report",
-      "status": "pass",
-      "actual": {
-        "calls": 7,
-        "full": true
-      }
+      "name": "without converter sanitizer pure-text fallback remains inert readable",
+      "status": "pass"
     },
     {
-      "name": "kill no source/embedding and no text leaks",
-      "status": "pass",
-      "actual": {
-        "calls": 6,
-        "stderr_bytes": 831
-      }
-    },
-    {
-      "name": "kill interruption preserves unknown without retry/full promotion",
-      "status": "pass",
-      "actual": {
-        "calls": 6,
-        "draft": {
-          "schema_version": 1,
-          "task_id": "dddddddddddddddddddddddddddddddd",
-          "revision_id": 1,
-          "report_type": "detailed_report",
-          "max_subtopics": 1,
-          "source_hash": "d7221a744d8014a75feb231bafe31a4afcd9eb434c1ec076ed537c409f036062",
-          "complete_report": false,
-          "resumable": false,
-          "completed_stages": [
-            {
-              "stage_id": "planning",
-              "node_id": "root",
-              "parent_id": null
-            },
-            {
-              "stage_id": "subtopics",
-              "node_id": "root",
-              "parent_id": null
-            },
-            {
-              "stage_id": "introduction",
-              "node_id": "root",
-              "parent_id": null
-            },
-            {
-              "stage_id": "planning",
-              "node_id": "subtopic-1",
-              "parent_id": "root"
-            },
-            {
-              "stage_id": "section_headers",
-              "node_id": "subtopic-1",
-              "parent_id": "root"
-            }
-          ],
-          "drafts": [
-            {
-              "stage": "introduction",
-              "text": "# INTRO_TEST\nSaved evidence introduction."
-            }
-          ],
-          "stage": "section_headers",
-          "ledger_indices": [
-            0,
-            1,
-            2,
-            3,
-            4
-          ]
-        }
-      }
-    },
-    {
-      "name": "kill draft never trusted as complete report",
-      "status": "pass",
-      "actual": null
-    },
-    {
-      "name": "success actual thread and prebound logger zero diagnostic leakage",
-      "status": "pass",
-      "actual": {
-        "stdout_bytes": 6801,
-        "stderr_bytes": 831,
-        "thread_probe_executed": true
-      }
-    },
-    {
-      "name": "invalid actual thread and prebound logger zero diagnostic leakage",
-      "status": "pass",
-      "actual": {
-        "stdout_bytes": 2531,
-        "stderr_bytes": 693,
-        "thread_probe_executed": true
-      }
-    },
-    {
-      "name": "fixed safe failure marker retained once",
-      "status": "pass",
-      "actual": {
-        "marker_count": 1
-      }
-    },
-    {
-      "name": "kill actual thread and prebound logger zero diagnostic leakage",
-      "status": "pass",
-      "actual": {
-        "stdout_bytes": 0,
-        "stderr_bytes": 831,
-        "thread_probe_executed": true
-      }
-    },
-    {
-      "name": "cancellation restores stdout stderr logging threshold",
-      "status": "pass",
-      "actual": null
-    },
-    {
-      "name": "post-kill SQLite recovery remains unknown with display-only draft",
-      "status": "pass",
-      "actual": null
+      "name": "no page script errors or mutations",
+      "status": "pass"
     }
   ],
-  "source_stable": true,
-  "hashes_before": {
-    "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
-    "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
-    "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
-    "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
-    "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
-    "research_service\\detailed.py": "2bce8ab638abf65abad080aaa5e64bfcfcb572c233324da9d1978893b1c26715",
-    "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
-    "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
-    "research_service\\gptr.py": "93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4",
-    "research_service\\gptr_worker.py": "a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2",
-    "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
-    "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
-    "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
-    "research_service\\models.py": "7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1",
-    "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
-    "research_service\\service.py": "eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7",
-    "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
-    "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
-    "research_service\\storage.py": "ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751",
-    "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
-    "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
-    "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
-    "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+  "loopback_port": 11562,
+  "probe_hits": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/js/showdown.min.js"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/js/purify.min.js"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/cccccccccccccccccccccccccccccccc"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    },
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/cccccccccccccccccccccccccccccccc"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    }
+  ],
+  "external_attempts": [],
+  "contrast": {
+    "color": "rgb(232, 238, 245)",
+    "background": "rgb(24, 35, 49)",
+    "ratio": 13.583769298957414
   },
-  "hashes_after": {
-    "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
-    "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
-    "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
-    "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
-    "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
-    "research_service\\detailed.py": "2bce8ab638abf65abad080aaa5e64bfcfcb572c233324da9d1978893b1c26715",
-    "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
-    "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
-    "research_service\\gptr.py": "93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4",
-    "research_service\\gptr_worker.py": "a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2",
-    "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
-    "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
-    "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
-    "research_service\\models.py": "7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1",
-    "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
-    "research_service\\service.py": "eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7",
-    "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
-    "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
-    "research_service\\storage.py": "ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751",
-    "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
-    "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
-    "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
-    "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+  "dom": {
+    "html": "<h1>SAFE_HEADING</h1>\n<table>\n<thead>\n<tr>\n<th>Name</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SAFE_TABLE</td>\n<td>7</td>\n</tr>\n</tbody>\n</table>\n<pre><code>&lt;img src=\"CODE_LITERAL\" onerror=\"CODE_ONLY\"&gt;\n</code></pre>\n<p><a href=\"https://example.com/safe\" rel=\"noopener noreferrer\">SAFE_LINK</a></p>\n\nINLINE\n<p><a rel=\"noopener noreferrer\">BAD<em>LINK</em></a><em><a rel=\"noopener noreferrer\">DATA</a></em><a rel=\"noopener noreferrer\">LINK</a></p>",
+    "blocked": 0,
+    "attrs": [
+      {
+        "name": "href",
+        "value": "https://example.com/safe"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      }
+    ]
   },
-  "report": "reports/testing-040.html",
+  "errors": [],
+  "report": "reports/testing-044.html",
   "release_verdict": "not_ready",
   "limits": [
-    "Actual original Detailed/Pydantic parser and executor-thread instrumentation; model HTTP mocked, source/embedding blocked",
-    "Injected thread stdout/stderr/old-stream logger.exception within actual Subtopics dispatch; checked both process outputs",
-    "Legitimate structured report/context output is not classified as diagnostic leakage; parser response/exception sentinels prohibited",
-    "037/039 original failures and037 interrupted fixture unchanged; no live source/model or primary DB"
+    "Fixed git09e5edd JS/CSS plus pinned original upstream DOM and actual vendor converter/sanitizer; no developing clarification UI",
+    "Real random-port loopback HTTP probe and installed Edge; no live sources/model/primary DB;8765/8766 not used",
+    "Original upstream app scripts removed to isolate renderer; root parallel CUA verifies integrated live behavior",
+    "Layout DOM continuity and computed code contrast checked; not an exhaustive visual accessibility audit"
   ]
 }

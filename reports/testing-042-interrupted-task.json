@@ -1,0 +1,402 @@
+{
+  "task_id": "ffffffffffffffffffffffffffffffff",
+  "revision_id": 1,
+  "brief": {
+    "query": "离线模拟/验收夹具 Deep fixture research",
+    "purpose": "",
+    "preferences": [],
+    "region": "",
+    "language": "",
+    "date_from": null,
+    "date_to": null,
+    "hard_conditions": [
+      "evidence required"
+    ],
+    "exclusions": [],
+    "outline": [],
+    "source_queries": {},
+    "generate_report": false,
+    "report_type": "deep",
+    "detailed_max_subtopics": 1,
+    "deep_depth": 2,
+    "deep_breadth": 1,
+    "deep_concurrency": 1,
+    "tone": "Objective",
+    "query_domains": [],
+    "bilibili_backend": "raw",
+    "web_backend": "public",
+    "local_files": [],
+    "source_urls": [],
+    "sources": [
+      "bilibili"
+    ],
+    "max_source_calls": 3,
+    "max_results": 2
+  },
+  "documents": [
+    {
+      "document_id": "source-one",
+      "platform": "web",
+      "url": "https://example.com/offline-source",
+      "title": "fixture research",
+      "description": "SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence ",
+      "read_depth": "page_text",
+      "content_hash": "804096d19358cacae33da722bb9ce872c6aba1ff119d91fa1ea7f14955020311",
+      "evidence_ids": [
+        "c4f03f66c2a796d5a8bc782a",
+        "38daca7295c432637f7e4f43"
+      ],
+      "source_group_ids": [],
+      "source_independence": "unverified"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "c4f03f66c2a796d5a8bc782a",
+      "document_id": "source-one",
+      "quote": "fixture research",
+      "locator": {
+        "field": "title",
+        "start": 0,
+        "end": 16
+      },
+      "read_depth": "page_text",
+      "supports": "observed_source_text_only",
+      "unknowns": [
+        "No semantic condition judgment has been verified."
+      ]
+    },
+    {
+      "evidence_id": "38daca7295c432637f7e4f43",
+      "document_id": "source-one",
+      "quote": "SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence SOURCE_PRIVATE_SENTINEL synthetic public evidence ",
+      "locator": {
+        "field": "description",
+        "start": 0,
+        "end": 1200
+      },
+      "read_depth": "page_text",
+      "supports": "observed_source_text_only",
+      "unknowns": [
+        "No semantic condition judgment has been verified."
+      ]
+    }
+  ],
+  "revisions": [],
+  "gaps": [
+    "Service restarted; unfinished calls have unknown outcome. No automatic retry.",
+    "Display-only research stage draft recovered; no automatic node resume or complete-report promotion."
+  ],
+  "report": "",
+  "source_runs": [],
+  "calls_reserved": 0,
+  "status": "waiting_for_input",
+  "model_run": {
+    "status": "unknown",
+    "ledger": [
+      {
+        "index": 0,
+        "stage_id": "research_plan",
+        "node_id": "root",
+        "parent_id": null,
+        "status": "success",
+        "input_bytes_reserved": 5000,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 1,
+        "stage_id": "queries",
+        "node_id": "root",
+        "parent_id": null,
+        "status": "success",
+        "input_bytes_reserved": 1177,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 2,
+        "stage_id": "planning",
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "status": "success",
+        "input_bytes_reserved": 4800,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 3,
+        "stage_id": "learnings",
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "status": "success",
+        "input_bytes_reserved": 6280,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 4,
+        "stage_id": "queries",
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "status": "success",
+        "input_bytes_reserved": 646,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 5,
+        "stage_id": "planning",
+        "node_id": "root/q1/q1",
+        "parent_id": "root/q1",
+        "status": "success",
+        "input_bytes_reserved": 4792,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 6,
+        "stage_id": "learnings",
+        "node_id": "root/q1/q1",
+        "parent_id": "root/q1",
+        "status": "success",
+        "input_bytes_reserved": 6276,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 7,
+        "stage_id": "planning",
+        "node_id": "root/q1/q2",
+        "parent_id": "root/q1",
+        "status": "success",
+        "input_bytes_reserved": 4792,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 8,
+        "stage_id": "learnings",
+        "node_id": "root/q1/q2",
+        "parent_id": "root/q1",
+        "status": "success",
+        "input_bytes_reserved": 6276,
+        "output_tokens_reserved": 512,
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 5
+        }
+      },
+      {
+        "index": 9,
+        "stage_id": "final_report",
+        "node_id": "root",
+        "parent_id": null,
+        "status": "unknown",
+        "input_bytes_reserved": 21559,
+        "output_tokens_reserved": 512
+      }
+    ]
+  },
+  "assessments": [
+    {
+      "document_id": "source-one",
+      "disposition": "unassessed",
+      "date_status": "not_requested",
+      "literal_exclusions": [],
+      "revision_id": 1,
+      "conditions": [
+        {
+          "condition": "evidence required",
+          "status": "unknown",
+          "evidence_ids": [],
+          "reason": "Not semantically verified from the available reading depth."
+        }
+      ]
+    }
+  ],
+  "source_groups": [],
+  "source_groups_revision_id": 1,
+  "source_independence": {
+    "status": "unverified",
+    "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+  },
+  "updated_at": "2026-11-21T18:28:56.287006+00:00",
+  "_storage_version": 2,
+  "stage_draft": {
+    "schema_version": 2,
+    "task_id": "ffffffffffffffffffffffffffffffff",
+    "revision_id": 1,
+    "report_type": "deep",
+    "config": {
+      "depth": 2,
+      "breadth": 1,
+      "concurrency": 1
+    },
+    "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+    "complete_report": false,
+    "resumable": false,
+    "completed_stages": [
+      {
+        "stage_id": "research_plan",
+        "node_id": "root",
+        "parent_id": null,
+        "ledger_index": 0
+      },
+      {
+        "stage_id": "queries",
+        "node_id": "root",
+        "parent_id": null,
+        "ledger_index": 1
+      },
+      {
+        "stage_id": "planning",
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "ledger_index": 2
+      },
+      {
+        "stage_id": "learnings",
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "ledger_index": 3
+      },
+      {
+        "stage_id": "queries",
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "ledger_index": 4
+      },
+      {
+        "stage_id": "planning",
+        "node_id": "root/q1/q1",
+        "parent_id": "root/q1",
+        "ledger_index": 5
+      },
+      {
+        "stage_id": "learnings",
+        "node_id": "root/q1/q1",
+        "parent_id": "root/q1",
+        "ledger_index": 6
+      },
+      {
+        "stage_id": "planning",
+        "node_id": "root/q1/q2",
+        "parent_id": "root/q1",
+        "ledger_index": 7
+      },
+      {
+        "stage_id": "learnings",
+        "node_id": "root/q1/q2",
+        "parent_id": "root/q1",
+        "ledger_index": 8
+      }
+    ],
+    "ledger_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "queries": [
+      {
+        "node_id": "root/q1",
+        "parent_id": "root",
+        "query": "ROOT_QUERY",
+        "research_goal": "inspect saved evidence"
+      },
+      {
+        "node_id": "root/q1/q1",
+        "parent_id": "root/q1",
+        "query": "LEAF_0",
+        "research_goal": "inspect saved evidence"
+      },
+      {
+        "node_id": "root/q1/q2",
+        "parent_id": "root/q1",
+        "query": "LEAF_1",
+        "research_goal": "inspect saved evidence"
+      }
+    ],
+    "learnings": [
+      {
+        "node_id": "root/q1",
+        "entries": [
+          {
+            "text": "OBSERVATION_root/q1",
+            "source_url": "https://example.com/offline-source",
+            "document_ids": [
+              "source-one"
+            ]
+          }
+        ],
+        "follow_up_questions": [
+          "Investigate limits deeper"
+        ],
+        "omitted_unverified_count": 0
+      },
+      {
+        "node_id": "root/q1/q1",
+        "entries": [
+          {
+            "text": "OBSERVATION_root/q1/q1",
+            "source_url": "https://example.com/offline-source",
+            "document_ids": [
+              "source-one"
+            ]
+          }
+        ],
+        "follow_up_questions": [
+          "Investigate limits deeper"
+        ],
+        "omitted_unverified_count": 0
+      },
+      {
+        "node_id": "root/q1/q2",
+        "entries": [
+          {
+            "text": "OBSERVATION_root/q1/q2",
+            "source_url": "https://example.com/offline-source",
+            "document_ids": [
+              "source-one"
+            ]
+          }
+        ],
+        "follow_up_questions": [
+          "Investigate limits deeper"
+        ],
+        "omitted_unverified_count": 0
+      }
+    ],
+    "questions_origin": "model_generated_not_user_confirmed"
+  }
+}

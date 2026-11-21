@@ -2,6 +2,7 @@
 __pycache__/
 installer */
 detailed-*/
+deep-*/
 privacy-*/
 testing-installer-fixture.json
 *.sqlite

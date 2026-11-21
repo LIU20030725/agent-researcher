@@ -1,0 +1,4143 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 42,
+    "records": [
+      {
+        "name": "budget9 no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 0,
+          "stderr_bytes": 234
+        }
+      },
+      {
+        "name": "budget9 no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [],
+          "finished": [],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "budget9 preflight zero dispatch",
+        "status": "pass",
+        "actual": {
+          "ok": false,
+          "error": "budget_insufficient: Deep requires at least10 calls; default budget unchanged.",
+          "model_ledger": [],
+          "execution_status": "budget_insufficient"
+        }
+      },
+      {
+        "name": "empty no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 2,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "empty no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [],
+          "finished": [],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "empty bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 2,
+          "full": false
+        }
+      },
+      {
+        "name": "success no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 10,
+          "stderr_bytes": 234
+        }
+      },
+      {
+        "name": "success no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "original recursion2/1 then1/2 and4 researchers",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "original parsers and Deep final prompt actually called",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "10 shared calls complete final report assessment skipped",
+        "status": "pass",
+        "actual": {
+          "stages": [
+            "research_plan",
+            "queries",
+            "planning",
+            "learnings",
+            "queries",
+            "planning",
+            "learnings",
+            "planning",
+            "learnings",
+            "final_report"
+          ]
+        }
+      },
+      {
+        "name": "final request contains all leaf observations and no fake user confirmation",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "short no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 5,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "short no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY"
+          ],
+          "finished": [
+            "ROOT_QUERY"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "short bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 5,
+          "full": false
+        }
+      },
+      {
+        "name": "duplicate no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 5,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "duplicate no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY"
+          ],
+          "finished": [
+            "ROOT_QUERY"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "duplicate bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 5,
+          "full": false
+        }
+      },
+      {
+        "name": "questions no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 4,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "questions no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY"
+          ],
+          "finished": [
+            "ROOT_QUERY"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "questions bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 4,
+          "full": false
+        }
+      },
+      {
+        "name": "forged no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 4,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "forged no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY"
+          ],
+          "finished": [
+            "ROOT_QUERY"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "forged bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 4,
+          "full": false
+        }
+      },
+      {
+        "name": "shape no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 4,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "shape no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY"
+          ],
+          "finished": [
+            "ROOT_QUERY"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "shape bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 4,
+          "full": false
+        }
+      },
+      {
+        "name": "mixed no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 10,
+          "stderr_bytes": 234
+        }
+      },
+      {
+        "name": "mixed no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "mixed forged citations omitted and counted without source promotion",
+        "status": "pass",
+        "actual": {
+          "learnings": [
+            {
+              "node_id": "root/q1",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 1
+            },
+            {
+              "node_id": "root/q1/q1",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1/q1",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 1
+            },
+            {
+              "node_id": "root/q1/q2",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1/q2",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 1
+            }
+          ]
+        }
+      },
+      {
+        "name": "ordinary no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 5,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "ordinary no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [
+            "LEAF_1"
+          ],
+          "pending": 0
+        }
+      },
+      {
+        "name": "ordinary bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 5,
+          "full": false
+        }
+      },
+      {
+        "name": "ordinary waiting second sibling cancelled before dispatch",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [
+            "LEAF_1"
+          ],
+          "pending": 0
+        }
+      },
+      {
+        "name": "transport no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 6,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "transport no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [
+            "LEAF_1"
+          ],
+          "pending": 0
+        }
+      },
+      {
+        "name": "transport bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 6,
+          "full": false
+        }
+      },
+      {
+        "name": "transport waiting second sibling cancelled before dispatch",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [
+            "LEAF_1"
+          ],
+          "pending": 0
+        }
+      },
+      {
+        "name": "timeout no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 10,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "timeout no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "finished": [
+            "ROOT_QUERY",
+            "LEAF_0",
+            "LEAF_1"
+          ],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "timeout bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 10,
+          "full": false
+        }
+      },
+      {
+        "name": "timeout9 stage draft and10th unknown",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "bytes no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 0,
+          "stderr_bytes": 268
+        }
+      },
+      {
+        "name": "bytes no pending branch at return",
+        "status": "pass",
+        "actual": {
+          "created": [],
+          "finished": [],
+          "cancelled": [],
+          "pending": 0
+        }
+      },
+      {
+        "name": "bytes zero dispatch",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "kill no network embedding or diagnostic leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 10,
+          "stderr_bytes": 234
+        }
+      },
+      {
+        "name": "kill bounded failure no false full report",
+        "status": "pass",
+        "actual": {
+          "calls": 10,
+          "full": false
+        }
+      },
+      {
+        "name": "kill9 stage draft and10th unknown",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "real Deep draft accepted with successful ledger binding",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "Deep draft never grants complete report authorization",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "strict Deep schema tree source hash ledger modes corruption rejected",
+        "status": "pass",
+        "actual": {
+          "variants": 19
+        }
+      },
+      {
+        "name": "SQLite recovery retains unknown and display-only Deep draft",
+        "status": "pass",
+        "actual": null
+      }
+    ],
+    "source_stable": true,
+    "hashes_before": {
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+      "research_service\\gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "research_service\\gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+      "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "2fa5d78efb7311257f75b8d6caa370f9656c6c159e1647bb78d52df06df02ac0",
+      "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2",
+      "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+      "upstream\\gpt_researcher\\skills\\deep_research.py": "0687dd091cbfb70010c2b7457ded33d75c5a54e8a6df27ac8ad44fa6a020adb0"
+    },
+    "hashes_after": {
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+      "research_service\\gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "research_service\\gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+      "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "2fa5d78efb7311257f75b8d6caa370f9656c6c159e1647bb78d52df06df02ac0",
+      "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2",
+      "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+      "upstream\\gpt_researcher\\skills\\deep_research.py": "0687dd091cbfb70010c2b7457ded33d75c5a54e8a6df27ac8ad44fa6a020adb0"
+    },
+    "artifact_directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9",
+    "report": "reports/testing-042.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Actual original Deep recursion/parsers with only model transport mocked; fault mode ordinary injects child conduct error without replacing normal recursion",
+      "No real model/source/embedding; synthetic fixture explicitly offline; isolated SQLite only",
+      "Local parser repairs allowed; unknown citations fail if no valid learning, mixed unknown citations omitted and counted",
+      "No claim of live model truth or quality; Detailed privacy regression separate"
+    ]
+  },
+  "details": [
+    {
+      "mode": "success",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\success",
+      "result": {
+        "ok": true,
+        "report": "# DEEP_TEST_FINAL\nSynthetic research only.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 5,
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 6,
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 6276,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 7,
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 8,
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 6276,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 9,
+            "stage_id": "final_report",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 21559,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0",
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        },
+        "context": [],
+        "stage_draft": {
+          "schema_version": 2,
+          "task_id": "ffffffffffffffffffffffffffffffff",
+          "revision_id": 1,
+          "report_type": "deep",
+          "config": {
+            "depth": 2,
+            "breadth": 1,
+            "concurrency": 1
+          },
+          "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+          "complete_report": false,
+          "resumable": false,
+          "completed_stages": [
+            {
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null,
+              "ledger_index": 0
+            },
+            {
+              "stage_id": "queries",
+              "node_id": "root",
+              "parent_id": null,
+              "ledger_index": 1
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "ledger_index": 2
+            },
+            {
+              "stage_id": "learnings",
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "ledger_index": 3
+            },
+            {
+              "stage_id": "queries",
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "ledger_index": 4
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1",
+              "ledger_index": 5
+            },
+            {
+              "stage_id": "learnings",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1",
+              "ledger_index": 6
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1",
+              "ledger_index": 7
+            },
+            {
+              "stage_id": "learnings",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1",
+              "ledger_index": 8
+            }
+          ],
+          "ledger_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "queries": [
+            {
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "query": "ROOT_QUERY",
+              "research_goal": "inspect saved evidence"
+            },
+            {
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1",
+              "query": "LEAF_0",
+              "research_goal": "inspect saved evidence"
+            },
+            {
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1",
+              "query": "LEAF_1",
+              "research_goal": "inspect saved evidence"
+            }
+          ],
+          "learnings": [
+            {
+              "node_id": "root/q1",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 0
+            },
+            {
+              "node_id": "root/q1/q1",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1/q1",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 0
+            },
+            {
+              "node_id": "root/q1/q2",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1/q2",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 0
+            }
+          ],
+          "questions_origin": "model_generated_not_user_confirmed"
+        },
+        "assessment_run": {
+          "status": "skipped_budget",
+          "result": {
+            "schema_version": 1,
+            "judgment_origin": "model_suggestion",
+            "fact_verified": false,
+            "validation_status": "not_run",
+            "coverage_complete": false,
+            "assessments": [
+              {
+                "document_id": "source-one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "evidence required",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              }
+            ]
+          },
+          "calls_used": 0,
+          "fact_verified": false,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "source-one"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "report_checkpoint": "saved"
+        },
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_1",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_1",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 10,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 4
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 5
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 6
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 7
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 8
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "query": "LEAF_0",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "query": "LEAF_1",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          },
+          {
+            "node_id": "root/q1/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          },
+          {
+            "node_id": "root/q1/q2",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q2",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "budget9",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\budget9",
+      "result": {
+        "ok": false,
+        "error": "budget_insufficient: Deep requires at least10 calls; default budget unchanged.",
+        "model_ledger": [],
+        "execution_status": "budget_insufficient"
+      },
+      "calls": 0,
+      "draft": null
+    },
+    {
+      "mode": "empty",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\empty",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 2,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          }
+        ],
+        "ledger_indices": [
+          0
+        ],
+        "queries": [],
+        "learnings": [],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "short",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\short",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 5,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "duplicate",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\duplicate",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 5,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "questions",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\questions",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 4,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "forged",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\forged",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 4,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "shape",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\shape",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 4,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "mixed",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\mixed",
+      "result": {
+        "ok": true,
+        "report": "# DEEP_TEST_FINAL\nSynthetic research only.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 5,
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 6,
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 6276,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 7,
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 8,
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 6276,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 9,
+            "stage_id": "final_report",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 21559,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0",
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        },
+        "context": [],
+        "stage_draft": {
+          "schema_version": 2,
+          "task_id": "ffffffffffffffffffffffffffffffff",
+          "revision_id": 1,
+          "report_type": "deep",
+          "config": {
+            "depth": 2,
+            "breadth": 1,
+            "concurrency": 1
+          },
+          "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+          "complete_report": false,
+          "resumable": false,
+          "completed_stages": [
+            {
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null,
+              "ledger_index": 0
+            },
+            {
+              "stage_id": "queries",
+              "node_id": "root",
+              "parent_id": null,
+              "ledger_index": 1
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "ledger_index": 2
+            },
+            {
+              "stage_id": "learnings",
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "ledger_index": 3
+            },
+            {
+              "stage_id": "queries",
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "ledger_index": 4
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1",
+              "ledger_index": 5
+            },
+            {
+              "stage_id": "learnings",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1",
+              "ledger_index": 6
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1",
+              "ledger_index": 7
+            },
+            {
+              "stage_id": "learnings",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1",
+              "ledger_index": 8
+            }
+          ],
+          "ledger_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "queries": [
+            {
+              "node_id": "root/q1",
+              "parent_id": "root",
+              "query": "ROOT_QUERY",
+              "research_goal": "inspect saved evidence"
+            },
+            {
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1",
+              "query": "LEAF_0",
+              "research_goal": "inspect saved evidence"
+            },
+            {
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1",
+              "query": "LEAF_1",
+              "research_goal": "inspect saved evidence"
+            }
+          ],
+          "learnings": [
+            {
+              "node_id": "root/q1",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 1
+            },
+            {
+              "node_id": "root/q1/q1",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1/q1",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 1
+            },
+            {
+              "node_id": "root/q1/q2",
+              "entries": [
+                {
+                  "text": "OBSERVATION_root/q1/q2",
+                  "source_url": "https://example.com/offline-source",
+                  "document_ids": [
+                    "source-one"
+                  ]
+                }
+              ],
+              "follow_up_questions": [
+                "Investigate limits deeper"
+              ],
+              "omitted_unverified_count": 1
+            }
+          ],
+          "questions_origin": "model_generated_not_user_confirmed"
+        },
+        "assessment_run": {
+          "status": "skipped_budget",
+          "result": {
+            "schema_version": 1,
+            "judgment_origin": "model_suggestion",
+            "fact_verified": false,
+            "validation_status": "not_run",
+            "coverage_complete": false,
+            "assessments": [
+              {
+                "document_id": "source-one",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "evidence required",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              }
+            ]
+          },
+          "calls_used": 0,
+          "fact_verified": false,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "source-one"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "report_checkpoint": "saved"
+        },
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_1",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_1",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 10,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 4
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 5
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 6
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 7
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 8
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "query": "LEAF_0",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "query": "LEAF_1",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 1
+          },
+          {
+            "node_id": "root/q1/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 1
+          },
+          {
+            "node_id": "root/q1/q2",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q2",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 1
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "ordinary",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\ordinary",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 5,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 4
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "query": "LEAF_0",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "query": "LEAF_1",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "transport",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\transport",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 5,
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "unknown",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 6,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 4
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "query": "LEAF_0",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "query": "LEAF_1",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "timeout",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\timeout",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 5000,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 1177,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 4800,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6280,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 646,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 5,
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 6,
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 6276,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 7,
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 4792,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 8,
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "status": "success",
+            "input_bytes_reserved": 6276,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 9,
+            "stage_id": "final_report",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "unknown",
+            "input_bytes_reserved": 21559,
+            "output_tokens_reserved": 512
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "ROOT_QUERY",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1",
+              "parent_id": "root"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_0",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q1",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_1",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            },
+            {
+              "query": "LEAF_1",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root/q1/q2",
+              "parent_id": "root/q1"
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 10,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 4
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 5
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 6
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 7
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 8
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "query": "LEAF_0",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "query": "LEAF_1",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          },
+          {
+            "node_id": "root/q1/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          },
+          {
+            "node_id": "root/q1/q2",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q2",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "kill",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\kill",
+      "result": {
+        "ok": false,
+        "killed": true
+      },
+      "calls": 10,
+      "draft": {
+        "schema_version": 2,
+        "task_id": "ffffffffffffffffffffffffffffffff",
+        "revision_id": 1,
+        "report_type": "deep",
+        "config": {
+          "depth": 2,
+          "breadth": 1,
+          "concurrency": 1
+        },
+        "source_hash": "a47f6a3c9ed75952b64f445c296aff964ea1f06935eb9ff19b0f85398856f15b",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "research_plan",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 0
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root",
+            "parent_id": null,
+            "ledger_index": 1
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 2
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 3
+          },
+          {
+            "stage_id": "queries",
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "ledger_index": 4
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 5
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "ledger_index": 6
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 7
+          },
+          {
+            "stage_id": "learnings",
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "ledger_index": 8
+          }
+        ],
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "queries": [
+          {
+            "node_id": "root/q1",
+            "parent_id": "root",
+            "query": "ROOT_QUERY",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q1",
+            "parent_id": "root/q1",
+            "query": "LEAF_0",
+            "research_goal": "inspect saved evidence"
+          },
+          {
+            "node_id": "root/q1/q2",
+            "parent_id": "root/q1",
+            "query": "LEAF_1",
+            "research_goal": "inspect saved evidence"
+          }
+        ],
+        "learnings": [
+          {
+            "node_id": "root/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          },
+          {
+            "node_id": "root/q1/q1",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q1",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          },
+          {
+            "node_id": "root/q1/q2",
+            "entries": [
+              {
+                "text": "OBSERVATION_root/q1/q2",
+                "source_url": "https://example.com/offline-source",
+                "document_ids": [
+                  "source-one"
+                ]
+              }
+            ],
+            "follow_up_questions": [
+              "Investigate limits deeper"
+            ],
+            "omitted_unverified_count": 0
+          }
+        ],
+        "questions_origin": "model_generated_not_user_confirmed"
+      }
+    },
+    {
+      "mode": "bytes",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\deep-042-58e60be9\\bytes",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 Deep fixture research\nRequirements: {\"query\": \"离线模拟/验收夹具 Deep fixture research\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"evidence required\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"deep\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "source-one"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 5,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "research_plan",
+              "node_id": "root",
+              "parent_id": null
+            }
+          ],
+          "eligible_document_ids": [
+            "source-one"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 0,
+      "draft": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "state":"prepared_not_executed",
+  "awaiting":"frozen API/MCP/UI/outbox dispatch integration;041 pure primitive results remain separate",
+  "scope":"isolated actual service/SQLite/API, actual MCP dispatcher/metadata and original rendered UI; no main DB/live sources/models",
+  "cases":[
+    "fixed outbox task_id atomically materialized once; two consumers race on independent SQLite connections",
+    "durable dispatch claim before enqueue; duplicate start/key/recovery never create or enqueue second task",
+    "inject crashes before materialize commit, after commit before claim, after claim before enqueue, after enqueue before result and after outbound attempt; reopen/process restart verifies explicit terminal/unknown state rather than blind replay",
+    "API stale version/hash/conflicting idempotency409; malformed schema/unresolved prerequisites422 as frozen contract defines; no partial mutation",
+    "MCP readOnlyHint/destructiveHint/idempotentHint truthful for create/update/start versus read; inspect actual list_tools metadata and actual route behavior",
+    "host_attested and direct_ui cannot silently substitute; UI action uses actual handler; neither falsely claims independent human authentication",
+    "draft create/read/update/resolve/confirm zero source/URL/account-preflight/model/file-content calls; deny probes active around actual service handlers",
+    "original UI nonempty uncertain answer defaults needs_followup; unresolved question/assumption cannot start; explicit resolved choice required",
+    "clear original execution request can start without ritual reconfirmation; raw request/version/hash provenance retained",
+    "host plan-only constraints and real conversational intent remain separately validated, not inferred from API success or existing prompt"
+  ],
+  "evidence":"request log, SQLite before/after/reopen, durable outbox/claim rows, task IDs and enqueue spy; original UI DOM/screenshots; module and runtime hashes",
+  "limits":"041 established primitives only. No current pass for changing integration. Model-generated authorization is not user evidence. Commit only explicit owned test/report/status paths after execution review."
+}

@@ -1,0 +1,30 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 41,
+    "run": 8,
+    "failures": 0,
+    "source_stable": true,
+    "hashes_before": {
+      "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2"
+    },
+    "hashes_after": {
+      "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2"
+    },
+    "unmocked_network_attempts": [],
+    "report": "reports/testing-041.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Isolated clarification primitives and actual SQLite only; no API/UI/MCP/host integration claim",
+      "Two independent SQLite connections race same/different keys; prepared outbox only, no actual dispatcher integration",
+      "Caller transaction rollback tested by synthetic fixed-ID task insert+ack; crash after real outbound dispatch remains integration work",
+      "host_attested is client assertion, not independently authenticated user; resolved explicit flag does not prove semantics",
+      "Root answered-not-resolved failure preserved; Deep modules not executed"
+    ]
+  },
+  "execution": "test_answered_not_resolved_and_assumption_gate (__main__.Tests.test_answered_not_resolved_and_assumption_gate) ... ok\ntest_concurrent_different_keys_one_outbox (__main__.Tests.test_concurrent_different_keys_one_outbox) ... ok\ntest_concurrent_same_key_one_outbox (__main__.Tests.test_concurrent_same_key_one_outbox) ... ok\ntest_draft_lifecycle_no_source_file_model_dispatch (__main__.Tests.test_draft_lifecycle_no_source_file_model_dispatch) ... ok\ntest_materialization_rollback_and_reopen (__main__.Tests.test_materialization_rollback_and_reopen) ... ok\ntest_stale_version_hash_and_clear_request (__main__.Tests.test_stale_version_hash_and_clear_request) ... ok\ntest_strict_schema_and_opaque_ids (__main__.Tests.test_strict_schema_and_opaque_ids) ... ok\ntest_verbatim_and_explicit_patch_history (__main__.Tests.test_verbatim_and_explicit_patch_history) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.276s\n\nOK\n"
+}

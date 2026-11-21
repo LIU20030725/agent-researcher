@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><h1>澄清隔离协议独立SQLite验收</h1><p>复现：.venv/Scripts/python.exe tests/testing_clarification_041.py。非空回答默认不解决、假设闸门、条件原文/显式patch、旧版本/hash、并发唯一outbox、物化事务rollback和严格schema。失败open；未集成宿主或UI。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;iteration&quot;: 41,
+  &quot;run&quot;: 8,
+  &quot;failures&quot;: 0,
+  &quot;source_stable&quot;: true,
+  &quot;hashes_before&quot;: {
+    &quot;research_service\\clarification.py&quot;: &quot;262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab&quot;,
+    &quot;research_service\\models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2&quot;
+  },
+  &quot;hashes_after&quot;: {
+    &quot;research_service\\clarification.py&quot;: &quot;262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab&quot;,
+    &quot;research_service\\models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2&quot;
+  },
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;report&quot;: &quot;reports/testing-041.html&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;,
+  &quot;limits&quot;: [
+    &quot;Isolated clarification primitives and actual SQLite only; no API/UI/MCP/host integration claim&quot;,
+    &quot;Two independent SQLite connections race same/different keys; prepared outbox only, no actual dispatcher integration&quot;,
+    &quot;Caller transaction rollback tested by synthetic fixed-ID task insert+ack; crash after real outbound dispatch remains integration work&quot;,
+    &quot;host_attested is client assertion, not independently authenticated user; resolved explicit flag does not prove semantics&quot;,
+    &quot;Root answered-not-resolved failure preserved; Deep modules not executed&quot;
+  ]
+}</pre><pre>test_answered_not_resolved_and_assumption_gate (__main__.Tests.test_answered_not_resolved_and_assumption_gate) ... ok
+test_concurrent_different_keys_one_outbox (__main__.Tests.test_concurrent_different_keys_one_outbox) ... ok
+test_concurrent_same_key_one_outbox (__main__.Tests.test_concurrent_same_key_one_outbox) ... ok
+test_draft_lifecycle_no_source_file_model_dispatch (__main__.Tests.test_draft_lifecycle_no_source_file_model_dispatch) ... ok
+test_materialization_rollback_and_reopen (__main__.Tests.test_materialization_rollback_and_reopen) ... ok
+test_stale_version_hash_and_clear_request (__main__.Tests.test_stale_version_hash_and_clear_request) ... ok
+test_strict_schema_and_opaque_ids (__main__.Tests.test_strict_schema_and_opaque_ids) ... ok
+test_verbatim_and_explicit_patch_history (__main__.Tests.test_verbatim_and_explicit_patch_history) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.276s
+
+OK
+</pre>

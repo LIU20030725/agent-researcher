@@ -1,0 +1,196 @@
+{
+  "role": "testing",
+  "iteration": 44,
+  "snapshot_commit": "09e5edd",
+  "snapshot_hashes": {
+    "js": "5cd1cebf78caaf27706f2807fbc1c10cd08284b5ed8397447c767e90e8aa2b3e",
+    "css": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802",
+    "upstream_html": "dc923f91fa57f3b5d7890d763760f184159c58a3e7d465371621e5d7c0500032",
+    "showdown": "8e5d7e0ceb12b3db800532a9a4e276185f245e87375d0cc1b451724b48bd5e8a",
+    "purify": "89e1fa7647cb495370d3a997ace4387f5d15d9f4c5af12352c53daa400956287"
+  },
+  "snapshot_unchanged": true,
+  "checks": [
+    {
+      "name": "original three loopback probes and passive payloads zero hits",
+      "status": "pass"
+    },
+    {
+      "name": "actual sanitized DOM excludes execution and passive resource constructs",
+      "status": "pass"
+    },
+    {
+      "name": "tables code headings and ordinary HTTPS links preserved",
+      "status": "pass"
+    },
+    {
+      "name": "code contrast computed at least4.5 and original form/layout retained",
+      "status": "pass"
+    },
+    {
+      "name": "historical report same sanitizer no passive requests",
+      "status": "pass"
+    },
+    {
+      "name": "Markdown download preserves selected raw report without executing it",
+      "status": "pass"
+    },
+    {
+      "name": "without converter sanitizer pure-text fallback remains inert readable",
+      "status": "pass"
+    },
+    {
+      "name": "no page script errors or mutations",
+      "status": "pass"
+    }
+  ],
+  "loopback_port": 11562,
+  "probe_hits": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/js/showdown.min.js"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/js/purify.min.js"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/cccccccccccccccccccccccccccccccc"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    },
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/cccccccccccccccccccccccccccccccc"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    }
+  ],
+  "external_attempts": [],
+  "contrast": {
+    "color": "rgb(232, 238, 245)",
+    "background": "rgb(24, 35, 49)",
+    "ratio": 13.583769298957414
+  },
+  "dom": {
+    "html": "<h1>SAFE_HEADING</h1>\n<table>\n<thead>\n<tr>\n<th>Name</th>\n<th>Value</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SAFE_TABLE</td>\n<td>7</td>\n</tr>\n</tbody>\n</table>\n<pre><code>&lt;img src=\"CODE_LITERAL\" onerror=\"CODE_ONLY\"&gt;\n</code></pre>\n<p><a href=\"https://example.com/safe\" rel=\"noopener noreferrer\">SAFE_LINK</a></p>\n\nINLINE\n<p><a rel=\"noopener noreferrer\">BAD<em>LINK</em></a><em><a rel=\"noopener noreferrer\">DATA</a></em><a rel=\"noopener noreferrer\">LINK</a></p>",
+    "blocked": 0,
+    "attrs": [
+      {
+        "name": "href",
+        "value": "https://example.com/safe"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      },
+      {
+        "name": "rel",
+        "value": "noopener noreferrer"
+      }
+    ]
+  },
+  "errors": [],
+  "report": "reports/testing-044.html",
+  "release_verdict": "not_ready",
+  "limits": [
+    "Fixed git09e5edd JS/CSS plus pinned original upstream DOM and actual vendor converter/sanitizer; no developing clarification UI",
+    "Real random-port loopback HTTP probe and installed Edge; no live sources/model/primary DB;8765/8766 not used",
+    "Original upstream app scripts removed to isolate renderer; root parallel CUA verifies integrated live behavior",
+    "Layout DOM continuity and computed code contrast checked; not an exhaustive visual accessibility audit"
+  ]
+}

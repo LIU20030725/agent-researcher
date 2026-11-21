@@ -1,0 +1,24 @@
+{
+  "state":"prepared_not_executed",
+  "awaiting":"frozen clarification protocol followed by coding service/MCP/UI integration handoff",
+  "authority":"reports/architecture-clarification-plan-001.html",
+  "layers":{"pure_protocol":"schema/version/hash/condition fidelity/ready gates","service":"actual SQLite transactions and dispatch recovery with adapter/file/model spies","integration":"actual MCP route and UI same-version behavior","host":"separate real Codex conversation evidence required; existing prompt/SKILL is not host acceptance"},
+  "cases":[
+    "v1 confirmation after v2 edit rejected without mutation; current version with stale brief hash also rejected",
+    "explicit hard condition removal/replacement/weakening requires user-authorized patch tied to exact change; reject model confirmed=true",
+    "blocking unanswered question prevents ready; unaccepted new assumption prevents ready",
+    "clear original request with execution authorization may ready without ritual re-confirmation; preserve original request reference",
+    "changing sources/budget after confirmation invalidates hash/authorization",
+    "host_attested remains client assertion, distinct from direct_ui; never described as independently authenticated user",
+    "same idempotency key sequential/concurrent starts return one task; conflicting reuse rejected",
+    "same draft concurrent different keys cannot create two tasks or source dispatches",
+    "crash before commit, after task/outbox commit, after claim and after dispatch: recover pending work conservatively, preserve unknown, never blindly replay an outcome-unknown call",
+    "draft create/answer/update/ready stages zero source/URL/account-preflight/file-content/model calls; no hidden service.create launch",
+    "malicious source_urls/local_files retained only as data; probes verify no access during draft stage",
+    "exports limited to related request/answers/patches, no ambient secrets/unrelated chat; HTML displays hostile text safely",
+    "manual origin never falsely labelled AI clarification; suggested outline is not researched evidence",
+    "MCP and UI display same version/hash/diff before one authorized start; host plan-only state cannot be bypassed by a ready flag"
+  ],
+  "fixtures":"tests/testing-clarification-fixtures.json; illustrative logical inputs, not assumed final API schema",
+  "limits":"No execution before freeze. Optional server-model clarification outside initial host-only scope unless explicitly handed off. Protocol fixture pass does not prove AI question quality or host behavior."
+}

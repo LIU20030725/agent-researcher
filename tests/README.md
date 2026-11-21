@@ -31,3 +31,9 @@ For installer testing, first run `testing_installer_fixture.py`, then `testing_i
 Generated clone/venv/database/worker directories are excluded. The `reports/testing-037-interrupted-task.json`, `testing-037-actual-stage-draft.json`, and `testing-037-model-ledger.jsonl` are retained synthetic artifacts from an actual interrupted fake worker for a read-only isolated UI viewer. Do not load them into the user's primary task database.
 
 Original 037/039 privacy-failure reports are preserved even though 040 passed the later repair. The focused synthetic parser stderr excerpt is retained as `reports/testing-039-parser-stderr-synthetic.txt`; it contains fake sentinel text, not a real model response. Broader generated captures are omitted when the compact JSON evidence already records the outcome. No source/platform benchmark quality is inferred from mock success.
+
+Rounds 041–044: clarification core (8 checks), Deep worker (52 checks), Detailed privacy regression (16 checks), and fixed-commit renderer (8 checks) passed their recorded snapshots. Clarification API/UI integration plans remain unexecuted until freeze.
+
+Renderer 044 reads JS/CSS from commit 09e5edd and pinned upstream DOM/vendors, uses a random loopback port, and never accesses 8765/8766 or the primary database. Original upstream application scripts are removed, so integrated UI verification remains separate. Initial evidence is preserved as testing-044-initial-evidence.json and testing-044-initial.html: its sole failed assertion incorrectly expected Markdown underscores in historical heading text; the corrected expectation matches Showdown emphasis rendering. No application code changed for this correction. Re-run: node tests/testing_renderer_044.cjs. Final probe hits: zero; code contrast: 13.58:1.
+
+Deep interrupted-task/stage-draft/ledger fixtures from 042 are synthetic isolated-worker evidence; never import them into the primary task database.

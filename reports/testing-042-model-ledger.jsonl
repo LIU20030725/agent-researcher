@@ -1,0 +1,19 @@
+{"index": 0, "stage_id": "research_plan", "node_id": "root", "parent_id": null, "status": "unknown", "input_bytes_reserved": 5000, "output_tokens_reserved": 512}
+{"index": 0, "stage_id": "research_plan", "node_id": "root", "parent_id": null, "status": "success", "input_bytes_reserved": 5000, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 1, "stage_id": "queries", "node_id": "root", "parent_id": null, "status": "unknown", "input_bytes_reserved": 1177, "output_tokens_reserved": 512}
+{"index": 1, "stage_id": "queries", "node_id": "root", "parent_id": null, "status": "success", "input_bytes_reserved": 1177, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 2, "stage_id": "planning", "node_id": "root/q1", "parent_id": "root", "status": "unknown", "input_bytes_reserved": 4800, "output_tokens_reserved": 512}
+{"index": 2, "stage_id": "planning", "node_id": "root/q1", "parent_id": "root", "status": "success", "input_bytes_reserved": 4800, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 3, "stage_id": "learnings", "node_id": "root/q1", "parent_id": "root", "status": "unknown", "input_bytes_reserved": 6280, "output_tokens_reserved": 512}
+{"index": 3, "stage_id": "learnings", "node_id": "root/q1", "parent_id": "root", "status": "success", "input_bytes_reserved": 6280, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 4, "stage_id": "queries", "node_id": "root/q1", "parent_id": "root", "status": "unknown", "input_bytes_reserved": 646, "output_tokens_reserved": 512}
+{"index": 4, "stage_id": "queries", "node_id": "root/q1", "parent_id": "root", "status": "success", "input_bytes_reserved": 646, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 5, "stage_id": "planning", "node_id": "root/q1/q1", "parent_id": "root/q1", "status": "unknown", "input_bytes_reserved": 4792, "output_tokens_reserved": 512}
+{"index": 5, "stage_id": "planning", "node_id": "root/q1/q1", "parent_id": "root/q1", "status": "success", "input_bytes_reserved": 4792, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 6, "stage_id": "learnings", "node_id": "root/q1/q1", "parent_id": "root/q1", "status": "unknown", "input_bytes_reserved": 6276, "output_tokens_reserved": 512}
+{"index": 6, "stage_id": "learnings", "node_id": "root/q1/q1", "parent_id": "root/q1", "status": "success", "input_bytes_reserved": 6276, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 7, "stage_id": "planning", "node_id": "root/q1/q2", "parent_id": "root/q1", "status": "unknown", "input_bytes_reserved": 4792, "output_tokens_reserved": 512}
+{"index": 7, "stage_id": "planning", "node_id": "root/q1/q2", "parent_id": "root/q1", "status": "success", "input_bytes_reserved": 4792, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 8, "stage_id": "learnings", "node_id": "root/q1/q2", "parent_id": "root/q1", "status": "unknown", "input_bytes_reserved": 6276, "output_tokens_reserved": 512}
+{"index": 8, "stage_id": "learnings", "node_id": "root/q1/q2", "parent_id": "root/q1", "status": "success", "input_bytes_reserved": 6276, "output_tokens_reserved": 512, "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+{"index": 9, "stage_id": "final_report", "node_id": "root", "parent_id": null, "status": "unknown", "input_bytes_reserved": 21559, "output_tokens_reserved": 512}

@@ -1,0 +1,836 @@
+{
+  "result": {
+    "role": "testing",
+    "iteration": 43,
+    "records": [
+      {
+        "name": "invalid no source/embedding and no text leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 2,
+          "stderr_bytes": 752
+        }
+      },
+      {
+        "name": "invalid invalid subtopics no fake success or retry",
+        "status": "pass",
+        "actual": {
+          "calls": 2,
+          "full": false
+        }
+      },
+      {
+        "name": "invalid draft never trusted as complete report",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "success no source/embedding and no text leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 7,
+          "stderr_bytes": 890
+        }
+      },
+      {
+        "name": "original Detailed chain and actual Subtopics parser executed",
+        "status": "pass",
+        "actual": {
+          "methods": [
+            "<module>",
+            "DetailedReport",
+            "PydanticOutputParser",
+            "__init__",
+            "_construct_detailed_report",
+            "_generate_research_id",
+            "_generate_subtopic_reports",
+            "_get_all_subtopics",
+            "_hashable_context",
+            "_initial_research",
+            "_parse_obj",
+            "_research_subtopic",
+            "_write_subtopic_report",
+            "conduct_research",
+            "get_format_instructions",
+            "independent_thread_privacy_probe",
+            "parse_result",
+            "run"
+          ]
+        }
+      },
+      {
+        "name": "real keyword context string reached original agent",
+        "status": "pass",
+        "actual": [
+          {
+            "function": "conduct_research",
+            "event": "return",
+            "context_type": "list"
+          },
+          {
+            "function": "conduct_research",
+            "event": "return",
+            "context_type": "list"
+          },
+          {
+            "function": "conduct_research",
+            "event": "return",
+            "context_type": "str"
+          },
+          {
+            "function": "conduct_research",
+            "event": "return",
+            "context_type": "list"
+          },
+          {
+            "function": "conduct_research",
+            "event": "return",
+            "context_type": "list"
+          },
+          {
+            "function": "conduct_research",
+            "event": "return",
+            "context_type": "str"
+          }
+        ]
+      },
+      {
+        "name": "one subtopic7 calls shared ledger complete report",
+        "status": "pass",
+        "actual": {
+          "calls": 7,
+          "full": true
+        }
+      },
+      {
+        "name": "kill no source/embedding and no text leaks",
+        "status": "pass",
+        "actual": {
+          "calls": 6,
+          "stderr_bytes": 890
+        }
+      },
+      {
+        "name": "kill interruption preserves unknown without retry/full promotion",
+        "status": "pass",
+        "actual": {
+          "calls": 6,
+          "draft": {
+            "schema_version": 1,
+            "task_id": "dddddddddddddddddddddddddddddddd",
+            "revision_id": 1,
+            "report_type": "detailed_report",
+            "max_subtopics": 1,
+            "source_hash": "78c31eeabb3c4149f42d5e30bd73a7ee296d234b4d736139b5f29c64ccfb6e89",
+            "complete_report": false,
+            "resumable": false,
+            "completed_stages": [
+              {
+                "stage_id": "planning",
+                "node_id": "root",
+                "parent_id": null
+              },
+              {
+                "stage_id": "subtopics",
+                "node_id": "root",
+                "parent_id": null
+              },
+              {
+                "stage_id": "introduction",
+                "node_id": "root",
+                "parent_id": null
+              },
+              {
+                "stage_id": "planning",
+                "node_id": "subtopic-1",
+                "parent_id": "root"
+              },
+              {
+                "stage_id": "section_headers",
+                "node_id": "subtopic-1",
+                "parent_id": "root"
+              }
+            ],
+            "drafts": [
+              {
+                "stage": "introduction",
+                "text": "# INTRO_TEST\nSaved evidence introduction."
+              }
+            ],
+            "stage": "section_headers",
+            "ledger_indices": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      },
+      {
+        "name": "kill draft never trusted as complete report",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "success actual thread and prebound logger zero diagnostic leakage",
+        "status": "pass",
+        "actual": {
+          "stdout_bytes": 6931,
+          "stderr_bytes": 890,
+          "thread_probe_executed": true
+        }
+      },
+      {
+        "name": "invalid actual thread and prebound logger zero diagnostic leakage",
+        "status": "pass",
+        "actual": {
+          "stdout_bytes": 2661,
+          "stderr_bytes": 752,
+          "thread_probe_executed": true
+        }
+      },
+      {
+        "name": "fixed safe failure marker retained once",
+        "status": "pass",
+        "actual": {
+          "marker_count": 1
+        }
+      },
+      {
+        "name": "kill actual thread and prebound logger zero diagnostic leakage",
+        "status": "pass",
+        "actual": {
+          "stdout_bytes": 0,
+          "stderr_bytes": 890,
+          "thread_probe_executed": true
+        }
+      },
+      {
+        "name": "cancellation restores stdout stderr logging threshold",
+        "status": "pass",
+        "actual": null
+      },
+      {
+        "name": "post-kill SQLite recovery remains unknown with display-only draft",
+        "status": "pass",
+        "actual": null
+      }
+    ],
+    "source_stable": true,
+    "hashes_before": {
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+      "research_service\\gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "research_service\\gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+      "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "2fa5d78efb7311257f75b8d6caa370f9656c6c159e1647bb78d52df06df02ac0",
+      "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2",
+      "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "hashes_after": {
+      "research_service\\app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+      "research_service\\arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service\\assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service\\bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service\\bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service\\clarification.py": "262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab",
+      "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "research_service\\domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service\\evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+      "research_service\\gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "research_service\\gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "research_service\\launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service\\local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service\\mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+      "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "research_service\\patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service\\service.py": "2fa5d78efb7311257f75b8d6caa370f9656c6c159e1647bb78d52df06df02ac0",
+      "research_service\\source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "research_service\\storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2",
+      "research_service\\tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service\\web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service\\youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service\\__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "report": "reports/testing-043.html",
+    "release_verdict": "not_ready",
+    "limits": [
+      "Actual original Detailed/Pydantic parser and executor-thread instrumentation; model HTTP mocked, source/embedding blocked",
+      "Injected thread stdout/stderr/old-stream logger.exception within actual Subtopics dispatch; checked both process outputs",
+      "Legitimate structured report/context output is not classified as diagnostic leakage; parser response/exception sentinels prohibited",
+      "037/039 original failures and037 interrupted fixture unchanged; no live source/model or primary DB"
+    ]
+  },
+  "details": [
+    {
+      "name": "success",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\privacy-043-c843056f\\success",
+      "result": {
+        "ok": true,
+        "report": "# INTRO_TEST\nSaved evidence introduction.\n\n## Table of Contents\n\n- CHAPTER_TEST\n\n\n\n\n\n## CHAPTER_TEST\nEvidence remains uncertain.\n\n## CONCLUSION_TEST\nUnknown limitations.\n\n\n## References\n\n- [https://example.com/fixture](https://example.com/fixture)\n",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "planning",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 6092,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "subtopics",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 9103,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 2,
+            "stage_id": "introduction",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 8726,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 3,
+            "stage_id": "planning",
+            "node_id": "subtopic-1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6146,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 4,
+            "stage_id": "section_headers",
+            "node_id": "subtopic-1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 6508,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 5,
+            "stage_id": "chapter",
+            "node_id": "subtopic-1",
+            "parent_id": "root",
+            "status": "success",
+            "input_bytes_reserved": 9509,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 6,
+            "stage_id": "conclusion",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 2180,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0",
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "public-fixture"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        },
+        "context": [],
+        "stage_draft": {
+          "schema_version": 1,
+          "task_id": "dddddddddddddddddddddddddddddddd",
+          "revision_id": 1,
+          "report_type": "detailed_report",
+          "max_subtopics": 1,
+          "source_hash": "78c31eeabb3c4149f42d5e30bd73a7ee296d234b4d736139b5f29c64ccfb6e89",
+          "complete_report": false,
+          "resumable": false,
+          "completed_stages": [
+            {
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "stage_id": "subtopics",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "stage_id": "introduction",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "stage_id": "planning",
+              "node_id": "subtopic-1",
+              "parent_id": "root"
+            },
+            {
+              "stage_id": "section_headers",
+              "node_id": "subtopic-1",
+              "parent_id": "root"
+            },
+            {
+              "stage_id": "chapter",
+              "node_id": "subtopic-1",
+              "parent_id": "root"
+            },
+            {
+              "stage_id": "conclusion",
+              "node_id": "root",
+              "parent_id": null
+            }
+          ],
+          "drafts": [
+            {
+              "stage": "introduction",
+              "text": "# INTRO_TEST\nSaved evidence introduction."
+            },
+            {
+              "stage": "chapter",
+              "text": "## CHAPTER_TEST\nEvidence remains uncertain."
+            },
+            {
+              "stage": "conclusion",
+              "text": "## CONCLUSION_TEST\nUnknown limitations."
+            }
+          ],
+          "stage": "conclusion",
+          "ledger_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "assessment_run": {
+          "status": "skipped_budget",
+          "result": {
+            "schema_version": 1,
+            "judgment_origin": "model_suggestion",
+            "fact_verified": false,
+            "validation_status": "not_run",
+            "coverage_complete": false,
+            "assessments": [
+              {
+                "document_id": "public-fixture",
+                "conditions": [
+                  {
+                    "condition_id": "c000",
+                    "condition": "must have evidence",
+                    "required_basis": "content",
+                    "status": "unknown",
+                    "reason": "Model call failed or was not run; all conditions retained as unknown.",
+                    "evidence_ids": [],
+                    "judgment_origin": "model_suggestion",
+                    "fact_verified": false,
+                    "validation": "not_accepted"
+                  }
+                ]
+              }
+            ]
+          },
+          "calls_used": 0,
+          "fact_verified": false,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "public-fixture"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "report_checkpoint": "saved"
+        },
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 fixture research Detailed\nRequirements: {\"query\": \"离线模拟/验收夹具 fixture research Detailed\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"must have evidence\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"detailed_report\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "离线模拟/验收夹具 fixture research Detailed\nRequirements: {\"query\": \"离线模拟/验收夹具 fixture research Detailed\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"must have evidence\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"detailed_report\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "fixture focused analysis",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "subtopic-1",
+              "parent_id": "root"
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "subtopic-1",
+              "parent_id": "root"
+            }
+          ],
+          "eligible_document_ids": [
+            "public-fixture"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 7,
+      "draft": {
+        "schema_version": 1,
+        "task_id": "dddddddddddddddddddddddddddddddd",
+        "revision_id": 1,
+        "report_type": "detailed_report",
+        "max_subtopics": 1,
+        "source_hash": "78c31eeabb3c4149f42d5e30bd73a7ee296d234b4d736139b5f29c64ccfb6e89",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "planning",
+            "node_id": "root",
+            "parent_id": null
+          },
+          {
+            "stage_id": "subtopics",
+            "node_id": "root",
+            "parent_id": null
+          },
+          {
+            "stage_id": "introduction",
+            "node_id": "root",
+            "parent_id": null
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "subtopic-1",
+            "parent_id": "root"
+          },
+          {
+            "stage_id": "section_headers",
+            "node_id": "subtopic-1",
+            "parent_id": "root"
+          },
+          {
+            "stage_id": "chapter",
+            "node_id": "subtopic-1",
+            "parent_id": "root"
+          },
+          {
+            "stage_id": "conclusion",
+            "node_id": "root",
+            "parent_id": null
+          }
+        ],
+        "drafts": [
+          {
+            "stage": "introduction",
+            "text": "# INTRO_TEST\nSaved evidence introduction."
+          },
+          {
+            "stage": "chapter",
+            "text": "## CHAPTER_TEST\nEvidence remains uncertain."
+          },
+          {
+            "stage": "conclusion",
+            "text": "## CONCLUSION_TEST\nUnknown limitations."
+          }
+        ],
+        "stage": "conclusion",
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "invalid",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\privacy-043-c843056f\\invalid",
+      "result": {
+        "ok": false,
+        "execution_status": "partial_draft_or_failed",
+        "error": "GPTR execution failed or budget stopped; no retry.",
+        "model_ledger": [
+          {
+            "index": 0,
+            "stage_id": "planning",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 6092,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          },
+          {
+            "index": 1,
+            "stage_id": "subtopics",
+            "node_id": "root",
+            "parent_id": null,
+            "status": "success",
+            "input_bytes_reserved": 9103,
+            "output_tokens_reserved": 512,
+            "usage": {
+              "prompt_tokens": 10,
+              "completion_tokens": 5
+            }
+          }
+        ],
+        "retrieval_coverage": {
+          "runs": [
+            {
+              "query": "离线模拟/验收夹具 fixture research Detailed\nRequirements: {\"query\": \"离线模拟/验收夹具 fixture research Detailed\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"must have evidence\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"detailed_report\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "fixture research",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            },
+            {
+              "query": "离线模拟/验收夹具 fixture research Detailed\nRequirements: {\"query\": \"离线模拟/验收夹具 fixture research Detailed\", \"purpose\": \"\", \"preferences\": [], \"region\": \"\", \"language\": \"\", \"date_from\": null, \"date_to\": null, \"hard_conditions\": [\"must have evidence\"], \"exclusions\": [], \"outline\": [], \"report_type\": \"detailed_report\", \"detailed_max_subtopics\": 1, \"deep_depth\": 2, \"deep_breadth\": 1, \"deep_concurrency\": 1, \"tone\": \"Objective\", \"query_domains\": [], \"max_results\": 2}",
+              "selected_ids": [
+                "public-fixture"
+              ],
+              "omitted_ids": [],
+              "strategy": "query_terms_then_platform_coverage",
+              "candidate_limit": 1,
+              "ranking_excerpt_chars": 64000,
+              "full_text_verified": false,
+              "stage_id": "planning",
+              "node_id": "root",
+              "parent_id": null
+            }
+          ],
+          "eligible_document_ids": [
+            "public-fixture"
+          ],
+          "excluded_document_ids": [],
+          "full_text_verified": false,
+          "global_candidate_limit": 1,
+          "per_source_collection_limit": 2
+        }
+      },
+      "calls": 2,
+      "draft": {
+        "schema_version": 1,
+        "task_id": "dddddddddddddddddddddddddddddddd",
+        "revision_id": 1,
+        "report_type": "detailed_report",
+        "max_subtopics": 1,
+        "source_hash": "78c31eeabb3c4149f42d5e30bd73a7ee296d234b4d736139b5f29c64ccfb6e89",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "planning",
+            "node_id": "root",
+            "parent_id": null
+          }
+        ],
+        "drafts": [],
+        "stage": "planning",
+        "ledger_indices": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "kill",
+      "directory": "H:\\codex\\skill插件安装\\research-codex\\tests\\privacy-043-c843056f\\kill",
+      "result": {
+        "ok": false,
+        "terminated": true
+      },
+      "calls": 6,
+      "draft": {
+        "schema_version": 1,
+        "task_id": "dddddddddddddddddddddddddddddddd",
+        "revision_id": 1,
+        "report_type": "detailed_report",
+        "max_subtopics": 1,
+        "source_hash": "78c31eeabb3c4149f42d5e30bd73a7ee296d234b4d736139b5f29c64ccfb6e89",
+        "complete_report": false,
+        "resumable": false,
+        "completed_stages": [
+          {
+            "stage_id": "planning",
+            "node_id": "root",
+            "parent_id": null
+          },
+          {
+            "stage_id": "subtopics",
+            "node_id": "root",
+            "parent_id": null
+          },
+          {
+            "stage_id": "introduction",
+            "node_id": "root",
+            "parent_id": null
+          },
+          {
+            "stage_id": "planning",
+            "node_id": "subtopic-1",
+            "parent_id": "root"
+          },
+          {
+            "stage_id": "section_headers",
+            "node_id": "subtopic-1",
+            "parent_id": "root"
+          }
+        ],
+        "drafts": [
+          {
+            "stage": "introduction",
+            "text": "# INTRO_TEST\nSaved evidence introduction."
+          }
+        ],
+        "stage": "section_headers",
+        "ledger_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}
