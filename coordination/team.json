@@ -9,11 +9,13 @@
   "current_scope": "Deep original recursion d2/b1/c1 with shared budget; clarification contract read-only audit; host read not accepted",
   "latest_real_scenario": "reports/leader-targeted-supplement-035.html",
   "latest_real_ui": "reports/leader-ui-036.html",
-  "latest_independent_test": "reports/testing-040.html",
+  "latest_independent_test": "reports/testing-041.html",
   "completion": "not_accepted; real model and full source/host/comparison gates remain",
   "constraint": "no added non-token spending",
   "patent_adapter_agent": "/root/patent_adapter",
   "youtube_adapter_agent": "/root/youtube_adapter",
   "latest_acceptance": "reports/acceptance-048.html",
-  "latest_root_audit": "reports/leader-host-review-041.html"
+  "latest_root_audit": "reports/leader-host-review-041.html",
+  "clarification": "isolated protocol 8/8 stable; API MCP UI and real host pending",
+  "deep": "author boundary testing; sibling cancellation race under repair; not frozen"
 }
