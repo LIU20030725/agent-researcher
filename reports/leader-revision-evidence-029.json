@@ -1,0 +1,18 @@
+{
+  "mode": "offline_actual_service_revision_and_materialize_simulated_refresh",
+  "revision_id": 2,
+  "prior_report_kept": true,
+  "old_quote_retained_anywhere_in_export": false,
+  "current_evidence_resolves_old_id": false,
+  "revision_fields": [
+    "revision_id",
+    "brief",
+    "report",
+    "assessments",
+    "model_run",
+    "assessment_run",
+    "retrieval_coverage"
+  ],
+  "old_evidence_id": "a8862af23b28e40e3ab65866",
+  "calls_reserved": 0
+}
