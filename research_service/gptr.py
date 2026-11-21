@@ -61,6 +61,9 @@ def read_draft_checkpoint(task):
                 result[key] = value
             return result
         value = json.loads(raw.decode('utf-8'), object_pairs_hook=unique)
+        if isinstance(value, dict) and value.get('report_type') == 'deep':
+            from .deep import validate_deep_draft
+            return validate_deep_draft(value, task, filter_payload(safe_source_payload(task)), read_ledger(task))
         if (not isinstance(value, dict) or type(value.get('schema_version')) is not int or value.get('schema_version') != 1
                 or value.get('task_id') != task['task_id'] or type(value.get('revision_id')) is not int or value.get('revision_id') != task['revision_id']
                 or value.get('report_type') != 'detailed_report' or task['brief'].get('report_type') != 'detailed_report'
@@ -218,7 +221,7 @@ def safe_source_payload(task):
     """Explicit model-facing fields; local file locations and provider raw omitted."""
     brief = {k: v for k, v in task['brief'].items() if k in (
         'query', 'hard_conditions', 'exclusions', 'purpose', 'preferences', 'region',
-        'language', 'date_from', 'date_to', 'outline', 'report_type', 'tone', 'query_domains', 'max_results', 'detailed_max_subtopics')}
+        'language', 'date_from', 'date_to', 'outline', 'report_type', 'tone', 'query_domains', 'max_results', 'detailed_max_subtopics', 'deep_depth', 'deep_breadth', 'deep_concurrency')}
     associations = build_associations(task['documents'])
     task = filter_payload(task)
     documents = []

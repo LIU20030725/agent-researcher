@@ -17,6 +17,7 @@ import httpx
 from .assessment import build_assessment_messages, validate_assessment_output, unknown_assessments, AssessmentInputError, MAX_PROMPT_BYTES
 from .gptr import MAX_CHECKPOINT_BYTES, report_authorization
 from .detailed import stage_context, DetailedStop, run_detailed
+from .deep import run_deep, CONFIG as DEEP_CONFIG
 from .source_selection import filter_payload
 from .domains import normalize_domains, matches_domains
 from .source_associations import POLICY as ASSOCIATION_POLICY
@@ -283,6 +284,11 @@ async def run(payload):
             return dict(ok=False, error='Detailed supports exactly one explicit subtopic.', model_ledger=[])
         if config['max_model_calls'] < 7:
             return dict(ok=False, error='budget_insufficient: Detailed one-subtopic requires at least7 calls; default budget unchanged.', model_ledger=[], execution_status='budget_insufficient')
+    if payload['brief'].get('report_type') == 'deep':
+        if any(type(payload['brief'].get('deep_'+k,v)) is not int or payload['brief'].get('deep_'+k,v)!=v for k,v in DEEP_CONFIG.items()):
+            return dict(ok=False,error='Deep requires depth2/breadth1/concurrency1.',model_ledger=[])
+        if config['max_model_calls'] < 10:
+            return dict(ok=False,error='budget_insufficient: Deep requires at least10 calls; default budget unchanged.',model_ledger=[],execution_status='budget_insufficient')
     # This process receives no ambient service/model keys except the explicit key.
     os.environ.update(RETRIEVER='codex_saved', CONTEXT_FILTER='keyword', IMAGE_GENERATION_ENABLED='false',
                       MCP_STRATEGY='disabled', MCP_AUTO_TOOL_SELECTION='false',
@@ -331,7 +337,7 @@ async def run(payload):
     brief = payload['brief']
     report_type = brief.get('report_type', 'research_report')
     tone_name = brief.get('tone', 'Objective')
-    if report_type not in ('research_report', 'resource_report', 'detailed_report') or tone_name not in Tone.__members__:
+    if report_type not in ('research_report', 'resource_report', 'detailed_report', 'deep') or tone_name not in Tone.__members__:
         raise ValueError('Unsupported bounded report type or tone.')
     tone = Tone[tone_name]
     query = brief['query'] + '\nMandatory conditions: ' + json.dumps(brief['hard_conditions'], ensure_ascii=False) + '\nExclusions: ' + json.dumps(brief['exclusions'], ensure_ascii=False)
@@ -345,7 +351,10 @@ async def run(payload):
     try:
         group_context = 'SOURCE_ASSOCIATIONS_METADATA_NOT_CLAIM_EVIDENCE: ' + json.dumps(
             {'source_associations': payload.get('source_associations', {'groups': [], 'independence': 'unverified'}), 'source_selection': payload['source_selection']}, ensure_ascii=False)
-        if report_type == 'detailed_report':
+        if report_type == 'deep':
+            report, draft = await run_deep(payload, dispatcher, GPTResearcher, SavedEvidenceRetriever, safety_role, tone, Events(), group_context)
+            context = []
+        elif report_type == 'detailed_report':
             report, draft = await run_detailed(payload, dispatcher, GPTResearcher, SavedEvidenceRetriever, safety_role, tone, Events(), group_context)
             context = []
         else:

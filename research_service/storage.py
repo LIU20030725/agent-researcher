@@ -115,7 +115,7 @@ class Store:
                         draft = read_draft_checkpoint(task)
                         if draft:
                             task['stage_draft'] = draft
-                            task['gaps'].append('Display-only Detailed stage draft recovered; no automatic node resume or complete-report promotion.')
+                            task['gaps'].append('Display-only research stage draft recovered; no automatic node resume or complete-report promotion.')
                         checkpoint = read_report_checkpoint(task)
                         if checkpoint:
                             task['report'] = checkpoint['report']

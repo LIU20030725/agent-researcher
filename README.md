@@ -70,7 +70,7 @@ HTTP 路由：`POST /api/research`、`GET /api/research`、`GET /api/research/{i
 
 `query_domains` 是最多10个裸域名，只约束网页来源，不是 `source_urls`。公开搜索发送 site 条件，Tavily发送 include_domains；搜索结果、指定网页读取和模型网页证据均做精确或点边界子域名检查，不能用 evil-example.com 匹配 example.com。既有 DNS 公网固定、TLS 和重定向限制仍有效；无匹配不会额外补搜。
 
-原来源菜单是在线/local/hybrid 的选择预设，最终实际 `sources` 勾选值为准。本地仍需明确文件与根目录，不进入上游目录扫描或 embedding。原生外部 MCP、Azure 和 Deep 仍未接通受控完整流程；Detailed 仅接入下述受控单子主题，完整 Detailed/Deep 是待完成范围，不是永久删除需求，也不因恢复基础控件而宣称完整回归。
+原来源菜单是在线/local/hybrid 的选择预设，最终实际 `sources` 勾选值为准。本地仍需明确文件与根目录，不进入上游目录扫描或 embedding。原生外部 MCP、Azure 仍未接通受控完整流程；Deep 仅接入下述固定递归模式；Detailed 仅接入下述受控单子主题，完整 Detailed/Deep 是待完成范围，不是永久删除需求，也不因恢复基础控件而宣称完整回归。
 
 ## 用户本机模型配置（尚未真实验证）
 
@@ -202,6 +202,13 @@ F09 仅按保守规范化原链接、至少512非空白字符的已读正文/摘
 
 ## 受控 Detailed（单子主题）
 
-`report_type=detailed_report`、`detailed_max_subtopics=1` 复用原版 DetailedReport 和 Subtopics 解析器，根/子研究者仅使用本修订已有候选资料，共用模型账本。正常有效输出实测7次调用；配置预算低于7时零模型调用明确失败，不自动提高默认预算或改用 Summary。条件评估只用剩余额度。Deep 继续禁用，单章节不等于原默认完整验收。
+`report_type=detailed_report`、`detailed_max_subtopics=1` 复用原版 DetailedReport 和 Subtopics 解析器，根/子研究者仅使用本修订已有候选资料，共用模型账本。正常有效输出实测7次调用；配置预算低于7时零模型调用明确失败，不自动提高默认预算或改用 Summary。条件评估只用剩余额度。Deep 仅支持下述固定递归模式，单章节不等于原默认完整验收。
 
 阶段草稿单独保存为 `.draft.json`，不是完整报告、不能用于仅补评估，也不支持从中间节点续跑。中断后可只读查看草稿；重新运行需要新修订及明确预算。最终完整报告才进入原 `.report.json` 信任链。章节相似度使用本地关键词排名，禁止 embedding/新来源调用。代码/作者离线证据 coding018，独立验收待完成。
+
+
+## 受控 Deep（固定递归范围）
+
+`report_type=deep` 固定 `deep_depth=2`、`deep_breadth=1`、`deep_concurrency=1`；保留原算法第二层2个查询，根+3子研究者共用10次模型调用预算。预算小于10时零派发拒绝，不自动提高预算。原 Deep 递归、解析器和最终模板真实执行，仅在已采集、已过滤来源池内研究，不新增外网搜索；自动澄清回答不是用户确认。
+
+learning 只有关联到当前可用来源的引用才参与后续上下文，仍为未核实的模型建议。独立 schema2 草稿绑定任务/修订/源快照/成功账本，可只读查看，不是完整报告或可自动续跑节点。节点失败立即停止派发并取消、等待兄弟；最后报告失败保留草稿与未知调用。作者14条实际算法离线边界验证见 coding020，独立测试待完成；不代表原默认更宽递归或真实报告质量已验收。

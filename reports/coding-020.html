@@ -1,0 +1,353 @@
+<!doctype html><meta charset="utf-8"><h1>Actual bounded Deep recursion integration</h1><pre>Reuses actual pinned GPTResearcher.conduct_research -&gt; _handle_deep_research -&gt; original DeepResearchSkill.run/deep_research -&gt; original three response parsers -&gt; original Deep final template. Thin wrappers set exact config depth2/breadth1/concurrency1; retain original second-layer max(2,breadth//2)=2. Root+3 child instances, fixed two scopes and three unique query nodes. Real profiler observes original methods/parsers/template and exactly4 original researcher initializers. Shared dispatcher10 stages: plan, root queries, q1 planning/learnings, second-scope queries, q1/q1 planning/learnings, q1/q2 planning/learnings, final report. Budget9 returns0 calls; valid10 finishes and optional condition assessment skips budget. No default budget increase or Summary fallback.
+Root/children force saved-only retriever, keyword filtering, no MCP/images/source URLs/document URLs, fixed role/Tone/domains, callable cost no-op; provider transport reuses Detailed shared single-dispatch installer. Deep original JSON repair/line fallback parsers retained (not falsely described strict JSON). Return validation rejects empty plan/query/learning, short second layer, duplicate query, coerced invalid learning shapes, uncited/forged-only learning and missing first-layer followup. Citation must match eligible original URL or documentID; invalid members dropped and counted unverified when some valid learning remains. It never adds URLs/documents. Learnings remain unverified model suggestions. Automatic clarifications are explicitly not user confirmations.
+Whole Deep algorithm is within existing diagnostic-discard context because upstream prints queries and exception tracebacks. No model/source markers in stderr. Single dispatcher stage/node/parent and candidate records persist before spend. Failure flag set and waiting siblings cancelled BEFORE semaphore release, then outer boundary cancels/awaits every remaining worker-created task. Test caught initial race (spend blocked but sibling exited instead of cancellation); repaired and full suite rerun passed. Source/embedding deny probes zero.
+Independent Deep draft schema2 (Detailed schema1 unchanged): exact config/task/revision/source hash, fixed9-stage prefix/node-parent order, ledger indices bound to matching successful durable stage records, registered queries and validated citation-linked learnings, complete_report=false/resumable=false.2MB atomic fsync write, duplicate-key/strict-int/bool/type/count/tree/citation/source/mode mismatch rejection. Final report only after all9 research stages and original10th write success. Actual final timeout/kill retains9-step draft + unknown10th dispatch, no complete checkpoint. Actual SQLite restart recovers display-only draft, never report/assessment trust; new revision archives draft. No node resume.
+Author test work/coding_deep_checks.py:14 actual upstream fake-transport cases: success10,budget9 zero,bytes zero,emptyplan1,emptyqueries2,shortsecond5,duplicate5,questionsonly4,badcitation4,invalidshape4,ordinarybranch5,transportbranch6,finaltimeout10,hardkill10. All non-killed returns have zero pending tasks. Waiting q2 cancelled on failures, no q2 dispatch. Corrupt draft matrix and successful-journal binding passed; work/coding_deep_recovery.py uses actual killed-worker output. Initial mutation fixture incorrectly treated legal empty queries at plan-only checkpoint as corrupt; fixed fixture, not app. Detailed privacy actual success/invalid, Summary/Resource workers,20 imported assessment/MCP cases, old Detailed recovery and isolated Edge history/Deep draft UI passed. No independent report writer run and earlier failures untouched.
+Application safely deployed after no active SQLite tasks and verified PID; served JS/OpenAPI and cache stdio checks match snapshot. Upstream clean/unchanged. Clarification.py is separately delegated and excluded from this batch; no integration attempted. Limits: not original default depth2/breadth4, no real external incremental searches or model-quality acceptance, no automatic user clarification answers, no semantic relevance proof. Broad U02/full release remains incomplete; independent Deep test and live UI required.</pre><pre>{
+  &quot;scope&quot;: &quot;actual bounded Deep d2/b1/concurrency1; second-layer breadth2 retained&quot;,
+  &quot;checks&quot;: {
+    &quot;base&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\deep-check-449e1313&quot;,
+    &quot;cases&quot;: [
+      {
+        &quot;case&quot;: &quot;bad_citation&quot;,
+        &quot;calls&quot;: 4,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;budget9&quot;,
+        &quot;calls&quot;: 0,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: false,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [],
+          &quot;finished&quot;: [],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;bytes&quot;,
+        &quot;calls&quot;: 0,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: false,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [],
+          &quot;finished&quot;: [],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;duplicate&quot;,
+        &quot;calls&quot;: 5,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;empty_plan&quot;,
+        &quot;calls&quot;: 1,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: false,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [],
+          &quot;finished&quot;: [],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;empty_queries&quot;,
+        &quot;calls&quot;: 2,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [],
+          &quot;finished&quot;: [],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;final_timeout&quot;,
+        &quot;calls&quot;: 10,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;hang&quot;,
+        &quot;calls&quot;: 10,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: null,
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;invalid_shape&quot;,
+        &quot;calls&quot;: 4,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;ordinary&quot;,
+        &quot;calls&quot;: 5,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;cancelled&quot;: [
+            &quot;fixture second 1&quot;
+          ],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;questions_only&quot;,
+        &quot;calls&quot;: 4,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;short_second&quot;,
+        &quot;calls&quot;: 5,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;success&quot;,
+        &quot;calls&quot;: 10,
+        &quot;ok&quot;: true,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: true,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;cancelled&quot;: [],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      },
+      {
+        &quot;case&quot;: &quot;transport&quot;,
+        &quot;calls&quot;: 6,
+        &quot;ok&quot;: false,
+        &quot;draft&quot;: true,
+        &quot;full_report&quot;: false,
+        &quot;tasks&quot;: {
+          &quot;created&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;finished&quot;: [
+            &quot;fixture first&quot;,
+            &quot;fixture second 0&quot;,
+            &quot;fixture second 1&quot;
+          ],
+          &quot;cancelled&quot;: [
+            &quot;fixture second 1&quot;
+          ],
+          &quot;pending_at_return&quot;: 0
+        },
+        &quot;forbidden_attempts&quot;: 0,
+        &quot;privacy_markers&quot;: 0
+      }
+    ]
+  },
+  &quot;recovery&quot;: {
+    &quot;actual_killed_worker_draft_recovered&quot;: true,
+    &quot;unknown_final_dispatch_retained&quot;: true,
+    &quot;no_report_promotion&quot;: true,
+    &quot;success_journal_binding_checked&quot;: true,
+    &quot;new_revision_archives_draft&quot;: true
+  },
+  &quot;regression&quot;: {
+    &quot;assessment_mcp&quot;: 20,
+    &quot;detailed_privacy&quot;: &quot;actual success7/invalid2 plus parser thread/diagnostic checks passed&quot;,
+    &quot;detailed_draft_recovery&quot;: &quot;passed&quot;,
+    &quot;summary_resource&quot;: &quot;two original template workers each2 calls passed&quot;,
+    &quot;historical_and_deep_ui&quot;: &quot;isolated Edge fixture passed; Deep draft text and accurate limit note&quot;
+  },
+  &quot;snapshot&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff&quot;,
+      &quot;ui_build_hash&quot;: &quot;16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 0,
+    &quot;global_cache_matches_package&quot;: true,
+    &quot;cached_stdio_tools&quot;: [
+      &quot;create_research&quot;,
+      &quot;get_research&quot;,
+      &quot;get_results&quot;,
+      &quot;cancel_research&quot;,
+      &quot;revise_research&quot;,
+      &quot;resume_research&quot;,
+      &quot;list_research&quot;,
+      &quot;export_results&quot;,
+      &quot;get_source_status&quot;
+    ],
+    &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+    &quot;disk_matches_running_build&quot;: true,
+    &quot;css_sha256&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+    &quot;served_js_hash_matches&quot;: true,
+    &quot;served_schema_deep&quot;: &quot;fixed depth2/breadth1/concurrency1; literal config validated&quot;
+  },
+  &quot;source_hashes&quot;: {
+    &quot;research_service/app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service/arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service/assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service/bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service/bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service/deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+    &quot;research_service/detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+    &quot;research_service/domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service/evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service/gptr.py&quot;: &quot;166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed&quot;,
+    &quot;research_service/gptr_worker.py&quot;: &quot;2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203&quot;,
+    &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service/local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service/models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+    &quot;research_service/patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service/service.py&quot;: &quot;2fa5d78efb7311257f75b8d6caa370f9656c6c159e1647bb78d52df06df02ac0&quot;,
+    &quot;research_service/source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service/source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service/storage.py&quot;: &quot;ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2&quot;,
+    &quot;research_service/tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service/web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service/youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service/__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;research_service/static/research.css&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0&quot;
+  },
+  &quot;excluded_from_this_batch&quot;: [
+    &quot;research_service/clarification.py (separate delegated module, not edited/imported/tested here)&quot;
+  ],
+  &quot;real_source_model_calls&quot;: 0,
+  &quot;independent&quot;: &quot;pending&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre>

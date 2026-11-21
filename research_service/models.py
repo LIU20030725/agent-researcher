@@ -17,8 +17,11 @@ class ResearchBrief(BaseModel):
     outline: list[str] = Field(default_factory=list, max_length=30)
     source_queries: dict[str, str] = Field(default_factory=dict, max_length=7)
     generate_report: bool = False
-    report_type: Literal['research_report', 'resource_report', 'detailed_report'] = 'research_report'
+    report_type: Literal['research_report', 'resource_report', 'detailed_report', 'deep'] = 'research_report'
     detailed_max_subtopics: Literal[1] = 1
+    deep_depth: Literal[2] = 2
+    deep_breadth: Literal[1] = 1
+    deep_concurrency: Literal[1] = 1
     tone: Literal['Objective', 'Formal', 'Analytical', 'Persuasive', 'Informative', 'Explanatory', 'Descriptive', 'Critical', 'Comparative', 'Speculative', 'Reflective', 'Narrative', 'Humorous', 'Optimistic', 'Pessimistic'] = 'Objective'
     query_domains: list[str] = Field(default_factory=list, max_length=10)
     bilibili_backend: Literal['raw', 'cli'] = 'raw'
@@ -28,6 +31,14 @@ class ResearchBrief(BaseModel):
     sources: list[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local']] = Field(default_factory=lambda: ['bilibili'], min_length=1, max_length=7)
     max_source_calls: int = Field(default=3, ge=0, le=10)
     max_results: int = Field(default=2, ge=1, le=5)
+
+    @field_validator('deep_depth', 'deep_breadth', 'deep_concurrency', mode='before')
+    @classmethod
+    def strict_deep_config(cls, value, info):
+        expected = 2 if info.field_name == 'deep_depth' else 1
+        if type(value) is not int or value != expected:
+            raise ValueError('Only Deep depth2/breadth1/concurrency1 is supported.')
+        return value
 
     @field_validator('detailed_max_subtopics', mode='before')
     @classmethod

@@ -62,8 +62,7 @@ class DraftCheckpoint:
             os.replace(tmp, path)
 
 
-async def run_detailed(payload, dispatcher, original, retriever, role, tone, events, group_context):
-    from gpt_researcher.context.lexical import rank_written_sections
+def install_single_dispatch(dispatcher):
     import gpt_researcher.utils.llm as llm
     # Keep every upstream prompt and parser, replace only the retrying transport.
     prior_completion = llm.create_chat_completion
@@ -79,6 +78,12 @@ async def run_detailed(payload, dispatcher, original, retriever, role, tone, eve
             for attr, value in list(vars(module).items()):
                 if value is prior_completion:
                     setattr(module, attr, no_retry)
+
+
+async def run_detailed(payload, dispatcher, original, retriever, role, tone, events, group_context):
+    from gpt_researcher.context.lexical import rank_written_sections
+    import gpt_researcher.utils.llm as llm
+    install_single_dispatch(dispatcher)
     checkpoint = DraftCheckpoint(payload, dispatcher)
     instances = []
 

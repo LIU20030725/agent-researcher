@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T02:04:03.012343+08:00",
-  "phase": "Detailed parser diagnostic P1 fixed and frozen for independent retest",
+  "updated_at": "2026-11-22T02:24:25.028484+08:00",
+  "phase": "Deep fixed d2/b1/concurrency1 deployed/frozen for independent testing",
   "latest_commit": "96232c7",
-  "latest_report": "reports/coding-019.html",
+  "latest_report": "reports/coding-020.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f",
-      "ui_build_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
+      "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
+      "ui_build_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -32,12 +32,14 @@
     ],
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
-    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c"
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "served_js_hash_matches": true,
+    "served_schema_deep": "fixed depth2/breadth1/concurrency1; literal config validated"
   },
   "current": {
-    "implementation": "Integrated prior fixes plus actual bounded Detailed one-subtopic flow, shared dispatcher/stage drafts; no delegated app files",
+    "implementation": "Prior integrations plus original bounded Deep recursion and independent schema2 drafts; clarification module excluded/not integrated",
     "application_frozen": true,
-    "ui": "Detailed fixed1 enabled with7-call minimum notice; Deep disabled; draft text-only view. Own isolated browser pass, current independent/CUA pending",
+    "ui": "Original Deep option enabled with exact2/1/1 + second-layer2 +10-call limit and saved-pool wording; Deep draft read-only view. Author Edge fixture pass; current independent/CUA pending",
     "mcp_tools": [
       "create_research",
       "get_research",
@@ -92,11 +94,12 @@
       "Tavily/YouTube/patent authorized free-account live checks and X valid authorization",
       "current-chat MCP dynamic discovery and host end-to-end verification",
       "source-specific fulltext/subtitle depth and complete comparative benchmark",
-      "Detailed single-subtopic independent/acceptance; full Detailed scope and Deep recursion; semantic relevance filtering"
+      "Current bounded Deep independent/acceptance; full original default Detailed/Deep; semantic relevance filtering; clarification integration"
     ],
     "next": [
-      "Root relay coding019 frozen snapshot to independent testing for parser privacy P1 retest",
-      "Keep remaining Detailed scope and Deep separate; no changes until feedback"
+      "Root relay coding020 to independent Deep tests against frozen hashes",
+      "Do not edit/integrate clarification.py until Deep independent pass",
+      "Full original default Detailed/Deep and real quality/free-account/host gates remain"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -233,7 +236,7 @@
       "real_model_calls": 0
     },
     "detailed": {
-      "status": "Prior independent039 confirmed parser and call boundaries but found stderr privacy P1; coding019 repair author-tested, independent retest pending",
+      "status": "Prior independent04016/16 closed parser privacy P1 at its snapshot; current Detailed success7/invalid2 regression passed",
       "report": "reports/coding-018.html",
       "source_hashes": {
         "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
@@ -265,7 +268,7 @@
       "minimum_calls": 7,
       "max_subtopics": 1,
       "node_resume": false,
-      "deep_enabled": false,
+      "deep_enabled": true,
       "testing_handoff": {
         "report": "reports/coding-019.html",
         "evidence": "reports/coding-019-evidence.json",
@@ -278,6 +281,48 @@
         "evidence": "reports/coding-019-evidence.json",
         "status": "fixed; author success7/invalid2, no sensitive diagnostics; independent pending"
       }
+    },
+    "deep": {
+      "status": "author14 cases + recovery/regressions pass; independent pending",
+      "report": "reports/coding-020.html",
+      "evidence": "reports/coding-020-evidence.json",
+      "config": {
+        "depth": 2,
+        "breadth": 1,
+        "concurrency": 1,
+        "second_layer_breadth": 2
+      },
+      "minimum_calls": 10,
+      "source_hashes": {
+        "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+        "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+        "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+        "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+        "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+        "research_service/deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+        "research_service/detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+        "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+        "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+        "research_service/gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+        "research_service/gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+        "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+        "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+        "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+        "research_service/models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+        "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+        "research_service/service.py": "2fa5d78efb7311257f75b8d6caa370f9656c6c159e1647bb78d52df06df02ac0",
+        "research_service/source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+        "research_service/source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+        "research_service/storage.py": "ddefbcd79f68dc7b9acdcf72b48c3cf3d5269ce33fea0c89a4158c5310472dd2",
+        "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+        "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+        "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+        "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+        "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+        "research_service/static/research.js": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0"
+      },
+      "node_resume": false,
+      "real_source_model_calls": 0
     }
   },
   "history_snapshots": [

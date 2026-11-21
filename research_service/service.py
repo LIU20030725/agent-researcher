@@ -312,7 +312,7 @@ class ResearchService:
                 if draft:
                     task['stage_draft'] = draft
                     if task['model_run'].get('status') != 'success':
-                        task['gaps'].append('Detailed stage draft retained, not a complete report. No node resume; explicitly rerun with a new revision and budget.')
+                        task['gaps'].append('Research stage draft retained, not a complete report. No node resume; explicitly rerun with a new revision and budget.')
                 journal = read_ledger(task)
                 if journal:
                     task['model_run']['ledger'] = journal
