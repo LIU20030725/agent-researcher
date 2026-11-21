@@ -1,0 +1,21 @@
+{
+  "status": "delivered",
+  "ownership_released": true,
+  "report": "reports/architecture-clarification-implementation-002.html",
+  "application_files": [
+    "research_service/clarification.py"
+  ],
+  "selfcheck": "reports/architecture-clarification-selfcheck-001.py",
+  "author_checks_passed": 16,
+  "live_model_calls": 0,
+  "live_source_calls": 0,
+  "integration_complete": false,
+  "host_questioning_verified": false,
+  "remaining": [
+    "atomic fixed-id task materialization",
+    "MCP/API/UI integration",
+    "independent tests",
+    "real host dialogue acceptance"
+  ],
+  "root_regression_fix": "Answer.resolution defaults needs_followup; nonempty answer does not imply resolved"
+}
