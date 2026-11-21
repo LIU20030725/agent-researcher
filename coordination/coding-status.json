@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T03:01:00.223562+08:00",
+  "updated_at": "2026-11-22T03:12:48.285484+08:00",
   "phase": "Clarification integration frozen for independent tests and root UI acceptance",
   "latest_commit": "43095f17ce84ec35c549e91685fbe3cf26c490b4",
   "latest_report": "reports/coding-022.html",
@@ -367,7 +367,22 @@
         "Existing global plugin skill cache refreshed, no global approval settings changed; not a clean-machine installation claim.",
         "Git index LF bytes and Windows CRLF worktree bytes have separate hashes; frozen reviewer should use git_index_sha256.",
         "Independent testing and root original-UI review required before broader acceptance."
-      ]
+      ],
+      "queued_arxiv_validation": {
+        "priority": "P2",
+        "status": "recorded; waiting root release after 43095f1 independent acceptance; application remains frozen",
+        "reported_by": "root052 actual Codex host",
+        "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+        "draft_id": "10ea55eb1b6e49ff80b8f22f0410cbfb",
+        "draft_version": 2,
+        "evidence": "reports/leader-codex-clarification-052.json",
+        "finding": "16-term arxiv query accepted as ready and consumed; source then honestly failed its <=12 concise term validation",
+        "planned_fix": "Reuse pure arxiv.build_query validation before draft readiness/start; preserve full original request and conditions, reject rather than truncate; invalid saved drafts remain readable and repairable; document host keyword constraint in MCP/skill; add model-independent contract tests",
+        "order": "after independent clarification acceptance and explicit root release, before X integration",
+        "real_model_calls": 0,
+        "real_source_calls": 0,
+        "host_tokens": "recorded by root, not zero-cost claim"
+      }
     }
   },
   "history_snapshots": [
