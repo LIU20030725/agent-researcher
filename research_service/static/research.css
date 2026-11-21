@@ -21,3 +21,7 @@
 
 /* Explicit readable code and empty-report text on the upstream dark surface. */
 #reportContainer .rx-report-text pre { color:#e8eef5; background:#182331; padding:12px; border-radius:6px; }
+
+.rx-compact-summary { margin:12px 0; line-height:1.65; overflow-wrap:anywhere; }
+#rx-enhanced-settings { margin-top:16px; }
+#rx-toggle-settings { min-height:40px; }

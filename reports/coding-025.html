@@ -1,0 +1,220 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Coding025 原UI简洁/展开</title><style>body{font:16px/1.7 system-ui;max-width:1100px;margin:32px auto;padding:0 20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f6;padding:16px}img{max-width:390px;width:100%;vertical-align:top;margin:8px}</style><h1>原UI简洁 / 展开：独立冻结交接</h1><p>首次进入默认简洁。新增增强设置容器通过hidden收起；同一组原有控件保留在DOM，不克隆、不清空、不按可见性取payload。来源、调用预算、结果上限、报告模式、模型开关状态、硬条件与排除项摘要始终显示；模型开关始终可用且默认关闭。明确说明仅改变显示，预算、来源、费用与只读保护仍生效。原HTML和后端未修改，未重启服务。</p><p>展开后仅显示已选来源的专用查询与说明、相关B站/网页后端、本地路径/指定网页URL/域名范围；Detailed与Deep只显示所选模式说明和固定限制。隐藏字段保留值，原取值策略不变（未选来源的文件/URL不进入执行payload）。未建立任务时不显示任务修订/恢复工具，已有任务的基本工具、导出和只读版本选择仍在原区域。</p><p>打开草稿自动展开；待回答/错误/隔离原因可见，用户手动收起后仍显示阻塞摘要，不能绕过草稿或历史只读保护。草稿操作错误自动展开，错误提示位于收起区外。原生数字范围验证发现隐藏预算无效时展开并聚焦，不提交任务。</p><h2>实际检查</h2><ul><li>9项简洁模式场景通过：默认摘要、字段值与disabled状态不变、切换零请求、Tab跳过隐藏区/Enter展开、来源相关性、报告模式不增预算或开启模型、折叠清晰请求按原payload直启、阻塞草稿不可绕过、错误自动展开、小屏无横向溢出。</li><li>原澄清API/浏览器7组、历史UI8项、报告渲染安全12项回归通过。历史UI作者夹具只增加展开操作以适应新的默认显示。</li><li>采用实际原版HTML、本地FastAPI/SQLite和Edge；执行worker替换spy。一次显式提交用于比对payload，不调用真实来源或模型；所有显示切换零请求。</li><li>运行后端hash不变，服务返回JS/CSS与磁盘字节一致。Git LF与Windows工作区哈希分列，冻结副本按git_index_sha256核验。</li></ul><h2>390px移动视口证据</h2><p>以下为合成阻塞草稿与缺少条件修改说明的错误场景；截图仅显示视口部分，原版浮动Status/History按钮保留。</p><img src="coding-025-compact-mobile.png" alt="简洁模式：摘要、模型开关与展开入口"><img src="coding-025-expanded-mobile.png" alt="展开模式：错误提示及原字段"><p>复现：node scripts/check_compact_ui.cjs。使用本机Edge与现有Playwright路径；脚本启动隔离临时库，退出时停止该服务。X未集成；待独立测试和root原UI验收。</p><pre>{
+  &quot;role&quot;: &quot;coding&quot;,
+  &quot;iteration&quot;: 25,
+  &quot;updated_at&quot;: &quot;2026-11-22T03:44:19.161717+08:00&quot;,
+  &quot;scope&quot;: &quot;Original UI default compact/expanded presentation only; source/report relevance visibility, mounted control values and execution guards preserved&quot;,
+  &quot;runtime&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496&quot;,
+      &quot;ui_build_hash&quot;: &quot;f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;backend_restarted&quot;: false,
+    &quot;served_assets_match&quot;: true,
+    &quot;css_sha256&quot;: &quot;cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45&quot;
+  },
+  &quot;compact_ui&quot;: {
+    &quot;checks&quot;: [
+      &quot;default compact / source budget mode condition summary and model switch visible / no task tools&quot;,
+      &quot;toggle keeps every control value/disabled state, zero requests; keyboard skips hidden fields and Enter expands&quot;,
+      &quot;source relevance hides only display; backend/query/local path/URL values retained across selection changes&quot;,
+      &quot;Detailed/Deep relevant limits only; mode switching never raises budget or enables model&quot;,
+      &quot;invalid hidden budget expands and receives focus; native validation prevents submission&quot;,
+      &quot;clear request submits once from compact mode; exact retained conditions/source/query/budget/model payload, inactive source files excluded by existing policy&quot;,
+      &quot;unresolved current draft auto-expands; compact summary retains blockers and submit cannot bypass draft guard&quot;,
+      &quot;draft validation error automatically reveals inputs and stays visible; no write on missing user evidence&quot;,
+      &quot;390px mobile summary/model control visible and enhanced panel has no horizontal overflow&quot;
+    ],
+    &quot;posts&quot;: [
+      {
+        &quot;path&quot;: &quot;/api/research&quot;,
+        &quot;payload&quot;: {
+          &quot;report_type&quot;: &quot;research_report&quot;,
+          &quot;detailed_max_subtopics&quot;: 1,
+          &quot;deep_depth&quot;: 2,
+          &quot;deep_breadth&quot;: 1,
+          &quot;deep_concurrency&quot;: 1,
+          &quot;tone&quot;: &quot;Objective&quot;,
+          &quot;query_domains&quot;: [],
+          &quot;purpose&quot;: &quot;&quot;,
+          &quot;region&quot;: &quot;&quot;,
+          &quot;language&quot;: &quot;&quot;,
+          &quot;date_from&quot;: null,
+          &quot;date_to&quot;: null,
+          &quot;bilibili_backend&quot;: &quot;raw&quot;,
+          &quot;web_backend&quot;: &quot;tavily&quot;,
+          &quot;preferences&quot;: [],
+          &quot;source_urls&quot;: [],
+          &quot;query&quot;: &quot;Clear direct request fixture&quot;,
+          &quot;hard_conditions&quot;: [
+            &quot;offline inference&quot;
+          ],
+          &quot;exclusions&quot;: [
+            &quot;paid services&quot;
+          ],
+          &quot;outline&quot;: [],
+          &quot;local_files&quot;: [],
+          &quot;sources&quot;: [
+            &quot;arxiv&quot;
+          ],
+          &quot;source_queries&quot;: {
+            &quot;arxiv&quot;: &quot;offline graph retrieval&quot;
+          },
+          &quot;max_source_calls&quot;: 0,
+          &quot;max_results&quot;: 2,
+          &quot;generate_report&quot;: true
+        }
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;external&quot;: [],
+    &quot;requests&quot;: [
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/styles.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/static/gptr-logo.png&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/js/showdown.min.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/js/purify.min.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/scripts.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/extension/research.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/static/gptr-logo.png&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/extension/research.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/api/sources&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/api/research&quot;,
+        &quot;method&quot;: &quot;POST&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/api/research/76f5360b3ce74827ae624b158572184b&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/?draft_id=8d508df82d4b414dbf9925abff80fe83&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/styles.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/static/gptr-logo.png&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/js/showdown.min.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/js/purify.min.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/scripts.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/extension/research.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/static/gptr-logo.png&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/site/vendor/webfonts/fa-solid-900.woff2&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/extension/research.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/api/sources&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;url&quot;: &quot;http://127.0.0.1:13882/api/clarifications/8d508df82d4b414dbf9925abff80fe83&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      }
+    ],
+    &quot;scope&quot;: &quot;actual original HTML and FastAPI/SQLite fixture; only research worker replaced by spy; zero real source/model calls&quot;
+  },
+  &quot;clarification_ui_groups&quot;: 7,
+  &quot;history_ui_checks&quot;: 8,
+  &quot;content_boundary_checks&quot;: 12,
+  &quot;real_source_calls&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;upstream_html_changed&quot;: false,
+  &quot;backend_changed&quot;: false,
+  &quot;backend_restarted&quot;: false,
+  &quot;source_hashes&quot;: {
+    &quot;research_service/static/research.js&quot;: {
+      &quot;worktree_sha256&quot;: &quot;f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241&quot;,
+      &quot;git_index_sha256&quot;: &quot;80d9fc43bd163848b4f6a35ca67a80a882ad6b6233a9e8e97af9d26617d51431&quot;
+    },
+    &quot;research_service/static/research.css&quot;: {
+      &quot;worktree_sha256&quot;: &quot;cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45&quot;,
+      &quot;git_index_sha256&quot;: &quot;fad7c78634a22a81b73be3fe7f3cd9d5642ff4e33d3194bfbb016443456b80c1&quot;
+    }
+  },
+  &quot;limits&quot;: [
+    &quot;Author actual browser/ASGI fixture uses original HTML and local assets, with research execution replaced by spy; not real model/source execution.&quot;,
+    &quot;Mobile screenshots show viewport portions, not a full-page layout audit; original floating Status/History controls retained.&quot;,
+    &quot;All draft views are opened expanded; unresolved/invalid/quarantined drafts and validation failures remain visible. User may collapse but blockers and guards persist.&quot;,
+    &quot;Source URLs/local files remain mounted and retain input values; existing payload policy still excludes inactive-source URL/file lists.&quot;,
+    &quot;Hidden input native numeric errors reveal the panel before focus; display toggle never disables/unmounts controls or restores the upstream WebSocket submit.&quot;,
+    &quot;Independent root UI acceptance pending. X integration excluded.&quot;
+  ]
+}</pre></html>
