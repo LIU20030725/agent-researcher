@@ -1,0 +1,17 @@
+{
+  "status": "delivered_read_only",
+  "report": "reports/dependency-provenance-001.html",
+  "evidence": "reports/dependency-provenance-001-evidence.json",
+  "component_rows": 20,
+  "distributions": 205,
+  "source_files": 118,
+  "changed_during_audit": [
+    "H:\\codex\\skill插件安装\\research-codex\\research_service\\app.py",
+    "H:\\codex\\skill插件安装\\research-codex\\research_service\\clarification.py",
+    "H:\\codex\\skill插件安装\\research-codex\\research_service\\service.py"
+  ],
+  "network_calls": 0,
+  "application_modified": false,
+  "license_conflict": "GPTR source LICENSE/README Apache-2.0 vs pyproject/metadata MIT",
+  "commit_action": "released to root; no git changes performed"
+}
