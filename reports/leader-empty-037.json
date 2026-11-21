@@ -1,0 +1,95 @@
+{
+  "health_before": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "e3cf20b8d74481a193097bef471e20001a54b9597029b779c7ee84a3ee5bbcd2",
+    "ui_build_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "request": {
+    "generate_report": false,
+    "source_queries": {
+      "arxiv": "qzxvoidresearch20261122noprintf7b91"
+    },
+    "max_results": 1,
+    "max_source_calls": 1,
+    "query": "arXiv空结果边界验收",
+    "sources": [
+      "arxiv"
+    ]
+  },
+  "task_id": "9839303a21ed495db896a21aeaefec25",
+  "state": "observed",
+  "task": {
+    "task_id": "9839303a21ed495db896a21aeaefec25",
+    "revision_id": 1,
+    "status": "completed",
+    "created_at": "2026-11-22T01:51:43.689016+08:00",
+    "updated_at": "2026-11-22T01:51:45.429572+08:00",
+    "brief": {
+      "query": "arXiv空结果边界验收",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {
+        "arxiv": "qzxvoidresearch20261122noprintf7b91"
+      },
+      "generate_report": false,
+      "report_type": "research_report",
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "local_files": [],
+      "source_urls": [],
+      "sources": [
+        "arxiv"
+      ],
+      "max_source_calls": 1,
+      "max_results": 1
+    },
+    "source_runs": [
+      {
+        "platform": "arxiv",
+        "operation": "search",
+        "query": "qzxvoidresearch20261122noprintf7b91",
+        "status": "empty",
+        "started_at": "2026-11-22T01:51:43.697019+08:00",
+        "backend_version": "arxiv-atom-v1",
+        "result_count": 0,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "finished_at": "2026-11-22T01:51:45.414073+08:00"
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# arXiv空结果边界验收\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps",
+    "gaps": [],
+    "revisions": [],
+    "calls_reserved": 1,
+    "_storage_version": 5,
+    "assessments": [],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    }
+  }
+}
