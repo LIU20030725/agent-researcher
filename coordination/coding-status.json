@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T01:54:42.864374+08:00",
-  "phase": "U02 Detailed single-subtopic deployed/frozen for independent testing; Deep disabled",
+  "updated_at": "2026-11-22T02:04:03.012343+08:00",
+  "phase": "Detailed parser diagnostic P1 fixed and frozen for independent retest",
   "latest_commit": "939672a",
-  "latest_report": "reports/coding-018.html",
+  "latest_report": "reports/coding-019.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "27917f12fef109e5f56e26662c62468d6ec1b452a50893426640cea78ba586a8",
+      "build_hash": "837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f",
       "ui_build_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
@@ -32,9 +32,7 @@
     ],
     "host_dynamic_discovery": "not asserted",
     "disk_matches_running_build": true,
-    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
-    "served_js_hash_matches": true,
-    "served_schema_detailed": "detailed_report + strict single subtopic; Deep excluded"
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c"
   },
   "current": {
     "implementation": "Integrated prior fixes plus actual bounded Detailed one-subtopic flow, shared dispatcher/stage drafts; no delegated app files",
@@ -97,9 +95,8 @@
       "Detailed single-subtopic independent/acceptance; full Detailed scope and Deep recursion; semantic relevance filtering"
     ],
     "next": [
-      "Independent Detailed tests against coding018 hashes; handoff ready, direct message not sent because send_message_to_thread requires direct human authorization and explicitly excludes orchestrator message alone",
-      "Fix concrete findings only while frozen",
-      "Deep recursive implementation next separate batch; broad quality/free-account/host gates remain"
+      "Root relay coding019 frozen snapshot to independent testing for parser privacy P1 retest",
+      "Keep remaining Detailed scope and Deep separate; no changes until feedback"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -236,7 +233,7 @@
       "real_model_calls": 0
     },
     "detailed": {
-      "status": "implemented + author offline pass; independent pending",
+      "status": "Prior independent039 confirmed parser and call boundaries but found stderr privacy P1; coding019 repair author-tested, independent retest pending",
       "report": "reports/coding-018.html",
       "source_hashes": {
         "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
@@ -244,7 +241,7 @@
         "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
         "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
         "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
-        "research_service/detailed.py": "133aaf605e2686eb018c8c545b6fe47ea1ffa91bb6d5af04d1d2f5bb772b1921",
+        "research_service/detailed.py": "2bce8ab638abf65abad080aaa5e64bfcfcb572c233324da9d1978893b1c26715",
         "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
         "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
         "research_service/gptr.py": "93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4",
@@ -270,21 +267,15 @@
       "node_resume": false,
       "deep_enabled": false,
       "testing_handoff": {
-        "thread_id": "01a1fec1-6b29-7b03-be33-9eca4cea0667",
-        "commit": "939672a",
-        "report": "reports/coding-018.html",
-        "evidence": "reports/coding-018-evidence.json",
-        "build_hash": "27917f12fef109e5f56e26662c62468d6ec1b452a50893426640cea78ba586a8",
-        "ui_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
-        "status": "ready for relay; direct tool message not sent",
-        "requested_checks": [
-          "real original DetailedReport and Subtopics parser, single dispatcher7 stages",
-          "budget6 zero calls; invalid/zero/extra subtopics stop; failure no retries",
-          "all root/child saved-only no source/embedding; filtered pool retained",
-          "stage draft strict schema/task/revision/hash/types; never full-report trust",
-          "cancel/unknown ledger and restart recovery; no same-revision replay",
-          "Summary/Resource unchanged; Detailed fixed1/Deep disabled UI"
-        ]
+        "report": "reports/coding-019.html",
+        "evidence": "reports/coding-019-evidence.json",
+        "build_hash": "837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f",
+        "status": "ready for root relay; no direct thread message sent"
+      },
+      "privacy_fix": {
+        "report": "reports/coding-019.html",
+        "evidence": "reports/coding-019-evidence.json",
+        "status": "fixed; author success7/invalid2, no sensitive diagnostics; independent pending"
       }
     }
   },

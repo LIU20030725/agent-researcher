@@ -2,8 +2,10 @@
 import hashlib
 import importlib.util
 import json
+import logging
 import os
 import sys
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
 from contextvars import ContextVar
 from pathlib import Path
 
@@ -12,6 +14,24 @@ stage_context = ContextVar('research_stage', default={'stage_id': 'standard', 'n
 
 class DetailedStop(BaseException):
     """Do not let upstream Exception retry/fallback loops swallow a hard stop."""
+
+
+@contextmanager
+def private_parser_diagnostics():
+    """Discard parser diagnostics, including executor-thread logs, without buffering.
+
+    Worker runs one bounded task. Logging's process-wide disable covers handlers
+    bound to old stderr objects; stream redirects cover upstream print/tracebacks.
+    Always restore both on success, parsing failure, cancellation or hard stop.
+    """
+    previous = logging.root.manager.disable
+    with open(os.devnull, 'w', encoding='utf-8') as sink:
+        logging.disable(sys.maxsize)
+        try:
+            with redirect_stdout(sink), redirect_stderr(sink):
+                yield
+        finally:
+            logging.disable(previous)
 
 
 def source_hash(payload):
@@ -102,10 +122,13 @@ async def run_detailed(payload, dispatcher, original, retriever, role, tone, eve
         async def conduct_research(self, *a, **kw):
             return await self.stage('planning', super().conduct_research, *a, **kw)
         async def get_subtopics(self):
-            value = await self.stage('subtopics', super().get_subtopics)
-            if not hasattr(value, 'subtopics') or len(value.subtopics) != 1 or not value.subtopics[0].task.strip():
-                raise DetailedStop('Detailed requires exactly one parsed subtopic')
-            return value
+            try:
+                with private_parser_diagnostics():
+                    return await self.stage('subtopics', super().get_subtopics)
+            except (Exception, DetailedStop):
+                # Never format the exception: parser errors can contain raw data.
+                sys.stderr.write('detailed_subtopics_invalid_or_failed\n')
+                raise DetailedStop('detailed_subtopics_invalid_or_failed') from None
         async def write_introduction(self):
             return await self.stage('introduction', super().write_introduction, draft=True)
         async def get_draft_section_titles(self, *a, **kw):

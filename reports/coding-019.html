@@ -1,0 +1,180 @@
+<!doctype html><meta charset="utf-8"><h1>Detailed parser diagnostic privacy fix</h1><pre>Only application change: research_service/detailed.py. Actual upstream get_subtopics/construct_subtopics/Pydantic parser still called. A bounded single-task worker context temporarily disables Python logging globally (including old-stream handlers and executor threads) and redirects stdout/stderr to os.devnull without a StringIO buffer or diagnostic file. Finally restores prior streams/logging threshold, including cancellation/hard stop. The boundary catches parsing/transport/validation failure without formatting exceptions; emits only detailed_subtopics_invalid_or_failed and raises a fixed DetailedStop from None. No source response/traceback retained by this diagnostic boundary. Normal report/evidence persistence remains unchanged.
+Author validation imports testing_detailed_037.case only into own work directory; does not execute its report-writing main or testing039. Actual original Detailed success7 calls and original Pydantic parse_result/_parse_obj thread events observed. Invalid response2 calls, false result, no retry/full-report promotion. Private response/source sentinels absent from stderr; fixed code exactly once; no source/embedding attempts. Separate thread print/stdout/stderr/previously-bound logger.exception probe suppressed and cancellation restores settings. Original independent037/039 failed reports untouched. Own reproduction work/coding_parser_privacy.py.
+Prior independent039 discovered raw response twice despite our earlier print removal; this repair addresses upstream logger/print/exception diagnostics as well. Broader default17/17 regression from independent prior snapshot is historical evidence, not a new run. No other app behavior changed. Runtime restarted only after SQLite no active tasks and exact uvicorn PID verified; snapshot current. Independent privacy retest required, not yet closed. Detailed remains bounded single-subtopic; Deep disabled; no real model/source calls.</pre><pre>{
+  &quot;scope&quot;: &quot;Detailed Subtopics parser diagnostic privacy P1 only&quot;,
+  &quot;checks&quot;: {
+    &quot;records&quot;: [
+      {
+        &quot;name&quot;: &quot;success no source/embedding and no text leaks&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: {
+          &quot;calls&quot;: 7,
+          &quot;stderr_bytes&quot;: 831
+        }
+      },
+      {
+        &quot;name&quot;: &quot;original Detailed chain and actual Subtopics parser executed&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: {
+          &quot;methods&quot;: [
+            &quot;&lt;module&gt;&quot;,
+            &quot;DetailedReport&quot;,
+            &quot;PydanticOutputParser&quot;,
+            &quot;__init__&quot;,
+            &quot;_construct_detailed_report&quot;,
+            &quot;_generate_research_id&quot;,
+            &quot;_generate_subtopic_reports&quot;,
+            &quot;_get_all_subtopics&quot;,
+            &quot;_hashable_context&quot;,
+            &quot;_initial_research&quot;,
+            &quot;_parse_obj&quot;,
+            &quot;_research_subtopic&quot;,
+            &quot;_write_subtopic_report&quot;,
+            &quot;conduct_research&quot;,
+            &quot;get_format_instructions&quot;,
+            &quot;parse_result&quot;,
+            &quot;run&quot;
+          ]
+        }
+      },
+      {
+        &quot;name&quot;: &quot;real keyword context string reached original agent&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: [
+          {
+            &quot;function&quot;: &quot;conduct_research&quot;,
+            &quot;event&quot;: &quot;return&quot;,
+            &quot;context_type&quot;: &quot;list&quot;
+          },
+          {
+            &quot;function&quot;: &quot;conduct_research&quot;,
+            &quot;event&quot;: &quot;return&quot;,
+            &quot;context_type&quot;: &quot;list&quot;
+          },
+          {
+            &quot;function&quot;: &quot;conduct_research&quot;,
+            &quot;event&quot;: &quot;return&quot;,
+            &quot;context_type&quot;: &quot;str&quot;
+          },
+          {
+            &quot;function&quot;: &quot;conduct_research&quot;,
+            &quot;event&quot;: &quot;return&quot;,
+            &quot;context_type&quot;: &quot;list&quot;
+          },
+          {
+            &quot;function&quot;: &quot;conduct_research&quot;,
+            &quot;event&quot;: &quot;return&quot;,
+            &quot;context_type&quot;: &quot;list&quot;
+          },
+          {
+            &quot;function&quot;: &quot;conduct_research&quot;,
+            &quot;event&quot;: &quot;return&quot;,
+            &quot;context_type&quot;: &quot;str&quot;
+          }
+        ]
+      },
+      {
+        &quot;name&quot;: &quot;one subtopic7 calls shared ledger complete report&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: {
+          &quot;calls&quot;: 7,
+          &quot;full&quot;: true
+        }
+      },
+      {
+        &quot;name&quot;: &quot;invalid no source/embedding and no text leaks&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: {
+          &quot;calls&quot;: 2,
+          &quot;stderr_bytes&quot;: 693
+        }
+      },
+      {
+        &quot;name&quot;: &quot;invalid invalid subtopics no fake success or retry&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: {
+          &quot;calls&quot;: 2,
+          &quot;full&quot;: false
+        }
+      },
+      {
+        &quot;name&quot;: &quot;invalid draft never trusted as complete report&quot;,
+        &quot;status&quot;: &quot;pass&quot;,
+        &quot;actual&quot;: null
+      }
+    ],
+    &quot;actual_parser_thread_events&quot;: [
+      {
+        &quot;function&quot;: &quot;parse_result&quot;,
+        &quot;file&quot;: &quot;H:/codex/skill插件安装/research-codex/.venv/Lib/site-packages/langchain_core/output_parsers/pydantic.py&quot;
+      },
+      {
+        &quot;function&quot;: &quot;_parse_obj&quot;,
+        &quot;file&quot;: &quot;H:/codex/skill插件安装/research-codex/.venv/Lib/site-packages/langchain_core/output_parsers/pydantic.py&quot;
+      }
+    ],
+    &quot;fixed_error_count&quot;: 1,
+    &quot;sensitive_marker_occurrences&quot;: 0,
+    &quot;handler_thread_print_exception_chain_suppressed&quot;: true,
+    &quot;cancellation_restores_streams_and_logging&quot;: true,
+    &quot;real_source_model_calls&quot;: 0
+  },
+  &quot;snapshot&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f&quot;,
+      &quot;ui_build_hash&quot;: &quot;2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 0,
+    &quot;global_cache_matches_package&quot;: true,
+    &quot;cached_stdio_tools&quot;: [
+      &quot;create_research&quot;,
+      &quot;get_research&quot;,
+      &quot;get_results&quot;,
+      &quot;cancel_research&quot;,
+      &quot;revise_research&quot;,
+      &quot;resume_research&quot;,
+      &quot;list_research&quot;,
+      &quot;export_results&quot;,
+      &quot;get_source_status&quot;
+    ],
+    &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+    &quot;disk_matches_running_build&quot;: true,
+    &quot;css_sha256&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;
+  },
+  &quot;source_hashes&quot;: {
+    &quot;research_service/app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service/arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service/assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service/bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service/bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service/detailed.py&quot;: &quot;2bce8ab638abf65abad080aaa5e64bfcfcb572c233324da9d1978893b1c26715&quot;,
+    &quot;research_service/domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service/evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service/gptr.py&quot;: &quot;93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4&quot;,
+    &quot;research_service/gptr_worker.py&quot;: &quot;a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2&quot;,
+    &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service/local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service/models.py&quot;: &quot;7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1&quot;,
+    &quot;research_service/patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service/service.py&quot;: &quot;eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7&quot;,
+    &quot;research_service/source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service/source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service/storage.py&quot;: &quot;ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751&quot;,
+    &quot;research_service/tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service/web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service/youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service/__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;research_service/static/research.css&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0&quot;
+  },
+  &quot;independent_retest&quot;: &quot;pending&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre>
