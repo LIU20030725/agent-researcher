@@ -1,0 +1,17 @@
+Browser tab: 12, Title: "GPT Researcher", URL: "http://127.0.0.1:8766/?task_id=dddddddddddddddddddddddddddddddd#reportContainer".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 3, 6, 68, 192, 205, 208, 211-212
++			240 text 
++			241 text 
++					242 text 
++						243 text 
++					244 text 
++						245 text 
++					246 container
++						247 button (expanded) Detailed 阶段草稿（非完整报告，不可从节点续跑）, Secondary Actions: Collapse
++							248 text Detailed 阶段草稿（非完整报告，不可从节点续跑）
++						249 heading introduction, Value: 5
++							250 text introduction
++						251 text # INTRO_TEST
+Saved evidence introduction.
+The focused UI element is 247 button (expanded) Detailed 阶段草稿（非完整报告，不可从节点续跑）, Secondary Actions: Collapse

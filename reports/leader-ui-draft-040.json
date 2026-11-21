@@ -1,0 +1,20 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f",
+    "ui_build_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "fixture": "reports/testing-037-interrupted-task.json",
+  "viewer_port": 8766,
+  "task_id": "dddddddddddddddddddddddddddddddd",
+  "report_is_empty": true,
+  "stage_draft_equals_fixture": true,
+  "readonly_post_status": 405,
+  "primary_service_fixture_status": 404,
+  "source_calls": 0,
+  "model_status": "unknown",
+  "fixture_ledger_entries": 6
+}
