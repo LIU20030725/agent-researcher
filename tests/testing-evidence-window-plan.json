@@ -1,0 +1,41 @@
+{
+  "state": "prepared_not_executed",
+  "awaiting": "Explicit bounded-evidence-window code freeze and handoff",
+  "baseline": [
+    "reports/architecture-evidence-coverage-001.html",
+    "reports/acceptance-072-evidence-coverage-P2.html"
+  ],
+  "distinction": "Ordinary GPTR source payload/retriever already contains full text when selected and within budget. The P2 is bounded locatable evidence coverage, especially assessment quotes; do not assert previous model input was prefix-only.",
+  "cases": [
+    {
+      "case": "real README exact body location",
+      "expected": "Preserved audit fixture phrase Install Python 3.12 or later. at line102/offset6120 has actual materialized evidence matching exact original substring, field/segment index and start/end. Verify source fixture hash before relying on stated offsets; never silently rewrite fixture. Also verify a separate later paragraph."
+    },
+    {
+      "case": "long sources and repeated text",
+      "expected": "Long web content, individual claim, and page-tail facts can be located within declared bounded coverage. Repeated identical text at different offsets must retain correct locations, without falsely identifying first occurrence or crossing page/claim/segment boundaries."
+    },
+    {
+      "case": "text representation boundaries",
+      "expected": "CRLF, emoji and Chinese fixtures round-trip to exact substrings under documented offset units; line mapping, boundaries and overlap do not split or misreport text. Include single oversized paragraph and facts straddling windows."
+    },
+    {
+      "case": "bounded truncation disclosure",
+      "expected": "Exact below/at/above thresholds record windows retained, uncovered ranges or omission/truncation reason according to frozen contract. No implication that reading full_text means all text became evidence, nor that more windows prove completeness or semantics."
+    },
+    {
+      "case": "assessment limits and model input budget",
+      "expected": "Actual assessment accepts at most300 evidence entries/180KB as existing limits specify; boundary and overflow inputs handled explicitly, no increased model call/input budgets, no silent false supported result or invented IDs. Observe actual assembled payload/validator, not counts alone."
+    },
+    {
+      "case": "prefix identity and historical immutability",
+      "expected": "Existing first-prefix evidence IDs/quotes/locators stable as promised; old task/revision/export evidence bytes remain untouched. Re-materialization/new revision cannot mutate older source/evidence snapshots; repeated current materialization deterministic."
+    },
+    {
+      "case": "ordinary GPTR full-text compatibility",
+      "expected": "Record actual safe source payload and selected retriever content still containing later text as before; clearly distinguish report URL citation from precise evidence locator. Offline prompt/transport spies only; no claim of actual semantic model correctness."
+    }
+  ],
+  "execution": "Frozen snapshot hashes, real exported README fixture hash, actual materialize and quote-match/assessment validation, isolated storage revision checks, recorded exact quote/offset/page/claim lineage, deny network/model hooks; HTML/JSON with explicit remaining uncovered boundaries. No app edits or live source/model calls.",
+  "limits": "Plan only; no quantity-only pass, no legal conclusion from claim windows, no factual/semantic entailment inference from structural locator validation."
+}
