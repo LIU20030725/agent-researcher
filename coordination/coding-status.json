@@ -1,5 +1,5 @@
 {
-  "phase": "Stable integration snapshot ready for zero-budget HTTP/UI review; overall milestones not accepted",
+  "phase": "Stable integrated service ready for independent acceptance; overall plan not complete",
   "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
   "frontend": "actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition",
   "startup": ".venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765",
@@ -197,5 +197,61 @@
       "browser zero-budget acceptance and cache re-refresh after final workflow change",
       "Tavily independent audit"
     ]
-  }
+  },
+  "latest_snapshot": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "8c4d69adb0ba9938021fcdcf00befcafe336c73e1975b71971db2bbf31fec61f",
+      "ui_build_hash": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+    "status": "partial",
+    "calls_reserved": 0,
+    "global_cache_matches_package": true,
+    "cached_stdio_tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status"
+    ],
+    "host_dynamic_discovery": "not asserted",
+    "disk_matches_running_build": true,
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c"
+  },
+  "latest_report": "reports/coding-009.html",
+  "latest_completed": [
+    "assessment-only resume trusted persisted report, no source/GPTR regeneration, explicit cap/new revision ledger",
+    "assessment persistence + current-revision clearing + report checkpoint recovery on cancel/timeout/restart",
+    "retrieval candidate selected/omitted/never-selected IDs persisted and exposed",
+    "Tavily audit null key.limit fixed, missing/paygo null rejected, Researcher only, actual credits recorded",
+    "Raw default service independently seven offline tests passed under external-network denial",
+    "report/assessment-only own fixtures passed under socket/DNS denial",
+    "global and isolated caches refreshed; global-cache actual nine-tool stdio verified",
+    "original status/history leader real browser evidence023 passed; minor panel CSS adjusted"
+  ],
+  "remaining": [
+    "independent final snapshot acceptance",
+    "real authorized model endpoint/key/model/budget and quality benchmark",
+    "Tavily/YouTube/patent configured free-account live verification",
+    "X working authorized credentials",
+    "host chat dynamic MCP tool discovery not demonstrated",
+    "source reading depth limits/subtitles/fulltext and whole-plan release gates remain tracked by acceptance"
+  ],
+  "checks_latest": [
+    "7 RawService under deny_external_network, zero attempts",
+    "15 independent assessment validation checks",
+    "7 launcher checks",
+    "source/model/assessment resume and checkpoint own denied-network fixtures",
+    "Tavily free contract/service own denied-network fixtures",
+    "real local HTTP readonly existing zero-budget task + global cached MCP9 + exact runtime build match"
+  ]
 }

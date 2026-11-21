@@ -46,7 +46,7 @@ def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[s
 
 @mcp.tool()
 def resume_research(task_id: str, supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0, mode: str = 'sources', model_call_limit: int | None = None):
-    """Resume stopped work: sources needs new queries/budget; report needs explicit model_call_limit and uses saved material, zero source calls. Never auto-replays unknown calls."""
+    """Resume stopped work: sources needs new queries/budget; report/assessment require explicit model_call_limit and use saved material, zero source calls; assessment preserves a trusted report. Never auto-replays unknown calls."""
     return request('/api/research/' + task_id + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, mode=mode, model_call_limit=model_call_limit))
 
 

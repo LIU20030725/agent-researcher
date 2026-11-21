@@ -16,6 +16,7 @@ class Tavily:
         self.enabled = enabled and free_only and paygo_disabled
         self.transport = transport
         self._permits = {}
+        self.last_usage_credits = None
 
     @classmethod
     def from_env(cls):
@@ -63,19 +64,25 @@ class Tavily:
         account, key = data.get('account', {}), data.get('key', {})
         if not isinstance(account, dict) or not isinstance(key, dict):
             raise SourceError('unconfigured', 'Tavily free usage could not be verified.')
-        fields = [account.get(k) for k in ('plan_usage', 'plan_limit', 'paygo_usage', 'paygo_limit')] + [key.get(k) for k in ('usage', 'limit')]
-        if (any(type(x) is not int or x < 0 for x in fields) or account.get('current_plan') not in ('Researcher', 'Free')
+        fields = [account.get(k) for k in ('plan_usage', 'plan_limit', 'paygo_usage', 'paygo_limit')] + [key.get('usage')]
+        key_limit_valid = 'limit' in key and (key['limit'] is None or type(key['limit']) is int and key['limit'] >= 0)
+        if (not key_limit_valid or any(type(x) is not int or x < 0 for x in fields) or account.get('current_plan') != 'Researcher'
                 or not 1 <= account['plan_limit'] <= 1000 or account['paygo_usage'] != 0 or account['paygo_limit'] != 0):
             raise SourceError('unconfigured', 'Tavily requires a verified free plan and zero pay-as-you-go limit/usage; no search sent.')
-        remaining = min(account['plan_limit'] - account['plan_usage'], key['limit'] - key['usage'])
+        remaining = account['plan_limit'] - account['plan_usage']
+        if key['limit'] is not None:
+            remaining = min(remaining, key['limit'] - key['usage'])
         if remaining < 1:
             raise SourceError('quota_exhausted', 'Verified Tavily free allowance exhausted.')
         self._permits = {k: v for k, v in self._permits.items() if v > time.monotonic()}
         permit = secrets.token_hex(16)
         self._permits[permit] = time.monotonic() + 30
-        return {'permit': permit, 'free_remaining_observed': remaining, 'paid_enabled': False}
+        return {'permit': permit, 'free_remaining_observed': remaining, 'paygo_limit_observed': 0,
+                'paygo_usage_observed': 0, 'paygo_disabled_user_confirmed': True,
+                'note': 'Usage response reports limits, not an authoritative PAYGO enabled/disabled switch.'}
 
     async def search(self, query, limit=2, *, permit):
+        self.last_usage_credits = None
         expires = self._permits.pop(permit, 0)
         if expires <= time.monotonic():
             raise SourceError('unconfigured', 'Fresh single-use free-plan permit required.')
@@ -85,6 +92,9 @@ class Tavily:
                                     auto_parameters=False, include_answer=False, include_raw_content=False, include_images=False, include_usage=True))
         if not isinstance(result.get('results'), list):
             raise SourceError('failed', 'Tavily search results schema invalid.')
+        usage = result.get('usage')
+        credits = usage.get('credits') if isinstance(usage, dict) else None
+        self.last_usage_credits = credits if type(credits) in (int, float) and 0 <= credits < 1000000 else None
         docs = []
         for item in result['results'][:limit]:
             if not isinstance(item, dict) or not isinstance(item.get('title'), str) or not isinstance(item.get('content'), str):
@@ -96,5 +106,6 @@ class Tavily:
             docs.append(dict(document_id='web:' + hashlib.sha256(url.encode()).hexdigest(), platform='web', original_id=url,
                              url=url, title=item['title'][:2000], description=item['content'][:30000], query=query,
                              read_depth='snippet', author=None, published_at=None, fetched_at=now(), source='tavily_basic_free_only',
-                             backend_version='tavily-basic-v1', raw={'http_requests': 1, 'credit_reservation': 1}))
+                             backend_version='tavily-basic-v1', raw={'http_requests': 1, 'credit_reservation': 1,
+                                                                  'usage_credits_reported': self.last_usage_credits}))
         return docs

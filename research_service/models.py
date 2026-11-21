@@ -28,7 +28,8 @@ class ResearchBrief(BaseModel):
     @classmethod
     def valid_date(cls, value):
         if value is not None:
-            date.fromisoformat(value)
+            if date.fromisoformat(value).isoformat() != value:
+                raise ValueError('Dates must use YYYY-MM-DD format.')
         return value
 
     @model_validator(mode='after')
@@ -46,7 +47,7 @@ class Revision(BaseModel):
 
 
 class Resume(BaseModel):
-    mode: Literal['sources', 'report'] = 'sources'
+    mode: Literal['sources', 'report', 'assessment'] = 'sources'
     supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(default_factory=dict, max_length=7)
     additional_source_calls: int = Field(default=0, ge=0, le=10)
     model_call_limit: int | None = Field(default=None, ge=1, le=10)

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Coding 009 stable integrated snapshot</title><h1>Stable integrated snapshot for independent acceptance</h1><p>Status: current implementation snapshot; NOT full release acceptance.</p><h2>Implemented</h2><p>Explicit Resume sources/report/assessment modes. Report mode reuses saved docs and requires model_call_limit at or below config ceiling. Assessment mode validates a same-task earlier stored successful report/checkpoint before changing revision; no client report/status accepted, no source calls or GPTR report regeneration, report bytes retained, separate new ledger, at most one assessment. Old unknown ledgers stay in revision history.</p><p>Persisted assessment_run drives model-suggestion UI with reasons/IDs and explicit fact-not-verified notice. Condition revisions clear current old suggestions. Cancel/timeout/restart recover completed report checkpoint and unknown assessment/ledger. Oversized unknown-matrix fallback cannot erase the report. Retrieval coverage exposes per-run candidate selection/omissions and never-selected IDs; candidate coverage is not full prompt or factual coverage.</p><p>Tavily audit fixed: explicit key.limit=null is unlimited only at key level, missing limit refused; PAYGO null refused; only documented Researcher accepted. Usage reports observed limits, not PAYGO switch; user confirmation remains separate. Actual returned credits recorded separately from local reservations. Zero live Tavily calls. Existing web202 challenge remains a gap, no endpoint bypass.</p><h2>Reproduction / validation</h2><p>Run work/coding_raw_resume.py, coding_model_resume.py, coding_tavily.py: all use hard socket/DNS denial and fixtures. Model check covers report/assessment modes, explicit ceiling, old ledger, trusted report/no source calls, invalid-prior rejection, cancel/timeout checkpoint. Seven independent RawService checks passed using offline_transport_guard with zero attempts.15 independent assessment checks and7 launcher checks passed. Startup checkpoint restoration passed. node syntax/Python compilation passed. A first direct guard runner omitted its required attempts argument and failed before tests; corrected runner passed.</p><p>Real local HTTP readonly task/history checks passed; global cached stdio initializes, lists9 and list_research succeeds. Both global and isolated plugin caches are byte-identical to packaged manifest/MCP/workflow after refresh. No real source/model requests made by this integration batch.</p><h2>Stable running snapshot</h2><pre>{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "8c4d69adb0ba9938021fcdcf00befcafe336c73e1975b71971db2bbf31fec61f",
+    "ui_build_hash": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+  "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+  "status": "partial",
+  "calls_reserved": 0,
+  "global_cache_matches_package": true,
+  "cached_stdio_tools": [
+    "create_research",
+    "get_research",
+    "get_results",
+    "cancel_research",
+    "revise_research",
+    "resume_research",
+    "list_research",
+    "export_results",
+    "get_source_status"
+  ],
+  "host_dynamic_discovery": "not asserted",
+  "disk_matches_running_build": true,
+  "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c"
+}</pre><p>Service was restarted only after confirming no queued/running tasks. Original task retained; no duplicate zero-budget task created in final check. Explicit pinned Bilibili signer is process-local. Original UI history/status leader CUA023 passed on preceding runtime; latest snapshot still needs independent final acceptance. Minor native-panel CSS only changes typography/padding/flex; no replacement interface.</p><h2>Limits</h2><p>Real model benchmark and final host dynamic discovery remain unverified. Free-account live paths require user-configured keys; X auth and deeper reading/subtitles/fulltext remain source-specific gaps. Model suggestions/candidate coverage are not independent truth verification. Keep full plan scope; this snapshot is not release completion.</p><p>Official Tavily <a href="https://docs.tavily.com/documentation/api-reference/openapi.json">OpenAPI</a>, <a href="https://docs.tavily.com/documentation/api-reference/endpoint/usage">usage</a> and <a href="https://docs.tavily.com/documentation/api-reference/endpoint/search">search</a> contracts informed the free-only guards.</p>

@@ -12,3 +12,9 @@
 .rx-table { overflow:auto; }.rx-table table { color:inherit; font-size:.88rem; }.rx-table td,.rx-table th { border-color:rgba(180,210,220,.25); min-width:130px; }.rx-report-text { overflow-wrap:anywhere; }.rx-panel button:disabled { opacity:.5; cursor:not-allowed; }
 .rx-panel :focus-visible { outline:2px solid #5ae0d3; outline-offset:3px; }#reportContainer details { margin:14px 0; }#reportContainer summary { cursor:pointer; }[hidden] { display:none !important; }
 @media(max-width:600px){.rx-panel{padding:12px}.rx-source-grid{grid-template-columns:1fr}.rx-toolbar{align-items:stretch;flex-direction:column}}
+/* Preserve upstream panels while fitting the additive task controls. */
+#historyPanel .history-panel-header, #websocketPanel .history-panel-header { gap: 8px; align-items: center; }
+#historyPanel .history-panel-header h3, #websocketPanel .history-panel-header h3 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.4; }
+#historyPanel .history-panel-header .rx-button, #websocketPanel .history-panel-header .rx-button { flex: 0 0 auto; width: auto; padding: 5px 8px; font-size: .8rem; }
+#historyPanel .history-entry .rx-button { width: 100%; text-align: left; font-size: .85rem; line-height: 1.4; padding: 8px 10px; white-space: normal; overflow-wrap: anywhere; }
+#historyPanel .history-entry p { font-size: .75rem; overflow-wrap: anywhere; }

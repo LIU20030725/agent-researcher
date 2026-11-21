@@ -2,12 +2,44 @@
 import asyncio
 import json
 import os
+import hashlib
+import hmac
+import secrets
 from pathlib import Path
 import sys
 from urllib.parse import urlsplit
 from .bilibili import SourceError
 
 LEDGERS = Path(__file__).resolve().parents[1] / 'state/model-ledgers'
+MAX_CHECKPOINT_BYTES = 2_000_000
+
+
+def read_report_checkpoint(task):
+    """Recover only this task revision's atomically saved report, not completion."""
+    path = ledger_path(task).with_suffix('.report.json')
+    try:
+        if path.stat().st_size > MAX_CHECKPOINT_BYTES:
+            return None
+        with path.open('rb') as stream:
+            raw = stream.read(MAX_CHECKPOINT_BYTES + 1)
+        if len(raw) > MAX_CHECKPOINT_BYTES:
+            return None
+        def unique(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError('Duplicate checkpoint key')
+                result[key] = value
+            return result
+        value = json.loads(raw.decode('utf-8'), object_pairs_hook=unique)
+        if (not isinstance(value, dict) or set(value) != {'schema_version', 'report', 'assessment_complete'}
+                or type(value['schema_version']) is not int or value['schema_version'] != 1
+                or value['assessment_complete'] is not False or not isinstance(value['report'], str)
+                or not value['report'].strip()):
+            return None
+        return value
+    except (OSError, ValueError, UnicodeError):
+        return None
 
 
 def ledger_path(task):
@@ -57,17 +89,60 @@ def model_config():
     return {k: data[k] for k in required}, secret
 
 
-async def synthesize(task, configured=None):
+def assessment_resume_report(task, prior_task):
+    """Service-only: prior_task must come from persisted storage, never request JSON.
+
+    No caller-supplied filename is opened. A successful stored report is a trusted
+    service record, not cryptographic proof; the API owner must load it itself.
+    """
+    try:
+        ledger_path(task)
+        ledger_path(prior_task)
+        if (task['task_id'] != prior_task['task_id'] or
+                type(task['revision_id']) is not int or type(prior_task['revision_id']) is not int or
+                not 0 <= prior_task['revision_id'] < task['revision_id']):
+            raise ValueError()
+        checkpoint = read_report_checkpoint(prior_task)
+        if checkpoint:
+            report, origin = checkpoint['report'], 'revision_checkpoint'
+        elif prior_task.get('model_run', {}).get('status') == 'success':
+            report, origin = prior_task.get('report'), 'persisted_successful_report'
+        else:
+            raise ValueError()
+        if not isinstance(report, str) or not report.strip():
+            raise ValueError()
+        envelope = dict(schema_version=1, report=report, origin=origin,
+                        task_id=task['task_id'], source_revision=prior_task['revision_id'], revision_id=task['revision_id'])
+        if len(json.dumps(envelope, ensure_ascii=False).encode('utf-8')) > MAX_CHECKPOINT_BYTES:
+            raise ValueError()
+        return envelope
+    except (ValueError, TypeError, KeyError, AttributeError):
+        raise SourceError('failed', 'Assessment-only resume requires a trusted earlier report for the same task.') from None
+
+
+def report_authorization(envelope, ledger, secret):
+    """Bind internal IPC report text to this invocation, revision and output journal."""
+    message = json.dumps(dict(report=envelope, ledger=str(ledger)), ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return hmac.new(secret.encode('ascii'), message, hashlib.sha256).hexdigest()
+
+
+async def synthesize(task, configured=None, *, assessment_only=False, prior_task=None):
+    resume_report = assessment_resume_report(task, prior_task) if assessment_only else None
     config, key = configured or model_config()
     path = ledger_path(task)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists():
+    if path.exists() or path.with_suffix('.report.json').exists():
         raise SourceError('failed', 'Existing model dispatch journal requires review; refusing automatic repeated spend.')
     env = {k: v for k, v in os.environ.items() if k.upper() in ('PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY')}
     env.update(PYTHONIOENCODING='utf-8', PYTHONUTF8='1', RESEARCH_WORKER_KEY=key)
-    brief = {k: v for k, v in task['brief'].items() if k != 'local_files'}
-    documents = [{k: d[k] for k in ('document_id', 'platform', 'original_id', 'url', 'title', 'description', 'read_depth', 'evidence_ids') if k in d} for d in task['documents']]
-    payload = json.dumps({'brief': brief, 'documents': documents, 'model': config, 'ledger_path': str(path)}, ensure_ascii=False).encode('utf-8')
+    payload_data = safe_source_payload(task)
+    payload_data.update(model=config, ledger_path=str(path))
+    if assessment_only:
+        secret = secrets.token_hex(32)
+        env['RESEARCH_REPORT_AUTH'] = secret
+        payload_data.update(mode='assessment_only', trusted_report=resume_report,
+                            report_authorization=report_authorization(resume_report, path, secret))
+    payload = json.dumps(payload_data, ensure_ascii=False).encode('utf-8')
     process = await asyncio.create_subprocess_exec(sys.executable, '-m', 'research_service.gptr_worker', stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, env=env)
     try:
         stdout, _ = await asyncio.wait_for(process.communicate(payload), timeout=240)
@@ -85,3 +160,29 @@ async def synthesize(task, configured=None):
     if not isinstance(result, dict):
         raise SourceError('failed', 'Invalid GPTR worker result.')
     return result
+
+
+def safe_source_payload(task):
+    """Explicit model-facing fields; local file locations and provider raw omitted."""
+    brief = {k: v for k, v in task['brief'].items() if k in (
+        'query', 'hard_conditions', 'exclusions', 'purpose', 'preferences', 'region',
+        'language', 'date_from', 'date_to', 'outline')}
+    documents = []
+    for source in task['documents']:
+        doc = {k: source[k] for k in ('document_id', 'platform', 'url', 'title',
+            'description', 'content', 'abstract', 'snippet', 'published_at', 'read_depth',
+            'evidence_ids', 'claims') if k in source}
+        for key in ('segments', 'transcript_segments', 'subtitles'):
+            if isinstance(source.get(key), list):
+                doc[key] = [{k: v for k, v in item.items() if k in ('text', 'page', 'line_start', 'line_end', 'start', 'end')}
+                            if isinstance(item, dict) else item for item in source[key]]
+        if source.get('platform') == 'local':
+            import hashlib
+            import re
+            doc['url'] = source['url'] if re.fullmatch(r'local://[a-f0-9]{64}', str(source.get('url', ''))) else 'local://' + hashlib.sha256(str(source['document_id']).encode()).hexdigest()
+        documents.append(doc)
+    evidence = [{k: e[k] for k in ('evidence_id', 'document_id', 'quote', 'read_depth') if k in e}
+                | {'locator': {k: v for k, v in e.get('locator', {}).items()
+                               if k in ('field', 'start', 'end', 'page', 'line_start', 'line_end', 'claim_index')}}
+                for e in task.get('evidence', [])]
+    return dict(brief=brief, documents=documents, evidence=evidence)
