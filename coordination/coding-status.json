@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T01:26:31.051412+08:00",
-  "phase": "F09 and F08/F10 frozen for independent verification; revision UI next separate batch",
+  "updated_at": "2026-11-22T01:31:46.082247+08:00",
+  "phase": "Read-only revision UI and legacy group display frozen for independent test/CUA",
   "latest_commit": "082dfbb",
-  "latest_report": "reports/coding-015.html",
+  "latest_report": "reports/coding-016.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
       "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
-      "ui_build_hash": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f",
+      "ui_build_hash": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
     "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
@@ -38,7 +38,7 @@
   "current": {
     "implementation": "Integrated application plus F09 groups and full pre-revision citation snapshots; no delegated application files",
     "application_frozen": true,
-    "ui": "Pinned original UI; current F09 group/status additions await independent browser acceptance; historical version selector next separate batch",
+    "ui": "Read-only revision selector implemented; current mutations disabled while historical selected; own isolated Edge fixture passed, independent/CUA pending",
     "mcp_tools": [
       "create_research",
       "get_research",
@@ -71,7 +71,7 @@
       "GET /health"
     ],
     "source_evidence": {
-      "bilibili": "Leader live Raw and multi-source task beb9868ffb9f49c6aa417b7810a040c7: Bili+arxiv4 calls2docs nomodel; historical build evidence, not current F09 live acceptance",
+      "bilibili": "Leader031 five-topic live collection:20 successful HTTP reservations,10docs Bili/arxiv,nomodel; irrelevant gaming result illustrates collection success is not relevance validation",
       "arxiv": "real abstract/date samples; full paper not claimed",
       "web": "controlled fixed-host probe HTTP202 challenged; no search results; no further probe authorized by this doc task",
       "tavily": "Reservation fix integrated with prior independent/acceptance reports; no current live check",
@@ -85,7 +85,7 @@
       "worker025": "scoped offline worker pass, not real model benchmark",
       "release_verdict": "not_ready",
       "u02": "Leader reported03217/17 +0335/5 and UI028 field save/restore on U02 build",
-      "f09": "pending; own offline checks and20 imported regressions passed"
+      "f09": "0346+3 passed at recorded hashes; acceptance034 local history P1 close"
     },
     "model_setup": "README hidden-input instructions and non-secret example only. User gateway /v1 and exact model unverified; explicit env reference only; no credentials searched/read, no model/API request in documentation task.",
     "blockers": [
@@ -93,12 +93,12 @@
       "Tavily/YouTube/patent authorized free-account live checks and X valid authorization",
       "current-chat MCP dynamic discovery and host end-to-end verification",
       "source-specific fulltext/subtitle depth and complete comparative benchmark",
-      "F09 independent/browser verification; revision selector; Detailed/Deep"
+      "Current history UI independent/CUA; Detailed/Deep; source relevance filtering"
     ],
     "next": [
-      "Independent F09 and same-ID old-citation verification against coding015 hashes",
-      "After batch handoff implement read-only revision selector separately",
-      "Detailed/Deep and real model/free-account/host gates remain incomplete"
+      "Independent current JS tests and root live CUA",
+      "Keep relevance filtering and Detailed/Deep outside this batch",
+      "Real model/free-account/host gates remain"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -163,8 +163,8 @@
     "f09": {
       "report": "reports/coding-015.html",
       "evidence": "reports/coding-015-evidence.json",
-      "status": "own offline pass; independent pending",
-      "freeze_scope": "research_service/*.py and static/*",
+      "status": "Independent0346+3 passed at recorded hashes; acceptance034 locally closed history P1; historical evidence retained",
+      "freeze_scope": "Prior F09 Python snapshot unchanged; current JS frozen under history_ui",
       "source_hashes": {
         "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
         "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
@@ -192,6 +192,13 @@
       },
       "real_model_calls": 0,
       "real_source_calls": 0
+    },
+    "history_ui": {
+      "report": "reports/coding-016.html",
+      "evidence": "reports/coding-016-evidence.json",
+      "status": "author fixture passed; independent/CUA pending",
+      "js_sha256": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
+      "backend_changed": false
     }
   },
   "history_snapshots": [

@@ -1,0 +1,121 @@
+{
+  "scope": "read-only historical UI and legacy group-state display only",
+  "browser_fixture": {
+    "passed": [
+      "same-ID historical report/condition/quote isolation",
+      "legacy missing unknown no fallback",
+      "selection zero requests",
+      "mutations disabled historical",
+      "current unsaved form retained",
+      "selected Markdown exact bytes/version filename",
+      "computed zero versus unrecorded groups",
+      "zero POST"
+    ],
+    "requests": [
+      {
+        "path": "/",
+        "method": "GET"
+      },
+      {
+        "path": "/site/vendor/css/bootstrap.min.css",
+        "method": "GET"
+      },
+      {
+        "path": "/site/vendor/css/fontawesome.min.css",
+        "method": "GET"
+      },
+      {
+        "path": "/site/styles.css",
+        "method": "GET"
+      },
+      {
+        "path": "/static/gptr-logo.png",
+        "method": "GET"
+      },
+      {
+        "path": "/extension/research.js",
+        "method": "GET"
+      },
+      {
+        "path": "/extension/research.css",
+        "method": "GET"
+      },
+      {
+        "path": "/api/sources",
+        "method": "GET"
+      },
+      {
+        "path": "/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "method": "GET"
+      },
+      {
+        "path": "/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "method": "GET"
+      },
+      {
+        "path": "/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/export",
+        "method": "GET"
+      }
+    ],
+    "errors": [],
+    "real_network_requests": 0
+  },
+  "additional_assertions": [
+    "historical group and condition matrix",
+    "JSON download equals full task including revisions"
+  ],
+  "snapshot": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
+      "ui_build_hash": "685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+    "status": "partial",
+    "calls_reserved": 0,
+    "global_cache_matches_package": true,
+    "cached_stdio_tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status"
+    ],
+    "host_dynamic_discovery": "not asserted",
+    "disk_matches_running_build": true,
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "served_js_hash_matches": true
+  },
+  "commit_082_vs_testing034_files": [
+    {
+      "path": "research_service/domains.py",
+      "commit_blob_sha256": "e90d705f27479821d0bc2274ae9d171e7726390299760a91348b0891832ab25a",
+      "working_tree_sha256": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "LF_normalized_bytes_equal": true
+    },
+    {
+      "path": "research_service/source_associations.py",
+      "commit_blob_sha256": "e83e83b9183a6d851fe72d0d9d56f584f326f97425f48b7f1dc3e1ee46cacefc",
+      "working_tree_sha256": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "LF_normalized_bytes_equal": true
+    },
+    {
+      "path": "research_service/tavily.py",
+      "commit_blob_sha256": "8c21df45efbb1114e3893481d4ba6a538e91e22ce4269d666b0f3cc04d35d5c7",
+      "working_tree_sha256": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "LF_normalized_bytes_equal": true
+    }
+  ],
+  "real_source_model_calls": 0,
+  "service_restarted": false,
+  "independent_current_ui": "pending",
+  "release_verdict": "not_ready"
+}

@@ -1,0 +1,123 @@
+<!doctype html><meta charset="utf-8"><h1>Read-only revision view and unrecorded group state</h1><pre>Only research_service/static/research.js changed. Read-only selector renders report, hard conditions, exclusions, documents, evidence, assessments and groups exclusively from selected revision; missing legacy fields unknown, no fallback. Current form values retained, historical selection disables mutation buttons and submit plus handler guards. Return to current re-enables according to actual status. New/open task resets selection. JSON exports full live saved task including revisions; Markdown downloads exact selected report bytes with vN filename, no network. Missing report refused. Missing/mismatched group revision metadata displays unrecorded, computed empty groups displays zero, card labels consistent.
+Author validation: actual installed Edge headless with original upstream DOM, extension JS, all browser network routes fulfilled locally, no upstream scripts or live backend in fixture. Assert same-ID old/current quote separation, old group/condition matrix, legacy no-fallback, current unsaved form preserved, zero selection requests/POST, exact selected Markdown bytes, complete JSON, group-state distinctions. This is a browser fixture, not full live original-script CUA acceptance. Initial fixture lacked UTF-8 response charset and failed parsing; corrected fixture headers before final pass. No service restart or adapter/backend edits. Read-only runtime/cached MCP snapshot passed, served JS hash matches.
+F09 prior independent034/acceptance034 applies to recorded source hashes, not a blanket full-release verdict. Recomputed three questioned files with binary git show: working tree differs by CRLF/LF and normalized bytes are equal (both hashes below); please cross-check contrary earlier audit. No code mutation was needed. Historical failure reports preserved. Detailed/Deep and relevance filtering not included; leader031 live coverage is collection evidence, not semantic relevance acceptance.</pre><pre>{
+  &quot;scope&quot;: &quot;read-only historical UI and legacy group-state display only&quot;,
+  &quot;browser_fixture&quot;: {
+    &quot;passed&quot;: [
+      &quot;same-ID historical report/condition/quote isolation&quot;,
+      &quot;legacy missing unknown no fallback&quot;,
+      &quot;selection zero requests&quot;,
+      &quot;mutations disabled historical&quot;,
+      &quot;current unsaved form retained&quot;,
+      &quot;selected Markdown exact bytes/version filename&quot;,
+      &quot;computed zero versus unrecorded groups&quot;,
+      &quot;zero POST&quot;
+    ],
+    &quot;requests&quot;: [
+      {
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/site/styles.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/extension/research.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/extension/research.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/sources&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/export&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;real_network_requests&quot;: 0
+  },
+  &quot;additional_assertions&quot;: [
+    &quot;historical group and condition matrix&quot;,
+    &quot;JSON download equals full task including revisions&quot;
+  ],
+  &quot;snapshot&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a&quot;,
+      &quot;ui_build_hash&quot;: &quot;685a2e9e2413d20de38a890e06eaa2bd07201d67aa8fbd2ca52ceb0c6da10862&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 0,
+    &quot;global_cache_matches_package&quot;: true,
+    &quot;cached_stdio_tools&quot;: [
+      &quot;create_research&quot;,
+      &quot;get_research&quot;,
+      &quot;get_results&quot;,
+      &quot;cancel_research&quot;,
+      &quot;revise_research&quot;,
+      &quot;resume_research&quot;,
+      &quot;list_research&quot;,
+      &quot;export_results&quot;,
+      &quot;get_source_status&quot;
+    ],
+    &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+    &quot;disk_matches_running_build&quot;: true,
+    &quot;css_sha256&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+    &quot;served_js_hash_matches&quot;: true
+  },
+  &quot;commit_082_vs_testing034_files&quot;: [
+    {
+      &quot;path&quot;: &quot;research_service/domains.py&quot;,
+      &quot;commit_blob_sha256&quot;: &quot;e90d705f27479821d0bc2274ae9d171e7726390299760a91348b0891832ab25a&quot;,
+      &quot;working_tree_sha256&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+      &quot;LF_normalized_bytes_equal&quot;: true
+    },
+    {
+      &quot;path&quot;: &quot;research_service/source_associations.py&quot;,
+      &quot;commit_blob_sha256&quot;: &quot;e83e83b9183a6d851fe72d0d9d56f584f326f97425f48b7f1dc3e1ee46cacefc&quot;,
+      &quot;working_tree_sha256&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+      &quot;LF_normalized_bytes_equal&quot;: true
+    },
+    {
+      &quot;path&quot;: &quot;research_service/tavily.py&quot;,
+      &quot;commit_blob_sha256&quot;: &quot;8c21df45efbb1114e3893481d4ba6a538e91e22ce4269d666b0f3cc04d35d5c7&quot;,
+      &quot;working_tree_sha256&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+      &quot;LF_normalized_bytes_equal&quot;: true
+    }
+  ],
+  &quot;real_source_model_calls&quot;: 0,
+  &quot;service_restarted&quot;: false,
+  &quot;independent_current_ui&quot;: &quot;pending&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre>

@@ -194,4 +194,4 @@ codex plugin marketplace remove research-codex-local
 
 F09 仅按保守规范化原链接、至少512非空白字符的已读正文/摘录精确匹配、或有原始 provider 字段依据的专利 family 分组，保留文档和引用；未分组也不证明独立性。JSON、模型上下文和界面列出判据与成员。
 
-新修订在更新前保存完整文档、证据、报告、条件和分组到 revisions；按 revision_id 与 evidence_id 解析旧引用。缺失旧快照为 unknown，不能用当前文本补造。只读版本选择器是下一独立批次；当前可在 JSON 检查。证据见 coding015，独立验证待完成，Detailed/Deep 仍未完成。
+新修订在更新前保存完整文档、证据、报告、条件和分组到 revisions；按 revision_id 与 evidence_id 解析旧引用。缺失旧快照为 unknown，不能用当前文本补造。界面提供只读版本选择器，历史缺失字段不回退当前资料；历史查看禁用修改动作，切回当前版本后操作。JSON 导出完整任务全部版本，Markdown 导出所选版本报告。F09 独立034局部通过；本轮 UI 证据见 coding016，独立测试与真实页面验收待完成，Detailed/Deep 仍未完成。
