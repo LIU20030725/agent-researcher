@@ -102,5 +102,20 @@
     "cached_mcp_tools": 7,
     "global_user_config_changed": false,
     "current_chat_plugin_discovery": "not tested"
+  },
+  "latest_ui_fix": {
+    "status": "implemented; browser acceptance pending",
+    "report": "reports/coding-005.html",
+    "service_restart_required": true,
+    "checks": [
+      "node syntax passed",
+      "19 UpdatedBehavior passed",
+      "SQLite ordering, revision, summary and limit passed"
+    ],
+    "next": [
+      "integrate released bilibili_raw",
+      "integrate released assessment within model budget"
+    ],
+    "global_plugin_install": "acknowledged; current host dynamic discovery not accepted"
   }
 }

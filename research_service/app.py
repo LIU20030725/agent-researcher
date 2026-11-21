@@ -59,6 +59,11 @@ async def create_research(brief: ResearchBrief):
     return {**task, 'view_url': f"http://127.0.0.1:8765/?task_id={task['task_id']}"}
 
 
+@app.get('/api/research')
+async def list_research():
+    return {'tasks': store.list_tasks(), 'limit': 100}
+
+
 @app.get('/api/research/{task_id}')
 async def get_research(task_id: str):
     return store.get(task_id)

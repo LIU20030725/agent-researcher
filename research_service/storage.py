@@ -52,6 +52,15 @@ class Store:
             raise KeyError(task_id)
         return json.loads(row[0])
 
+    def list_tasks(self, limit=100):
+        """Bounded summaries from the same durable store used by task views."""
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT data FROM tasks ORDER BY json_extract(data, '$.updated_at') DESC, id DESC LIMIT ?",
+                (max(1, min(limit, 100)),)).fetchall()
+        return [{**{k: t.get(k) for k in ('task_id', 'revision_id', 'status', 'created_at', 'updated_at')},
+                 'query': t.get('brief', {}).get('query', '')} for t in (json.loads(r[0]) for r in rows)]
+
     def reserve_quota(self, bucket, period, limit, units=1):
         """Conservative reservations survive errors, cancellation and restart."""
         with self.lock:
