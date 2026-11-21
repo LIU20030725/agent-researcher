@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><h1>两项P2下批独立验收计划（未执行）</h1><p>等待明确冻结提交。仅准备夹具与期望，不运行应用、不修改app。查询检查以实际执行parser为准；坏记录恢复必须经过真实lifespan与服务读取，不以辅助函数异常捕获替代。</p><pre>{
+  &quot;state&quot;: &quot;prepared_not_executed&quot;,
+  &quot;awaiting&quot;: &quot;Explicit next frozen commit and handoff from coding/leader;43095f1 failures remain retained&quot;,
+  &quot;scope&quot;: &quot;Independent real parser, actual ASGI handlers and actual lifespan with isolated SQLite and subprocess restarts; no source/model requests, no application edits, no8765/8766&quot;,
+  &quot;baseline&quot;: [
+    &quot;reports/testing-048-evidence.json&quot;,
+    &quot;reports/leader-codex-clarification-052.json&quot;
+  ],
+  &quot;query_cases&quot;: [
+    {
+      &quot;case&quot;: &quot;root052 exact query&quot;,
+      &quot;fixture&quot;: &quot;metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment&quot;,
+      &quot;expected&quot;: &quot;16-token query gets actionable validation/diagnosis before materialization or dispatch; do not silently truncate&quot;
+    },
+    {
+      &quot;case&quot;: &quot;actual execution parser boundaries&quot;,
+      &quot;fixtures&quot;: {
+        &quot;words12&quot;: &quot;word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11&quot;,
+        &quot;words13&quot;: &quot;word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12&quot;,
+        &quot;token40&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;token41&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;chinese_long_unspaced&quot;: &quot;金属表面缺陷检测只有少量正常图片需要本地部署并定位缺陷区域不能使用任何云端服务&quot;,
+        &quot;chinese_long_spaced&quot;: &quot;金属表面 缺陷检测 正常图片 本地部署 定位区域 无标注 少样本 开源方法 训练数据 推理部署 评价指标 证据缺口 附加词&quot;
+      },
+      &quot;method&quot;: &quot;Invoke frozen actual arxiv execution build_query parser for each exact fixture, then compare create/update/diagnosis/consume behavior with that result. Record accepted tokens/output or exact rejection; do not impose whitespace assumptions on Chinese text.&quot;,
+      &quot;expected&quot;: &quot;Validation aligns with actual parser;12/13 words and40/41 token characters have recorded boundaries, no parser-incompatible ready/start path&quot;
+    },
+    {
+      &quot;case&quot;: &quot;source-specific gate and preservation&quot;,
+      &quot;method&quot;: &quot;Same raw query across arxiv selected, web-only, and absent/empty sources; test fallback from raw query versus explicit source_queries.arxiv. Preserve long raw request, original brief query, hard conditions and exclusions byte-for-byte when correcting only dedicated arxiv query.&quot;,
+      &quot;expected&quot;: &quot;arxiv parser restriction applied only when arxiv selected; unrelated source requirements remain their own gates; no silent raw-text/condition truncation&quot;
+    },
+    {
+      &quot;case&quot;: &quot;legacy ready GET diagnostic without writes&quot;,
+      &quot;method&quot;: &quot;Seed old ready draft using prior frozen43095f1 schema/fixture in isolated DB, reopen new implementation. GET current/history repeatedly through actual HTTP and MCP if new diagnosis exposed. Compare exact draft/version/outbox/task rows, version, brief_hash and SQLite total_changes before/after.&quot;,
+      &quot;expected&quot;: &quot;Actionable diagnostic may be computed in response; no version/hash/DB mutation and no dispatch&quot;
+    },
+    {
+      &quot;case&quot;: &quot;consume revalidates legacy authorization&quot;,
+      &quot;method&quot;: &quot;Attempt actual start on old ready invalid-query draft using previously matching version/hash and valid synthetic evidence. Inspect all durable tables and enqueue/network spies.&quot;,
+      &quot;expected&quot;: &quot;Rejected with meaningful error; zero task and outbox creation, zero claim/enqueue; rejected transaction leaves original draft unchanged&quot;
+    },
+    {
+      &quot;case&quot;: &quot;corrected dedicated query new version&quot;,
+      &quot;method&quot;: &quot;Update only source_queries.arxiv to parser-valid query, preserve original raw text/conditions; check new version/hash. Try old expected_version/hash then current confirmation.&quot;,
+      &quot;expected&quot;: &quot;Old confirmation rejected without mutation; new exact card starts one fixed ID with worker spy, no actual source/model call&quot;
+    }
+  ],
+  &quot;recovery_cases&quot;: [
+    {
+      &quot;case&quot;: &quot;missing immutable version baseline&quot;,
+      &quot;method&quot;: &quot;Actual prepared outbox referencing deliberately removed immutable version row; run actual app lifespan, not merely recover_prepared_launches directly.&quot;,
+      &quot;expected&quot;: &quot;Bad row durably isolated with original identity/raw record and diagnostic; no task or dispatch for it; health/read APIs available&quot;
+    },
+    {
+      &quot;case&quot;: &quot;malformed JSON and wrong structural types&quot;,
+      &quot;method&quot;: &quot;After reading frozen contract, seed malformed outbox JSON and promised supported invalid types (e.g.null/list/scalar/missing required keys), plus invalid referenced version data as applicable. Preserve exact input bytes; enumerate supported versus out-of-contract cases explicitly.&quot;,
+      &quot;expected&quot;: &quot;Per-record corruption isolated with actionable diagnostic and original record retained; no arbitrary expansion of author promises into pass claims&quot;
+    },
+    {
+      &quot;case&quot;: &quot;mixed corrupt and legal prepared records&quot;,
+      &quot;method&quot;: &quot;Place corrupt records before/between valid prepared rows; enter real lifespan, inspect all fixed task IDs and actual HTTP reads during service availability.&quot;,
+      &quot;expected&quot;: &quot;Valid prepared rows still materialize under original fixed IDs then recover safely; corrupt rows isolated; no automatic workers/models/sources&quot;
+    },
+    {
+      &quot;case&quot;: &quot;restart termination and no replay&quot;,
+      &quot;method&quot;: &quot;Stop/restart actual service subprocess against same synthetic DB at least twice; bounded readiness deadline and event logs; compare quarantine cardinality/diagnostics/IDs and tasks.&quot;,
+      &quot;expected&quot;: &quot;No repeated prepared infinite loop, no duplicate quarantine/task, no enqueue/dispatch; locks released/reacquired normally&quot;
+    },
+    {
+      &quot;case&quot;: &quot;database I/O failure must propagate&quot;,
+      &quot;method&quot;: &quot;Inject sqlite3.OperationalError with disk-I/O failure at a genuine DB operation during actual lifespan, outside corrupt-record parsing; record injection point and propagation. Use a delegating connection proxy only if required, never replace whole recovery function.&quot;,
+      &quot;expected&quot;: &quot;Fatal DB failure prevents startup and remains visible; not mislabeled per-record corruption or swallowed; lock released for later recovery&quot;
+    }
+  ],
+  &quot;evidence&quot;: &quot;New fixed commit and module hashes before/after; actual parser outputs; HTTP status/body; exact persisted rows/hashes and total_changes; subprocess PID/lifespan startup/exit/recovery events; quarantine records and diagnostics; worker/network deny logs; dedicated HTML/JSON per execution round&quot;,
+  &quot;limits&quot;: &quot;Preparation only. Root052 query is leader real-host evidence; next independent fixture does not replace host behavioral acceptance. Actual lifespan is mandatory for recovery verdict; injected DB I/O is explicitly simulated, not physical disk failure. Preserve old046–048 and root052 failures.&quot;
+}</pre>

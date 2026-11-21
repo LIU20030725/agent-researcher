@@ -1,0 +1,78 @@
+{
+  "state": "prepared_not_executed",
+  "awaiting": "Explicit next frozen commit and handoff from coding/leader;43095f1 failures remain retained",
+  "scope": "Independent real parser, actual ASGI handlers and actual lifespan with isolated SQLite and subprocess restarts; no source/model requests, no application edits, no8765/8766",
+  "baseline": [
+    "reports/testing-048-evidence.json",
+    "reports/leader-codex-clarification-052.json"
+  ],
+  "query_cases": [
+    {
+      "case": "root052 exact query",
+      "fixture": "metal surface defect detection localization normal images only limited training data unsupervised anomaly detection local deployment",
+      "expected": "16-token query gets actionable validation/diagnosis before materialization or dispatch; do not silently truncate"
+    },
+    {
+      "case": "actual execution parser boundaries",
+      "fixtures": {
+        "words12": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11",
+        "words13": "word0 word1 word2 word3 word4 word5 word6 word7 word8 word9 word10 word11 word12",
+        "token40": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "token41": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "chinese_long_unspaced": "金属表面缺陷检测只有少量正常图片需要本地部署并定位缺陷区域不能使用任何云端服务",
+        "chinese_long_spaced": "金属表面 缺陷检测 正常图片 本地部署 定位区域 无标注 少样本 开源方法 训练数据 推理部署 评价指标 证据缺口 附加词"
+      },
+      "method": "Invoke frozen actual arxiv execution build_query parser for each exact fixture, then compare create/update/diagnosis/consume behavior with that result. Record accepted tokens/output or exact rejection; do not impose whitespace assumptions on Chinese text.",
+      "expected": "Validation aligns with actual parser;12/13 words and40/41 token characters have recorded boundaries, no parser-incompatible ready/start path"
+    },
+    {
+      "case": "source-specific gate and preservation",
+      "method": "Same raw query across arxiv selected, web-only, and absent/empty sources; test fallback from raw query versus explicit source_queries.arxiv. Preserve long raw request, original brief query, hard conditions and exclusions byte-for-byte when correcting only dedicated arxiv query.",
+      "expected": "arxiv parser restriction applied only when arxiv selected; unrelated source requirements remain their own gates; no silent raw-text/condition truncation"
+    },
+    {
+      "case": "legacy ready GET diagnostic without writes",
+      "method": "Seed old ready draft using prior frozen43095f1 schema/fixture in isolated DB, reopen new implementation. GET current/history repeatedly through actual HTTP and MCP if new diagnosis exposed. Compare exact draft/version/outbox/task rows, version, brief_hash and SQLite total_changes before/after.",
+      "expected": "Actionable diagnostic may be computed in response; no version/hash/DB mutation and no dispatch"
+    },
+    {
+      "case": "consume revalidates legacy authorization",
+      "method": "Attempt actual start on old ready invalid-query draft using previously matching version/hash and valid synthetic evidence. Inspect all durable tables and enqueue/network spies.",
+      "expected": "Rejected with meaningful error; zero task and outbox creation, zero claim/enqueue; rejected transaction leaves original draft unchanged"
+    },
+    {
+      "case": "corrected dedicated query new version",
+      "method": "Update only source_queries.arxiv to parser-valid query, preserve original raw text/conditions; check new version/hash. Try old expected_version/hash then current confirmation.",
+      "expected": "Old confirmation rejected without mutation; new exact card starts one fixed ID with worker spy, no actual source/model call"
+    }
+  ],
+  "recovery_cases": [
+    {
+      "case": "missing immutable version baseline",
+      "method": "Actual prepared outbox referencing deliberately removed immutable version row; run actual app lifespan, not merely recover_prepared_launches directly.",
+      "expected": "Bad row durably isolated with original identity/raw record and diagnostic; no task or dispatch for it; health/read APIs available"
+    },
+    {
+      "case": "malformed JSON and wrong structural types",
+      "method": "After reading frozen contract, seed malformed outbox JSON and promised supported invalid types (e.g.null/list/scalar/missing required keys), plus invalid referenced version data as applicable. Preserve exact input bytes; enumerate supported versus out-of-contract cases explicitly.",
+      "expected": "Per-record corruption isolated with actionable diagnostic and original record retained; no arbitrary expansion of author promises into pass claims"
+    },
+    {
+      "case": "mixed corrupt and legal prepared records",
+      "method": "Place corrupt records before/between valid prepared rows; enter real lifespan, inspect all fixed task IDs and actual HTTP reads during service availability.",
+      "expected": "Valid prepared rows still materialize under original fixed IDs then recover safely; corrupt rows isolated; no automatic workers/models/sources"
+    },
+    {
+      "case": "restart termination and no replay",
+      "method": "Stop/restart actual service subprocess against same synthetic DB at least twice; bounded readiness deadline and event logs; compare quarantine cardinality/diagnostics/IDs and tasks.",
+      "expected": "No repeated prepared infinite loop, no duplicate quarantine/task, no enqueue/dispatch; locks released/reacquired normally"
+    },
+    {
+      "case": "database I/O failure must propagate",
+      "method": "Inject sqlite3.OperationalError with disk-I/O failure at a genuine DB operation during actual lifespan, outside corrupt-record parsing; record injection point and propagation. Use a delegating connection proxy only if required, never replace whole recovery function.",
+      "expected": "Fatal DB failure prevents startup and remains visible; not mislabeled per-record corruption or swallowed; lock released for later recovery"
+    }
+  ],
+  "evidence": "New fixed commit and module hashes before/after; actual parser outputs; HTTP status/body; exact persisted rows/hashes and total_changes; subprocess PID/lifespan startup/exit/recovery events; quarantine records and diagnostics; worker/network deny logs; dedicated HTML/JSON per execution round",
+  "limits": "Preparation only. Root052 query is leader real-host evidence; next independent fixture does not replace host behavioral acceptance. Actual lifespan is mandatory for recovery verdict; injected DB I/O is explicitly simulated, not physical disk failure. Preserve old046–048 and root052 failures."
+}
