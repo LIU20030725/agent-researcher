@@ -1,6 +1,7 @@
 import asyncio
 from .bilibili import Bilibili, SourceError
 from .storage import now
+from .arxiv import Arxiv
 
 
 class ResearchService:
@@ -8,17 +9,18 @@ class ResearchService:
         self.store = store
         self.workers = {}
         self.source = Bilibili()
+        self.arxiv = Arxiv()
 
     def create(self, brief):
         task = self.store.create(brief.model_dump())
         self.workers[task['task_id']] = asyncio.create_task(self.run(task['task_id']))
         return task
 
-    async def invoke(self, task, operation, fn):
+    async def invoke(self, task, operation, fn, platform='bilibili'):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
             raise SourceError('quota_exhausted', 'Task call limit reached; no request sent.')
         task['calls_reserved'] += 1
-        run = dict(platform='bilibili', operation=operation, query=task['brief']['query'], status='running', started_at=now(), backend_version='bilibili-cli 0.6.2', result_count=0, retries=0)
+        run = dict(platform=platform, operation=operation, query=task['brief']['query'], status='running', started_at=now(), backend_version='bilibili-cli 0.6.2' if platform == 'bilibili' else 'arxiv-atom-v1', result_count=0, retries=0)
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
         try:
@@ -42,15 +44,25 @@ class ResearchService:
         self.store.save(task)
         try:
             for source in dict.fromkeys(task['brief']['sources']):
+                if source == 'arxiv':
+                    try:
+                        docs = await self.invoke(task, 'search', lambda: self.arxiv.search(task['brief']['query'], task['brief']['max_results']), platform='arxiv')
+                        task['documents'].extend(docs)
+                    except SourceError as exc:
+                        task['gaps'].append('arxiv: ' + exc.message)
+                        if exc.status == 'quota_exhausted':
+                            task['source_runs'].append(dict(platform=source, status=exc.status, result_count=0, error=exc.message))
+                    continue
                 if source != 'bilibili':
                     task['source_runs'].append(dict(platform=source, status='unconfigured', result_count=0, error='Not enabled: validated free configuration and adapter required.'))
                     task['gaps'].append(source + ': not enabled; no request sent.')
                     continue
                 try:
                     docs = await self.invoke(task, 'search', lambda: self.source.search(task['brief']['query'], task['brief']['max_results']))
-                    task['documents'] = docs
+                    offset = len(task['documents'])
+                    task['documents'].extend(docs)
                     for i, doc in enumerate(docs):
-                        task['documents'][i] = await self.invoke(task, 'fetch', lambda doc=doc: self.source.fetch(doc['original_id'], task['brief']['query']))
+                        task['documents'][offset + i] = await self.invoke(task, 'fetch', lambda doc=doc: self.source.fetch(doc['original_id'], task['brief']['query']))
                 except SourceError as exc:
                     task['gaps'].append('bilibili: ' + exc.message)
                     if exc.status == 'quota_exhausted':
@@ -73,7 +85,7 @@ class ResearchService:
         lines += ['- ' + x for x in task['brief']['hard_conditions']]
         lines += ['', '## Sources']
         for doc in task['documents']:
-            lines += [f"- {doc['title']} — {doc['url']} ({doc['read_depth']}; subtitles not requested)"]
+            lines += [f"- {doc['title']} — {doc['url']} ({doc['read_depth']})"]
         lines += ['', '## Gaps'] + ['- ' + x for x in task['gaps']]
         return '\n'.join(lines)
 

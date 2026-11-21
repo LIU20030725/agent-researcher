@@ -1,4 +1,5 @@
 import os
+import hashlib
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
@@ -9,6 +10,7 @@ from .storage import Store, StaleTaskError
 from .service import ResearchService
 
 ROOT = Path(__file__).resolve().parents[1]
+BUILD_HASH = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
 store = Store(os.environ.get('RESEARCH_DB', str(ROOT / 'state/research.sqlite3')))
 service = ResearchService(store)
 
@@ -48,7 +50,7 @@ async def stale(request, exc):
 
 @app.get('/health')
 async def health():
-    return {'status': 'ok', 'mode': 'metadata-only', 'paid_sources': False}
+    return {'status': 'ok', 'mode': 'metadata-only', 'paid_sources': False, 'build_hash': BUILD_HASH, 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
 
 
 @app.post('/api/research', status_code=202)
@@ -89,7 +91,8 @@ async def export_results(task_id: str, format: str = 'json'):
 async def get_source_status():
     import shutil
     return {'bilibili': {'status': 'unverified' if shutil.which('bili') else 'unconfigured', 'backend_version': '0.6.2', 'capabilities': ['search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False},
-            **{s: {'status': 'unconfigured', 'paid': False} for s in ('web', 'youtube', 'patents', 'x')}}
+            'arxiv': {'status': 'unverified', 'backend_version': 'arxiv-atom-v1', 'capabilities': ['search', 'fetch'], 'read_depth': 'abstract', 'paid': False},
+            **{s: {'status': 'unconfigured', 'paid': False} for s in ('web', 'youtube', 'patents', 'x', 'local')}}
 
 
 frontend = ROOT / 'upstream/frontend'

@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
         a.textContent = doc.title;
         a.href = doc.url;
         a.target = '_blank'; a.rel = 'noopener noreferrer';
-        p.append(a, document.createTextNode(` · ${doc.read_depth} · subtitles: ${doc.subtitle_status}`));
+        p.append(a, document.createTextNode(` · ${doc.read_depth}${doc.platform === 'bilibili' ? ' · subtitles: ' + doc.subtitle_status : ''}`));
         report.append(p);
       }
       if (['queued', 'running'].includes(task.status)) setTimeout(refresh, 1000);

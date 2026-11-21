@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Coding 002</title><style>body{font:16px/1.65 system-ui;margin:40px;max-width:1200px}pre{white-space:pre-wrap;background:#f5f5f5;padding:16px}</style><h1>开发第2轮：arXiv真实摘要与GPTR运行契约</h1><p>仍非M0/M1整体完成。arXiv一次公开API请求返回2篇摘要，保留原ID、发布日期、更新日期、作者、原始Atom，读取层级abstract，无PDF/全文承诺。HTTP任务来源调用预算1，实际calls_reserved=1。</p><h2>复现与期望/实际</h2><p>POST /api/research: query=anomaly detection, sources=[arxiv], max_results=2, max_source_calls=1。期望两条摘要和真实时间字段；实际通过。HTTP非200、429、解析错误分别结构化失败，未做自动重试（这些失败边界尚待独立测试）。</p><p>实际GPTResearcher已安装到Python3.12.11虚拟环境，pip check通过；真实构造器及write_report空context路径执行成功，在socket网络禁用下返回明确无材料拒答、网络尝试0、embedding未初始化。此为实际底座契约探测，不是模型研究或网页研究成功。MCPRetriever可选依赖缺失warning，当前该路径禁用。</p><h2>修复与剩余问题</h2><p>P1：空字段/错误结构/旧快照覆盖已由独立testing-003复验通过（19离线+13HTTP/MCP）。新增health build_hash供运行版本核对。P1 OPEN：原版网页研究、内部费用守卫、模型配置尚未接通；B站CLI确实丢弃pubdate，现有null是未知，行业时间窗不得声称命中。下一轮做项目内只读薄包装，保留原始pubdate。Python约束已统一为3.12+，新增egg-info忽略。未读浏览器凭据、未注册账号、无付费源调用。</p><h2>GPTR契约实测</h2><pre>{
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;import&quot;: &quot;passed&quot;,
+  &quot;constructor&quot;: &quot;passed&quot;,
+  &quot;write_report_empty_context&quot;: &quot;abstained&quot;,
+  &quot;network_attempts&quot;: 0,
+  &quot;embedding_initialized&quot;: false,
+  &quot;live_model_report&quot;: false,
+  &quot;result&quot;: &quot;I could not gather any source material for \&quot;Contract probe with no sources\&quot;. No sources were retrieved (searches may have returned nothing or been blocked), so I am not able to produce a reliable, sourced report.&quot;
+}</pre><h2>arXiv真实任务</h2><pre>{
+  &quot;task_id&quot;: &quot;65fd51e4080347efb83a9dcc4c143b62&quot;,
+  &quot;revision_id&quot;: 1,
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;created_at&quot;: &quot;2026-11-21T15:51:43.129577+00:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:51:44.800076+00:00&quot;,
+  &quot;brief&quot;: {
+    &quot;query&quot;: &quot;anomaly detection&quot;,
+    &quot;hard_conditions&quot;: [],
+    &quot;exclusions&quot;: [],
+    &quot;outline&quot;: [],
+    &quot;sources&quot;: [
+      &quot;arxiv&quot;
+    ],
+    &quot;max_source_calls&quot;: 1,
+    &quot;max_results&quot;: 2
+  },
+  &quot;source_runs&quot;: [
+    {
+      &quot;platform&quot;: &quot;arxiv&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;query&quot;: &quot;anomaly detection&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T15:51:43.137077+00:00&quot;,
+      &quot;backend_version&quot;: &quot;arxiv-atom-v1&quot;,
+      &quot;result_count&quot;: 2,
+      &quot;retries&quot;: 0,
+      &quot;finished_at&quot;: &quot;2026-11-21T15:51:44.785076+00:00&quot;
+    }
+  ],
+  &quot;documents&quot;: [
+    {
+      &quot;document_id&quot;: &quot;arxiv:2406.16308v1&quot;,
+      &quot;platform&quot;: &quot;arxiv&quot;,
+      &quot;original_id&quot;: &quot;2406.16308v1&quot;,
+      &quot;url&quot;: &quot;https://arxiv.org/abs/2406.16308v1&quot;,
+      &quot;title&quot;: &quot;Anomaly Detection of Tabular Data Using LLMs&quot;,
+      &quot;author&quot;: [
+        &quot;Aodong Li&quot;,
+        &quot;Yunhan Zhao&quot;,
+        &quot;Chen Qiu&quot;,
+        &quot;Marius Kloft&quot;,
+        &quot;Padhraic Smyth&quot;,
+        &quot;Maja Rudolph&quot;,
+        &quot;Stephan Mandt&quot;
+      ],
+      &quot;published_at&quot;: &quot;2024-06-24T04:17:03Z&quot;,
+      &quot;fetched_at&quot;: &quot;2026-11-21T15:51:44.783075+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2024-06-24T04:17:03Z&quot;,
+      &quot;description&quot;: &quot;Large language models (LLMs) have shown their potential in long-context understanding and mathematical reasoning. In this paper, we study the problem of using LLMs to detect tabular anomalies and show that pre-trained LLMs are zero-shot batch-level anomaly detectors. That is, without extra distribution-specific model fitting, they can discover hidden outliers in a batch of data, demonstrating their ability to identify low-density data regions. For LLMs that are not well aligned with anomaly detection and frequently output factual errors, we apply simple yet effective data-generating processes to simulate synthetic batch-level anomaly detection datasets and propose an end-to-end fine-tuning strategy to bring out the potential of LLMs in detecting real anomalies. Experiments on a large anomaly detection benchmark (ODDS) showcase i) GPT-4 has on-par performance with the state-of-the-art transductive learning-based anomaly detection methods and ii) the efficacy of our synthetic dataset and fine-tuning strategy in aligning LLMs to this task.&quot;,
+      &quot;read_depth&quot;: &quot;abstract&quot;,
+      &quot;backend_version&quot;: &quot;arxiv-atom-v1&quot;,
+      &quot;raw&quot;: &quot;&lt;ns0:entry xmlns:ns0=\&quot;http://www.w3.org/2005/Atom\&quot; xmlns:ns1=\&quot;http://arxiv.org/schemas/atom\&quot;&gt;\n    &lt;ns0:id&gt;http://arxiv.org/abs/2406.16308v1&lt;/ns0:id&gt;\n    &lt;ns0:title&gt;Anomaly Detection of Tabular Data Using LLMs&lt;/ns0:title&gt;\n    &lt;ns0:updated&gt;2024-06-24T04:17:03Z&lt;/ns0:updated&gt;\n    &lt;ns0:link href=\&quot;https://arxiv.org/abs/2406.16308v1\&quot; rel=\&quot;alternate\&quot; type=\&quot;text/html\&quot; /&gt;\n    &lt;ns0:link href=\&quot;https://arxiv.org/pdf/2406.16308v1\&quot; rel=\&quot;related\&quot; type=\&quot;application/pdf\&quot; title=\&quot;pdf\&quot; /&gt;\n    &lt;ns0:summary&gt;Large language models (LLMs) have shown their potential in long-context understanding and mathematical reasoning. In this paper, we study the problem of using LLMs to detect tabular anomalies and show that pre-trained LLMs are zero-shot batch-level anomaly detectors. That is, without extra distribution-specific model fitting, they can discover hidden outliers in a batch of data, demonstrating their ability to identify low-density data regions. For LLMs that are not well aligned with anomaly detection and frequently output factual errors, we apply simple yet effective data-generating processes to simulate synthetic batch-level anomaly detection datasets and propose an end-to-end fine-tuning strategy to bring out the potential of LLMs in detecting real anomalies. Experiments on a large anomaly detection benchmark (ODDS) showcase i) GPT-4 has on-par performance with the state-of-the-art transductive learning-based anomaly detection methods and ii) the efficacy of our synthetic dataset and fine-tuning strategy in aligning LLMs to this task.&lt;/ns0:summary&gt;\n    &lt;ns0:category term=\&quot;cs.LG\&quot; scheme=\&quot;http://arxiv.org/schemas/atom\&quot; /&gt;\n    &lt;ns0:category term=\&quot;cs.AI\&quot; scheme=\&quot;http://arxiv.org/schemas/atom\&quot; /&gt;\n    &lt;ns0:category term=\&quot;cs.CL\&quot; scheme=\&quot;http://arxiv.org/schemas/atom\&quot; /&gt;\n    &lt;ns0:published&gt;2024-06-24T04:17:03Z&lt;/ns0:published&gt;\n    &lt;ns1:comment&gt;accepted at the Anomaly Detection with Foundation Models workshop&lt;/ns1:comment&gt;\n    &lt;ns1:primary_category term=\&quot;cs.LG\&quot; /&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Aodong Li&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Yunhan Zhao&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Chen Qiu&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Marius Kloft&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Padhraic Smyth&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Maja Rudolph&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Stephan Mandt&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n  &lt;/ns0:entry&gt;\n  &quot;,
+      &quot;query&quot;: &quot;anomaly detection&quot;
+    },
+    {
+      &quot;document_id&quot;: &quot;arxiv:1610.06761v1&quot;,
+      &quot;platform&quot;: &quot;arxiv&quot;,
+      &quot;original_id&quot;: &quot;1610.06761v1&quot;,
+      &quot;url&quot;: &quot;https://arxiv.org/abs/1610.06761v1&quot;,
+      &quot;title&quot;: &quot;Maximally Divergent Intervals for Anomaly Detection&quot;,
+      &quot;author&quot;: [
+        &quot;Erik Rodner&quot;,
+        &quot;Björn Barz&quot;,
+        &quot;Yanira Guanche&quot;,
+        &quot;Milan Flach&quot;,
+        &quot;Miguel Mahecha&quot;,
+        &quot;Paul Bodesheim&quot;,
+        &quot;Markus Reichstein&quot;,
+        &quot;Joachim Denzler&quot;
+      ],
+      &quot;published_at&quot;: &quot;2016-10-21T12:30:30Z&quot;,
+      &quot;fetched_at&quot;: &quot;2026-11-21T15:51:44.783075+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2016-10-21T12:30:30Z&quot;,
+      &quot;description&quot;: &quot;We present new methods for batch anomaly detection in multivariate time series. Our methods are based on maximizing the Kullback-Leibler divergence between the data distribution within and outside an interval of the time series. An empirical analysis shows the benefits of our algorithms compared to methods that treat each time step independently from each other without optimizing with respect to all possible intervals.&quot;,
+      &quot;read_depth&quot;: &quot;abstract&quot;,
+      &quot;backend_version&quot;: &quot;arxiv-atom-v1&quot;,
+      &quot;raw&quot;: &quot;&lt;ns0:entry xmlns:ns0=\&quot;http://www.w3.org/2005/Atom\&quot; xmlns:ns1=\&quot;http://arxiv.org/schemas/atom\&quot;&gt;\n    &lt;ns0:id&gt;http://arxiv.org/abs/1610.06761v1&lt;/ns0:id&gt;\n    &lt;ns0:title&gt;Maximally Divergent Intervals for Anomaly Detection&lt;/ns0:title&gt;\n    &lt;ns0:updated&gt;2016-10-21T12:30:30Z&lt;/ns0:updated&gt;\n    &lt;ns0:link href=\&quot;https://arxiv.org/abs/1610.06761v1\&quot; rel=\&quot;alternate\&quot; type=\&quot;text/html\&quot; /&gt;\n    &lt;ns0:link href=\&quot;https://arxiv.org/pdf/1610.06761v1\&quot; rel=\&quot;related\&quot; type=\&quot;application/pdf\&quot; title=\&quot;pdf\&quot; /&gt;\n    &lt;ns0:summary&gt;We present new methods for batch anomaly detection in multivariate time series. Our methods are based on maximizing the Kullback-Leibler divergence between the data distribution within and outside an interval of the time series. An empirical analysis shows the benefits of our algorithms compared to methods that treat each time step independently from each other without optimizing with respect to all possible intervals.&lt;/ns0:summary&gt;\n    &lt;ns0:category term=\&quot;stat.ML\&quot; scheme=\&quot;http://arxiv.org/schemas/atom\&quot; /&gt;\n    &lt;ns0:category term=\&quot;cs.LG\&quot; scheme=\&quot;http://arxiv.org/schemas/atom\&quot; /&gt;\n    &lt;ns0:published&gt;2016-10-21T12:30:30Z&lt;/ns0:published&gt;\n    &lt;ns1:comment&gt;ICML Workshop on Anomaly Detection&lt;/ns1:comment&gt;\n    &lt;ns1:primary_category term=\&quot;stat.ML\&quot; /&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Erik Rodner&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Björn Barz&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Yanira Guanche&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Milan Flach&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Miguel Mahecha&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Paul Bodesheim&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Markus Reichstein&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns0:author&gt;\n      &lt;ns0:name&gt;Joachim Denzler&lt;/ns0:name&gt;\n    &lt;/ns0:author&gt;\n    &lt;ns1:doi&gt;10.17871/BACI_ICML2016_Rodner&lt;/ns1:doi&gt;\n    &lt;ns0:link rel=\&quot;related\&quot; href=\&quot;https://doi.org/10.17871/BACI_ICML2016_Rodner\&quot; title=\&quot;doi\&quot; /&gt;\n  &lt;/ns0:entry&gt;\n&quot;,
+      &quot;query&quot;: &quot;anomaly detection&quot;
+    }
+  ],
+  &quot;evidence&quot;: [],
+  &quot;report&quot;: &quot;# anomaly detection\n\nMetadata discovery only; no model synthesis or video transcript reading.\n\n## Hard conditions (unverified)\n\n## Sources\n- Anomaly Detection of Tabular Data Using LLMs — https://arxiv.org/abs/2406.16308v1 (abstract)\n- Maximally Divergent Intervals for Anomaly Detection — https://arxiv.org/abs/1610.06761v1 (abstract)\n\n## Gaps&quot;,
+  &quot;gaps&quot;: [],
+  &quot;revisions&quot;: [],
+  &quot;calls_reserved&quot;: 1,
+  &quot;_storage_version&quot;: 5
+}</pre><h2>机器状态</h2><pre>{
+  &quot;phase&quot;: &quot;M0/M1 implementation, not accepted&quot;,
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;frontend&quot;: &quot;actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition&quot;,
+  &quot;startup&quot;: &quot;.venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765&quot;,
+  &quot;mcp_startup&quot;: &quot;.venv/Scripts/python.exe -m research_service.mcp_server&quot;,
+  &quot;port&quot;: 8765,
+  &quot;api&quot;: [
+    &quot;POST /api/research&quot;,
+    &quot;GET /api/research/{task_id}&quot;,
+    &quot;POST /api/research/{task_id}/cancel&quot;,
+    &quot;POST /api/research/{task_id}/revise&quot;,
+    &quot;GET /api/research/{task_id}/export?format=json|markdown&quot;,
+    &quot;GET /api/sources&quot;,
+    &quot;GET /health&quot;
+  ],
+  &quot;contracts&quot;: [
+    &quot;research_service/models.py&quot;,
+    &quot;research_service/bilibili.py&quot;,
+    &quot;research_service/storage.py&quot;,
+    &quot;research_service/service.py&quot;
+  ],
+  &quot;checks&quot;: [
+    &quot;compileall PASS&quot;,
+    &quot;node --check PASS&quot;,
+    &quot;real HTTP Bilibili search + 2 details PASS&quot;,
+    &quot;zero budget no dispatch PASS&quot;,
+    &quot;revision retains old conditions PASS&quot;,
+    &quot;MCP list_tools + get_research same task PASS&quot;,
+    &quot;upstream git status clean&quot;,
+    &quot;arXiv real HTTP task 2 abstracts PASS&quot;,
+    &quot;GPTR installed dependencies check PASS&quot;,
+    &quot;GPTR actual empty-context writer abstains; 0 network attempts&quot;,
+    &quot;independent testing-003 reports 19 offline and 13 HTTP/MCP checks passed&quot;
+  ],
+  &quot;running&quot;: true,
+  &quot;blockers&quot;: [
+    &quot;model gateway supplied to leader; key/model/token budget still awaiting explicit config&quot;,
+    &quot;GPTR source/model dispatch guards and actual web research not integrated&quot;,
+    &quot;Bilibili 0.6.2 CLI removes pubdate; known unknown for date filtering&quot;,
+    &quot;YouTube/patent/local and original research regression remain&quot;
+  ],
+  &quot;next&quot;: [
+    &quot;project-owned Bilibili raw-field wrapper&quot;,
+    &quot;guarded GPTR full-source integration after explicit model config&quot;,
+    &quot;independent arXiv adapter tests&quot;
+  ],
+  &quot;server_pid&quot;: 39200,
+  &quot;live_task_id&quot;: &quot;ad9bbe7a556d42f78717eba049bd0cf2&quot;,
+  &quot;report&quot;: &quot;reports/coding-002.html&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-21T15:48:02.058580+00:00&quot;,
+  &quot;contract_changes&quot;: [
+    &quot;Store.save rejects stale snapshots with StaleTaskError (HTTP 409), never merges blindly&quot;,
+    &quot;Bilibili.call first probes --version, mock should answer bili, version 0.6.2 then JSON&quot;,
+    &quot;normalize now tolerates null BV/title and preserves fetched_at/published_at (unknown is null)&quot;,
+    &quot;Malformed response object/data raises SourceError&quot;
+  ],
+  &quot;build_hash&quot;: &quot;e7f75815b14c91443560c2c7f95476c7cb9af6421e0567fbeb4110064ed6bdb0&quot;,
+  &quot;arxiv_live_task_id&quot;: &quot;65fd51e4080347efb83a9dcc4c143b62&quot;,
+  &quot;gptr_runtime&quot;: &quot;0.17.0 installed; constructor and empty-source report abstention verified with socket network blocked; no real model report&quot;
+}</pre></html>

@@ -7,4 +7,5 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+*.egg-info/
 upstream/
