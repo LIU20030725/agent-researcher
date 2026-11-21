@@ -1,0 +1,19 @@
+{
+  "synthetic_only": true,
+  "source_calls": 0,
+  "model_calls": 0,
+  "before_hash": "5aae92922471e9761a8daaf52eec93bcb9afd31322869757ef756fd24ab768b7",
+  "after_hash": "5aae92922471e9761a8daaf52eec93bcb9afd31322869757ef756fd24ab768b7",
+  "stable_file": true,
+  "result": {
+    "before_status": "needs_input",
+    "after_status": "ready",
+    "blockers": [],
+    "question_answer": {
+      "channel": "host_attested",
+      "reference": "synthetic-turn-2",
+      "user_text": "I am not sure; please explain the alternatives."
+    },
+    "outcome": "unresolved_answer_became_ready"
+  }
+}
