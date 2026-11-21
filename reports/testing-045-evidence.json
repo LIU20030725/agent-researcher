@@ -1,0 +1,266 @@
+{
+  "role": "testing",
+  "iteration": 45,
+  "snapshot_commit": "09e5edd",
+  "snapshot_hashes": {
+    "js": "5cd1cebf78caaf27706f2807fbc1c10cd08284b5ed8397447c767e90e8aa2b3e",
+    "css": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802",
+    "upstream_html": "dc923f91fa57f3b5d7890d763760f184159c58a3e7d465371621e5d7c0500032"
+  },
+  "snapshot_unchanged": true,
+  "checks": [
+    {
+      "name": "current-empty",
+      "status": "pass"
+    },
+    {
+      "name": "historical-unknown",
+      "status": "pass"
+    },
+    {
+      "name": "isolated read-only and no source-model requests",
+      "status": "pass"
+    }
+  ],
+  "samples": [
+    {
+      "text": "尚无报告；请查看真实来源状态。",
+      "html": "<pre style=\"white-space: pre-wrap;\">尚无报告；请查看真实来源状态。</pre>",
+      "color": "rgb(232, 238, 245)",
+      "background": "rgb(24, 35, 49)",
+      "fontSize": "15.75px",
+      "fontWeight": "400",
+      "ancestors": [
+        {
+          "tag": "PRE",
+          "id": "",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(232, 238, 245)",
+          "background": "rgb(24, 35, 49)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "rx-report-text",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "DIV",
+          "id": "reportContainer",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "margin-div report-container",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(20, 20, 28, 0.8)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "MAIN",
+          "id": "form",
+          "className": "container",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(255, 255, 255, 0.1)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "BODY",
+          "id": "",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(18, 18, 18)",
+          "backgroundImage": "radial-gradient(circle at 30% 20%, rgb(21, 21, 32) 0%, rgb(8, 8, 8) 80%)"
+        },
+        {
+          "tag": "HTML",
+          "id": "",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "linear-gradient(45deg, rgb(26, 26, 46), rgb(8, 25, 47), rgb(15, 35, 81), rgb(26, 26, 46))"
+        }
+      ],
+      "ratio": 13.583769298957414,
+      "name": "current-empty",
+      "expected": "尚无报告；请查看真实来源状态。",
+      "screenshot": "reports/testing-045-current-empty.png"
+    },
+    {
+      "text": "本历史版本未保存报告：unknown。",
+      "html": "<pre style=\"white-space: pre-wrap;\">本历史版本未保存报告：unknown。</pre>",
+      "color": "rgb(232, 238, 245)",
+      "background": "rgb(24, 35, 49)",
+      "fontSize": "15.75px",
+      "fontWeight": "400",
+      "ancestors": [
+        {
+          "tag": "PRE",
+          "id": "",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(232, 238, 245)",
+          "background": "rgb(24, 35, 49)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "rx-report-text",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "DIV",
+          "id": "reportContainer",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "className": "margin-div report-container",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(20, 20, 28, 0.8)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "MAIN",
+          "id": "form",
+          "className": "container",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(255, 255, 255, 0.1)",
+          "backgroundImage": "none"
+        },
+        {
+          "tag": "BODY",
+          "id": "",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(18, 18, 18)",
+          "backgroundImage": "radial-gradient(circle at 30% 20%, rgb(21, 21, 32) 0%, rgb(8, 8, 8) 80%)"
+        },
+        {
+          "tag": "HTML",
+          "id": "",
+          "className": "",
+          "opacity": "1",
+          "filter": "none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(0, 0, 0, 0)",
+          "backgroundImage": "linear-gradient(45deg, rgb(26, 26, 46), rgb(8, 25, 47), rgb(15, 35, 81), rgb(26, 26, 46))"
+        }
+      ],
+      "ratio": 13.583769298957414,
+      "name": "historical-unknown",
+      "expected": "本历史版本未保存报告：unknown。",
+      "screenshot": "reports/testing-045-historical-unknown.png"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/js/showdown.min.js"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/js/purify.min.js"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/cccccccccccccccccccccccccccccccc"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    }
+  ],
+  "external_attempts": [],
+  "errors": [],
+  "loopback_port": 5376,
+  "expected": "Both actual empty-report messages are exact and computed contrast >=4.5:1 with no ancestor opacity/filter reduction",
+  "severity": "Prior low-contrast issue; focused fixed-snapshot verification only",
+  "status": "passed",
+  "report": "reports/testing-045.html",
+  "release_verdict": "not_ready",
+  "limits": [
+    "Isolated renderer: original upstream application scripts removed; fixed09e5edd JS/CSS plus pinned upstream HTML/styles and vendor libraries",
+    "Installed Edge headless with random loopback fixture; no live model/source/service/database access;8765/8766 unused",
+    "Only current empty report and historical missing-report unknown copy measured; integrated UI acceptance remains separate; clarification integration not tested"
+  ]
+}
