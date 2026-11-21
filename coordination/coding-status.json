@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T02:24:25.028484+08:00",
   "phase": "Deep fixed d2/b1/concurrency1 deployed/frozen for independent testing",
-  "latest_commit": "96232c7",
+  "latest_commit": "7f51407",
   "latest_report": "reports/coding-020.html",
   "latest_snapshot": {
     "health": {
@@ -322,7 +322,15 @@
         "research_service/static/research.js": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0"
       },
       "node_resume": false,
-      "real_source_model_calls": 0
+      "real_source_model_calls": 0,
+      "testing_handoff": {
+        "commit": "7f51407",
+        "report": "reports/coding-020.html",
+        "evidence": "reports/coding-020-evidence.json",
+        "build_hash": "998fb05beb5f3310c7ea859fbb08ba37148017a8daeeeafd9a5fb72faef1a2ff",
+        "ui_hash": "16a38306e9a1938624923bb913d292e3774bb6dd04108187b9f99fb6924317f0",
+        "status": "frozen; root to relay independent testing"
+      }
     }
   },
   "history_snapshots": [
