@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Coding 013 F15 local installer</title><h1>F15 local-checkout installation/rebuild entry</h1><p>Status: implemented and offline checked; NOT standalone distribution acceptance.</p><p>Expected: explicitly choose a ready target checkout/venv and generate that runtime wiring without overwriting targets, copying data or globally installing dependencies. scripts/install_local.py --checkout PATH --check-only validates local Git roots, pinned upstream commit and clean tracked files, Python3.12+/venv,201 dependency version pins, module origins and retriever entry point. --output NEW_PATH builds a local marketplace and minimal plugin referencing the selected runtime. Existing byte-identical output is a no-op; differing/unrecognized/redirected output refuses. No force, downloads, installs, registration, service launch or data-delete operation.</p><p>README separates environment preparation, package generation, plugin registration/removal and user-data retention. Moving a checkout requires re-preparing its editable environment and rebuilding into a new output. Absolute runtime references are intentional local wiring, not a relocatable standalone artifact. Metadata validation is not full engine execution.</p><h2>Offline evidence</h2><pre>{
+  &quot;fixture_root&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612&quot;,
+  &quot;isolated_target&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文&quot;,
+  &quot;different_cwd&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\其他 cwd&quot;,
+  &quot;first&quot;: {
+    &quot;status&quot;: &quot;created&quot;,
+    &quot;output&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\插件 安装输出&quot;,
+    &quot;checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文&quot;,
+    &quot;data_preserved&quot;: true
+  },
+  &quot;repeat&quot;: {
+    &quot;status&quot;: &quot;unchanged&quot;,
+    &quot;output&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\插件 安装输出&quot;,
+    &quot;checkout&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\F15 安装验证 551ab612\\目标 checkout 中文&quot;,
+    &quot;data_preserved&quot;: true
+  },
+  &quot;checks&quot;: [
+    &quot;spaces+Chinese paths&quot;,
+    &quot;201 dependency pins checked using shared installed packages, no downloads&quot;,
+    &quot;selected module origin from unrelated cwd&quot;,
+    &quot;existing modified output refused unchanged&quot;,
+    &quot;missing dependencies readable failure&quot;,
+    &quot;wrong upstream commit readable failure&quot;,
+    &quot;state/key fixture not copied or changed&quot;
+  ],
+  &quot;boundary&quot;: &quot;Synthetic venv references existing dependencies via explicit .pth; validates local rebuild/path wiring, NOT independent distribution or fresh full dependency installation. No plugin registration or service launch.&quot;
+}</pre><p>Fixtures use new local Git clones, a source-only shared upstream clone, and isolated venvs. Only the fixture venv has an explicit .pth referencing existing dependencies; no second large install/download. Selected launcher module resolves to the target from another cwd; launcher was not executed because it would use real8765. Sentinel state/key files remain untouched and absent from output. Wrong pin fixture uses a local empty commit; original upstream remains unchanged. Early fixture attempts exposed console encoding and unavailable shallow HEAD-parent assumptions; ASCII JSON output and a local synthetic commit corrected these, then the full fixture passed.</p><h2>MCP follow-up</h2><p>Leader multisource task ended before restart. No other active tasks were present; known uvicorn PID was checked before stop. Current runtime matches disk build 9e229bb126c7ee1b990b7cc4ea10e98696a149dc36c9d1fb775c030161614374 and actual global cached stdio rejects injected task ID. No source/model calls in this installer work; existing cache files remain identical without reinstall.</p><h2>Remaining</h2><p>Independent F15 tests, fresh-machine dependency installation and target host end-to-end are not claimed. U02 original control/prompt restoration is next per audit; Detailed/Deep remain unresolved full scope. Runtime files were unchanged during packaging; security change is separately committed5a34168.</p>

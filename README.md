@@ -1,6 +1,6 @@
 # Codex Research — 当前集成预览
 
-完整范围以 `../search-research-plugin-plan/第一版方案.md` v0.10 为准。本项目尚未通过整体发布验收。当前应用冻结在 `bcff412` 所记录的实现快照，文档修订不改变应用或运行服务。
+完整范围以 `../search-research-plugin-plan/第一版方案.md` v0.10 为准。本项目尚未通过整体发布验收。当前运行应用快照见 `coordination/coding-status.json` 的 `latest_snapshot`；MCP 任务 ID 边界修复已单独提交，包装/文档工作不改变该运行应用。
 
 使用真实 GPT Researcher 0.17.0 源码，固定提交见 `upstream.lock.json`；原版 `frontend/index.html` 未修改，通过附加控件接入同一 HTTP/SQLite 任务服务。Next.js 源码保留，但当前入口使用原版静态前端。
 
@@ -130,17 +130,41 @@ Tavily 活动许可会预留额度；未派发且过期的许可可释放，已�
 
 ## 插件安装与验证层级
 
-本地目录 `.agents/plugins/marketplace.json` 指向 `plugins/codex-research-local`。包引用本工作区运行时，不是可独立搬迁的发行包；不复制 state、密钥、upstream 或 .venv。
+新增 Windows 本地安装/重建入口 `scripts/install_local.py`，只为**已经准备好的目标 checkout**生成一个新的本地 marketplace 目录。它不克隆项目、不下载或安装依赖、不注册插件、不启动服务，不覆盖已有 checkout，也不复制 state、密钥或 .venv。原 `scripts/package_plugin.py` 仍是当前开发目录的便捷打包器，不是可迁移安装器。
+
+先在目标 checkout 中按前面的锁文件步骤准备 Python 3.12+ 虚拟环境、目标项目 editable 安装和固定 upstream。然后显式检查与生成；可从任意 cwd 用绝对路径调用：
 
 ```powershell
-.venv/Scripts/python.exe scripts/package_plugin.py
-$researchProjectRoot = (Get-Location).Path
-codex plugin marketplace add $researchProjectRoot
+$researchCheckout = 'D:\研究项目 Research Checkout'
+$researchOutput = 'D:\Research Local Marketplace'
+& 'C:\工具\Python312\python.exe' 'C:\源码\research-codex\scripts\install_local.py' --checkout $researchCheckout --check-only
+& 'C:\工具\Python312\python.exe' 'C:\源码\research-codex\scripts\install_local.py' --checkout $researchCheckout --output $researchOutput
+```
+
+工具解释器本身只用标准库；目标解释器默认是目标 checkout 的 `.venv/Scripts/python.exe`，也可显式 `--python` 指向已准备好的虚拟环境。检查包括 Git 根目录、upstream 固定提交和 tracked clean 状态、Python 版本/venv、锁文件中的依赖版本、两个包实际解析路径及 saved retriever entry point。它不导入模型引擎进行生成，也不把元数据检查当完整引擎运行验收。失败输出可读原因，不自动安装或修复环境。
+
+生成目录只包含 marketplace、插件 manifest/workflow/MCP 配置和 `local-install-record.json`。MCP 的 command 根据**目标**解释器生成，模块必须解析到**目标**checkout。从不同 cwd 运行不会依赖当前目录定位代码。移动 checkout 或换虚拟环境后必须重新准备并生成；它仍引用本地源码/环境，**不是独立可搬迁或离线自带依赖的发行包**。
+
+完全相同的已有输出只返回 `unchanged`，不会改写文件。已有目录含修改或非预期内容则拒绝，使用新的输出路径重建；无 force 覆盖和删除分支。服务的研究数据库/模型账本始终留在目标 checkout 的 state，重新生成包不修改它们。生成失败可能保留新建的临时 staging 目录供检查，不递归清理未知路径。
+
+确认要在当前 Codex 配置中安装此目标后，才手动执行：
+
+```powershell
+codex plugin marketplace add $researchOutput
 codex plugin add codex-research-local@research-codex-local --json
 codex plugin list --marketplace research-codex-local --json
 ```
 
-刷新时重新打包、再次 `plugin add` 并比较缓存的 manifest/MCP/workflow；若该 CLI 版本未更新缓存，再对这个插件 remove/add。不要手动覆盖其他插件或删除用户配置。`plugin remove codex-research-local@research-codex-local` 不删除任务数据，也不停止运行中的服务。
+目录使用同一 `research-codex-local` 名称；切换 checkout 前应明确处理旧安装和运行服务，不能同时启动多份占用 8765。安装脚本不自动改变已有 Codex 配置。卸载插件与删除研究数据分开：
+
+```powershell
+codex plugin remove codex-research-local@research-codex-local
+codex plugin marketplace remove research-codex-local
+```
+
+以上卸载不停止服务、不删除 checkout/state/模型账本。默认保留全部研究数据；删除数据必须另行明确授权，本工具不提供删除数据命令。
+
+离线 F15 验证在项目 work 下新建含中文/空格的 checkout、输出目录和不同 cwd，检查重复生成、拒绝修改过的输出、缺依赖、错误 upstream、state/模拟密钥文件不复制不改动。测试 venv 通过仅写在隔离 venv 的 `.pth` 共享已有依赖，避免第二次下载；没有改当前插件安装，也没有启动隔离服务。因此验证的是路径/重建/拒绝边界，不是新机器完整依赖安装或目标插件宿主 E2E。
 
 当前默认用户和隔离配置均安装/刷新过；使用桌面 CLI `0.169.0-alpha.11.1` 验证，实际全局缓存 MCP 从无关 cwd 初始化并列出 9 个工具。**安装成功、stdio 成功、当前聊天动态发现、完整宿主 E2E 是不同层级**；后两项仍未证明。相关官方格式：[插件构建文档](https://developers.openai.com/plugins/build/plugins)。
 

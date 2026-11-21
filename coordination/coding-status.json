@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T00:49:08.593123+08:00",
-  "phase": "MCP route fix verified offline; runtime held for leader live task; F15 packaging in progress",
+  "updated_at": "2026-11-22T00:58:05.223509+08:00",
+  "phase": "MCP P1 fixed and runtime stable; F15 local rebuild implemented; U02 prompt/control restoration next",
   "latest_commit": "bcff412 (application snapshot; documentation commit follows)",
-  "latest_report": "reports/coding-011.html",
+  "latest_report": "reports/coding-013.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
+      "build_hash": "9e229bb126c7ee1b990b7cc4ea10e98696a149dc36c9d1fb775c030161614374",
       "ui_build_hash": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
@@ -99,10 +99,10 @@
       "source-specific fulltext/subtitle depth and complete comparative benchmark"
     ],
     "next": [
-      "Keep application frozen while testing/acceptance assess bcff412",
-      "Review independent findings before further application changes",
-      "When user provides explicit model configuration/authorization, perform bounded compatibility then quality checks; do not treat sample as approval",
-      "Preserve source-specific gaps and distinguish installed/stdio/UI/live/semantic acceptance"
+      "Independent MCP/F15 review against recorded evidence",
+      "Restore original Summary/Resource/Tone prompt path and supported UI controls after read-only audit; keep per-source results distinct from global candidate budget",
+      "Detailed/Deep remain full-scope unvalidated requirements; no silent budget increase",
+      "Real model/source account/host acceptance gates still pending"
     ],
     "documentation_validation": {
       "application_hash_unchanged": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
@@ -116,14 +116,34 @@
       "cache_changes": false
     },
     "mcp_route_p1": {
-      "status": "fixed on disk;5 independent028 checks passed offline; running service intentionally not restarted during leader live task",
+      "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
       "report": "reports/coding-012.html",
       "changed": [
         "research_service/mcp_server.py",
         "research_service/app.py"
       ],
       "model_calls": 0,
-      "source_calls": 0
+      "source_calls": 0,
+      "build_hash": "9e229bb126c7ee1b990b7cc4ea10e98696a149dc36c9d1fb775c030161614374"
+    },
+    "f15": {
+      "report": "reports/coding-013.html",
+      "status": "local checkout preparation/rebuild implemented; independent verification pending",
+      "entry": "scripts/install_local.py",
+      "checks": [
+        "spaces+Chinese paths",
+        "201 dependency pins checked using shared installed packages, no downloads",
+        "selected module origin from unrelated cwd",
+        "existing modified output refused unchanged",
+        "missing dependencies readable failure",
+        "wrong upstream commit readable failure",
+        "state/key fixture not copied or changed"
+      ],
+      "limits": "Synthetic venv references existing dependencies via explicit .pth; validates local rebuild/path wiring, NOT independent distribution or fresh full dependency installation. No plugin registration or service launch.",
+      "no_downloads": true,
+      "no_current_plugin_changes": true,
+      "no_state_copied_or_deleted": true,
+      "independent_distribution": false
     }
   },
   "history_snapshots": [
