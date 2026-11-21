@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>F15 本地安装链路验收 001</title><style>body{font:16px/1.7 system-ui;max-width:1160px;margin:36px auto;color:#192438}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3dd;padding:12px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:16px}code{overflow-wrap:anywhere}</style><h1>F15：有 Git 的新副本 + 全新环境 + 真实安装器通过</h1><p><strong>通过范围：</strong>同机离线缓存安装、实际 install_local.py 检查与生成、重复执行一致性、中文路径与不同 cwd、配置隔离、新环境真实 MCP stdio 初始化和 13 工具列举。不是另一台干净机器验证，不是桌面宿主动态发现，也未完整启动生成 launcher 的 HTTP 服务路径。</p><table><tr><th>检查</th><th>预期</th><th>实际结果</th></tr><tr><td>本地 Git 克隆</td><td>真实 .git、禁止网络 fetch、无共享对象链接</td><td>项目 clone --local --no-hardlinks 固定 f53a18855f0a7b79a59eca23233bfe8a33d9abab；上游同样克隆并固定 ddd4db36208d9c8e49f3b2436efda97baecb5433；均无 objects/info/alternates，结束 tracked clean。</td></tr><tr><td>新依赖环境</td><td>独立 Python 3.12 venv，不借旧 site-packages/shared.pth</td><td>两个 lock + 新副本两个 editable 包离线安装；201 包检查通过。sys.path / origin / PTH 验证只含新环境、固定副本和基础 Python 标准库。</td></tr><tr><td>真实检查</td><td>从不同中文 cwd 调用 installer</td><td>--check-only 返回 ready，Python 3.12.11，201 项依赖验证；实际调用原安装器，没有模拟 validate_checkout。</td></tr><tr><td>生成与重入</td><td>首次 created，第二次 unchanged，文件未变</td><td>两个不同 cwd 对同一中文 marketplace 目录执行；五文件 SHA-256 全一致。</td></tr><tr><td>输出隔离</td><td>只指向新 clone，不带主环境、状态或密钥</td><td>.mcp.json 的 command 精确为新 clone/.venv Python，args 为 -m research_service.launcher；记录 checkout/python 同样新路径。输出恰好 manifest、skill、MCP、marketplace、record 五文件，无state/.env/任务DB；未读取或拷贝账号凭据。</td></tr><tr><td>真实 stdio</td><td>新环境能够初始化并列工具，无 HTTP listener</td><td>实际 ClientSession + stdio 子进程，protocol 2025-03-26，列13工具。直接运行已安装 mcp_server，未调用 launcher.ensure_service；未触及8765/8766。</td></tr></table><h2>准确的 launcher 验证边界</h2><p>生成的 command/args 正确且可从不同 cwd 在新环境解析 launcher 模块，launcher.ROOT 指向新 clone。为了遵守不启动 8765/8766 的限制，未执行完整 launcher.ensure_service。实际 stdio 验证走同一已安装包的 mcp_server.mcp.run，不把该结果冒充“桌面插件已被发现”或“完整 launcher 服务已启动”。</p><h2>保留目录</h2><pre>H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122
+├─ 目标项目 中文/            项目 Git clone + upstream Git clone + .venv
+├─ 调用目录 中文/            不同 cwd 检查用
+├─ 插件市场 中文/            实际生成的五个交付文件
+├─ commands.json             所有真实命令与退出码
+├─ installation-result.json  安装器返回值/输出哈希
+├─ package-isolation-checks.json
+└─ stdio-smoke.json / stdio-process.json</pre><p>初始检查可用空间超过5 GiB。没有删除任何目录，没有修改原隔离环境、主应用、全局插件配置或主数据库。新 clone、venv 和 marketplace 依赖本机现有基础 Python 与缓存；不是可直接复制到任意机器的 standalone 包。</p><h2>复现脚本</h2><pre>python reports/installation-package-run.py --work-name installation-package-recheck-001
+# 只接受新目录名，已存在则停止，无清理/网络回退。
+# 然后以该新 clone 的 .venv Python -I 执行 installation-package-smoke.py，
+# 并仅设置 PACKAGE_WORK 为对应隔离 work 目录；脚本禁用真实网络。
+</pre><p>原样执行的安装命令如下。脚本使用本机已存在的明确 Python 3.12.11；无需变更全局设置。若缓存缺失/空间不足即停止，不能在线补齐。</p><details><summary>全部真实安装命令与 cwd</summary><pre>git clone --local --no-hardlinks --no-checkout H:\codex\skill插件安装\research-codex &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122; exit=0
+git checkout --detach f53a18855f0a7b79a59eca23233bfe8a33d9abab
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122\目标项目 中文; exit=0
+git clone --local --no-hardlinks --no-checkout H:\codex\skill插件安装\research-codex\upstream &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122; exit=0
+git checkout --detach ddd4db36208d9c8e49f3b2436efda97baecb5433
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122\目标项目 中文\upstream; exit=0
+git rev-parse HEAD
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122\目标项目 中文; exit=0
+git rev-parse HEAD
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122\目标项目 中文\upstream; exit=0
+uv venv --offline --python C:\Users\liuchengji\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122; exit=0
+uv pip install --offline --python &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe&quot; -r &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\requirements.lock.txt&quot; -r &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\requirements.gptr.lock.txt&quot; -e &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream&quot; -e &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122; exit=0
+uv pip check --python &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122; exit=0
+&quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe&quot; -I &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\scripts\\install_local.py&quot; --checkout &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot; --check-only
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122\调用目录 中文; exit=0
+&quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe&quot; -I &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\scripts\\install_local.py&quot; --checkout &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot; --output &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122\调用目录 中文; exit=0
+&quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe&quot; -I &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\scripts\\install_local.py&quot; --checkout &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot; --output &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文&quot;
+# cwd: H:\codex\skill插件安装\research-codex\work\installation-package-f53a188-20261122; exit=0</pre></details><h2>仍未证明</h2><ul><li>另一台干净机器、无缓存安装、外部 Bili/X helper 或全部 native 功能。</li><li>桌面宿主动态发现、全局注册/卸载、完整 launcher 启动服务。</li><li>真实来源搜索、模型质量/费用、账号登录。</li></ul><p>本轮 Pydantic lifespan 前向引用 warning 仍出现，但未阻止 stdio 初始化与 tools/list；仅记录观察，不扩大通过范围。真实来源与模型请求均为0。</p><h2>机器可读证据</h2><p><a href="installation-package-001-evidence.json">完整 JSON</a> · <a href="installation-package-run.py">创建/安装脚本</a> · <a href="installation-package-smoke.py">隔离与stdio脚本</a></p><pre>{
+  &quot;status&quot;: &quot;delivered_bounded_local_installation_pass&quot;,
+  &quot;report&quot;: &quot;reports/installation-package-001.html&quot;,
+  &quot;evidence&quot;: &quot;reports/installation-package-001-evidence.json&quot;,
+  &quot;commit&quot;: &quot;f53a18855f0a7b79a59eca23233bfe8a33d9abab&quot;,
+  &quot;work&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122&quot;,
+  &quot;installer_check&quot;: &quot;ready&quot;,
+  &quot;installer_output&quot;: &quot;created&quot;,
+  &quot;second_output&quot;: &quot;unchanged&quot;,
+  &quot;output_files&quot;: 5,
+  &quot;hashes_unchanged&quot;: true,
+  &quot;dependencies_checked&quot;: 201,
+  &quot;stdio_tools&quot;: 13,
+  &quot;no_shared_site_packages&quot;: true,
+  &quot;no_global_registration&quot;: true,
+  &quot;no_real_network&quot;: true,
+  &quot;clean_machine_proven&quot;: false,
+  &quot;desktop_dynamic_discovery_proven&quot;: false,
+  &quot;files&quot;: [
+    &quot;reports/installation-package-001.html&quot;,
+    &quot;reports/installation-package-001-evidence.json&quot;,
+    &quot;reports/installation-package-run.py&quot;,
+    &quot;reports/installation-package-smoke.py&quot;,
+    &quot;coordination/installation-package-status.json&quot;
+  ]
+}</pre><details><summary>输出文件及关键源码哈希</summary><pre>{
+  &quot;project&quot;: {
+    &quot;head&quot;: &quot;f53a18855f0a7b79a59eca23233bfe8a33d9abab&quot;,
+    &quot;tracked_changes&quot;: &quot;&quot;,
+    &quot;has_alternates&quot;: false
+  },
+  &quot;upstream&quot;: {
+    &quot;head&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+    &quot;tracked_changes&quot;: &quot;&quot;,
+    &quot;has_alternates&quot;: false
+  },
+  &quot;generated_files&quot;: {
+    &quot;local-install-record.json&quot;: {
+      &quot;sha256&quot;: &quot;3f948782ff8e19e17124e010e6553760eb8cb837c262175af3ba6e51f213f0bb&quot;,
+      &quot;bytes&quot;: 1074
+    },
+    &quot;.agents\\plugins\\marketplace.json&quot;: {
+      &quot;sha256&quot;: &quot;853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f&quot;,
+      &quot;bytes&quot;: 419
+    },
+    &quot;plugins\\codex-research-local\\.mcp.json&quot;: {
+      &quot;sha256&quot;: &quot;3a256f4e9b25d267f563231f84936428a525094bd19b71226e41d7967f5aed99&quot;,
+      &quot;bytes&quot;: 295
+    },
+    &quot;plugins\\codex-research-local\\.codex-plugin\\plugin.json&quot;: {
+      &quot;sha256&quot;: &quot;9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222&quot;,
+      &quot;bytes&quot;: 243
+    },
+    &quot;plugins\\codex-research-local\\skills\\research\\SKILL.md&quot;: {
+      &quot;sha256&quot;: &quot;308944c0925e16626fdc81a67308ccaac1b87ecd386c0249e117a00d5beffe3e&quot;,
+      &quot;bytes&quot;: 11063
+    }
+  },
+  &quot;forbidden_original_paths_found&quot;: false,
+  &quot;expected_five_files&quot;: true,
+  &quot;source_hashes&quot;: {
+    &quot;scripts/install_local.py&quot;: &quot;21fa774bcad4a23d0f51d3bd4a999d06de9e1d0d079d47662693ae3a28b52acd&quot;,
+    &quot;requirements.lock.txt&quot;: &quot;f798ec4b035ea64f7864a46dca7181675a428cfbd5338f6da762e01cb131efab&quot;,
+    &quot;requirements.gptr.lock.txt&quot;: &quot;493ec5d9ff0101d4ee6b9fe96731eaad581c98ec3f17675ef767ad747ef59824&quot;,
+    &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;99788829b6dc80a46e53fa53876cdec819afb3b69e65663fe891da3275aec275&quot;,
+    &quot;.codex-plugin/plugin.json&quot;: &quot;9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222&quot;
+  }
+}</pre></details><details><summary>真实 stdio 与隔离证据</summary><pre>{
+  &quot;server&quot;: {
+    &quot;name&quot;: &quot;codex-research-local&quot;,
+    &quot;version&quot;: &quot;1.9.4&quot;
+  },
+  &quot;protocol&quot;: &quot;2025-03-26&quot;,
+  &quot;tools&quot;: [
+    &quot;create_research&quot;,
+    &quot;get_research&quot;,
+    &quot;get_results&quot;,
+    &quot;cancel_research&quot;,
+    &quot;revise_research&quot;,
+    &quot;resume_research&quot;,
+    &quot;list_research&quot;,
+    &quot;export_results&quot;,
+    &quot;get_source_status&quot;,
+    &quot;create_clarification_draft&quot;,
+    &quot;get_clarification_draft&quot;,
+    &quot;update_clarification_draft&quot;,
+    &quot;start_confirmed_research&quot;
+  ],
+  &quot;prefix&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv&quot;,
+  &quot;base_prefix&quot;: &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none&quot;,
+  &quot;sys_path&quot;: [
+    &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python312.zip&quot;,
+    &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\DLLs&quot;,
+    &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib&quot;,
+    &quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Lib\\site-packages&quot;,
+    &quot;__editable__.codex_research_service-0.1.0.finder.__path_hook__&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream&quot;
+  ],
+  &quot;pth&quot;: {
+    &quot;distutils-precedence.pth&quot;: &quot;import os; var = &#x27;SETUPTOOLS_USE_DISTUTILS&#x27;; enabled = os.environ.get(var, &#x27;local&#x27;) == &#x27;local&#x27;; enabled and __import__(&#x27;_distutils_hack&#x27;).add_shim(); \n&quot;,
+    &quot;gpt_researcher.pth&quot;: &quot;H:/codex/skill插件安装/research-codex/work/installation-package-f53a188-20261122/目标项目 中文/upstream\n&quot;,
+    &quot;_virtualenv.pth&quot;: &quot;import _virtualenv&quot;,
+    &quot;__editable__.codex_research_service-0.1.0.pth&quot;: &quot;import __editable___codex_research_service_0_1_0_finder; __editable___codex_research_service_0_1_0_finder.install()&quot;
+  },
+  &quot;launcher_root&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文&quot;,
+  &quot;research_service_origin&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\research_service\\__init__.py&quot;,
+  &quot;gptr_origin&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream\\gpt_researcher\\__init__.py&quot;,
+  &quot;real_network_attempts&quot;: [],
+  &quot;listeners_started&quot;: false,
+  &quot;launcher_ensure_service_called&quot;: false,
+  &quot;stdio_entry&quot;: &quot;research_service.mcp_server.mcp.run; generated launcher not started because it owns 8765&quot;,
+  &quot;shared_pth&quot;: false
+}</pre></details></html>

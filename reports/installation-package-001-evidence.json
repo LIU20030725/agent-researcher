@@ -1,0 +1,353 @@
+{
+  "installation": {
+    "commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+    "upstream_pin": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+    "work": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+    "target": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+    "python": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+    "marketplace": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文",
+    "base_python": "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+    "check_only": {
+      "status": "ready",
+      "checkout": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+      "python": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+      "python_version": [
+        3,
+        12,
+        11
+      ],
+      "dependencies_checked": 201
+    },
+    "first_output": {
+      "status": "created",
+      "output": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文",
+      "checkout": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+      "data_preserved": true
+    },
+    "repeat_output": {
+      "status": "unchanged",
+      "output": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文",
+      "checkout": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+      "data_preserved": true
+    },
+    "generated_hashes": {
+      "local-install-record.json": "3f948782ff8e19e17124e010e6553760eb8cb837c262175af3ba6e51f213f0bb",
+      ".agents\\plugins\\marketplace.json": "853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f",
+      "plugins\\codex-research-local\\.mcp.json": "3a256f4e9b25d267f563231f84936428a525094bd19b71226e41d7967f5aed99",
+      "plugins\\codex-research-local\\.codex-plugin\\plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+      "plugins\\codex-research-local\\skills\\research\\SKILL.md": "308944c0925e16626fdc81a67308ccaac1b87ecd386c0249e117a00d5beffe3e"
+    },
+    "manifest_launcher": {
+      "command": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "research_service.launcher"
+      ]
+    },
+    "record": {
+      "schema_version": 1,
+      "kind": "local-checkout-reference-not-standalone",
+      "checkout": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+      "python": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+      "python_version": [
+        3,
+        12,
+        11
+      ],
+      "dependencies_checked": 201,
+      "files": {
+        "plugins/codex-research-local/.codex-plugin/plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+        "plugins/codex-research-local/skills/research/SKILL.md": "308944c0925e16626fdc81a67308ccaac1b87ecd386c0249e117a00d5beffe3e",
+        "plugins/codex-research-local/.mcp.json": "3a256f4e9b25d267f563231f84936428a525094bd19b71226e41d7967f5aed99",
+        ".agents/plugins/marketplace.json": "853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f"
+      },
+      "state_policy": "state stays in checkout; never copied or deleted"
+    },
+    "commands_log": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\commands.json",
+    "global_registration": false,
+    "listeners_started": false,
+    "network_downloads": false,
+    "editable": true
+  },
+  "isolation": {
+    "project": {
+      "head": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+      "tracked_changes": "",
+      "has_alternates": false
+    },
+    "upstream": {
+      "head": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+      "tracked_changes": "",
+      "has_alternates": false
+    },
+    "generated_files": {
+      "local-install-record.json": {
+        "sha256": "3f948782ff8e19e17124e010e6553760eb8cb837c262175af3ba6e51f213f0bb",
+        "bytes": 1074
+      },
+      ".agents\\plugins\\marketplace.json": {
+        "sha256": "853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f",
+        "bytes": 419
+      },
+      "plugins\\codex-research-local\\.mcp.json": {
+        "sha256": "3a256f4e9b25d267f563231f84936428a525094bd19b71226e41d7967f5aed99",
+        "bytes": 295
+      },
+      "plugins\\codex-research-local\\.codex-plugin\\plugin.json": {
+        "sha256": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+        "bytes": 243
+      },
+      "plugins\\codex-research-local\\skills\\research\\SKILL.md": {
+        "sha256": "308944c0925e16626fdc81a67308ccaac1b87ecd386c0249e117a00d5beffe3e",
+        "bytes": 11063
+      }
+    },
+    "forbidden_original_paths_found": false,
+    "expected_five_files": true,
+    "source_hashes": {
+      "scripts/install_local.py": "21fa774bcad4a23d0f51d3bd4a999d06de9e1d0d079d47662693ae3a28b52acd",
+      "requirements.lock.txt": "f798ec4b035ea64f7864a46dca7181675a428cfbd5338f6da762e01cb131efab",
+      "requirements.gptr.lock.txt": "493ec5d9ff0101d4ee6b9fe96731eaad581c98ec3f17675ef767ad747ef59824",
+      "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "research_service/mcp_server.py": "99788829b6dc80a46e53fa53876cdec819afb3b69e65663fe891da3275aec275",
+      ".codex-plugin/plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222"
+    }
+  },
+  "stdio": {
+    "server": {
+      "name": "codex-research-local",
+      "version": "1.9.4"
+    },
+    "protocol": "2025-03-26",
+    "tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status",
+      "create_clarification_draft",
+      "get_clarification_draft",
+      "update_clarification_draft",
+      "start_confirmed_research"
+    ],
+    "prefix": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv",
+    "base_prefix": "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none",
+    "sys_path": [
+      "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python312.zip",
+      "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\DLLs",
+      "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib",
+      "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Lib\\site-packages",
+      "__editable__.codex_research_service-0.1.0.finder.__path_hook__",
+      "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream"
+    ],
+    "pth": {
+      "distutils-precedence.pth": "import os; var = 'SETUPTOOLS_USE_DISTUTILS'; enabled = os.environ.get(var, 'local') == 'local'; enabled and __import__('_distutils_hack').add_shim(); \n",
+      "gpt_researcher.pth": "H:/codex/skill插件安装/research-codex/work/installation-package-f53a188-20261122/目标项目 中文/upstream\n",
+      "_virtualenv.pth": "import _virtualenv",
+      "__editable__.codex_research_service-0.1.0.pth": "import __editable___codex_research_service_0_1_0_finder; __editable___codex_research_service_0_1_0_finder.install()"
+    },
+    "launcher_root": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+    "research_service_origin": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\research_service\\__init__.py",
+    "gptr_origin": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream\\gpt_researcher\\__init__.py",
+    "real_network_attempts": [],
+    "listeners_started": false,
+    "launcher_ensure_service_called": false,
+    "stdio_entry": "research_service.mcp_server.mcp.run; generated launcher not started because it owns 8765",
+    "shared_pth": false
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--local",
+        "--no-hardlinks",
+        "--no-checkout",
+        "H:\\codex\\skill插件安装\\research-codex",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Cloning into 'H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文'...\ndone.\n"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "f53a18855f0a7b79a59eca23233bfe8a33d9abab"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at f53a188 fix: quarantine corrupt prepared launches without blocking valid history\n"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--local",
+        "--no-hardlinks",
+        "--no-checkout",
+        "H:\\codex\\skill插件安装\\research-codex\\upstream",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Cloning into 'H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream'...\nwarning: source repository is shallow, ignoring --local\nwarning: --local is ignored\n"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at ddd4db3 ci: remove the AWS ECR build and Terraform deploy workflows (#2276)\n"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+      "returncode": 0,
+      "stdout": "f53a18855f0a7b79a59eca23233bfe8a33d9abab\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream",
+      "returncode": 0,
+      "stdout": "ddd4db36208d9c8e49f3b2436efda97baecb5433\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "venv",
+        "--offline",
+        "--python",
+        "C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.11 interpreter at: C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe\nCreating virtual environment at: 目标项目 中文\\.venv\nActivate with: & \"目标项目 中文\\.venv\\Scripts\\activate\"\n"
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--python",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+        "-r",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\requirements.lock.txt",
+        "-r",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\requirements.gptr.lock.txt",
+        "-e",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\upstream",
+        "-e",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.11 environment at: 目标项目 中文\\.venv\nResolved 201 packages in 637ms\n   Building gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-package-f53a188-20261122/%E7%9B%AE%E6%A0%87%E9%A1%B9%E7%9B%AE%20%E4%B8%AD%E6%96%87/upstream\n   Building codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-package-f53a188-20261122/%E7%9B%AE%E6%A0%87%E9%A1%B9%E7%9B%AE%20%E4%B8%AD%E6%96%87\n      Built gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-package-f53a188-20261122/%E7%9B%AE%E6%A0%87%E9%A1%B9%E7%9B%AE%20%E4%B8%AD%E6%96%87/upstream\n      Built codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-package-f53a188-20261122/%E7%9B%AE%E6%A0%87%E9%A1%B9%E7%9B%AE%20%E4%B8%AD%E6%96%87\nPrepared 2 packages in 3.83s\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target directories are on different filesystems, hardlinking may not be supported.\n         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.\nInstalled 201 packages in 1m 12s\n + aiofiles==25.1.0\n + aiohappyeyeballs==2.7.1\n + aiohttp==3.14.5\n + aiosignal==1.4.0\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + arxiv==4.1.0\n + attrs==26.1.0\n + backoff==2.2.1\n + beautifulsoup4==4.15.0\n + blis==1.3.4\n + boto3==1.44.9\n + botocore==1.44.9\n + brotli==1.2.1\n + catalogue==2.0.10\n + certifi==2026.11.20\n + cffi==2.1.1\n + chardet==7.7.0\n + charset-normalizer==3.5.2\n + click==8.5.1\n + cloudpathlib==0.26.0\n + cloudpickle==3.1.3\n + codex-research-service==0.1.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-package-f53a188-20261122/%E7%9B%AE%E6%A0%87%E9%A1%B9%E7%9B%AE%20%E4%B8%AD%E6%96%87)\n + colorama==0.4.6\n + confection==1.3.4\n + cryptography==50.0.2\n + cssselect2==0.10.1\n + cymem==2.0.16\n + dataclasses-json==0.6.7\n + defusedxml==0.7.1\n + distro==1.9.0\n + docopt==0.6.2\n + duckduckgo-search==8.1.1\n + emoji==2.16.0\n + fastapi==0.115.12\n + fastuuid==0.14.0\n + feedparser==6.0.14\n + feedparser-sgmllib==2.1.0\n + filelock==4.2.12\n + filetype==1.2.0\n + flatbuffers==25.12.19\n + fonttools==4.68.0\n + frozenlist==1.8.0\n + fsspec==2026.9.0\n + gpt-researcher==0.17.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/work/installation-package-f53a188-20261122/%E7%9B%AE%E6%A0%87%E9%A1%B9%E7%9B%AE%20%E4%B8%AD%E6%96%87/upstream)\n + greenlet==3.5.6\n + h11==0.16.0\n + h2==4.4.1\n + hf-xet==1.8.0\n + hpack==4.2.0\n + html5lib==1.1\n + htmldocx==0.0.6\n + httpcore==1.0.9\n + httpcore2==2.16.2\n + httpx==0.28.1\n + httpx-aiohttp==0.2.0\n + httpx-sse==0.4.3\n + httpx2==2.16.2\n + huggingface-hub==2.4.0\n + hyperframe==6.1.0\n + idna==3.20\n + importlib-metadata==8.9.0\n + installer==0.7.0\n + jinja2==3.1.6\n + jiter==0.19.0\n + jmespath==1.1.0\n + joblib==1.6.0\n + json-repair==0.64.9\n + json5==0.17.3\n + jsonpatch==1.48\n + jsonpointer==3.12\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + kiwisolver==1.5.1\n + langchain==1.5.2\n + langchain-classic==1.0.8\n + langchain-community==0.4.2\n + langchain-core==1.8.4\n + langchain-ollama==1.1.0\n + langchain-openai==1.8.5\n + langchain-protocol==0.0.22\n + langchain-text-splitters==1.1.3\n + langdetect==1.0.9\n + langgraph==1.2.24\n + langgraph-checkpoint==4.3.2\n + langgraph-cli==0.4.43\n + langgraph-prebuilt==1.1.3\n + langgraph-sdk==0.4.14\n + langsmith==0.16.0\n + litellm==1.110.2\n + llvmlite==0.50.0\n + loguru==0.8.0\n + lxml==6.1.3\n + markdown==3.11.3\n + markdown-it-py==4.3.0\n + markdown2==2.5.5\n + markupsafe==3.0.4\n + marshmallow==3.26.2\n + mcp==1.9.4\n + md2pdf==5.0.0\n + mdurl==0.1.2\n + mistune==3.4.0\n + multidict==7.2.1\n + murmurhash==1.0.16\n + mypy-extensions==1.2.0\n + nest-asyncio==1.6.0\n + networkx==3.7\n + nh3==0.3.8\n + nltk==3.10.4\n + numba==0.68.1\n + numpy==2.5.5\n + olefile==0.47\n + ollama==0.6.3\n + onnxruntime==1.32.0\n + openai==3.57.0\n + orjson==3.13.0\n + ormsgpack==1.13.1\n + packaging==26.3\n + pathspec==1.1.1\n + pillow==13.0.0\n + preshed==3.0.15\n + primp==2.0.1\n + propcache==0.5.4\n + protobuf==7.36.2\n + psutil==7.2.2\n + pycparser==3.12\n + pydantic==2.11.5\n + pydantic-core==2.33.2\n + pydantic-settings==2.16.3\n + pydyf==0.13.0\n + pygments==2.21.0\n + pymdown-extensions==13.1.2\n + pymupdf==2.1\n + pymupdf-layout==2.1\n + pymupdf4llm==2.1\n + pypdf==7.1.1\n + pypdfium2==5.15.2\n + pyphen==0.18.1\n + python-dateutil==2.9.0.post0\n + python-docx==1.2.0\n + python-dotenv==1.2.4\n + python-frontmatter==1.3.0\n + python-iso639==2026.11.7\n + python-magic==0.4.27\n + python-multipart==0.0.34\n + python-oxmsg==0.0.2\n + pyyaml==6.0.4\n + rapidfuzz==3.14.6\n + referencing==0.37.0\n + regex==2026.11.19\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + rich==15.0.0\n + rpds-py==2026.9.1\n + s3transfer==0.19.3\n + setuptools==84.2.1\n + sgmllib3k==1.0.0\n + shellingham==1.5.4\n + six==1.17.0\n + smart-open==10.0.0\n + sniffio==1.3.1\n + soupsieve==4.1.3\n + spacy==3.8.18\n + spacy-legacy==3.0.12\n + spacy-loggers==1.0.5\n + sqlalchemy==2.1.9\n + srsly==2.5.6\n + sse-starlette==3.0.3\n + starlette==0.46.2\n + tabulate==0.10.0\n + tenacity==9.2.1\n + thinc==8.3.14\n + tiktoken==0.14.0\n + tinycss2==1.5.1\n + tinyhtml5==2.1.0\n + tokenizers==0.23.3\n + tqdm==4.70.1\n + truststore==0.10.5\n + typer==0.29.2\n + typing-extensions==4.16.0\n + typing-inspect==0.9.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + unstructured==0.27.37\n + unstructured-client==0.42.12\n + urllib3==2.8.0\n + uuid-utils==0.19.0\n + uvicorn==0.34.2\n + wasabi==1.1.3\n + weasel==1.0.1\n + weasyprint==70.0\n + webencodings==0.6.1\n + websockets==17.4\n + win32-setctime==1.2.1\n + wrapt==2.5.2\n + xxhash==4.1.0\n + yarl==1.25.1\n + zipp==4.1.2\n + zopfli==0.4.3\n + zstandard==0.25.0\n"
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "check",
+        "--python",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.11 environment at: 目标项目 中文\\.venv\nChecked 201 packages in 29ms\nAll installed packages are compatible\n"
+    },
+    {
+      "command": [
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+        "-I",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\scripts\\install_local.py",
+        "--checkout",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+        "--check-only"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\调用目录 中文",
+      "returncode": 0,
+      "stdout": "{\"status\": \"ready\", \"checkout\": \"H:\\\\codex\\\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\\\research-codex\\\\work\\\\installation-package-f53a188-20261122\\\\\\u76ee\\u6807\\u9879\\u76ee \\u4e2d\\u6587\", \"python\": \"H:\\\\codex\\\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\\\research-codex\\\\work\\\\installation-package-f53a188-20261122\\\\\\u76ee\\u6807\\u9879\\u76ee \\u4e2d\\u6587\\\\.venv\\\\Scripts\\\\python.exe\", \"upstream_commit\": \"ddd4db36208d9c8e49f3b2436efda97baecb5433\", \"python_version\": [3, 12, 11], \"dependencies_checked\": 201}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+        "-I",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\scripts\\install_local.py",
+        "--checkout",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+        "--output",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\调用目录 中文",
+      "returncode": 0,
+      "stdout": "{\"status\": \"created\", \"output\": \"H:\\\\codex\\\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\\\research-codex\\\\work\\\\installation-package-f53a188-20261122\\\\\\u63d2\\u4ef6\\u5e02\\u573a \\u4e2d\\u6587\", \"checkout\": \"H:\\\\codex\\\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\\\research-codex\\\\work\\\\installation-package-f53a188-20261122\\\\\\u76ee\\u6807\\u9879\\u76ee \\u4e2d\\u6587\", \"data_preserved\": true}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\.venv\\Scripts\\python.exe",
+        "-I",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文\\scripts\\install_local.py",
+        "--checkout",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\目标项目 中文",
+        "--output",
+        "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122\\插件市场 中文"
+      ],
+      "cwd": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+      "returncode": 0,
+      "stdout": "{\"status\": \"unchanged\", \"output\": \"H:\\\\codex\\\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\\\research-codex\\\\work\\\\installation-package-f53a188-20261122\\\\\\u63d2\\u4ef6\\u5e02\\u573a \\u4e2d\\u6587\", \"checkout\": \"H:\\\\codex\\\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\\\research-codex\\\\work\\\\installation-package-f53a188-20261122\\\\\\u76ee\\u6807\\u9879\\u76ee \\u4e2d\\u6587\", \"data_preserved\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "verdict": "passed_local_git_fresh_env_installer_and_stdio_scope",
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "network_downloads": 0,
+  "main_database_used": false,
+  "global_registration": false,
+  "clean_machine_proven": false,
+  "desktop_dynamic_discovery_proven": false,
+  "generated_launcher_started": false,
+  "notes": [
+    "Generated .mcp.json command/args and launcher module ROOT were checked against the new clone. ensure_service was deliberately not called; no 8765/8766 listener was started.",
+    "Real MCP ClientSession initialize + tools/list used the installed mcp_server stdio entry directly, with socket/DNS blocked except Windows asyncio internal socketpair.",
+    "201 packages installed from local uv cache into independent site-packages; two local editable packages reference only new clone paths. Base Python remains an existing local interpreter.",
+    "Pydantic lifespan forward-reference warning appeared during import; it did not prevent initialize/list_tools.",
+    "Original installation-isolation-7f51407 environment untouched. All new directories retained; no recursive cleanup."
+  ]
+}

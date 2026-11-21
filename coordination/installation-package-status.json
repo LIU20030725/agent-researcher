@@ -1,0 +1,26 @@
+{
+  "status": "delivered_bounded_local_installation_pass",
+  "report": "reports/installation-package-001.html",
+  "evidence": "reports/installation-package-001-evidence.json",
+  "commit": "f53a18855f0a7b79a59eca23233bfe8a33d9abab",
+  "work": "H:\\codex\\skill插件安装\\research-codex\\work\\installation-package-f53a188-20261122",
+  "installer_check": "ready",
+  "installer_output": "created",
+  "second_output": "unchanged",
+  "output_files": 5,
+  "hashes_unchanged": true,
+  "dependencies_checked": 201,
+  "stdio_tools": 13,
+  "no_shared_site_packages": true,
+  "no_global_registration": true,
+  "no_real_network": true,
+  "clean_machine_proven": false,
+  "desktop_dynamic_discovery_proven": false,
+  "files": [
+    "reports/installation-package-001.html",
+    "reports/installation-package-001-evidence.json",
+    "reports/installation-package-run.py",
+    "reports/installation-package-smoke.py",
+    "coordination/installation-package-status.json"
+  ]
+}
