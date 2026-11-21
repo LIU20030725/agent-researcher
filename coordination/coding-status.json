@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T02:04:03.012343+08:00",
   "phase": "Detailed parser diagnostic P1 fixed and frozen for independent retest",
-  "latest_commit": "939672a",
+  "latest_commit": "96232c7",
   "latest_report": "reports/coding-019.html",
   "latest_snapshot": {
     "health": {
@@ -270,7 +270,8 @@
         "report": "reports/coding-019.html",
         "evidence": "reports/coding-019-evidence.json",
         "build_hash": "837b65a1d50e23294efe243fc149ce1c017d43635dd8567f6236c8783374609f",
-        "status": "ready for root relay; no direct thread message sent"
+        "status": "ready for root relay; no direct thread message sent",
+        "commit": "96232c7"
       },
       "privacy_fix": {
         "report": "reports/coding-019.html",
