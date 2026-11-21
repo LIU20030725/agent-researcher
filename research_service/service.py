@@ -18,6 +18,7 @@ from .evidence import materialize
 from .local import LocalFiles
 from .web import Web, PublicNetworkBackend, validate_url
 from .tavily import Tavily
+from .source_selection import exclusion_record, filter_payload
 from .domains import matches_domains
 
 
@@ -258,10 +259,13 @@ class ResearchService:
                         result = await synthesize(task, configured, assessment_only=True, prior_task={**prior, 'task_id': task_id})
                     else:
                         result = await synthesize(task, configured)
+                    if result.get('source_selection') is not None:
+                        task['source_selection'] = result['source_selection']
                     if result.get('retrieval_coverage') is not None:
                         task['retrieval_coverage'] = result['retrieval_coverage']
                         selected_ids = {i for r in result['retrieval_coverage'].get('runs', []) for i in r.get('selected_ids', [])}
-                        omitted_ids = [d['document_id'] for d in task['documents'] if d['document_id'] not in selected_ids]
+                        eligible_ids = result['retrieval_coverage'].get('eligible_document_ids', [d['document_id'] for d in task['documents']])
+                        omitted_ids = [i for i in eligible_ids if i not in selected_ids]
                         task['retrieval_coverage']['never_selected_ids'] = omitted_ids
                         if omitted_ids:
                             task['gaps'].append('Saved-source retriever omitted documents from all candidate runs: ' + ', '.join(omitted_ids))
@@ -269,6 +273,8 @@ class ResearchService:
                         task['assessment_run'] = result['assessment_run']
                     task['model_run'].update(status='success' if result.get('ok') else 'failed', ledger=result.get('model_ledger', []), engine=result.get('engine', 'GPTResearcher 0.17.0'))
                     if not result.get('ok'):
+                        if result.get('source_selection', {}).get('eligible_document_ids') == []:
+                            task['gaps'].append('Current filters leave no eligible report sources; original saved documents remain available. No new report was generated.')
                         raise SourceError('failed', 'GPTR synthesis did not complete; collected sources retained.')
                     task['report'] = result['report']
                     if task.get('assessment_run', {}).get('status') not in (None, 'completed', 'not_applicable'):
@@ -323,11 +329,22 @@ class ResearchService:
                 self.workers.pop(task_id, None)
 
     def report(self, task):
+        task['source_selection'] = filter_payload(task)['source_selection']
         lines = ['# ' + task['brief']['query'], '', 'Collected source records; no model synthesis. Reading depth is listed per source.', '', '## Hard conditions (unverified)']
         lines += ['- ' + x for x in task['brief']['hard_conditions']]
-        lines += ['', '## Sources']
+        lines += ['', '## Sources', '文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。']
         for doc in task['documents']:
-            lines += [f"- {doc['title']} — {doc['url']} ({doc['read_depth']})"]
+            excluded = exclusion_record(doc, task['brief'])
+            reasons = []
+            for reason in excluded['reasons'] if excluded else []:
+                if reason['kind'] == 'excluded_literal_match':
+                    reasons.append('命中排除词：' + '、'.join(reason['terms']) + '（仅标题/简介文字匹配）')
+                elif reason['kind'] == 'excluded_date':
+                    reasons.append('发布日期不在范围内')
+                elif reason['kind'] == 'excluded_domain_scope':
+                    reasons.append('不在所选网站范围')
+            label = '保留原始记录但本轮排除：' + '；'.join(reasons) if excluded else '当前过滤后候选；相关性与硬条件未核实'
+            lines += [f"- {doc['title']} — {doc['url']} ({doc['read_depth']}) — {label}"]
         lines += ['', '## Gaps'] + ['- ' + x for x in task['gaps']]
         return '\n'.join(lines)
 
@@ -396,7 +413,7 @@ class ResearchService:
         snapshot = copy.deepcopy({key: task.get(key) for key in (
             'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence',
             'assessments', 'model_run', 'assessment_run', 'retrieval_coverage',
-            'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs')})
+            'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs')})
         snapshot['citation_snapshot_status'] = 'available' if isinstance(snapshot['documents'], list) and isinstance(snapshot['evidence'], list) else 'unknown'
         snapshot['citation_scope'] = {'task_id': task_id, 'revision_id': task['revision_id']}
         task['revisions'].append(snapshot)
@@ -406,6 +423,7 @@ class ResearchService:
         task.pop('resume_mode', None)
         task.pop('assessment_prior_revision', None)
         task.pop('retrieval_coverage', None)
+        task.pop('source_selection', None)
         task['revision_id'] += 1
         if resume_from:
             task['brief']['generate_report'] = False

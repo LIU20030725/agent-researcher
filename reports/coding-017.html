@@ -1,0 +1,277 @@
+<!doctype html><meta charset="utf-8"><h1>Current report exclusions and historical report preservation</h1><pre>P1 exclusion penetration fixed in new batch. Shared source_selection module recomputes from current brief, ignores cached assessments. Exact existing literal semantics: casefold title plus description only, date_disposition outside_range only (unknown remains eligible), web domain scope. Safe payload and worker both enforce; excluded document bodies, evidence and group members removed from model-facing data, original task/history unchanged. Eligible IDs and excluded IDs/reasons separately recorded; never_selected_ids now only eligible retriever omissions. No arbitrary semantic relevance claim.
+All excluded: full report returns explicit no eligible sources and zero model calls, original saved records retained. Assessment-only authenticates prior report, checkpoints and returns identical report bytes; evaluates eligible sources only (zero calls if none); source_selection and assessment_run disclose historical report may cite currently excluded IDs, old citation validity not newly asserted, report not rewritten. In normal model results source_selection persists; no-model report records selection and labels each excluded original record with human-readable reason, no internal JSON in prose. Old revision report bytes never recomputed.
+Validation: own four actual worker subprocesses on hard-denied network/fake HTTP transport (full raw-payload stale-assessment defense3calls, mixed assessment1call, all excluded full0, all excluded assessment0). Shared-group filtering checked.20 imported assessment/MCP regressions, model recovery and isolated historical UI fixture passed. F09 fixture first caught loss of one-member association metadata when computing groups after exclusion; corrected by computing original associations then filtering members; rerun passed. Author script work/coding_exclusion_checks.py; no independent report writers run. Original leader034 failure preserved.
+Service restarted only after no active SQLite tasks and exact PID verified. Runtime/hash and served JS match. No real source/model calls, no directed supplemental search executed. Independent test/acceptance pending. User relevance improvement/Deep/Detailed remain separate. Root plans explicit Bili-only3-request supplementation after tests; this batch did not perform it.</pre><pre>{
+  &quot;scope&quot;: &quot;current exclusion enforcement for new reports; historical report preservation&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;stale assessments ignored&quot;,
+      &quot;source docs unchanged&quot;,
+      &quot;literal/date filtered docs refs groups&quot;,
+      &quot;unknown date eligible&quot;,
+      &quot;metadata report exclusion labels&quot;,
+      &quot;worker raw-payload defense&quot;,
+      &quot;excluded not retriever omitted&quot;,
+      &quot;assessment old report unchanged even all-excluded&quot;
+    ],
+    &quot;runs&quot;: [
+      {
+        &quot;case&quot;: &quot;raw_worker_defense&quot;,
+        &quot;calls&quot;: 3,
+        &quot;ok&quot;: true,
+        &quot;source_selection&quot;: {
+          &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+          &quot;eligible_document_ids&quot;: [
+            &quot;keep&quot;
+          ],
+          &quot;excluded&quot;: [
+            {
+              &quot;document_id&quot;: &quot;literal&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_literal_match&quot;,
+                  &quot;terms&quot;: [
+                    &quot;GAME&quot;
+                  ],
+                  &quot;fields&quot;: [
+                    &quot;title&quot;,
+                    &quot;description&quot;
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;document_id&quot;: &quot;date&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_date&quot;,
+                  &quot;published_at&quot;: &quot;2020-01-01&quot;,
+                  &quot;date_from&quot;: &quot;2025-01-01&quot;,
+                  &quot;date_to&quot;: null
+                }
+              ]
+            }
+          ],
+          &quot;excluded_document_ids&quot;: [
+            &quot;literal&quot;,
+            &quot;date&quot;
+          ],
+          &quot;exclusion_is_not_retriever_omission&quot;: true
+        }
+      },
+      {
+        &quot;case&quot;: &quot;assessment_mixed&quot;,
+        &quot;calls&quot;: 1,
+        &quot;ok&quot;: true,
+        &quot;source_selection&quot;: {
+          &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+          &quot;eligible_document_ids&quot;: [
+            &quot;keep&quot;
+          ],
+          &quot;excluded&quot;: [
+            {
+              &quot;document_id&quot;: &quot;literal&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_literal_match&quot;,
+                  &quot;terms&quot;: [
+                    &quot;GAME&quot;
+                  ],
+                  &quot;fields&quot;: [
+                    &quot;title&quot;,
+                    &quot;description&quot;
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;document_id&quot;: &quot;date&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_date&quot;,
+                  &quot;published_at&quot;: &quot;2020-01-01&quot;,
+                  &quot;date_from&quot;: &quot;2025-01-01&quot;,
+                  &quot;date_to&quot;: null
+                }
+              ]
+            }
+          ],
+          &quot;excluded_document_ids&quot;: [
+            &quot;literal&quot;,
+            &quot;date&quot;
+          ],
+          &quot;exclusion_is_not_retriever_omission&quot;: true,
+          &quot;historical_report_relationship&quot;: {
+            &quot;report_unchanged&quot;: true,
+            &quot;report_source_revision&quot;: 1,
+            &quot;current_excluded_document_ids&quot;: [
+              &quot;literal&quot;,
+              &quot;date&quot;
+            ],
+            &quot;citation_relationship&quot;: &quot;Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten.&quot;
+          }
+        }
+      },
+      {
+        &quot;case&quot;: &quot;all_excluded&quot;,
+        &quot;calls&quot;: 0,
+        &quot;ok&quot;: false,
+        &quot;source_selection&quot;: {
+          &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+          &quot;eligible_document_ids&quot;: [],
+          &quot;excluded&quot;: [
+            {
+              &quot;document_id&quot;: &quot;literal&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_literal_match&quot;,
+                  &quot;terms&quot;: [
+                    &quot;GAME&quot;
+                  ],
+                  &quot;fields&quot;: [
+                    &quot;title&quot;,
+                    &quot;description&quot;
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;document_id&quot;: &quot;date&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_date&quot;,
+                  &quot;published_at&quot;: &quot;2020-01-01&quot;,
+                  &quot;date_from&quot;: &quot;2025-01-01&quot;,
+                  &quot;date_to&quot;: null
+                }
+              ]
+            }
+          ],
+          &quot;excluded_document_ids&quot;: [
+            &quot;literal&quot;,
+            &quot;date&quot;
+          ],
+          &quot;exclusion_is_not_retriever_omission&quot;: true
+        }
+      },
+      {
+        &quot;case&quot;: &quot;assessment_all_excluded&quot;,
+        &quot;calls&quot;: 0,
+        &quot;ok&quot;: true,
+        &quot;source_selection&quot;: {
+          &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+          &quot;eligible_document_ids&quot;: [],
+          &quot;excluded&quot;: [
+            {
+              &quot;document_id&quot;: &quot;literal&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_literal_match&quot;,
+                  &quot;terms&quot;: [
+                    &quot;GAME&quot;
+                  ],
+                  &quot;fields&quot;: [
+                    &quot;title&quot;,
+                    &quot;description&quot;
+                  ]
+                }
+              ]
+            },
+            {
+              &quot;document_id&quot;: &quot;date&quot;,
+              &quot;reasons&quot;: [
+                {
+                  &quot;kind&quot;: &quot;excluded_date&quot;,
+                  &quot;published_at&quot;: &quot;2020-01-01&quot;,
+                  &quot;date_from&quot;: &quot;2025-01-01&quot;,
+                  &quot;date_to&quot;: null
+                }
+              ]
+            }
+          ],
+          &quot;excluded_document_ids&quot;: [
+            &quot;literal&quot;,
+            &quot;date&quot;
+          ],
+          &quot;exclusion_is_not_retriever_omission&quot;: true,
+          &quot;historical_report_relationship&quot;: {
+            &quot;report_unchanged&quot;: true,
+            &quot;report_source_revision&quot;: 1,
+            &quot;current_excluded_document_ids&quot;: [
+              &quot;literal&quot;,
+              &quot;date&quot;
+            ],
+            &quot;citation_relationship&quot;: &quot;Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten.&quot;
+          }
+        }
+      }
+    ],
+    &quot;external_calls&quot;: 0
+  },
+  &quot;group_check&quot;: &quot;shared URL/text groups retain eligible member only; excluded references absent in both payload/worker filter&quot;,
+  &quot;regression&quot;: {
+    &quot;assessment017&quot;: 15,
+    &quot;mcp028&quot;: 5,
+    &quot;model_resume&quot;: &quot;passed&quot;,
+    &quot;history_UI_fixture&quot;: &quot;passed&quot;,
+    &quot;f09_author_checks&quot;: &quot;passed&quot;
+  },
+  &quot;snapshot&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;e3cf20b8d74481a193097bef471e20001a54b9597029b779c7ee84a3ee5bbcd2&quot;,
+      &quot;ui_build_hash&quot;: &quot;fd86caab8fd66700d333abd42088043b692db00e21a621ca28c430c846c6fe06&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 0,
+    &quot;global_cache_matches_package&quot;: true,
+    &quot;cached_stdio_tools&quot;: [
+      &quot;create_research&quot;,
+      &quot;get_research&quot;,
+      &quot;get_results&quot;,
+      &quot;cancel_research&quot;,
+      &quot;revise_research&quot;,
+      &quot;resume_research&quot;,
+      &quot;list_research&quot;,
+      &quot;export_results&quot;,
+      &quot;get_source_status&quot;
+    ],
+    &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+    &quot;disk_matches_running_build&quot;: true,
+    &quot;css_sha256&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+    &quot;served_js_hash_matches&quot;: true
+  },
+  &quot;source_hashes&quot;: {
+    &quot;research_service/app.py&quot;: &quot;f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6&quot;,
+    &quot;research_service/arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service/assessment.py&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+    &quot;research_service/bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service/bilibili_raw.py&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+    &quot;research_service/domains.py&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+    &quot;research_service/evidence.py&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+    &quot;research_service/gptr.py&quot;: &quot;122476ecee56a55c0c090952e101ca28506b368c8a158f42f9606bd642dd09f2&quot;,
+    &quot;research_service/gptr_worker.py&quot;: &quot;5bb05cd77b92ec989bb6c0560f18e2ff0bb371e313b2966410c787fdbcd2f729&quot;,
+    &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service/local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e&quot;,
+    &quot;research_service/models.py&quot;: &quot;ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01&quot;,
+    &quot;research_service/patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service/service.py&quot;: &quot;e158b10ad53a29ae8d50b0b022ffeafaf92cd5fd79f7fa403f7786a0c49784bd&quot;,
+    &quot;research_service/source_associations.py&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+    &quot;research_service/source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service/storage.py&quot;: &quot;0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250&quot;,
+    &quot;research_service/tavily.py&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+    &quot;research_service/web.py&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+    &quot;research_service/youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service/__init__.py&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+    &quot;research_service/static/research.css&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;fd86caab8fd66700d333abd42088043b692db00e21a621ca28c430c846c6fe06&quot;
+  },
+  &quot;independent&quot;: &quot;pending&quot;,
+  &quot;release_verdict&quot;: &quot;not_ready&quot;
+}</pre>

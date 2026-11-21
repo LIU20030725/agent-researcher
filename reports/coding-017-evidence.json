@@ -1,0 +1,274 @@
+{
+  "scope": "current exclusion enforcement for new reports; historical report preservation",
+  "checks": {
+    "checks": [
+      "stale assessments ignored",
+      "source docs unchanged",
+      "literal/date filtered docs refs groups",
+      "unknown date eligible",
+      "metadata report exclusion labels",
+      "worker raw-payload defense",
+      "excluded not retriever omitted",
+      "assessment old report unchanged even all-excluded"
+    ],
+    "runs": [
+      {
+        "case": "raw_worker_defense",
+        "calls": 3,
+        "ok": true,
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "keep"
+          ],
+          "excluded": [
+            {
+              "document_id": "literal",
+              "reasons": [
+                {
+                  "kind": "excluded_literal_match",
+                  "terms": [
+                    "GAME"
+                  ],
+                  "fields": [
+                    "title",
+                    "description"
+                  ]
+                }
+              ]
+            },
+            {
+              "document_id": "date",
+              "reasons": [
+                {
+                  "kind": "excluded_date",
+                  "published_at": "2020-01-01",
+                  "date_from": "2025-01-01",
+                  "date_to": null
+                }
+              ]
+            }
+          ],
+          "excluded_document_ids": [
+            "literal",
+            "date"
+          ],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      {
+        "case": "assessment_mixed",
+        "calls": 1,
+        "ok": true,
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "keep"
+          ],
+          "excluded": [
+            {
+              "document_id": "literal",
+              "reasons": [
+                {
+                  "kind": "excluded_literal_match",
+                  "terms": [
+                    "GAME"
+                  ],
+                  "fields": [
+                    "title",
+                    "description"
+                  ]
+                }
+              ]
+            },
+            {
+              "document_id": "date",
+              "reasons": [
+                {
+                  "kind": "excluded_date",
+                  "published_at": "2020-01-01",
+                  "date_from": "2025-01-01",
+                  "date_to": null
+                }
+              ]
+            }
+          ],
+          "excluded_document_ids": [
+            "literal",
+            "date"
+          ],
+          "exclusion_is_not_retriever_omission": true,
+          "historical_report_relationship": {
+            "report_unchanged": true,
+            "report_source_revision": 1,
+            "current_excluded_document_ids": [
+              "literal",
+              "date"
+            ],
+            "citation_relationship": "Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten."
+          }
+        }
+      },
+      {
+        "case": "all_excluded",
+        "calls": 0,
+        "ok": false,
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [
+            {
+              "document_id": "literal",
+              "reasons": [
+                {
+                  "kind": "excluded_literal_match",
+                  "terms": [
+                    "GAME"
+                  ],
+                  "fields": [
+                    "title",
+                    "description"
+                  ]
+                }
+              ]
+            },
+            {
+              "document_id": "date",
+              "reasons": [
+                {
+                  "kind": "excluded_date",
+                  "published_at": "2020-01-01",
+                  "date_from": "2025-01-01",
+                  "date_to": null
+                }
+              ]
+            }
+          ],
+          "excluded_document_ids": [
+            "literal",
+            "date"
+          ],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      {
+        "case": "assessment_all_excluded",
+        "calls": 0,
+        "ok": true,
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [
+            {
+              "document_id": "literal",
+              "reasons": [
+                {
+                  "kind": "excluded_literal_match",
+                  "terms": [
+                    "GAME"
+                  ],
+                  "fields": [
+                    "title",
+                    "description"
+                  ]
+                }
+              ]
+            },
+            {
+              "document_id": "date",
+              "reasons": [
+                {
+                  "kind": "excluded_date",
+                  "published_at": "2020-01-01",
+                  "date_from": "2025-01-01",
+                  "date_to": null
+                }
+              ]
+            }
+          ],
+          "excluded_document_ids": [
+            "literal",
+            "date"
+          ],
+          "exclusion_is_not_retriever_omission": true,
+          "historical_report_relationship": {
+            "report_unchanged": true,
+            "report_source_revision": 1,
+            "current_excluded_document_ids": [
+              "literal",
+              "date"
+            ],
+            "citation_relationship": "Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten."
+          }
+        }
+      }
+    ],
+    "external_calls": 0
+  },
+  "group_check": "shared URL/text groups retain eligible member only; excluded references absent in both payload/worker filter",
+  "regression": {
+    "assessment017": 15,
+    "mcp028": 5,
+    "model_resume": "passed",
+    "history_UI_fixture": "passed",
+    "f09_author_checks": "passed"
+  },
+  "snapshot": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "e3cf20b8d74481a193097bef471e20001a54b9597029b779c7ee84a3ee5bbcd2",
+      "ui_build_hash": "fd86caab8fd66700d333abd42088043b692db00e21a621ca28c430c846c6fe06",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+    "status": "partial",
+    "calls_reserved": 0,
+    "global_cache_matches_package": true,
+    "cached_stdio_tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status"
+    ],
+    "host_dynamic_discovery": "not asserted",
+    "disk_matches_running_build": true,
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "served_js_hash_matches": true
+  },
+  "source_hashes": {
+    "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+    "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+    "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+    "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+    "research_service/gptr.py": "122476ecee56a55c0c090952e101ca28506b368c8a158f42f9606bd642dd09f2",
+    "research_service/gptr_worker.py": "5bb05cd77b92ec989bb6c0560f18e2ff0bb371e313b2966410c787fdbcd2f729",
+    "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+    "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+    "research_service/models.py": "ac4b4f7a84f9d219aba069ec626e8c0e844e5322c30be9c90c52e3b043b00f01",
+    "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service/service.py": "e158b10ad53a29ae8d50b0b022ffeafaf92cd5fd79f7fa403f7786a0c49784bd",
+    "research_service/source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+    "research_service/source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "research_service/storage.py": "0de934cf59ce6b47a2539d7bceb5c5e3c9b36728abfd1970152b057965830250",
+    "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+    "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+    "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+    "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "research_service/static/research.js": "fd86caab8fd66700d333abd42088043b692db00e21a621ca28c430c846c6fe06"
+  },
+  "independent": "pending",
+  "release_verdict": "not_ready"
+}

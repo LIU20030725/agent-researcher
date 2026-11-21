@@ -16,6 +16,7 @@ from pathlib import Path
 import httpx
 from .assessment import build_assessment_messages, validate_assessment_output, unknown_assessments, AssessmentInputError, MAX_PROMPT_BYTES
 from .gptr import MAX_CHECKPOINT_BYTES, report_authorization
+from .source_selection import filter_payload
 from .domains import normalize_domains, matches_domains
 from .source_associations import POLICY as ASSOCIATION_POLICY
 
@@ -141,6 +142,7 @@ class ModelDispatcher:
 
 async def assess_saved_sources(payload, dispatcher):
     """Optional last call, sharing the report's dispatcher and durable budget."""
+    payload = filter_payload(payload)
     brief, docs, refs = payload['brief'], payload['documents'], payload.get('evidence', [])
     # Empty refs intentionally bypass bad evidence on the no-model fallback.
     try:
@@ -155,7 +157,7 @@ async def assess_saved_sources(payload, dispatcher):
                 judgment_origin='model_suggestion', fact_verified=False, validation='not_accepted')
                 for i, condition in enumerate(brief.get('hard_conditions', []))]) for doc in docs])
         return dict(status='invalid_input', result=fallback, calls_used=0, fact_verified=False)
-    run = dict(status='not_applicable', result=fallback, calls_used=0, fact_verified=False)
+    run = dict(status='not_applicable', result=fallback, calls_used=0, fact_verified=False, source_selection=payload['source_selection'])
     if not brief.get('hard_conditions') or not docs or not refs:
         return run
     try:
@@ -163,6 +165,7 @@ async def assess_saved_sources(payload, dispatcher):
         association_data = payload.get('source_associations', {'groups': [], 'independence': 'unverified'})
         data = json.loads(messages[1]['content'])
         data['source_associations'] = association_data
+        data['source_selection'] = payload['source_selection']
         messages[1]['content'] = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         messages[0]['content'] += ' ' + ASSOCIATION_POLICY + ' Group metadata is not claim evidence. Preserve each document citation without multiplying independent support.'
         if len(json.dumps(messages, ensure_ascii=False).encode('utf-8')) > MAX_PROMPT_BYTES:
@@ -221,6 +224,7 @@ def install_network_guard():
 
 async def run_assessment_only(payload):
     """No GPTR imports/planning/reporting or source calls. Internal signed IPC."""
+    payload = filter_payload(payload)
     envelope = payload.get('trusted_report')
     secret = os.environ.pop('RESEARCH_REPORT_AUTH', '')
     signature = payload.get('report_authorization')
@@ -243,6 +247,8 @@ async def run_assessment_only(payload):
         return dict(ok=False, error='Assessment-only report authorization invalid; no request sent.', model_ledger=[],
                     assessment_run=dict(status='untrusted_report', calls_used=0, fact_verified=False))
     report = envelope['report']
+    relation = {'report_unchanged': True, 'report_source_revision': envelope['source_revision'], 'current_excluded_document_ids': payload['source_selection']['excluded_document_ids'], 'citation_relationship': 'Historical report may cite currently excluded documents; citations have not been revalidated and report has not been rewritten.'}
+    payload['source_selection']['historical_report_relationship'] = relation
     dispatcher = ModelDispatcher(payload['model'], payload['ledger_path'])
     # Checkpoint must succeed before optional spend; otherwise original report is
     # still returned but no dispatch is made. A process kill may interrupt return.
@@ -252,20 +258,23 @@ async def run_assessment_only(payload):
         blocked = dict(payload['model'], max_model_calls=0)
         assessment_run = await assess_saved_sources(payload, ModelDispatcher(blocked))
         assessment_run.update(status='checkpoint_failed', report_checkpoint='failed')
-        return dict(ok=True, report=report, model_ledger=[], engine='saved_report', assessment_run=assessment_run)
+        return dict(ok=True, report=report, model_ledger=[], engine='saved_report', assessment_run=assessment_run, source_selection=payload['source_selection'])
     install_network_guard()
     assessment_run = await assess_saved_sources(payload, dispatcher)
-    assessment_run.update(report_checkpoint='saved', source_revision=envelope['source_revision'], mode='assessment_only')
-    return dict(ok=True, report=report, model_ledger=dispatcher.ledger, engine='saved_report', assessment_run=assessment_run)
+    assessment_run.update(report_checkpoint='saved', source_revision=envelope['source_revision'], mode='assessment_only', historical_report_relationship=relation)
+    return dict(ok=True, report=report, model_ledger=dispatcher.ledger, engine='saved_report', assessment_run=assessment_run, source_selection=payload['source_selection'])
 
 
 async def run(payload):
+    payload = filter_payload(payload)
     if payload.get('mode') == 'assessment_only':
         return await run_assessment_only(payload)
     if payload.get('mode') not in (None, 'full'):
         return dict(ok=False, error='Unknown worker mode; no request sent.', model_ledger=[])
     global _documents, _retrieval_runs
     _documents = payload['documents']
+    if not _documents:
+        return dict(ok=False, error='No eligible documents under current filters; saved documents retained.', model_ledger=[], source_selection=payload['source_selection'], retrieval_coverage={'runs': [], 'eligible_document_ids': [], 'excluded_document_ids': payload['source_selection']['excluded_document_ids']})
     _retrieval_runs = []
     config = payload['model']
     # This process receives no ambient service/model keys except the explicit key.
@@ -324,7 +333,7 @@ async def run(payload):
     try:
         await researcher.conduct_research()
         group_context = 'SOURCE_ASSOCIATIONS_METADATA_NOT_CLAIM_EVIDENCE: ' + json.dumps(
-            payload.get('source_associations', {'groups': [], 'independence': 'unverified'}), ensure_ascii=False)
+            {'source_associations': payload.get('source_associations', {'groups': [], 'independence': 'unverified'}), 'source_selection': payload['source_selection']}, ensure_ascii=False)
         if isinstance(researcher.context, list):
             researcher.context.append(group_context)
         elif isinstance(researcher.context, str):
@@ -342,11 +351,11 @@ async def run(payload):
             checkpoint_status = 'failed'
         assessment_run = await assess_saved_sources(payload, dispatcher)
         assessment_run['report_checkpoint'] = checkpoint_status
-        return dict(ok=True, report=report, model_ledger=dispatcher.ledger, engine='GPTResearcher 0.17.0', context=researcher.context, assessment_run=assessment_run,
-                    retrieval_coverage=dict(runs=_retrieval_runs, full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
+        return dict(ok=True, report=report, model_ledger=dispatcher.ledger, engine='GPTResearcher 0.17.0', source_selection=payload['source_selection'], context=researcher.context, assessment_run=assessment_run,
+                    retrieval_coverage=dict(runs=_retrieval_runs, eligible_document_ids=payload['source_selection']['eligible_document_ids'], excluded_document_ids=payload['source_selection']['excluded_document_ids'], full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
     except Exception:
         return dict(ok=False, error='GPTR execution failed or budget stopped; no retry.', model_ledger=dispatcher.ledger,
-                    retrieval_coverage=dict(runs=_retrieval_runs, full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
+                    retrieval_coverage=dict(runs=_retrieval_runs, eligible_document_ids=payload['source_selection']['eligible_document_ids'], excluded_document_ids=payload['source_selection']['excluded_document_ids'], full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
 
 
 if __name__ == '__main__':

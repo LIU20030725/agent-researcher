@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 from urllib.parse import urlsplit
 from .bilibili import SourceError
+from .source_selection import filter_payload
 from .domains import matches_domains
 from .source_associations import build_associations, POLICY as ASSOCIATION_POLICY
 
@@ -161,6 +162,7 @@ async def synthesize(task, configured=None, *, assessment_only=False, prior_task
         raise SourceError('failed', 'GPTR worker failed; diagnostics withheld.') from None
     if not isinstance(result, dict):
         raise SourceError('failed', 'Invalid GPTR worker result.')
+    result.setdefault('source_selection', payload_data['source_selection'])
     return result
 
 
@@ -169,6 +171,8 @@ def safe_source_payload(task):
     brief = {k: v for k, v in task['brief'].items() if k in (
         'query', 'hard_conditions', 'exclusions', 'purpose', 'preferences', 'region',
         'language', 'date_from', 'date_to', 'outline', 'report_type', 'tone', 'query_domains', 'max_results')}
+    associations = build_associations(task['documents'])
+    task = filter_payload(task)
     documents = []
     for source in task['documents']:
         if source.get('platform') == 'web' and not matches_domains(source.get('url'), brief.get('query_domains', [])):
@@ -186,7 +190,6 @@ def safe_source_payload(task):
             doc['url'] = source['url'] if re.fullmatch(r'local://[a-f0-9]{64}', str(source.get('url', ''))) else 'local://' + hashlib.sha256(str(source['document_id']).encode()).hexdigest()
         documents.append(doc)
     allowed_ids = {d['document_id'] for d in documents}
-    associations = build_associations(task['documents'])
     model_groups = []
     for group in associations['groups']:
         members = [m for m in group['members'] if m['document_id'] in allowed_ids]
@@ -201,5 +204,5 @@ def safe_source_payload(task):
                 | {'locator': {k: v for k, v in e.get('locator', {}).items()
                                if k in ('field', 'start', 'end', 'page', 'line_start', 'line_end', 'claim_index')}}
                 for e in task.get('evidence', []) if e.get('document_id') in allowed_ids]
-    return dict(brief=brief, documents=documents, evidence=evidence,
+    return dict(brief=brief, documents=documents, evidence=evidence, source_selection=task['source_selection'],
                 source_associations={'groups': model_groups, 'independence': 'unverified', 'policy': ASSOCIATION_POLICY})
