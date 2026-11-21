@@ -3,6 +3,7 @@ import copy
 import sqlite3
 import json
 import os
+import uuid
 from .bilibili import Bilibili, SourceError
 from .bilibili_raw import BilibiliRaw
 from .models import Revision
@@ -19,6 +20,7 @@ from .local import LocalFiles
 from .web import Web, PublicNetworkBackend, validate_url
 from .tavily import Tavily
 from .source_selection import exclusion_record, filter_payload
+from .clarification import ClarificationStore, Conflict, _id
 from .domains import matches_domains
 
 
@@ -26,6 +28,7 @@ class ResearchService:
     def __init__(self, store):
         self.store = store
         self.workers = {}
+        self.clarifications = ClarificationStore(store)
         self.source = Bilibili()
         self.arxiv = Arxiv()
         self.youtube = YouTube.from_env()
@@ -35,8 +38,110 @@ class ResearchService:
 
     def create(self, brief):
         task = self.store.create(brief.model_dump())
+        task['request_origin'] = 'direct_request'
+        self.store.save(task)
         self.workers[task['task_id']] = asyncio.create_task(self.run(task['task_id']))
         return task
+
+    def draft_view(self, draft_id, version=None):
+        draft = self.clarifications.read(draft_id, version)
+        if draft.get('launch_id'):
+            with self.store.lock:
+                row = self.store.db.execute('SELECT data FROM clarification_outbox WHERE id=?',(draft['launch_id'],)).fetchone()
+                if row: draft['task_id'] = json.loads(row[0])['task_id']
+        changes = []
+        if draft['version'] > 1:
+            previous = self.clarifications.read(draft_id, draft['version'] - 1)
+            for field in ('brief', 'conditions', 'questions', 'assumptions'):
+                if previous[field] != draft[field]:
+                    changes.append({'field': field, 'before': previous[field], 'after': draft[field]})
+        return {**draft, 'version_diff': {'from_version': draft['version'] - 1, 'to_version': draft['version'], 'changes': changes},
+                'view_url': f"http://127.0.0.1:8765/?draft_id={draft_id}",
+                'trust_note': 'host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts.'}
+
+    def materialize_launch(self, launch_id):
+        """Fixed task insertion + outbox ack in one transaction, no enqueue here."""
+        _id(launch_id)
+        with self.store.lock:
+            db = self.store.db
+            db.execute('BEGIN IMMEDIATE')
+            try:
+                row = db.execute('SELECT state,data FROM clarification_outbox WHERE id=?', (launch_id,)).fetchone()
+                if not row: raise KeyError(launch_id)
+                state, encoded = row; launch = json.loads(encoded)
+                existing = db.execute('SELECT data FROM tasks WHERE id=?', (launch['task_id'],)).fetchone()
+                if state == 'materialized':
+                    if not existing: raise Conflict('Materialized outbox has no task; manual review required')
+                    task = json.loads(existing[0])
+                    if task.get('clarification', {}).get('launch_id') != launch_id: raise Conflict('Launch/task identity mismatch')
+                elif state == 'prepared':
+                    if existing: raise Conflict('Fixed task ID already exists; refusing overwrite')
+                    card = self.clarifications.read(launch['draft_id'], launch['draft_version'])
+                    task = self.store.new_task(launch['brief'], launch['task_id'])
+                    task.update(request_origin='clarification', _storage_version=1,
+                        clarification=dict(launch_id=launch_id, draft_id=launch['draft_id'], draft_version=launch['draft_version'],
+                            brief_hash=launch['brief_hash'], authorization=launch['authorization'], card_snapshot=card,
+                            dispatch_state='unclaimed'))
+                    db.execute('INSERT INTO tasks VALUES(?,?)', (task['task_id'], json.dumps(task,ensure_ascii=False)))
+                    self.clarifications.mark_materialized_in_transaction(launch_id)
+                else: raise Conflict('Unknown launch state')
+                db.commit()
+                return task
+            except BaseException:
+                db.rollback(); raise
+
+    def claim_launch_dispatch(self, task_id):
+        """Durable at-most-once claim across service instances before queue insertion."""
+        with self.store.lock:
+            db = self.store.db; db.execute('BEGIN IMMEDIATE')
+            try:
+                task = self.store.get(task_id)
+                meta = task.get('clarification', {})
+                token = None
+                if task['status'] == 'queued' and meta.get('dispatch_state') == 'unclaimed':
+                    token = uuid.uuid4().hex
+                    meta.update(dispatch_state='claimed', dispatch_token=token)
+                    task['_storage_version'] += 1; task['updated_at'] = now()
+                    db.execute('UPDATE tasks SET data=? WHERE id=?', (json.dumps(task,ensure_ascii=False),task_id))
+                db.commit(); return token
+            except BaseException:
+                db.rollback(); raise
+
+    def enqueue_launch(self, task_id, token):
+        coroutine = self.run(task_id, dispatch_claim=token)
+        try:
+            self.workers[task_id] = asyncio.create_task(coroutine)
+        except BaseException:
+            coroutine.close()
+            task = self.store.get(task_id)
+            task['status'] = 'waiting_for_input'
+            task['clarification']['dispatch_state'] = 'enqueue_failed'
+            task['gaps'].append('Authorized task committed but queue insertion failed; no automatic replay. Explicit resume required.')
+            self.store.save(task)
+            raise
+
+    def start_draft(self, draft_id, request):
+        launch = self.clarifications.consume(draft_id, request)
+        task = self.materialize_launch(launch['launch_id'])
+        token = self.claim_launch_dispatch(task['task_id'])
+        if token:
+            try: self.enqueue_launch(task['task_id'], token)
+            except Exception:
+                # Persisted fixed task is returned; retry cannot claim it again.
+                pass
+        task = self.store.get(task['task_id'])
+        return {**task, 'view_url': f"http://127.0.0.1:8765/?task_id={task['task_id']}",
+                'launch_id': launch['launch_id'], 'new_dispatch_claim': token is not None}
+
+    def recover_prepared_launches(self):
+        """Materialize authorized prepared rows only; caller then stops queued work.
+        Never schedule during recovery: commit/claim/enqueue crashes retain one ID.
+        """
+        while True:
+            pending = self.clarifications.pending_launches()
+            if not pending: return
+            for launch in pending:
+                self.materialize_launch(launch['launch_id'])
 
     async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
@@ -166,8 +271,11 @@ class ResearchService:
             for index, doc in enumerate(docs):
                 task['documents'][offset + index] = await self.invoke(task, 'fetch', lambda doc=doc: self.web.fetch(doc['url'], query), platform='web', query=query)
 
-    async def run(self, task_id):
+    async def run(self, task_id, *, dispatch_claim=None):
         task = self.store.get(task_id)
+        if dispatch_claim is not None and (task['status'] != 'queued' or task.get('clarification', {}).get('dispatch_token') != dispatch_claim):
+            self.workers.pop(task_id, None)
+            return
         retained_report = task['report'] if task.get('resume_mode') == 'assessment' else None
         task['status'] = 'running'
         self.store.save(task)

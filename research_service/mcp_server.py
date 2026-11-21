@@ -3,6 +3,9 @@ import json
 import re
 from urllib.request import Request, build_opener, ProxyHandler
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
+from pydantic import StrictInt
+from .clarification import CreateDraft, UpdateDraft, StartDraft
 
 mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
@@ -22,49 +25,49 @@ def request(path, data=None):
         return json.loads(content) if 'application/json' in response.headers.get('Content-Type', '') else content
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
 def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False, exclusions: list[str] = [], outline: list[str] = [], local_files: list[str] = [], source_urls: list[str] = [], purpose: str = '', preferences: list[str] = [], region: str = '', language: str = '', date_from: str | None = None, date_to: str | None = None, bilibili_backend: str = 'raw', max_results: int = 2, web_backend: str = 'public', report_type: str = 'research_report', tone: str = 'Objective', query_domains: list[str] = []):
     """Start bounded public metadata research; returns persistent task ID and original UI URL."""
     return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report, exclusions=exclusions, outline=outline, local_files=local_files, source_urls=source_urls, purpose=purpose, preferences=preferences, region=region, language=language, date_from=date_from, date_to=date_to, bilibili_backend=bilibili_backend, max_results=max_results, web_backend=web_backend, report_type=report_type, tone=tone, query_domains=query_domains))
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def get_research(task_id: str):
     """Read task state, source runs, and evidence depth."""
     return request(task_path(task_id))
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def get_results(task_id: str):
     """Read collected results; metadata is not transcript evidence."""
     return get_research(task_id)
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def cancel_research(task_id: str):
     """Cancel active work, retaining already collected sources."""
     return request(task_path(task_id) + '/cancel', {})
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
 def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = [], supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0):
     """Append conditions while preserving old ones; reuses documents, marks assessment pending."""
     return request(task_path(task_id) + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
 def resume_research(task_id: str, supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0, mode: str = 'sources', model_call_limit: int | None = None):
     """Resume stopped work: sources needs new queries/budget; report/assessment require explicit model_call_limit and use saved material, zero source calls; assessment preserves a trusted report. Never auto-replays unknown calls."""
     return request(task_path(task_id) + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, mode=mode, model_call_limit=model_call_limit))
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def list_research():
     """Read up to 100 recent persistent task summaries, without issuing source requests."""
     return request('/api/research')
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def export_results(task_id: str, format: str = 'json'):
     """Export JSON or Markdown."""
     if format not in ('json', 'markdown'):
@@ -72,10 +75,44 @@ def export_results(task_id: str, format: str = 'json'):
     return request(task_path(task_id) + '/export?format=' + format)
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def get_source_status():
     """Read configuration status without exposing secrets."""
     return request('/api/sources')
+
+
+def draft_path(draft_id):
+    # Same opaque ID boundary as tasks: no path/query fragments.
+    task_path(draft_id)
+    return '/api/clarifications/' + draft_id
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def create_clarification_draft(draft: CreateDraft):
+    """Save an offline requirement draft. No source/model/file-content reads; does not start research. Host questions/answers must come from actual conversation, not fabricated user evidence."""
+    return request('/api/clarifications', draft.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_clarification_draft(draft_id: str, version: StrictInt | None = None):
+    """Read current or immutable historical card, unresolved questions and version differences. ready is not proof of AI understanding."""
+    path = draft_path(draft_id)
+    if version is not None:
+        if type(version) is not int or version < 1: raise ValueError('Version must be a positive integer')
+        path += '?version=' + str(version)
+    return request(path)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def update_clarification_draft(draft_id: str, update: UpdateDraft):
+    """Version-checked offline update. Conditions require explicit user-evidenced patches. Nonempty answers default to needs_followup; resolved must reflect actual user intent."""
+    return request(draft_path(draft_id) + '/update', update.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
+def start_confirmed_research(draft_id: str, start: StartDraft):
+    """Start the exact authorized card/version/hash under a stable idempotency key. May execute sources/model using its explicit budget. Same request retries return one fixed task; interrupted dispatch is never automatically replayed."""
+    return request(draft_path(draft_id) + '/start', start.model_dump())
 
 
 if __name__ == '__main__':

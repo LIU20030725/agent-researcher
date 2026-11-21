@@ -1,0 +1,506 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Coding 022 澄清全链路冻结交接</title><style>body{font:16px/1.7 system-ui;max-width:1100px;margin:32px auto;padding:0 20px;color:#172233}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2f7;padding:16px}table{border-collapse:collapse}td,th{border:1px solid #b9c3cf;padding:8px}</style><h1>澄清全链路：作者检查完成，待独立验收</h1>
+<p>新增 create/get/update/start 草稿 API 与四个 MCP 工具（共13个）；原版页面支持保存/打开草稿、问题原因和回答状态、假设接受、条件稳定ID与原文、目录、版本差异、历史只读、确认启动。上游 HTML 布局未修改。</p>
+<p>草稿操作仅写本地持久化状态，不搜索、不调用服务端澄清模型、不读取所选文件内容。host_attested 与 direct_ui 是客户证据渠道，不是独立身份认证。明确原始请求可按 V1 clear_original_request 直接启动，不增加仪式性确认；改卡片须对应当前版本/hash 的实际授权。</p>
+<h2>启动与恢复保证</h2><p>consume 固定 task_id/launch_id；同一 SQLite 事务插入任务并 ack outbox；commit 后领取持久化派发资格，然后 enqueue。相同幂等请求只返回同一任务，不重复派发；不同 key/evidence、过期版本/hash 拒绝。预备事务、物化、领取与排队之间崩溃均保留固定ID并转待明确恢复，不自动重放。启动恢复前按数据库路径持有 OS 进程锁；第二实例清晰拒绝，不改第一实例活任务，独立数据库不受影响。</p>
+<h2>验证结果与边界</h2><ul><li>22项后端/API/MCP/崩溃/多消费者/进程所有权检查通过。</li><li>7项真实 FastAPI/SQLite + 原版 HTML 浏览器联调通过；执行函数替换为 spy。包括未保存阻止启动、刷新重试同一payload、双击一次派发、已消费草稿打开固定任务。</li><li>相关纯模块/ASGI回归28项，历史UI 8项，渲染安全12项通过；无真实来源/模型调用。</li><li>主库无活任务后安全重启；运行 build、磁盘、静态JS/CSS一致；现有插件缓存与package一致，stdio13工具及annotations/read验证通过。</li></ul>
+<p>22项检查包含实际 MCP 验证拒绝 bool version/expected_version 和额外字段；回答非空仍默认 needs_followup。UI不会将空白回答静默覆盖为已解决。启动 payload 保存在本机 localStorage 以便用户明确重试，页面重载不自动启动。</p>
+<h2>独立验收建议</h2><p>固定本提交的 research_service、skills、plugin 和脚本文件；测试零副作用、422/409、条件原文与ID、历史不可污染、双击/并发/重启、持久化领取、不同数据库所有权与现有Detailed/Deep回归。root可从 ?draft_id=... 打开原版页面；使用隔离DB/模型spy，勿调用真实模型。保留048渲染失败和049独立通过证据，不重写历史报告。</p>
+<p>已知限制：坏 prepared 行仍可能阻止启动，未自动跳过损坏授权；Unix 锁分支未在此Windows运行；X仅另一角色的独立模块，本批未接入；Pydantic settings lifespan forward-reference 提示仍存在但未阻断检查。模型仅有网关URL，名称/配置路径待用户，不能称已完成live或全功能发布。</p><h2>复现与哈希</h2><pre>{
+  &quot;role&quot;: &quot;coding&quot;,
+  &quot;iteration&quot;: 22,
+  &quot;updated_at&quot;: &quot;2026-11-22T03:00:24.744831+08:00&quot;,
+  &quot;scope&quot;: &quot;Persistent clarification API/MCP/original UI/skill integration with atomic fixed-ID outbox and single local service ownership&quot;,
+  &quot;parent_commit&quot;: &quot;b365bd29c48162ac717b076b4e9c125c5d4ea0c5&quot;,
+  &quot;backend&quot;: {
+    &quot;checks&quot;: [
+      &quot;draft create zero tasks / zero dispatch&quot;,
+      &quot;nonempty answer does not resolve blocker&quot;,
+      &quot;actual answer / explicit assumption acceptance ready&quot;,
+      &quot;strict 422 / stale version and hash 409&quot;,
+      &quot;stable condition ID / original text / immutable history / outline diff&quot;,
+      &quot;MCP typed create/get/update/start route parity / ID boundary&quot;,
+      &quot;same key double submit one dispatch / changed key or evidence conflict / consumed locked&quot;,
+      &quot;clear original V1 starts without extra confirmation&quot;,
+      &quot;manual/direct_ui distinct from host_attested&quot;,
+      &quot;API schema and history missing boundaries&quot;,
+      &quot;local file draft zero content read / zero quota&quot;,
+      &quot;13 tools / typed nested schemas / accurate mutation annotations&quot;,
+      &quot;actual MCP tool validation rejects bool version / bool expected_version / extra fields before HTTP&quot;,
+      &quot;crash prepared recovery fixed ID / no replay&quot;,
+      &quot;crash materialized recovery fixed ID / no replay&quot;,
+      &quot;crash claimed recovery fixed ID / no replay&quot;,
+      &quot;task insert and ack rollback atomically&quot;,
+      &quot;two SQLite consumers one task and one durable dispatch claim&quot;,
+      &quot;enqueue failure retained / exact retry no new dispatch&quot;,
+      &quot;cancelled-before-run durable claim cannot execute&quot;,
+      &quot;process owner refuses same DB / active task unchanged / independent DB allowed / release reacquires&quot;,
+      &quot;actual lifespan rejects second owner before either recovery function&quot;
+    ],
+    &quot;count&quot;: 22,
+    &quot;network_attempts&quot;: [],
+    &quot;dispatch&quot;: &quot;fake worker for API starts; actual pre-run cancellation guard&quot;,
+    &quot;pass_&quot;: true
+  },
+  &quot;ui&quot;: {
+    &quot;checks&quot;: [
+      &quot;open host draft zero mutations / execution disabled&quot;,
+      &quot;typed nonempty uncertain answer stays blocked&quot;,
+      &quot;explicit answers assumptions and stable-ID condition patch / outline saved&quot;,
+      &quot;history readonly retains current form / unsaved edit prevents old card launch&quot;,
+      &quot;retry after reload uses identical persisted authorization / double click one dispatch / no direct bypass&quot;,
+      &quot;consumed draft reopens same task without dispatch&quot;,
+      &quot;manual draft creation remains zero dispatch&quot;
+    ],
+    &quot;posts&quot;: [
+      {
+        &quot;path&quot;: &quot;/api/clarifications/78f157cbfa904af0b66bb0e50cb02254/update&quot;,
+        &quot;payload&quot;: {
+          &quot;expected_version&quot;: 1,
+          &quot;brief&quot;: {
+            &quot;report_type&quot;: &quot;research_report&quot;,
+            &quot;detailed_max_subtopics&quot;: 1,
+            &quot;deep_depth&quot;: 2,
+            &quot;deep_breadth&quot;: 1,
+            &quot;deep_concurrency&quot;: 1,
+            &quot;tone&quot;: &quot;Objective&quot;,
+            &quot;query_domains&quot;: [],
+            &quot;purpose&quot;: &quot;&quot;,
+            &quot;region&quot;: &quot;&quot;,
+            &quot;language&quot;: &quot;&quot;,
+            &quot;date_from&quot;: null,
+            &quot;date_to&quot;: null,
+            &quot;bilibili_backend&quot;: &quot;raw&quot;,
+            &quot;web_backend&quot;: &quot;public&quot;,
+            &quot;preferences&quot;: [],
+            &quot;source_urls&quot;: [],
+            &quot;query&quot;: &quot;fixture UI&quot;,
+            &quot;hard_conditions&quot;: [
+              &quot;Offline&quot;
+            ],
+            &quot;exclusions&quot;: [],
+            &quot;outline&quot;: [
+              &quot;Initial outline&quot;
+            ],
+            &quot;local_files&quot;: [],
+            &quot;sources&quot;: [
+              &quot;arxiv&quot;
+            ],
+            &quot;source_queries&quot;: {},
+            &quot;max_source_calls&quot;: 0,
+            &quot;max_results&quot;: 2,
+            &quot;generate_report&quot;: false
+          },
+          &quot;condition_patches&quot;: [],
+          &quot;answers&quot;: [
+            {
+              &quot;id&quot;: &quot;scope&quot;,
+              &quot;resolution&quot;: &quot;needs_followup&quot;,
+              &quot;evidence&quot;: {
+                &quot;channel&quot;: &quot;direct_ui&quot;,
+                &quot;reference&quot;: &quot;ui:05ce204d-e6d9-4a53-abdc-4ab6c80adbf2&quot;,
+                &quot;user_text&quot;: &quot;not sure&quot;
+              }
+            }
+          ],
+          &quot;accept_assumptions&quot;: []
+        }
+      },
+      {
+        &quot;path&quot;: &quot;/api/clarifications/78f157cbfa904af0b66bb0e50cb02254/update&quot;,
+        &quot;payload&quot;: {
+          &quot;expected_version&quot;: 2,
+          &quot;brief&quot;: {
+            &quot;report_type&quot;: &quot;research_report&quot;,
+            &quot;detailed_max_subtopics&quot;: 1,
+            &quot;deep_depth&quot;: 2,
+            &quot;deep_breadth&quot;: 1,
+            &quot;deep_concurrency&quot;: 1,
+            &quot;tone&quot;: &quot;Objective&quot;,
+            &quot;query_domains&quot;: [],
+            &quot;purpose&quot;: &quot;&quot;,
+            &quot;region&quot;: &quot;&quot;,
+            &quot;language&quot;: &quot;&quot;,
+            &quot;date_from&quot;: null,
+            &quot;date_to&quot;: null,
+            &quot;bilibili_backend&quot;: &quot;raw&quot;,
+            &quot;web_backend&quot;: &quot;public&quot;,
+            &quot;preferences&quot;: [],
+            &quot;source_urls&quot;: [],
+            &quot;query&quot;: &quot;fixture UI&quot;,
+            &quot;hard_conditions&quot;: [
+              &quot;Offline&quot;
+            ],
+            &quot;exclusions&quot;: [],
+            &quot;outline&quot;: [
+              &quot;Updated outline&quot;,
+              &quot;Evidence gaps&quot;
+            ],
+            &quot;local_files&quot;: [],
+            &quot;sources&quot;: [
+              &quot;arxiv&quot;
+            ],
+            &quot;source_queries&quot;: {},
+            &quot;max_source_calls&quot;: 0,
+            &quot;max_results&quot;: 2,
+            &quot;generate_report&quot;: false
+          },
+          &quot;condition_patches&quot;: [
+            {
+              &quot;operation&quot;: &quot;replace&quot;,
+              &quot;condition_id&quot;: &quot;8e6a81f40d174c17b57919b581b73895&quot;,
+              &quot;text&quot;: &quot;Offline inference&quot;,
+              &quot;evidence&quot;: {
+                &quot;channel&quot;: &quot;direct_ui&quot;,
+                &quot;reference&quot;: &quot;ui:66be1b50-8964-40d4-bde1-157fc0b2b2b5&quot;,
+                &quot;user_text&quot;: &quot;I allow online training; inference remains offline&quot;
+              }
+            }
+          ],
+          &quot;answers&quot;: [
+            {
+              &quot;id&quot;: &quot;scope&quot;,
+              &quot;resolution&quot;: &quot;resolved&quot;,
+              &quot;evidence&quot;: {
+                &quot;channel&quot;: &quot;direct_ui&quot;,
+                &quot;reference&quot;: &quot;ui:57c20451-b32e-40b5-9f16-061dbcb3616e&quot;,
+                &quot;user_text&quot;: &quot;Inference offline, training can be online&quot;
+              }
+            }
+          ],
+          &quot;accept_assumptions&quot;: [
+            {
+              &quot;id&quot;: &quot;metadata&quot;,
+              &quot;resolution&quot;: &quot;resolved&quot;,
+              &quot;evidence&quot;: {
+                &quot;channel&quot;: &quot;direct_ui&quot;,
+                &quot;reference&quot;: &quot;ui:627d58ce-bbc9-4ffb-a370-d37667b74cf7&quot;,
+                &quot;user_text&quot;: &quot;我接受此假设：Metadata only&quot;
+              }
+            }
+          ]
+        }
+      },
+      {
+        &quot;path&quot;: &quot;/api/clarifications/78f157cbfa904af0b66bb0e50cb02254/start&quot;,
+        &quot;payload&quot;: {
+          &quot;expected_version&quot;: 3,
+          &quot;brief_hash&quot;: &quot;3bcd74dd41f52e6c6d9df73722c753f67cf6c0e8bf170d0b296e776fb5789146&quot;,
+          &quot;idempotency_key&quot;: &quot;a3201383-d246-4eda-b6cf-ff0cdc583491&quot;,
+          &quot;basis&quot;: &quot;explicit_current_card&quot;,
+          &quot;evidence&quot;: {
+            &quot;channel&quot;: &quot;direct_ui&quot;,
+            &quot;reference&quot;: &quot;ui:78f8ae5a-baa4-493e-ad43-dc3c07aeb5af&quot;,
+            &quot;user_text&quot;: &quot;确认启动已保存的当前草稿 V3；来源预算 0；生成模型报告 false；hash 3bcd74dd41f52e6c6d9df73722c753f67cf6c0e8bf170d0b296e776fb5789146&quot;
+          }
+        }
+      },
+      {
+        &quot;path&quot;: &quot;/api/clarifications/78f157cbfa904af0b66bb0e50cb02254/start&quot;,
+        &quot;payload&quot;: {
+          &quot;expected_version&quot;: 3,
+          &quot;brief_hash&quot;: &quot;3bcd74dd41f52e6c6d9df73722c753f67cf6c0e8bf170d0b296e776fb5789146&quot;,
+          &quot;idempotency_key&quot;: &quot;a3201383-d246-4eda-b6cf-ff0cdc583491&quot;,
+          &quot;basis&quot;: &quot;explicit_current_card&quot;,
+          &quot;evidence&quot;: {
+            &quot;channel&quot;: &quot;direct_ui&quot;,
+            &quot;reference&quot;: &quot;ui:78f8ae5a-baa4-493e-ad43-dc3c07aeb5af&quot;,
+            &quot;user_text&quot;: &quot;确认启动已保存的当前草稿 V3；来源预算 0；生成模型报告 false；hash 3bcd74dd41f52e6c6d9df73722c753f67cf6c0e8bf170d0b296e776fb5789146&quot;
+          }
+        }
+      },
+      {
+        &quot;path&quot;: &quot;/api/clarifications&quot;,
+        &quot;payload&quot;: {
+          &quot;raw_request&quot;: &quot;Manual draft&quot;,
+          &quot;origin&quot;: &quot;manual&quot;,
+          &quot;brief&quot;: {
+            &quot;report_type&quot;: &quot;research_report&quot;,
+            &quot;detailed_max_subtopics&quot;: 1,
+            &quot;deep_depth&quot;: 2,
+            &quot;deep_breadth&quot;: 1,
+            &quot;deep_concurrency&quot;: 1,
+            &quot;tone&quot;: &quot;Objective&quot;,
+            &quot;query_domains&quot;: [],
+            &quot;purpose&quot;: &quot;&quot;,
+            &quot;region&quot;: &quot;&quot;,
+            &quot;language&quot;: &quot;&quot;,
+            &quot;date_from&quot;: null,
+            &quot;date_to&quot;: null,
+            &quot;bilibili_backend&quot;: &quot;raw&quot;,
+            &quot;web_backend&quot;: &quot;public&quot;,
+            &quot;preferences&quot;: [],
+            &quot;source_urls&quot;: [],
+            &quot;query&quot;: &quot;Manual draft&quot;,
+            &quot;hard_conditions&quot;: [],
+            &quot;exclusions&quot;: [],
+            &quot;outline&quot;: [
+              &quot;Updated outline&quot;,
+              &quot;Evidence gaps&quot;
+            ],
+            &quot;local_files&quot;: [],
+            &quot;sources&quot;: [
+              &quot;arxiv&quot;
+            ],
+            &quot;source_queries&quot;: {},
+            &quot;max_source_calls&quot;: 0,
+            &quot;max_results&quot;: 2,
+            &quot;generate_report&quot;: false
+          }
+        }
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;external_requests_blocked&quot;: [],
+    &quot;source_calls&quot;: 0,
+    &quot;model_calls&quot;: 0,
+    &quot;scope&quot;: &quot;isolated actual FastAPI/SQLite + original upstream HTML + current extension; execution replaced by spy&quot;
+  },
+  &quot;regression&quot;: {
+    &quot;run&quot;: 28,
+    &quot;failures&quot;: 0,
+    &quot;attempts&quot;: [],
+    &quot;output&quot;: &quot;............................\n----------------------------------------------------------------------\nRan 28 tests in 1.006s\n\nOK\n&quot;
+  },
+  &quot;content_boundary&quot;: {
+    &quot;checks&quot;: 12,
+    &quot;pass&quot;: true,
+    &quot;passive_requests&quot;: [],
+    &quot;errors&quot;: [],
+    &quot;contrast&quot;: 13.583769298957414,
+    &quot;colors&quot;: {
+      &quot;color&quot;: &quot;rgb(232, 238, 245)&quot;,
+      &quot;background&quot;: &quot;rgb(24, 35, 49)&quot;
+    },
+    &quot;ui_sha256&quot;: &quot;d83a0c974ccb80e5f04ce662847c5f6d7beccb17f11522e5223dfa74d251ea41&quot;,
+    &quot;scope&quot;: &quot;isolated upstream HTML with bundled Showdown/DOMPurify and current extension; mocked transport; no model/source calls&quot;
+  },
+  &quot;history_ui&quot;: {
+    &quot;passed&quot;: [
+      &quot;same-ID historical report/condition/quote isolation&quot;,
+      &quot;legacy missing unknown no fallback&quot;,
+      &quot;selection zero requests&quot;,
+      &quot;mutations disabled historical&quot;,
+      &quot;current unsaved form retained&quot;,
+      &quot;selected Markdown exact bytes/version filename&quot;,
+      &quot;computed zero versus unrecorded groups&quot;,
+      &quot;zero POST&quot;
+    ],
+    &quot;requests&quot;: [
+      {
+        &quot;path&quot;: &quot;/&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/site/styles.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/extension/research.js&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/extension/research.css&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/sources&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      },
+      {
+        &quot;path&quot;: &quot;/api/research/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/export&quot;,
+        &quot;method&quot;: &quot;GET&quot;
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;real_network_requests&quot;: 0
+  },
+  &quot;snapshot&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;50b2cd49f35b40fc58da337b9bb9c0a6585fd31df14a9209ebdda53ffc74f5ef&quot;,
+      &quot;ui_build_hash&quot;: &quot;a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 0,
+    &quot;global_cache_matches_package&quot;: true,
+    &quot;cached_stdio_tools&quot;: [
+      &quot;create_research&quot;,
+      &quot;get_research&quot;,
+      &quot;get_results&quot;,
+      &quot;cancel_research&quot;,
+      &quot;revise_research&quot;,
+      &quot;resume_research&quot;,
+      &quot;list_research&quot;,
+      &quot;export_results&quot;,
+      &quot;get_source_status&quot;,
+      &quot;create_clarification_draft&quot;,
+      &quot;get_clarification_draft&quot;,
+      &quot;update_clarification_draft&quot;,
+      &quot;start_confirmed_research&quot;
+    ],
+    &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+    &quot;disk_matches_running_build&quot;: true,
+    &quot;css_sha256&quot;: &quot;bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4&quot;,
+    &quot;served_assets_match&quot;: true,
+    &quot;clarification_routes&quot;: 4,
+    &quot;per_database_single_owner&quot;: true
+  },
+  &quot;source_hashes&quot;: {
+    &quot;research_service/__init__.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;,
+      &quot;git_index_sha256&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+    },
+    &quot;research_service/app.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;adb293da1d8390e99d74753f45933d975fe474ee874df14d5fee81aeb31371ea&quot;,
+      &quot;git_index_sha256&quot;: &quot;5b135ae3e2d43360d8a2e13a52664b8de17ad21e1bfb19c2e943cf1ca860dfed&quot;
+    },
+    &quot;research_service/arxiv.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+      &quot;git_index_sha256&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;
+    },
+    &quot;research_service/assessment.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;,
+      &quot;git_index_sha256&quot;: &quot;1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0&quot;
+    },
+    &quot;research_service/bilibili.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+      &quot;git_index_sha256&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;
+    },
+    &quot;research_service/bilibili_raw.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;,
+      &quot;git_index_sha256&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;
+    },
+    &quot;research_service/clarification.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;262a036972a6a803008aa03a9d142c52e17d1153c5d4b76f9ccb792c2d7866ab&quot;,
+      &quot;git_index_sha256&quot;: &quot;8e7a4320a7af1df359fa9da57e91f8bf692620d433c7a843d1452b7a033cb7e0&quot;
+    },
+    &quot;research_service/deep.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+      &quot;git_index_sha256&quot;: &quot;3877466e6f6019e4ec30c7f808ff6895cc48328effff1707342da9d9969dece0&quot;
+    },
+    &quot;research_service/detailed.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+      &quot;git_index_sha256&quot;: &quot;be535fc2e784da20c0b0d25219ae717b15a4d8a29e11d3cd8077af0bb42516ed&quot;
+    },
+    &quot;research_service/domains.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;,
+      &quot;git_index_sha256&quot;: &quot;e90d705f27479821d0bc2274ae9d171e7726390299760a91348b0891832ab25a&quot;
+    },
+    &quot;research_service/evidence.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;,
+      &quot;git_index_sha256&quot;: &quot;a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e&quot;
+    },
+    &quot;research_service/gptr.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed&quot;,
+      &quot;git_index_sha256&quot;: &quot;0a44bab91c6a31cc74130f995da38700ae98015efaecd8671348929149743c41&quot;
+    },
+    &quot;research_service/gptr_worker.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203&quot;,
+      &quot;git_index_sha256&quot;: &quot;9b248f63a2df95647953d13f411ccfd1714b1d7e1a203bc102dfc10cf6ed8cec&quot;
+    },
+    &quot;research_service/launcher.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+      &quot;git_index_sha256&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;
+    },
+    &quot;research_service/local.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+      &quot;git_index_sha256&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;
+    },
+    &quot;research_service/mcp_server.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;d9171af03d7ef9fe32074683685bf28dfab7d08732dd99878e28dd99ade4ede6&quot;,
+      &quot;git_index_sha256&quot;: &quot;c9fe00171a9a6521eea995f630760237ee807e4f9d0d24b854ec13923d67573a&quot;
+    },
+    &quot;research_service/models.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+      &quot;git_index_sha256&quot;: &quot;dbc5d42752cc910eea9525b0cf06f7aaa1cb8144ceba135053a8d6bcc9a9d022&quot;
+    },
+    &quot;research_service/ownership.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec&quot;,
+      &quot;git_index_sha256&quot;: &quot;91bf9134a4afc9c5baad9f6dbcd8a5b04aa272fe1c921aa97b15cbbc5ccaf38f&quot;
+    },
+    &quot;research_service/patents.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+      &quot;git_index_sha256&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;
+    },
+    &quot;research_service/service.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;47e54b9503b62e7591606f3e3b8774a00cf62b35ccc1a17bfbdd06b4250390db&quot;,
+      &quot;git_index_sha256&quot;: &quot;f582020b76333e31fe2e75d22cbd51e1ab9ee991835b79812c4d630488d3b7df&quot;
+    },
+    &quot;research_service/source_associations.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;,
+      &quot;git_index_sha256&quot;: &quot;e83e83b9183a6d851fe72d0d9d56f584f326f97425f48b7f1dc3e1ee46cacefc&quot;
+    },
+    &quot;research_service/source_selection.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+      &quot;git_index_sha256&quot;: &quot;bee0283aa2aec7ae63a6015839e58a914dbcab39ff1c1e07ed4b36886e37b3a6&quot;
+    },
+    &quot;research_service/storage.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+      &quot;git_index_sha256&quot;: &quot;9d22cd557075cd0aee0af2ad97698ecb591a264fe8dd05cc0648eb52055f5d7f&quot;
+    },
+    &quot;research_service/tavily.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;,
+      &quot;git_index_sha256&quot;: &quot;8c21df45efbb1114e3893481d4ba6a538e91e22ce4269d666b0f3cc04d35d5c7&quot;
+    },
+    &quot;research_service/web.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;,
+      &quot;git_index_sha256&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;
+    },
+    &quot;research_service/x.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493&quot;,
+      &quot;git_index_sha256&quot;: &quot;1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493&quot;
+    },
+    &quot;research_service/youtube.py&quot;: {
+      &quot;worktree_sha256&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+      &quot;git_index_sha256&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;
+    },
+    &quot;research_service/static/research.js&quot;: {
+      &quot;worktree_sha256&quot;: &quot;a7e86d2cc9fa6810e5d142f4637a78733fcef7970ef0f864f7307d8f77bacbaa&quot;,
+      &quot;git_index_sha256&quot;: &quot;a3689b8abb7e8ae0d4a462fffa2f9259cd504aced8a9264116a1f60ffa9c1960&quot;
+    },
+    &quot;research_service/static/research.css&quot;: {
+      &quot;worktree_sha256&quot;: &quot;bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4&quot;,
+      &quot;git_index_sha256&quot;: &quot;1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802&quot;
+    }
+  },
+  &quot;limits&quot;: [
+    &quot;No real model/platform calls; gateway URL alone is not model configuration or authorization.&quot;,
+    &quot;MCP cached stdio handshake/schema/annotations/read verified; host current-chat dynamic discovery not asserted.&quot;,
+    &quot;Single owner tested on Windows with subprocess and lifespan ordering; Unix fcntl branch not executed here.&quot;,
+    &quot;Malformed prepared outbox rows can fail startup; recorded corruption resilience limitation, no automatic discard/replay.&quot;,
+    &quot;X adapter may be present from another commit and contributes to all-Python build hash; no X service/UI integration in this change.&quot;,
+    &quot;Existing global plugin skill cache refreshed, no global approval settings changed; not a clean-machine installation claim.&quot;,
+    &quot;Git index LF bytes and Windows CRLF worktree bytes have separate hashes; frozen reviewer should use git_index_sha256.&quot;,
+    &quot;Independent testing and root original-UI review required before broader acceptance.&quot;
+  ],
+  &quot;checks_commands&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_clarification_integration.py&quot;,
+    &quot;node scripts/check_clarification_ui.cjs&quot;
+  ],
+  &quot;release_verdict&quot;: &quot;not_ready_pending_independent_clarification_acceptance&quot;
+}</pre></html>

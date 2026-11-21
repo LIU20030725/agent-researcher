@@ -7,8 +7,11 @@ from typing import Annotated
 from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from .models import ResearchBrief, Revision, Resume
+from .clarification import CreateDraft, UpdateDraft, StartDraft, Conflict, InvalidDraft
+from pydantic import ValidationError
 from .storage import Store, StaleTaskError
 from .service import ResearchService
+from .ownership import ServiceOwnership
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_HASH = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
@@ -18,10 +21,14 @@ service = ResearchService(store)
 
 @asynccontextmanager
 async def lifespan(app):
-    store.recover()
-    yield
-    for task_id in list(service.workers):
-        await service.cancel(task_id)
+    with ServiceOwnership(store.path):
+        service.recover_prepared_launches()
+        store.recover()
+        try:
+            yield
+        finally:
+            for task_id in list(service.workers):
+                await service.cancel(task_id)
 
 
 app = FastAPI(title='Codex Research local service', lifespan=lifespan)
@@ -48,6 +55,43 @@ async def missing(request, exc):
 @app.exception_handler(StaleTaskError)
 async def stale(request, exc):
     return JSONResponse({'error': 'Task changed; reload before mutation'}, status_code=409)
+
+
+@app.exception_handler(Conflict)
+async def draft_conflict(request, exc):
+    return JSONResponse({'error': str(exc)}, status_code=409)
+
+
+@app.exception_handler(InvalidDraft)
+async def draft_invalid(request, exc):
+    return JSONResponse({'error': str(exc)}, status_code=422)
+
+
+@app.exception_handler(ValidationError)
+async def draft_schema_invalid(request, exc):
+    return JSONResponse({'error': 'Invalid draft schema or final research brief'}, status_code=422)
+
+
+@app.post('/api/clarifications', status_code=201)
+async def create_clarification(draft: CreateDraft):
+    saved = service.clarifications.create(draft.model_dump())
+    return service.draft_view(saved['draft_id'])
+
+
+@app.get('/api/clarifications/{draft_id}')
+async def get_clarification(draft_id: TaskId, version: int | None = None):
+    return service.draft_view(draft_id, version)
+
+
+@app.post('/api/clarifications/{draft_id}/update')
+async def update_clarification(draft_id: TaskId, update: UpdateDraft):
+    service.clarifications.update(draft_id, update.model_dump())
+    return service.draft_view(draft_id)
+
+
+@app.post('/api/clarifications/{draft_id}/start', status_code=202)
+async def start_clarification(draft_id: TaskId, start: StartDraft):
+    return service.start_draft(draft_id, start.model_dump())
 
 
 @app.get('/health')

@@ -16,6 +16,7 @@ class StaleTaskError(RuntimeError):
 
 class Store:
     def __init__(self, path):
+        self.path = str(Path(path).resolve())
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
         self.db = sqlite3.connect(path, check_same_thread=False)
@@ -23,9 +24,13 @@ class Store:
         self.db.execute('CREATE TABLE IF NOT EXISTS quota (bucket TEXT, period TEXT, used INTEGER NOT NULL, PRIMARY KEY(bucket, period))')
         self.db.commit()
 
-    def create(self, brief):
-        task = dict(task_id=uuid.uuid4().hex, revision_id=1, status='queued', created_at=now(), updated_at=now(), brief=brief,
+    @staticmethod
+    def new_task(brief, task_id=None):
+        return dict(task_id=task_id or uuid.uuid4().hex, revision_id=1, status='queued', created_at=now(), updated_at=now(), brief=brief,
                     source_runs=[], documents=[], evidence=[], report='', gaps=[], revisions=[], calls_reserved=0)
+
+    def create(self, brief):
+        task = self.new_task(brief)
         self.save(task)
         return task
 
@@ -105,6 +110,10 @@ class Store:
                         changed = True
                 if task['status'] in ('queued', 'running'):
                     task['status'] = 'waiting_for_input'
+                    if task.get('clarification'):
+                        state = task['clarification'].get('dispatch_state')
+                        task['clarification']['dispatch_state'] = 'recovered_unstarted' if state == 'unclaimed' else 'recovered_unknown'
+                        task['gaps'].append('Authorized draft task retained under its fixed ID; restart never automatically dispatches or replays it.')
                     task['gaps'].append('Service restarted; unfinished calls have unknown outcome. No automatic retry.')
                     for run in task['source_runs']:
                         if run['status'] == 'running':
