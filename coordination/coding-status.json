@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T01:06:30.967464+08:00",
   "phase": "U02 minimum restoration deployed; application frozen for independent030/domain/UI acceptance",
-  "latest_commit": "bcff412 (application snapshot; documentation commit follows)",
+  "latest_commit": "c6a618d",
   "latest_report": "reports/coding-014.html",
   "latest_snapshot": {
     "health": {
@@ -178,7 +178,8 @@
         "real model quality benchmark",
         "Detailed/Deep recursive flow and budget review",
         "Azure/arbitrary external MCP remain unsupported"
-      ]
+      ],
+      "implementation_commit": "c6a618d"
     }
   },
   "history_snapshots": [
