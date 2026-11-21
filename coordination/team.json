@@ -14,12 +14,12 @@
   "constraint": "no added non-token spending",
   "patent_adapter_agent": "/root/patent_adapter",
   "youtube_adapter_agent": "/root/youtube_adapter",
-  "latest_acceptance": "reports/acceptance-056-content-install-isolation.html",
+  "latest_acceptance": "reports/acceptance-065-query-recovery-fixes.html",
   "latest_root_audit": "reports/leader-codex-clarification-053.html",
-  "clarification": "API/stdio/originalUI 34 checks, query and corrupt recovery21 checks, native clear request passed; scope-specific acceptance closure pending, real quality still open",
+  "clarification": "Integration34 and fixes21 independent checks; native053 positive path; scoped acceptance065 closure; real research quality pending",
   "deep": "testing042 52/52 +043 regression16/16; root047 isolated actual UI; real quality and full defaults pending",
-  "host": "native CLI read passed leader046; desktop dynamic and mutation flows pending",
+  "host": "Native CLI draft create/read/update/start/get verified within synthetic zero-source budget; current desktop dynamic discovery and real report quality pending",
   "content_boundary": "09e5edd passive-resource P1 and empty-report contrast P2 closed in scoped independent acceptance057/058",
-  "installation": "Fresh same-machine venv 201 locked packages offline smoke passed; clean machine distribution pending",
+  "installation": "Independent clones/new venv201; installer idempotency and stdio13 verified. Launcher startup, desktop discovery and clean-machine scope unproven",
   "x": "e9597c3 independent adapter offline13 author checks; not integrated or live verified"
 }
