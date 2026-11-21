@@ -78,6 +78,12 @@ class Store:
             rows = self.db.execute('SELECT data FROM tasks').fetchall()
             for row in rows:
                 task = json.loads(row[0])
+                changed = False
+                for run in task['source_runs']:
+                    if run.get('platform') == 'bilibili' and run.get('backend_version') == 'bilibili-cli 0.6.2' and 'request_accounting' not in run:
+                        run['provider_requests_recorded_before_correction'] = run.get('provider_requests')
+                        run.update(provider_requests=None, command_operation_count=1, request_accounting='cli_operation_only; internal SDK HTTP count/retries not yet bounded')
+                        changed = True
                 if task['status'] in ('queued', 'running'):
                     task['status'] = 'waiting_for_input'
                     task['gaps'].append('Service restarted; unfinished calls have unknown outcome. No automatic retry.')
@@ -86,4 +92,6 @@ class Store:
                             run['status'] = 'unknown'
                     if task.get('model_run', {}).get('status') == 'running':
                         task['model_run']['status'] = 'unknown'
+                    changed = True
+                if changed:
                     self.save(task)

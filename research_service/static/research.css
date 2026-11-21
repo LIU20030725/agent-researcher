@@ -1,0 +1,14 @@
+/* Scoped additions: inherit the original GPT Researcher dark/gradient theme. */
+.rx-panel { margin: 24px 0; padding: 20px; border: 1px solid rgba(91,224,211,.35); border-radius: 12px; background: rgba(10,18,31,.32); color: inherit; }
+.rx-panel h3,.rx-panel h4 { color: inherit; margin: 12px 0; }
+.rx-note { font-size: .86rem; opacity: .8; line-height: 1.6; margin: 8px 0; }
+.rx-field { margin: 15px 0; }.rx-field label { display: block; margin-bottom: 6px; }.rx-field input[type=checkbox]+label { display:inline; margin-left:9px; }
+.rx-source-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 12px; }
+.rx-source { border: 1px solid rgba(180,210,220,.24); border-radius: 8px; padding: 13px; }.rx-source label { margin-left:8px; }.rx-source input[type=checkbox] { accent-color: #5ae0d3; }
+.rx-status { display:block; font-size:.78rem; color:#8fe6dc; margin:7px 0; }.rx-status[data-status=unconfigured],.rx-gap { color:#f3c17d; }
+.rx-limits { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin-top:18px; }.rx-limits label { display:block; font-size:.9rem; }
+.rx-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:16px 0; }.rx-toolbar .form-control { flex:1; min-width:180px; max-width:450px; }.rx-button { margin:4px 0; }
+.rx-message { padding:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }.rx-document { margin:15px 0; padding:16px; border:1px solid rgba(180,210,220,.25); border-radius:8px; }.rx-document a { color:#80e4dc; }.rx-document blockquote { white-space:pre-wrap; overflow-wrap:anywhere; border-left:3px solid #5ae0d3; padding-left:14px; margin:12px 0; }
+.rx-table { overflow:auto; }.rx-table table { color:inherit; font-size:.88rem; }.rx-table td,.rx-table th { border-color:rgba(180,210,220,.25); min-width:130px; }.rx-report-text { overflow-wrap:anywhere; }.rx-panel button:disabled { opacity:.5; cursor:not-allowed; }
+.rx-panel :focus-visible { outline:2px solid #5ae0d3; outline-offset:3px; }#reportContainer details { margin:14px 0; }#reportContainer summary { cursor:pointer; }[hidden] { display:none !important; }
+@media(max-width:600px){.rx-panel{padding:12px}.rx-source-grid{grid-template-columns:1fr}.rx-toolbar{align-items:stretch;flex-direction:column}}

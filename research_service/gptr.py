@@ -65,7 +65,9 @@ async def synthesize(task, configured=None):
         raise SourceError('failed', 'Existing model dispatch journal requires review; refusing automatic repeated spend.')
     env = {k: v for k, v in os.environ.items() if k.upper() in ('PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY')}
     env.update(PYTHONIOENCODING='utf-8', PYTHONUTF8='1', RESEARCH_WORKER_KEY=key)
-    payload = json.dumps({'brief': task['brief'], 'documents': task['documents'], 'model': config, 'ledger_path': str(path)}, ensure_ascii=False).encode('utf-8')
+    brief = {k: v for k, v in task['brief'].items() if k != 'local_files'}
+    documents = [{k: d[k] for k in ('document_id', 'platform', 'original_id', 'url', 'title', 'description', 'read_depth', 'evidence_ids') if k in d} for d in task['documents']]
+    payload = json.dumps({'brief': brief, 'documents': documents, 'model': config, 'ledger_path': str(path)}, ensure_ascii=False).encode('utf-8')
     process = await asyncio.create_subprocess_exec(sys.executable, '-m', 'research_service.gptr_worker', stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, env=env)
     try:
         stdout, _ = await asyncio.wait_for(process.communicate(payload), timeout=240)

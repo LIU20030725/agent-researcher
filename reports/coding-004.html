@@ -1,0 +1,215 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Coding 004</title><style>body{font:16px/1.7 system-ui;margin:40px;max-width:1200px}pre{white-space:pre-wrap;background:#f5f5f5;padding:16px}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:8px}</style><h1>开发第4轮稳定集成快照</h1><p>日期按客户端已到2026-11-22。核心API/UI已可供独立零预算验收；整体研究插件仍未完成，未进行任何真实模型生成。</p><table><tr><th>问题/功能</th><th>预期与实际证据</th><th>状态</th></tr><tr><td>普通来源异常隔离 P1</td><td>原Bili详情ValueError导致全任务failed和来源running；现脱敏失败、保留文档并继续arXiv，输出partial报告。数据库/完整性错误仍停止。testing_isolation_009 5通过。</td><td>修复，待独立最终确认</td></tr><tr><td>补搜预算 P1</td><td>本轮1次不得借用旧余额；invoke和专利preflight前均同时检查累计与本轮上限。testing_supplement_012 8通过。只执行指定补搜来源，保留硬条件/资料和版本差异。</td><td>修复</td></tr><tr><td>本地证据 P1</td><td>raw=null不再产生统一null哈希；源文件sha256保留，canonical内容hash随抽取内容变化且重复/修订稳定。摘录带segments字段、页码/行号；7项通过。</td><td>修复；仅合成文件读取</td></tr><tr><td>启动器 P1</td><td>不再仅比较上游commit；要求扩展build一致，404等其他HTTP服务也拒绝复用/抢占，无自动kill。7项通过。</td><td>修复</td></tr><tr><td>完整插件包装</td><td>小型独立包+repo marketplace+MCP launcher+Codex需求澄清workflow。隔离安装enabled、卸载/重装、缓存逐字节一致，缓存配置跨cwd启动并列出7工具。</td><td>隔离通过；当前聊天宿主发现未验</td></tr><tr><td>原版UI</td><td>复用实际上游HTML/CSS；独立UI Agent交付增量创建/取消/修订/导出及任务查看，离线mock验证已通过。本轮提供真实零预算task供后续浏览器验收。</td><td>真实UI E2E待验</td></tr><tr><td>网页路线</td><td>合入keyless公开搜索/原GPTR正文解析；IP验证和固定连接目标。新增显式已有回环代理CONNECT，保留原TLS域名，私网目标先拒绝。只有离线transport检查，未重复真实搜索。</td><td>live仍受限</td></tr><tr><td>B站请求计数</td><td>已发现CLI内部额外请求/重试；新旧任务均标HTTP数量未知、记录CLI操作数，不再把1CLI当1HTTP。原字段有界模块仍由子Agent完成。</td><td>P1范围未闭合</td></tr></table><h2>可复现入口</h2><p>http://127.0.0.1:8765/ 为实际原UI；GET /health含后端/前端hash；GET /docs为真实请求schema。研究启动通过完整插件中的create_research。当前零预算任务链接：</p><p><a href="http://127.0.0.1:8765/?task_id=18e4f1791d5c49409ac7c0520ce41d9c">零预算任务（无远端调用）</a></p><h2>本轮机器状态/源码指纹</h2><pre>{
+  &quot;phase&quot;: &quot;Stable integration snapshot ready for zero-budget HTTP/UI review; overall milestones not accepted&quot;,
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;frontend&quot;: &quot;actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition&quot;,
+  &quot;startup&quot;: &quot;.venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765&quot;,
+  &quot;mcp_startup&quot;: &quot;.venv/Scripts/python.exe -m research_service.mcp_server&quot;,
+  &quot;port&quot;: 8765,
+  &quot;api&quot;: [
+    &quot;POST /api/research&quot;,
+    &quot;GET /api/research/{task_id}&quot;,
+    &quot;POST /api/research/{task_id}/cancel&quot;,
+    &quot;POST /api/research/{task_id}/revise&quot;,
+    &quot;GET /api/research/{task_id}/export?format=json|markdown&quot;,
+    &quot;GET /api/sources&quot;,
+    &quot;GET /health&quot;
+  ],
+  &quot;contracts&quot;: [
+    &quot;research_service/models.py&quot;,
+    &quot;research_service/bilibili.py&quot;,
+    &quot;research_service/storage.py&quot;,
+    &quot;research_service/service.py&quot;
+  ],
+  &quot;checks&quot;: [
+    &quot;19 UpdatedBehavior passed&quot;,
+    &quot;16 arxiv SharedGateTests passed&quot;,
+    &quot;13 YouTube/patent adapter integration checks passed&quot;,
+    &quot;7 local evidence tests passed&quot;,
+    &quot;5 source-isolation tests passed&quot;,
+    &quot;8 targeted-supplement tests passed&quot;,
+    &quot;7 launcher identity tests passed&quot;,
+    &quot;synthetic local files zero remote budget and stable distinct hashes passed&quot;,
+    &quot;explicit proxy CONNECT offline pinning/TLS/private-IP checks passed&quot;,
+    &quot;isolated plugin install, remove/reinstall/cache identity and actual cached MCP passed&quot;,
+    &quot;zero-budget real HTTP task partial with 0 reserved calls passed&quot;
+  ],
+  &quot;running&quot;: true,
+  &quot;blockers&quot;: [
+    &quot;explicit model credentials/model/budget and gateway compatibility pending&quot;,
+    &quot;raw Bilibili bounded HTTP adapter still delegated; current CLI HTTP count unknown&quot;,
+    &quot;semantic assessment validator still delegated&quot;,
+    &quot;web proxy route offline-tested only; no new live search attempted&quot;,
+    &quot;real YouTube/patent account configuration and live tests missing&quot;,
+    &quot;restart-resume semantics and complete comparative benchmark not accepted&quot;
+  ],
+  &quot;next&quot;: [
+    &quot;independent zero-budget actual UI review against this build&quot;,
+    &quot;integrate handed-off Bilibili raw and assessment modules&quot;,
+    &quot;controlled web live check after leader coordination&quot;,
+    &quot;full model task after explicit credential configuration&quot;
+  ],
+  &quot;server_pid&quot;: 28960,
+  &quot;live_task_id&quot;: &quot;ad9bbe7a556d42f78717eba049bd0cf2&quot;,
+  &quot;report&quot;: &quot;reports/coding-004.html&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-21T16:18:57.668770+00:00&quot;,
+  &quot;contract_changes&quot;: [
+    &quot;ResearchBrief includes purpose/preferences/region/language/date_from/date_to, local_files/source_urls, generate_report and source_queries&quot;,
+    &quot;date matching is local publication-metadata matching, not complete platform time-window coverage; missing dates unknown&quot;,
+    &quot;Revision supplemental_queries/additional_source_calls enforce per-revision cap independently of unused cumulative budget&quot;,
+    &quot;Bilibili CLI provider_requests now unknown, command_operation_count=1; startup corrects older records preserving prior declared count&quot;,
+    &quot;LocalFiles requires RESEARCH_LOCAL_ROOTS; no directory walk; model payload excludes absolute selections/location metadata&quot;,
+    &quot;Web accepts explicit RESEARCH_WEB_PROXY loopback HTTP CONNECT with numeric public destination pinning and original TLS name; no environment-proxy bypass&quot;,
+    &quot;launcher requires exact application build_hash and refuses stale/unknown HTTP owner without killing it&quot;,
+    &quot;source exceptions isolated; sqlite/storage/process integrity failures remain task-fatal&quot;
+  ],
+  &quot;build_hash&quot;: &quot;5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394&quot;,
+  &quot;arxiv_live_task_id&quot;: &quot;65fd51e4080347efb83a9dcc4c143b62&quot;,
+  &quot;gptr_runtime&quot;: &quot;actual pinned planner/writer connected to saved-evidence retriever; real -m child with offline model HTTP verified by independent testing-007; no live model calls&quot;,
+  &quot;urgent_coordination_note&quot;: &quot;Coding reran coordination/leader-supplement-probe.py to verify the fix; that script rewrote its own reports/leader-supplement-010.json and .html with current not_reproduced evidence. This was unintended report-owner modification. No further leader/test report edits made; leader should preserve/reconcile original finding history. Current code now enforces per-revision additional budget; probe dispatched search only.&quot;,
+  &quot;latest_contracts&quot;: [
+    &quot;Revision has supplemental_queries plus additional_source_calls; independently enforced per-revision cap prevents borrowing unused prior budget&quot;,
+    &quot;ResearchBrief accepts local_files and source_urls; local roots only explicit RESEARCH_LOCAL_ROOTS JSON&quot;,
+    &quot;local.py and web.py integrated; web direct no proxy/fallback, still live network blocked&quot;,
+    &quot;local evidence now canonical content hash + preserved byte sha256 and segment page/line locators&quot;
+  ],
+  &quot;ui_build_hash&quot;: &quot;e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf&quot;,
+  &quot;source_hashes&quot;: {
+    &quot;research_service/app.py&quot;: &quot;2666fdeb35c8e3536ed82776666b3b26efe28a5bd536d6a458bdabed7b047f50&quot;,
+    &quot;research_service/arxiv.py&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;,
+    &quot;research_service/bilibili.py&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;,
+    &quot;research_service/evidence.py&quot;: &quot;b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d&quot;,
+    &quot;research_service/gptr.py&quot;: &quot;d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7&quot;,
+    &quot;research_service/gptr_worker.py&quot;: &quot;06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b&quot;,
+    &quot;research_service/launcher.py&quot;: &quot;b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c&quot;,
+    &quot;research_service/local.py&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c&quot;,
+    &quot;research_service/models.py&quot;: &quot;dcae4d25ae2967df6d3536cf5d0ed739b01ef73c9542889f94d6f1f540328990&quot;,
+    &quot;research_service/patents.py&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;,
+    &quot;research_service/service.py&quot;: &quot;c7c8aafedd8117e70428cfe58d7403b56d588fe47d8a649162a2c80533e6be0a&quot;,
+    &quot;research_service/storage.py&quot;: &quot;0960120c3e854471cec613c675ad8e8126ade18a0eced642e12d876cbf936702&quot;,
+    &quot;research_service/web.py&quot;: &quot;f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5&quot;,
+    &quot;research_service/youtube.py&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf&quot;,
+    &quot;research_service/static/research.css&quot;: &quot;031d01a2026ef52b59095da323ed6ed25a17a294f3bc8bbd3a1048c410b13de5&quot;
+  },
+  &quot;zero_budget_task_id&quot;: &quot;18e4f1791d5c49409ac7c0520ce41d9c&quot;,
+  &quot;plugin_validation&quot;: {
+    &quot;isolated&quot;: true,
+    &quot;cli_version&quot;: &quot;0.169.0-alpha.11.1 desktop binary&quot;,
+    &quot;install_enabled&quot;: true,
+    &quot;remove_reinstall&quot;: true,
+    &quot;cached_files_identical&quot;: true,
+    &quot;cached_mcp_tools&quot;: 7,
+    &quot;global_user_config_changed&quot;: false,
+    &quot;current_chat_plugin_discovery&quot;: &quot;not tested&quot;
+  }
+}</pre><h2>隔离插件安装证据</h2><pre>[
+  {
+    &quot;command&quot;: [
+      &quot;--version&quot;
+    ],
+    &quot;code&quot;: 0,
+    &quot;stdout&quot;: &quot;codex-cli 0.169.0-alpha.11.1\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  {
+    &quot;command&quot;: [
+      &quot;plugin&quot;,
+      &quot;marketplace&quot;,
+      &quot;add&quot;,
+      &quot;H:\\codex\\skill插件安装\\research-codex&quot;,
+      &quot;--json&quot;
+    ],
+    &quot;code&quot;: 0,
+    &quot;stdout&quot;: &quot;{\n  \&quot;marketplaceName\&quot;: \&quot;research-codex-local\&quot;,\n  \&quot;installedRoot\&quot;: \&quot;H:\\\\codex\\\\skill插件安装\\\\research-codex\&quot;,\n  \&quot;alreadyAdded\&quot;: false\n}\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  {
+    &quot;command&quot;: [
+      &quot;plugin&quot;,
+      &quot;add&quot;,
+      &quot;codex-research-local@research-codex-local&quot;,
+      &quot;--json&quot;
+    ],
+    &quot;code&quot;: 0,
+    &quot;stdout&quot;: &quot;{\n  \&quot;pluginId\&quot;: \&quot;codex-research-local@research-codex-local\&quot;,\n  \&quot;name\&quot;: \&quot;codex-research-local\&quot;,\n  \&quot;marketplaceName\&quot;: \&quot;research-codex-local\&quot;,\n  \&quot;version\&quot;: \&quot;0.1.0\&quot;,\n  \&quot;installedPath\&quot;: \&quot;H:\\\\codex\\\\skill插件安装\\\\research-codex\\\\work\\\\plugin-install-home\\\\plugins\\\\cache\\\\research-codex-local\\\\codex-research-local\\\\0.1.0\&quot;,\n  \&quot;authPolicy\&quot;: \&quot;ON_INSTALL\&quot;\n}\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  {
+    &quot;command&quot;: [
+      &quot;plugin&quot;,
+      &quot;list&quot;,
+      &quot;--marketplace&quot;,
+      &quot;research-codex-local&quot;,
+      &quot;--json&quot;
+    ],
+    &quot;code&quot;: 0,
+    &quot;stdout&quot;: &quot;{\n  \&quot;installed\&quot;: [\n    {\n      \&quot;pluginId\&quot;: \&quot;codex-research-local@research-codex-local\&quot;,\n      \&quot;name\&quot;: \&quot;codex-research-local\&quot;,\n      \&quot;marketplaceName\&quot;: \&quot;research-codex-local\&quot;,\n      \&quot;version\&quot;: \&quot;0.1.0\&quot;,\n      \&quot;installed\&quot;: true,\n      \&quot;enabled\&quot;: true,\n      \&quot;source\&quot;: {\n        \&quot;source\&quot;: \&quot;local\&quot;,\n        \&quot;path\&quot;: \&quot;H:\\\\codex\\\\skill插件安装\\\\research-codex\\\\plugins\\\\codex-research-local\&quot;\n      },\n      \&quot;marketplaceSource\&quot;: {\n        \&quot;sourceType\&quot;: \&quot;local\&quot;,\n        \&quot;source\&quot;: \&quot;\\\\\\\\?\\\\H:\\\\codex\\\\skill插件安装\\\\research-codex\&quot;\n      },\n      \&quot;installPolicy\&quot;: \&quot;AVAILABLE\&quot;,\n      \&quot;authPolicy\&quot;: \&quot;ON_INSTALL\&quot;\n    }\n  ],\n  \&quot;available\&quot;: []\n}\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  {
+    &quot;args&quot;: [
+      &quot;plugin&quot;,
+      &quot;remove&quot;,
+      &quot;codex-research-local@research-codex-local&quot;,
+      &quot;--json&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;pluginId&quot;: &quot;codex-research-local@research-codex-local&quot;,
+      &quot;name&quot;: &quot;codex-research-local&quot;,
+      &quot;marketplaceName&quot;: &quot;research-codex-local&quot;
+    }
+  },
+  {
+    &quot;args&quot;: [
+      &quot;plugin&quot;,
+      &quot;add&quot;,
+      &quot;codex-research-local@research-codex-local&quot;,
+      &quot;--json&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;pluginId&quot;: &quot;codex-research-local@research-codex-local&quot;,
+      &quot;name&quot;: &quot;codex-research-local&quot;,
+      &quot;marketplaceName&quot;: &quot;research-codex-local&quot;,
+      &quot;version&quot;: &quot;0.1.0&quot;,
+      &quot;installedPath&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\plugin-install-home\\plugins\\cache\\research-codex-local\\codex-research-local\\0.1.0&quot;,
+      &quot;authPolicy&quot;: &quot;ON_INSTALL&quot;
+    }
+  },
+  {
+    &quot;args&quot;: [
+      &quot;plugin&quot;,
+      &quot;list&quot;,
+      &quot;--marketplace&quot;,
+      &quot;research-codex-local&quot;,
+      &quot;--json&quot;
+    ],
+    &quot;result&quot;: {
+      &quot;installed&quot;: [
+        {
+          &quot;pluginId&quot;: &quot;codex-research-local@research-codex-local&quot;,
+          &quot;name&quot;: &quot;codex-research-local&quot;,
+          &quot;marketplaceName&quot;: &quot;research-codex-local&quot;,
+          &quot;version&quot;: &quot;0.1.0&quot;,
+          &quot;installed&quot;: true,
+          &quot;enabled&quot;: true,
+          &quot;source&quot;: {
+            &quot;source&quot;: &quot;local&quot;,
+            &quot;path&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\plugins\\codex-research-local&quot;
+          },
+          &quot;marketplaceSource&quot;: {
+            &quot;sourceType&quot;: &quot;local&quot;,
+            &quot;source&quot;: &quot;\\\\?\\H:\\codex\\skill插件安装\\research-codex&quot;
+          },
+          &quot;installPolicy&quot;: &quot;AVAILABLE&quot;,
+          &quot;authPolicy&quot;: &quot;ON_INSTALL&quot;
+        }
+      ],
+      &quot;available&quot;: []
+    }
+  },
+  {
+    &quot;cache_matches_source&quot;: true,
+    &quot;global_config_changed&quot;: false
+  }
+]</pre><h2>准确边界与协调说明</h2><p>安装验证使用实际desktop binary 0.169.0-alpha.11.1，不能把此前另一路CLI 0.153.4的help当成本次安装版本。用户全局配置未变。插件缓存只打包manifest/MCP/workflow，运行依赖当前工作目录的固定虚拟环境，是本地开发包而非可迁移发行包。</p><p>本角色误运行过leader-supplement-probe.py导致该脚本重写它自己的leader报告；已即时记录协调，leader随后恢复原始失败并并列保留修复后证据。未修改独立测试报告。后续使用unittest导入目标类避免测试脚本写报告。</p><p>模型未配置不等于完成：网页+B站+YouTube+专利真实任务、语义条件评估、恢复、完整增量与三组基准仍有发布缺口。学术摘要和已选本地文本并非全文/OCR普遍支持。</p><p>插件包装格式依据：<a href="https://developers.openai.com/plugins/build/plugins">OpenAI官方插件包装文档</a>。</p></html>

@@ -1,19 +1,43 @@
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
+from datetime import date
 
 
 class ResearchBrief(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
+    purpose: str = Field(default='', max_length=500)
+    preferences: list[str] = Field(default_factory=list, max_length=30)
+    region: str = Field(default='', max_length=100)
+    language: str = Field(default='', max_length=50)
+    date_from: str | None = None
+    date_to: str | None = None
     hard_conditions: list[str] = Field(default_factory=list, max_length=30)
     exclusions: list[str] = Field(default_factory=list, max_length=30)
     outline: list[str] = Field(default_factory=list, max_length=30)
     source_queries: dict[str, str] = Field(default_factory=dict, max_length=7)
     generate_report: bool = False
+    local_files: list[str] = Field(default_factory=list, max_length=10)
+    source_urls: list[str] = Field(default_factory=list, max_length=5)
     sources: list[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local']] = Field(default_factory=lambda: ['bilibili'], min_length=1, max_length=7)
     max_source_calls: int = Field(default=3, ge=0, le=10)
     max_results: int = Field(default=2, ge=1, le=5)
+
+    @field_validator('date_from', 'date_to')
+    @classmethod
+    def valid_date(cls, value):
+        if value is not None:
+            date.fromisoformat(value)
+        return value
+
+    @model_validator(mode='after')
+    def date_order(self):
+        if self.date_from and self.date_to and self.date_from > self.date_to:
+            raise ValueError('date_from must not be later than date_to')
+        return self
 
 
 class Revision(BaseModel):
     hard_conditions: list[str] = Field(max_length=30)
     exclusions: list[str] = Field(default_factory=list, max_length=30)
+    supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(default_factory=dict, max_length=7)
+    additional_source_calls: int = Field(default=0, ge=0, le=10)

@@ -1,73 +1,63 @@
-// Additive, task-view-only integration into the actual upstream static frontend.
-// The original source tree and style sheets remain unmodified.
-document.addEventListener('DOMContentLoaded', () => {
-  const id = new URLSearchParams(location.search).get('task_id');
-  const output = document.getElementById('output');
-  if (!id) {
-    const notice = document.createElement('p');
-    notice.textContent = 'M0 preview: original GPT Researcher UI. Model research is not configured. Open a Codex task link to view collected sources.';
-    document.getElementById('researchForm').prepend(notice);
-    document.getElementById('researchForm').addEventListener('submit', event => {
-      event.preventDefault(); event.stopImmediatePropagation();
-      output.textContent = 'Original backend research is pending model/free-source configuration; no paid fallback was called.';
-    }, true);
-    return;
-  }
-  document.getElementById('submitButton').disabled = true;
-  async function refresh() {
-    try {
-      const response = await fetch('/api/research/' + encodeURIComponent(id));
-      if (!response.ok) throw new Error('Task unavailable');
-      const task = await response.json();
-      document.getElementById('task').value = task.brief.query;
-      output.replaceChildren();
-      const status = document.createElement('p');
-      status.textContent = `${task.task_id} · revision ${task.revision_id} · ${task.status}`;
-      output.append(status);
-      for (const run of task.source_runs) {
-        const line = document.createElement('p');
-        line.textContent = `${run.platform} / ${run.operation || 'source'}: ${run.status} (${run.result_count})`;
-        output.append(line);
-      }
-      if (task.model_run) {
-        const model = document.createElement('p');
-        model.textContent = `GPT Researcher: ${task.model_run.status} · model calls recorded: ${(task.model_run.ledger || []).length}`;
-        output.append(model);
-      }
-      const report = document.getElementById('reportContainer');
-      report.replaceChildren();
-      const summary = document.createElement('pre');
-      summary.style.whiteSpace = 'pre-wrap';
-      summary.textContent = task.report || 'Collecting source metadata…';
-      report.append(summary);
-      for (const doc of task.documents) {
-        const p = document.createElement('p');
-        const a = document.createElement('a');
-        a.textContent = doc.title;
-        a.href = doc.url;
-        a.target = '_blank'; a.rel = 'noopener noreferrer';
-        p.append(a, document.createTextNode(` · ${doc.read_depth}${doc.platform === 'bilibili' ? ' · subtitles: ' + doc.subtitle_status : ''}`));
-        report.append(p);
-      }
-      const comparison = document.createElement('details');
-      const heading = document.createElement('summary');
-      heading.textContent = 'Conditions and source evidence (unverified conditions remain unknown)';
-      comparison.append(heading);
-      for (const assessment of task.assessments || []) {
-        const line = document.createElement('p');
-        line.textContent = `${assessment.document_id}: ${assessment.disposition} · ` + assessment.conditions.map(c => `${c.condition}: ${c.status}`).join(' / ');
-        comparison.append(line);
-      }
-      for (const evidence of task.evidence || []) {
-        const item = document.createElement('details');
-        const title = document.createElement('summary');
-        title.textContent = `${evidence.document_id} · ${evidence.locator.field} · ${evidence.read_depth}`;
-        const quote = document.createElement('blockquote'); quote.textContent = evidence.quote;
-        item.append(title, quote); comparison.append(item);
-      }
-      report.append(comparison);
-      if (['queued', 'running'].includes(task.status)) setTimeout(refresh, 1000);
-    } catch (error) { output.textContent = 'Unable to read task. Refresh to retry.'; }
-  }
-  refresh();
-});
+/* Additive controls for the pinned upstream GPT Researcher frontend. */
+(() => {
+  'use strict';
+  const start = () => {
+    const form = document.getElementById('researchForm');
+    const output = document.getElementById('output');
+    const report = document.getElementById('reportContainer');
+    if (!form || !output || !report || document.getElementById('researchExtension')) return;
+    const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = '/extension/research.css'; document.head.append(style);
+    const node = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+    const button = (text, fn, primary = false) => { const e = node('button', text, `btn ${primary ? 'btn-primary' : 'btn-secondary'} rx-button`); e.type = 'button'; e.addEventListener('click', fn); return e; };
+    const lines = text => text.split('\n').map(x => x.trim()).filter(Boolean);
+    const statuses = {queued:'排队中',running:'运行中',partial:'部分完成',completed:'完成',failed:'失败',cancelled:'已取消',interrupted:'已中断',unconfigured:'未配置',auth_required:'需要登录',unverified:'有入口，尚待验证',success:'成功',empty:'成功但无结果',quota_exhausted:'额度用尽',network_error:'网络错误',rate_limited:'请求受限',unknown:'结果未知'};
+    const names = {bilibili:'B站',web:'公开网页',arxiv:'arXiv 论文',youtube:'YouTube',patents:'专利',x:'X',local:'本地资料'};
+    const explain = {bilibili:'公开搜索/详情无需用户登录；不保证字幕。',web:'需要后端可用的免费网页路线；不会启用付费兜底。',arxiv:'读取论文摘要；摘要不是全文。',youtube:'需本机配置官方 API key 和免费配额。',patents:'需本机配置并验证免费专利账户，不能使用付费档。',x:'需显式有效登录态；未配置或失效时显示缺口；不会自动读取浏览器Cookie。',local:'仅允许明确选择并位于授权根目录的文件；在下方逐行输入文件完整路径；由服务端授权根目录限制访问。'};
+    let taskId = new URLSearchParams(location.search).get('task_id'), task = null, timer = null, controller = null, generation = 0, mutation = false, filter = 'all';
+    const busyStates = new Set(['queued','running']);
+    const panel = node('section', undefined, 'rx-panel'); panel.id = 'researchExtension';
+    panel.append(node('h3','研究需求与免费来源'), node('p','需求卡由你编辑，不代表 AI 已理解或验证。默认仅采集资料；勾选报告生成才会尝试调用配置的模型。','rx-note'));
+    const fields = {};
+    function field(key, label, placeholder) { const wrap=node('div',undefined,'rx-field'); const e=node('textarea');e.id='rx-'+key;e.rows=2;e.className='form-control';e.placeholder=placeholder;const l=node('label',label);l.htmlFor=e.id;wrap.append(l,e);panel.append(wrap);fields[key]=e; }
+    field('hard_conditions','硬条件（每行一项）','例如：必须本地部署');field('exclusions','排除项（每行一项；修订目前仅按文字过滤）','例如：纯云服务');field('outline','调研目录（每行一项）','例如：技术路线\n部署条件\n证据缺口');
+    field('local_files','本地资料完整路径（每行一项，最多10项）','仅在选择本地资料时使用；需后端配置允许的根目录');
+    const sourceTitle=node('h4','选择来源与查询词');const sourceNote=node('p','状态来自本机后端配置检查，不等于已完成真实搜索。未配置来源仍可选择，任务会如实显示缺口。','rx-note');
+    const sourceGrid=node('div',undefined,'rx-source-grid');const choices={};panel.append(sourceTitle,sourceNote,sourceGrid);
+    for (const [id,label] of Object.entries(names)) { const wrap=node('div',undefined,'rx-source');const check=node('input');check.type='checkbox';check.id='rx-source-'+id;check.checked=id==='bilibili';check.value=id;const lab=node('label',label);lab.htmlFor=check.id;const status=node('span','检查中…','rx-status');const desc=node('p',explain[id],'rx-note');const q=node('input');q.className='form-control';q.placeholder='留空则使用主问题';q.setAttribute('aria-label',label+'专用查询词');wrap.append(check,lab,status,desc,q);sourceGrid.append(wrap);choices[id]={check,status,q}; }
+    const limits=node('div',undefined,'rx-limits');
+    function numeric(id,label,value,min,max) {const wrap=node('div');const l=node('label',label);l.htmlFor=id;const e=node('input');e.id=id;e.type='number';e.min=min;e.max=max;e.value=value;e.className='form-control';wrap.append(l,e);limits.append(wrap);return e;}
+    const maxCalls=numeric('rx-max-calls','任务调用上限（0 = 不调用外部来源）',3,0,10);const maxResults=numeric('rx-max-results','每来源结果上限',2,1,5);
+    const gen=node('input');gen.type='checkbox';gen.id='rx-generate';const gl=node('label','尝试生成 GPT Researcher 报告（可能产生模型 token 费用）');gl.htmlFor=gen.id;const gw=node('div',undefined,'rx-field');gw.append(gen,gl);panel.append(limits,gw);
+    const compatibility=node('p','当前接入仅使用本需求卡字段；原版报告类型、语气、来源、域名及 MCP 设置暂不受支持，已禁用，避免误导。','rx-note');panel.append(compatibility);
+    for(const id of ['report_type','tone','report_source','maxSearchResults','queryDomains','mcpEnabled','mcpConfig','mcpFormatBtn','btnShowAuto']) {const e=document.getElementById(id);if(e){e.disabled=true;e.title='本接入暂不支持该原版控件';}}
+    // Keep original layout and submit element; intercept before upstream websocket submit.
+    const submit=document.getElementById('submitButton');submit.value='创建研究任务';form.insertBefore(panel,submit);
+    const statusBox=node('div',undefined,'rx-message');statusBox.setAttribute('role','status');panel.append(statusBox);
+    const controls=node('div',undefined,'rx-toolbar');const refresh=button('刷新任务',()=>poll(true));const cancel=button('取消当前任务',()=>mutate('cancel'));const newTask=button('新建任务',()=>{stop();taskId=null;task=null;history.replaceState(null,'',location.pathname);submit.disabled=false;report.replaceChildren();output.replaceChildren();syncControls();statusBox.textContent='当前结果已关闭；可编辑表单创建新任务。';});controls.append(refresh,cancel,newTask);panel.append(controls);
+    const restore=node('input');restore.placeholder='输入 task_id 恢复任务';restore.className='form-control';restore.setAttribute('aria-label','恢复任务ID');const restoreButton=button('打开已有任务',()=>{const id=restore.value.trim();if(!id)return;taskId=id;task=null;setLink();poll(true);});const restoreWrap=node('div',undefined,'rx-toolbar');restoreWrap.append(restore,restoreButton);panel.append(restoreWrap);
+    const revise=button('保存条件修订（不补搜）',()=>mutate('revise',{hard_conditions:lines(fields.hard_conditions.value),exclusions:lines(fields.exclusions.value)}));const reviseHelp=node('p','追加条件当前只保存新版本并对已有资料做排除词文字过滤，不会智能判定硬条件，也不会追加平台搜索。','rx-note');panel.append(revise,reviseHelp);
+    const exportBar=node('div',undefined,'rx-toolbar');for(const fmt of ['json','markdown'])exportBar.append(button('导出 '+(fmt==='json'?'JSON':'Markdown'),()=>download(fmt)));panel.append(exportBar);
+    // Original history/chat/PDF controls belong to a different backend and cannot be advertised here.
+    for(const id of ['historyPanelOpenBtn','websocketPanelOpenBtn','chatContainer','stickyDownloadsBar','jsonButtonContainer']){const e=document.getElementById(id);if(e)e.hidden=true;}
+    for(const id of ['downloadLinkTop','downloadLinkWordTop','downloadLinkMdTop','copyToClipboardTop','downloadLinkJsonTop']){const e=document.getElementById(id);if(e){e.hidden=true;e.setAttribute('aria-disabled','true');}}
+    async function request(url, options={}) {const r=await fetch(url,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data;const text=await r.text();try{data=JSON.parse(text);}catch{data=text;}if(!r.ok){let detail=typeof data==='object'?(data.detail||data.error||data.message):data; if(typeof detail!=='string')detail=JSON.stringify(detail);throw new Error(`HTTP ${r.status}: ${String(detail||r.statusText).slice(0,800)}`);}return data;}
+    async function sources(){try{const data=await request('/api/sources');for(const [id,c] of Object.entries(choices)){const s=data[id]||{};c.status.textContent=statuses[s.status]||s.status||'后端未声明';c.status.dataset.status=s.status||'unknown';c.status.title=typeof s.message==='string'?s.message:JSON.stringify(s);}}catch(e){sourceNote.textContent='无法检查来源配置：'+e.message;}}
+    function stop(){generation++;if(timer)clearTimeout(timer);timer=null;if(controller)controller.abort();controller=null;}
+    function setLink(){const u=new URL(location.href);u.searchParams.set('task_id',taskId);history.replaceState(null,'',u);}
+    function syncControls(){const active=!!task&&busyStates.has(task.status);submit.disabled=mutation||active;newTask.disabled=mutation;restoreButton.disabled=mutation;cancel.disabled=!taskId||!active||mutation;refresh.disabled=!taskId||mutation;revise.disabled=!task||active||mutation;exportBar.querySelectorAll('button').forEach(b=>b.disabled=!task||mutation);}
+    function loadBrief(b){document.getElementById('task').value=b.query||'';for(const key of Object.keys(fields))fields[key].value=(b[key]||[]).join('\n');for(const[id,c]of Object.entries(choices)){c.check.checked=(b.sources||[]).includes(id);c.q.value=(b.source_queries||{})[id]||'';}maxCalls.value=b.max_source_calls??3;maxResults.value=b.max_results??2;gen.checked=!!b.generate_report;}
+    form.addEventListener('submit',async event=>{event.preventDefault();event.stopImmediatePropagation();if(mutation||(task&&busyStates.has(task.status)))return;const selected=Object.entries(choices).filter(([,c])=>c.check.checked).map(([id])=>id);if(!selected.length){statusBox.textContent='请选择至少一个来源。';return;}const payload={query:document.getElementById('task').value.trim(),hard_conditions:lines(fields.hard_conditions.value),exclusions:lines(fields.exclusions.value),outline:lines(fields.outline.value),local_files:selected.includes('local')?lines(fields.local_files.value):[],sources:selected,source_queries:Object.fromEntries(selected.filter(id=>choices[id].q.value.trim()).map(id=>[id,choices[id].q.value.trim()])),max_source_calls:Number(maxCalls.value),max_results:Number(maxResults.value),generate_report:gen.checked};if(!payload.query){statusBox.textContent='请输入研究问题。';return;}stop();mutation=true;syncControls();statusBox.textContent='正在创建任务…';try{task=await request('/api/research',{method:'POST',body:JSON.stringify(payload)});taskId=task.task_id;setLink();render();statusBox.textContent='已创建任务。所有状态及来源来自后端实际返回。';}catch(e){statusBox.textContent='创建失败：'+e.message;}finally{mutation=false;syncControls();if(taskId)poll(false);}},true);
+    async function mutate(action,payload){if(!taskId||mutation)return;stop();mutation=true;syncControls();try{task=await request(`/api/research/${encodeURIComponent(taskId)}/${action}`,{method:'POST',body:payload?JSON.stringify(payload):undefined});render();statusBox.textContent=action==='cancel'?'取消请求已处理；已发出的远端请求可能仍计入额度。':'已保存修订；仅复用与文字过滤，没有智能补搜。';}catch(e){statusBox.textContent='操作失败：'+e.message;}finally{mutation=false;syncControls();poll(false);}}
+    async function poll(explicit){if(!taskId||mutation)return;stop();const current=generation,id=taskId;controller=new AbortController();try{const data=await request('/api/research/'+encodeURIComponent(id),{signal:controller.signal});if(current!==generation||id!==taskId)return;const first=!task;task=data;if(first)loadBrief(task.brief||{});render();if(explicit)statusBox.textContent='已刷新实际任务状态。';if(busyStates.has(task.status))timer=setTimeout(()=>poll(false),1200);}catch(e){if(e.name==='AbortError')return;statusBox.textContent='读取任务失败：'+e.message+'。可点击刷新重试；不会自动重复提交。';}finally{if(current===generation)controller=null;syncControls();}}
+    function safeLink(url,title){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))return node('span',title+'（非网页链接）');const a=node('a',title);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return node('span',title);}}
+    function render(){output.replaceChildren();output.append(node('h4',`${task.task_id} · V${task.revision_id} · ${statuses[task.status]||task.status}`));output.append(node('p',`已预留来源调用 ${task.calls_reserved||0} / ${task.brief?.max_source_calls??'?'}。这不是供应商剩余额度，也不代表每条请求已成功。`));for(const run of task.source_runs||[])output.append(node('p',`${names[run.platform]||run.platform} · ${run.operation||'检查'} · ${statuses[run.status]||run.status} · ${run.result_count||0} 条${run.error?' — '+run.error:''}`));for(const gap of task.gaps||[])output.append(node('p','缺口：'+gap,'rx-gap'));if(task.model_run)output.append(node('p',`模型报告：${task.model_run.status}；已记录模型调用 ${(task.model_run.ledger||[]).length} 次。未确认完整计费时不显示虚假的费用金额。`));if(task.revision_delta)output.append(node('p','修订说明：'+JSON.stringify(task.revision_delta),'rx-note'));
+      report.replaceChildren();const content=node('div',undefined,'rx-report-text');if(task.report&&window.showdown&&window.DOMPurify){content.innerHTML=window.DOMPurify.sanitize(new window.showdown.Converter().makeHtml(task.report),{FORBID_TAGS:['img','iframe','video','audio','source']});content.querySelectorAll('a').forEach(a=>{try{if(!['http:','https:'].includes(new URL(a.href).protocol))a.removeAttribute('href');}catch{a.removeAttribute('href');}a.rel='noopener noreferrer';});}else{const pre=node('pre',task.report||'尚无报告；请查看真实来源状态。');pre.style.whiteSpace='pre-wrap';content.append(pre);}report.append(content);
+      const toolbar=node('div',undefined,'rx-toolbar');const select=node('select');select.className='form-control';select.setAttribute('aria-label','按来源筛选资料');const available=[...new Set((task.documents||[]).map(d=>d.platform))];if(filter!=='all'&&!available.includes(filter))filter='all';for(const id of ['all',...available]){const opt=node('option',id==='all'?'全部资料':names[id]||id);opt.value=id;select.append(opt);}select.value=filter;select.onchange=()=>{filter=select.value;render();};toolbar.append(node('label','来源分类'),select);report.append(toolbar);
+      const docs=(task.documents||[]).filter(d=>filter==='all'||d.platform===filter);const evidence=task.evidence||[];if(!docs.length)report.append(node('p','当前筛选没有已取得资料。未配置/失败不能解释为该平台没有内容。','rx-note'));
+      for(const d of docs){const card=node('article',undefined,'rx-document');card.append(safeLink(d.url,d.title||d.original_id||d.document_id),node('p',`${names[d.platform]||d.platform} · ${d.read_depth||'读取层级未知'}${d.subtitle_status?' · 字幕：'+d.subtitle_status:''}`,'rx-note'));const details=node('details');details.append(node('summary','展开原始证据 / 读取位置'));const matches=evidence.filter(e=>e.document_id===d.document_id);for(const e of matches){details.append(node('p',`${e.evidence_id||''} · ${e.read_depth||''} · ${JSON.stringify(e.locator||{})}`,'rx-note'),node('blockquote',e.quote||'未取得引文'));}if(!matches.length)details.append(node('p','当前没有可定位的引用证据，不能推断已读全文。'));card.append(details);report.append(card);}
+      const comparison=node('details');comparison.append(node('summary','条件对比：未知与排除原因'));const scroll=node('div',undefined,'rx-table');const table=node('table',undefined,'table');const head=node('tr');for(const text of ['资料','处理结果','条件判断'])head.append(node('th',text));table.append(head);for(const a of task.assessments||[]){if(!docs.some(d=>d.document_id===a.document_id))continue;const row=node('tr');row.append(node('td',a.document_id),node('td',a.disposition||'未知'),node('td',(a.conditions||[]).map(c=>`${c.condition}：${c.status||'unknown'}`).join('；')||'无条件判断'));table.append(row);}scroll.append(table);comparison.append(node('p','目前语义条件不做自动验证；未知不等于满足。排除词命中仅是文字过滤。','rx-note'),scroll);report.append(comparison);syncControls();}
+    async function download(format){if(!taskId)return;try{const r=await fetch(`/api/research/${encodeURIComponent(taskId)}/export?format=${format}`);if(!r.ok)throw new Error(`HTTP ${r.status}`);const blob=await r.blob();const url=URL.createObjectURL(blob);const a=node('a');a.href=url;a.download=`research-${taskId}.${format==='json'?'json':'md'}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){statusBox.textContent='导出失败：'+e.message;}}
+    window.addEventListener('pagehide',stop);syncControls();sources();if(taskId)poll(true);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

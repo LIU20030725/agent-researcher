@@ -50,7 +50,7 @@ async def stale(request, exc):
 
 @app.get('/health')
 async def health():
-    return {'status': 'ok', 'mode': 'metadata-only', 'paid_sources': False, 'build_hash': BUILD_HASH, 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
+    return {'status': 'ok', 'mode': 'metadata-default-model-opt-in', 'paid_sources': False, 'build_hash': BUILD_HASH, 'ui_build_hash': hashlib.sha256((ROOT / 'research_service/static/research.js').read_bytes()).hexdigest(), 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
 
 
 @app.post('/api/research', status_code=202)
@@ -94,7 +94,9 @@ async def get_source_status():
             'arxiv': {'status': 'unverified', 'backend_version': 'arxiv-atom-v1', 'capabilities': ['search', 'fetch'], 'read_depth': 'abstract', 'paid': False},
             'youtube': {'status': 'unverified' if service.youtube.configured() else 'unconfigured', 'paid': False, 'capabilities': ['search', 'fetch']},
             'patents': service.patents.configuration_status(),
-            **{s: {'status': 'unconfigured', 'paid': False} for s in ('web', 'x', 'local')}}
+            'local': {'status': 'unverified' if os.environ.get('RESEARCH_LOCAL_ROOTS') else 'unconfigured', 'paid': False, 'capabilities': ['selected_files'], 'formats': ['txt', 'md', 'pdf_text_layer']},
+            'web': service.web.configuration_status(),
+            'x': {'status': 'unconfigured', 'paid': False}}
 
 
 @app.get('/api/quota')

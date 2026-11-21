@@ -1,5 +1,5 @@
 {
-  "phase": "M0-M2 partial implementation; ongoing, not release accepted",
+  "phase": "Stable integration snapshot ready for zero-budget HTTP/UI review; overall milestones not accepted",
   "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
   "frontend": "actual upstream/frontend/index.html static UI; original source unchanged; Next.js also exists, final UI selection pending recognition",
   "startup": ".venv/Scripts/python.exe -m uvicorn research_service.app:app --host 127.0.0.1 --port 8765",
@@ -21,43 +21,86 @@
     "research_service/service.py"
   ],
   "checks": [
-    "compileall and node --check passed",
-    "UpdatedBehavior 19/19 passed",
-    "SharedGateTests arxiv 16/16 passed",
-    "testing_sources_008 13/13 passed",
-    "offline GPTR child process and budget-before-dispatch journal passed",
-    "real saved arXiv revision: 2 reused documents, 4 verified excerpts, zero new source calls",
-    "YouTube fake 3 HTTP two buckets; patent fake 6 HTTP/3 credits persisted across restart",
-    "upstream unchanged"
+    "19 UpdatedBehavior passed",
+    "16 arxiv SharedGateTests passed",
+    "13 YouTube/patent adapter integration checks passed",
+    "7 local evidence tests passed",
+    "5 source-isolation tests passed",
+    "8 targeted-supplement tests passed",
+    "7 launcher identity tests passed",
+    "synthetic local files zero remote budget and stable distinct hashes passed",
+    "explicit proxy CONNECT offline pinning/TLS/private-IP checks passed",
+    "isolated plugin install, remove/reinstall/cache identity and actual cached MCP passed",
+    "zero-budget real HTTP task partial with 0 reserved calls passed"
   ],
   "running": true,
   "blockers": [
-    "explicit model key/model/budget and gateway compatibility pending user response",
-    "web.py and local.py delegated adapters pending integration",
-    "Bilibili CLI pubdate lost; raw-field wrapper still pending",
-    "real YouTube and patent accounts/config not available",
-    "native original UI submit research is still preview/disabled, task view works",
-    "semantic condition assessment, full incremental supplemental search and resume remain"
+    "explicit model credentials/model/budget and gateway compatibility pending",
+    "raw Bilibili bounded HTTP adapter still delegated; current CLI HTTP count unknown",
+    "semantic assessment validator still delegated",
+    "web proxy route offline-tested only; no new live search attempted",
+    "real YouTube/patent account configuration and live tests missing",
+    "restart-resume semantics and complete comparative benchmark not accepted"
   ],
   "next": [
-    "integrate web/local adapters after ownership release",
-    "Bilibili project-owned raw-field wrapper",
-    "enable original form unified task creation once full source contracts stable",
-    "independent cost/model and evidence validation"
+    "independent zero-budget actual UI review against this build",
+    "integrate handed-off Bilibili raw and assessment modules",
+    "controlled web live check after leader coordination",
+    "full model task after explicit credential configuration"
   ],
   "server_pid": 28960,
   "live_task_id": "ad9bbe7a556d42f78717eba049bd0cf2",
-  "report": "reports/coding-003.html",
-  "updated_at": "2026-11-21T16:03:22.942347+00:00",
+  "report": "reports/coding-004.html",
+  "updated_at": "2026-11-21T16:18:57.668770+00:00",
   "contract_changes": [
-    "generate_report opt-in; explicit RESEARCH_MODEL_CONFIG required; no ambient Codex credential access",
-    "source_queries.arxiv separates terms from full brief; long questions rejected before dispatch",
-    "quota table persists separate provider buckets; GET /api/quota exposes nonsecret reservations",
-    "patent local cap250 deliberately lifetime-conservative until reset verified; provider free preflight mandatory each op",
-    "actual model journals fsynced before requests; task carries max reservations; cancel/timeout unknown retained",
-    "evidence and assessments include literal-only exclusion disposition; semantic conditions remain unknown"
+    "ResearchBrief includes purpose/preferences/region/language/date_from/date_to, local_files/source_urls, generate_report and source_queries",
+    "date matching is local publication-metadata matching, not complete platform time-window coverage; missing dates unknown",
+    "Revision supplemental_queries/additional_source_calls enforce per-revision cap independently of unused cumulative budget",
+    "Bilibili CLI provider_requests now unknown, command_operation_count=1; startup corrects older records preserving prior declared count",
+    "LocalFiles requires RESEARCH_LOCAL_ROOTS; no directory walk; model payload excludes absolute selections/location metadata",
+    "Web accepts explicit RESEARCH_WEB_PROXY loopback HTTP CONNECT with numeric public destination pinning and original TLS name; no environment-proxy bypass",
+    "launcher requires exact application build_hash and refuses stale/unknown HTTP owner without killing it",
+    "source exceptions isolated; sqlite/storage/process integrity failures remain task-fatal"
   ],
-  "build_hash": "f4f83fa4579135725db0db4c0b49fb4e3cc3f939312ca9eacbc20abe82dfb2af",
+  "build_hash": "5d882e27bb8aea4a548ce575332fbd042c4e4bc371ab50985393d510600ae394",
   "arxiv_live_task_id": "65fd51e4080347efb83a9dcc4c143b62",
-  "gptr_runtime": "actual pinned planner/writer connected to saved-evidence retriever; real -m child with offline model HTTP verified by independent testing-007; no live model calls"
+  "gptr_runtime": "actual pinned planner/writer connected to saved-evidence retriever; real -m child with offline model HTTP verified by independent testing-007; no live model calls",
+  "urgent_coordination_note": "Coding reran coordination/leader-supplement-probe.py to verify the fix; that script rewrote its own reports/leader-supplement-010.json and .html with current not_reproduced evidence. This was unintended report-owner modification. No further leader/test report edits made; leader should preserve/reconcile original finding history. Current code now enforces per-revision additional budget; probe dispatched search only.",
+  "latest_contracts": [
+    "Revision has supplemental_queries plus additional_source_calls; independently enforced per-revision cap prevents borrowing unused prior budget",
+    "ResearchBrief accepts local_files and source_urls; local roots only explicit RESEARCH_LOCAL_ROOTS JSON",
+    "local.py and web.py integrated; web direct no proxy/fallback, still live network blocked",
+    "local evidence now canonical content hash + preserved byte sha256 and segment page/line locators"
+  ],
+  "ui_build_hash": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+  "source_hashes": {
+    "research_service/app.py": "2666fdeb35c8e3536ed82776666b3b26efe28a5bd536d6a458bdabed7b047f50",
+    "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service/evidence.py": "b3473f9bee829368aac630123773ed1601e7f7216a21f3744c7f1583655dff3d",
+    "research_service/gptr.py": "d5f4c7f4a40e61330f22f8b546585acdd56bfd683c9a5ccb6484b2d8c512e9b7",
+    "research_service/gptr_worker.py": "06d4b93a507c4875971357b1d07d4637e3338d94f1f66310521a4e6e0a40524b",
+    "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+    "research_service/mcp_server.py": "2940ea8d906c33df0fb33223f41ec2319d213381e27066366a1f0e309366558c",
+    "research_service/models.py": "dcae4d25ae2967df6d3536cf5d0ed739b01ef73c9542889f94d6f1f540328990",
+    "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service/service.py": "c7c8aafedd8117e70428cfe58d7403b56d588fe47d8a649162a2c80533e6be0a",
+    "research_service/storage.py": "0960120c3e854471cec613c675ad8e8126ade18a0eced642e12d876cbf936702",
+    "research_service/web.py": "f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5",
+    "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service/static/research.js": "e00a52d9b70bdbeb8fbede513c12a605cb42e24793d37f5115176c0b9f449bdf",
+    "research_service/static/research.css": "031d01a2026ef52b59095da323ed6ed25a17a294f3bc8bbd3a1048c410b13de5"
+  },
+  "zero_budget_task_id": "18e4f1791d5c49409ac7c0520ce41d9c",
+  "plugin_validation": {
+    "isolated": true,
+    "cli_version": "0.169.0-alpha.11.1 desktop binary",
+    "install_enabled": true,
+    "remove_reinstall": true,
+    "cached_files_identical": true,
+    "cached_mcp_tools": 7,
+    "global_user_config_changed": false,
+    "current_chat_plugin_discovery": "not tested"
+  }
 }

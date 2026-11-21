@@ -1,0 +1,364 @@
+"""Bounded, keyless public web: DuckDuckGo HTML + pinned GPTR soup parsing.
+
+No paid fallback, proxy environment, cookies, JS browser, automatic retry or
+subresource fetch. Default search/fetch makes at most one HTTP request. Optional
+redirects require an explicit per-hop async budget hook and are revalidated.
+"""
+import asyncio
+import hashlib
+import importlib.util
+import ipaddress
+import re
+import socket
+import ssl
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
+
+import httpcore
+from bs4 import BeautifulSoup
+
+from .bilibili import SourceError
+from .storage import now
+
+SEARCH_URL = 'https://html.duckduckgo.com/html/'
+BACKEND_VERSION = 'ddg-html+gptr-bs-utils-v1'
+MAX_BYTES = 2_000_000
+MAX_TEXT = 30_000
+USER_AGENT = 'GPT-Researcher/1.0 (+https://github.com/assafelovic/gpt-researcher; source retrieval)'
+
+
+def _network_error(phase, exc):
+    error = SourceError('network_error', f'Public web {phase} failed ({type(exc).__name__}); no retry.')
+    error.phase = phase
+    error.exception_type = type(exc).__name__
+    return error
+
+
+class _CheckedTLSStream(httpcore.AsyncNetworkStream):
+    """Preserve transport behavior while identifying TLS failure separately."""
+    def __init__(self, stream):
+        self.stream = stream
+
+    async def read(self, max_bytes, timeout=None):
+        return await self.stream.read(max_bytes, timeout=timeout)
+
+    async def write(self, buffer, timeout=None):
+        return await self.stream.write(buffer, timeout=timeout)
+
+    async def aclose(self):
+        await self.stream.aclose()
+
+    def get_extra_info(self, info):
+        return self.stream.get_extra_info(info)
+
+    async def start_tls(self, ssl_context, server_hostname=None, timeout=None):
+        try:
+            stream = await self.stream.start_tls(ssl_context, server_hostname=server_hostname, timeout=timeout)
+        except (httpcore.NetworkError, httpcore.TimeoutException, ssl.SSLError, OSError) as exc:
+            raise _network_error('tls_handshake', exc) from None
+        return _CheckedTLSStream(stream)
+
+
+def _public_ip(value):
+    try:
+        address = ipaddress.ip_address(value)
+    except ValueError:
+        raise SourceError('blocked_url', 'Destination address is invalid.') from None
+    if (not address.is_global or address.is_multicast or address.is_reserved or
+            address.is_loopback or address.is_link_local or address.is_unspecified or
+            getattr(address, 'ipv4_mapped', None) or getattr(address, 'sixtofour', None) or
+            getattr(address, 'teredo', None)):
+        raise SourceError('blocked_url', 'Only public destination addresses are allowed.')
+    return str(address)
+
+
+def validate_url(url):
+    """Syntactic validation only; DNS is checked again at actual connection."""
+    if not isinstance(url, str) or len(url) > 4096 or not url:
+        raise SourceError('blocked_url', 'Invalid public URL.')
+    if re.search(r'[\x00-\x20\x7f\\]', url):
+        raise SourceError('blocked_url', 'Control characters or backslashes are not allowed in URLs.')
+    try:
+        parts = urlsplit(url)
+        host, port = parts.hostname, parts.port
+        if parts.scheme not in ('http', 'https') or not host or parts.username is not None or parts.password is not None:
+            raise ValueError()
+        if port is not None and port != (443 if parts.scheme == 'https' else 80):
+            raise ValueError()
+        if '%' in host or host.endswith('.'):
+            raise ValueError()
+        host = host.encode('idna').decode('ascii').lower()
+    except (ValueError, UnicodeError):
+        raise SourceError('blocked_url', 'Only credential-free HTTP(S) URLs on standard ports are allowed.') from None
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        if '.' not in host or host.endswith(('.localhost', '.local', '.internal', '.lan', '.home', '.test', '.invalid')):
+            raise SourceError('blocked_url', 'Local or reserved hostnames are not allowed.')
+        if not re.fullmatch(r'[a-z0-9.-]+', host):
+            raise SourceError('blocked_url', 'Invalid destination hostname.')
+    else:
+        _public_ip(host)
+    authority = '[' + host + ']' if ':' in host else host
+    return urlunsplit((parts.scheme, authority, parts.path or '/', parts.query, ''))
+
+
+class PublicNetworkBackend(httpcore.AsyncNetworkBackend):
+    """Check DNS then connect to the checked numeric IP; no second DNS lookup.
+
+    httpcore starts TLS separately with the original hostname, retaining SNI and
+    certificate hostname checks. Never use a proxy/UDS or private fallback.
+    """
+    def __init__(self, *, resolver=None, delegate=None, proxy_url=None):
+        self._resolver = resolver
+        self._delegate = delegate or httpcore.AnyIOBackend()
+        self.proxy_url = proxy_url
+
+    def _proxy_address(self):
+        try:
+            proxy = urlsplit(self.proxy_url)
+            if proxy.scheme != 'http' or proxy.username or proxy.password or proxy.path not in ('', '/') or proxy.query or proxy.fragment:
+                raise ValueError()
+            address = ipaddress.ip_address(proxy.hostname)
+            if not address.is_loopback or not proxy.port:
+                raise ValueError()
+            return str(address), proxy.port
+        except (ValueError, TypeError):
+            raise SourceError('unconfigured', 'Explicit web proxy must be a credential-free HTTP loopback endpoint.') from None
+
+    async def _connect_proxy(self, checked_ip, port, timeout, socket_options):
+        proxy_host, proxy_port = self._proxy_address()
+        stream = await self._delegate.connect_tcp(proxy_host, proxy_port, timeout=timeout, local_address=None, socket_options=socket_options)
+        authority = f'[{checked_ip}]:{port}' if ':' in checked_ip else f'{checked_ip}:{port}'
+        try:
+            await stream.write(f'CONNECT {authority} HTTP/1.1\r\nHost: {authority}\r\n\r\n'.encode('ascii'), timeout=timeout)
+            headers = b''
+            while b'\r\n\r\n' not in headers:
+                chunk = await stream.read(4096, timeout=timeout)
+                if not chunk or len(headers) + len(chunk) > 16384:
+                    raise SourceError('network_error', 'Existing proxy returned an invalid tunnel response; no fallback.')
+                headers += chunk
+            head, remainder = headers.split(b'\r\n\r\n', 1)
+            if not re.fullmatch(rb'HTTP/1\.[01] 200(?: [^\r\n]*)?', head.split(b'\r\n', 1)[0]) or remainder:
+                raise SourceError('network_error', 'Existing proxy refused a bounded public-IP tunnel; no fallback.')
+            return stream
+        except BaseException:
+            await stream.aclose()
+            raise
+
+    async def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
+        if port not in (80, 443) or local_address:
+            raise SourceError('blocked_url', 'Nonstandard destination or local binding blocked.')
+        try:
+            try:
+                literal = ipaddress.ip_address(host)
+            except ValueError:
+                resolver = self._resolver or asyncio.get_running_loop().getaddrinfo
+                answers = await asyncio.wait_for(resolver(host, port, type=socket.SOCK_STREAM), timeout=timeout or 10)
+                addresses = list(dict.fromkeys(_public_ip(item[4][0]) for item in answers))
+            else:
+                addresses = [_public_ip(str(literal))]
+        except (OSError, asyncio.TimeoutError) as exc:
+            raise _network_error('dns_resolution', exc) from None
+        if not addresses:
+            raise SourceError('network_error', 'Public destination DNS returned no addresses.')
+        try:
+            if self.proxy_url:
+                stream = await self._connect_proxy(addresses[0], port, timeout, socket_options)
+            else:
+                stream = await self._delegate.connect_tcp(addresses[0], port, timeout=timeout,
+                                                         local_address=None, socket_options=socket_options)
+        except (httpcore.NetworkError, httpcore.TimeoutException, OSError) as exc:
+            raise _network_error('tcp_connect', exc) from None
+        return _CheckedTLSStream(stream)
+
+    async def connect_unix_socket(self, *args, **kwargs):
+        raise SourceError('blocked_url', 'Unix sockets are not allowed.')
+
+
+@lru_cache(maxsize=1)
+def _upstream_parser():
+    path = Path(__file__).resolve().parents[1] / 'upstream/gpt_researcher/scraper/utils.py'
+    if not path.is_file():
+        raise SourceError('unconfigured', 'Pinned GPT Researcher soup utilities are required.')
+    spec = importlib.util.spec_from_file_location('_research_upstream_soup_utils', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module, hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@dataclass(frozen=True)
+class Page:
+    url: str
+    status: int
+    content_type: str
+    body: bytes
+    requests: int
+
+
+class Web:
+    def __init__(self, *, before_request=None, max_redirects=0, network_backend=None):
+        if type(max_redirects) is not int or not 0 <= max_redirects <= 2:
+            raise ValueError('Web redirects must be between zero and two.')
+        if max_redirects and before_request is None:
+            raise ValueError('Following redirects requires a per-request persistent budget hook.')
+        self.before_request = before_request
+        self.max_redirects = max_redirects
+        self.network_backend = network_backend or PublicNetworkBackend()
+        self.request_records = []  # Diagnostic only; caller owns persistent ledger.
+
+    def configuration_status(self):
+        return {'status': 'unverified', 'provider': 'duckduckgo_html', 'paid': False,
+                'capabilities': ['search', 'fetch'], 'api_key_required': False,
+                'max_http_requests_per_operation': self.max_redirects + 1,
+                'note': 'Public HTML search may be blocked; no fallback or browser login.'}
+
+    async def _single(self, url):
+        # Pool is per hop: no cookie jar, redirects, proxy, environment proxy or
+        # connection reuse that could evade the current destination check.
+        async with httpcore.AsyncConnectionPool(ssl_context=ssl.create_default_context(),
+                network_backend=self.network_backend, retries=0, max_connections=1,
+                max_keepalive_connections=0) as pool:
+            async with pool.stream('GET', url, headers=[(b'User-Agent', USER_AGENT.encode()),
+                    (b'Accept', b'text/html,application/xhtml+xml,text/plain;q=0.8'),
+                    (b'Accept-Encoding', b'identity')],
+                    extensions={'timeout': {'connect': 10, 'read': 15, 'write': 10, 'pool': 10}}) as response:
+                headers = {k.decode('ascii').lower(): v.decode('latin1') for k, v in response.headers}
+                if headers.get('content-encoding', 'identity').lower() not in ('', 'identity'):
+                    raise SourceError('unsupported_content', 'Compressed response refused; bounded identity response required.')
+                declared = headers.get('content-length')
+                if declared and declared.isdigit() and int(declared) > MAX_BYTES:
+                    raise SourceError('content_too_large', 'Web response exceeds the byte limit.')
+                body, length = [], 0
+                async for chunk in response.aiter_stream():
+                    length += len(chunk)
+                    if length > MAX_BYTES:
+                        raise SourceError('content_too_large', 'Web response exceeds the byte limit.')
+                    body.append(chunk)
+                return response.status, headers, b''.join(body)
+
+    async def _get(self, url, operation):
+        url = validate_url(url)
+        for hop in range(self.max_redirects + 1):
+            record = {'platform': 'web', 'operation': operation, 'url': url, 'hop': hop,
+                      'status': 'reserved', 'started_at': now(), 'retries': 0}
+            if self.before_request:
+                await self.before_request(dict(record))  # Rejection prevents request.
+            self.request_records.append(record)
+            if len(self.request_records) > 200:
+                del self.request_records[:-200]
+            record['status'] = 'dispatched'
+            try:
+                async with asyncio.timeout(25):
+                    status, headers, body = await self._single(url)
+                record.update(status='settled', http_status=status)
+            except asyncio.CancelledError:
+                record['status'] = 'unknown'
+                raise
+            except SourceError as exc:
+                record.update(status='blocked' if exc.status == 'blocked_url' else 'failed', error=exc.status)
+                if hasattr(exc, 'phase'):
+                    record.update(failure_phase=exc.phase, exception_type=exc.exception_type)
+                raise
+            except (httpcore.NetworkError, httpcore.TimeoutException, httpcore.ProtocolError, TimeoutError, OSError) as exc:
+                record['status'] = 'unknown'
+                phase = ('http_protocol' if isinstance(exc, httpcore.ProtocolError) else
+                         'response_read' if isinstance(exc, (httpcore.ReadTimeout, httpcore.ReadError)) else
+                         'request_write' if isinstance(exc, (httpcore.WriteTimeout, httpcore.WriteError)) else
+                         'operation_timeout' if isinstance(exc, TimeoutError) else 'transport')
+                record.update(failure_phase=phase, exception_type=type(exc).__name__)
+                raise _network_error(phase, exc) from None
+            finally:
+                record['finished_at'] = now()
+            if status in (301, 302, 303, 307, 308):
+                location = headers.get('location')
+                if not location:
+                    raise SourceError('failed', 'Web redirect omitted its location.')
+                next_url = validate_url(urljoin(url, location))
+                if url.startswith('https:') and next_url.startswith('http:'):
+                    raise SourceError('blocked_url', 'HTTPS to HTTP downgrade blocked.')
+                if hop == self.max_redirects:
+                    raise SourceError('redirect_required', 'Redirect not followed within configured hop budget.')
+                url = next_url
+                continue
+            if status in (401, 403):
+                raise SourceError('access_denied', 'Public web destination denied access; no bypass.')
+            if status in (202, 429):
+                raise SourceError('rate_limited', 'Public web destination throttled or challenged the request; no retry.')
+            if status != 200:
+                raise SourceError('failed', f'Public web HTTP {status}; no retry.')
+            content_type = headers.get('content-type', '').lower()
+            if content_type.split(';')[0].strip() not in ('text/html', 'application/xhtml+xml', 'text/plain'):
+                raise SourceError('unsupported_content', 'Only declared HTML or plain-text pages are supported.')
+            return Page(url, status, content_type, body, hop + 1)
+
+    @staticmethod
+    def _soup(page):
+        charset = re.search(r'charset\s*=\s*[\"\']?([\w-]+)', page.content_type)
+        soup = BeautifulSoup(page.body, 'lxml', from_encoding=charset.group(1) if charset else None)
+        if soup.select_one('.anomaly-modal, #challenge-form, form[action*="anomaly.js"]'):
+            raise SourceError('access_denied', 'Search/page challenge detected; no bypass.')
+        return soup
+
+    async def search(self, query, limit=2):
+        if not isinstance(query, str) or not query.strip() or len(query) > 300:
+            raise ValueError('Web query must be 1–300 characters.')
+        if type(limit) is not int or not 1 <= limit <= 5:
+            raise ValueError('Web result limit must be 1–5.')
+        page = await self._get(SEARCH_URL + '?' + urlencode({'q': query}), 'search')
+        soup = self._soup(page)
+        docs, seen = [], set()
+        results = soup.select('.result')
+        for item in results:
+            a = item.select_one('a.result__a')
+            if not a or not a.get('href'):
+                continue
+            target = urljoin(SEARCH_URL, a['href'])
+            wrapper = urlsplit(target)
+            if wrapper.hostname in ('duckduckgo.com', 'www.duckduckgo.com') and wrapper.path == '/l/':
+                target = parse_qs(wrapper.query).get('uddg', [''])[0]
+            try:
+                target = validate_url(target)
+            except SourceError:
+                continue
+            if target in seen:
+                continue
+            seen.add(target)
+            snippet = item.select_one('.result__snippet')
+            excerpt = snippet.get_text(' ', strip=True) if snippet else ''
+            docs.append(dict(document_id='web:' + hashlib.sha256(target.encode()).hexdigest(),
+                platform='web', original_id=target, url=target, title=a.get_text(' ', strip=True),
+                author=None, published_at=None, fetched_at=now(), query=query,
+                description=excerpt, snippet=excerpt, read_depth='snippet',
+                backend_version=BACKEND_VERSION, source='duckduckgo_html',
+                raw={'search_url': page.url, 'response_sha256': hashlib.sha256(page.body).hexdigest(),
+                     'http_requests': page.requests}))
+            if len(docs) == limit:
+                break
+        if not docs and not soup.select_one('.no-results, .result--no-result'):
+            raise SourceError('failed', 'No recognizable search results or explicit empty-result marker; not treated as empty success.')
+        return docs
+
+    async def fetch(self, url, query):
+        page = await self._get(url, 'fetch')
+        parser, parser_hash = _upstream_parser()
+        if page.content_type.startswith('text/plain'):
+            content, title = page.body.decode('utf-8', errors='replace'), ''
+        else:
+            soup = self._soup(page)
+            title = parser.extract_title(soup)
+            content = parser.get_text_from_soup(parser.clean_soup(soup))
+        if not content.strip():
+            raise SourceError('empty_content', 'Public page yielded no readable text.')
+        truncated = len(content) > MAX_TEXT
+        content = content[:MAX_TEXT]
+        return dict(document_id='web:' + hashlib.sha256(page.url.encode()).hexdigest(), platform='web',
+                    original_id=page.url, url=page.url, requested_url=url, title=title,
+                    author=None, published_at=None, fetched_at=now(), query=query,
+                    description=content, content=content, read_depth='text_excerpt' if truncated else 'page_text',
+                    content_truncated=truncated, backend_version=BACKEND_VERSION, source='public_http',
+                    raw={'response_sha256': hashlib.sha256(page.body).hexdigest(), 'content_type':page.content_type,
+                         'bytes_received':len(page.body), 'http_requests':page.requests,
+                         'upstream_parser_sha256':parser_hash})

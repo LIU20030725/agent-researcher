@@ -1,6 +1,6 @@
 """MCP talks to the same running HTTP service/UI, never starts a second worker."""
 import json
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, ProxyHandler
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP('codex-research-local')
@@ -9,15 +9,15 @@ BASE = 'http://127.0.0.1:8765'
 
 def request(path, data=None):
     payload = json.dumps(data).encode() if data is not None else None
-    with urlopen(Request(BASE + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=10) as response:
+    with build_opener(ProxyHandler({})).open(Request(BASE + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=10) as response:
         content = response.read().decode('utf-8')
         return json.loads(content) if 'application/json' in response.headers.get('Content-Type', '') else content
 
 
 @mcp.tool()
-def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False):
+def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False, exclusions: list[str] = [], outline: list[str] = [], local_files: list[str] = [], source_urls: list[str] = [], purpose: str = '', preferences: list[str] = [], region: str = '', language: str = '', date_from: str | None = None, date_to: str | None = None):
     """Start bounded public metadata research; returns persistent task ID and original UI URL."""
-    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report))
+    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report, exclusions=exclusions, outline=outline, local_files=local_files, source_urls=source_urls, purpose=purpose, preferences=preferences, region=region, language=language, date_from=date_from, date_to=date_to))
 
 
 @mcp.tool()
@@ -39,9 +39,9 @@ def cancel_research(task_id: str):
 
 
 @mcp.tool()
-def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = []):
+def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = [], supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0):
     """Append conditions while preserving old ones; reuses documents, marks assessment pending."""
-    return request('/api/research/' + task_id + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions))
+    return request('/api/research/' + task_id + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
 
 
 @mcp.tool()

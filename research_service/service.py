@@ -1,6 +1,9 @@
 import asyncio
+import sqlite3
+import json
+import os
 from .bilibili import Bilibili, SourceError
-from .storage import now
+from .storage import now, StaleTaskError
 from .arxiv import Arxiv, build_query
 from .gptr import synthesize, model_config, read_ledger
 from .youtube import YouTube
@@ -8,6 +11,8 @@ from .patents import Patents
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from .evidence import materialize
+from .local import LocalFiles
+from .web import Web, PublicNetworkBackend, validate_url
 
 
 class ResearchService:
@@ -18,6 +23,7 @@ class ResearchService:
         self.arxiv = Arxiv()
         self.youtube = YouTube.from_env()
         self.patents = Patents()
+        self.web = Web(network_backend=PublicNetworkBackend(proxy_url=os.environ.get('RESEARCH_WEB_PROXY')))
 
     def create(self, brief):
         task = self.store.create(brief.model_dump())
@@ -27,11 +33,15 @@ class ResearchService:
     async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
             raise SourceError('quota_exhausted', 'Task call limit reached; no request sent.')
+        if task['calls_reserved'] >= task.get('revision_call_limit', task['brief']['max_source_calls']):
+            raise SourceError('quota_exhausted', 'This revision call limit reached; prior unused budget cannot be borrowed.')
         if quota and not self.store.reserve_quota(**quota):
             raise SourceError('quota_exhausted', 'Local provider quota reservation exhausted; no request sent.')
         task['calls_reserved'] += 1
-        versions = {'bilibili': 'bilibili-cli 0.6.2', 'arxiv': 'arxiv-atom-v1', 'youtube': 'youtube-data-v3', 'patents': 'serpapi-google-patents-v1'}
+        versions = {'bilibili': 'bilibili-cli 0.6.2', 'arxiv': 'arxiv-atom-v1', 'youtube': 'youtube-data-v3', 'patents': 'serpapi-google-patents-v1', 'web': 'ddg-html+gptr-bs-utils-v1'}
         run = dict(platform=platform, operation=operation, query=query or task['brief']['query'], status='running', started_at=now(), backend_version=versions[platform], result_count=0, retries=0, provider_requests=1, quota_reservation=quota)
+        if platform == 'bilibili':
+            run.update(provider_requests=None, command_operation_count=1, request_accounting='cli_operation_only; internal SDK HTTP count/retries not yet bounded')
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
         try:
@@ -45,6 +55,12 @@ class ResearchService:
         except asyncio.CancelledError:
             run.update(status='unknown', error='Cancelled after dispatch; remote request may have completed.')
             raise
+        except (sqlite3.Error, StaleTaskError, MemoryError):
+            run.update(status='failed', error='Storage or process integrity failure; task must stop.')
+            raise
+        except Exception:
+            run.update(status='failed', error='Adapter response/operation failed; diagnostics withheld; no retry.')
+            raise SourceError('failed', run['error']) from None
         finally:
             run['finished_at'] = now()
             self.store.save(task)
@@ -62,7 +78,8 @@ class ResearchService:
             if self.patents.configuration_status()['status'] != 'unverified':
                 raise SourceError('unconfigured', 'Explicit confirmed free patent configuration required; no request sent.')
             async def call(operation, identifier=None):
-                if task['brief']['max_source_calls'] - task['calls_reserved'] < 2:
+                ceiling = min(task['brief']['max_source_calls'], task.get('revision_call_limit', task['brief']['max_source_calls']))
+                if ceiling - task['calls_reserved'] < 2:
                     raise SourceError('quota_exhausted', 'Patent operation needs two HTTP calls: account check plus search/detail.')
                 permit = await self.invoke(task, 'account_check', lambda: self.patents.preflight(operation), platform=source, query=query)
                 # The authoritative free-plan check is per operation. This local
@@ -75,12 +92,76 @@ class ResearchService:
         for index, doc in enumerate(docs):
             task['documents'][offset + index] = await call('fetch', doc['original_id'])
 
+    async def local_source(self, task):
+        try:
+            roots = json.loads(os.environ.get('RESEARCH_LOCAL_ROOTS', '[]'))
+            if not isinstance(roots, list) or not roots:
+                raise ValueError()
+        except ValueError:
+            raise SourceError('unconfigured', 'Explicit allowed local roots are required; no files read.') from None
+        adapter = LocalFiles(roots)
+        run = dict(platform='local', operation='load', status='running', result_count=0, provider_requests=0, bytes_read=0, backend_version='local-selected-v1')
+        task['source_runs'].append(run)
+        self.store.save(task)
+        try:
+            result = await adapter.load(task['brief'].get('local_files', []), task['brief']['query'])
+            task['documents'].extend(result['documents'])
+            run.update(status='partial' if result['failures'] else 'success' if result['documents'] else 'empty', result_count=len(result['documents']), bytes_read=result['bytes_read'], failures=result['failures'])
+            if result['failures'] or any(d.get('gaps') for d in result['documents']):
+                task['gaps'].append('Local selected files had failures, no text or bounded extraction; inspect source details.')
+        except asyncio.CancelledError:
+            run.update(status='unknown', error='Local read cancelled; bounded in-flight read may finish.')
+            raise
+        except SourceError as exc:
+            run.update(status=exc.status, error=exc.message)
+            raise
+        except (sqlite3.Error, StaleTaskError, MemoryError):
+            run.update(status='failed', error='Storage or process integrity failure; task must stop.')
+            raise
+        except Exception:
+            run.update(status='failed', error='Selected-file adapter failed; diagnostics withheld.')
+            raise SourceError('failed', run['error']) from None
+        finally:
+            self.store.save(task)
+
+    async def web_source(self, task):
+        query = task['brief'].get('source_queries', {}).get('web', task['brief']['query'])
+        selected = task['brief'].get('source_urls', [])
+        if selected:
+            urls = [validate_url(url) for url in selected]
+            for url in urls:
+                doc = await self.invoke(task, 'fetch', lambda url=url: self.web.fetch(url, query), platform='web', query=query)
+                task['documents'].append(doc)
+        else:
+            docs = await self.invoke(task, 'search', lambda: self.web.search(query, task['brief']['max_results']), platform='web', query=query)
+            offset = len(task['documents'])
+            task['documents'].extend(docs)
+            for index, doc in enumerate(docs):
+                task['documents'][offset + index] = await self.invoke(task, 'fetch', lambda doc=doc: self.web.fetch(doc['url'], query), platform='web', query=query)
+
     async def run(self, task_id):
         task = self.store.get(task_id)
         task['status'] = 'running'
         self.store.save(task)
         try:
-            for source in dict.fromkeys(task['brief']['sources']):
+            selected = task.pop('pending_sources', task['brief']['sources'])
+            for source in dict.fromkeys(selected):
+                if source == 'web':
+                    try:
+                        await self.web_source(task)
+                    except SourceError as exc:
+                        task['gaps'].append('web: ' + exc.message)
+                        if exc.status in ('quota_exhausted', 'blocked_url'):
+                            task['source_runs'].append(dict(platform=source, status=exc.status, result_count=0, provider_requests=0, error=exc.message))
+                    continue
+                if source == 'local':
+                    try:
+                        await self.local_source(task)
+                    except SourceError as exc:
+                        task['gaps'].append('local: ' + exc.message)
+                        if not any(r['platform'] == 'local' for r in task['source_runs']):
+                            task['source_runs'].append(dict(platform='local', status=exc.status, result_count=0, provider_requests=0, error=exc.message))
+                    continue
                 if source in ('youtube', 'patents'):
                     try:
                         await self.specialized(task, source)
@@ -106,11 +187,12 @@ class ResearchService:
                     task['gaps'].append(source + ': not enabled; no request sent.')
                     continue
                 try:
-                    docs = await self.invoke(task, 'search', lambda: self.source.search(task['brief']['query'], task['brief']['max_results']))
+                    query = task['brief'].get('source_queries', {}).get(source, task['brief']['query'])
+                    docs = await self.invoke(task, 'search', lambda: self.source.search(query, task['brief']['max_results']), query=query)
                     offset = len(task['documents'])
                     task['documents'].extend(docs)
                     for i, doc in enumerate(docs):
-                        task['documents'][offset + i] = await self.invoke(task, 'fetch', lambda doc=doc: self.source.fetch(doc['original_id'], task['brief']['query']))
+                        task['documents'][offset + i] = await self.invoke(task, 'fetch', lambda doc=doc: self.source.fetch(doc['original_id'], query), query=query)
                 except SourceError as exc:
                     task['gaps'].append('bilibili: ' + exc.message)
                     if exc.status == 'quota_exhausted':
@@ -149,16 +231,26 @@ class ResearchService:
         except Exception:
             task['status'] = 'failed'
             task['gaps'].append('Unexpected adapter failure. No retry; diagnostic payload withheld.')
+            for run in task['source_runs']:
+                if run['status'] == 'running':
+                    run.update(status='unknown', error='Task stopped before the source outcome was confirmed.')
         finally:
+            if 'revision_delta' in task:
+                task['revision_delta']['new_source_calls'] = task['calls_reserved'] - task['revision_delta'].get('start_calls_reserved', task['calls_reserved'])
+            if not task['report'] or task['status'] == 'failed':
+                materialize(task)
+                task['report'] = self.report(task)
             if 'model_run' in task:
                 journal = read_ledger(task)
                 if journal:
                     task['model_run']['ledger'] = journal
-            self.store.save(task)
-            self.workers.pop(task_id, None)
+            try:
+                self.store.save(task)
+            finally:
+                self.workers.pop(task_id, None)
 
     def report(self, task):
-        lines = ['# ' + task['brief']['query'], '', 'Metadata discovery only; no model synthesis or video transcript reading.', '', '## Hard conditions (unverified)']
+        lines = ['# ' + task['brief']['query'], '', 'Collected source records; no model synthesis. Reading depth is listed per source.', '', '## Hard conditions (unverified)']
         lines += ['- ' + x for x in task['brief']['hard_conditions']]
         lines += ['', '## Sources']
         for doc in task['documents']:
@@ -189,9 +281,24 @@ class ResearchService:
         task['brief']['hard_conditions'] = list(dict.fromkeys(task['brief']['hard_conditions'] + revision.hard_conditions))
         task['brief']['exclusions'] = list(dict.fromkeys(task['brief']['exclusions'] + revision.exclusions))
         task['status'] = 'partial'
-        task['gaps'].append('Revision reuses saved documents; condition assessment and supplemental search not yet implemented.')
+        task['gaps'].append('Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.')
         materialize(task)
         task['revision_delta'] = {'reused_document_ids': [d['document_id'] for d in task['documents']], 'new_source_calls': 0, 'filter_method': 'literal exclusions only; semantic condition assessment remains unknown'}
         task['report'] = self.report(task)
+        task['revision_delta']['start_calls_reserved'] = task['calls_reserved']
+        if revision.supplemental_queries:
+            if not revision.additional_source_calls:
+                raise ValueError('Supplemental queries require an explicit additional_source_calls budget.')
+            if task['brief']['max_source_calls'] + revision.additional_source_calls > 100:
+                raise ValueError('Task lifetime call limit is 100.')
+            task['brief']['source_queries'] = {**task['brief'].get('source_queries', {}), **revision.supplemental_queries}
+            task['brief']['sources'] = list(dict.fromkeys(task['brief']['sources'] + list(revision.supplemental_queries)))
+            task['brief']['max_source_calls'] += revision.additional_source_calls
+            task['revision_call_limit'] = task['calls_reserved'] + revision.additional_source_calls
+            task['pending_sources'] = list(revision.supplemental_queries)
+            task['revision_delta']['supplemental_queries'] = revision.supplemental_queries
+            task['status'] = 'queued'
         self.store.save(task)
+        if task['status'] == 'queued':
+            self.workers[task_id] = asyncio.create_task(self.run(task_id))
         return task
