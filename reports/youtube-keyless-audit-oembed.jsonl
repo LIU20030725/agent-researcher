@@ -1,0 +1,5 @@
+{"stage": "parent_started", "time": 1795290996.6807477, "hard_deadline_seconds": 9}
+{"stage": "child_started", "time": 1795290996.7657468}
+{"stage": "request_start", "time": 1795290997.4922473, "url": "https://www.youtube.com/oembed", "params": {"url": "https://www.youtube.com/watch?v=BaW_jenozKc", "format": "json"}}
+{"stage": "exception", "time": 1795291002.516463, "error_type": "ConnectTimeout", "read_depth": "none"}
+{"stage": "parent_finished", "time": 1795291002.5879633, "status": "completed", "elapsed_seconds": 5.906, "child_reaped": true}

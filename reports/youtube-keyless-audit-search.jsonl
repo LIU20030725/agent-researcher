@@ -1,0 +1,5 @@
+{"stage": "parent_started", "time": 1795290990.6424305, "hard_deadline_seconds": 9}
+{"stage": "child_started", "time": 1795290990.7414281}
+{"stage": "request_start", "time": 1795290991.5594306, "url": "https://www.youtube.com/results", "params": {"search_query": "GPT Researcher"}}
+{"stage": "exception", "time": 1795290996.5947485, "error_type": "ConnectTimeout", "read_depth": "none"}
+{"stage": "parent_finished", "time": 1795290996.6702473, "status": "completed", "elapsed_seconds": 6.016, "child_reaped": true}
