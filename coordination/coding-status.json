@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T03:44:49.718772+08:00",
-  "phase": "Original UI compact/expanded presentation frozen for independent UI acceptance",
-  "latest_commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
-  "latest_report": "reports/coding-025.html",
+  "updated_at": "2026-11-22T03:52:33.613806+08:00",
+  "phase": "Launcher identity fix frozen; independent verification and coordinated main deployment pending; UI unchanged",
+  "latest_commit": "bb95e8dacff9dd332aaee749cc5bdc02f48224b7",
+  "latest_report": "reports/coding-026.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -35,7 +35,7 @@
       "start_confirmed_research"
     ],
     "host_dynamic_discovery": "not asserted",
-    "disk_matches_running_build": true,
+    "disk_matches_running_build": false,
     "css_sha256": "cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45",
     "recovery_diagnostics": {
       "errors": [],
@@ -56,10 +56,13 @@
       ]
     },
     "served_assets_match": true,
-    "backend_restarted": false
+    "backend_restarted": false,
+    "deployment_pending": true,
+    "expected_disk_build": "b7bcff5b0dcfcf59369208d43bbdbcfd77982101d0583813691b7b8106cc960c",
+    "snapshot_scope": "Last observed main runtime from coding025; coding026 tests did not access/restart main8765; disk backend now intentionally differs until coordinated deployment"
   },
   "current": {
-    "implementation": "Prior accepted clarification/P2 fixes plus original UI compact/expanded display and relevance visibility only. No backend, upstream HTML, execution semantics or X integration changes.",
+    "implementation": "Frozen launcher identity patch bb95e8d on disk; main service intentionally not upgraded. Root/effective DB digest plus code/upstream checks. UI1e6951e unchanged; no X/evidence-coverage integration.",
     "application_frozen": true,
     "ui": "Default compact; always-visible source/budget/mode/model/condition summary and model switch; relevant selected-source/report-mode advanced inputs; auto-open drafts/errors; mounted values/guards retained. Author9 compact +7 clarification +8 history +12 rendering checks passed; independent UI pending.",
     "mcp_tools": [
@@ -132,10 +135,9 @@
       "Current clarification independent acceptance; full default Detailed/Deep and semantic relevance remain outside this batch"
     ],
     "next": [
-      "Root relay coding025 / 1e6951e frozen JS/CSS to independent UI tests; root054 CUA evidence in e5a6695",
-      "Do not change compact controls before independent findings/release",
-      "Next separate batch: inspect installation-launcher-001 audit and fix checkout/effective-DB identity checks without revealing paths/secrets; occupied-port refusal and explicit safe restart preserved; do not mix with UI or X",
-      "X remains a later separately authorized integration; no real source/model calls in this UI batch"
+      "Root relay bb95e8d / coding026 to independent launcher validation; keep UI1e6951e unchanged",
+      "Do not restart main8765 until root deployment release after UI/launcher verification; then idle/PID checks, explicit restart, identity/build/stdio checks and root055 after-preservation comparison",
+      "Evidence excerpt coverage audit remains separate; root reprioritizes core-effect work after audit; X remains later"
     ],
     "mcp_route_p1": {
       "status": "fixed;028 all5 offline passed;known idle service safely restarted;global cached get_results rejects injected ID",
@@ -473,11 +475,53 @@
       ]
     },
     "queued_launcher_identity": {
-      "status": "recorded for next separate batch after current UI freeze handoff",
+      "status": "implemented and frozen; independent validation/deployment pending",
       "evidence": "reports/installation-launcher-001.html",
       "reported_finding": "healthy compares code hash only, may accept different checkout or effective DB; audit mocked actual functions, not actual cross-database incident",
       "required": "normalized checkout root and effective database identity; missing/mismatch retains occupied-port refusal; no kill or automatic port change, no path/secret disclosure to UI; preserve README manual switch requirements; explicit safe restart only after idle check",
-      "order": "before X integration; separate commit and HTML"
+      "order": "before X integration; separate commit and HTML",
+      "commit": "bb95e8dacff9dd332aaee749cc5bdc02f48224b7",
+      "report": "reports/coding-026.html"
+    },
+    "launcher_identity": {
+      "commit": "bb95e8dacff9dd332aaee749cc5bdc02f48224b7",
+      "report": "reports/coding-026.html",
+      "author_contract_groups": 7,
+      "clarification_regression": 22,
+      "quarantine_lifespan": 7,
+      "live_fixture": "actual temporary uvicorn positive reuse and negative root/DB occupied cases; test-only loopback port mapping",
+      "main_accessed": false,
+      "main_restarted": false,
+      "deployment": "pending root release after UI and launcher independent verification",
+      "preservation_baseline": "reports/leader-deploy-preservation-055.json",
+      "source_hashes": {
+        "research_service/instance_identity.py": {
+          "worktree_sha256": "4469df99e89e48048beb4e7f78ddfdbe88192e1803a314ae4358664f0d946b4e",
+          "git_index_sha256": "e293f135b1632e515dee35f92568848a05df7bc6b812f8b9882a9ba128bc83d9"
+        },
+        "research_service/app.py": {
+          "worktree_sha256": "d830c0b1e6b32ea6f8998dada05e5ee8202961c22d4be20246d9ceb6af5889b5",
+          "git_index_sha256": "c474b23d63432ce581372c8ef3f0f0a459736c3505e1953e8a8c0b8204a78eed"
+        },
+        "research_service/launcher.py": {
+          "worktree_sha256": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+          "git_index_sha256": "599a329726556d861431088c4b948d42515792d5b7300adde26246a657062ae3"
+        }
+      },
+      "limits": [
+        "Identity is normalized checkout root + effective filesystem DB only; not authentication and not a full model/quota configuration profile.",
+        "Relative RESEARCH_DB now consistently resolves against checkout root, not caller cwd; README documents this and retains explicit manual switching/restart prerequisites.",
+        "Health emits only instance_id digest, not paths, credentials or hashes derived from credential/model values.",
+        "Production port stays fixed8765; fixture alone redirects health and Popen port to ephemeral loopback and adds a graceful-stop app wrapper.",
+        "Old main service lacks new instance_id and is intentionally rejected by updated launcher until a separately coordinated idle restart. Do not use new-launcher main stdio smoke before that restart.",
+        "No UI or X integration changes; UI1e6951e remains byte-frozen.",
+        "Windows author tests passed; independent acceptance and deployment pending."
+      ]
+    },
+    "queued_evidence_coverage": {
+      "status": "root reported bounded excerpt coverage audit in progress; not implemented in launcher batch",
+      "finding": "root observed real README evidence only first1200 chars, later technical paragraphs lack citable excerpts",
+      "priority": "root to decide after architecture audit; do not mix into identity patch"
     }
   },
   "history_snapshots": [
