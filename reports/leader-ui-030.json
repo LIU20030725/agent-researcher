@@ -1,0 +1,14 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "f3cb2344d451b60f81f668ccacb1c0e75c1ab1fce9defda4d17f958a4c4a922a",
+    "ui_build_hash": "fd1bf6265b1fb02d9388a04d81f2a6020efe6574c8b501cbb01a261d4bea097f",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "has_source_groups": false,
+  "source_groups_revision_id": null,
+  "calls_reserved": 4,
+  "revision": 1
+}

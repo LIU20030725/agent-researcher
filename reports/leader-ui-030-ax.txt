@@ -1,0 +1,17 @@
+Browser tab: 9, Title: "GPT Researcher", URL: "http://127.0.0.1:8765/?task_id=beb9868ffb9f49c6aa417b7810a040c7".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 3, 6, 68, 184, 196, 199, 205, 212, 222, 224-225
++			257 text 
++			258 text 
++					259 text 
++						260 text 
++					261 text 
++						262 text 
++						263 text 
++						264 text 
++						265 text 
++					266 container
++						267 button (expanded) 来源关联 / 重复组（独立性未核实）, Secondary Actions: Collapse
++							268 text 来源关联 / 重复组（独立性未核实）
++						269 text 不删除资料或引用；同组不应计为多份独立支持，未分组也不代表独立。仅依据同一规范链接、足够长的已读正文精确匹配或明确来源的专利 family 字段；不自动识别所有转载。 当前未发现满足保守规则的关联组；来源独立性仍未知。
+The focused UI element is 267 button (expanded) 来源关联 / 重复组（独立性未核实）, Secondary Actions: Collapse
