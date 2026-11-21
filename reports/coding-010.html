@@ -1,1 +1,29 @@
-<!doctype html><meta charset="utf-8"><title>Coding 010 Tavily reservations</title><h1>P1 repeated last-credit authorization fixed</h1><p>Expected: observed remaining1 authorizes at most one local search. Actual before fix: distinct single-use permits could both spend the same snapshot allowance. Status: fixed offline; independent retest pending.</p><p>Adapter now counts active unexpired permits plus lifetime dispatched reservations against observed remaining. Expired undispatched permits release; consumed/unknown requests never release. No await between capacity check and permit creation, so async preflight completions serialize this decision. Service persists an observed-usage high-water mark plus one local credit before POST, in BEGIN IMMEDIATE transaction; stale snapshots cannot lower it. Denied requests still preserve a higher observed usage. Existing conservative no-reset policy remains. quota accounting labels distinguish this high-water number from pure local calls.</p><p>work/coding_tavily_reservations.py runs with socket/DNS denied and counts actual httpx.MockTransport requests. Concurrent preflights for remaining1 give1 permit. First search sends1 POST; second permit attempt refuses. Expired unused permit can be replaced. Fresh adapter after DB reopen sends a usage GET but no second POST. Two independent service instances/adapters/SQLite connections sharing a DB issue only1 POST under contention; that POST throws ReadTimeout, yet durable usage remains1000 and no refund occurs. General Tavily checks also pass.</p><p>These bounds control this application only, not other clients using the same account. PAYGO off requires explicit user confirmation; /usage has observed limits rather than a toggle. Missing/ambiguous usage fields still refuse. No real account/model request or fee. Reproduce: PYTHONPATH=. .venv/Scripts/python.exe work/coding_tavily_reservations.py.</p>
+<!doctype html><meta charset="utf-8"><title>Coding 010 Tavily reservations</title><h1>P1 repeated last-credit authorization fixed</h1><p>Expected: observed remaining1 authorizes at most one local search. Actual before fix: distinct single-use permits could both spend the same snapshot allowance. Status: fixed offline; independent retest pending.</p><p>Adapter now counts active unexpired permits plus lifetime dispatched reservations against observed remaining. Expired undispatched permits release; consumed/unknown requests never release. No await between capacity check and permit creation, so async preflight completions serialize this decision. Service persists an observed-usage high-water mark plus one local credit before POST, in BEGIN IMMEDIATE transaction; stale snapshots cannot lower it. Denied requests still preserve a higher observed usage. Existing conservative no-reset policy remains. quota accounting labels distinguish this high-water number from pure local calls.</p><p>work/coding_tavily_reservations.py runs with socket/DNS denied and counts actual httpx.MockTransport requests. Concurrent preflights for remaining1 give1 permit. First search sends1 POST; second permit attempt refuses. Expired unused permit can be replaced. Fresh adapter after DB reopen sends a usage GET but no second POST. Two independent service instances/adapters/SQLite connections sharing a DB issue only1 POST under contention; that POST throws ReadTimeout, yet durable usage remains1000 and no refund occurs. General Tavily checks also pass.</p><p>These bounds control this application only, not other clients using the same account. PAYGO off requires explicit user confirmation; /usage has observed limits rather than a toggle. Missing/ambiguous usage fields still refuse. No real account/model request or fee. Reproduce: PYTHONPATH=. .venv/Scripts/python.exe work/coding_tavily_reservations.py.</p><h2>Stable post-fix acceptance snapshot</h2><p>Implementation commit6678a15. No active tasks interrupted. Runtime/disk match; global cached MCP9 rechecked; both cache package identities retained.13 independent source quota regressions pass.</p><pre>{
+  &quot;health&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916&quot;,
+    &quot;ui_build_hash&quot;: &quot;ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;task_id&quot;: &quot;93a08fdf112e4586aa9756dfe0303a8a&quot;,
+  &quot;view_url&quot;: &quot;http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a&quot;,
+  &quot;status&quot;: &quot;partial&quot;,
+  &quot;calls_reserved&quot;: 0,
+  &quot;global_cache_matches_package&quot;: true,
+  &quot;cached_stdio_tools&quot;: [
+    &quot;create_research&quot;,
+    &quot;get_research&quot;,
+    &quot;get_results&quot;,
+    &quot;cancel_research&quot;,
+    &quot;revise_research&quot;,
+    &quot;resume_research&quot;,
+    &quot;list_research&quot;,
+    &quot;export_results&quot;,
+    &quot;get_source_status&quot;
+  ],
+  &quot;host_dynamic_discovery&quot;: &quot;not asserted&quot;,
+  &quot;disk_matches_running_build&quot;: true,
+  &quot;css_sha256&quot;: &quot;0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c&quot;
+}</pre>

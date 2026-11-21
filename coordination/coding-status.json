@@ -203,7 +203,7 @@
       "status": "ok",
       "mode": "metadata-default-model-opt-in",
       "paid_sources": false,
-      "build_hash": "8c4d69adb0ba9938021fcdcf00befcafe336c73e1975b71971db2bbf31fec61f",
+      "build_hash": "dd125976bc56f6d41c076b4931a9db0f1b2b971498b71a7bda49d71fe15bd916",
       "ui_build_hash": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
       "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
     },
@@ -227,7 +227,7 @@
     "disk_matches_running_build": true,
     "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c"
   },
-  "latest_report": "reports/coding-009.html",
+  "latest_report": "reports/coding-010.html",
   "latest_completed": [
     "assessment-only resume trusted persisted report, no source/GPTR regeneration, explicit cap/new revision ledger",
     "assessment persistence + current-revision clearing + report checkpoint recovery on cancel/timeout/restart",
@@ -252,7 +252,8 @@
     "7 launcher checks",
     "source/model/assessment resume and checkpoint own denied-network fixtures",
     "Tavily free contract/service own denied-network fixtures",
-    "real local HTTP readonly existing zero-budget task + global cached MCP9 + exact runtime build match"
+    "real local HTTP readonly existing zero-budget task + global cached MCP9 + exact runtime build match",
+    "13 independent YouTube/patent source regression checks passed after quota extension"
   ],
   "tavily_reservations_p1": {
     "status": "fixed; independent retest pending",
@@ -265,7 +266,8 @@
       "fresh adapter and reopened DB still refuse duplicate last-credit search"
     ],
     "network": "all real socket/DNS denied; actual httpx.MockTransport requests counted",
-    "snapshot": "prior009 build stale until safe restart",
+    "snapshot": "service safely restarted; runtime matches current disk",
     "limit": "does not control other clients; user-confirmed PAYGO off remains required; deliberately conservative no-reset high-water"
-  }
+  },
+  "latest_commit": "6678a15"
 }
