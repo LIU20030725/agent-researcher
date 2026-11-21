@@ -1,0 +1,107 @@
+{
+  "query": "industrial visual inspection open source",
+  "maximum_requests": 3,
+  "actual_requests_attempted": 3,
+  "model_calls": 0,
+  "total_wall_seconds": 3.375,
+  "results": [
+    {
+      "name": "bing_rss_cn",
+      "url": "https://cn.bing.com/search?q=industrial+visual+inspection+open+source&format=rss",
+      "proxy": null,
+      "started": "2026-11-21T19:47:22.769815+00:00",
+      "retries": 0,
+      "redirects_followed": 0,
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "location": null,
+      "bytes": 5289,
+      "sha256": "8f53d82bfd29b0c0f610bd2eee954a5595a50db92d8716b0124e37972ee79992",
+      "results": [
+        {
+          "title": "INDUSTRIAL中文 (简体)翻译：剑桥词典 - Cambridge Dictionary",
+          "link": "https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/industrial",
+          "description": "Houses near industrial sites often do not sell so quickly because they are regarded as undesirable. There's a long history of industrial disputes at the factory."
+        },
+        {
+          "title": "industrial是什么意思_industrial的翻译_音标_读音_用法_例句 ...",
+          "link": "https://www.iciba.com/word?w=industrial",
+          "description": "The Industrial Revolution didn't go so well for Luddites whose jobs were displaced by mechanized looms, but it eventually raised living standards and created more jobs than it destroyed."
+        },
+        {
+          "title": "industrial（英语单词）_百度百科",
+          "link": "https://baike.baidu.com/item/industrial/63891715",
+          "description": "“Industrial”是英语中具有形容词与名词双重词性的术语。 作为形容词时，其核心含义为“工业的”“产业发达的”或“工业用途的”；作为名词则指代工业公司、工业股票或工人群体等实体。"
+        },
+        {
+          "title": "Industrial是什么意思_ Industrial的翻译_音标_读音_用法_例句 ...",
+          "link": "https://www.iciba.com/word?w=+Industrial",
+          "description": "The Industrial Revolution didn't go so well for Luddites whose jobs were displaced by mechanized looms, but it eventually raised living standards and created more jobs than it destroyed."
+        },
+        {
+          "title": "欧路词典|英汉-汉英词典 industrial是什么意思_industrial的 ...",
+          "link": "https://dict.eudic.net/dicts/en/industrial",
+          "description": "『欧路词典』为您提供industrial的用法讲解，告诉您准确全面的industrial的中文意思，industrial的读音，industrial的同义词，industrial的反义词，industrial的例句。"
+        }
+      ],
+      "elapsed_seconds": 2.172
+    },
+    {
+      "name": "bing_rss_existing_proxy",
+      "url": "https://www.bing.com/search?q=industrial+visual+inspection+open+source&format=rss",
+      "proxy": "http://127.0.0.1:4780",
+      "started": "2026-11-21T19:47:23.347275+00:00",
+      "retries": 0,
+      "redirects_followed": 0,
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "location": null,
+      "bytes": 5122,
+      "sha256": "9cbd06ba7063fa978e7ad1ca64bde86a9ef889ac00d8a47f43ce6d6b0c4ae958",
+      "results": [
+        {
+          "title": "INDUSTRIAL Definition & Meaning - Merriam-Webster",
+          "link": "https://www.merriam-webster.com/dictionary/industrial",
+          "description": "The meaning of INDUSTRIAL is of or relating to industry. How to use industrial in a sentence."
+        },
+        {
+          "title": "Industrial - Wikipedia",
+          "link": "https://en.wikipedia.org/wiki/Industrial",
+          "description": "Industrial technology, a broad field that includes designing, building, optimizing, managing and operating industrial equipment, and predesignated as acceptable for industrial uses, like factories"
+        },
+        {
+          "title": "INDUSTRIAL | English meaning - Cambridge Dictionary",
+          "link": "https://dictionary.cambridge.org/dictionary/english/industrial",
+          "description": "INDUSTRIAL definition: 1. in or related to industry, or having a lot of industry and factories, etc.: 2. (of a size or an…. Learn more."
+        },
+        {
+          "title": "Industrial: Definition, Meaning, and Examples",
+          "link": "https://usdictionary.com/definitions/industrial/",
+          "description": "The word \"industrial\" refers to activities, areas, or companies involved in manufacturing or production. It plays a significant role in describing processes related to industry, especially in economic and technological contexts."
+        },
+        {
+          "title": "Industrial Revolution | Definition, History, Dates, Summary, & Facts ...",
+          "link": "https://www.britannica.com/event/Industrial-Revolution",
+          "description": "Industrial Revolution, in modern history, the process of change from an agrarian and handicraft economy to one dominated by industry and machine manufacturing. These technological changes introduced novel ways of working and living and fundamentally transformed society."
+        }
+      ],
+      "elapsed_seconds": 2.062
+    },
+    {
+      "name": "searx_existing_proxy",
+      "url": "https://searx.be/search?q=industrial+visual+inspection+open+source&format=json",
+      "proxy": "http://127.0.0.1:4780",
+      "started": "2026-11-21T19:47:23.967273+00:00",
+      "retries": 0,
+      "redirects_followed": 0,
+      "status": 200,
+      "content_type": "text/html",
+      "location": null,
+      "bytes": 11354,
+      "sha256": "95f1bac5ec5d956697cf8e241408ddd11a69da46e6fb1a55ee06649efc67b70b",
+      "results": [],
+      "response_text_excerpt": "Verifying your browser… Checking your browser Starting verification… This takes a couple of seconds and happens automatically. If you can't pass the test, whitelist your extensions on this\n          website, update your browser and use a modern web browser (Firefox/Chrome/Safari). You may try the automated checks a second time. Some checks may fail\n          once and succeed on a second try. Reload now. Still having trouble? Ask for help by sending an email at with the browser that you are using and this reference ID: no_id_generated And solve an image challenge instead.",
+      "elapsed_seconds": 2.171
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "ownership_released": true,
+  "report": "reports/architecture-free-web-001.html",
+  "evidence": "reports/architecture-free-web-probe-001.json",
+  "public_requests": 3,
+  "probe_budget_exhausted": true,
+  "total_wall_seconds": 3.375,
+  "live_model_calls": 0,
+  "applications_changed": false,
+  "result": "No accepted restoration: Bing RSS returns actual entries but poor relevance; Searx HTML challenge",
+  "implementation_recommendation": "Keep optional RSS candidate, no mandatory new implementation; preserve explicit free Tavily/Searx configuration paths"
+}
