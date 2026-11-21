@@ -109,7 +109,7 @@ class PublicNetworkBackend(httpcore.AsyncNetworkBackend):
     """Check DNS then connect to the checked numeric IP; no second DNS lookup.
 
     httpcore starts TLS separately with the original hostname, retaining SNI and
-    certificate hostname checks. Never use a proxy/UDS or private fallback.
+    certificate hostname checks. Optional explicit loopback proxy retains IP pinning.
     """
     def __init__(self, *, resolver=None, delegate=None, proxy_url=None):
         self._resolver = resolver
@@ -178,6 +178,28 @@ class PublicNetworkBackend(httpcore.AsyncNetworkBackend):
         raise SourceError('blocked_url', 'Unix sockets are not allowed.')
 
 
+class _TrustedSearchProxy(httpcore.AsyncNetworkBackend):
+    """Narrow opt-in exception: the trusted local proxy resolves one fixed host.
+
+    Unlike arbitrary page retrieval, this route cannot assert remote IP pinning.
+    TLS still verifies the fixed service name with the default certificate store.
+    """
+    def __init__(self, backend):
+        self.backend = backend
+
+    async def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
+        if host != 'html.duckduckgo.com' or port != 443 or local_address:
+            raise SourceError('blocked_url', 'Trusted proxy route is restricted to the fixed HTTPS search host.')
+        try:
+            stream = await self.backend._connect_proxy(host, port, timeout, socket_options)
+        except (httpcore.NetworkError, httpcore.TimeoutException, OSError) as exc:
+            raise _network_error('proxy_tunnel', exc) from None
+        return _CheckedTLSStream(stream)
+
+    async def connect_unix_socket(self, *args, **kwargs):
+        raise SourceError('blocked_url', 'Unix sockets are not allowed.')
+
+
 @lru_cache(maxsize=1)
 def _upstream_parser():
     path = Path(__file__).resolve().parents[1] / 'upstream/gpt_researcher/scraper/utils.py'
@@ -199,7 +221,8 @@ class Page:
 
 
 class Web:
-    def __init__(self, *, before_request=None, max_redirects=0, network_backend=None):
+    def __init__(self, *, before_request=None, max_redirects=0, network_backend=None,
+                 trusted_search_hostname=False):
         if type(max_redirects) is not int or not 0 <= max_redirects <= 2:
             raise ValueError('Web redirects must be between zero and two.')
         if max_redirects and before_request is None:
@@ -207,6 +230,10 @@ class Web:
         self.before_request = before_request
         self.max_redirects = max_redirects
         self.network_backend = network_backend or PublicNetworkBackend()
+        self.trusted_search_hostname = trusted_search_hostname
+        if trusted_search_hostname and (max_redirects or type(self.network_backend) is not PublicNetworkBackend
+                                       or not self.network_backend.proxy_url):
+            raise ValueError('Trusted search hostname requires an explicit public backend proxy and zero redirects.')
         self.request_records = []  # Diagnostic only; caller owns persistent ledger.
 
     def configuration_status(self):
@@ -215,11 +242,11 @@ class Web:
                 'max_http_requests_per_operation': self.max_redirects + 1,
                 'note': 'Public HTML search may be blocked; no fallback or browser login.'}
 
-    async def _single(self, url):
+    async def _single(self, url, *, network_backend=None):
         # Pool is per hop: no cookie jar, redirects, proxy, environment proxy or
         # connection reuse that could evade the current destination check.
         async with httpcore.AsyncConnectionPool(ssl_context=ssl.create_default_context(),
-                network_backend=self.network_backend, retries=0, max_connections=1,
+                network_backend=network_backend or self.network_backend, retries=0, max_connections=1,
                 max_keepalive_connections=0) as pool:
             async with pool.stream('GET', url, headers=[(b'User-Agent', USER_AGENT.encode()),
                     (b'Accept', b'text/html,application/xhtml+xml,text/plain;q=0.8'),
@@ -252,7 +279,16 @@ class Web:
             record['status'] = 'dispatched'
             try:
                 async with asyncio.timeout(25):
-                    status, headers, body = await self._single(url)
+                    if operation == 'search' and self.trusted_search_hostname:
+                        parts = urlsplit(url)
+                        if (parts.scheme != 'https' or parts.netloc != 'html.duckduckgo.com'
+                                or parts.path != '/html/' or parts.fragment
+                                or set(parse_qs(parts.query, keep_blank_values=True)) != {'q'}):
+                            raise SourceError('blocked_url', 'Trusted search route accepts only the fixed search endpoint.')
+                        record['proxy_route'] = 'trusted_search_hostname; proxy_resolves_destination'
+                        status, headers, body = await self._single(url, network_backend=_TrustedSearchProxy(self.network_backend))
+                    else:
+                        status, headers, body = await self._single(url)
                 record.update(status='settled', http_status=status)
             except asyncio.CancelledError:
                 record['status'] = 'unknown'
