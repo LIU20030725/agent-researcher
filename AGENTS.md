@@ -1,0 +1,8 @@
+# Development coordination
+
+Leader owns coordination and final acceptance. Product authority: ../search-research-plugin-plan/第一版方案.md v0.10. Reuse actual GPT Researcher UI/source, not the abandoned HTML prototype. Codex-first plugin. Only model token spending is permitted; no paid APIs, proxies, hosting or subscriptions. No account writes or browser cookie extraction. Bilibili public search/details tested; X explicit stored credentials rejected 401, existing network proxy needed; patents await free account credentials. Never fabricate live benchmark results.
+
+Ownership: coding thread owns upstream checkout, application and plugin implementation. Test thread owns tests and reports/testing-* only; do not alter application without coordination. Acceptance thread owns reports/acceptance-* and benchmark criteria; independent verdict. Leader owns coordination/team.json, coordination/leader-* and reports/index.html. Each role owns coordination/coding-status.json, coordination/testing-status.json or coordination/acceptance-status.json respectively. Every issue and test iteration must have an HTML report with expected/actual, reproducible steps, evidence, severity, status and remaining limits. Protect secrets in logs.
+
+Implementation priority: clone upstream into upstream/ and preserve commit baseline; run original UI, minimal service/MCP and free-source Bilibili path, task storage and source/evidence states. Preserve full plan scope across iterations. Missing auth blocks only relevant live tests, not independent implementation. Do not mark complete based only on fixture tests. Report concrete files, checks and blockers to leader.
+
