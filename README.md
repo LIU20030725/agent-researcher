@@ -70,7 +70,7 @@ HTTP 路由：`POST /api/research`、`GET /api/research`、`GET /api/research/{i
 
 `query_domains` 是最多10个裸域名，只约束网页来源，不是 `source_urls`。公开搜索发送 site 条件，Tavily发送 include_domains；搜索结果、指定网页读取和模型网页证据均做精确或点边界子域名检查，不能用 evil-example.com 匹配 example.com。既有 DNS 公网固定、TLS 和重定向限制仍有效；无匹配不会额外补搜。
 
-原来源菜单是在线/local/hybrid 的选择预设，最终实际 `sources` 勾选值为准。本地仍需明确文件与根目录，不进入上游目录扫描或 embedding。原生外部 MCP、Azure、Detailed 和 Deep 仍未接通受控完整流程；Detailed/Deep 是待完成范围，不是永久删除需求，也不因恢复基础控件而宣称完整回归。
+原来源菜单是在线/local/hybrid 的选择预设，最终实际 `sources` 勾选值为准。本地仍需明确文件与根目录，不进入上游目录扫描或 embedding。原生外部 MCP、Azure 和 Deep 仍未接通受控完整流程；Detailed 仅接入下述受控单子主题，完整 Detailed/Deep 是待完成范围，不是永久删除需求，也不因恢复基础控件而宣称完整回归。
 
 ## 用户本机模型配置（尚未真实验证）
 
@@ -198,3 +198,10 @@ F09 仅按保守规范化原链接、至少512非空白字符的已读正文/摘
 
 
 新报告按当前标题/简介排除词、发布日期范围和网页域名范围确定性筛选，文档/引用/分组成员同步过滤；未知日期仍为候选，不宣称语义理解。排除记录与检索未选记录分开，原始资料和旧版本不删除。仅补评估保留历史报告原文并说明其可能引用当前排除资料；无模型报告逐项展示可读排除原因。本批证据 coding017，独立验证待完成。
+
+
+## 受控 Detailed（单子主题）
+
+`report_type=detailed_report`、`detailed_max_subtopics=1` 复用原版 DetailedReport 和 Subtopics 解析器，根/子研究者仅使用本修订已有候选资料，共用模型账本。正常有效输出实测7次调用；配置预算低于7时零模型调用明确失败，不自动提高默认预算或改用 Summary。条件评估只用剩余额度。Deep 继续禁用，单章节不等于原默认完整验收。
+
+阶段草稿单独保存为 `.draft.json`，不是完整报告、不能用于仅补评估，也不支持从中间节点续跑。中断后可只读查看草稿；重新运行需要新修订及明确预算。最终完整报告才进入原 `.report.json` 信任链。章节相似度使用本地关键词排名，禁止 embedding/新来源调用。代码/作者离线证据 coding018，独立验收待完成。

@@ -1,0 +1,142 @@
+{
+  "scope": "U02 Detailed bounded one-subtopic only; Deep still disabled",
+  "detailed_checks": {
+    "base": "H:\\codex\\skill插件安装\\research-codex\\work\\detailed-check-05c6d184",
+    "cases": [
+      {
+        "case": "budget6",
+        "calls": 0,
+        "ok": false,
+        "draft_present": false,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "bytes",
+        "calls": 0,
+        "ok": false,
+        "draft_present": false,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "cancel",
+        "calls": 6,
+        "ok": false,
+        "draft_present": true,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "extra",
+        "calls": 2,
+        "ok": false,
+        "draft_present": true,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "invalid",
+        "calls": 2,
+        "ok": false,
+        "draft_present": true,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "success",
+        "calls": 7,
+        "ok": true,
+        "draft_present": true,
+        "full_report_checkpoint": true,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "transport_failure",
+        "calls": 5,
+        "ok": false,
+        "draft_present": true,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      },
+      {
+        "case": "zero",
+        "calls": 2,
+        "ok": false,
+        "draft_present": true,
+        "full_report_checkpoint": false,
+        "source_embedding_attempts": 0
+      }
+    ],
+    "limits": "actual pinned upstream with fake transport; no live model quality claim"
+  },
+  "regressions": {
+    "summary_resource": "each2 actual upstream fake calls passed",
+    "assessment_mcp": 20,
+    "exclusions": "four worker cases passed",
+    "model_resume": "passed",
+    "draft_service_recovery": "persist/restart/no report trust/no same-revision replay/new revision archival passed",
+    "history_ui": "isolated Edge fixture passed; Detailed enabled, fixed1 readonly, Deep disabled"
+  },
+  "snapshot": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "27917f12fef109e5f56e26662c62468d6ec1b452a50893426640cea78ba586a8",
+      "ui_build_hash": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+    "status": "partial",
+    "calls_reserved": 0,
+    "global_cache_matches_package": true,
+    "cached_stdio_tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status"
+    ],
+    "host_dynamic_discovery": "not asserted",
+    "disk_matches_running_build": true,
+    "css_sha256": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "served_js_hash_matches": true,
+    "served_schema_detailed": "detailed_report + strict single subtopic; Deep excluded"
+  },
+  "source_hashes": {
+    "research_service/app.py": "f57380abf04aeb0846da858dcff84dc9b530fd92bfde7724b1daea7a23c360c6",
+    "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+    "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+    "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+    "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+    "research_service/detailed.py": "133aaf605e2686eb018c8c545b6fe47ea1ffa91bb6d5af04d1d2f5bb772b1921",
+    "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+    "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+    "research_service/gptr.py": "93427aff6f8fb5396cc1bd6b1f4f5eef7befb7c820b6422cdd0775e8832065b4",
+    "research_service/gptr_worker.py": "a50b7510f9b6330dec110d71e9235c7516551dca8ab89645b0fb130b013877b2",
+    "research_service/launcher.py": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+    "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+    "research_service/mcp_server.py": "d7b08e553ec6a7fc3e605d6ff9a84573836a1062361ce95f9d4c5a4d6627167e",
+    "research_service/models.py": "7afb024cd6f5cd737bcc70391446b6a2394a1d7679730c03b7f28cd98be19ae1",
+    "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+    "research_service/service.py": "eeaf7c449a2ab999e58ebdbb295452e84c6912d26168ad332e46d06022ab1af7",
+    "research_service/source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+    "research_service/source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "research_service/storage.py": "ecd759a0d7554f9b86c04117661b89581f95640f9404c31ef67ab891585d1751",
+    "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+    "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+    "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+    "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+    "research_service/static/research.css": "0de829214b35ae189634eee8bad74a316518daf9d09b0465e673e00beccff93c",
+    "research_service/static/research.js": "2cbf32d549b4f76b0b1ff4c71937d247be9d982561e58d5d8ff711fbc9a423d0"
+  },
+  "independent": "pending",
+  "real_model_source_requests": 0,
+  "release_verdict": "not_ready"
+}

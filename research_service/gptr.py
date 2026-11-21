@@ -45,6 +45,54 @@ def read_report_checkpoint(task):
         return None
 
 
+def read_draft_checkpoint(task):
+    """Draft is display-only, never an authorized complete report or resume node."""
+    from .detailed import source_hash
+    path = ledger_path(task).with_suffix('.draft.json')
+    try:
+        with path.open('rb') as stream:
+            raw = stream.read(MAX_CHECKPOINT_BYTES + 1)
+        if len(raw) > MAX_CHECKPOINT_BYTES:
+            return None
+        def unique(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result: raise ValueError('Duplicate draft key')
+                result[key] = value
+            return result
+        value = json.loads(raw.decode('utf-8'), object_pairs_hook=unique)
+        if (not isinstance(value, dict) or type(value.get('schema_version')) is not int or value.get('schema_version') != 1
+                or value.get('task_id') != task['task_id'] or type(value.get('revision_id')) is not int or value.get('revision_id') != task['revision_id']
+                or value.get('report_type') != 'detailed_report' or task['brief'].get('report_type') != 'detailed_report'
+                or type(value.get('max_subtopics')) is not int or value.get('max_subtopics') != 1 or value.get('complete_report') is not False
+                or value.get('resumable') is not False or not isinstance(value.get('drafts'), list)
+                or value.get('source_hash') != source_hash(filter_payload(safe_source_payload(task)))):
+            return None
+        stages = {'planning', 'subtopics', 'introduction', 'section_headers', 'chapter', 'conclusion'}
+        drafts = value['drafts']
+        if len(drafts) > 3 or any(not isinstance(d, dict) or set(d) != {'stage', 'text'} or d['stage'] not in {'introduction','chapter','conclusion'} or not isinstance(d['text'], str) or not d['text'].strip() or len(d['text']) > MAX_CHECKPOINT_BYTES for d in drafts):
+            return None
+        if len({d['stage'] for d in drafts}) != len(drafts):
+            return None
+        completed = value.get('completed_stages')
+        if not isinstance(completed, list) or not 1 <= len(completed) <= 7 or value.get('stage') not in stages:
+            return None
+        for stage in completed:
+            if not isinstance(stage, dict) or set(stage) != {'stage_id','node_id','parent_id'} or stage['stage_id'] not in stages or stage['node_id'] not in ('root','subtopic-1') or stage['parent_id'] != (None if stage['node_id']=='root' else 'root'):
+                return None
+        expected = [('planning','root'),('subtopics','root'),('introduction','root'),('planning','subtopic-1'),('section_headers','subtopic-1'),('chapter','subtopic-1'),('conclusion','root')]
+        if [(r['stage_id'],r['node_id']) for r in completed] != expected[:len(completed)] or value['stage'] != completed[-1]['stage_id']:
+            return None
+        if [d['stage'] for d in drafts] != [r['stage_id'] for r in completed if r['stage_id'] in ('introduction','chapter','conclusion')]:
+            return None
+        indices = value.get('ledger_indices')
+        if not isinstance(indices, list) or len(indices)>10 or any(type(i) is not int or not 0<=i<10 for i in indices) or indices != list(range(len(indices))):
+            return None
+        return value
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
 def ledger_path(task):
     import re
     if not re.fullmatch(r'[a-f0-9]{32}', task['task_id']):
@@ -134,12 +182,12 @@ async def synthesize(task, configured=None, *, assessment_only=False, prior_task
     config, key = configured or model_config()
     path = ledger_path(task)
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() or path.with_suffix('.report.json').exists():
+    if path.exists() or path.with_suffix('.report.json').exists() or path.with_suffix('.draft.json').exists():
         raise SourceError('failed', 'Existing model dispatch journal requires review; refusing automatic repeated spend.')
     env = {k: v for k, v in os.environ.items() if k.upper() in ('PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY')}
     env.update(PYTHONIOENCODING='utf-8', PYTHONUTF8='1', RESEARCH_WORKER_KEY=key)
     payload_data = safe_source_payload(task)
-    payload_data.update(model=config, ledger_path=str(path))
+    payload_data.update(model=config, ledger_path=str(path), source_task_id=task['task_id'], source_revision_id=task['revision_id'])
     if assessment_only:
         secret = secrets.token_hex(32)
         env['RESEARCH_REPORT_AUTH'] = secret
@@ -170,7 +218,7 @@ def safe_source_payload(task):
     """Explicit model-facing fields; local file locations and provider raw omitted."""
     brief = {k: v for k, v in task['brief'].items() if k in (
         'query', 'hard_conditions', 'exclusions', 'purpose', 'preferences', 'region',
-        'language', 'date_from', 'date_to', 'outline', 'report_type', 'tone', 'query_domains', 'max_results')}
+        'language', 'date_from', 'date_to', 'outline', 'report_type', 'tone', 'query_domains', 'max_results', 'detailed_max_subtopics')}
     associations = build_associations(task['documents'])
     task = filter_payload(task)
     documents = []

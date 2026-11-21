@@ -111,7 +111,11 @@ class Store:
                             run['status'] = 'unknown'
                     if task.get('model_run', {}).get('status') == 'running':
                         task['model_run']['status'] = 'unknown'
-                        from .gptr import read_report_checkpoint, read_ledger
+                        from .gptr import read_report_checkpoint, read_ledger, read_draft_checkpoint
+                        draft = read_draft_checkpoint(task)
+                        if draft:
+                            task['stage_draft'] = draft
+                            task['gaps'].append('Display-only Detailed stage draft recovered; no automatic node resume or complete-report promotion.')
                         checkpoint = read_report_checkpoint(task)
                         if checkpoint:
                             task['report'] = checkpoint['report']

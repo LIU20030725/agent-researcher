@@ -8,7 +8,7 @@ from .bilibili_raw import BilibiliRaw
 from .models import Revision
 from .storage import now, StaleTaskError
 from .arxiv import Arxiv, build_query
-from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint, assessment_resume_report
+from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint, read_draft_checkpoint, assessment_resume_report
 from .assessment import unknown_assessments, AssessmentInputError
 from .youtube import YouTube
 from .patents import Patents
@@ -259,6 +259,10 @@ class ResearchService:
                         result = await synthesize(task, configured, assessment_only=True, prior_task={**prior, 'task_id': task_id})
                     else:
                         result = await synthesize(task, configured)
+                    if result.get('execution_status'):
+                        task['model_run']['execution_status'] = result['execution_status']
+                        if result['execution_status'] == 'budget_insufficient':
+                            task['gaps'].append(result['error'])
                     if result.get('source_selection') is not None:
                         task['source_selection'] = result['source_selection']
                     if result.get('retrieval_coverage') is not None:
@@ -304,6 +308,11 @@ class ResearchService:
                 materialize(task)
                 task['report'] = retained_report or self.report(task)
             if 'model_run' in task:
+                draft = read_draft_checkpoint(task)
+                if draft:
+                    task['stage_draft'] = draft
+                    if task['model_run'].get('status') != 'success':
+                        task['gaps'].append('Detailed stage draft retained, not a complete report. No node resume; explicitly rerun with a new revision and budget.')
                 journal = read_ledger(task)
                 if journal:
                     task['model_run']['ledger'] = journal
@@ -411,12 +420,13 @@ class ResearchService:
         # Freeze the citation universe before any refresh or materialization.
         # A report's references resolve against this revision, never newer text.
         snapshot = copy.deepcopy({key: task.get(key) for key in (
-            'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence',
+            'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence', 'stage_draft',
             'assessments', 'model_run', 'assessment_run', 'retrieval_coverage',
             'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs')})
         snapshot['citation_snapshot_status'] = 'available' if isinstance(snapshot['documents'], list) and isinstance(snapshot['evidence'], list) else 'unknown'
         snapshot['citation_scope'] = {'task_id': task_id, 'revision_id': task['revision_id']}
         task['revisions'].append(snapshot)
+        task.pop('stage_draft', None)
         task.pop('assessment_run', None)
         task.pop('model_run', None)
         task.pop('model_resume_max_calls', None)
