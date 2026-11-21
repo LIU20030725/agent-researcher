@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>恢复功能范围复核</title><style>body{font:16px/1.7 system-ui;max-width:1000px;margin:40px auto}code{background:#eee}</style>
+<h1>恢复不能只等同于重新补搜</h1>
+<p>状态：功能缺口待实现/验证，非已发生费用或数据丢失证明。依据方案v0.10：任务取消/重启后可决定继续，避免重复调用；继续研究与取消恢复须能演示。</p>
+<p>当前静态观察：Resume要求至少一个supplemental_queries且additional_source_calls至少1；service.resume委托revise，resume_from分支强制generate_report=false。已有独立testing-018证明重启保留资料、未知调用及配额，但没有证明模型阶段续跑。</p>
+<p>可复查：research_service/models.py的Resume、service.py的resume与revise。重要场景：来源资料已经收齐，报告模型阶段被中断。预期允许用户明确选择仅重新生成报告/评估，来源请求为0；若报告checkpoint已存在，可仅继续评估。当前契约无法表达该请求。</p>
+<p>要求：默认不自动启动模型，不自动重试未知调用；显式阶段选择、受配置硬上限约束的新预算，新revision台账与旧未知台账并存。取消/超时保留已完成报告checkpoint，恢复不能冒称旧评估完成。已交编码与独立测试；不以当前来源补搜恢复替代完整门槛。</p>
+<p>本轮未发起网络或模型调用。本报告记录当前快照的范围差距，后续实现后须以真实worker离线替身及真实配置任务分层验证。</p>

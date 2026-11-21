@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>网页受控代理真实探针</title><style>body{font:16px/1.7 system-ui;max-width:1000px;margin:40px auto}pre{white-space:pre-wrap}</style><h1>免费网页搜索：现有代理的真实单请求验证</h1><p>仅一次搜索操作，最多一个搜索GET，使用既有loopback代理。连接目标经公网IP校验，TLS仍验证原hostname；无Cookie、无重试、无重定向跟随、无付费兜底、无模型调用。CONNECT隧道建立与目标搜索GET分别属于传输与内容请求，不把它描述为只有一个网络报文。</p><p>结果仅证明本次查询和当前网络状态，未验证详情读取或完整调研；遇挑战保留失败，不绕过。</p><pre>{
+  &quot;started_at&quot;: &quot;2026-11-21T16:23:34.247518+00:00&quot;,
+  &quot;query&quot;: &quot;GPT Researcher GitHub&quot;,
+  &quot;proxy&quot;: &quot;http://127.0.0.1:4780&quot;,
+  &quot;source_before&quot;: &quot;f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5&quot;,
+  &quot;budget&quot;: 1,
+  &quot;reservations&quot;: [
+    {
+      &quot;platform&quot;: &quot;web&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;url&quot;: &quot;https://html.duckduckgo.com/html/?q=GPT+Researcher+GitHub&quot;,
+      &quot;hop&quot;: 0,
+      &quot;status&quot;: &quot;reserved&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T16:23:34.255018+00:00&quot;,
+      &quot;retries&quot;: 0
+    }
+  ],
+  &quot;model_calls&quot;: 0,
+  &quot;paid_fallback&quot;: false,
+  &quot;outcome&quot;: &quot;network_error&quot;,
+  &quot;message&quot;: &quot;Public web tls_handshake failed (ConnectTimeout); no retry.&quot;,
+  &quot;elapsed_seconds&quot;: 10.312,
+  &quot;requests&quot;: [
+    {
+      &quot;platform&quot;: &quot;web&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;url&quot;: &quot;https://html.duckduckgo.com/html/?q=GPT+Researcher+GitHub&quot;,
+      &quot;hop&quot;: 0,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T16:23:34.255018+00:00&quot;,
+      &quot;retries&quot;: 0,
+      &quot;error&quot;: &quot;network_error&quot;,
+      &quot;failure_phase&quot;: &quot;tls_handshake&quot;,
+      &quot;exception_type&quot;: &quot;ConnectTimeout&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-21T16:23:44.561174+00:00&quot;
+    }
+  ],
+  &quot;source_after&quot;: &quot;f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5&quot;
+}</pre>

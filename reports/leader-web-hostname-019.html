@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>网页受控代理真实探针</title><style>body{font:16px/1.7 system-ui;max-width:1000px;margin:40px auto}pre{white-space:pre-wrap}</style><h1>免费网页搜索：现有代理的真实单请求验证</h1><p>仅一次搜索操作，最多一个搜索GET，使用既有loopback代理。仅固定HTTPS搜索域名交由既有代理解析，严格域名/路径白名单；这一路不声称远端IP固定，任意网页抓取仍使用公网IP校验。TLS仍验证原hostname；无Cookie、无重试、无重定向跟随、无付费兜底、无模型调用。CONNECT隧道建立与目标搜索GET分别属于传输与内容请求，不把它描述为只有一个网络报文。</p><p>结果仅证明本次查询和当前网络状态，未验证详情读取或完整调研；遇挑战保留失败，不绕过。</p><pre>{
+  &quot;started_at&quot;: &quot;2026-11-21T16:29:07.629813+00:00&quot;,
+  &quot;query&quot;: &quot;GPT Researcher GitHub&quot;,
+  &quot;proxy&quot;: &quot;http://127.0.0.1:4780&quot;,
+  &quot;source_before&quot;: &quot;bfe1c35f465058ec5ab0d9704383b9c9a76ff5e6be3fdaf1663b9ba23f9eb74d&quot;,
+  &quot;budget&quot;: 1,
+  &quot;reservations&quot;: [
+    {
+      &quot;platform&quot;: &quot;web&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;url&quot;: &quot;https://html.duckduckgo.com/html/?q=GPT+Researcher+GitHub&quot;,
+      &quot;hop&quot;: 0,
+      &quot;status&quot;: &quot;reserved&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T16:29:07.635313+00:00&quot;,
+      &quot;retries&quot;: 0
+    }
+  ],
+  &quot;model_calls&quot;: 0,
+  &quot;paid_fallback&quot;: false,
+  &quot;trusted_search_hostname&quot;: true,
+  &quot;outcome&quot;: &quot;rate_limited&quot;,
+  &quot;message&quot;: &quot;Public web destination throttled or challenged the request; no retry.&quot;,
+  &quot;elapsed_seconds&quot;: 1.312,
+  &quot;requests&quot;: [
+    {
+      &quot;platform&quot;: &quot;web&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;url&quot;: &quot;https://html.duckduckgo.com/html/?q=GPT+Researcher+GitHub&quot;,
+      &quot;hop&quot;: 0,
+      &quot;status&quot;: &quot;settled&quot;,
+      &quot;started_at&quot;: &quot;2026-11-21T16:29:07.635313+00:00&quot;,
+      &quot;retries&quot;: 0,
+      &quot;proxy_route&quot;: &quot;trusted_search_hostname; proxy_resolves_destination&quot;,
+      &quot;http_status&quot;: 202,
+      &quot;finished_at&quot;: &quot;2026-11-21T16:29:08.935805+00:00&quot;
+    }
+  ],
+  &quot;source_after&quot;: &quot;bfe1c35f465058ec5ab0d9704383b9c9a76ff5e6be3fdaf1663b9ba23f9eb74d&quot;
+}</pre>

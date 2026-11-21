@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>报告来源覆盖复核</title><style>body{font:16px/1.7 system-ui;max-width:1000px;margin:40px auto}pre{white-space:pre-wrap}</style><h1>固定前五条使后续来源静默遗漏</h1><p>P1 open。真实SavedEvidenceRetriever对三个不同查询始终返回保存顺序的前五条；第六条是唯一专利证据，即使查询专门针对专利仍未返回。worker同时将MAX_SEARCH_RESULTS_PER_QUERY设为最多5。此探针只证明候选检索截断，未运行真实模型，不声称已观测错误报告。</p><p>预期：查询相关性与跨来源覆盖有明确策略；未进入报告上下文的资料可见且不能被当作已综合。修复应避免固定顺序让某来源永久不可见，保留输入预算硬上限并报告实际纳入/遗漏ID。不可通过无限增大上下文或预算绕过问题。</p><p>复现：.venv/Scripts/python.exe coordination/leader-retrieval-probe.py。纯合成6条资料，无网络/模型。</p><pre>{
+  &quot;source_before&quot;: &quot;64a00fdae379fcef6c9a9e804e6da5cf740b2b587282b900602d3e6307a26494&quot;,
+  &quot;source_after&quot;: &quot;64a00fdae379fcef6c9a9e804e6da5cf740b2b587282b900602d3e6307a26494&quot;,
+  &quot;observations&quot;: {
+    &quot;generic&quot;: [
+      &quot;https://example.org/0&quot;,
+      &quot;https://example.org/1&quot;,
+      &quot;https://example.org/2&quot;,
+      &quot;https://example.org/3&quot;,
+      &quot;https://example.org/4&quot;
+    ],
+    &quot;specific patent claims&quot;: [
+      &quot;https://example.org/0&quot;,
+      &quot;https://example.org/1&quot;,
+      &quot;https://example.org/2&quot;,
+      &quot;https://example.org/3&quot;,
+      &quot;https://example.org/4&quot;
+    ],
+    &quot;unique patent evidence&quot;: [
+      &quot;https://example.org/0&quot;,
+      &quot;https://example.org/1&quot;,
+      &quot;https://example.org/2&quot;,
+      &quot;https://example.org/3&quot;,
+      &quot;https://example.org/4&quot;
+    ]
+  },
+  &quot;omitted_patent_in_every_query&quot;: true,
+  &quot;network_calls&quot;: 0,
+  &quot;model_calls&quot;: 0
+}</pre>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>第8轮：单来源异常隔离</title><style>body{font:16px/1.8 system-ui;max-width:960px;margin:40px auto;padding:20px}</style><h1>已复现：单来源异常阻断后续来源</h1><p>证据类型：实际ResearchService和临时SQLite、离线适配器替身，无网络和模型请求。严重度P1；状态待修复复测。</p><h2>复现步骤</h2><ol><li>创建任务 sources=[bilibili, arxiv]、max_source_calls=4。</li><li>替换B站适配：search返回1条合成资料，fetch抛ValueError表示非预期解析异常。</li><li>替换arXiv适配：slot为空上下文管理器，search记录调用次数并返回空结果。</li><li>等待真实service worker结束，读取Store内任务。</li></ol><h2>实际输出</h2><pre>task_status: failed
+remaining_source_calls: 0
+report_present: false
+documents_retained: 1
+source_statuses: [success, running]</pre><h2>预期</h2><p>已经取得的资料可见；失败来源明确终态，不留下running。来源级解析异常不自动阻断其他独立来源；如果属于全局持久化或安全配置失败，可以停整个任务，但需准确分类和可读错误报告。</p><h2>定位与修复方向</h2><p>service.invoke仅处理SourceError与CancelledError；普通异常时finally保存仍为running。run外层统一Exception结束全任务，未生成部分报告。请在来源边界转换非预期适配异常、保留脱敏错误类别、继续其他来源；存储异常不应被吞成来源失败。主编码已收到，独立测试需覆盖。</p><a href="index.html">返回总览</a></html>

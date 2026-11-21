@@ -1,0 +1,30 @@
+{
+  "source_before": "64a00fdae379fcef6c9a9e804e6da5cf740b2b587282b900602d3e6307a26494",
+  "source_after": "64a00fdae379fcef6c9a9e804e6da5cf740b2b587282b900602d3e6307a26494",
+  "observations": {
+    "generic": [
+      "https://example.org/0",
+      "https://example.org/1",
+      "https://example.org/2",
+      "https://example.org/3",
+      "https://example.org/4"
+    ],
+    "specific patent claims": [
+      "https://example.org/0",
+      "https://example.org/1",
+      "https://example.org/2",
+      "https://example.org/3",
+      "https://example.org/4"
+    ],
+    "unique patent evidence": [
+      "https://example.org/0",
+      "https://example.org/1",
+      "https://example.org/2",
+      "https://example.org/3",
+      "https://example.org/4"
+    ]
+  },
+  "omitted_patent_in_every_query": true,
+  "network_calls": 0,
+  "model_calls": 0
+}

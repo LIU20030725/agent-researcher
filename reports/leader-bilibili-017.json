@@ -1,0 +1,588 @@
+{
+  "started_at": "2026-11-21T16:26:50.849618+00:00",
+  "bvid": "BV1yS3M6cEmo",
+  "source_before": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+  "requests": [
+    {
+      "method": "GET",
+      "url": "https://api.bilibili.com/x/web-interface/view?bvid=BV1yS3M6cEmo",
+      "status": "response",
+      "http_status": 200
+    }
+  ],
+  "model_calls": 0,
+  "cookies_used": false,
+  "subtitles_requested": false,
+  "document": {
+    "document_id": "bilibili:BV1yS3M6cEmo",
+    "platform": "bilibili",
+    "original_id": "BV1yS3M6cEmo",
+    "url": "https://www.bilibili.com/video/BV1yS3M6cEmo",
+    "aid": 116979088230092,
+    "title": "海康工业视觉快速入门",
+    "description": "海康工业视觉快速入门",
+    "author": "工控百科",
+    "query": "industrial vision",
+    "published_at": "2026-08-28T01:00:00Z",
+    "published_at_source": "pubdate",
+    "fetched_at": "2026-11-21T16:26:51.511611+00:00",
+    "duration_seconds": 37579,
+    "source_duration_unit": "seconds",
+    "thumbnail_url": null,
+    "read_depth": "description",
+    "subtitle_status": "not_requested",
+    "backend_version": "bilibili-public-raw-v1",
+    "raw": {
+      "bvid": "BV1yS3M6cEmo",
+      "aid": 116979088230092,
+      "videos": 26,
+      "tid": 122,
+      "tid_v2": 2086,
+      "tname": "",
+      "tname_v2": "",
+      "copyright": 3,
+      "pic": "http://i2.hdslb.com/bfs/archive/10504b9c77de845d682d394d97e2990d3c5a9d3e.jpg",
+      "title": "海康工业视觉快速入门",
+      "pubdate": 1787878800,
+      "ctime": 1784959513,
+      "desc": "海康工业视觉快速入门",
+      "desc_v2": [
+        {
+          "raw_text": "海康工业视觉快速入门",
+          "type": 1,
+          "biz_id": 0
+        }
+      ],
+      "state": 0,
+      "duration": 37579,
+      "rights": {
+        "bp": 0,
+        "elec": 0,
+        "download": 1,
+        "movie": 0,
+        "pay": 0,
+        "hd5": 0,
+        "no_reprint": 0,
+        "autoplay": 1,
+        "ugc_pay": 0,
+        "is_cooperation": 0,
+        "ugc_pay_preview": 0,
+        "no_background": 0,
+        "clean_mode": 0,
+        "is_stein_gate": 0,
+        "is_360": 0,
+        "no_share": 0,
+        "arc_pay": 0,
+        "free_watch": 0
+      },
+      "owner": {
+        "mid": 3493126681398215,
+        "name": "工控百科",
+        "face": "https://i2.hdslb.com/bfs/face/f56de5de5e37d570501de4300b50d3a08d01becc.jpg"
+      },
+      "stat": {
+        "aid": 116979088230092,
+        "view": 24794,
+        "danmaku": 1,
+        "reply": 5,
+        "favorite": 1582,
+        "coin": 113,
+        "share": 71,
+        "now_rank": 0,
+        "his_rank": 0,
+        "like": 310,
+        "dislike": 0,
+        "evaluation": "",
+        "vt": 0
+      },
+      "argue_info": {
+        "argue_msg": "",
+        "argue_type": 0,
+        "argue_link": ""
+      },
+      "dynamic": "",
+      "cid": 40278755848,
+      "dimension": {
+        "width": 1920,
+        "height": 1080,
+        "rotate": 0
+      },
+      "premiere": null,
+      "teenage_mode": 1,
+      "is_chargeable_season": false,
+      "is_story": false,
+      "is_upower_exclusive": false,
+      "is_upower_play": false,
+      "is_upower_preview": false,
+      "enable_vt": 0,
+      "vt_display": "",
+      "is_upower_exclusive_with_qa": false,
+      "is_hua_sheng": false,
+      "no_cache": false,
+      "pages": [
+        {
+          "cid": 40278755848,
+          "page": 1,
+          "from": "vupload",
+          "part": "01课_相机视觉概念",
+          "duration": 852,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i1.hdslb.com/bfs/storyff/_000017obdojt7tn8o1z012zov6tepib_firsti.jpg",
+          "ctime": 1784959513,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40278820748,
+          "page": 2,
+          "from": "vupload",
+          "part": "02课_视觉检测介绍",
+          "duration": 992,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i1.hdslb.com/bfs/storyff/_000021usr3uk040h32t742q1t94suwb_firsti.jpg",
+          "ctime": 1784959513,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40278884623,
+          "page": 3,
+          "from": "vupload",
+          "part": "03课_工业相机的介绍",
+          "duration": 1307,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00003ithy1zzr0m6w23tf1txpguydbb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40278887457,
+          "page": 4,
+          "from": "vupload",
+          "part": "04课_相机选型",
+          "duration": 606,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00001t65tajroxzkk278eyngpfqhttb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40278950585,
+          "page": 5,
+          "from": "vupload",
+          "part": "05课_工业相机的驱动连接",
+          "duration": 1279,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_000004me5t2jgro0q2378kmwy390sib_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40279016998,
+          "page": 6,
+          "from": "vupload",
+          "part": "06课_相机io的设置",
+          "duration": 1816,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00003l0f3tpiu5pow24nr5mhavp1yfb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40279084459,
+          "page": 7,
+          "from": "vupload",
+          "part": "07课_工业镜头",
+          "duration": 2156,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00003pug6fh1dnebr2na5ih08oeinab_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40279280383,
+          "page": 8,
+          "from": "vupload",
+          "part": "08课_镜头调试与远心镜头介绍",
+          "duration": 2164,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00000uuqqedh9sn1f1yg3pic46mkhhb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40279477655,
+          "page": 9,
+          "from": "vupload",
+          "part": "09课_光源配件及光源实物演示",
+          "duration": 2080,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00002qs8bswdm2zn62iu47pjaroeb8b_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn",
+          "ocr_language": "zh"
+        },
+        {
+          "cid": 40279803065,
+          "page": 10,
+          "from": "vupload",
+          "part": "10课_视觉软件",
+          "duration": 1616,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_000003hbd2dmz9o6k21y3cr9wx5ue2b_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn",
+          "ocr_language": "zh"
+        },
+        {
+          "cid": 40279933872,
+          "page": 11,
+          "from": "vupload",
+          "part": "11课_BLOB",
+          "duration": 2022,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00001dxac0q1im1cr2me59hnj3exsfb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280065019,
+          "page": 12,
+          "from": "vupload",
+          "part": "12课_快速匹配",
+          "duration": 1516,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00000zlwk4nyuwljd2tbaik63n5crsb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280263284,
+          "page": 13,
+          "from": "vupload",
+          "part": "13课_位置修正",
+          "duration": 851,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i1.hdslb.com/bfs/storyff/_000027uv3aw1hsq5r28opgw1ynwikmb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280394204,
+          "page": 14,
+          "from": "vupload",
+          "part": "14课_快速匹配案例",
+          "duration": 909,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00002somqxa30dcth27vfk4hs2salib_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280523366,
+          "page": 15,
+          "from": "vupload",
+          "part": "15课_几何查找",
+          "duration": 1299,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00003h2ux01cq794y2jftznvryoadeb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn",
+          "ocr_language": "zh"
+        },
+        {
+          "cid": 40280655422,
+          "page": 16,
+          "from": "vupload",
+          "part": "16课_测量工具介绍",
+          "duration": 1279,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_000017ifjjs602opo2huexg0m1g39bb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280723221,
+          "page": 17,
+          "from": "vupload",
+          "part": "17课_阀芯尺寸检测",
+          "duration": 755,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i1.hdslb.com/bfs/storyff/_000033gv6nbv7dg7z2f3alpgz2zec1b_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280787957,
+          "page": 18,
+          "from": "vupload",
+          "part": "18课_logo角度检测",
+          "duration": 1238,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i1.hdslb.com/bfs/storyff/_00001sdal8jwghmi92egba196fzg1bb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280917295,
+          "page": 19,
+          "from": "vupload",
+          "part": "19课_尺寸转换",
+          "duration": 1557,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00003i6vkddyl1q9y21rjc7kyloeyfb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40280984333,
+          "page": 20,
+          "from": "vupload",
+          "part": "20课_简易逻辑功能模块",
+          "duration": 1129,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00001myfs4fuagnqf2i248wltrk2x2b_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40281050209,
+          "page": 21,
+          "from": "vupload",
+          "part": "21课_结果输出",
+          "duration": 1928,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00000pzs88s5fciv02dgccaamn5w6ob_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40281244121,
+          "page": 22,
+          "from": "vupload",
+          "part": "22课_.N点标定",
+          "duration": 1817,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00000v1blx8d7umqz1yxrf6drsb6f8b_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40281311626,
+          "page": 23,
+          "from": "vupload",
+          "part": "23课_颜色识别",
+          "duration": 863,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i1.hdslb.com/bfs/storyff/_00001wgjtq0e36wbp1y5ys9f536t7qb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40281378514,
+          "page": 24,
+          "from": "vupload",
+          "part": "24循坏",
+          "duration": 2655,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_00000sog670har71q221l7br41oi5bb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40281640804,
+          "page": 25,
+          "from": "vupload",
+          "part": "25课_一次拍照定位抓取多个产品",
+          "duration": 2015,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i2.hdslb.com/bfs/storyff/_00002sr7tsrygkr0d2popoy3bjm20cb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        },
+        {
+          "cid": 40281900727,
+          "page": 26,
+          "from": "vupload",
+          "part": "26课_格式化",
+          "duration": 878,
+          "vid": "",
+          "weblink": "",
+          "dimension": {
+            "width": 1920,
+            "height": 1080,
+            "rotate": 0
+          },
+          "first_frame": "http://i0.hdslb.com/bfs/storyff/_000003v3e4fcn79b126biamq1a4ahtb_firsti.jpg",
+          "ctime": 1784966139,
+          "asr_language": "cmn"
+        }
+      ],
+      "subtitle": {
+        "allow_submit": false,
+        "list": []
+      },
+      "is_season_display": false,
+      "user_garb": {
+        "url_image_ani_cut": ""
+      },
+      "honor_reply": {},
+      "like_icon": "",
+      "need_jump_bv": false,
+      "disable_show_up_info": false,
+      "is_story_play": 0,
+      "is_view_self": false
+    }
+  },
+  "outcome": "success",
+  "elapsed_seconds": 0.656,
+  "source_after": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+}

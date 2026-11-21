@@ -1,0 +1,39 @@
+{
+  "started_at": "2026-11-21T16:23:34.247518+00:00",
+  "query": "GPT Researcher GitHub",
+  "proxy": "http://127.0.0.1:4780",
+  "source_before": "f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5",
+  "budget": 1,
+  "reservations": [
+    {
+      "platform": "web",
+      "operation": "search",
+      "url": "https://html.duckduckgo.com/html/?q=GPT+Researcher+GitHub",
+      "hop": 0,
+      "status": "reserved",
+      "started_at": "2026-11-21T16:23:34.255018+00:00",
+      "retries": 0
+    }
+  ],
+  "model_calls": 0,
+  "paid_fallback": false,
+  "outcome": "network_error",
+  "message": "Public web tls_handshake failed (ConnectTimeout); no retry.",
+  "elapsed_seconds": 10.312,
+  "requests": [
+    {
+      "platform": "web",
+      "operation": "search",
+      "url": "https://html.duckduckgo.com/html/?q=GPT+Researcher+GitHub",
+      "hop": 0,
+      "status": "failed",
+      "started_at": "2026-11-21T16:23:34.255018+00:00",
+      "retries": 0,
+      "error": "network_error",
+      "failure_phase": "tls_handshake",
+      "exception_type": "ConnectTimeout",
+      "finished_at": "2026-11-21T16:23:44.561174+00:00"
+    }
+  ],
+  "source_after": "f99d0496d813b9d5dce3548e3e88d215e974f30e38cc4c1478004f603d3accf5"
+}
