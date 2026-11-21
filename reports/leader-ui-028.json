@@ -1,0 +1,66 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "fa42b31ce70087d19bed35d2c6a607687bc7d77e3543717d1f906e78b530bf4a",
+    "ui_build_hash": "199c7970c3955a7b65c3cbf979a8048c6ab406da0a4415df2dd6201475f34eae",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "task": {
+    "task_id": "97024a037c3a44758ddc4420ebd15365",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-22T01:06:36.607465+08:00",
+    "updated_at": "2026-11-22T01:06:36.641967+08:00",
+    "brief": {
+      "query": "原版控件零请求持久化验收",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "resource_report",
+      "tone": "Analytical",
+      "query_domains": [
+        "example.com"
+      ],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "local_files": [],
+      "source_urls": [],
+      "sources": [
+        "web"
+      ],
+      "max_source_calls": 0,
+      "max_results": 1
+    },
+    "source_runs": [
+      {
+        "platform": "web",
+        "status": "quota_exhausted",
+        "result_count": 0,
+        "provider_requests": 0,
+        "error": "Task call limit reached; no request sent."
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# 原版控件零请求持久化验收\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n\n## Gaps\n- web: Task call limit reached; no request sent.",
+    "gaps": [
+      "web: Task call limit reached; no request sent."
+    ],
+    "revisions": [],
+    "calls_reserved": 0,
+    "_storage_version": 3,
+    "assessments": []
+  },
+  "reopened_without_resubmit": true,
+  "browser_submit_read_timeout": true
+}
