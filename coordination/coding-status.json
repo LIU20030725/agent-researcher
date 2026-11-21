@@ -2,7 +2,7 @@
   "schema_version": 2,
   "role": "coding",
   "updated_at": "2026-11-22T00:49:08.593123+08:00",
-  "phase": "Application frozen at bcff412 acceptance snapshot; documentation-only handoff",
+  "phase": "MCP route fix verified offline; runtime held for leader live task; F15 packaging in progress",
   "latest_commit": "bcff412 (application snapshot; documentation commit follows)",
   "latest_report": "reports/coding-011.html",
   "latest_snapshot": {
@@ -36,7 +36,7 @@
   },
   "current": {
     "implementation": "Raw, assessment, report/source/assessment resume, checkpoints, coverage and Tavily integrated; no application files remain delegated",
-    "application_frozen": true,
+    "application_frozen": false,
     "docs_files": [
       "README.md",
       "examples/model-config.example.json",
@@ -114,6 +114,16 @@
       "free_api_calls": 0,
       "service_restart": false,
       "cache_changes": false
+    },
+    "mcp_route_p1": {
+      "status": "fixed on disk;5 independent028 checks passed offline; running service intentionally not restarted during leader live task",
+      "report": "reports/coding-012.html",
+      "changed": [
+        "research_service/mcp_server.py",
+        "research_service/app.py"
+      ],
+      "model_calls": 0,
+      "source_calls": 0
     }
   },
   "history_snapshots": [

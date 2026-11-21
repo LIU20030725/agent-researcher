@@ -2,7 +2,8 @@ import os
 import hashlib
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Path as PathParameter
+from typing import Annotated
 from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from .models import ResearchBrief, Revision, Resume
@@ -24,6 +25,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title='Codex Research local service', lifespan=lifespan)
+TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, max_length=32)]
 
 
 @app.middleware('http')
@@ -65,17 +67,17 @@ async def list_research():
 
 
 @app.get('/api/research/{task_id}')
-async def get_research(task_id: str):
+async def get_research(task_id: TaskId):
     return store.get(task_id)
 
 
 @app.post('/api/research/{task_id}/cancel')
-async def cancel_research(task_id: str):
+async def cancel_research(task_id: TaskId):
     return await service.cancel(task_id)
 
 
 @app.post('/api/research/{task_id}/revise')
-async def revise_research(task_id: str, revision: Revision):
+async def revise_research(task_id: TaskId, revision: Revision):
     try:
         return service.revise(task_id, revision)
     except ValueError as exc:
@@ -83,7 +85,7 @@ async def revise_research(task_id: str, revision: Revision):
 
 
 @app.post('/api/research/{task_id}/resume')
-async def resume_research(task_id: str, resume: Resume):
+async def resume_research(task_id: TaskId, resume: Resume):
     try:
         return service.resume(task_id, resume)
     except ValueError as exc:
@@ -91,7 +93,7 @@ async def resume_research(task_id: str, resume: Resume):
 
 
 @app.get('/api/research/{task_id}/export')
-async def export_results(task_id: str, format: str = 'json'):
+async def export_results(task_id: TaskId, format: str = 'json'):
     task = store.get(task_id)
     if format == 'json':
         return task

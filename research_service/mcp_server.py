@@ -1,10 +1,18 @@
 """MCP talks to the same running HTTP service/UI, never starts a second worker."""
 import json
+import re
 from urllib.request import Request, build_opener, ProxyHandler
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
+
+
+def task_path(task_id):
+    """Task IDs are opaque lowercase UUID hex, never URL/path fragments."""
+    if not isinstance(task_id, str) or re.fullmatch(r'[0-9a-f]{32}', task_id) is None:
+        raise ValueError('task_id must be exactly 32 lowercase hexadecimal characters.')
+    return '/api/research/' + task_id
 
 
 def request(path, data=None):
@@ -23,7 +31,7 @@ def create_research(query: str, hard_conditions: list[str] = [], sources: list[s
 @mcp.tool()
 def get_research(task_id: str):
     """Read task state, source runs, and evidence depth."""
-    return request('/api/research/' + task_id)
+    return request(task_path(task_id))
 
 
 @mcp.tool()
@@ -35,19 +43,19 @@ def get_results(task_id: str):
 @mcp.tool()
 def cancel_research(task_id: str):
     """Cancel active work, retaining already collected sources."""
-    return request('/api/research/' + task_id + '/cancel', {})
+    return request(task_path(task_id) + '/cancel', {})
 
 
 @mcp.tool()
 def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = [], supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0):
     """Append conditions while preserving old ones; reuses documents, marks assessment pending."""
-    return request('/api/research/' + task_id + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
+    return request(task_path(task_id) + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
 
 
 @mcp.tool()
 def resume_research(task_id: str, supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0, mode: str = 'sources', model_call_limit: int | None = None):
     """Resume stopped work: sources needs new queries/budget; report/assessment require explicit model_call_limit and use saved material, zero source calls; assessment preserves a trusted report. Never auto-replays unknown calls."""
-    return request('/api/research/' + task_id + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, mode=mode, model_call_limit=model_call_limit))
+    return request(task_path(task_id) + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, mode=mode, model_call_limit=model_call_limit))
 
 
 @mcp.tool()
@@ -61,7 +69,7 @@ def export_results(task_id: str, format: str = 'json'):
     """Export JSON or Markdown."""
     if format not in ('json', 'markdown'):
         raise ValueError('Unsupported format')
-    return request('/api/research/' + task_id + '/export?format=' + format)
+    return request(task_path(task_id) + '/export?format=' + format)
 
 
 @mcp.tool()
