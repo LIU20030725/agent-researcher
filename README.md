@@ -26,7 +26,7 @@ uv pip install --python .venv/Scripts/python.exe --no-deps -e ./upstream -e .
 
 只运行基础服务可使用 `requirements.lock.txt`，但这不代表完整 GPTR 依赖已就绪。模型 worker 使用固定 GPTR planner/writer 和已保存证据检索器；不开放原生在线搜索、图片生成、付费 ASR 或未知检索器回退。
 
-服务只监听 loopback。不要另起第二份服务占用 8765。修改配置后，应先完成或明确取消活动任务，再停止原服务并从配置所在的 PowerShell 进程重新启动；启动器会拒绝构建哈希不匹配的旧服务，不自动杀进程。
+服务只监听 loopback。不要另起第二份服务占用 8765。修改配置后，应先完成或明确取消活动任务，再停止原服务并从配置所在的 PowerShell 进程重新启动；启动器同时校验构建哈希与 checkout/有效数据库的实例摘要；旧 health 缺少实例字段或身份不同也拒绝复用，不自动杀进程或换端口。默认数据库在所选 checkout 的 state/research.sqlite3；RESEARCH_DB 可显式覆盖，绝对路径直接使用，相对路径统一相对于 checkout 根目录（不是调用者当前目录）。health 只公开摘要，不返回原始路径或密钥；该摘要不是身份认证，也不证明模型、额度等其他配置相同。配置变化仍须按上述前提手动重启。
 
 ## HTTP 与 9 个 MCP 工具
 
@@ -155,7 +155,7 @@ $researchOutput = 'D:\Research Local Marketplace'
 
 生成目录只包含 marketplace、插件 manifest/workflow/MCP 配置和 `local-install-record.json`。MCP 的 command 根据**目标**解释器生成，模块必须解析到**目标**checkout。从不同 cwd 运行不会依赖当前目录定位代码。移动 checkout 或换虚拟环境后必须重新准备并生成；它仍引用本地源码/环境，**不是独立可搬迁或离线自带依赖的发行包**。
 
-完全相同的已有输出只返回 `unchanged`，不会改写文件。已有目录含修改或非预期内容则拒绝，使用新的输出路径重建；无 force 覆盖和删除分支。服务的研究数据库/模型账本始终留在目标 checkout 的 state，重新生成包不修改它们。生成失败可能保留新建的临时 staging 目录供检查，不递归清理未知路径。
+完全相同的已有输出只返回 `unchanged`，不会改写文件。已有目录含修改或非预期内容则拒绝，使用新的输出路径重建；无 force 覆盖和删除分支。服务的研究数据库默认位于目标 checkout 的 state；显式 RESEARCH_DB 可覆盖数据库位置（相对路径按 checkout 根目录解析），不会因此搬迁模型账本。重新生成包不修改已有研究数据库或账本。生成失败可能保留新建的临时 staging 目录供检查，不递归清理未知路径。
 
 确认要在当前 Codex 配置中安装此目标后，才手动执行：
 

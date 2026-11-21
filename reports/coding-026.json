@@ -1,0 +1,97 @@
+{
+  "checks": [
+    "seven actual healthy/ensure_service mocked-response identity/code cases; mismatches refuse with zero spawn",
+    "relative database anchored to checkout across caller cwd; dot/case normalization",
+    "identity contains only root/database/version, independent of credentials/model config",
+    "occupied-port check repeated after startup lock, before spawn",
+    "real uvicorn launch from unrelated cwd creates correct relative DB, matching health allows reuse with one process",
+    "real occupied service rejects different DB/root without spawn, kill, database creation or port change",
+    "real health exposes opaque identity only; no raw paths or credential/config fields"
+  ],
+  "count": 7,
+  "records": [
+    {
+      "case": "same root/db",
+      "healthy": true,
+      "spawn": 0
+    },
+    {
+      "case": "different checkout same code",
+      "healthy": false,
+      "spawn": 0
+    },
+    {
+      "case": "same root different db",
+      "healthy": false,
+      "spawn": 0
+    },
+    {
+      "case": "same db different root",
+      "healthy": false,
+      "spawn": 0
+    },
+    {
+      "case": "legacy missing instance",
+      "healthy": false,
+      "spawn": 0
+    },
+    {
+      "case": "wrong code",
+      "healthy": false,
+      "spawn": 0
+    },
+    {
+      "case": "wrong identity type",
+      "healthy": false,
+      "spawn": 0
+    },
+    {
+      "real_loopback_port": 1198,
+      "live_health": {
+        "status": "ok",
+        "mode": "metadata-default-model-opt-in",
+        "paid_sources": false,
+        "build_hash": "b7bcff5b0dcfcf59369208d43bbdbcfd77982101d0583813691b7b8106cc960c",
+        "instance_id": "e6e92599cdb1d3858fc213479ea1bd293d8e9ec997ca5b981b4fecc8574afa80",
+        "ui_build_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+        "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+      },
+      "processes_started": 1,
+      "production_port_accessed": false
+    }
+  ],
+  "main_service_8765_accessed": false,
+  "source_calls": 0,
+  "model_calls": 0,
+  "transport_note": "Unit cases mock health JSON. Live cases only map launcher health URL and Popen port/app wrapper to temporary loopback fixture; real uvicorn loads copied actual app/identity code. Fixture adds graceful SIGINT stop route, never production.",
+  "updated_at": "2026-11-22T03:51:52.494349+08:00",
+  "clarification_regression_checks": 22,
+  "quarantine_lifespan_groups": 7,
+  "main_deployment": "pending explicit coordination; main8765 not restarted or probed by author fixture",
+  "ui_frozen_commit": "1e6951e",
+  "ui_changed": false,
+  "source_hashes": {
+    "research_service/instance_identity.py": {
+      "worktree_sha256": "4469df99e89e48048beb4e7f78ddfdbe88192e1803a314ae4358664f0d946b4e",
+      "git_index_sha256": "e293f135b1632e515dee35f92568848a05df7bc6b812f8b9882a9ba128bc83d9"
+    },
+    "research_service/app.py": {
+      "worktree_sha256": "d830c0b1e6b32ea6f8998dada05e5ee8202961c22d4be20246d9ceb6af5889b5",
+      "git_index_sha256": "c474b23d63432ce581372c8ef3f0f0a459736c3505e1953e8a8c0b8204a78eed"
+    },
+    "research_service/launcher.py": {
+      "worktree_sha256": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+      "git_index_sha256": "599a329726556d861431088c4b948d42515792d5b7300adde26246a657062ae3"
+    }
+  },
+  "expected_disk_build": "b7bcff5b0dcfcf59369208d43bbdbcfd77982101d0583813691b7b8106cc960c",
+  "limits": [
+    "Identity is normalized checkout root + effective filesystem DB only; not authentication and not a full model/quota configuration profile.",
+    "Relative RESEARCH_DB now consistently resolves against checkout root, not caller cwd; README documents this and retains explicit manual switching/restart prerequisites.",
+    "Health emits only instance_id digest, not paths, credentials or hashes derived from credential/model values.",
+    "Production port stays fixed8765; fixture alone redirects health and Popen port to ephemeral loopback and adds a graceful-stop app wrapper.",
+    "Old main service lacks new instance_id and is intentionally rejected by updated launcher until a separately coordinated idle restart. Do not use new-launcher main stdio smoke before that restart.",
+    "No UI or X integration changes; UI1e6951e remains byte-frozen.",
+    "Windows author tests passed; independent acceptance and deployment pending."
+  ]
+}

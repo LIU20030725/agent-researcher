@@ -12,10 +12,12 @@ from pydantic import ValidationError
 from .storage import Store, StaleTaskError
 from .service import ResearchService
 from .ownership import ServiceOwnership
+from .instance_identity import effective_database, instance_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_HASH = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
-store = Store(os.environ.get('RESEARCH_DB', str(ROOT / 'state/research.sqlite3')))
+store = Store(str(effective_database(ROOT)))
+INSTANCE_ID = instance_identity(ROOT, store.path)
 service = ResearchService(store)
 
 
@@ -107,7 +109,7 @@ async def start_clarification(draft_id: TaskId, start: StartDraft):
 
 @app.get('/health')
 async def health():
-    return {'status': 'ok', 'mode': 'metadata-default-model-opt-in', 'paid_sources': False, 'build_hash': BUILD_HASH, 'ui_build_hash': hashlib.sha256((ROOT / 'research_service/static/research.js').read_bytes()).hexdigest(), 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
+    return {'status': 'ok', 'mode': 'metadata-default-model-opt-in', 'paid_sources': False, 'build_hash': BUILD_HASH, 'instance_id': INSTANCE_ID, 'ui_build_hash': hashlib.sha256((ROOT / 'research_service/static/research.js').read_bytes()).hexdigest(), 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
 
 
 @app.post('/api/research', status_code=202)

@@ -8,6 +8,7 @@ import sys
 import time
 from urllib.request import build_opener, ProxyHandler
 from urllib.error import HTTPError
+from .instance_identity import effective_database, instance_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,14 +18,12 @@ def healthy():
         with build_opener(ProxyHandler({})).open('http://127.0.0.1:8765/health', timeout=1) as response:
             data = json.load(response)
             expected = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
-            return data.get('status') == 'ok' and data.get('upstream_commit') == 'ddd4db36208d9c8e49f3b2436efda97baecb5433' and data.get('build_hash') == expected
+            return data.get('status') == 'ok' and data.get('upstream_commit') == 'ddd4db36208d9c8e49f3b2436efda97baecb5433' and data.get('build_hash') == expected and data.get('instance_id') == instance_identity(ROOT, effective_database(ROOT))
     except Exception:
         return False
 
 
-def ensure_service():
-    if healthy():
-        return
+def refuse_occupied_service():
     try:
         with build_opener(ProxyHandler({})).open('http://127.0.0.1:8765/health', timeout=1):
             reachable = True
@@ -34,6 +33,12 @@ def ensure_service():
         reachable = False
     if reachable:
         raise RuntimeError('A different/stale service is listening on 8765. Finish or cancel active tasks and restart that service explicitly; no process was killed.')
+
+
+def ensure_service():
+    if healthy():
+        return
+    refuse_occupied_service()
     state = ROOT / 'state'
     state.mkdir(exist_ok=True)
     with open(state / 'startup.lock', 'a+b') as lock:
@@ -51,9 +56,10 @@ def ensure_service():
                     time.sleep(.2)
         if healthy():
             return
+        refuse_occupied_service()
         with open(state / 'service.log', 'ab') as log:
             flags = subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0
-            process = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'research_service.app:app', '--host', '127.0.0.1', '--port', '8765'], cwd=ROOT, stdout=log, stderr=log, stdin=subprocess.DEVNULL, creationflags=flags)
+            process = subprocess.Popen([sys.executable, '-m', 'uvicorn', 'research_service.app:app', '--host', '127.0.0.1', '--port', '8765'], cwd=ROOT, stdout=log, stderr=log, stdin=subprocess.DEVNULL, creationflags=flags, env={**os.environ, 'RESEARCH_DB': str(effective_database(ROOT))})
         for _ in range(100):
             if healthy():
                 return
