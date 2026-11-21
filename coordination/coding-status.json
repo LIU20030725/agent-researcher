@@ -3,7 +3,7 @@
   "role": "coding",
   "updated_at": "2026-11-22T03:44:49.718772+08:00",
   "phase": "Original UI compact/expanded presentation frozen for independent UI acceptance",
-  "latest_commit": "e5a66959fc6622496d792e19ba2c2beabb4f150a",
+  "latest_commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
   "latest_report": "reports/coding-025.html",
   "latest_snapshot": {
     "health": {
@@ -120,7 +120,8 @@
       "f09": "0346+3 passed at recorded hashes; acceptance034 local history P1 close",
       "deep": "Root reported testing04252/52, privacy04316/16 and UI045/047 passed before clarification integration",
       "clarification_43095f1": "Root reported testing046-04834 normal-path leaves passed (466e6ea); original two P2 findings retained as pre-fix evidence.",
-      "clarification_p2": "Root reported testing049/9291bfb21/21 passed for d6c8f16+f53a188; root053 native four-keyword create/start/get quota0 passed; acceptance role reconciling."
+      "clarification_p2": "Root reported testing049/9291bfb21/21 passed for d6c8f16+f53a188; root053 native four-keyword create/start/get quota0 passed; acceptance role reconciling.",
+      "compact_root054": "Root reported actual CUA expand/edit synthetic conditions and zero budget/collapse retains summary on JS f2a2dc6c...; report commit e5a6695. Independent testing pending."
     },
     "model_setup": "README hidden-input instructions and non-secret example only. User gateway /v1 and exact model unverified; explicit env reference only; no credentials searched/read, no model/API request in documentation task.",
     "blockers": [
@@ -131,8 +132,9 @@
       "Current clarification independent acceptance; full default Detailed/Deep and semantic relevance remain outside this batch"
     ],
     "next": [
-      "Root relay coding025 / e5a6695 frozen JS/CSS to independent UI tests and original UI review",
+      "Root relay coding025 / 1e6951e frozen JS/CSS to independent UI tests; root054 CUA evidence in e5a6695",
       "Do not change compact controls before independent findings/release",
+      "Next separate batch: inspect installation-launcher-001 audit and fix checkout/effective-DB identity checks without revealing paths/secrets; occupied-port refusal and explicit safe restart preserved; do not mix with UI or X",
       "X remains a later separately authorized integration; no real source/model calls in this UI batch"
     ],
     "mcp_route_p1": {
@@ -437,11 +439,11 @@
       "evidence": "reports/architecture-original-ui-scope-001.html",
       "scope": "v0.10 section14 minimal compact/expanded controls and relevance-based advanced settings; retain original style, budgets/mode summary and all execution guards",
       "order": "after both clarification P2 independent acceptances, before X",
-      "commit": "e5a66959fc6622496d792e19ba2c2beabb4f150a",
+      "commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
       "report": "reports/coding-025.html"
     },
     "compact_ui": {
-      "commit": "e5a66959fc6622496d792e19ba2c2beabb4f150a",
+      "commit": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
       "report": "reports/coding-025.html",
       "compact_checks": 9,
       "clarification_ui": 7,
@@ -469,6 +471,13 @@
         "Hidden input native numeric errors reveal the panel before focus; display toggle never disables/unmounts controls or restores the upstream WebSocket submit.",
         "Independent root UI acceptance pending. X integration excluded."
       ]
+    },
+    "queued_launcher_identity": {
+      "status": "recorded for next separate batch after current UI freeze handoff",
+      "evidence": "reports/installation-launcher-001.html",
+      "reported_finding": "healthy compares code hash only, may accept different checkout or effective DB; audit mocked actual functions, not actual cross-database incident",
+      "required": "normalized checkout root and effective database identity; missing/mismatch retains occupied-port refusal; no kill or automatic port change, no path/secret disclosure to UI; preserve README manual switch requirements; explicit safe restart only after idle check",
+      "order": "before X integration; separate commit and HTML"
     }
   },
   "history_snapshots": [
