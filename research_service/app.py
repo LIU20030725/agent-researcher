@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from .models import ResearchBrief, Revision, Resume
-from .clarification import CreateDraft, UpdateDraft, StartDraft, Conflict, InvalidDraft
+from .clarification import CreateDraft, UpdateDraft, StartDraft, Conflict, InvalidDraft, InvalidLaunchRecord
 from pydantic import ValidationError
 from .storage import Store, StaleTaskError
 from .service import ResearchService
@@ -62,6 +62,11 @@ async def draft_conflict(request, exc):
     return JSONResponse({'error': str(exc)}, status_code=409)
 
 
+@app.exception_handler(InvalidLaunchRecord)
+async def launch_invalid(request, exc):
+    return JSONResponse({'error': 'Launch record requires manual review; no dispatch', 'code': exc.code}, status_code=409)
+
+
 @app.exception_handler(InvalidDraft)
 async def draft_invalid(request, exc):
     return JSONResponse({'error': str(exc)}, status_code=422)
@@ -70,6 +75,12 @@ async def draft_invalid(request, exc):
 @app.exception_handler(ValidationError)
 async def draft_schema_invalid(request, exc):
     return JSONResponse({'error': 'Invalid draft schema or final research brief'}, status_code=422)
+
+
+@app.get('/api/clarification-recovery')
+async def clarification_recovery():
+    return {'errors': service.clarifications.launch_errors(), 'limit': 100,
+            'note': 'Quarantined launch records retained unchanged for manual review; never automatically dispatched or replayed.'}
 
 
 @app.post('/api/clarifications', status_code=201)

@@ -20,6 +20,12 @@ class Conflict(ValueError):
     status_code = 409
 
 
+class InvalidLaunchRecord(ValueError):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
+
 class InvalidDraft(ValueError):
     status_code = 422
 
@@ -122,6 +128,21 @@ class StartDraft(Strict):
     evidence: UserEvidence
 
 
+class LaunchAuthorization(UserEvidence):
+    basis: Literal['clear_original_request','explicit_current_card']
+
+
+class PreparedLaunch(Strict):
+    launch_id: str = Field(pattern=r'^[0-9a-f]{32}$')
+    task_id: str = Field(pattern=r'^[0-9a-f]{32}$')
+    draft_id: str = Field(pattern=r'^[0-9a-f]{32}$')
+    draft_version: int = Field(ge=1)
+    brief_hash: str = Field(pattern=r'^[0-9a-f]{64}$')
+    brief: DraftBrief
+    authorization: LaunchAuthorization
+    dispatch_allowed: Literal[False]
+
+
 def execution_validation(brief):
     """Pure preflight using the exact arXiv execution parser; never rewrite input."""
     errors = []
@@ -157,6 +178,7 @@ class ClarificationStore:
             self.db.execute('CREATE TABLE IF NOT EXISTS clarification_drafts(id TEXT PRIMARY KEY, data TEXT NOT NULL)')
             self.db.execute('CREATE TABLE IF NOT EXISTS clarification_versions(id TEXT, version INTEGER, data TEXT NOT NULL, PRIMARY KEY(id,version))')
             self.db.execute('CREATE TABLE IF NOT EXISTS clarification_outbox(id TEXT PRIMARY KEY, draft_id TEXT UNIQUE NOT NULL, idem TEXT UNIQUE NOT NULL, fingerprint TEXT NOT NULL, state TEXT NOT NULL, data TEXT NOT NULL)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS clarification_launch_errors(outbox_rowid INTEGER PRIMARY KEY, id TEXT, code TEXT NOT NULL, recorded_at TEXT NOT NULL)')
             self.db.commit()
 
     def _begin(self):
@@ -266,6 +288,7 @@ class ClarificationStore:
                 prior=self.db.execute('SELECT fingerprint,data,state FROM clarification_outbox WHERE idem=?',(r.idempotency_key,)).fetchone()
                 if prior:
                     if prior[0]!=fingerprint:raise Conflict('Idempotency key reused for different request')
+                    if prior[2]=='quarantined':raise Conflict('Launch quarantined; manual review required; no dispatch')
                     result=json.loads(prior[1]);result.update(newly_prepared=False,outbox_state=prior[2]);self.db.commit();return result
                 d=self._get(draft_id)
                 if d['version']!=r.expected_version or d['brief_hash']!=r.brief_hash or d['status']=='consumed':raise Conflict('Stale confirmation or consumed draft')
@@ -282,6 +305,27 @@ class ClarificationStore:
                 self.db.execute('UPDATE clarification_drafts SET data=? WHERE id=?',(_json(d),draft_id))
                 self.db.commit();return dict(launch,newly_prepared=True,outbox_state='prepared')
             except BaseException:self.db.rollback();raise
+
+    def pending_launch_ids(self):
+        # Do not decode a whole batch before isolating individual invalid records.
+        with self.lock:
+            return [r[0] for r in self.db.execute("SELECT id FROM clarification_outbox WHERE state='prepared' ORDER BY rowid LIMIT 100")]
+
+    def quarantine_launch(self, launch_id, code):
+        """Retain the original outbox bytes; atomically flag only still-prepared rows."""
+        with self.lock:
+            self._begin()
+            try:
+                self.db.execute("INSERT INTO clarification_launch_errors SELECT rowid,id,?,? FROM clarification_outbox WHERE id IS ? AND state='prepared'",(code,_stamp(),launch_id))
+                changed=self.db.execute("UPDATE clarification_outbox SET state='quarantined' WHERE id IS ? AND state='prepared'",(launch_id,)).rowcount
+                self.db.commit()
+                return bool(changed)
+            except BaseException:
+                self.db.rollback();raise
+
+    def launch_errors(self):
+        with self.lock:
+            return [dict(launch_id=r[0],code=r[1],recorded_at=r[2],state=r[3],outbox_rowid=r[4]) for r in self.db.execute("SELECT e.id,e.code,e.recorded_at,o.state,e.outbox_rowid FROM clarification_launch_errors e JOIN clarification_outbox o ON o.rowid=e.outbox_rowid ORDER BY e.recorded_at,e.id LIMIT 100")]
 
     def pending_launches(self):
         with self.lock:

@@ -1,0 +1,267 @@
+{
+  "checks": [
+    "actual lifespan isolates eight corrupt prepared shapes; all bad bytes retained, precise durable error state, zero bad tasks/dispatch",
+    "unrelated completed task byte-identical, legal prepared task recovered waiting, history/read/create APIs remain available",
+    "quarantined exact start retry returns409; current draft shows diagnosis without phantom task link",
+    "second actual lifespan never rematerializes quarantined rows; errors unchanged",
+    "SQLite operational failure propagates, never misclassified or quarantined",
+    "quarantine SQL failure aborts startup and rolls back error+state atomically; lock released and later recovery succeeds",
+    "parsing boundary handles malformed BLOB encoding and decoder TypeError only; system OSError propagates"
+  ],
+  "count": 7,
+  "network_attempts": [],
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "errors": [
+    {
+      "launch_id": "34fa459ecbeb468588f206690a24acf9",
+      "code": "missing_immutable_version",
+      "recorded_at": "2026-11-21T19:22:38.580924+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 1
+    },
+    {
+      "launch_id": "bbd552de3fe748e296a64546c16191bd",
+      "code": "invalid_launch_json",
+      "recorded_at": "2026-11-21T19:22:38.584425+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 2
+    },
+    {
+      "launch_id": "3e06f3c987cb428eb51c9ec03d922af3",
+      "code": "invalid_launch_schema",
+      "recorded_at": "2026-11-21T19:22:38.587424+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 3
+    },
+    {
+      "launch_id": "63d7132889284f778207fbea7060e5a8",
+      "code": "immutable_snapshot_mismatch",
+      "recorded_at": "2026-11-21T19:22:38.591426+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 4
+    },
+    {
+      "launch_id": "48d1f7479eab473b82ba214bde0c3a34",
+      "code": "fixed_task_id_collision",
+      "recorded_at": "2026-11-21T19:22:38.595925+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 5
+    },
+    {
+      "launch_id": null,
+      "code": "invalid_launch_id",
+      "recorded_at": "2026-11-21T19:22:38.600927+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 6
+    },
+    {
+      "launch_id": "a0040a5f83a64cf68273da7d60341751",
+      "code": "invalid_launch_json",
+      "recorded_at": "2026-11-21T19:22:38.605429+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 7
+    },
+    {
+      "launch_id": "fdbee0144bcc440eb45106d38bb36a47",
+      "code": "invalid_immutable_json",
+      "recorded_at": "2026-11-21T19:22:38.610425+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 8
+    },
+    {
+      "launch_id": "6fb401d3cb084d45afe433a31bdc32bb",
+      "code": "missing_immutable_version",
+      "recorded_at": "2026-11-21T19:22:38.820925+00:00",
+      "state": "quarantined",
+      "outbox_rowid": 10
+    }
+  ],
+  "arxiv_fix_commit": "d6c8f16",
+  "arxiv_report": "reports/coding-023.html",
+  "arxiv_contract_groups": 7,
+  "backend_regressions": 22,
+  "related_regressions": 28,
+  "original_ui_groups": 7,
+  "history_ui_checks": 8,
+  "renderer_checks": 12,
+  "snapshot": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
+      "ui_build_hash": "083408504477f7c60507508f09a91d7749d4d168517c478369f1a76b0b1ab60a",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "task_id": "93a08fdf112e4586aa9756dfe0303a8a",
+    "view_url": "http://127.0.0.1:8765/?task_id=93a08fdf112e4586aa9756dfe0303a8a",
+    "status": "partial",
+    "calls_reserved": 0,
+    "global_cache_matches_package": true,
+    "cached_stdio_tools": [
+      "create_research",
+      "get_research",
+      "get_results",
+      "cancel_research",
+      "revise_research",
+      "resume_research",
+      "list_research",
+      "export_results",
+      "get_source_status",
+      "create_clarification_draft",
+      "get_clarification_draft",
+      "update_clarification_draft",
+      "start_confirmed_research"
+    ],
+    "host_dynamic_discovery": "not asserted",
+    "disk_matches_running_build": true,
+    "css_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+    "recovery_diagnostics": {
+      "errors": [],
+      "limit": 100,
+      "note": "Quarantined launch records retained unchanged for manual review; never automatically dispatched or replayed."
+    },
+    "root052_original_task": {
+      "task_id": "98787b1caafb4e559c33b5241dc2d0a0",
+      "status": "partial",
+      "calls_reserved": 0,
+      "source_runs": [
+        {
+          "platform": "arxiv",
+          "status": "failed",
+          "result_count": 0,
+          "error": "Provide up to 12 concise arXiv query terms in source_queries.arxiv."
+        }
+      ]
+    },
+    "served_assets_match": true
+  },
+  "scope": "Quarantine structurally corrupt prepared outbox records during startup, preserve bytes and errors, keep unrelated requests accessible; no automatic repair or dispatch",
+  "limits": [
+    "Prepared-record corruption only, not general database recovery. SQLite operational/integrity/system errors still abort startup.",
+    "Quarantined records require explicit manual review; no automatic requeue, retry, deletion or invented task.",
+    "BLOB invalid UTF-8 and invalid JSON/type are classified only at json.loads boundary.",
+    "Existing root052 task remains partial with zero calls; no retroactive rewriting.",
+    "No X integration or compact/expanded UI redesign; both deferred.",
+    "Independent testing and root acceptance pending."
+  ],
+  "source_hashes": {
+    "research_service/__init__.py": {
+      "worktree_sha256": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+      "git_index_sha256": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    "research_service/app.py": {
+      "worktree_sha256": "c490dd896f3ef6f3ee8e22e5c20d755cb3518e918f1839f820b60ad4c10f45f2",
+      "git_index_sha256": "d073d1f148cf824fe1491059c3e2f25923e54ce254a19c2fd442a4cb4171fcdf"
+    },
+    "research_service/arxiv.py": {
+      "worktree_sha256": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "git_index_sha256": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415"
+    },
+    "research_service/assessment.py": {
+      "worktree_sha256": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "git_index_sha256": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0"
+    },
+    "research_service/bilibili.py": {
+      "worktree_sha256": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "git_index_sha256": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820"
+    },
+    "research_service/bilibili_raw.py": {
+      "worktree_sha256": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "git_index_sha256": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+    },
+    "research_service/clarification.py": {
+      "worktree_sha256": "17bfe610a0b7d417976d2b01439244cde5e32b3deabfd2895f94db1cdf9d90d6",
+      "git_index_sha256": "3f0b83952ed5c4fbe870831ac887f815ed13672522e055b1d2f8d1fa1665fdb9"
+    },
+    "research_service/deep.py": {
+      "worktree_sha256": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "git_index_sha256": "3877466e6f6019e4ec30c7f808ff6895cc48328effff1707342da9d9969dece0"
+    },
+    "research_service/detailed.py": {
+      "worktree_sha256": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "git_index_sha256": "be535fc2e784da20c0b0d25219ae717b15a4d8a29e11d3cd8077af0bb42516ed"
+    },
+    "research_service/domains.py": {
+      "worktree_sha256": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "git_index_sha256": "e90d705f27479821d0bc2274ae9d171e7726390299760a91348b0891832ab25a"
+    },
+    "research_service/evidence.py": {
+      "worktree_sha256": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+      "git_index_sha256": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e"
+    },
+    "research_service/gptr.py": {
+      "worktree_sha256": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "git_index_sha256": "0a44bab91c6a31cc74130f995da38700ae98015efaecd8671348929149743c41"
+    },
+    "research_service/gptr_worker.py": {
+      "worktree_sha256": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "git_index_sha256": "9b248f63a2df95647953d13f411ccfd1714b1d7e1a203bc102dfc10cf6ed8cec"
+    },
+    "research_service/launcher.py": {
+      "worktree_sha256": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c",
+      "git_index_sha256": "b639e5e85de673e8a67b693caa449a737ac73bbf711b001c9a50e0e5f4645c2c"
+    },
+    "research_service/local.py": {
+      "worktree_sha256": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "git_index_sha256": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf"
+    },
+    "research_service/mcp_server.py": {
+      "worktree_sha256": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+      "git_index_sha256": "99788829b6dc80a46e53fa53876cdec819afb3b69e65663fe891da3275aec275"
+    },
+    "research_service/models.py": {
+      "worktree_sha256": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+      "git_index_sha256": "dbc5d42752cc910eea9525b0cf06f7aaa1cb8144ceba135053a8d6bcc9a9d022"
+    },
+    "research_service/ownership.py": {
+      "worktree_sha256": "6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec",
+      "git_index_sha256": "91bf9134a4afc9c5baad9f6dbcd8a5b04aa272fe1c921aa97b15cbbc5ccaf38f"
+    },
+    "research_service/patents.py": {
+      "worktree_sha256": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "git_index_sha256": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af"
+    },
+    "research_service/service.py": {
+      "worktree_sha256": "bb109c0bf2d756f7dc1703e8ef04bc3bf51a39935524569e3e3400c6e8005110",
+      "git_index_sha256": "45209893ae060377bc3df3ab2865a23b6419f76cd5823099ab82a09dc1a943bf"
+    },
+    "research_service/source_associations.py": {
+      "worktree_sha256": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "git_index_sha256": "e83e83b9183a6d851fe72d0d9d56f584f326f97425f48b7f1dc3e1ee46cacefc"
+    },
+    "research_service/source_selection.py": {
+      "worktree_sha256": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "git_index_sha256": "bee0283aa2aec7ae63a6015839e58a914dbcab39ff1c1e07ed4b36886e37b3a6"
+    },
+    "research_service/storage.py": {
+      "worktree_sha256": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303",
+      "git_index_sha256": "9d22cd557075cd0aee0af2ad97698ecb591a264fe8dd05cc0648eb52055f5d7f"
+    },
+    "research_service/tavily.py": {
+      "worktree_sha256": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "git_index_sha256": "8c21df45efbb1114e3893481d4ba6a538e91e22ce4269d666b0f3cc04d35d5c7"
+    },
+    "research_service/web.py": {
+      "worktree_sha256": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "git_index_sha256": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463"
+    },
+    "research_service/x.py": {
+      "worktree_sha256": "1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493",
+      "git_index_sha256": "1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493"
+    },
+    "research_service/youtube.py": {
+      "worktree_sha256": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "git_index_sha256": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0"
+    },
+    "research_service/static/research.js": {
+      "worktree_sha256": "083408504477f7c60507508f09a91d7749d4d168517c478369f1a76b0b1ab60a",
+      "git_index_sha256": "1e41f109fb10949dd648547b0205c5980797a0086573adf07c4a70d13754eab3"
+    },
+    "research_service/static/research.css": {
+      "worktree_sha256": "bf19255a76fe2ff74026d2969ccc0998b0eb077cb49212a93e3f467e8f25e1f4",
+      "git_index_sha256": "1f9af993ebeba318170607dd6311814755ceb0fd1a8bdffb34a31ead080aa802"
+    }
+  }
+}

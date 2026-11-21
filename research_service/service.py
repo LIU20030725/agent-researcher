@@ -4,6 +4,8 @@ import sqlite3
 import json
 import os
 import uuid
+import hashlib
+from pydantic import ValidationError
 from .bilibili import Bilibili, SourceError
 from .bilibili_raw import BilibiliRaw
 from .models import Revision
@@ -20,8 +22,16 @@ from .local import LocalFiles
 from .web import Web, PublicNetworkBackend, validate_url
 from .tavily import Tavily
 from .source_selection import exclusion_record, filter_payload
-from .clarification import ClarificationStore, Conflict, _id, execution_validation
+from .clarification import ClarificationStore, Conflict, _id, execution_validation, InvalidLaunchRecord, InvalidDraft, PreparedLaunch, _json
 from .domains import matches_domains
+
+
+def _launch_json(encoded, code):
+    """Only malformed per-record JSON/encoding/type is quarantinable here."""
+    try:
+        return json.loads(encoded)
+    except (json.JSONDecodeError, UnicodeDecodeError, TypeError):
+        raise InvalidLaunchRecord(code) from None
 
 
 class ResearchService:
@@ -52,8 +62,13 @@ class ResearchService:
             draft['blockers'] = list(dict.fromkeys(draft['blockers'] + [e['code'] for e in draft['execution_validation']['errors']]))
         if draft.get('launch_id'):
             with self.store.lock:
-                row = self.store.db.execute('SELECT data FROM clarification_outbox WHERE id=?',(draft['launch_id'],)).fetchone()
-                if row: draft['task_id'] = json.loads(row[0])['task_id']
+                row = self.store.db.execute('SELECT state,data FROM clarification_outbox WHERE id=?',(draft['launch_id'],)).fetchone()
+                if row:
+                    draft['launch_state'] = row[0]
+                    if row[0] == 'materialized': draft['task_id'] = json.loads(row[1])['task_id']
+                    if row[0] == 'quarantined':
+                        error = self.store.db.execute('SELECT code FROM clarification_launch_errors WHERE id=?',(draft['launch_id'],)).fetchone()
+                        draft['launch_error'] = error[0] if error else 'quarantined_unknown'
         changes = []
         if draft['version'] > 1:
             previous = self.clarifications.read(draft_id, draft['version'] - 1)
@@ -66,22 +81,37 @@ class ResearchService:
 
     def materialize_launch(self, launch_id):
         """Fixed task insertion + outbox ack in one transaction, no enqueue here."""
-        _id(launch_id)
+        try: _id(launch_id)
+        except InvalidDraft: raise InvalidLaunchRecord('invalid_launch_id') from None
         with self.store.lock:
             db = self.store.db
             db.execute('BEGIN IMMEDIATE')
             try:
                 row = db.execute('SELECT state,data FROM clarification_outbox WHERE id=?', (launch_id,)).fetchone()
                 if not row: raise KeyError(launch_id)
-                state, encoded = row; launch = json.loads(encoded)
+                state, encoded = row
+                if state == 'quarantined': raise Conflict('Launch quarantined; manual review required; no dispatch')
+                try: launch = PreparedLaunch.model_validate(_launch_json(encoded, 'invalid_launch_json')).model_dump()
+                except ValidationError: raise InvalidLaunchRecord('invalid_launch_schema') from None
+                if launch['launch_id'] != launch_id: raise InvalidLaunchRecord('launch_id_mismatch')
                 existing = db.execute('SELECT data FROM tasks WHERE id=?', (launch['task_id'],)).fetchone()
                 if state == 'materialized':
                     if not existing: raise Conflict('Materialized outbox has no task; manual review required')
                     task = json.loads(existing[0])
                     if task.get('clarification', {}).get('launch_id') != launch_id: raise Conflict('Launch/task identity mismatch')
                 elif state == 'prepared':
-                    if existing: raise Conflict('Fixed task ID already exists; refusing overwrite')
-                    card = self.clarifications.read(launch['draft_id'], launch['draft_version'])
+                    if existing: raise InvalidLaunchRecord('fixed_task_id_collision')
+                    snapshot = db.execute('SELECT data FROM clarification_versions WHERE id=? AND version=?',(launch['draft_id'],launch['draft_version'])).fetchone()
+                    if not snapshot: raise InvalidLaunchRecord('missing_immutable_version')
+                    card = _launch_json(snapshot[0], 'invalid_immutable_json')
+                    try:
+                        material = {k:card[k] for k in ('raw_request','origin','brief','conditions','questions','assumptions')}
+                        valid = (card['draft_id'] == launch['draft_id'] and card['version'] == launch['draft_version']
+                            and card['brief_hash'] == launch['brief_hash'] and card['brief'] == launch['brief']
+                            and card['status'] == 'ready' and not card['blockers'] and bool(card['brief']['sources'])
+                            and hashlib.sha256(_json(material).encode()).hexdigest() == launch['brief_hash'])
+                    except (KeyError, TypeError): raise InvalidLaunchRecord('invalid_immutable_schema') from None
+                    if not valid: raise InvalidLaunchRecord('immutable_snapshot_mismatch')
                     task = self.store.new_task(launch['brief'], launch['task_id'])
                     task.update(request_origin='clarification', _storage_version=1,
                         clarification=dict(launch_id=launch_id, draft_id=launch['draft_id'], draft_version=launch['draft_version'],
@@ -143,10 +173,12 @@ class ResearchService:
         Never schedule during recovery: commit/claim/enqueue crashes retain one ID.
         """
         while True:
-            pending = self.clarifications.pending_launches()
+            pending = self.clarifications.pending_launch_ids()
             if not pending: return
-            for launch in pending:
-                self.materialize_launch(launch['launch_id'])
+            for launch_id in pending:
+                try: self.materialize_launch(launch_id)
+                except InvalidLaunchRecord as exc:
+                    self.clarifications.quarantine_launch(launch_id, exc.code)
 
     async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
