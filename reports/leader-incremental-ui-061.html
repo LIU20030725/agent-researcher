@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>061 追加链接原版 UI 验证</title><style>body{max-width:1050px;margin:40px auto;font:17px/1.7 system-ui;background:#111827;color:#e5e7eb}a{color:#67e8f9}img{max-width:100%}</style>
+<h1>追加链接待处理状态与历史只读展示</h1><p>固定 60b96c1；实际上游静态 UI，临时独立任务库。重放 root056 保存的公开 README，再实际调用修订服务追加一个中文 README 链接，本轮追加预算为 0。未重新采集或调用模型，未部署主服务。</p>
+<p>服务检查 6 项通过：调用计数不变、旧报告原文不变、旧文档不变、新 URL pending、当前 V2、保留 V1。页面展开后显示新链接 pending、已尝试 0 次；选择历史 V1 后显示历史只读，并禁用创建等写操作。历史页面仍诚实显示原快照未记录的预算计数。</p>
+<img src="leader-incremental-ui-061.jpg" alt="原版界面显示追加链接 pending、已尝试0次及旧报告">
+<p><a href="leader-incremental-ui-061.json">任务与服务记录</a> · <a href="leader-incremental-ui-061-ax.txt">当前版界面文本</a> · <a href="leader-incremental-ui-061-history-ax.txt">历史只读界面文本</a></p>
+<h2>发现的问题与范围</h2><p>P3 文案：追加 URL 保留报告时页面显示“仅补评估保留历史报告原文”，误用 assessment-only 语境。已交编码修正为适合实际操作的说明。pending 尚为英文状态，可读性可进一步优化。</p>
+<p>独立 testing060 发现另一个 P2：旧成功 text_excerpt 网页被当作未确认而重复读取。本次界面样本为 page_text，不覆盖该问题，不能据此关闭整个增量 URL 缺陷。主服务重启、真实新增 URL 读取、MCP/UI 提交链路和研究质量亦不在本次通过范围。</p>
+<p>临时查看器只使用隔离任务库并自动结束。最终服务退出及外连守卫记录以 JSON 为准；服务守卫不等于浏览器全网拦截证明。</p></html>
