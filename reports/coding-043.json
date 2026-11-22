@@ -1,6 +1,6 @@
 {
   "batch": "043",
-  "status": "1219b93 production build passed; restart blocked by automatic approval; source frozen",
+  "status": "Archive state filter repaired; typecheck and 4 pure-function groups passed; new build pending",
   "changes": [
     "真实产品首页、设置、归档、任务、澄清、证据、无障碍标签中文化",
     "只映射显示标签，不改协议枚举、用户内容或来源内容",
@@ -39,7 +39,7 @@
       },
       {
         "scope": "archive filter",
-        "result": "归档过滤仍按旧报告类型常量生成，而真实行 type 是任务状态；因此真实归档类型筛选通常不出现。列表、检索不受此静态差异影响，但不能宣称完整类型筛选验收。保持冻结，本轮只记录。"
+        "result": "已修复，见 archive_fix；浏览器交互仍待可执行授权路径。"
       },
       {
         "scope": "unknown future protocol labels",
@@ -47,5 +47,12 @@
       }
     ],
     "limits": "静态扫描与纯逻辑检查不能替代键盘、窄屏、下载或真实中文交互验收。未读取主库，未调用模型或来源。"
+  },
+  "archive_fix": {
+    "behavior": "真实列表按原始任务状态生成去重选项并显示中文标签；缺失状态为未知。关键词与状态共同筛选；原状态消失后回到全部。mock 仍按报告类型筛选。",
+    "stats": "没有添加或推断字数、来源数、报告类型统计",
+    "checks": "npm run typecheck --prefix frontend exit0; node scripts/check_next_archive.cjs 4 groups passed",
+    "build": "本次源码改变后尚未重建；1219b93 构建通过仅属于上一冻结",
+    "runtime": "未启动服务或浏览器；原审批拒绝保持，不重试"
   }
 }

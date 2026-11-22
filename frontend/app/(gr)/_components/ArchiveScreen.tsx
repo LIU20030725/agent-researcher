@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import {archiveFilters,visibleArchiveRows} from '@/lib/research/archive';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { deleteReport, reportsStore, type ReportRow } from '@/lib/research/reports';
 import { FaviconStack } from './Favicon';
@@ -8,14 +9,13 @@ import { useLinks, useMock } from './mode';
 import { Arrow, Eye } from './ui';
 import { useReports } from './useReports';
 
-const TYPES = ["摘要", "详细报告", "深入研究", "多智能体"];
 const UNDO_MS = 6000;
 
 export default function ArchiveScreen() {
   const mock = useMock();
   const links = useLinks();
   const { rows: all, status } = useReports();
-  const [filter, setFilter] = useState("全部");
+  const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [hidden, setHidden] = useState<string[]>([]);
   const [deleted, setDeleted] = useState<ReportRow>();
@@ -23,7 +23,8 @@ export default function ArchiveScreen() {
   const pendingDelete = useRef<string>();
 
   const rows = useMemo(() => all.filter((r) => !hidden.includes(r.id)), [all, hidden]);
-  const filters = ["全部", ...TYPES.filter((t) => rows.some((r) => r.type === t))];
+  const filters = archiveFilters(rows,mock);
+  const effectiveFilter=filters.some(f=>f.value===filter)?filter:'all';
 
   /** The delete only reaches the backend once the undo window has passed. */
   const commit = useCallback(
@@ -58,9 +59,9 @@ export default function ArchiveScreen() {
 
   const term = search.trim().toLowerCase();
   const months = useMemo(() => {
-    const shown = rows.filter((r) => (filter === "全部" || r.type === filter) && (!term || `${r.title} ${r.question}`.toLowerCase().includes(term)));
+    const shown = visibleArchiveRows(rows,effectiveFilter,term,mock);
     return shown.reduce<Record<string, ReportRow[]>>((acc, r) => ({ ...acc, [r.month]: [...(acc[r.month] ?? []), r] }), {});
-  }, [rows, filter, term]);
+  }, [rows, effectiveFilter, term, mock]);
 
   const totalWords = rows.reduce((sum, r) => sum + r.words, 0);
   const totalSources = rows.reduce((sum, r) => sum + r.sources, 0);
@@ -107,11 +108,11 @@ export default function ArchiveScreen() {
           </label>
         </div>
 
-        {filters.length > 2 && (
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="报告类型">
+        {filters.length > 1 && (
+          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label={mock?"报告类型":"任务状态"}>
             {filters.map((f) => (
-              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className="gr-btn-line">
-                {f}
+              <button key={f.value} type="button" aria-pressed={effectiveFilter === f.value} onClick={() => setFilter(f.value)} className="gr-btn-line">
+                {f.label}
               </button>
             ))}
           </div>
@@ -146,12 +147,12 @@ export default function ArchiveScreen() {
         ) : (
           Object.keys(months).length === 0 && (
           <p className="mt-12 border-t border-ink pt-6 text-[15px] text-ink-2">
-            {term ? `没有匹配“${search.trim()}”的研究记录。` : "暂无此类研究记录。"}{' '}
+            {term ? `没有匹配“${search.trim()}”的研究记录。` : mock?"暂无此类研究记录。":"暂无此状态的研究记录。"}{' '}
             <button
               type="button"
               onClick={() => {
                 setSearch('');
-                setFilter("全部");
+                setFilter('all');
               }}
               className="font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric"
             >

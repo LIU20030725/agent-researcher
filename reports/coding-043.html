@@ -48,4 +48,10 @@
     ],
     &quot;limits&quot;: &quot;静态扫描与纯逻辑检查不能替代键盘、窄屏、下载或真实中文交互验收。未读取主库，未调用模型或来源。&quot;
   }
+}</pre><h2>归档筛选修复（新冻结待构建）</h2><pre>{
+  &quot;behavior&quot;: &quot;真实列表按原始任务状态生成去重选项并显示中文标签；缺失状态为未知。关键词与状态共同筛选；原状态消失后回到全部。mock 仍按报告类型筛选。&quot;,
+  &quot;stats&quot;: &quot;没有添加或推断字数、来源数、报告类型统计&quot;,
+  &quot;checks&quot;: &quot;npm run typecheck --prefix frontend exit0; node scripts/check_next_archive.cjs 4 groups passed&quot;,
+  &quot;build&quot;: &quot;本次源码改变后尚未重建；1219b93 构建通过仅属于上一冻结&quot;,
+  &quot;runtime&quot;: &quot;未启动服务或浏览器；原审批拒绝保持，不重试&quot;
 }</pre></html>

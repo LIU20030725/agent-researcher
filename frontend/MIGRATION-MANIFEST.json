@@ -10,7 +10,7 @@
     },
     {
       "path": "app/(gr)/_components/ArchiveScreen.tsx",
-      "sha256": "956eced3429946e7164ac7a88135831b8204bc47ab99cb846e52b29daa629b44",
+      "sha256": "cfb9ffe2484068f717af4a727d3ba1e71ba7b4126ee1313359c43c7939cc48be",
       "upstream_sha256": "3361ce2916d2da9c3d7bd6062f3a21d097efff2d145821acec19e4d67303302c",
       "change": "adapted"
     },
@@ -334,7 +334,7 @@
     },
     {
       "path": "lib/research/reports.ts",
-      "sha256": "e0fc2df2f42eecaca08654ec250b5a17349dbdf496b37f51a6d4aaca033a625b",
+      "sha256": "1a00aa7cceb3655d08519dce90529ed5a45df9aafdf576b1a520f6e66bc02c05",
       "upstream_sha256": "e1d1f0abb77de29fe13a022b891449659d4bcd4114d62de4d5a8390376350fda",
       "change": "adapted"
     },
@@ -743,6 +743,12 @@
     {
       "path": "lib/research/presentation.ts",
       "sha256": "72dc40f6ac2dd9e6f6bd63ccfb98fdc0cc08976e4906f438589f81004028921c",
+      "upstream_sha256": null,
+      "change": "added"
+    },
+    {
+      "path": "lib/research/archive.ts",
+      "sha256": "11c0c18fd13e95e8d7b8452062a9898091380fab8c4894d41896cfc3fe485226",
       "upstream_sha256": null,
       "change": "added"
     }

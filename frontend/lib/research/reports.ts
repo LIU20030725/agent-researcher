@@ -15,6 +15,7 @@ export interface StoredChatMessage {
 
 /** A report in the backend's store (`/api/reports`). `orderedData` holds the raw `/ws` events of the run. */
 export interface StoredReport {
+  status?: string;
   id: string;
   question: string;
   answer: string;
@@ -25,6 +26,7 @@ export interface StoredReport {
 }
 
 export interface ReportRow {
+  status?: string;
   id: string;
   title: string;
   question: string;
@@ -67,6 +69,7 @@ export function summarize(report: StoredReport): ReportRow {
   const when = new Date(report.timestamp || 0);
   return {
     id: report.id,
+    status: report.status,
     title: reportTitle(run),
     question: report.question ?? '',
     type: (report as any).status ? uiLabel((report as any).status) : reportLabel(report.brief?.report_type),
@@ -85,7 +88,7 @@ const json = async <T>(res: Response): Promise<T> => {
   return (await res.json()) as T;
 };
 
-export const listReports=async():Promise<StoredReport[]>=>{const value=await json<any>(await fetch('/api/local/api/research',{cache:'no-store'}));return (Array.isArray(value)?value:value.tasks||[]).map((t:any)=>({id:t.task_id,question:t.query,answer:'',timestamp:Date.parse(t.updated_at||t.created_at)||0,brief:{},status:t.status}));};
+export const listReports=async():Promise<StoredReport[]>=>{const value=await json<any>(await fetch('/api/local/api/research',{cache:'no-store'}));return (Array.isArray(value)?value:value.tasks||[]).map((t:any)=>({id:t.task_id,question:t.query,answer:'',timestamp:Date.parse(t.updated_at||t.created_at)||0,brief:{},status:typeof t.status==='string'?t.status:'unknown'}));};
 export async function getReport(id:string):Promise<StoredReport|null>{const r=await fetch('/api/local/api/research/'+encodeURIComponent(id),{cache:'no-store'});if(r.status===404)return null;const t=await json<any>(r);return {id:t.task_id,question:t.brief.query,answer:t.report,timestamp:Date.parse(t.created_at)||0};}
 export const saveReport=async(_r:StoredReport)=>{throw new Error('Reports are owned by the local task store.');};
 export const updateReport=async(_id:string,_p:Partial<StoredReport>)=>{throw new Error('Use explicit revision actions.');};
