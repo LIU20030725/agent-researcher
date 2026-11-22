@@ -21,11 +21,13 @@ p = argparse.ArgumentParser()
 p.add_argument('--source', choices=['youtube', 'patents'], required=True)
 p.add_argument('--live', action='store_true')
 p.add_argument('--proxy', default=None)
+p.add_argument('--attempt', choices=['1', '2'], default='1')
 args = p.parse_args()
 if args.live and args.proxy != 'http://127.0.0.1:4780':
     p.error('Live probe uses only the existing explicitly selected local proxy.')
 mode = 'live' if args.live else 'preflight'
-out = ROOT / 'reports' / f'leader-free-source-058-{args.source}-{mode}.json'
+suffix = '' if args.attempt == '1' else '-attempt2'
+out = ROOT / 'reports' / f'leader-free-source-058-{args.source}-{mode}{suffix}.json'
 record = dict(commit=COMMIT, source=args.source, mode=mode,
               model_enabled=False, max_source_calls=2 if args.live else 0,
               scope='isolated full service worker; no model report or quality claim',
@@ -62,9 +64,10 @@ def restricted_connect(sock, address):
             attempts.append('blocked unexpected connection')
             raise RuntimeError('Unexpected network destination')
     return original_connect(sock, address)
-socket.socket.connect = restricted_connect
 
 async def main():
+    # Install after Windows creates its asyncio loopback socketpair.
+    socket.socket.connect = restricted_connect
     db = work / 'isolated.sqlite3'
     store = Store(str(db))
     service = ResearchService(store)
@@ -99,4 +102,7 @@ async def main():
         record['network_guard_attempts'] = attempts
         out.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({k: record.get(k) for k in ('source', 'mode', 'task_id', 'checks', 'finished')}))
-asyncio.run(main())
+try:
+    asyncio.run(main())
+finally:
+    socket.socket.connect = original_connect

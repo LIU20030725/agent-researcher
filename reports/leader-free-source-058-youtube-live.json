@@ -1,0 +1,14 @@
+{
+  "commit": "bac462006c067d647c85884cbe259733e71e4932",
+  "source": "youtube",
+  "mode": "live",
+  "model_enabled": false,
+  "max_source_calls": 2,
+  "scope": "isolated full service worker; no model report or quality claim",
+  "started": true,
+  "finished": false,
+  "outcome": "harness_failed_before_asyncio_main",
+  "failure": "Windows asyncio socketpair loopback blocked by pre-loop guard; no service/task/source invocation",
+  "source_calls": 0,
+  "model_calls": 0
+}

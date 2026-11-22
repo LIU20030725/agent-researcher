@@ -1,0 +1,251 @@
+{
+  "commit": "bac462006c067d647c85884cbe259733e71e4932",
+  "source": "youtube",
+  "mode": "live",
+  "model_enabled": false,
+  "max_source_calls": 2,
+  "scope": "isolated full service worker; no model report or quality claim",
+  "started": true,
+  "finished": true,
+  "task_id": "483119c45a484efda1726cd47a67c8d6",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-source-058-6e2fae90a7\\isolated.sqlite3",
+  "brief": {
+    "query": "GPT Researcher",
+    "purpose": "",
+    "preferences": [],
+    "region": "",
+    "language": "",
+    "date_from": null,
+    "date_to": null,
+    "hard_conditions": [],
+    "exclusions": [],
+    "outline": [],
+    "source_queries": {},
+    "generate_report": false,
+    "report_type": "research_report",
+    "detailed_max_subtopics": 1,
+    "deep_depth": 2,
+    "deep_breadth": 1,
+    "deep_concurrency": 1,
+    "tone": "Objective",
+    "query_domains": [],
+    "bilibili_backend": "raw",
+    "web_backend": "public",
+    "youtube_backend": "public",
+    "patents_backend": "serpapi",
+    "local_files": [],
+    "source_urls": [],
+    "sources": [
+      "youtube"
+    ],
+    "max_source_calls": 2,
+    "max_results": 1
+  },
+  "final": {
+    "task_id": "483119c45a484efda1726cd47a67c8d6",
+    "revision_id": 1,
+    "status": "completed",
+    "created_at": "2026-11-22T07:50:05.828221+00:00",
+    "updated_at": "2026-11-22T07:50:09.404722+00:00",
+    "brief": {
+      "query": "GPT Researcher",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "public",
+      "patents_backend": "serpapi",
+      "local_files": [],
+      "source_urls": [],
+      "sources": [
+        "youtube"
+      ],
+      "max_source_calls": 2,
+      "max_results": 1
+    },
+    "source_runs": [
+      {
+        "platform": "youtube",
+        "operation": "search",
+        "query": "GPT Researcher",
+        "status": "success",
+        "started_at": "2026-11-22T07:50:05.836720+00:00",
+        "backend_version": "youtube-public-html-oembed-v1",
+        "result_count": 1,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+        "finished_at": "2026-11-22T07:50:07.952223+00:00"
+      },
+      {
+        "platform": "youtube",
+        "operation": "fetch",
+        "query": "GPT Researcher",
+        "status": "success",
+        "started_at": "2026-11-22T07:50:07.965720+00:00",
+        "backend_version": "youtube-public-html-oembed-v1",
+        "result_count": 1,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+        "finished_at": "2026-11-22T07:50:09.386723+00:00"
+      }
+    ],
+    "documents": [
+      {
+        "document_id": "youtube:q4YF-txbo-I",
+        "platform": "youtube",
+        "original_id": "q4YF-txbo-I",
+        "url": "https://www.youtube.com/watch?v=q4YF-txbo-I",
+        "title": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic",
+        "description": "",
+        "author": "Josh Pocock",
+        "published_at": null,
+        "duration_seconds": null,
+        "thumbnail_url": "https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg",
+        "query": "GPT Researcher",
+        "fetched_at": "2026-11-22T07:50:09.386723+00:00",
+        "read_depth": "metadata",
+        "subtitle_status": "not_requested",
+        "media_status": "not_read",
+        "backend_version": "youtube-public-html-oembed-v1",
+        "raw": {
+          "search": {
+            "videoId": "q4YF-txbo-I",
+            "title": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic",
+            "author": "Josh Pocock",
+            "lengthText": "12:12",
+            "publishedTimeText": "2y ago",
+            "thumbnail_url": "https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg?sqp=-oaymwEjCOADEI4CSFryq4qpAxUIARUAAAAAGAElAADIQj0AgKJDeAE=&rs=AOn4CLArVTz4U4nCuANsTUPuwE9Rtw69JA"
+          },
+          "oembed": {
+            "title": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic",
+            "author_name": "Josh Pocock",
+            "author_url": "https://www.youtube.com/@joshfpocock",
+            "thumbnail_url": "https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg",
+            "type": "video",
+            "provider_name": "YouTube"
+          }
+        },
+        "field_sha256": "155351e3062995ebffd71311a4a05acaa75d51952e38e6c452f2e6c2b33f3f42",
+        "content_hash": "227baba58336636f272b6f4d40daeceae74e06ee45e7ed6b7c0ead66a02bf839",
+        "evidence_ids": [
+          "8f9896128793626a0ea7bd8d"
+        ],
+        "evidence_coverage": {
+          "schema_version": 2,
+          "fields": [
+            {
+              "field": "title",
+              "read_chars": 95,
+              "covered_chars": 95,
+              "covered_ranges": [
+                [
+                  0,
+                  95
+                ]
+              ],
+              "omitted_ranges": []
+            }
+          ],
+          "read_chars": 95,
+          "covered_chars": 95,
+          "complete": true,
+          "stored_windows": 1,
+          "per_document_limit": 32,
+          "task_limit": 240,
+          "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+        },
+        "source_group_ids": [],
+        "source_independence": "unverified"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "8f9896128793626a0ea7bd8d",
+        "document_id": "youtube:q4YF-txbo-I",
+        "quote": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic",
+        "locator": {
+          "field": "title",
+          "start": 0,
+          "end": 95,
+          "line_start": 1,
+          "line_end": 1
+        },
+        "read_depth": "metadata",
+        "evidence_schema_version": 2,
+        "source_field_hash": "db7a79bf06e18230f08a4d8ebe20a78ad7d0094f35d419cb37c3c18b11b5245e",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      }
+    ],
+    "report": "# GPT Researcher\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic — https://www.youtube.com/watch?v=q4YF-txbo-I (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+    "gaps": [],
+    "revisions": [],
+    "calls_reserved": 2,
+    "_storage_version": 8,
+    "request_origin": "direct_request",
+    "evidence_schema_version": 2,
+    "evidence_coverage": {
+      "schema_version": 2,
+      "stored_windows": 1,
+      "task_limit": 240,
+      "complete": true,
+      "fact_verified": false
+    },
+    "assessments": [
+      {
+        "document_id": "youtube:q4YF-txbo-I",
+        "disposition": "unassessed",
+        "date_status": "not_requested",
+        "literal_exclusions": [],
+        "revision_id": 1,
+        "conditions": []
+      }
+    ],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [
+        "youtube:q4YF-txbo-I"
+      ],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    }
+  },
+  "checks": {
+    "public_backend_retained": true,
+    "within_two_call_ceiling": true,
+    "no_model_run": true,
+    "terminal": true,
+    "network_guard_clean": true,
+    "reopened_task_equal": true
+  },
+  "network_guard_attempts": []
+}
