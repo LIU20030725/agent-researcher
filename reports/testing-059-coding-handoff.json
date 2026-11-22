@@ -21,7 +21,25 @@
     "URL/domain rejection before dispatch",
     "legacy signed draft hash preserved",
     "assessment-only plus new URLs rejected before dispatch",
-    "actual API/MCP/original UI agreement"
+    "actual API/MCP/original UI agreement",
+    "Legacy brief selected A but initial zero budget/failure never read A: additional_source_urls=[A] must not silently discard A as already read; if duplicate rejected, response must point to an executable persisted pending/retry path, with explicit new budget and no automatic retry of unknown outcomes."
   ],
-  "handoff_note": "Shared workspace handoff for coding; report and reproduction are already committed. No application modifications by testing."
+  "handoff_note": "Shared workspace handoff for coding; report and reproduction are already committed. No application modifications by testing.",
+  "unread_selected_url_cases": [
+    {
+      "setup": "Old task source_urls=[A], initial max_source_calls=0; no successful document or pending queue",
+      "action": "Append A with explicit new budget",
+      "expected": "Either accept a new read or expose an actionable supported recovery path; selected URL alone is not proof of read."
+    },
+    {
+      "setup": "Old A failed or was cancelled after reservation; no successful document",
+      "action": "Append/resume A explicitly",
+      "expected": "Preserve old consumed/unknown reservation; new authorized read remains possible, no silent duplicate loss or automatic refund."
+    },
+    {
+      "setup": "A previously fetched successfully",
+      "action": "Append A again",
+      "expected": "Stable explicit duplicate handling without new request; distinguish successful read from merely selected."
+    }
+  ]
 }
