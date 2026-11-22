@@ -1,0 +1,22 @@
+{
+  "iteration": 58,
+  "freeze": "5cc203d",
+  "status": "pass",
+  "regression": "testing052 nonstring proxy AttributeError closed by independent direct constructor check",
+  "expected": "SourceError unconfigured sanitized zero HTTP",
+  "actual": {
+    "exception_type": "SourceError",
+    "status": "unconfigured",
+    "message": "Provide an explicit HTTP(S) proxy address without credentials or path."
+  },
+  "http_clients_created": 0,
+  "network_attempts": [],
+  "model_calls": 0,
+  "hashes": {
+    "research_service/__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
+    "research_service/youtube_public.py": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b",
+    "research_service/bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service/storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303"
+  },
+  "scope": "Only proxy_url=123 constructor regression; no broader rerun or live test."
+}

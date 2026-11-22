@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><h1>058 YouTube proxy类型P3定向回归通过</h1><p>复现 python tests/testing_youtube_proxy_058.py。固定5cc203d，仅直接构造proxy_url=123，期望脱敏SourceError/unconfigured且零请求；实际通过。保留052原AttributeError记录。</p><pre>{
+  &quot;iteration&quot;: 58,
+  &quot;freeze&quot;: &quot;5cc203d&quot;,
+  &quot;status&quot;: &quot;pass&quot;,
+  &quot;regression&quot;: &quot;testing052 nonstring proxy AttributeError closed by independent direct constructor check&quot;,
+  &quot;expected&quot;: &quot;SourceError unconfigured sanitized zero HTTP&quot;,
+  &quot;actual&quot;: {
+    &quot;exception_type&quot;: &quot;SourceError&quot;,
+    &quot;status&quot;: &quot;unconfigured&quot;,
+    &quot;message&quot;: &quot;Provide an explicit HTTP(S) proxy address without credentials or path.&quot;
+  },
+  &quot;http_clients_created&quot;: 0,
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;hashes&quot;: {
+    &quot;research_service/__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+    &quot;research_service/youtube_public.py&quot;: &quot;dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b&quot;,
+    &quot;research_service/bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+    &quot;research_service/storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;
+  },
+  &quot;scope&quot;: &quot;Only proxy_url=123 constructor regression; no broader rerun or live test.&quot;
+}</pre>
