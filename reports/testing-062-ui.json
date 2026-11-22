@@ -1,0 +1,69 @@
+{
+  "commit": "ca644dc",
+  "js_sha256": "c5fa531110aa075115946aea0c55d958bd63769e92002af7c8e1b4451fb2323f",
+  "checks": [
+    {
+      "name": "neutral retained report warning still discloses excluded IDs and unverified historic references",
+      "status": "pass"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/105b092abdf84ad9ba5209392fb11397"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    }
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "limits": [
+    "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model."
+  ]
+}

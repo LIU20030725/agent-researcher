@@ -1,0 +1,128 @@
+<!doctype html><meta charset="utf-8"><h1>062 定向回归：正常excerpt修复通过，异常历史仍有缺口</h1><p>固定ca644dc。复现 python tests/testing_url_dedup_062.py；node tests/testing_retained_warning_062.cjs。正常page_text/text_excerpt成功去重、未读/metadata显式读取通过；中性保留报告文案仍警示旧引用未核验并列出排除ID。</p><p>P2边界：隔离Store主动构造缺正文或response hash的历史page_text记录，仍被当作saved_successful_body_read，明确追加被忽略且无新读取。未证明正常API可产生该异常状态；不应混同已关闭的正常excerpt问题。建议成功判定有可检查正文/读取记录依据；异常项保留unknown并提供显式再读路径。</p><img style="max-width:900px" src="testing-062-warning.png"><pre>{
+  &quot;iteration&quot;: 62,
+  &quot;freeze&quot;: &quot;ca644dc&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;successful real page_text and30000char excerpt deduplicate zero new HTTP report unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;legacy unread and metadata remain explicitly readable&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;abnormal historical page_text with no body must not be classified successful&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;error&quot;: &quot;Malformed persisted no_body record suppresses explicit read as saved_successful_body_read&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\&quot;, line 41, in check\n    try:await fn();checks.append(dict(name=name,status=&#x27;pass&#x27;))\n        ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\&quot;, line 73, in malformed\n    assert len(calls)==n+1,&#x27;Malformed persisted &#x27;+kind+&#x27; record suppresses explicit read as saved_successful_body_read&#x27;\n           ^^^^^^^^^^^^^^^\nAssertionError: Malformed persisted no_body record suppresses explicit read as saved_successful_body_read\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;abnormal historical page_text missing response hash must not claim verified success&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;error&quot;: &quot;Malformed persisted no_hash record suppresses explicit read as saved_successful_body_read&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\&quot;, line 41, in check\n    try:await fn();checks.append(dict(name=name,status=&#x27;pass&#x27;))\n        ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\&quot;, line 73, in malformed\n    assert len(calls)==n+1,&#x27;Malformed persisted &#x27;+kind+&#x27; record suppresses explicit read as saved_successful_body_read&#x27;\n           ^^^^^^^^^^^^^^^\nAssertionError: Malformed persisted no_hash record suppresses explicit read as saved_successful_body_read\n&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;no_body&quot;: {
+      &quot;new_requests&quot;: 0,
+      &quot;ignored&quot;: [
+        {
+          &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+          &quot;reason&quot;: &quot;saved_successful_body_read; explicit additional operation does not reread successful pages&quot;
+        }
+      ],
+      &quot;calls_reserved&quot;: 1
+    },
+    &quot;no_hash&quot;: {
+      &quot;new_requests&quot;: 0,
+      &quot;ignored&quot;: [
+        {
+          &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+          &quot;reason&quot;: &quot;saved_successful_body_read; explicit additional operation does not reread successful pages&quot;
+        }
+      ],
+      &quot;calls_reserved&quot;: 1
+    }
+  },
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;limits&quot;: [
+    &quot;Targeted regression only. Real Web parsing for valid page_text/excerpt. Malformed history deliberately seeded in isolated Store; not asserted reachable via normal public API.&quot;,
+    &quot;No live/model/main service. UI warning separate controlled-render check.&quot;
+  ],
+  &quot;ui&quot;: {
+    &quot;commit&quot;: &quot;ca644dc&quot;,
+    &quot;js_sha256&quot;: &quot;c5fa531110aa075115946aea0c55d958bd63769e92002af7c8e1b4451fb2323f&quot;,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;neutral retained report warning still discloses excluded IDs and unverified historic references&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      }
+    ],
+    &quot;requests&quot;: [
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/styles.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/extension/research.js&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/extension/research.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/research/105b092abdf84ad9ba5209392fb11397&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/sources&quot;
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;external_blocked&quot;: [],
+    &quot;limits&quot;: [
+      &quot;Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model.&quot;
+    ]
+  },
+  &quot;status&quot;: &quot;normal excerpt regression closed; malformed-history dedup recovery boundary open&quot;,
+  &quot;initial_ui_harness&quot;: &quot;Initial check looked in controls panel instead of original output container. Initial JSON retained; corrected selector only, warning passes.&quot;,
+  &quot;finding_scope&quot;: &quot;Two failure assertions deliberately remove body or response hash from an otherwise successful isolated historical record. Product relies only on read_depth, labels saved_successful_body_read and ignores explicit new read. Not claimed reachable through normal API. Normal actual page_text and text_excerpt dedup both pass.&quot;
+}</pre>

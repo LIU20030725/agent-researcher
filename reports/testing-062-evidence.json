@@ -1,0 +1,128 @@
+{
+  "iteration": 62,
+  "freeze": "ca644dc",
+  "checks": [
+    {
+      "name": "successful real page_text and30000char excerpt deduplicate zero new HTTP report unchanged",
+      "status": "pass"
+    },
+    {
+      "name": "legacy unread and metadata remain explicitly readable",
+      "status": "pass"
+    },
+    {
+      "name": "abnormal historical page_text with no body must not be classified successful",
+      "status": "fail",
+      "severity": "P2",
+      "error": "Malformed persisted no_body record suppresses explicit read as saved_successful_body_read",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\", line 41, in check\n    try:await fn();checks.append(dict(name=name,status='pass'))\n        ^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\", line 73, in malformed\n    assert len(calls)==n+1,'Malformed persisted '+kind+' record suppresses explicit read as saved_successful_body_read'\n           ^^^^^^^^^^^^^^^\nAssertionError: Malformed persisted no_body record suppresses explicit read as saved_successful_body_read\n"
+    },
+    {
+      "name": "abnormal historical page_text missing response hash must not claim verified success",
+      "status": "fail",
+      "severity": "P2",
+      "error": "Malformed persisted no_hash record suppresses explicit read as saved_successful_body_read",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\", line 41, in check\n    try:await fn();checks.append(dict(name=name,status='pass'))\n        ^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_url_dedup_062.py\", line 73, in malformed\n    assert len(calls)==n+1,'Malformed persisted '+kind+' record suppresses explicit read as saved_successful_body_read'\n           ^^^^^^^^^^^^^^^\nAssertionError: Malformed persisted no_hash record suppresses explicit read as saved_successful_body_read\n"
+    }
+  ],
+  "observations": {
+    "no_body": {
+      "new_requests": 0,
+      "ignored": [
+        {
+          "url": "https://example.com/old-a",
+          "reason": "saved_successful_body_read; explicit additional operation does not reread successful pages"
+        }
+      ],
+      "calls_reserved": 1
+    },
+    "no_hash": {
+      "new_requests": 0,
+      "ignored": [
+        {
+          "url": "https://example.com/old-a",
+          "reason": "saved_successful_body_read; explicit additional operation does not reread successful pages"
+        }
+      ],
+      "calls_reserved": 1
+    }
+  },
+  "network_attempts": [],
+  "model_calls": 0,
+  "limits": [
+    "Targeted regression only. Real Web parsing for valid page_text/excerpt. Malformed history deliberately seeded in isolated Store; not asserted reachable via normal public API.",
+    "No live/model/main service. UI warning separate controlled-render check."
+  ],
+  "ui": {
+    "commit": "ca644dc",
+    "js_sha256": "c5fa531110aa075115946aea0c55d958bd63769e92002af7c8e1b4451fb2323f",
+    "checks": [
+      {
+        "name": "neutral retained report warning still discloses excluded IDs and unverified historic references",
+        "status": "pass"
+      }
+    ],
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/css/bootstrap.min.css"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/css/fontawesome.min.css"
+      },
+      {
+        "method": "GET",
+        "url": "/site/styles.css"
+      },
+      {
+        "method": "GET",
+        "url": "/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "url": "/extension/research.js"
+      },
+      {
+        "method": "GET",
+        "url": "/site/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+      },
+      {
+        "method": "GET",
+        "url": "/extension/research.css"
+      },
+      {
+        "method": "GET",
+        "url": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "url": "/api/research/105b092abdf84ad9ba5209392fb11397"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+      },
+      {
+        "method": "GET",
+        "url": "/api/sources"
+      }
+    ],
+    "errors": [],
+    "external_blocked": [],
+    "limits": [
+      "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model."
+    ]
+  },
+  "status": "normal excerpt regression closed; malformed-history dedup recovery boundary open",
+  "initial_ui_harness": "Initial check looked in controls panel instead of original output container. Initial JSON retained; corrected selector only, warning passes.",
+  "finding_scope": "Two failure assertions deliberately remove body or response hash from an otherwise successful isolated historical record. Product relies only on read_depth, labels saved_successful_body_read and ignores explicit new read. Not claimed reachable through normal API. Normal actual page_text and text_excerpt dedup both pass."
+}
