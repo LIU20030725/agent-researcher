@@ -565,7 +565,7 @@ class ResearchService:
         # Freeze the citation universe before any refresh or materialization.
         # A report's references resolve against this revision, never newer text.
         snapshot = copy.deepcopy({key: task.get(key) for key in (
-            'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence', 'stage_draft',
+            'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence', 'evidence_coverage', 'evidence_schema_version', 'stage_draft',
             'assessments', 'model_run', 'assessment_run', 'retrieval_coverage',
             'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs')})
         snapshot['citation_snapshot_status'] = 'available' if isinstance(snapshot['documents'], list) and isinstance(snapshot['evidence'], list) else 'unknown'

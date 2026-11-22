@@ -7,6 +7,8 @@ model suggestions, including supported/contradicted cells with valid citations.
 """
 import json
 import re
+import hashlib
+from .evidence_windows import line_span, select_model_evidence
 
 MAX_DOCUMENTS = 30
 MAX_CONDITIONS = 30
@@ -114,9 +116,17 @@ def _quote_matches(doc, entry):
             boundaries = len(before.splitlines()) - (1 if before and not before.endswith(('\n', '\r', '\v', '\f', '\x85', '\u2028', '\u2029')) else 0)
             expected['line_start'] = base + boundaries
             expected['line_end'] = expected['line_start'] + max(0, len(quote.splitlines()) - 1)
+    if entry.get('evidence_schema_version') == 2:
+        base = doc[match.group(1)][int(match.group(2))].get('line_start',1) if match else 1
+        if type(base) is not int or base<1:return False
+        first,last=line_span(value,start,end,base)
+        expected.update(line_start=first,line_end=last)
+        if entry.get('source_field_hash') != hashlib.sha256(value.encode('utf-8')).hexdigest():return False
+        if any(locator.get(k)!=v for k,v in expected.items()):return False
     claim = re.fullmatch(r'claims\[(\d+)\]', field)
     if claim:
         expected['claim_index'] = int(claim.group(1)) + 1
+    if entry.get('evidence_schema_version')==2 and any(locator.get(k)!=v for k,v in expected.items()):return False
     for key in ('page', 'line_start', 'line_end', 'claim_index'):
         if key in expected and key in locator:
             if type(expected[key]) is not int or expected[key] < 1 or type(locator.get(key)) is not int or locator[key] != expected[key]:
@@ -152,9 +162,12 @@ def build_assessment_messages(brief, documents, evidence, *, condition_requireme
     Oversized batches raise; split deliberately rather than silently omit cells.
     """
     conditions, docs, refs, requirements, rejected = _inputs(brief, documents, evidence, condition_requirements)
-    data = {'schema_version': 1,
+    selected, selection = select_model_evidence(brief,list(docs.values()),list(refs.values()))
+    refs = {r['evidence_id']:r for r in selected}
+    data = {'schema_version': 1, 'evidence_selection':selection,
             'conditions': [{'condition_id': condition_id(i), 'text': text, 'required_basis': requirements[condition_id(i)]} for i, text in enumerate(conditions)],
             'documents': [{'document_id': key, 'platform': doc.get('platform'), 'read_depth': doc.get('read_depth'),
+                           'stored_evidence_coverage': {k:v for k,v in doc.get('evidence_coverage',{'status':'unrecorded'}).items() if k!='fields'},
                            'evidence': [{'evidence_id': ref['evidence_id'], 'quote': ref['quote'],
                                          'locator': ref['locator'], 'read_depth': ref['read_depth']} for ref in refs.values() if ref['document_id'] == key]}
                           for key, doc in docs.items()],
@@ -172,6 +185,7 @@ def build_assessment_messages(brief, documents, evidence, *, condition_requireme
         'not that the claim is verified; content requires actual content; patent_claims requires claims text; '
         'legal_conclusion always remains unknown. Video metadata is not transcript evidence, patent abstracts are not claims, '
         'and titles are not evidence for substantive conditions. Do not infer missing material from excerpts. '
+        'Evidence is a bounded selection, lexical hits only rank excerpts and are not support. Uncovered text remains unknown. '
         'Return only one JSON object (no markdown fences, no prose), with exactly schema_version and assessments. '
         'Shape: {"schema_version":1,"assessments":[{"document_id":"...","conditions":['
         '{"condition_id":"c000","status":"supported|contradicted|unknown","reason":"...","evidence_ids":[]}]}]}. '
@@ -212,8 +226,10 @@ def validate_assessment_output(output, brief, documents, evidence, *, condition_
     Invalid/ambiguous input identities raise AssessmentInputError before parsing.
     """
     conditions, docs, refs, requirements, rejected = _inputs(brief, documents, evidence, condition_requirements)
+    selected, selection = select_model_evidence(brief,list(docs.values()),list(refs.values()))
+    refs = {r['evidence_id']:r for r in selected}
     result = dict(schema_version=1, judgment_origin='model_suggestion', fact_verified=False,
-                  validation_status='invalid', coverage_complete=False, issues=[],
+                  validation_status='invalid', coverage_complete=False, issues=[], input_evidence_selection=selection,
                   assessments=_unknown_cells(conditions, docs, requirements, 'Model assessment missing or invalid; retained as unknown.'))
     for key in rejected:
         result['issues'].append({'code':'input_evidence_not_grounded', 'evidence_id':key})

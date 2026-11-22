@@ -1,5 +1,6 @@
 """Isolated pinned GPTR integration, enabled only by explicit local model config."""
 import asyncio
+from .evidence_windows import select_model_evidence
 import json
 import os
 import hashlib
@@ -235,6 +236,8 @@ def safe_source_payload(task):
             if isinstance(source.get(key), list):
                 doc[key] = [{k: v for k, v in item.items() if k in ('text', 'page', 'line_start', 'line_end', 'start', 'end')}
                             if isinstance(item, dict) else item for item in source[key]]
+        if source.get('evidence_coverage'):
+            doc['evidence_coverage'] = {k:source['evidence_coverage'][k] for k in ('schema_version','read_chars','covered_chars','complete','stored_windows','scope') if k in source['evidence_coverage']}
         if source.get('platform') == 'local':
             import hashlib
             import re
@@ -251,9 +254,19 @@ def safe_source_payload(task):
         doc['source_independence'] = 'unverified'
         if doc.get('platform') == 'patents':
             doc['patent_family_status'] = associations['patent_family_status'].get(doc['document_id'], 'unknown')
-    evidence = [{k: e[k] for k in ('evidence_id', 'document_id', 'quote', 'read_depth') if k in e}
+    evidence = [{k: e[k] for k in ('evidence_id', 'document_id', 'quote', 'read_depth', 'evidence_schema_version', 'source_field_hash') if k in e}
                 | {'locator': {k: v for k, v in e.get('locator', {}).items()
                                if k in ('field', 'start', 'end', 'page', 'line_start', 'line_end', 'claim_index')}}
                 for e in task.get('evidence', []) if e.get('document_id') in allowed_ids]
-    return dict(brief=brief, documents=documents, evidence=evidence, source_selection=task['source_selection'],
+    selection_fields = {}
+    if task.get('evidence_schema_version') == 2:
+        evidence, selection = select_model_evidence(brief, documents, evidence)
+        selected_ids = {e['evidence_id'] for e in evidence}
+        for doc in documents:
+            doc['evidence_ids'] = [e['evidence_id'] for e in evidence if e['document_id'] == doc['document_id']]
+            doc['evidence_windows'] = [e for e in evidence if e['document_id'] == doc['document_id']]
+        for group in model_groups:
+            for member in group['members']:member['evidence_ids'] = [i for i in member.get('evidence_ids',[]) if i in selected_ids]
+        selection_fields = {'evidence_selection':selection}
+    return dict(brief=brief, documents=documents, evidence=evidence, **selection_fields, source_selection=task['source_selection'],
                 source_associations={'groups': model_groups, 'independence': 'unverified', 'policy': ASSOCIATION_POLICY})

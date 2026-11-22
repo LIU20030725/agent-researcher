@@ -30,7 +30,7 @@ _retrieval_runs = []
 def _source_content(doc):
     return json.dumps({k: doc[k] for k in ('document_id', 'platform', 'read_depth', 'title', 'description',
         'abstract', 'content', 'claims', 'segments', 'transcript_segments', 'subtitles', 'published_at', 'evidence_ids',
-        'source_group_ids', 'source_independence', 'patent_family_status') if k in doc}, ensure_ascii=False)
+        'source_group_ids', 'source_independence', 'patent_family_status', 'evidence_windows', 'evidence_coverage') if k in doc}, ensure_ascii=False)
 
 
 def _terms(text):
@@ -75,6 +75,7 @@ class SavedEvidenceRetriever:
         _retrieval_runs.append(dict(query=self.query, selected_ids=[d['document_id'] for d in selected],
             omitted_ids=[d['document_id'] for d in _documents if d['document_id'] not in selected_ids],
             strategy='query_terms_then_platform_coverage', candidate_limit=limit,
+            candidate_evidence_ids=[eid for d in selected for eid in d.get('evidence_ids',[])],
             ranking_excerpt_chars=64_000, full_text_verified=False, **stage_context.get()))
         results = []
         for d in selected:
@@ -159,13 +160,16 @@ async def assess_saved_sources(payload, dispatcher):
                 judgment_origin='model_suggestion', fact_verified=False, validation='not_accepted')
                 for i, condition in enumerate(brief.get('hard_conditions', []))]) for doc in docs])
         return dict(status='invalid_input', result=fallback, calls_used=0, fact_verified=False)
-    run = dict(status='not_applicable', result=fallback, calls_used=0, fact_verified=False, source_selection=payload['source_selection'])
+    run = dict(status='not_applicable', result=fallback, calls_used=0, fact_verified=False, source_selection=payload['source_selection'], evidence_selection={'payload_selection':payload.get('evidence_selection'),'assessment_selection':None,'dispatch_attempted':False})
     if not brief.get('hard_conditions') or not docs or not refs:
         return run
     try:
         messages = build_assessment_messages(brief, docs, refs)
         association_data = payload.get('source_associations', {'groups': [], 'independence': 'unverified'})
         data = json.loads(messages[1]['content'])
+        sent_ids = {ref['evidence_id'] for doc in data['documents'] for ref in doc['evidence']}
+        refs = [ref for ref in refs if ref['evidence_id'] in sent_ids]
+        run['evidence_selection'] = {'dispatch_attempted':False, 'payload_selection':payload.get('evidence_selection'), 'assessment_selection':data['evidence_selection']}
         data['source_associations'] = association_data
         data['source_selection'] = payload['source_selection']
         messages[1]['content'] = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
@@ -180,6 +184,7 @@ async def assess_saved_sources(payload, dispatcher):
         return run
     before = len(dispatcher.ledger)
     try:
+        run['evidence_selection']['dispatch_attempted'] = True
         output = await dispatcher.completion(messages, dispatcher.config['model'])
         result = validate_assessment_output(output, brief, docs, refs)
         run.update(result=result, status={'valid':'completed', 'partial':'partial', 'invalid':'invalid_output'}[result['validation_status']])
@@ -387,10 +392,10 @@ async def run(payload):
             stage_context.reset(assessment_token)
         assessment_run['report_checkpoint'] = checkpoint_status
         return dict(ok=True, report=report, model_ledger=dispatcher.ledger, engine='GPTResearcher 0.17.0', source_selection=payload['source_selection'], context=context, stage_draft=draft, assessment_run=assessment_run,
-                    retrieval_coverage=dict(runs=_retrieval_runs, eligible_document_ids=payload['source_selection']['eligible_document_ids'], excluded_document_ids=payload['source_selection']['excluded_document_ids'], full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
+                    retrieval_coverage=dict(payload_evidence_selection=payload.get('evidence_selection'), evidence_selection_scope='prepared_payload_and_retriever_candidates_not_proof_of_model_reading', runs=_retrieval_runs, eligible_document_ids=payload['source_selection']['eligible_document_ids'], excluded_document_ids=payload['source_selection']['excluded_document_ids'], full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
     except (Exception, DetailedStop) as exc:
         return dict(ok=False, execution_status='partial_draft_or_failed', error='GPTR execution failed or budget stopped; no retry.', model_ledger=dispatcher.ledger,
-                    retrieval_coverage=dict(runs=_retrieval_runs, eligible_document_ids=payload['source_selection']['eligible_document_ids'], excluded_document_ids=payload['source_selection']['excluded_document_ids'], full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
+                    retrieval_coverage=dict(payload_evidence_selection=payload.get('evidence_selection'), evidence_selection_scope='prepared_payload_and_retriever_candidates_not_proof_of_model_reading', runs=_retrieval_runs, eligible_document_ids=payload['source_selection']['eligible_document_ids'], excluded_document_ids=payload['source_selection']['excluded_document_ids'], full_text_verified=False, global_candidate_limit=min(5, len(_documents) or 1), per_source_collection_limit=brief.get('max_results', 2)))
 
 
 if __name__ == '__main__':
