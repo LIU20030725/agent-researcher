@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Independent UI testing 068</title><h1>2053ad7 — 独立 UI 定向检查</h1><p>8/8 通过。仅冻结浏览器 fixture；不追溯计入 f4dbcbb。</p><table border="1"><tr><th>检查 / 复现断言</th><th>预期</th><th>实际</th><th>严重性</th></tr><tr><td>UI01 Chinese summary and default collapsed raw JSON</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI02 duplicate candidates and repeated attempts counted once; ordinary URLs separate</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI03 selected candidate statuses and unselected classification</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI04 hostile title reason snippet and URL remain inert</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI05 historical failed read never borrows current success or added URLs</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI06 unknown absent read remains unknown and fee enums retain declaration language</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI07 old backend blocks host-provenance submission and additional URL input</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr><tr><td>UI08 no external request, mutation request or script error</td><td>Expected: assertion in independent harness succeeds; status matches fixture, no fabricated read/authentication.</td><td>pass</td><td>none</td></tr></table><h2>复现与边界</h2><pre>{
+  &quot;reproduce&quot;: [
+    &quot;git show 2053ad7:research_service/static/research.js -&gt; tests/clarification-068-snapshot/research.js (binary-safe Python subprocess.check_output)&quot;,
+    &quot;git show 2053ad7:research_service/static/research.css -&gt; tests/clarification-068-snapshot/research.css (binary-safe Python subprocess.check_output)&quot;,
+    &quot;node tests/testing_host_ui_068.cjs&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Frozen UI with intercepted synthetic API fixtures; no backend/service/stdio started.&quot;,
+    &quot;No live source, model, host discovery, main database or deployment access.&quot;,
+    &quot;066/067 remains 17 fully scoped groups plus HD15 partial; new stdio not executed.&quot;,
+    &quot;Unknown future read/fee enums are defensive rendering fixtures, not claims that backend accepts them.&quot;
+  ],
+  &quot;source_hashes&quot;: {
+    &quot;research.js&quot;: &quot;87621a6e7034dc2150b5207ae758a60011badcd05e807bb43c2c4f7d685765fe&quot;,
+    &quot;research.css&quot;: &quot;75331028c9196cf2bb8f7272e11165bc37e89e4272facfad706a74d81c181cc7&quot;
+  }
+}</pre><p>证据：testing-068.json；测试：../tests/testing_host_ui_068.cjs。所有页面请求经 route 拦截，外部请求及 JS 错误均为零；无 POST。</p><img width="900" src="testing-068-current.png"><img width="900" src="testing-068-history.png">

@@ -1,0 +1,260 @@
+{
+  "freeze": "2053ad7",
+  "fixtures": "independent synthetic variations of testing066 saved task; UI only",
+  "js_sha256": "87621a6e7034dc2150b5207ae758a60011badcd05e807bb43c2c4f7d685765fe",
+  "checks": [
+    {
+      "name": "UI01 Chinese summary and default collapsed raw JSON",
+      "status": "pass"
+    },
+    {
+      "name": "UI02 duplicate candidates and repeated attempts counted once; ordinary URLs separate",
+      "status": "pass"
+    },
+    {
+      "name": "UI03 selected candidate statuses and unselected classification",
+      "status": "pass"
+    },
+    {
+      "name": "UI04 hostile title reason snippet and URL remain inert",
+      "status": "pass"
+    },
+    {
+      "name": "UI05 historical failed read never borrows current success or added URLs",
+      "status": "pass"
+    },
+    {
+      "name": "UI06 unknown absent read remains unknown and fee enums retain declaration language",
+      "status": "pass"
+    },
+    {
+      "name": "UI07 old backend blocks host-provenance submission and additional URL input",
+      "status": "pass"
+    },
+    {
+      "name": "UI08 no external request, mutation request or script error",
+      "status": "pass"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/independent-068"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/independent-068"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/independent-068"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/independent-068"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "path": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "path": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "path": "/api/research/independent-068"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sources"
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "scope": "Actual frozen extension on pinned original HTML with original scripts removed, controlled saved API responses via browser interception. No local HTTP server or service subprocess; rendering only, not host discovery or integrated stdio.",
+  "summary": "8 independent UI groups passed on 2053ad7; separate from f4dbcbb 066/067.",
+  "reproduce": [
+    "git show 2053ad7:research_service/static/research.js -> tests/clarification-068-snapshot/research.js (binary-safe Python subprocess.check_output)",
+    "git show 2053ad7:research_service/static/research.css -> tests/clarification-068-snapshot/research.css (binary-safe Python subprocess.check_output)",
+    "node tests/testing_host_ui_068.cjs"
+  ],
+  "limits": [
+    "Frozen UI with intercepted synthetic API fixtures; no backend/service/stdio started.",
+    "No live source, model, host discovery, main database or deployment access.",
+    "066/067 remains 17 fully scoped groups plus HD15 partial; new stdio not executed.",
+    "Unknown future read/fee enums are defensive rendering fixtures, not claims that backend accepts them."
+  ],
+  "source_hashes": {
+    "research.js": "87621a6e7034dc2150b5207ae758a60011badcd05e807bb43c2c4f7d685765fe",
+    "research.css": "75331028c9196cf2bb8f7272e11165bc37e89e4272facfad706a74d81c181cc7"
+  }
+}
