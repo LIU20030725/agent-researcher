@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Codex 辅助发现：实现与验收边界</title><style>body{font:16px/1.8 system-ui;max-width:1000px;margin:40px auto;padding:24px;color:#173648}table{border-collapse:collapse;width:100%}td,th{padding:12px;border:1px solid #ccd7df;text-align:left}aside{padding:18px;background:#fff2db}a{color:#175eac}</style>
+<h1>Codex 找链接，插件读取并保留来历</h1><p>本批状态：已交编码，尚未实现验收。依据 <a href="architecture-host-discovery-001.html">架构核查</a>与第一版宿主模式。延续实际 GPT Researcher UI，仅增加来源详情。</p>
+<aside>这条路径不修复插件独立通用关键词搜索，不替代 B站、YouTube 或专利专用搜索。宿主工具可用性和费用必须单独判断；未知费用时不自动搜索。无需购买任何新服务。</aside>
+<h2>用户最终应看到的过程</h2><p>需求卡 → 宿主实际搜索的候选链接 → 选择链接及理由 → 插件按预算读取 → 原页面展示正文证据和来源链。宿主已搜索但插件未能读取时，显示读取失败或未读，不能用搜索摘要冒充正文。</p>
+<table><tr><th>边界</th><th>验收要求</th></tr>
+<tr><td>真实来历</td><td>保存 query、工具名称、时间、可取得的调用引用与候选。引用不可取得时明确为宿主声明；哈希不证明工具真实执行。</td></tr>
+<tr><td>严格输入</td><td>限定候选数量、文本长度和嵌套字段；选定 URL 集合与执行白名单一致；不能静默丢弃额外字段或关联。</td></tr>
+<tr><td>读取与两本账</td><td>给定 URL 不能暗中触发 DDG/Tavily。每次插件读取仍先预约预算，成功和失败都保留候选关联。宿主工具调用另记，未知底层 HTTP 数为 null。</td></tr>
+<tr><td>费用与权限</td><td>服务端保存费用依据声明，但不以客户端 free 布尔值认证账单。未知费用不自动发起宿主搜索；不得读取浏览器凭据或借用宿主认证调用服务端模型。</td></tr>
+<tr><td>历史兼容</td><td>发现计划纳入新草稿 hash，历史保留；旧签名草稿兼容。若首批不支持增量发现记录，应明确拒绝该输入，不损坏既有追加 URL 能力和旧来源链。</td></tr>
+<tr><td>内容与展示</td><td>宿主标题/摘要是未信任的发现元数据，不是抓取正文或支持结论的证据。原 UI 可折叠显示来历和覆盖，JSON/Markdown 导出一致。</td></tr></table>
+<h2>独立验证顺序</h2><ol><li>编码冻结后，测试独立验证 schema、草稿签名、API/MCP、预算和失败映射。</li><li>隔离数据库和受控 HTTP 验证历史、导出与原 UI；不使用主服务数据库，不发真实模型请求。</li><li>在宿主能力与费用依据确认后另做真实发现→真实正文读取样本；没有这项证据不得称端到端已通过。</li><li>验收单独记录功能、真实执行及研究质量，保留通用搜索和三组模型对照缺口。</li></ol>
+<p>本页是实施契约，不是完成报告。没有新增来源请求、模型调用、费用或主服务部署。</p></html>
