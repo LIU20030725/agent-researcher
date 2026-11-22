@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>原版界面：宿主声明与未读状态</title><style>body{font:16px/1.8 system-ui;max-width:1100px;margin:36px auto;padding:24px;color:#173648}img{max-width:100%}aside{background:#fff2dc;padding:18px}</style>
+<h1>原版 GPT Researcher 页面中的来源来历</h1><aside>固定 f4dbcbb。模拟发现记录 + 实际零预算 worker + 独立 SQLite；没有真实宿主搜索、来源读取或模型调用。这不是端到端研究效果验收。</aside>
+<h2>实际观察</h2><p>浏览器打开任务后，显示“部分完成”、来源预算 0/0 和未发送请求的缺口。展开“宿主发现来历（声明，非认证）”后，页面可访问性树包含费用 unknown、底层 HTTP null、候选 ID、读取 pending、空 attempts 和插件预约 0。恶意样式样本 &lt;img src=x onerror=alert(1)&gt; 作为文本显示，没有被当成正文资料。</p>
+<p>任务标题与候选都注明模拟；host_tool_calls_observed=1 是测试声明，不是这次验证真的执行了宿主搜索。五项服务端检查通过：零调用、无文档、等待读取、费用未知保留、模型关闭。</p>
+<h2>真实截图</h2><img src="leader-host-ui-064.jpg" alt="原版页面显示零预算、部分完成与来源声明提示"><p>截图保留原版进度区和报告区；进度区有内部滚动，完整 JSON 不全在当前截图内，完整文字观察记录见下方。详情目前以 JSON 展示，属于可核查开发形态，不据此宣称产品易用性已通过。</p>
+<h2>证据与限制</h2><ul><li><a href="leader-host-ui-064.json">固定版本、任务快照、五项检查及临时服务退出记录</a></li><li><a href="leader-host-ui-064-ax.txt">展开后的完整可访问性树</a></li><li><a href="../coordination/leader-host-ui-064.py">隔离复验程序</a>：不覆盖已有证据，服务限时退出。</li></ul><p>服务端非 loopback 网络守卫仅覆盖此测试进程，不代表浏览器所有网络均被审计。没有修改主服务或主数据库；独立测试和验收另行进行。服务是否已退出以 JSON 的 server_finished 为准。</p></html>

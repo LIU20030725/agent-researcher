@@ -1,0 +1,138 @@
+{
+  "commit": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+  "build_hash": "cf20434766e8bec18f2bc2ba3a02a7a6cdfe017d20b15612deb57488c1b8fb22",
+  "mode": "synthetic host declaration, actual zero-budget worker, no real host/source/model call",
+  "url": "http://127.0.0.1:8766/?task_id=cb7732cc2cbc4bdf9dcfe544abd80550",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-host-ui-bd1fedf6e9\\isolated.sqlite3",
+  "checks": {
+    "zero_plugin_calls": true,
+    "no_documents": true,
+    "pending_read": true,
+    "unknown_fee_retained": true,
+    "no_model": true
+  },
+  "task": {
+    "task_id": "cb7732cc2cbc4bdf9dcfe544abd80550",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-22T08:35:05.552053+00:00",
+    "updated_at": "2026-11-22T08:35:05.568053+00:00",
+    "brief": {
+      "query": "【模拟发现 / 零预算】核对来源链与未读状态",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "official",
+      "patents_backend": "serpapi",
+      "local_files": [],
+      "source_urls": [
+        "https://example.com/research-ui-fixture"
+      ],
+      "discovery_mode": "host_discovered",
+      "host_discovery": {
+        "schema_version": 1,
+        "host": "codex",
+        "trust": "host_attested",
+        "runs": [
+          {
+            "run_id": "synthetic_run_1",
+            "query": "模拟搜索，仅界面验证",
+            "observed_at": "2026-11-22T17:00:00+08:00",
+            "tool_name": "synthetic.fixture.not_a_real_tool",
+            "call_reference": null,
+            "reference_kind": "unavailable",
+            "outcome": "results",
+            "results": [
+              {
+                "result_id": "synthetic_candidate_1",
+                "rank": 1,
+                "url": "https://example.com/research-ui-fixture",
+                "title": "模拟候选：不是实际搜索结果",
+                "snippet": "模拟发现片段；没有读取正文。<img src=x onerror=alert(1)>",
+                "selected": true,
+                "selection_reason": "仅用于原版界面离线验证，不声称真实发现"
+              }
+            ],
+            "returned_count": 1,
+            "omitted_count": 0,
+            "receipt_hash": null
+          }
+        ],
+        "accounting": {
+          "host_tool_calls_observed": 1,
+          "underlying_provider_requests": null,
+          "non_token_fee_status": "unknown",
+          "fee_basis_reference": null
+        }
+      },
+      "sources": [
+        "web"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "source_runs": [],
+    "documents": [],
+    "evidence": [],
+    "report": "# 【模拟发现 / 零预算】核对来源链与未读状态\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- Selected URL https://example.com/research-ui-fixture: Task call limit reached; no request sent.",
+    "gaps": [
+      "Selected URL https://example.com/research-ui-fixture: Task call limit reached; no request sent."
+    ],
+    "revisions": [],
+    "calls_reserved": 0,
+    "_storage_version": 6,
+    "request_origin": "direct_request",
+    "host_discovery_reads": [
+      {
+        "url": "https://example.com/research-ui-fixture",
+        "discovery_result_ids": [
+          "synthetic_candidate_1"
+        ],
+        "status": "pending",
+        "attempts": [],
+        "error": "Task call limit reached; no request sent."
+      }
+    ],
+    "evidence_schema_version": 2,
+    "evidence_coverage": {
+      "schema_version": 2,
+      "stored_windows": 0,
+      "task_limit": 240,
+      "complete": true,
+      "fact_verified": false
+    },
+    "assessments": [],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    }
+  },
+  "server_finished": true,
+  "server_outbound_attempts": []
+}
