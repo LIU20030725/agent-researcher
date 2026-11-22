@@ -34,12 +34,28 @@
     {
       "setup": "Old A failed or was cancelled after reservation; no successful document",
       "action": "Append/resume A explicitly",
-      "expected": "Preserve old consumed/unknown reservation; new authorized read remains possible, no silent duplicate loss or automatic refund."
+      "expected": "Must implement executable read/recovery under explicit new budget. Verify actual dispatch and persistent ledger; honest rejection/message alone is insufficient. Preserve previous consumed/unknown reservations."
     },
     {
       "setup": "A previously fetched successfully",
       "action": "Append A again",
       "expected": "Stable explicit duplicate handling without new request; distinguish successful read from merely selected."
     }
-  ]
+  ],
+  "required_unread_recovery_contract": {
+    "mandatory": true,
+    "acceptance": "Legacy selected A never successfully read (zero budget, failure, cancellation/unknown): explicit additional_source_urls=[A] must enqueue a new authorized read under this revision budget, or an equivalent explicit resume API must actually execute it. Successful A is deduplicated.",
+    "insufficient": [
+      "Honest message that A is outside incremental queue",
+      "Rejecting A as known without a working recovery API",
+      "Checking queue or response text without dispatch and persisted reservation evidence"
+    ],
+    "independent_evidence": [
+      "Actual API request through frozen service",
+      "MockTransport observes A read after explicit new authorization",
+      "New reservation persisted before HTTP; old failed/unknown reservation unchanged",
+      "Successful A duplicate emits no request",
+      "Zero new budget emits no request but retains recoverable pending A"
+    ]
+  }
 }

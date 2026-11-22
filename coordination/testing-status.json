@@ -177,6 +177,6 @@
   "completion_distinction": "Initial task and new-task control complete their selected URL collection. Both revision and resume are partial; source_run success means old A fetch succeeded, not B collected.",
   "coding_handoff": "reports/testing-059-coding-handoff.json",
   "next_state": "awaiting new frozen implementation; contract not counted as implemented",
-  "pending_boundary": "Selected-but-unread legacy A: zero budget/failed/unknown versus successfully read; dedup must preserve executable explicit recovery.",
+  "pending_boundary": "Mandatory functional recovery of legacy selected-but-unread A: explicit append enqueues new authorized read or equivalent working resume; honest message alone fails. Successful A deduplicated.",
   "boundary_execution": "Plan only; awaiting frozen implementation, no dynamic tree test."
 }
