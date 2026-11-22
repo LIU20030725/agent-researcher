@@ -1,0 +1,417 @@
+<!doctype html><meta charset="utf-8"><h1>060 增量URL独立复测</h1><p>固定60b96c1，复现 python tests/testing_incremental_urls_060.py。分组预期/实际如下，失败不以作者测试覆盖。</p><pre>{
+  &quot;iteration&quot;: 60,
+  &quot;freeze&quot;: &quot;60b96c1&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;A to B only fetchB preserve original report document evidence history reopen exact&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;successful and intra-list duplicates no charge distinct query strings retained&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;zero one budgets no borrowing old8 pending list persists resume skips successful&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;perURL failure continues otherURL reopen explicit retry failed only preserves attempts&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual cancellation unknown plus pending resume no reread successful no refund&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;legacy selected but unread zero failed unknown A actual authorized reread keeps prior spend&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;invalid domain local URL unknownfield ambiguous web query assessment conflict reject before mutation&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Store recovery converts persisted running URL and attempt to unknown without dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;legacy successfully fetched truncated text_excerpt A must deduplicate&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;error&quot;: &quot;Previously successful text_excerpt A was reclassified unconfirmed and fetched again&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_incremental_urls_060.py\&quot;, line 41, in check\n    try:await fn();checks.append(dict(name=name,status=&#x27;pass&#x27;))\n        ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_incremental_urls_060.py\&quot;, line 113, in excerpt\n    assert len(calls)==n,&#x27;Previously successful text_excerpt A was reclassified unconfirmed and fetched again&#x27;\n           ^^^^^^^^^^^^^\nAssertionError: Previously successful text_excerpt A was reclassified unconfirmed and fetched again\n&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;basic&quot;: {
+      &quot;task_id&quot;: &quot;9f8382dc09d64a96893be218a2ef4d31&quot;,
+      &quot;urls&quot;: [
+        &quot;https://example.com/old-a&quot;,
+        &quot;https://example.com/new-b&quot;
+      ],
+      &quot;report_preserved&quot;: true,
+      &quot;old_snapshot_exact&quot;: true
+    },
+    &quot;budget_queue&quot;: [
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 1,
+            &quot;revision_id&quot;: 3,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:3f21797d4e728aa162ca6d5e7ed1c6b87ccd6b3770662846836e082c13b18f1f&quot;
+      },
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b?second&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 2,
+            &quot;revision_id&quot;: 4,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:21975c98a15f3f480ba03f358819b272bf6592c274eab2dd6ebe1562c0f7d562&quot;
+      }
+    ],
+    &quot;failure_queue&quot;: [
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 1,
+            &quot;revision_id&quot;: 2,
+            &quot;status&quot;: &quot;failed&quot;
+          },
+          {
+            &quot;run_index&quot;: 3,
+            &quot;revision_id&quot;: 3,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:3f21797d4e728aa162ca6d5e7ed1c6b87ccd6b3770662846836e082c13b18f1f&quot;
+      },
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b?ok&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 2,
+            &quot;revision_id&quot;: 2,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:5e4540477649f5f4f097583300ae2fc8fd7b1a59d902e67ad4cddee9acf1d8c9&quot;
+      }
+    ],
+    &quot;cancel_queue&quot;: [
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 1,
+            &quot;revision_id&quot;: 2,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:3f21797d4e728aa162ca6d5e7ed1c6b87ccd6b3770662846836e082c13b18f1f&quot;
+      },
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b?hang&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 2,
+            &quot;revision_id&quot;: 2,
+            &quot;status&quot;: &quot;unknown&quot;
+          },
+          {
+            &quot;run_index&quot;: 3,
+            &quot;revision_id&quot;: 3,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:d8340db0629c7c6d4064750bbe0b4f7cb0ebec6486e06d62dcdb3e55054bf640&quot;
+      },
+      {
+        &quot;url&quot;: &quot;https://example.com/new-b?tail&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 2,
+        &quot;attempts&quot;: [
+          {
+            &quot;run_index&quot;: 4,
+            &quot;revision_id&quot;: 3,
+            &quot;status&quot;: &quot;success&quot;
+          }
+        ],
+        &quot;document_id&quot;: &quot;web:8a10d7de367683ac2d8d6362bb60fd070b98c3cd4bf956f9fe8d4e6c6134783f&quot;
+      }
+    ],
+    &quot;restart&quot;: &quot;Synthetic persisted in-flight state only, actual Store recover; not real process kill.&quot;,
+    &quot;successful_excerpt_duplicate&quot;: {
+      &quot;new_requests&quot;: [
+        {
+          &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+          &quot;task_id&quot;: &quot;c2a22f7d0ec24939963f79e98bd3eff9&quot;,
+          &quot;revision&quot;: 2,
+          &quot;calls_reserved&quot;: 2,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;URL fixture&quot;
+        }
+      ],
+      &quot;origin&quot;: &quot;legacy_selected_unconfirmed&quot;,
+      &quot;old_success_depth&quot;: &quot;text_excerpt&quot;
+    }
+  },
+  &quot;calls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;9f8382dc09d64a96893be218a2ef4d31&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+      &quot;task_id&quot;: &quot;9f8382dc09d64a96893be218a2ef4d31&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;0314ff3d4f3d4131811770a46dce5a60&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+      &quot;task_id&quot;: &quot;0314ff3d4f3d4131811770a46dce5a60&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?v=1&quot;,
+      &quot;task_id&quot;: &quot;0314ff3d4f3d4131811770a46dce5a60&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 3,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?v=2&quot;,
+      &quot;task_id&quot;: &quot;0314ff3d4f3d4131811770a46dce5a60&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 4,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;332ba4fce34945dea3fa97824f380f4d&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+      &quot;task_id&quot;: &quot;332ba4fce34945dea3fa97824f380f4d&quot;,
+      &quot;revision&quot;: 3,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?second&quot;,
+      &quot;task_id&quot;: &quot;332ba4fce34945dea3fa97824f380f4d&quot;,
+      &quot;revision&quot;: 4,
+      &quot;calls_reserved&quot;: 3,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;8c30cd3693a1468ebcccc523d27c8d38&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+      &quot;task_id&quot;: &quot;8c30cd3693a1468ebcccc523d27c8d38&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?ok&quot;,
+      &quot;task_id&quot;: &quot;8c30cd3693a1468ebcccc523d27c8d38&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 3,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+      &quot;task_id&quot;: &quot;8c30cd3693a1468ebcccc523d27c8d38&quot;,
+      &quot;revision&quot;: 3,
+      &quot;calls_reserved&quot;: 4,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;4dee62bd5f3b4cf6ad9e1450f5684ef9&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b&quot;,
+      &quot;task_id&quot;: &quot;4dee62bd5f3b4cf6ad9e1450f5684ef9&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?hang&quot;,
+      &quot;task_id&quot;: &quot;4dee62bd5f3b4cf6ad9e1450f5684ef9&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 3,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?hang&quot;,
+      &quot;task_id&quot;: &quot;4dee62bd5f3b4cf6ad9e1450f5684ef9&quot;,
+      &quot;revision&quot;: 3,
+      &quot;calls_reserved&quot;: 4,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/new-b?tail&quot;,
+      &quot;task_id&quot;: &quot;4dee62bd5f3b4cf6ad9e1450f5684ef9&quot;,
+      &quot;revision&quot;: 3,
+      &quot;calls_reserved&quot;: 5,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;cb9d59e0625e43c59999575b0d969eda&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;704084c232f3484885931c7a36b36809&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;704084c232f3484885931c7a36b36809&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;27f07b9eb8f746cc81012089b419ca40&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;legacy unknown&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;27f07b9eb8f746cc81012089b419ca40&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;legacy unknown&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;a80a9281564a4a10b8925b2a3b292aa0&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;473d945f9f5a417a9b5d76adf72e2d83&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;c2a22f7d0ec24939963f79e98bd3eff9&quot;,
+      &quot;revision&quot;: 1,
+      &quot;calls_reserved&quot;: 1,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+      &quot;task_id&quot;: &quot;c2a22f7d0ec24939963f79e98bd3eff9&quot;,
+      &quot;revision&quot;: 2,
+      &quot;calls_reserved&quot;: 2,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;URL fixture&quot;
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;limits&quot;: [
+    &quot;Actual ASGI/API/service/SQLite and Web parser; only _single network replaced by MockTransport. No external/main DB/model.&quot;,
+    &quot;Synthetic restart state uses real Store recovery, not process kill.&quot;,
+    &quot;MCP UI legacy signed drafts tracked separately before final verdict.&quot;
+  ]
+}</pre>
