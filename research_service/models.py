@@ -2,9 +2,11 @@ from typing import Literal
 from pydantic import BaseModel, Field, ConfigDict, field_validator, model_validator
 from datetime import date
 from .domains import normalize_domains
+from .host_discovery import HostDiscovery, validate_brief
 
 
 class ResearchBrief(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     query: str = Field(min_length=1, max_length=2000)
     purpose: str = Field(default='', max_length=500)
     preferences: list[str] = Field(default_factory=list, max_length=30)
@@ -30,6 +32,8 @@ class ResearchBrief(BaseModel):
     patents_backend: Literal['serpapi', 'public'] = 'serpapi'
     local_files: list[str] = Field(default_factory=list, max_length=10)
     source_urls: list[str] = Field(default_factory=list, max_length=5)
+    discovery_mode: Literal['plugin_search', 'selected_urls', 'host_discovered'] | None = None
+    host_discovery: HostDiscovery | None = None
     sources: list[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local']] = Field(default_factory=lambda: ['bilibili'], min_length=1, max_length=7)
     max_source_calls: int = Field(default=3, ge=0, le=10)
     max_results: int = Field(default=2, ge=1, le=5)
@@ -64,6 +68,7 @@ class ResearchBrief(BaseModel):
 
     @model_validator(mode='after')
     def date_order(self):
+        validate_brief(self)
         if self.date_from and self.date_to and self.date_from > self.date_to:
             raise ValueError('date_from must not be later than date_to')
         return self

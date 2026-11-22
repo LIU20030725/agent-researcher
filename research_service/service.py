@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from .bilibili import Bilibili, SourceError
 from .bilibili_raw import BilibiliRaw
 from .models import Revision
+from .host_discovery import result_ids as discovery_result_ids
 from .storage import now, StaleTaskError
 from .arxiv import Arxiv, build_query
 from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint, read_draft_checkpoint, assessment_resume_report
@@ -185,7 +186,7 @@ class ResearchService:
                 except InvalidLaunchRecord as exc:
                     self.clarifications.quarantine_launch(launch_id, exc.code)
 
-    async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None, requested_url=None):
+    async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None, requested_url=None, discovery_ids=None):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
             raise SourceError('quota_exhausted', 'Task call limit reached; no request sent.')
         if task['calls_reserved'] >= task.get('revision_call_limit', task['brief']['max_source_calls']):
@@ -205,10 +206,13 @@ class ResearchService:
                 run['request_accounting'] = 'at_most_one_GET_per_persisted_reservation; no_retry'
         if requested_url is not None:
             run.update(requested_url=requested_url, source_revision=task['revision_id'])
+        if discovery_ids is not None:
+            run.update(discovery_result_ids=list(discovery_ids), discovery_trust='client_declared_not_authenticated')
         task['source_runs'].append(run)
         url_attempt = None
-        if requested_url is not None and task.get('url_ingestion_revision') == task['revision_id']:
-            entry = next(e for e in task['url_ingestion'] if e['url'] == requested_url)
+        tracked_urls = task.get('url_ingestion', []) if task.get('url_ingestion_revision') == task['revision_id'] else task.get('host_discovery_reads', []) if discovery_ids is not None else []
+        if requested_url is not None and tracked_urls:
+            entry = next(e for e in tracked_urls if e['url'] == requested_url)
             url_attempt = {'run_index': len(task['source_runs']) - 1, 'revision_id': task['revision_id'], 'status': 'running'}
             entry['attempts'].append(url_attempt)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
@@ -216,6 +220,8 @@ class ResearchService:
             result = await fn()
             run['status'] = 'success' if result else 'empty'
             run['result_count'] = len(result) if isinstance(result, list) else 1
+            if requested_url is not None and isinstance(result, dict):
+                run.update(document_id=result.get('document_id'), final_url=result.get('url'))
             return result
         except SourceError as exc:
             if backend_version == YOUTUBE_PUBLIC_VERSION:
@@ -368,24 +374,27 @@ class ResearchService:
         finally:
             self.store.save(task)
 
-    async def added_urls_source(self, task):
-        for url in task['pending_url_ids']:
-            entry = next(e for e in task['url_ingestion'] if e['url'] == url)
+    async def fetch_url_entries(self, task, entries, selected):
+        for url in selected:
+            entry = next(e for e in entries if e['url'] == url)
             if entry['status'] == 'success':
                 continue
             entry['status'] = 'running'
             try:
-                doc = await self.invoke(task, 'fetch', lambda: self.web.fetch(url, task['brief']['query']),
-                    platform='web', requested_url=url)
+                ids = discovery_result_ids(task['brief'], url)
+                doc = await self.invoke(task, 'fetch', lambda: self.web.fetch(url, task['brief'].get('source_queries', {}).get('web', task['brief']['query'])),
+                    platform='web', query=task['brief'].get('source_queries', {}).get('web', task['brief']['query']), requested_url=url, discovery_ids=ids if ids else None)
+                if ids:
+                    doc.update(discovery_result_ids=ids, discovery_trust='client_declared_not_authenticated', plugin_source_revision=task['revision_id'])
                 task['documents'].append(doc)
-                entry.update(status='success', document_id=doc['document_id'])
+                entry.update(status='success', document_id=doc['document_id'], final_url=doc.get('url'))
                 entry.pop('error', None)
             except asyncio.CancelledError:
                 entry['status'] = 'unknown'
                 raise
             except SourceError as exc:
                 entry.update(status='pending' if exc.status == 'quota_exhausted' else 'failed', error=exc.message)
-                task['gaps'].append('Additional URL ' + url + ': ' + exc.message)
+                task['gaps'].append('Selected URL ' + url + ': ' + exc.message)
                 if exc.status == 'quota_exhausted':
                     break
             finally:
@@ -393,7 +402,7 @@ class ResearchService:
 
     async def web_source(self, task):
         if task.get('url_ingestion_revision') == task['revision_id']:
-            return await self.added_urls_source(task)
+            return await self.fetch_url_entries(task, task['url_ingestion'], task['pending_url_ids'])
         query = task['brief'].get('source_queries', {}).get('web', task['brief']['query'])
         selected = task['brief'].get('source_urls', [])
         domains = task['brief'].get('query_domains', [])
@@ -401,6 +410,12 @@ class ResearchService:
             urls = [validate_url(url) for url in selected]
             if any(not matches_domains(url, domains) for url in urls):
                 raise SourceError('blocked_url', 'Selected webpage is outside the explicit domain scope; no request sent.')
+            if task['brief'].get('discovery_mode') == 'host_discovered':
+                urls = list(dict.fromkeys(urls))
+                if 'host_discovery_reads' not in task:
+                    task['host_discovery_reads'] = [{'url':url, 'discovery_result_ids':discovery_result_ids(task['brief'],url), 'status':'pending', 'attempts':[]} for url in urls]
+                    self.store.save(task)
+                return await self.fetch_url_entries(task, task['host_discovery_reads'], urls)
             for url in urls:
                 doc = await self.invoke(task, 'fetch', lambda url=url: self.web.fetch(url, query), platform='web', query=query)
                 task['documents'].append(doc)
@@ -598,6 +613,15 @@ class ResearchService:
                 task['source_selection']['historical_report_relationship'] = 'Original report retained unchanged; not regenerated for additional URLs/current filters.'
                 if retained_report is not None:
                     task['report'] = retained_report
+            if task['brief'].get('host_discovery'):
+                materialize(task)
+                documents = {d['document_id']:d for d in task['documents']}
+                for entry in task.get('host_discovery_reads', []) + task.get('url_ingestion', []):
+                    if entry.get('document_id') in documents:
+                        entry['evidence_ids'] = documents[entry['document_id']].get('evidence_ids', [])
+                for source_run in task['source_runs']:
+                    if source_run.get('discovery_result_ids') and source_run.get('document_id') in documents:
+                        source_run['evidence_ids'] = documents[source_run['document_id']].get('evidence_ids', [])
             try:
                 self.store.save(task)
             finally:
@@ -718,7 +742,7 @@ class ResearchService:
                 ignored.append({'url': url, 'reason': reason})
                 continue
             known.add(url); accepted.append(url)
-            queue.append({'url': url, 'status': 'pending', 'origin': 'legacy_selected_unconfirmed' if url in legacy_selected else 'additional_url', 'prior_read_status': 'unconfirmed', 'added_revision': task['revision_id'] + 1, 'attempts': []})
+            queue.append({'url': url, 'status': 'pending', 'origin': 'legacy_selected_unconfirmed' if url in legacy_selected else 'additional_url', 'prior_read_status': 'unconfirmed', 'added_revision': task['revision_id'] + 1, 'attempts': [], 'discovery_result_ids':discovery_result_ids(task['brief'], url)})
         if len(queue) > 100:
             raise ValueError('At most 100 additional URLs per task.')
         selected_urls = [e['url'] for e in queue if e['status'] != 'success'] if resume_urls else accepted
@@ -732,7 +756,7 @@ class ResearchService:
         snapshot = copy.deepcopy({key: task.get(key) for key in (
             'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence', 'evidence_coverage', 'evidence_schema_version', 'stage_draft',
             'assessments', 'model_run', 'assessment_run', 'retrieval_coverage',
-            'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs', 'url_ingestion', 'pending_url_ids', 'url_ingestion_revision')})
+            'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs', 'url_ingestion', 'pending_url_ids', 'url_ingestion_revision', 'host_discovery_reads')})
         snapshot['citation_snapshot_status'] = 'available' if isinstance(snapshot['documents'], list) and isinstance(snapshot['evidence'], list) else 'unknown'
         snapshot['citation_scope'] = {'task_id': task_id, 'revision_id': task['revision_id']}
         task['revisions'].append(snapshot)

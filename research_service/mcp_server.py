@@ -5,6 +5,8 @@ from urllib.request import Request, build_opener, ProxyHandler
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from pydantic import StrictInt
+from typing import Literal
+from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
 
 mcp = FastMCP('codex-research-local')
@@ -26,9 +28,9 @@ def request(path, data=None):
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
-def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False, exclusions: list[str] = [], outline: list[str] = [], local_files: list[str] = [], source_urls: list[str] = [], purpose: str = '', preferences: list[str] = [], region: str = '', language: str = '', date_from: str | None = None, date_to: str | None = None, bilibili_backend: str = 'raw', max_results: int = 2, web_backend: str = 'public', youtube_backend: str = 'official', patents_backend: str = 'serpapi', report_type: str = 'research_report', tone: str = 'Objective', query_domains: list[str] = []):
+def create_research(query: str, hard_conditions: list[str] = [], sources: list[str] = ['bilibili'], max_source_calls: int = 3, source_queries: dict[str, str] = {}, generate_report: bool = False, exclusions: list[str] = [], outline: list[str] = [], local_files: list[str] = [], source_urls: list[str] = [], purpose: str = '', preferences: list[str] = [], region: str = '', language: str = '', date_from: str | None = None, date_to: str | None = None, bilibili_backend: str = 'raw', max_results: int = 2, web_backend: str = 'public', youtube_backend: str = 'official', patents_backend: str = 'serpapi', report_type: str = 'research_report', tone: str = 'Objective', query_domains: list[str] = [], discovery_mode: Literal['plugin_search','selected_urls','host_discovered'] | None = None, host_discovery: HostDiscovery | None = None):
     """Start bounded public metadata research; returns persistent task ID and original UI URL."""
-    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report, exclusions=exclusions, outline=outline, local_files=local_files, source_urls=source_urls, purpose=purpose, preferences=preferences, region=region, language=language, date_from=date_from, date_to=date_to, bilibili_backend=bilibili_backend, max_results=max_results, web_backend=web_backend, youtube_backend=youtube_backend, patents_backend=patents_backend, report_type=report_type, tone=tone, query_domains=query_domains))
+    return request('/api/research', dict(query=query, hard_conditions=hard_conditions, sources=sources, max_source_calls=max_source_calls, source_queries=source_queries, generate_report=generate_report, exclusions=exclusions, outline=outline, local_files=local_files, source_urls=source_urls, purpose=purpose, preferences=preferences, region=region, language=language, date_from=date_from, date_to=date_to, bilibili_backend=bilibili_backend, max_results=max_results, web_backend=web_backend, youtube_backend=youtube_backend, patents_backend=patents_backend, report_type=report_type, tone=tone, query_domains=query_domains, **({'discovery_mode':discovery_mode} if discovery_mode is not None else {}), **({'host_discovery':host_discovery.model_dump()} if host_discovery is not None else {})))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
@@ -113,6 +115,17 @@ def update_clarification_draft(draft_id: str, update: UpdateDraft):
 def start_confirmed_research(draft_id: str, start: StartDraft):
     """Start the exact authorized card/version/hash under a stable idempotency key. May execute sources/model using its explicit budget. Pure source-query preflight runs before consume; invalid arxiv queries return 422 without launching. Same request retries return one fixed task; interrupted dispatch is never automatically replayed."""
     return request(draft_path(draft_id) + '/start', start.model_dump())
+
+
+# FastMCP's generated argument models otherwise silently discard unknown keys.
+# Keep advertised schemas and runtime validation aligned at all mutation boundaries.
+for _name in ('create_research', 'revise_research', 'resume_research',
+              'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research'):
+    _tool = mcp._tool_manager.get_tool(_name)
+    _args = _tool.fn_metadata.arg_model
+    _args.model_config['extra'] = 'forbid'
+    _args.model_rebuild(force=True)
+    _tool.parameters = _args.model_json_schema()
 
 
 if __name__ == '__main__':

@@ -115,7 +115,7 @@ class Store:
                         task['clarification']['dispatch_state'] = 'recovered_unstarted' if state == 'unclaimed' else 'recovered_unknown'
                         task['gaps'].append('Authorized draft task retained under its fixed ID; restart never automatically dispatches or replays it.')
                     task['gaps'].append('Service restarted; unfinished calls have unknown outcome. No automatic retry.')
-                    for entry in task.get('url_ingestion', []):
+                    for entry in task.get('url_ingestion', []) + task.get('host_discovery_reads', []):
                         if entry['status'] == 'running':
                             entry['status'] = 'unknown'
                             entry['error'] = 'Service restarted; dispatched outcome unknown; explicit resume required.'

@@ -252,6 +252,8 @@ class ClarificationStore:
                 if d['version']!=r.expected_version or d['status']=='consumed':raise Conflict('Stale version or consumed draft')
                 if r.brief is not None:
                     brief=r.brief.model_dump()
+                    if d['brief'].get('host_discovery') and not brief.get('host_discovery'):
+                        raise InvalidDraft('Retain existing host discovery in a full brief update; omission must not erase provenance.')
                     if any(brief[k]!=d['brief'][k] for k in ('hard_conditions','exclusions')):
                         raise InvalidDraft('Conditions require explicit user patch')
                     d['brief']=brief

@@ -7,6 +7,7 @@ from typing import Annotated
 from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from .models import ResearchBrief, Revision, Resume
+from .host_discovery import markdown_provenance
 from .clarification import CreateDraft, UpdateDraft, StartDraft, Conflict, InvalidDraft, InvalidLaunchRecord
 from pydantic import ValidationError
 from .storage import Store, StaleTaskError
@@ -155,7 +156,7 @@ async def export_results(task_id: TaskId, format: str = 'json'):
     if format == 'json':
         return task
     if format == 'markdown':
-        return PlainTextResponse(task['report'], media_type='text/markdown')
+        return PlainTextResponse(task['report'] + markdown_provenance(task), media_type='text/markdown')
     raise HTTPException(422, 'Supported formats: json, markdown')
 
 
@@ -170,7 +171,7 @@ async def get_source_status():
             'youtube': service.youtube_status(),
             'patents': service.patents_status(),
             'local': {'status': 'unverified' if os.environ.get('RESEARCH_LOCAL_ROOTS') else 'unconfigured', 'paid': False, 'capabilities': ['selected_files'], 'formats': ['txt', 'md', 'pdf_text_layer']},
-            'web': {**service.web.configuration_status(), 'additional_source_urls': True, 'tavily': service.tavily.configuration_status()},
+            'web': {**service.web.configuration_status(), 'additional_source_urls': True, 'host_discovery': {'schema_version':1, 'new_tasks_only':True, 'trust':'client_declared_not_authenticated'}, 'tavily': service.tavily.configuration_status()},
             'x': service.x_status()}
 
 

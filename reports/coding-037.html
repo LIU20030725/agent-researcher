@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><title>Coding037 宿主发现来源链</title><style>body{max-width:1050px;margin:40px auto;font:16px/1.6 system-ui}pre{white-space:pre-wrap;background:#f3f4f6;padding:24px}</style><h1>宿主发现来源链：离线作者验收</h1><p>13组契约、3组API、2组UI检查通过；73组相关回归通过。独立验收待进行。没有真实来源、宿主搜索或模型调用，没有部署或重启主服务。</p><p>严格有界声明、选中URL一致性、逐条读取关联、双账本、草稿hash及历史保留；片段不作正文证据。MCP与API拒绝拼错字段，增量宿主记录明确拒绝。旧签名兼容保留。</p><pre>{
+  &quot;batch&quot;: &quot;coding-037&quot;,
+  &quot;scope&quot;: &quot;New-task Codex host-discovered provenance; client declarations, not authenticated receipts or billing&quot;,
+  &quot;status&quot;: &quot;author offline checks passed; independent acceptance pending&quot;,
+  &quot;results&quot;: {
+    &quot;contract&quot;: {
+      &quot;checks&quot;: [
+        &quot;top-level typo, host run/candidate bounds and unknown HTTP string rejected&quot;,
+        &quot;18 strict schema/relation negatives: extra fields, sizes, URLs, credentials, types, selected-set/domain, duplicate IDs, counts, timestamps, receipts and failed/unknown selection&quot;,
+        &quot;declared receipt/fee basis accepted only as metadata, never authenticated or a dispatch trigger&quot;,
+        &quot;actual FastMCP mutation validation rejects typo/create and unsupported incremental provenance before dispatch&quot;,
+        &quot;actual worker: duplicate discovery A one fetch retains both IDs; B failure links candidate; persisted before HTTP, docs/evidence link only fetched content; no host snippet/model payload leakage&quot;,
+        &quot;condition revision preserves immutable declared discovery and per-URL read snapshots; Markdown omits snippets and labels declaration&quot;,
+        &quot;zero plugin budget: host declaration preserved, all selected reads pending, zero requests&quot;,
+        &quot;plain additional_source_urls remains usable, keeps old chain, never labels new C as host-discovered&quot;,
+        &quot;draft hash/version binds discovery rationale; prior version unchanged; full brief omission cannot silently erase chain&quot;,
+        &quot;old signed drafts missing new defaults consume/materialize with exact signed field set; zero dispatch&quot;,
+        &quot;complete chain/read results survive DB reopen unchanged&quot;,
+        &quot;MCP forwards typed full declaration; unsupported incremental discovery fields explicitly rejected&quot;,
+        &quot;Markdown dynamic fence exceeds all untrusted backtick runs&quot;
+      ],
+      &quot;count&quot;: 13,
+      &quot;network_attempts&quot;: [],
+      &quot;real_source_calls&quot;: 0,
+      &quot;real_model_calls&quot;: 0
+    },
+    &quot;api&quot;: {
+      &quot;checks&quot;: [
+        &quot;API rejects typo and malformed provenance&quot;,
+        &quot;API zero-budget persistence, capability marker and JSON/Markdown exports&quot;,
+        &quot;unsupported incremental host record rejected without mutation&quot;
+      ],
+      &quot;network_attempts&quot;: []
+    },
+    &quot;ui&quot;: {
+      &quot;checks&quot;: [
+        &quot;old backend refuses provenance submission; existing record remains readable and exportable&quot;,
+        &quot;modern UI preserves full provenance on submit; literal snippet inert, dynamic Markdown fence and no history fallback&quot;
+      ],
+      &quot;errors&quot;: [],
+      &quot;network&quot;: &quot;all requests fulfilled locally&quot;
+    }
+  },
+  &quot;regression_groups&quot;: {
+    &quot;additional_urls&quot;: 10,
+    &quot;excerpt_dedup&quot;: 7,
+    &quot;legacy_source_schema&quot;: 4,
+    &quot;clarification_integration&quot;: 22,
+    &quot;outbox_quarantine&quot;: 7,
+    &quot;evidence_windows&quot;: 12,
+    &quot;additional_urls_api&quot;: 2,
+    &quot;additional_urls_ui&quot;: 2,
+    &quot;clarification_browser&quot;: 7
+  },
+  &quot;boundaries&quot;: {
+    &quot;real_host_search_calls&quot;: 0,
+    &quot;real_source_calls&quot;: 0,
+    &quot;real_model_calls&quot;: 0,
+    &quot;main_restart&quot;: false,
+    &quot;deployed&quot;: false,
+    &quot;credentials_read&quot;: false
+  },
+  &quot;limitations&quot;: [
+    &quot;New tasks only; incremental host_discovery/discovery_mode rejected explicitly, ordinary additional_source_urls preserved.&quot;,
+    &quot;Host records/fee bases/call references are client declarations, not server authenticated.&quot;,
+    &quot;No search engine added and no independent search capability restoration claim.&quot;,
+    &quot;Old main8765 intentionally remains running; static UI capability gate prevents record loss.&quot;,
+    &quot;FastMCP generated mutation argument models configured extra=forbid; installed internal tool registration API used.&quot;
+  ],
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_host_discovery.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_host_discovery_api.py&quot;,
+    &quot;node scripts/check_host_discovery_ui.cjs&quot;
+  ]
+}</pre>
