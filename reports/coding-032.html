@@ -1,0 +1,130 @@
+<meta charset="utf-8"><title>追加 URL 增量读取冻结</title><style>body{max-width:1100px;margin:30px auto;font:16px/1.6 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>追加 URL 增量读取：冻结待独立测试</h1><p>10项契约、2项API、2项UI检查通过。成功A不重读；明确提交未确认旧A可进入本轮队列。逐URL保留状态/尝试/预算，恢复只处理未完成项。无真实请求，主服务未部署。</p><pre>{
+  &quot;batch&quot;: &quot;coding-032&quot;,
+  &quot;status&quot;: &quot;Incremental explicit URL ingestion frozen for independent testing; not deployed&quot;,
+  &quot;contract&quot;: [
+    &quot;reports/leader-incremental-url-contract-059.html&quot;,
+    &quot;reports/testing-059.html&quot;,
+    &quot;reports/architecture-host-discovery-001.html&quot;
+  ],
+  &quot;expected&quot;: &quot;Read only explicitly added URLs, preserve old report/history, durable per-URL outcomes and unfinished recovery with revision budget&quot;,
+  &quot;actual&quot;: &quot;Revision/Resume accept additional_source_urls max5, reject unknown fields; URL canonicalization retains path/query; task queue and attempts persist before request; zero budget stores pending; resume budget-only retries unfinished entries; no keyword search fallback&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;A plus B requests only B; actual public parser, per-URL persisted reservation; A/doc/history/report retained&quot;,
+      &quot;normalized exact duplicates ignored without requests; query differences retained; resume only unfinished&quot;,
+      &quot;zero budget saves pending list; one call cannot borrow nine old unused calls&quot;,
+      &quot;per-URL failure durable, later URL succeeds; explicit retry excludes success and retains old attempt/report&quot;,
+      &quot;cancel and DB reopen retains success/unknown/pending and spent calls; explicit resume never repeats B&quot;,
+      &quot;unsafe/domain URL and ambiguous selected-URL keyword search rejected before mutation/request&quot;,
+      &quot;new raw evidence retained but literal exclusions still applied to candidate selection&quot;,
+      &quot;explicit old selected unread A enters actionable queue and fetches with new budget; historical reservation retained&quot;,
+      &quot;actual Store recovery marks in-flight URL and attempt unknown, no automatic dispatch&quot;,
+      &quot;strict revision/resume schema rejects wrong source_urls and model-stage URL conflicts; MCP forwards explicit field&quot;
+    ],
+    &quot;count&quot;: 10,
+    &quot;network_attempts&quot;: [],
+    &quot;source_calls&quot;: &quot;MockTransport only&quot;,
+    &quot;model_calls&quot;: 0
+  },
+  &quot;api&quot;: {
+    &quot;checks&quot;: [
+      &quot;actual HTTP create/revise/resume A then B then C; partial pending recovery, preserved report and capability marker&quot;,
+      &quot;HTTP422 schema errors / HTTP409 service preflight conflicts for old field, assessment URL, ambiguous query and private URL; no mutation/calls&quot;
+    ],
+    &quot;calls&quot;: [
+      &quot;https://example.com/a&quot;,
+      &quot;https://example.com/b&quot;,
+      &quot;https://example.com/c&quot;
+    ],
+    &quot;network_attempts&quot;: []
+  },
+  &quot;ui&quot;: {
+    &quot;checks&quot;: [
+      &quot;old runtime lacks capability: URL input disabled, no request&quot;,
+      &quot;zero-budget explicit URL payload and pending display; recovery sends budget only for saved unfinished list&quot;
+    ],
+    &quot;errors&quot;: [],
+    &quot;network&quot;: &quot;all routes mocked; zero real source/model&quot;
+  },
+  &quot;regressions&quot;: {
+    &quot;legacy_signed_brief&quot;: 4,
+    &quot;clarification_backend&quot;: 22,
+    &quot;outbox_quarantine&quot;: 7,
+    &quot;assessment_boundary_clarification&quot;: 28,
+    &quot;compact_ui&quot;: 9,
+    &quot;clarification_ui&quot;: 7,
+    &quot;evidence_windows&quot;: 12
+  },
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_additional_urls.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_additional_urls_api.py&quot;,
+    &quot;node scripts/check_additional_urls_ui.cjs&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_source_schema_history.py&quot;
+  ],
+  &quot;severity&quot;: &quot;No known remaining author blocking failure; independent acceptance pending&quot;,
+  &quot;details&quot;: [
+    &quot;A successfully read plus explicit B fetches only B; current raw docs include both, immutable history and original report bytes retained.&quot;,
+    &quot;Previously selected A with no saved successful page_text is accepted when explicitly supplied again, origin legacy_selected_unconfirmed; historical consumption retained, new budget only. No automatic migration or reading inference.&quot;,
+    &quot;Known successful page_text or queue duplicates are explained; fragment/host/default-port canonicalization follows existing validate_url; distinct query strings remain distinct.&quot;,
+    &quot;Network errors do not erase URLs or prevent later allowed URL attempts. Retry requires explicit resume and new budget; successful items skipped; previous attempts retained, old error cleared after success.&quot;,
+    &quot;In-flight URL + attempt transition to unknown on actual Store recovery; no dispatch/replay at startup.&quot;,
+    &quot;Current candidate filter applies existing exclusions; report marked as historical/not regenerated for added material. No model call caused by URL addition.&quot;,
+    &quot;Initial URLs not in an incremental queue can be brought into it only by explicit re-submission if no saved success is known.&quot;,
+    &quot;Old runtime capability gate disables addition field; UI shows per-URL pending/failure and source_runs index/revision/status.&quot;,
+    &quot;Schema rejects source_urls typo and model-stage/additional URL conflicts with422; service URL/domain/ambiguous query conflicts use existing409 path, before mutation.&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Offline fake transport/browser only, no actual source/model/host-search requests.&quot;,
+    &quot;No discovery provenance or host fee assumption; explicit URLs are user-supplied read intent only.&quot;,
+    &quot;Current and old reports are not automatically regenerated; new documents and selection metadata are separately available.&quot;,
+    &quot;No main restart, deployment, database backup or root055 after. Old main service still lacks new feature.&quot;,
+    &quot;Deployment target1a1fafa remains previous freeze; current working tree includes this new batch and must not be implicitly deployed as1a1fafa.&quot;
+  ],
+  &quot;author_iterations&quot;: [
+    &quot;Initial filter metadata omission with retained report fixed by explicit current source_selection update.&quot;,
+    &quot;Initial-only URL exclusion was replaced with executable explicit legacy-unconfirmed ingestion per leader correction.&quot;,
+    &quot;API fixture corrected expected accepted202 / service409 statuses; browser fixture expanded hidden settings before input; final reruns passed.&quot;
+  ],
+  &quot;hashes&quot;: {
+    &quot;research_service/models.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;c09e2664d646c2192ba792ba7f9d8a6d21127f0cf9e39105e143103935e16d05&quot;,
+      &quot;git_blob_sha1&quot;: &quot;bccb01d5d2ea3cd1fd03279904ac494c7f6bea66&quot;
+    },
+    &quot;research_service/service.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;2825c0a927d5eadcbebbba352660f53bf18c7dadef3b7754d43c604687137b16&quot;,
+      &quot;git_blob_sha1&quot;: &quot;0949fe8644dd39dc975889f3fa106f859b4859b4&quot;
+    },
+    &quot;research_service/storage.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;fded8cd8116640a4fc4271286e33d2dd39a3c72b8838f76e8432c5a1927feb28&quot;,
+      &quot;git_blob_sha1&quot;: &quot;1ac789a77fd830277aeae674c140e10f06ec7ed2&quot;
+    },
+    &quot;research_service/app.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;ee5a67356b816cc78bcdec611efd626355c895339c4672f04c0f9c4f06a92056&quot;,
+      &quot;git_blob_sha1&quot;: &quot;c0ad601ec3d3a2cb4f7c0b1bcff3f15688c4ee6c&quot;
+    },
+    &quot;research_service/mcp_server.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;4287c660dec27bda4219c6d6d7e76b291ff457bd2f4fb8bb2524de63a99e73b7&quot;,
+      &quot;git_blob_sha1&quot;: &quot;12390aa677924fbf96f4a114572862ebdc93f938&quot;
+    },
+    &quot;research_service/static/research.js&quot;: {
+      &quot;disk_sha256&quot;: &quot;93b1eda61b499faa1ac6f0a209d71e7a3f56a0c4ead00906e5d0649614ce4281&quot;,
+      &quot;git_blob_sha1&quot;: &quot;ae6a69f531f7a4c6f23d6c54ecd4ae4c89f821c7&quot;
+    },
+    &quot;README.md&quot;: {
+      &quot;disk_sha256&quot;: &quot;2386906a42d96651e9c77f8c3e542eb2915eee2e5fd04f5bac8a46c0149a2319&quot;,
+      &quot;git_blob_sha1&quot;: &quot;6d1036d29abbf14f1870c9983185ce07b0d17724&quot;
+    },
+    &quot;scripts/check_additional_urls.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;cda4fba4dc3eba90a179f742b3971d7279a9292ee3ac1f0e64e7df42f319ddd7&quot;,
+      &quot;git_blob_sha1&quot;: &quot;42c63276c807382f09e2f4664e797d18c48ce582&quot;
+    },
+    &quot;scripts/check_additional_urls_api.py&quot;: {
+      &quot;disk_sha256&quot;: &quot;6eedae7ddf84dded7f0b9baa9d31ef297b8a380530d96292117a359e4e786434&quot;,
+      &quot;git_blob_sha1&quot;: &quot;986d5c18f7ae219fdbf4fbee63995769918c78cb&quot;
+    },
+    &quot;scripts/check_additional_urls_ui.cjs&quot;: {
+      &quot;disk_sha256&quot;: &quot;368e9346ef8ecccac9b91a6b61a8363f8e57c7de59de38fc379a67904b66029e&quot;,
+      &quot;git_blob_sha1&quot;: &quot;74de6328a32489e22a299d13eff7d079da6e4908&quot;
+    }
+  }
+}</pre>

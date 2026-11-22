@@ -184,7 +184,7 @@ class ResearchService:
                 except InvalidLaunchRecord as exc:
                     self.clarifications.quarantine_launch(launch_id, exc.code)
 
-    async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None):
+    async def invoke(self, task, operation, fn, platform='bilibili', query=None, quota=None, backend_version=None, requested_url=None):
         if task['calls_reserved'] >= task['brief']['max_source_calls']:
             raise SourceError('quota_exhausted', 'Task call limit reached; no request sent.')
         if task['calls_reserved'] >= task.get('revision_call_limit', task['brief']['max_source_calls']):
@@ -202,7 +202,14 @@ class ResearchService:
             run['backend_version'] = backend_version
             if backend_version in (YOUTUBE_PUBLIC_VERSION, PATENTS_PUBLIC_VERSION, X_VERSION):
                 run['request_accounting'] = 'at_most_one_GET_per_persisted_reservation; no_retry'
+        if requested_url is not None:
+            run.update(requested_url=requested_url, source_revision=task['revision_id'])
         task['source_runs'].append(run)
+        url_attempt = None
+        if requested_url is not None and task.get('url_ingestion_revision') == task['revision_id']:
+            entry = next(e for e in task['url_ingestion'] if e['url'] == requested_url)
+            url_attempt = {'run_index': len(task['source_runs']) - 1, 'revision_id': task['revision_id'], 'status': 'running'}
+            entry['attempts'].append(url_attempt)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
         try:
             result = await fn()
@@ -223,6 +230,8 @@ class ResearchService:
             raise SourceError('failed', run['error']) from None
         finally:
             run['finished_at'] = now()
+            if url_attempt is not None:
+                url_attempt['status'] = run['status']
             self.store.save(task)
 
     def youtube_status(self):
@@ -354,7 +363,32 @@ class ResearchService:
         finally:
             self.store.save(task)
 
+    async def added_urls_source(self, task):
+        for url in task['pending_url_ids']:
+            entry = next(e for e in task['url_ingestion'] if e['url'] == url)
+            if entry['status'] == 'success':
+                continue
+            entry['status'] = 'running'
+            try:
+                doc = await self.invoke(task, 'fetch', lambda: self.web.fetch(url, task['brief']['query']),
+                    platform='web', requested_url=url)
+                task['documents'].append(doc)
+                entry.update(status='success', document_id=doc['document_id'])
+                entry.pop('error', None)
+            except asyncio.CancelledError:
+                entry['status'] = 'unknown'
+                raise
+            except SourceError as exc:
+                entry.update(status='pending' if exc.status == 'quota_exhausted' else 'failed', error=exc.message)
+                task['gaps'].append('Additional URL ' + url + ': ' + exc.message)
+                if exc.status == 'quota_exhausted':
+                    break
+            finally:
+                self.store.save(task)
+
     async def web_source(self, task):
+        if task.get('url_ingestion_revision') == task['revision_id']:
+            return await self.added_urls_source(task)
         query = task['brief'].get('source_queries', {}).get('web', task['brief']['query'])
         selected = task['brief'].get('source_urls', [])
         domains = task['brief'].get('query_domains', [])
@@ -389,7 +423,7 @@ class ResearchService:
         if dispatch_claim is not None and (task['status'] != 'queued' or task.get('clarification', {}).get('dispatch_token') != dispatch_claim):
             self.workers.pop(task_id, None)
             return
-        retained_report = task['report'] if task.get('resume_mode') == 'assessment' else None
+        retained_report = task['report'] if (task.get('resume_mode') == 'assessment' or task.get('url_ingestion_revision') == task['revision_id']) else None
         task['status'] = 'running'
         self.store.save(task)
         try:
@@ -553,6 +587,12 @@ class ResearchService:
                         task['assessment_run'] = {'status': 'unknown', 'report_checkpoint': 'recovered',
                                                   'result': unknown}
                         task['gaps'].append('Completed report recovered from this revision checkpoint; assessment outcome remains unknown; no automatic retry.')
+            if task.get('url_ingestion_revision') == task['revision_id']:
+                materialize(task)
+                task['source_selection'] = filter_payload(task)['source_selection']
+                task['source_selection']['historical_report_relationship'] = 'Original report retained unchanged; not regenerated for additional URLs/current filters.'
+                if retained_report is not None:
+                    task['report'] = retained_report
             try:
                 self.store.save(task)
             finally:
@@ -595,7 +635,7 @@ class ResearchService:
     def resume(self, task_id, resume):
         task = self.store.get(task_id)
         allowed = ('waiting_for_input', 'cancelled', 'failed', 'interrupted')
-        if resume.mode in ('report', 'assessment'):
+        if resume.mode in ('report', 'assessment') or (resume.mode == 'sources' and (task.get('url_ingestion') or resume.additional_source_urls)):
             allowed += ('partial',)
         if resume.mode == 'assessment':
             allowed += ('completed',)
@@ -629,12 +669,51 @@ class ResearchService:
             self.store.save(resumed)
             self.workers[task_id] = asyncio.create_task(self.run(task_id))
             return resumed
-        return self.revise(task_id, Revision(hard_conditions=[], supplemental_queries=resume.supplemental_queries, additional_source_calls=resume.additional_source_calls), resume_from=task['status'])
+        if not resume.supplemental_queries and not resume.additional_source_urls and not task.get('url_ingestion'):
+            raise ValueError('No unfinished URL list; provide explicit new URLs or supplemental queries.')
+        return self.revise(task_id, Revision(hard_conditions=[], supplemental_queries=resume.supplemental_queries, additional_source_calls=resume.additional_source_calls, additional_source_urls=resume.additional_source_urls), resume_from=task['status'], resume_urls=not resume.supplemental_queries and bool(task.get('url_ingestion')))
 
-    def revise(self, task_id, revision, *, resume_from=None):
+    def revise(self, task_id, revision, *, resume_from=None, resume_urls=False):
         task = self.store.get(task_id)
         if task_id in self.workers:
             raise ValueError('Cancel or wait for the active task before revising.')
+        url_mode = bool(revision.additional_source_urls) or resume_urls
+        if 'web' in revision.supplemental_queries and (task['brief'].get('source_urls') or url_mode or task.get('url_ingestion')):
+            raise ValueError('Selected-URL tasks cannot use an ambiguous supplemental web query; supply additional_source_urls or resume unfinished URLs.')
+        if revision.supplemental_queries and not revision.additional_source_calls:
+            raise ValueError('Supplemental queries require explicit additional_source_calls.')
+        if task['brief']['max_source_calls'] + revision.additional_source_calls > 100:
+            raise ValueError('Task lifetime call limit is 100.')
+        queue = copy.deepcopy(task.get('url_ingestion', []))
+        known = {e['url'] for e in queue}
+        legacy_selected = set()
+        for supplied in task['brief'].get('source_urls', []):
+            try: legacy_selected.add(validate_url(supplied))
+            except SourceError: pass
+        for doc in task['documents']:
+            if doc.get('platform') != 'web' or doc.get('read_depth') != 'page_text':
+                continue
+            for supplied in (doc.get('requested_url'), doc.get('url')):
+                try: known.add(validate_url(supplied))
+                except SourceError: pass
+        accepted, ignored = [], []
+        for supplied in revision.additional_source_urls:
+            try: url = validate_url(supplied)
+            except SourceError as exc: raise ValueError(exc.message) from None
+            if not matches_domains(url, task['brief'].get('query_domains', [])):
+                raise ValueError('Additional URL outside explicit domain scope; no request sent.')
+            if url in known:
+                existing = next((e for e in queue if e['url'] == url), None)
+                reason = ('already_read' if existing['status'] == 'success' else 'already_queued; explicit resume can retry unfinished entry') if existing else 'saved_successful_page_text; explicit additional operation does not reread successful pages'
+                ignored.append({'url': url, 'reason': reason})
+                continue
+            known.add(url); accepted.append(url)
+            queue.append({'url': url, 'status': 'pending', 'origin': 'legacy_selected_unconfirmed' if url in legacy_selected else 'additional_url', 'prior_read_status': 'unconfirmed', 'added_revision': task['revision_id'] + 1, 'attempts': []})
+        if len(queue) > 100:
+            raise ValueError('At most 100 additional URLs per task.')
+        selected_urls = [e['url'] for e in queue if e['status'] != 'success'] if resume_urls else accepted
+        if resume_urls and not selected_urls and not revision.additional_source_urls:
+            raise ValueError('No unfinished URLs to resume.')
         for prior in task['revisions']:
             if not isinstance(prior.get('documents'), list) or not isinstance(prior.get('evidence'), list):
                 prior['citation_snapshot_status'] = 'unknown'
@@ -643,7 +722,7 @@ class ResearchService:
         snapshot = copy.deepcopy({key: task.get(key) for key in (
             'task_id', 'revision_id', 'brief', 'report', 'documents', 'evidence', 'evidence_coverage', 'evidence_schema_version', 'stage_draft',
             'assessments', 'model_run', 'assessment_run', 'retrieval_coverage',
-            'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs')})
+            'source_selection', 'source_groups', 'source_groups_revision_id', 'source_independence', 'source_runs', 'url_ingestion', 'pending_url_ids', 'url_ingestion_revision')})
         snapshot['citation_snapshot_status'] = 'available' if isinstance(snapshot['documents'], list) and isinstance(snapshot['evidence'], list) else 'unknown'
         snapshot['citation_scope'] = {'task_id': task_id, 'revision_id': task['revision_id']}
         task['revisions'].append(snapshot)
@@ -655,6 +734,8 @@ class ResearchService:
         task.pop('assessment_prior_revision', None)
         task.pop('retrieval_coverage', None)
         task.pop('source_selection', None)
+        task.pop('pending_url_ids', None)
+        task.pop('url_ingestion_revision', None)
         task['revision_id'] += 1
         if resume_from:
             task['brief']['generate_report'] = False
@@ -664,23 +745,32 @@ class ResearchService:
         task['gaps'].append('Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.')
         materialize(task)
         task['revision_delta'] = {'reused_document_ids': [d['document_id'] for d in task['documents']], 'new_source_calls': 0, 'filter_method': 'literal exclusions only; semantic condition assessment remains unknown'}
-        task['report'] = self.report(task)
+        if not url_mode:
+            task['report'] = self.report(task)
         task['revision_delta']['start_calls_reserved'] = task['calls_reserved']
         if resume_from:
             task['revision_delta']['resumed_from'] = resume_from
             task['revision_delta']['resume_policy'] = 'Explicit fresh source requests only; old unknown outcomes retained; no model restart.'
-        if revision.supplemental_queries:
-            if not revision.additional_source_calls:
+        if revision.supplemental_queries or url_mode:
+            if revision.supplemental_queries and not revision.additional_source_calls:
                 raise ValueError('Supplemental queries require an explicit additional_source_calls budget.')
             if task['brief']['max_source_calls'] + revision.additional_source_calls > 100:
                 raise ValueError('Task lifetime call limit is 100.')
             task['brief']['source_queries'] = {**task['brief'].get('source_queries', {}), **revision.supplemental_queries}
-            task['brief']['sources'] = list(dict.fromkeys(task['brief']['sources'] + list(revision.supplemental_queries)))
+            task['brief']['sources'] = list(dict.fromkeys(task['brief']['sources'] + list(revision.supplemental_queries) + (['web'] if url_mode else [])))
             task['brief']['max_source_calls'] += revision.additional_source_calls
             task['revision_call_limit'] = task['calls_reserved'] + revision.additional_source_calls
-            task['pending_sources'] = list(revision.supplemental_queries)
+            task['pending_sources'] = list(revision.supplemental_queries) + (['web'] if selected_urls else [])
             task['revision_delta']['supplemental_queries'] = revision.supplemental_queries
-            task['status'] = 'queued'
+            task['status'] = 'queued' if task['pending_sources'] and revision.additional_source_calls else 'partial'
+            if url_mode:
+                task['url_ingestion'] = queue
+                task['pending_url_ids'] = selected_urls
+                task['url_ingestion_revision'] = task['revision_id']
+                task['brief']['generate_report'] = False
+                task['revision_delta'].update(additional_source_urls=accepted, ignored_source_urls=ignored, selected_url_work=selected_urls)
+                task['source_selection'] = filter_payload(task)['source_selection']
+                task['source_selection']['historical_report_relationship'] = 'Original report retained unchanged; not regenerated for additional URLs/current filters.'
         self.store.save(task)
         if task['status'] == 'queued':
             self.workers[task_id] = asyncio.create_task(self.run(task_id))

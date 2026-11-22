@@ -50,15 +50,15 @@ def cancel_research(task_id: str):
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
-def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = [], supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0):
+def revise_research(task_id: str, hard_conditions: list[str], exclusions: list[str] = [], supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0, additional_source_urls: list[str] = []):
     """Append conditions while preserving old ones; reuses documents, marks assessment pending."""
-    return request(task_path(task_id) + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls))
+    return request(task_path(task_id) + '/revise', dict(hard_conditions=hard_conditions, exclusions=exclusions, supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, additional_source_urls=additional_source_urls))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
-def resume_research(task_id: str, supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0, mode: str = 'sources', model_call_limit: int | None = None):
+def resume_research(task_id: str, supplemental_queries: dict[str, str] = {}, additional_source_calls: int = 0, additional_source_urls: list[str] = [], mode: str = 'sources', model_call_limit: int | None = None):
     """Resume stopped work: sources needs new queries/budget; report/assessment require explicit model_call_limit and use saved material, zero source calls; assessment preserves a trusted report. Never auto-replays unknown calls."""
-    return request(task_path(task_id) + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, mode=mode, model_call_limit=model_call_limit))
+    return request(task_path(task_id) + '/resume', dict(supplemental_queries=supplemental_queries, additional_source_calls=additional_source_calls, mode=mode, model_call_limit=model_call_limit, additional_source_urls=additional_source_urls))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))

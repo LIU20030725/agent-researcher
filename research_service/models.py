@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator, model_validator
 from datetime import date
 from .domains import normalize_domains
 
@@ -70,6 +70,8 @@ class ResearchBrief(BaseModel):
 
 
 class Revision(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    additional_source_urls: list[str] = Field(default_factory=list, max_length=5)
     hard_conditions: list[str] = Field(max_length=30)
     exclusions: list[str] = Field(default_factory=list, max_length=30)
     supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(default_factory=dict, max_length=7)
@@ -77,6 +79,8 @@ class Revision(BaseModel):
 
 
 class Resume(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    additional_source_urls: list[str] = Field(default_factory=list, max_length=5)
     mode: Literal['sources', 'report', 'assessment'] = 'sources'
     supplemental_queries: dict[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local'], str] = Field(default_factory=dict, max_length=7)
     additional_source_calls: int = Field(default=0, ge=0, le=10)
@@ -85,8 +89,8 @@ class Resume(BaseModel):
     @model_validator(mode='after')
     def explicit_stage_budget(self):
         if self.mode == 'sources':
-            if not self.supplemental_queries or not self.additional_source_calls or self.model_call_limit is not None:
+            if (not (self.supplemental_queries or self.additional_source_urls or self.additional_source_calls) or (self.supplemental_queries and not self.additional_source_calls) or self.model_call_limit is not None):
                 raise ValueError('Source resume requires explicit queries/source budget and no model budget.')
-        elif self.model_call_limit is None or self.supplemental_queries or self.additional_source_calls:
+        elif self.model_call_limit is None or self.supplemental_queries or self.additional_source_calls or self.additional_source_urls:
             raise ValueError('Report resume requires explicit model_call_limit and no source requests.')
         return self
