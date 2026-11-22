@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>058 免费来源集成预检</title><style>body{max-width:960px;margin:40px auto;font:17px/1.7 system-ui;background:#111827;color:#e5e7eb}a{color:#67e8f9}td,th{border:1px solid #475569;padding:12px}table{border-collapse:collapse}</style>
+<h1>YouTube / 公共专利：真实 worker 零预算预检</h1>
+<p>固定 bac462006c067d647c85884cbe259733e71e4932，独立归档代码和新 SQLite；不修改主服务、历史任务或当前开发文件。结果：两个平台各 8 项预检通过。不是实际搜索成功或独立验收结论。</p>
+<table><tr><th>检查</th><th>YouTube</th><th>公共专利</th></tr><tr><td>public 后端参数保留、预算不越界、模型未运行</td><td>通过</td><td>通过</td></tr><tr><td>完整 create → worker → terminal 流程、额度缺口可见</td><td>通过</td><td>通过</td></tr><tr><td>来源调用为零、网络守卫无拦截尝试</td><td>通过</td><td>通过</td></tr><tr><td>关闭并重开 SQLite，完整任务相等</td><td>通过</td><td>通过</td></tr></table>
+<h2>复现与证据</h2><p>运行 coordination/leader-free-source-run-058.py --source youtube（或 patents）。默认仅执行零预算预检。输出文件在派发前独占创建，同名运行拒绝重复，避免意外重试。</p>
+<p><a href="leader-free-source-058-youtube-preflight.json">YouTube 完整任务记录</a> · <a href="leader-free-source-058-patents-preflight.json">专利完整任务记录</a></p>
+<h2>真实验证尚未执行</h2><p>脚本保留显式 --live 模式，但本轮未使用。该模式预算为搜索、详情共最多 2 次调用，仅接受之前已存在的本地代理，不启用模型、付费 API、账户 Cookie 或主库。必须在相应冻结集成独立测试后执行；失败保存，不自动再试。</p>
+<p>剩余验收：真实集成请求、原版 UI/API/MCP 结果一致、有效正文或元数据边界、研究语义质量。零预算检查无法证明外网连通、召回率、视频正文读取或专利法律结论。</p></html>
