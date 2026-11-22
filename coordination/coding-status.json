@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T15:49:46.976222+08:00",
-  "phase": "Experimental X integration frozen for independent testing; all source batches undeployed",
+  "updated_at": "2026-11-22T15:57:06.488736+08:00",
+  "phase": "Main service unchanged; read-only deployment preflight031 saved; additional_source_urls awaiting independent reproduction contract",
   "latest_commit": "1a1fafa",
   "latest_report": "reports/coding-030.html",
   "latest_snapshot": {
@@ -911,5 +911,25 @@
     "adapter_unchanged": true,
     "independent_acceptance": "pending",
     "deployed": false
+  },
+  "deployment_preflight": {
+    "commit": "9f31c49",
+    "report": "reports/coding-031.html",
+    "target": "1a1fafa",
+    "tasks": 23,
+    "active_tasks": 0,
+    "prepared_launches": 0,
+    "root055_three_unchanged": true,
+    "runtime_matches_target": true,
+    "service_pid": 43980,
+    "backup": false,
+    "restarted": false,
+    "deployed": false,
+    "automatic_approval_rejection": "Report-generation command containing illustrative backup/start code rejected as blocked by policy; no specific reason, no operation performed or retried."
+  },
+  "next_development": {
+    "scope": "additional_source_urls incremental ingestion",
+    "status": "await independent minimum reproduction; architecture read first",
+    "host_search_auto_calls": false
   }
 }
