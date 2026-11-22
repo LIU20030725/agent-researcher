@@ -19,9 +19,21 @@
     "发现testing-076-pure.json已生成但本轮读取时未提交：14项pass，范围为冻结TS内存转译、mock fetch、源码接线；A12函数组合/A13筛选边界/A14源码接线不等于真实列表API或浏览器筛选。075原9pass/2fail为旧freeze历史。076可作待正式归档的局部结果，不计最终独立浏览器验收，待测试角色提交完整报告。",
     "root构建日志leader-chinese-ui-073-build.log现有Compiled successfully与最终路由表，当前BUILD_ID为8OXz0hlpvISuFPGWgSumB；日志未提交、未含本轮独立观察的进程退出码，记录为root生产构建材料，不据此宣布服务已启动。",
     "未验项保持：中文字体/回退/视觉/窄屏，NOW/计划和writing动态展示，归档筛选点击/数据刷新，条件表与历史筛选effect，U01–U16交互/安全/下载/实际代理隔离写入。旧英文截图与纯函数不能替代。",
-    "新3100启动仍受自动审批blocked by policy限制（无更具体原因）；3101未执行，不更换端口/命令绕过、不重启服务，既有主后端/stdio限制不变。获允许执行路径后按099说明启动已构建前端，再进行浏览器验收。"
+    "新3100启动仍受自动审批blocked by policy限制（无更具体原因）；3101未执行，不更换端口/命令绕过、不重启服务，既有主后端/stdio限制不变。获允许执行路径后按099说明启动已构建前端，再进行浏览器验收。",
+    "最终补充（2026-11-23）：763bd0a正式归档076，原临时JSON哈希未变，14/14限定通过；UI075两项失败和归档筛选在纯函数/源码范围关闭。root构建材料e8ab7ed与本地一致，root确认同freeze最终build exit0。此前“未提交/待归档”为核对时历史状态，现已归档；仍未启动中文页面、无浏览器验收通过。"
   ],
   "source_calls": 0,
   "model_calls": 0,
-  "service_started": false
+  "service_started": false,
+  "final_scoped_update": {
+    "independent_test_commit": "763bd0a",
+    "independent_checks_passed": 14,
+    "failed": 0,
+    "scope": "pure functions mocked fetch and source wiring only",
+    "root_build_commit": "e8ab7ed",
+    "root_reported_build_exit_code": 0,
+    "build_id": "8OXz0hlpvISuFPGWgSumB",
+    "browser_pass": false,
+    "service_started": false
+  }
 }
