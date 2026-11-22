@@ -6,15 +6,15 @@
   "hostId": "local",
   "status": "active",
   "phase": "Incremental URL omission P2 reproduced; explicit additions under implementation",
-  "current_scope": "Testing059 fixed1a1fafa reproduces200 ignored new URLs and charged re-read oldURL on supplemental query; coding implementing explicit additional_source_urls; deployment held; real3arm pending",
-  "latest_real_scenario": "reports/leader-free-source-058.html",
+  "current_scope": "Incremental URL author10+API2+UI2 checks reported; waiting frozen032 independent validation. Old unreadA explicit recovery required. Main deployment held; real model comparison unavailable.",
+  "latest_real_scenario": "reports/leader-technical-source-060.html",
   "latest_real_ui": "reports/leader-evidence-ui-057.html",
   "latest_independent_test": "reports/testing-059.html",
   "completion": "not_accepted; real model and full source/host/comparison gates remain",
   "constraint": "no added non-token spending",
   "patent_adapter_agent": "/root/patent_adapter",
   "youtube_adapter_agent": "/root/youtube_adapter",
-  "latest_acceptance": "reports/acceptance-081-youtube-proxy-P3-closure.html",
+  "latest_acceptance": "reports/acceptance-084-youtube-diagnostic.html",
   "latest_root_audit": "reports/leader-free-source-058.html",
   "clarification": "Integration34 and fixes21 independent checks; native053 positive path; scoped acceptance065 closure; real research quality pending",
   "deep": "testing042 52/52 +043 regression16/16; root047 isolated actual UI; real quality and full defaults pending",
@@ -26,5 +26,6 @@
   "patents_public": "Actual service058 search+detail2 success abstract18claims; testing0568 groups; single sample not legal/quality acceptance",
   "body_evidence": "48185c8; testing054 8 groups; actual UI057; scoped independent acceptance077 closed, no model quality or deployment claim",
   "free_web": "Audit002 exact entity anomalib relevant10/10; two broad queries0/10; general keyword search not restored; no automatic fallback",
-  "deployment": "coding031 read-only readiness:23 tasks none active;3 selected hashes unchanged; no backup/restart. Automatic review rejected report-generation command containing illustrative deployment code; specific reason absent. No split retry."
+  "deployment": "coding031 read-only readiness:23 tasks none active;3 selected hashes unchanged; no backup/restart. Automatic review rejected report-generation command containing illustrative deployment code; specific reason absent. No split retry.",
+  "youtube_diagnostic": "98a49e8 one diagnostic GET200, raw hash preserved; frozen offline parse17; original060 failure cause unknown, not service repair"
 }
