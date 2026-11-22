@@ -11,8 +11,8 @@
     const button = (text, fn, primary = false) => { const e = node('button', text, `btn ${primary ? 'btn-primary' : 'btn-secondary'} rx-button`); e.type = 'button'; e.addEventListener('click', fn); return e; };
     const lines = text => text.split('\n').map(x => x.trim()).filter(Boolean);
     const statuses = {queued:'排队中',running:'运行中',partial:'部分完成',completed:'完成',failed:'失败',cancelled:'已取消',interrupted:'已中断',unconfigured:'未配置',auth_required:'需要登录',unverified:'有入口，尚待验证',success:'成功',empty:'成功但无结果',quota_exhausted:'额度用尽',network_error:'网络错误',rate_limited:'请求受限',unknown:'结果未知',waiting_for_input:'中断待恢复'};
-    const names = {bilibili:'B站',web:'公开网页',arxiv:'arXiv 论文',youtube:'YouTube',patents:'专利',x:'X',local:'本地资料'};
-    const explain = {bilibili:'公开搜索/详情无需用户登录；不保证字幕。',web:'需要后端可用的免费网页路线；不会启用付费兜底。',arxiv:'读取论文摘要；摘要不是全文。',youtube:'可显式选择公开元数据或官方免费 API；公开路线不读取字幕、音视频。',patents:'可显式选择公开 Google Patents 或已验证免费 SerpApi；公开路线需服务端启用。',x:'需显式有效登录态；未配置或失效时显示缺口；不会自动读取浏览器Cookie。',local:'仅允许明确选择并位于授权根目录的文件；在下方逐行输入文件完整路径；由服务端授权根目录限制访问。'};
+    const names = {bilibili:'B站',web:'公开网页',arxiv:'arXiv 论文',youtube:'YouTube',patents:'专利',x:'X（实验性）',local:'本地资料'};
+    const explain = {bilibili:'公开搜索/详情无需用户登录；不保证字幕。',web:'需要后端可用的免费网页路线；不会启用付费兜底。',arxiv:'读取论文摘要；摘要不是全文。',youtube:'可显式选择公开元数据或官方免费 API；公开路线不读取字幕、音视频。',patents:'可显式选择公开 Google Patents 或已验证免费 SerpApi；公开路线需服务端启用。',x:'实验性，默认禁用；须服务端显式启用并配置环境凭据与固定依赖解释器。准备首页、脚本、搜索各计1次，详情另计；无登录重试、自动翻页或浏览器凭据读取。',local:'仅允许明确选择并位于授权根目录的文件；在下方逐行输入文件完整路径；由服务端授权根目录限制访问。'};
     let taskId = new URLSearchParams(location.search).get('task_id'), task = null, timer = null, controller = null, generation = 0, mutation = false, filter = 'all', selectedRevision = 'current';
     let draftId=new URLSearchParams(location.search).get('draft_id'),draft=null;
     const busyStates = new Set(['queued','running']);

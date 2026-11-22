@@ -13,6 +13,8 @@ from .storage import now, StaleTaskError
 from .arxiv import Arxiv, build_query
 from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint, read_draft_checkpoint, assessment_resume_report
 from .assessment import unknown_assessments, AssessmentInputError
+from .x import X, BACKEND_VERSION as X_VERSION
+from pathlib import Path
 from .youtube import YouTube
 from .youtube_public import YouTubePublic, BACKEND_VERSION as YOUTUBE_PUBLIC_VERSION
 from .patents import Patents
@@ -190,7 +192,7 @@ class ResearchService:
         if quota and not self.store.reserve_quota(**quota):
             raise SourceError('quota_exhausted', 'Local provider quota reservation exhausted; no request sent.')
         task['calls_reserved'] += 1
-        versions = {'bilibili': 'bilibili-cli 0.6.2', 'arxiv': 'arxiv-atom-v1', 'youtube': 'youtube-data-v3', 'patents': 'serpapi-google-patents-v1', 'web': 'ddg-html+gptr-bs-utils-v1'}
+        versions = {'x': X_VERSION, 'bilibili': 'bilibili-cli 0.6.2', 'arxiv': 'arxiv-atom-v1', 'youtube': 'youtube-data-v3', 'patents': 'serpapi-google-patents-v1', 'web': 'ddg-html+gptr-bs-utils-v1'}
         run = dict(platform=platform, operation=operation, query=query or task['brief']['query'], status='running', started_at=now(), backend_version=versions[platform], result_count=0, retries=0, provider_requests=1, quota_reservation=quota)
         if platform == 'bilibili' and task['brief'].get('bilibili_backend', 'cli') == 'cli':
             run.update(provider_requests=None, command_operation_count=1, request_accounting='cli_operation_only; internal SDK HTTP count/retries not yet bounded')
@@ -198,7 +200,7 @@ class ResearchService:
             run.update(backend_version='bilibili-public-raw-v1', request_accounting='at_most_one_http_per_reserved_operation; no_retry')
         if backend_version:
             run['backend_version'] = backend_version
-            if backend_version in (YOUTUBE_PUBLIC_VERSION, PATENTS_PUBLIC_VERSION):
+            if backend_version in (YOUTUBE_PUBLIC_VERSION, PATENTS_PUBLIC_VERSION, X_VERSION):
                 run['request_accounting'] = 'at_most_one_GET_per_persisted_reservation; no_retry'
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
@@ -242,9 +244,45 @@ class ResearchService:
         public.update(paid=False, request_accounting='at_most_one_GET_per_persisted_reservation; no_retry', note='Explicit patents_backend=public and PATENTS_PUBLIC_ENABLED=1; optional PATENTS_PUBLIC_PROXY; configuration is not live verification.')
         return {**official, 'default_backend': 'serpapi', 'backends': {'serpapi': official, 'public': public}}
 
+    def x_adapter(self):
+        if os.environ.get('X_ENABLED') != '1':
+            raise SourceError('unconfigured', 'Experimental X is disabled; explicit X_ENABLED=1 required.')
+        adapter = X.from_env()
+        adapter._configured()
+        if not isinstance(adapter._helper_python, str) or not Path(adapter._helper_python).is_file():
+            raise SourceError('unconfigured', 'Explicit existing X_HELPER_PYTHON required; no installation or fallback.')
+        return adapter
+
+    def x_status(self):
+        try:
+            self.x_adapter()  # Explicit environment only, no helper execution or HTTP.
+            status = 'unverified'
+        except SourceError:
+            status = 'unconfigured'
+        return {'status': status, 'experimental': True, 'default_enabled': False, 'backend_version': X_VERSION,
+                'paid': False, 'capabilities': ['prepare_home', 'prepare_script', 'search', 'fetch'],
+                'request_accounting': 'one persistent reservation per HTTP; no_retry',
+                'note': 'Explicit X_ENABLED=1, TWITTER_AUTH_TOKEN, TWITTER_CT0 and existing X_HELPER_PYTHON. No browser credentials, CLI, retries, query refresh or implicit pagination. Configuration is not live verification.'}
+
     async def specialized(self, task, source):
         query = task['brief'].get('source_queries', {}).get(source, task['brief']['query'])
-        if source == 'youtube' and task['brief'].get('youtube_backend', 'official') == 'public':
+        if source == 'x':
+            adapter = self.x_adapter()
+            if not isinstance(query, str) or not query.strip() or len(query) > 500:
+                raise SourceError('failed', 'Provide a concise X source query of at most 500 characters; no request sent.')
+            ceiling = min(task['brief']['max_source_calls'], task.get('revision_call_limit', task['brief']['max_source_calls']))
+            if ceiling - task['calls_reserved'] < 3:
+                raise SourceError('quota_exhausted', 'X requires separately reserved home, script and search calls (at least three remaining); no request sent.')
+            await self.invoke(task, 'prepare_home', adapter.prepare_home, platform=source, query=query, backend_version=X_VERSION)
+            await self.invoke(task, 'prepare_script', adapter.prepare_script, platform=source, query=query, backend_version=X_VERSION)
+            async def search_once():
+                page = await adapter.search_page(query, task['brief']['max_results'])
+                task['source_runs'][-1].update(pagination='not_followed', has_next_cursor=bool(page.get('next_cursor')))
+                return page['documents']
+            async def call(operation, identifier=None):
+                return await self.invoke(task, operation, search_once if operation == 'search' else lambda: adapter.fetch(identifier, query),
+                                         platform=source, query=query, backend_version=X_VERSION)
+        elif source == 'youtube' and task['brief'].get('youtube_backend', 'official') == 'public':
             adapter = YouTubePublic.from_env()  # One isolated cache for this search/detail sequence.
             async def call(operation, identifier=None):
                 return await self.invoke(task, operation, lambda: adapter.search(query, task['brief']['max_results']) if operation == 'search' else adapter.fetch(identifier, query),
@@ -373,12 +411,12 @@ class ResearchService:
                         if not any(r['platform'] == 'local' for r in task['source_runs']):
                             task['source_runs'].append(dict(platform='local', status=exc.status, result_count=0, provider_requests=0, error=exc.message))
                     continue
-                if source in ('youtube', 'patents'):
+                if source in ('youtube', 'patents', 'x'):
                     try:
                         await self.specialized(task, source)
                     except SourceError as exc:
                         task['gaps'].append(source + ': ' + exc.message)
-                        if exc.status in ('quota_exhausted', 'unconfigured'):
+                        if exc.status in ('quota_exhausted', 'unconfigured') or not any(r['platform'] == source for r in task['source_runs']):
                             task['source_runs'].append(dict(platform=source, status=exc.status, result_count=0, provider_requests=0, error=exc.message))
                     continue
                 if source == 'arxiv':

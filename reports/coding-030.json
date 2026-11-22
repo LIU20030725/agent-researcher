@@ -1,0 +1,55 @@
+{
+  "batch": "coding-030",
+  "status": "Experimental X integration frozen for independent testing; disabled by default, not deployed",
+  "expected": "Explicit environment credentials only; persistent home/script/search/detail reservations; no retry, refresh, pagination or browser credentials",
+  "actual": "X_ENABLED=1 plus credentials and existing helper required; disabled branch does not call credential factory; same adapter per sequence; single-page search records cursor presence without following it; original e9597c3 adapter unchanged",
+  "checks": {
+    "checks": [
+      "actual service run: home/script/search/detail each reserved before HTTP, source/evidence persisted, no cursor follow, no model",
+      "minimum three remaining calls before setup; three-call budget retains search and refuses detail",
+      "revision ceiling cannot borrow unused calls",
+      "401 at every stage stops at one request per reservation, no auth fallback or query refresh",
+      "cancel/timeout/rate limit/endpoint change/redirect retain reservations across reopen; no retry",
+      "disabled default rejects before credential factory/helper/HTTP and reports zero requests",
+      "status is configuration-only, explicit credentials and existing helper required; no secrets exposed"
+    ],
+    "count": 7,
+    "network_attempts": [],
+    "real_source_calls": 0,
+    "real_model_calls": 0,
+    "credentials": "synthetic environment values only"
+  },
+  "regression": {
+    "youtube_integration": 9,
+    "patents_integration": 9,
+    "signed_schema_history": 4,
+    "compact_ui": 9,
+    "youtube_ui": 2,
+    "patents_ui": 2
+  },
+  "severity": "No known author blocking failure; independent and live verification pending",
+  "reproduce": [
+    ".venv/Scripts/python.exe scripts/check_x_integration.py",
+    ".venv/Scripts/python.exe scripts/check_youtube_integration.py",
+    ".venv/Scripts/python.exe scripts/check_patents_integration.py",
+    "node scripts/check_compact_ui.cjs"
+  ],
+  "limits": [
+    "No actual X/source/model requests; synthetic credentials and mocked transport/pure helpers only.",
+    "No CLI/TwitterClient/auth.get_cookies invocation, browser credential access or helper subprocess in integration fixture. Adapter pure-helper offline tests remain separate author evidence.",
+    "Configuration unverified does not establish valid credentials, compatible remote endpoint or live availability.",
+    "At least three remaining calls before home/script/search; detail needs another reservation. Cancellation and unknown outcomes retain budget.",
+    "X adapter has no ambient proxy inheritance; no new proxy capability or paid fallback added.",
+    "No media/subtitle/article or implicit next-page fetch; post text is not independent fact verification.",
+    "No main restart/deploy/cache refresh, no edits to original real task records.",
+    "Evidence 48185c8, YouTube 5cc203d and patents bac4620 remain separate frozen commits; use bac4620 signed-history compatibility fix with source integration."
+  ],
+  "hashes": {
+    "research_service/service.py": "65ecc7bbb0a51abd2b0afd571523a9cde495cbc4174272761b070fbe22fb6b93",
+    "research_service/app.py": "b57b2afd08bca8dc0eb06ffaf3d445be588cd39977fd7b96e92bba170a941a92",
+    "research_service/static/research.js": "18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4",
+    "README.md": "fa50f97c9fd782f3ca46e58d9e25c8d37b43d495ee55e86553791c45e1b40329",
+    "scripts/check_x_integration.py": "bf5c26b93f7fcdfdf5e8c76cbc342dae88d4cf220cc1f255f43f6b76c76f9d0e"
+  },
+  "adapter_sha256": "1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493"
+}

@@ -171,7 +171,7 @@ async def get_source_status():
             'patents': service.patents_status(),
             'local': {'status': 'unverified' if os.environ.get('RESEARCH_LOCAL_ROOTS') else 'unconfigured', 'paid': False, 'capabilities': ['selected_files'], 'formats': ['txt', 'md', 'pdf_text_layer']},
             'web': {**service.web.configuration_status(), 'tavily': service.tavily.configuration_status()},
-            'x': {'status': 'unconfigured', 'paid': False}}
+            'x': service.x_status()}
 
 
 @app.get('/api/quota')
