@@ -1,0 +1,176 @@
+{
+  "batch": "071",
+  "status": "read_only_migration_checklist_not_acceptance",
+  "legacy_ui_sha256": "0fa02ee1e23be0d0ef43e2922fcac807d9096a2ab393c722b19a3feeadf946b7",
+  "legacy_source": "research_service/static/research.js",
+  "legacy_source_matches_7daf83c": true,
+  "upstream_pin": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "target": "upstream/frontend/nextjs/app/(gr)",
+  "freeze": "not supplied for migration; working implementation not evaluated",
+  "evidence_types": {
+    "R": "Actual frozen Next.js build/render, computed style, interactions and screenshots using real components/assets. Read-only source inspection or detached mock component alone cannot pass R.",
+    "M": "Controlled fixture responses in real UI to test payloads, state transitions, errors and downloads; intercepted HTTP writes never establish real persistence, idempotency, source/model availability or live acceptance."
+  },
+  "execution_policy": "After freeze: inspect exact delivery/build input, use existing authorized isolated entry or intercepted artifact. No new service now; any zero-budget real API check separately scoped and labelled, no deployment or stdio retry.",
+  "checks": [
+    {
+      "id": "U01",
+      "feature": "Pinned original appearance and English UI",
+      "legacy_anchor": "start / original DOM mounting",
+      "legacy_line": 4,
+      "minimum_acceptance": "Actual (gr) routes/components, paper #EEE7D8, ink/red accents, original layout/type hierarchy and English interface; enhancements fit the original style. Preserve user/source text language. A CSS recolor of legacy HTML or screenshot-only mock does not satisfy migration.",
+      "evidence_required": "R",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U02",
+      "feature": "Complete research brief",
+      "legacy_anchor": "collectBrief",
+      "legacy_line": 107,
+      "minimum_acceptance": "Round-trip query, purpose, preferences, region, language, dates, hard conditions, exclusions, outline, domain scope, selected URLs and explicit local paths. Editing/collapsing retains values; conditions are not silently rewritten or classified as satisfied.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U03",
+      "feature": "Sources and backend capability gates",
+      "legacy_anchor": "sources",
+      "legacy_line": 101,
+      "minimum_acceptance": "Seven sources and per-source queries; online/local/hybrid presets stay synchronized. Preserve Bili raw/CLI, web public/Tavily, YouTube official/public, patent account/public choices and honest X/local constraints. Unsupported backend stays disabled; no silent route fallback or upload/whole-folder scan.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U04",
+      "feature": "Budgets and report modes",
+      "legacy_anchor": "collectBrief",
+      "legacy_line": 107,
+      "minimum_acceptance": "Source calls 0–10 and results per source 1–5 remain distinct. Model generation defaults off, explicit cost/limit meaning retained. Summary/Resource/Detailed/Deep and tone survive; controlled Detailed1 and Deep2/1/1 limits and stage-draft status remain honest. No automatic budget raise.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U05",
+      "feature": "Save/open clarification without execution",
+      "legacy_anchor": "draftCreate",
+      "legacy_line": 177,
+      "minimum_acceptance": "Create/open draft by ID and draft_id URL; raw request, brief/hash/version, blockers and validation errors visible. Save/open performs no research dispatch or local content read. ready means protocol readiness, not understanding.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U06",
+      "feature": "Clarification answers and auditable condition edits",
+      "legacy_anchor": "draftSave",
+      "legacy_line": 179,
+      "minimum_acceptance": "Retain needs_followup versus resolved answers, explicit assumption acceptance, add/replace/remove condition IDs with direct_ui evidence and modification reasons; version diffs/patch log, historical draft and consumed draft read-only; original text retained.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U07",
+      "feature": "Confirm exactly the saved draft",
+      "legacy_anchor": "draftStart",
+      "legacy_line": 183,
+      "minimum_acceptance": "Unsaved edits block start. Only ready current draft starts with expected_version, brief_hash, explicit confirmation and stable idempotency key across retry. Conflict/quarantine shown without automatic write retry; consumed draft opens fixed task.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U08",
+      "feature": "Task lifecycle, reload and history",
+      "legacy_anchor": "loadHistory",
+      "legacy_line": 97,
+      "minimum_acceptance": "Direct create, new task, task_id restore/deep-link, refresh, local health and recent local task list. Poll actual states; prevent duplicate mutation, stale poll overwrites and simultaneous active create. Cancel available only when active; retained reservations/unknown remote outcomes remain visible.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U09",
+      "feature": "Current revisions versus historical snapshots",
+      "legacy_anchor": "syncRevision",
+      "legacy_line": 77,
+      "minimum_acceptance": "Revise conditions without search, distinguish literal exclusion from semantic assessment. History uses selected snapshot report/docs/evidence/brief, never current fallback; missing old fields remain unknown. Historical create/revise/resume/cancel disabled; return to current restores editing.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U10",
+      "feature": "Documents, evidence and honest coverage",
+      "legacy_anchor": "render",
+      "legacy_line": 146,
+      "minimum_acceptance": "Source filter; document URL/depth/date/duration/subtitle status; quote IDs and locators; covered chars/ranges/omissions; model selected/omitted/never-selected candidates. Source duplicate groups and patent family are not independent corroboration. Conditions table preserves unknown, exclusion reason, evidence references and model-suggestion disclaimer.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U11",
+      "feature": "Host-discovery provenance",
+      "legacy_anchor": "discoveryDetails",
+      "legacy_line": 113,
+      "minimum_acceptance": "Readable English candidate selection/reasons and distinct selected-URL read counts; ordinary additions separate; failed/pending/running/unknown visible. Host calls/provider unknown/fee declaration separate from plugin reservations. Raw JSON secondary; same-URL candidates not double counted; historical provenance isolated; snippets never body evidence.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U12",
+      "feature": "Explicit additional URLs and recovery",
+      "legacy_anchor": "supplementalPayload",
+      "legacy_line": 64,
+      "minimum_acceptance": "Additional URLs max5; zero new budget stores queue only; targeted per-source query plus new 0–10 budget. Resume only incomplete items; prior successful URLs/reservations retained, no old-budget borrowing/model restart. Old capability gate remains; queue attempts/status visible.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U13",
+      "feature": "Separate report and assessment recovery",
+      "legacy_anchor": "resumeReport / resumeAssessment",
+      "legacy_line": 69,
+      "minimum_acceptance": "Explicit model_call_limit1–10; mode report reuses sources, assessment preserves old report. Both reject simultaneous additional URLs. Eligibility and configured ceiling stay enforced; Deep/Detailed stage drafts are not presented as resumable completed reports. No real token call during UI acceptance.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U14",
+      "feature": "Truthful exports",
+      "legacy_anchor": "download",
+      "legacy_line": 161,
+      "minimum_acceptance": "JSON exports complete task with all versions; Markdown only selected report/version plus safe provenance fence, excluding candidate title/snippet as evidence. Missing historical report refuses export; actual download bytes/name checked. No fake PDF/DOCX/chat buttons backed by incompatible upstream API.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U15",
+      "feature": "Safe content and accessible controls",
+      "legacy_anchor": "render / safeLink / syncPresentation",
+      "legacy_line": 111,
+      "minimum_acceptance": "Malicious report/source/host/draft text stays inert; no unsafe links, passive exfiltration/image loads or trusted raw HTML. Keyboard labels/focus/status announcements; collapsed invalid input expands and hidden state cannot bypass guards. Narrow viewport and overflow checked on actual render.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    },
+    {
+      "id": "U16",
+      "feature": "Correct app wiring and unsupported original features",
+      "legacy_anchor": "bindPanel / request / syncControls",
+      "legacy_line": 86,
+      "minimum_acceptance": "Actual built app uses local service endpoints and assets, not mock reports, old cookie history or legacy WebSocket flow. Original upload/chat/Azure/arbitrary MCP controls must be genuinely integrated within existing constraints or clearly disabled. Settings/backend errors preserve edits and expose honest retry without duplicate writes.",
+      "evidence_required": "R+M",
+      "execution_status": "not_run_waiting_for_freeze"
+    }
+  ],
+  "current_activity": {
+    "source_review": true,
+    "build": false,
+    "browser_render": false,
+    "mock_execution": false,
+    "app_edits": false,
+    "service_started": false,
+    "model_source_calls": 0
+  },
+  "limits": [
+    "This is a feature-retention checklist, not a passing migration verdict.",
+    "English applies to interface labels and warnings; user requests, quotes and source content are not translated automatically.",
+    "No old business regression suite rerun; no real source/model calls, keys or main DB access.",
+    "Earlier deployment/new-stdio boundaries unchanged."
+  ]
+}

@@ -70,5 +70,11 @@
       "Initial frozen Git blob SHA versus checkout SHA assertion ignored CRLF conversion; now Git hash-object checks frozen content and raw sha checks receipt bytes separately.",
       "Inventory missing-file test initially required immediate exception, but metadata omits missing file; updated assertion checks changed digest and separately actual installer rejects receipt mismatch (070 N03). Initial results preserved."
     ]
+  },
+  "nextjs_migration_071": {
+    "status": "read-only checklist prepared; awaiting freeze",
+    "groups": 16,
+    "report": "reports/testing-nextjs-migration-checklist-071.html",
+    "render_build_mock_executed": false
   }
 }
