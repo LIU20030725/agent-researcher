@@ -3,8 +3,8 @@
   "role": "coding",
   "updated_at": "2026-11-22T16:17:19.707327+08:00",
   "phase": "Separate freezes: YouTube safe diagnostics2887a78; historical body/hash dedupca63646; independent tests pending; no deployment",
-  "latest_commit": "ca63646",
-  "latest_report": "reports/coding-036.html",
+  "latest_commit": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+  "latest_report": "reports/coding-037.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -980,5 +980,28 @@
     "scope": "synthetic malformed historical records only; depth + nonempty body + response hash",
     "independent_retest": "pending",
     "deployed": false
+  },
+  "host_discovery_batch": {
+    "commit": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+    "report": "reports/coding-037.html",
+    "contract_groups": 13,
+    "api_groups": 3,
+    "ui_groups": 2,
+    "regression_groups": 73,
+    "independent_acceptance": "pending",
+    "new_tasks_only": true,
+    "incremental_host_record": "explicitly rejected; existing provenance retained; ordinary additional_source_urls supported",
+    "real_host_search_calls": 0,
+    "real_source_calls": 0,
+    "real_model_calls": 0,
+    "main_restart": false,
+    "deployed": false,
+    "trust": "client declared; not authenticated receipts or billing",
+    "top_level_unknown_fields": "ResearchBrief and FastMCP mutation arguments reject unknown fields",
+    "reproduce": [
+      ".venv/Scripts/python.exe scripts/check_host_discovery.py",
+      ".venv/Scripts/python.exe scripts/check_host_discovery_api.py",
+      "node scripts/check_host_discovery_ui.cjs"
+    ]
   }
 }
