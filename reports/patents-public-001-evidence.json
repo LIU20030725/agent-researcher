@@ -1,0 +1,65 @@
+{
+  "status": "author_offline_checks_passed_ready_for_independent_integration",
+  "module": "research_service/patents_public.py",
+  "module_sha256": "a299386a439567f309cba94ba0919b3cc8cc67009f314468b04727e0bf5cd102",
+  "checks_script": "reports/patents-public-checks.py",
+  "checks_sha256": "5819f71d3fe2d20f01feabcab5bec8650b9d8d1d97701b7d86444fbd80c4848a",
+  "checks_passed": 19,
+  "checks": [
+    "test_real_search_local_limit_and_single_get",
+    "test_real_detail_eighteen_numbered_not_21_or_58",
+    "test_redirect_no_second_get",
+    "test_bad_urls_zero_get",
+    "test_identity_mismatch",
+    "test_disabled_zero_get",
+    "test_public_search_empty_vs_invalid",
+    "test_duplicate_search_and_missing_identity",
+    "test_nested_text_not_duplicate",
+    "test_duplicate_claim_identity_downgrades",
+    "test_nested_numbered_claim_does_not_contaminate",
+    "test_missing_claims_stays_abstract",
+    "test_too_large_cap_and_headers",
+    "test_challenge_rate_limit_no_retry",
+    "test_deadline_and_cancel_unknown_single_get",
+    "test_exact_cap_does_not_request_another_chunk",
+    "test_compression_refused_before_body",
+    "test_proxy_explicit_no_auth",
+    "test_budget_reserve_before_each_operation"
+  ],
+  "fixtures": {
+    "patent-public-audit-003-search-body.txt": "35b58597c1e57eddfb9e51edda154dce041dbc34754981eda8d7cf5ee955878d",
+    "patent-public-audit-004-detail.html.txt": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57"
+  },
+  "new_live_calls": 0,
+  "model_calls": 0,
+  "paid_calls": 0,
+  "application_integration": false,
+  "config": {
+    "enabled": "PATENTS_PUBLIC_ENABLED=1",
+    "proxy": "optional explicit PATENTS_PUBLIC_PROXY; never inherited HTTP_PROXY; no credentials accepted"
+  },
+  "interface": {
+    "class": "PublicPatents / PublicPatentConfig",
+    "search": "await adapter.search(query, limit=2) -> list[document]",
+    "fetch": "await adapter.fetch(publication_id_or_exact_public_url, query=\"\") -> document",
+    "configuration_status": "unconfigured/unverified only; never claims current live verification",
+    "budget": "durable reserve 1 before each search/fetch; invalid/disabled zero GET, otherwise at most1 GET; no preflight/retry/redirect",
+    "limits": "query≤2000 chars, result limit1..10 client cap, search2,000,000 bytes/detail8MiB, HTTP timeout8 seconds, whole-operation asyncio timeout9.5seconds"
+  },
+  "errors": [
+    "unconfigured",
+    "blocked",
+    "rate_limited",
+    "too_large",
+    "failed",
+    "network_error"
+  ],
+  "notes": [
+    "Transport last_request is nonpersistent diagnostic only, not a budget ledger. Parser failure is separately propagated even if transport status says received.",
+    "Deadline cancels await; bounded pure parse runs in thread and can finish after caller timeout but cannot issue network. Async deadline is not an OS process watchdog.",
+    "Identity encoding requested; unexpected compression rejected before decoding to avoid decompression allocation risk. HTTP buffers still not a total-process-memory cap.",
+    "Exact-cap bodies conservatively stop as too_large without fetching a further chunk to determine EOF.",
+    "SerpApi normalize_patent schema reused but public provider/backend labels distinct. No SerpApi account/key API invoked.",
+    "Default public endpoint is not a promised official stable API; challenge/rate/network failures stop. Prior003/004 feasibility does not prove newly integrated service is live."
+  ]
+}

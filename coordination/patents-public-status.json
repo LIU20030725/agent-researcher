@@ -1,0 +1,18 @@
+{
+  "status": "author_offline_checks_passed_ready_for_independent_integration",
+  "released": true,
+  "report": "reports/patents-public-001.html",
+  "evidence": "reports/patents-public-001-evidence.json",
+  "module": "research_service/patents_public.py",
+  "module_sha256": "a299386a439567f309cba94ba0919b3cc8cc67009f314468b04727e0bf5cd102",
+  "offline_tests": 19,
+  "live_calls": 0,
+  "service_integration": false,
+  "files": [
+    "research_service/patents_public.py",
+    "reports/patents-public-checks.py",
+    "reports/patents-public-001.html",
+    "reports/patents-public-001-evidence.json",
+    "coordination/patents-public-status.json"
+  ]
+}

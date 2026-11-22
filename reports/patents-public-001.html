@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>公开专利独立模块001</title><style>body{font:16px/1.7 system-ui;max-width:1100px;margin:40px auto;color:#192438}td,th{border:1px solid #ccd3dd;padding:12px;text-align:left}table{border-collapse:collapse;width:100%}pre{white-space:pre-wrap;background:#f4f6fa;padding:16px}</style><h1>独立 Google Patents 公开适配模块</h1><p>已实现 research_service/patents_public.py；仅author离线验证，待coding整合与独立复验。本轮无新增live、无模型、无费用；没有改service/models/UI/tests，也没有替换现有SerpApi免费接口。</p><table><tr><th>部分</th><th>实现 / 效果</th></tr><tr><td>搜索</td><td>已记录的/xhr/query站内端点，至多1 GET。真实003响应服务端num=5返回10，因此客户端按limit1..10截断、按publication ID去重；缺结构或全无合法ID是失败，明确空cluster才是空结果。保留snippet，不标abstract。</td></tr><tr><td>详情</td><td>至多1 GET，只接受严格publication ID或精确HTTPS patents.google.com/patent/ID/lang。拒绝异host/用户信息/port/query/fragment/路径逃逸；页面主publication必须与请求一致。</td></tr><tr><td>实际正文</td><td>唯一abstract节点；claims按带CLM编号和num的节点提取。真实004得到18条，不把21个div.claim（含3wrapper）或58个claim-text误算。重复、嵌套编号、声明计数不符均降级claims未知，保留摘要；不混入其他claim。</td></tr><tr><td>来源记录</td><td>沿用normalize_patent基础字段；provider=google_patents_public，backend=google-patents-public-v1，保留原公开日期字段、正文hash、每claim文本hash/源节点ID、available/read_depth；非法/不完整日期为unknown。</td></tr><tr><td>网络与预算</td><td>无账户/cookies/key/重试/redirect/媒体。search2MB、detail8MiB，HTTP8秒、整体await9.5秒；达到cap不再取下块，未知压缩响应在解码前拒绝。每操作由service预留1次持久预算。</td></tr></table><h2>供coding集成的调用</h2><pre>from research_service.patents_public import PublicPatents, PublicPatentConfig
+adapter = PublicPatents(PublicPatentConfig(enabled=True, proxy=explicit_optional_proxy))
+# 或 PublicPatents.from_env(): PATENTS_PUBLIC_ENABLED=1 / PATENTS_PUBLIC_PROXY
+# 调用前由现有 service.invoke 持久预留 source budget 1
+results = await adapter.search(query, limit=2)
+document = await adapter.fetch(results[0]['url'], query)
+</pre><p>不硬编码代理端口，不继承进程HTTP_PROXY；proxy若设置必须显式HTTP(S)无认证URL。configuration_status只给unconfigured/unverified，不能因配置存在就标live通过。search+N个fetch的最多请求数为1+N，模块没有隐藏account/preflight。last_request只是内存诊断，不代替任务持久账本；取消/超时保留未知。</p><h2>离线验证</h2><pre>.venv/Scripts/python.exe reports/patents-public-checks.py</pre><p>19项通过：真实保存JSON/HTML、18编号claims、search客户端限量/去重、空与缺schema区分、恶意URL/redirect零额外请求、ID绑定、缺字段/日期未知、嵌套文本/编号/重复拒绝、headers和流cap、cap不取下一块、压缩前拒绝、deadline/cancel、启用/代理约束、调用预算前置。HTTP全部MockTransport；没有调用真实平台。</p><h2>限制与后续</h2><ul><li>异步deadline取消等待，纯解析在线程中运行；超时后线程可能收尾，但无网络能力。它不是OS进程硬杀watchdog，也不声称限制总进程内存。</li><li>原样到cap的正文保守当too_large，避免多取一块；服务器不遵守identity编码时拒绝，不自动降级/重试。</li><li>规范化契约复用现有SerpApi模块纯函数，但公共provider独立；family法律/独立性推断不添加。法律有效性、侵权和自由实施始终不在本模块判断范围。</li><li>需要coding新增显式backend选择、请求预算与状态落盘/UI展示；不得静默替代SerpApi或把本author检查当首发整体验收。</li></ul><p><a href="patents-public-001-evidence.json">证据、源码hash和完整测试列表</a></p><pre>{
+  &quot;status&quot;: &quot;author_offline_checks_passed_ready_for_independent_integration&quot;,
+  &quot;module&quot;: &quot;research_service/patents_public.py&quot;,
+  &quot;module_sha256&quot;: &quot;a299386a439567f309cba94ba0919b3cc8cc67009f314468b04727e0bf5cd102&quot;,
+  &quot;checks_script&quot;: &quot;reports/patents-public-checks.py&quot;,
+  &quot;checks_sha256&quot;: &quot;5819f71d3fe2d20f01feabcab5bec8650b9d8d1d97701b7d86444fbd80c4848a&quot;,
+  &quot;checks_passed&quot;: 19,
+  &quot;checks&quot;: [
+    &quot;test_real_search_local_limit_and_single_get&quot;,
+    &quot;test_real_detail_eighteen_numbered_not_21_or_58&quot;,
+    &quot;test_redirect_no_second_get&quot;,
+    &quot;test_bad_urls_zero_get&quot;,
+    &quot;test_identity_mismatch&quot;,
+    &quot;test_disabled_zero_get&quot;,
+    &quot;test_public_search_empty_vs_invalid&quot;,
+    &quot;test_duplicate_search_and_missing_identity&quot;,
+    &quot;test_nested_text_not_duplicate&quot;,
+    &quot;test_duplicate_claim_identity_downgrades&quot;,
+    &quot;test_nested_numbered_claim_does_not_contaminate&quot;,
+    &quot;test_missing_claims_stays_abstract&quot;,
+    &quot;test_too_large_cap_and_headers&quot;,
+    &quot;test_challenge_rate_limit_no_retry&quot;,
+    &quot;test_deadline_and_cancel_unknown_single_get&quot;,
+    &quot;test_exact_cap_does_not_request_another_chunk&quot;,
+    &quot;test_compression_refused_before_body&quot;,
+    &quot;test_proxy_explicit_no_auth&quot;,
+    &quot;test_budget_reserve_before_each_operation&quot;
+  ],
+  &quot;fixtures&quot;: {
+    &quot;patent-public-audit-003-search-body.txt&quot;: &quot;35b58597c1e57eddfb9e51edda154dce041dbc34754981eda8d7cf5ee955878d&quot;,
+    &quot;patent-public-audit-004-detail.html.txt&quot;: &quot;dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57&quot;
+  },
+  &quot;new_live_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;paid_calls&quot;: 0,
+  &quot;application_integration&quot;: false,
+  &quot;config&quot;: {
+    &quot;enabled&quot;: &quot;PATENTS_PUBLIC_ENABLED=1&quot;,
+    &quot;proxy&quot;: &quot;optional explicit PATENTS_PUBLIC_PROXY; never inherited HTTP_PROXY; no credentials accepted&quot;
+  },
+  &quot;interface&quot;: {
+    &quot;class&quot;: &quot;PublicPatents / PublicPatentConfig&quot;,
+    &quot;search&quot;: &quot;await adapter.search(query, limit=2) -&gt; list[document]&quot;,
+    &quot;fetch&quot;: &quot;await adapter.fetch(publication_id_or_exact_public_url, query=\&quot;\&quot;) -&gt; document&quot;,
+    &quot;configuration_status&quot;: &quot;unconfigured/unverified only; never claims current live verification&quot;,
+    &quot;budget&quot;: &quot;durable reserve 1 before each search/fetch; invalid/disabled zero GET, otherwise at most1 GET; no preflight/retry/redirect&quot;,
+    &quot;limits&quot;: &quot;query≤2000 chars, result limit1..10 client cap, search2,000,000 bytes/detail8MiB, HTTP timeout8 seconds, whole-operation asyncio timeout9.5seconds&quot;
+  },
+  &quot;errors&quot;: [
+    &quot;unconfigured&quot;,
+    &quot;blocked&quot;,
+    &quot;rate_limited&quot;,
+    &quot;too_large&quot;,
+    &quot;failed&quot;,
+    &quot;network_error&quot;
+  ],
+  &quot;notes&quot;: [
+    &quot;Transport last_request is nonpersistent diagnostic only, not a budget ledger. Parser failure is separately propagated even if transport status says received.&quot;,
+    &quot;Deadline cancels await; bounded pure parse runs in thread and can finish after caller timeout but cannot issue network. Async deadline is not an OS process watchdog.&quot;,
+    &quot;Identity encoding requested; unexpected compression rejected before decoding to avoid decompression allocation risk. HTTP buffers still not a total-process-memory cap.&quot;,
+    &quot;Exact-cap bodies conservatively stop as too_large without fetching a further chunk to determine EOF.&quot;,
+    &quot;SerpApi normalize_patent schema reused but public provider/backend labels distinct. No SerpApi account/key API invoked.&quot;,
+    &quot;Default public endpoint is not a promised official stable API; challenge/rate/network failures stop. Prior003/004 feasibility does not prove newly integrated service is live.&quot;
+  ]
+}</pre></html>
