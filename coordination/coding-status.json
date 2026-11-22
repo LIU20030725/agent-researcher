@@ -2,7 +2,7 @@
   "schema_version": 2,
   "role": "coding",
   "updated_at": "2026-11-22T16:07:33.957480+08:00",
-  "phase": "Incremental explicit URL ingestion frozen for independent testing; main service unchanged",
+  "phase": "Incremental URLs60b96c1 remain frozen; separate neutral retained-report wording5e809c7 delivered; no deployment",
   "latest_commit": "60b96c1",
   "latest_report": "reports/coding-032.html",
   "latest_snapshot": {
@@ -946,5 +946,12 @@
     "real_model_calls": 0,
     "deployed": false,
     "independent_acceptance": "pending"
+  },
+  "retained_report_ui_wording": {
+    "commit": "5e809c7",
+    "report": "reports/coding-033.html",
+    "scope": "neutral wording only",
+    "syntax_check": "pass",
+    "backend_restart": false
   }
 }
