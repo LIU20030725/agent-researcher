@@ -1060,7 +1060,7 @@
     "conclusion": "No newly identified autonomous mandatory fix. Remaining meaningful release validation requires configured real model/source/host/fee evidence, user UI acceptance, or removal of existing deployment/stdio execution hold. Specific limited evidence gaps are documented, not promoted into optional feature work."
   },
   "next_ui_migration": {
-    "status": "implementation_and_production_build_complete_preview_validation_pending",
+    "status": "production_preview_author_smoke_passed_ready_for_independent_acceptance",
     "report": "reports/coding-042.html",
     "rejection": {
       "action": "Combined prepare command: copy pinned Next source to frontend, create local project configuration/font dependencies, then npm install from official registry",
@@ -1068,7 +1068,7 @@
       "response": "No splitting, alternate-tool replay, deployment or stdio retry"
     },
     "frontend_exists": true,
-    "preview": null,
+    "preview": "http://127.0.0.1:3100",
     "upstream_clean": true,
     "preview_handoff": {
       "frontend_command": "npm run start --prefix frontend",
@@ -1094,6 +1094,12 @@
       "Readable condition table now implemented",
       "Malformed http URL safely filtered with try/catch"
     ],
-    "manifest": "frontend/MIGRATION-MANIFEST.json"
+    "manifest": "frontend/MIGRATION-MANIFEST.json",
+    "source_commit": "fa0be38fdc95a00a67f671dc7f4699bba35d60b8",
+    "browser_author_checks": 5,
+    "browser_page_errors": [],
+    "browser_external_requests": [],
+    "independent_acceptance": "pending; ready for testing071 and acceptance097",
+    "rebuild_needed": false
   }
 }

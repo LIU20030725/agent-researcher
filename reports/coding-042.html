@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Next.js migration — coding 042</title><style>body{background:#eee7d8;color:#1a1612;font:16px/1.6 Georgia;margin:48px auto;max-width:920px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}h1{font-size:34px}</style><h1>Original Next.js UI migration</h1><p>Actual pinned components, local original-family fonts, controlled local API adapter and enhanced workflows are implemented. Production build and TypeScript checks pass. Running preview/browser acceptance remains pending; this report is not a passing visual acceptance.</p><pre>{
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Next.js migration — coding 042</title><style>body{background:#eee7d8;color:#1a1612;font:16px/1.6 Georgia;margin:48px auto;max-width:920px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}img{max-width:100%}h1{font-size:34px}</style><h1>Original Next.js UI migration</h1><p>Production build, TypeScript and five author browser checks passed on frozen source fa0be38. Original paper color and all three local font families were observed loaded. Historical isolation, safe content, explicit zero-budget additional URLs and narrow-screen overflow checks passed. API responses/writes were intercepted fixtures; independent full feature and visual acceptance remain pending. No source changes or rebuild occurred while the preview was serving.</p><pre>{
   &quot;batch&quot;: &quot;042&quot;,
-  &quot;status&quot;: &quot;implementation_and_production_build_complete_preview_validation_pending&quot;,
+  &quot;status&quot;: &quot;production_preview_author_smoke_passed_ready_for_independent_acceptance&quot;,
   &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
   &quot;frontend_files&quot;: 122,
   &quot;unchanged_upstream_files&quot;: 89,
@@ -8,15 +8,61 @@
   &quot;typecheck&quot;: &quot;npm run typecheck --prefix frontend: exit 0&quot;,
   &quot;preview_url&quot;: &quot;http://127.0.0.1:3100&quot;,
   &quot;preview_command&quot;: &quot;npm run start --prefix frontend&quot;,
-  &quot;preview_running&quot;: false,
-  &quot;browser_checks&quot;: &quot;scripts/check_nextjs_ui.cjs prepared; requires leader-authorized preview&quot;,
+  &quot;preview_running&quot;: true,
+  &quot;browser_checks&quot;: {
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;Original home, local fonts and paper color&quot;,
+        &quot;style&quot;: {
+          &quot;background&quot;: &quot;rgb(238, 231, 216)&quot;,
+          &quot;body&quot;: &quot;\&quot;Instrument Sans Variable\&quot;, ui-sans-serif, system-ui, sans-serif&quot;,
+          &quot;fonts&quot;: [
+            &quot;Gelasio&quot;,
+            &quot;Gelasio&quot;,
+            &quot;Instrument Sans Variable&quot;,
+            &quot;JetBrains Mono Variable&quot;
+          ]
+        }
+      },
+      {
+        &quot;name&quot;: &quot;Real task route renders fixture evidence, conditions, malformed URL and safe report&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Historical snapshot isolated, no current provenance fallback&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Explicit added URL with zero new budget, intercepted write only&quot;
+      },
+      {
+        &quot;name&quot;: &quot;390px viewport without document overflow&quot;
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;external&quot;: [],
+    &quot;scope&quot;: &quot;Actual built Next app with intercepted local API fixtures; no real source/model or persistence claim&quot;
+  },
   &quot;source_model_calls&quot;: 0,
   &quot;upstream_tracked_clean&quot;: true,
   &quot;main_8765_unchanged&quot;: true,
   &quot;feature_groups&quot;: &quot;U01–U16 implemented for testing; independent R/M acceptance not claimed&quot;,
   &quot;limits&quot;: [
-    &quot;Browser render, downloads and interactions not yet executed against running preview.&quot;,
-    &quot;Live model, source, billing, persistence and cross-process idempotency acceptance are not established by UI build.&quot;,
+    &quot;Five author fixture checks passed against actual production Next app; full U01–U16 independent acceptance remains pending.&quot;,
+    &quot;API writes intercepted; no real persistence, idempotency, model, source or billing claim.&quot;,
     &quot;Existing 8765 backend not restarted or upgraded.&quot;
-  ]
-}</pre></html>
+  ],
+  &quot;source_commit&quot;: &quot;fa0be38fdc95a00a67f671dc7f4699bba35d60b8&quot;,
+  &quot;screenshots&quot;: {
+    &quot;home&quot;: {
+      &quot;path&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\next-home.png&quot;,
+      &quot;sha256&quot;: &quot;e044e35f3d3b3d9c6eeb2d1e957d36b7e450945ae23cbe27a69b8ad2f6b9146b&quot;
+    },
+    &quot;report&quot;: {
+      &quot;path&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\next-report.png&quot;,
+      &quot;sha256&quot;: &quot;c2a8644f226e3ad448c338a34a18f8ec61fce18ad0d1c77702904ade86a24538&quot;
+    },
+    &quot;mobile&quot;: {
+      &quot;path&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\next-mobile.png&quot;,
+      &quot;sha256&quot;: &quot;2d9d5f97ca24a64143352b5efbcdee2dd146561ca51ae829399bb08e1635c326&quot;
+    }
+  }
+}</pre><h2>Home</h2><img src="../work/next-home.png"><h2>Report fixture</h2><img src="../work/next-report.png"><h2>Narrow viewport</h2><img src="../work/next-mobile.png"></html>

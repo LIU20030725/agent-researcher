@@ -1,6 +1,6 @@
 {
   "batch": "042",
-  "status": "implementation_and_production_build_complete_preview_validation_pending",
+  "status": "production_preview_author_smoke_passed_ready_for_independent_acceptance",
   "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
   "frontend_files": 122,
   "unchanged_upstream_files": 89,
@@ -8,15 +8,61 @@
   "typecheck": "npm run typecheck --prefix frontend: exit 0",
   "preview_url": "http://127.0.0.1:3100",
   "preview_command": "npm run start --prefix frontend",
-  "preview_running": false,
-  "browser_checks": "scripts/check_nextjs_ui.cjs prepared; requires leader-authorized preview",
+  "preview_running": true,
+  "browser_checks": {
+    "checks": [
+      {
+        "name": "Original home, local fonts and paper color",
+        "style": {
+          "background": "rgb(238, 231, 216)",
+          "body": "\"Instrument Sans Variable\", ui-sans-serif, system-ui, sans-serif",
+          "fonts": [
+            "Gelasio",
+            "Gelasio",
+            "Instrument Sans Variable",
+            "JetBrains Mono Variable"
+          ]
+        }
+      },
+      {
+        "name": "Real task route renders fixture evidence, conditions, malformed URL and safe report"
+      },
+      {
+        "name": "Historical snapshot isolated, no current provenance fallback"
+      },
+      {
+        "name": "Explicit added URL with zero new budget, intercepted write only"
+      },
+      {
+        "name": "390px viewport without document overflow"
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "scope": "Actual built Next app with intercepted local API fixtures; no real source/model or persistence claim"
+  },
   "source_model_calls": 0,
   "upstream_tracked_clean": true,
   "main_8765_unchanged": true,
   "feature_groups": "U01–U16 implemented for testing; independent R/M acceptance not claimed",
   "limits": [
-    "Browser render, downloads and interactions not yet executed against running preview.",
-    "Live model, source, billing, persistence and cross-process idempotency acceptance are not established by UI build.",
+    "Five author fixture checks passed against actual production Next app; full U01–U16 independent acceptance remains pending.",
+    "API writes intercepted; no real persistence, idempotency, model, source or billing claim.",
     "Existing 8765 backend not restarted or upgraded."
-  ]
+  ],
+  "source_commit": "fa0be38fdc95a00a67f671dc7f4699bba35d60b8",
+  "screenshots": {
+    "home": {
+      "path": "H:\\codex\\skill插件安装\\research-codex\\work\\next-home.png",
+      "sha256": "e044e35f3d3b3d9c6eeb2d1e957d36b7e450945ae23cbe27a69b8ad2f6b9146b"
+    },
+    "report": {
+      "path": "H:\\codex\\skill插件安装\\research-codex\\work\\next-report.png",
+      "sha256": "c2a8644f226e3ad448c338a34a18f8ec61fce18ad0d1c77702904ade86a24538"
+    },
+    "mobile": {
+      "path": "H:\\codex\\skill插件安装\\research-codex\\work\\next-mobile.png",
+      "sha256": "2d9d5f97ca24a64143352b5efbcdee2dd146561ca51ae829399bb08e1635c326"
+    }
+  }
 }
