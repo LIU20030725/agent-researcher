@@ -25,4 +25,10 @@ with tempfile.TemporaryDirectory(dir=root/'work') as td:
   except ValueError as exc:assert 'pin' in str(exc)
   assert call.call_count==1
  checks.append('upstream lock rejected before editable build or upstream commands')
+ (t/'upstream.lock.json').write_text('{"commit":"ddd4db36208d9c8e49f3b2436efda97baecb5433"}')
+ for outputs in [[str(t),str(t/'upstream'),'wrong'],[str(t),str(t/'upstream'),'ddd4db36208d9c8e49f3b2436efda97baecb5433',' M pyproject.toml']]:
+  with patch('dependency_provenance.subprocess.check_output',side_effect=outputs):
+   try:validate_source_checkout(t);raise AssertionError('unsafe upstream accepted')
+   except ValueError:pass
+ checks.append('wrong actual upstream HEAD and tracked modifications refused before build')
 Path(root/'work/coding-build-contract.json').write_text(json.dumps({'checks':checks},indent=2),encoding='utf-8');print(len(checks),'build contract groups passed')
