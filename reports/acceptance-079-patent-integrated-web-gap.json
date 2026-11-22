@@ -1,0 +1,79 @@
+{
+  "report": "reports/acceptance-079-patent-integrated-web-gap.html",
+  "verdict": "Single patent live integrated collection verified; S06 partial; S01 keyword search not restored",
+  "patent": {
+    "freeze": "bac4620",
+    "test_commit": "1c11acd",
+    "live_evidence_commit": "ddedccb",
+    "groups": 8,
+    "source_hashes": 31,
+    "task_id": "66cff9b21cb243e9a8bebc80270c8f1e",
+    "reserved": 2,
+    "requests_recorded": 2,
+    "abstract_chars": 778,
+    "all18_claim_hashes_equal004": true,
+    "independent_readonly_SQLite_full_task_equal": true,
+    "live_html_sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57",
+    "old004_html_sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57"
+  },
+  "web_raw_verified": [
+    {
+      "url": "https://www.bing.com/search?q=anomalib&format=rss",
+      "items": 10,
+      "titles": [
+        "Anomalib Documentation — Anomalib documentation",
+        "anomalib实战学习记录：安装及训练官方数据-CSDN博客",
+        "Anomalib：使用Anomalib 2.1.0训练自己的数据集进行异常检测_anomalib数据集-CSDN博客",
+        "Anomalib：开启视觉异常检测的新篇章 - 知乎",
+        "基于 Anomalib 实现缺陷检测 (步骤 + 代码 + 加速) - 知乎",
+        "Anomalib: A Deep Learning Library for Anomaly Detection",
+        "anomalib · PyPI",
+        "【重磅升级】工业异常检测库 Anomalibv2.0正式发布-腾讯云开发者社区-腾讯云",
+        "Anomalib: A Deep Learning Library for Anomaly Detection",
+        "Anomalib：使用Anomalib 2.1.0训练自己的数据集进行异常检测"
+      ]
+    },
+    {
+      "url": "https://www.bing.com/search?q=%E5%B7%A5%E4%B8%9A%E8%A7%86%E8%A7%89%E7%BC%BA%E9%99%B7%E6%A3%80%E6%B5%8B%E5%BC%80%E6%BA%90&format=rss",
+      "items": 10,
+      "titles": [
+        "Tracking Your Shipment or Packages | FedEx",
+        "How to Return a Defective Service Part to Dell After Receiving a ...",
+        "Shipped duplicate system under same Tracking number - Dell",
+        "Truckingboards | The Premier LTL Trucking Forum & Driver Community",
+        "What Is FedEx Tracking Scam — How to Remove It",
+        "FedEx Freight | - Fedex | Truckingboards | The Premier LTL Trucking ...",
+        "FedEx 追跡詐欺とは — 削除する方法 - SensorsTechForum.com",
+        "Dell Order Support Frequently Asked Questions | FAQs",
+        "In Services Parts Return | Dell US",
+        "A week of \"out for delivery\" stop using FedEx"
+      ]
+    },
+    {
+      "url": "https://www.bing.com/search?q=%22visual+anomaly+detection%22+open+source&format=rss",
+      "items": 10,
+      "titles": [
+        "Visual Studio Code - Build what comes next",
+        "Visual Studio: IDE and Code Editor for Software Development",
+        "Visual Studio Downloads for Windows",
+        "Download Visual Studio Code - Free AI Code Editor for Mac, Linux, Windows",
+        "Latest Supported Visual C++ Redistributable Downloads",
+        "VISUAL Definition & Meaning - Merriam-Webster",
+        "Visual Studio - Wikipedia",
+        "VISUAL | English meaning - Cambridge Dictionary",
+        "Search Images - Bing",
+        "Visual - definition of visual by The Free Dictionary"
+      ]
+    }
+  ],
+  "web_assessment": "Exact project-name query anomalib returned10 topical snippets; Chinese industrial-vision and broad quoted English query returned10 each off-topic shipping/Visual Studio results (0/10 topical). Single samples, no root-cause or general-quality estimate.",
+  "limits": [
+    "No new source/model calls by acceptance.",
+    "Actual live direct ResearchService worker; API/MCP exercised offline with saved003/004 HTTP fixtures; no actual live UI or main deployment.",
+    "Claims text acquisition only, no legal conclusion, model semantic support, comparative research quality or five-topic coverage.",
+    "Saved 004 and current response text hashes matched for abstract and18 claims; complete HTML may differ between requests.",
+    "Raw RSS hashes and all30 parsed entries verified; search snippets not document-body verification.",
+    "No automatic/default fallback accepted; broad public web research remains open.",
+    "Legacy ready/prepared draft compatibility is targeted offline evidence, not all migration/deployment acceptance."
+  ]
+}
