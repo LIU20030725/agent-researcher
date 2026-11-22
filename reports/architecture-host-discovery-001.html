@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Codex 宿主发现链接 · 最小接入方案</title><style>body{font:16px/1.75 system-ui;max-width:1100px;margin:36px auto;padding:0 24px;color:#173648}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cbd5df;padding:12px;vertical-align:top;text-align:left}aside{background:#e5f6f3;padding:18px}code,pre{background:#eef2f6;padding:3px}pre{white-space:pre-wrap;padding:16px}</style>
+<h1>宿主发现 URL → 插件读取与证据归档</h1><p>2026-11-22，只读架构核查。未调用外部搜索、模型、账号或主库，未改应用/测试。依据 v0.10 §3/§4/§6 与当前 skill、models、service、MCP、web、clarification；工作区文件 SHA256 见 <a href="architecture-host-discovery-001-evidence.json">快照记录</a>。这是静态可行性方案，不是宿主真实端到端验收。</p>
+<aside><b>建议：有条件接受为 Codex-first 的显式辅助路径。</b>“宿主发现、插件实读”复用了首版已有指定链接与持久任务能力，可避免强绑定付费搜索 API。它不修复插件独立关键词搜索，不替代专用视频/专利搜索验收；不保证所有 Codex 宿主有联网工具或这些工具不另收费。</aside>
+<h2>当前已经支持什么</h2><table><tr><th>现有位置</th><th>可直接复用</th><th>缺口</th></tr>
+<tr><td>plugins/codex-research-local/skills/research/SKILL.md</td><td>宿主澄清、生成词、需求卡/目录，清晰请求不仪式确认；记录 host_attested；明确 source_urls 跳过一般网页搜索。</td><td>没有宿主搜索能力发现/费用门槛、搜索动作凭据和候选 URL 来历协议。host_attested 目前是用户需求证据通道，不是搜索工具已调用的证明。</td></tr>
+<tr><td>models.py:8–35；mcp_server.py:29–31</td><td>source_urls 最多5个，sources 含 web 时读取；query_domains、任务来源调用上限0–10；默认 generate_report=false。MCP 已传 source_urls。</td><td>没有 discovery_mode/查询结果来历字段。不得把未知字段偷偷塞进现 create_research：它无此参数；ResearchBrief 默认额外字段行为也不能当成可靠持久协议。</td></tr>
+<tr><td>service.py:357–368；web.py:386–405</td><td>source_urls 非空走 fetch，跳过 DDG/Tavily search 与 Tavily usage 检查；域名范围先校验。正文经受控 public URL 网络/类型/体积检查与原 GPTR parser，持久保存 requested_url、最终 url、fetched_at、正文深度和响应 hash。</td><td>source_runs fetch 只有平台/operation/query 等通用记录；失败 URL 缺少结构化发现结果关联。web:URL-hash 文档 ID 不是宿主调用 ID。宿主可访问页面不保证独立插件网络也能读取。</td></tr>
+<tr><td>clarification.py + service.py 固定启动</td><td>草稿无源调用，版本/hash、授权、幂等 fixed task_id 可复用。task request_origin 已区分 clarification/direct_request。</td><td>request_origin 表示任务发起方式，不该覆盖成 host_discovered；发现模式是另一个维度，应进入版本 hash 与历史快照。</td></tr></table>
+<p>当前可用手工桥接：宿主实际取得 URL 后，用已有 <code>sources=["web"], source_urls=[…], max_source_calls=N, generate_report=false</code> 创建任务；这可读网页，但没有机器可审计的发现链，不能标为完整 host-discovered 功能。max_results 约束搜索结果，不截短 selected URLs；应显式选择至多5个并按实际读取数设预算。</p>
+<h2>最小用户路径</h2><ol><li>沿已有需求卡保存目标、硬条件与目录。检查当前宿主是否确实提供适用搜索工具、权限以及费用依据；不可从“Codex”名称推断能力。宿主只规划模式或用户只要方案时，不发搜索。</li><li>在用户已授权研究范围内，按明确的小型宿主搜索上限执行，例如最多2次宿主工具调用。已有结果可直接复用，无需为了收据重搜。不得把单次工具调用当单次底层 HTTP，更不能把未知底层 fan-out 写成0。</li><li>记录真实 query、时间、实际 tool 名称与可取得调用引用、返回的原 URL/标题/摘要、宿主观察到的候选数。选至多5个链接，保留未选候选及选择原因；不能编造搜索 ID。引用不可导出时用诚实上下文定位并标 host_attested_only。</li><li>生成/更新启动卡，把选定 URLs、发现记录及插件读取预算纳入确切版本。清晰原请求覆盖该范围/成本时继续，无需额外仪式；新增付费、权限或超出范围则停在该依赖点。草稿 create/update 本身仍不得偷偷联网。</li><li>固定ID启动插件，真实 fetch 后归档正文与证据。失败保留该 URL 的状态与宿主候选关联，不能把宿主摘要降格成“插件已读正文”。报告生成仍受独立已授权模型预算，不能借宿主登录凭据启动服务端模型。</li></ol>
+<h2>建议新增的严格数据契约（待实现）</h2><pre>discovery_mode: "plugin_search" | "selected_urls" | "host_discovered"
+host_discovery:
+  schema_version: 1
+  host: "codex"                  # 声明宿主，不代表服务端认证
+  trust: "host_attested" | "receipt_available"
+  runs: [
+    {run_id, query, observed_at, tool_name,
+     call_reference: string|null, reference_kind,
+     outcome: "results"|"empty"|"failed"|"unknown",
+     results: [{result_id, rank, url, title, snippet, selected, selection_reason}],
+     returned_count, omitted_count, receipt_hash: string|null}
+  ]
+  accounting:
+    host_tool_calls_observed: integer
+    underlying_provider_requests: integer|null
+    non_token_fee_status: "verified_no_incremental"|"unknown"|"incurs_fee"
+    fee_basis_reference: string|null
+    observed_usage: object|null
+
+每个插件 fetch run / doc:
+  discovery_result_ids: [...]  # 可多次发现同一 URL
+  requested_url / final_url
+  fetch_status / document_id（成功时）
+  plugin_source_revision / evidence_ids</pre>
+<p>复用 ResearchBrief 的 source_urls 作为实际可执行白名单，host_discovery 不自行派发；host_discovered 必须有至少一个选中 URL，且选中集合与 source_urls 规范化后一致。所有外部嵌套结构 extra=forbid、长度/数量上限（建议 runs≤2、每次保存≤10候选、snippet≤1000字符），禁止持久化 token、cookie、私有账户响应或整段聊天。调用 ID 无法取得不造假；hash 只能证明已保存内容未变化，不能独立证明工具真的执行。浏览器标签/对话里的自然语言链接不自动升级成工具收据。</p><p>去重应保留“多次发现 → 同一次正文读取”的关联，不能以 URL 去重丢掉来源链。服务端验证 URL/域名与关系一致性，不以客户端布尔值认证免费或真实性。费用资料引用只作为配置依据，不把用户输入 free=true 当硬账单保证；不能在 get/read 时发账单查询或重播宿主搜索。</p>
+<h2>费用、取消与覆盖的两本账</h2><table><tr><th>范围</th><th>应如何表述/控制</th></tr>
+<tr><td>宿主搜索</td><td>只在当前实际宿主能力和费用依据符合“无新增非token支出”时启用；无法确认时标费用未知并停用自动宿主发现，用户指定链接仍可用。不注册新付费API/购买代理。宿主搜索额度、token和底层请求不是插件账本可强制控制的对象；skill 上限属于宿主执行约束，不是服务端硬预算保证。</td></tr>
+<tr><td>插件读取</td><td>沿用 invoke 持久预留与受控 fetch；每个选中URL独立计数，redirect/hop若未来开放需逐跳预留，不能以 host discovery 为由跳过。max_source_calls只覆盖插件，不含宿主工具。零预算应阻止插件外发；成本说明区分“插件未调用付费搜索API”与“整个任务无新增费用”。</td></tr>
+<tr><td>取消/重试</td><td>宿主在创建任务之前执行的搜索不受 cancel_research 追溯控制；宿主尊重当前用户取消，插件负责其任务后续请求。启动响应不确定复用同一idempotency_key；读取历史不搜、不fetch、不重跑模型。</td></tr>
+<tr><td>覆盖</td><td>展示“宿主搜索2次（底层HTTP未知）→返回X候选→选择Y→插件成功读取Z/失败K”。平台索引覆盖未知；返回某X/B站/专利网页不是专用平台搜索/详情成功。当前证据窗口缺口是另一问题，本路径不修复长正文证据覆盖或模型事实验证。</td></tr></table>
+<h2>增量实施范围与验收</h2><p>最小改动仅 skill、Brief/草稿严格schema、MCP入参、现 service/web_source 的关联记录、导出/原UI来源详情；不新增数据库服务、独立工作台、联网引擎或付费依赖。发现记录存于现任务/修订JSON并参与草稿hash；模型 payload 只需安全且必要的 provenance 摘要，host snippets 必须标 untrusted discovery metadata，不能当已抓取证据。</p><p><b>版本边界：</b>现 Revision/Resume 仅支持 supplemental_queries，没有追加 source_urls 参数。且既有 source_urls 非空时 supplemental web query 会再次走所选URLs，而非真正换关键词搜索。首个最小实现可限定新任务 host-discovered，旧任务不伪称支持追加宿主候选；若要完成增量路径，再增加显式 additional_source_urls 与对应发现记录/预算，复用历史冻结和修订账本。这是现有 F6 的小幅补齐，不应为这条辅助路径重写恢复系统。</p><ol><li>离线契约：host_discovered缺收据、URL集合不一致、未知字段、超限、错误协议必须拒绝；host_attested不升级可信认证；费用unknown不会自动执行host搜索。</li><li>隔离HTTP桩：给定selected URLs时绝不调用DDG/Tavily，预算0外发0；每URL成功/失败映射可追溯；网络错误不会把摘要伪装成正文。</li><li>持久化：草稿hash包含发现计划/选定URLs，旧版本启动拒绝；相同启动固定task_id；历史/JSON/Markdown保留两层来源且不泄漏凭据。</li><li>宿主实际验收另立样本：有工具时一次真实发现、原工具记录、插件实际正文读取及UI/导出；无工具宿主如实退到指定URL/已配置原来源。不用fixture取代真实验收。</li><li>费用验收另列证据：核对该宿主当前计费资料或可信账户配置，不臆测订阅包含所有调用。未知时不能签署“总额外费用0”，只能报告插件自身未用收费API。</li></ol>
+<p><b>Leader决策建议：</b>将其写入现来源池为“Codex宿主辅助发现（能力/费用条件启用）+ 指定网页实读”，明确保留插件独立网页检索缺口。先补轻量 provenance 契约，再做有凭据的真实宿主执行记录验收；无需新增付费搜索依赖。所有权已释放，本报告不授权实现或调用外部工具。</p></html>

@@ -1,0 +1,15 @@
+{
+  "mode": "read-only static audit; no external requests/model/credentials/DB access",
+  "sha256": {
+    "plugins/codex-research-local/skills/research/SKILL.md": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe",
+    "research_service/models.py": "58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853",
+    "research_service/service.py": "65ecc7bbb0a51abd2b0afd571523a9cde495cbc4174272761b070fbe22fb6b93",
+    "research_service/mcp_server.py": "c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea",
+    "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+    "research_service/clarification.py": "99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42",
+    "../search-research-plugin-plan/第一版方案.md": "779ad6848e210259ce6a5881d107410282b2388488163bffebd7f86e347d9c62"
+  },
+  "external_requests": 0,
+  "model_calls": 0,
+  "application_modified": false
+}
