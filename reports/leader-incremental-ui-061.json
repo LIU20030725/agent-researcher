@@ -1097,5 +1097,7 @@
       "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
     }
   },
-  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-incremental-702cece2db\\isolated.sqlite3"
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-incremental-702cece2db\\isolated.sqlite3",
+  "server_finished": true,
+  "server_outbound_attempts": []
 }

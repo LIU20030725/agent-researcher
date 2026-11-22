@@ -5,4 +5,4 @@
 <p><a href="leader-incremental-ui-061.json">任务与服务记录</a> · <a href="leader-incremental-ui-061-ax.txt">当前版界面文本</a> · <a href="leader-incremental-ui-061-history-ax.txt">历史只读界面文本</a></p>
 <h2>发现的问题与范围</h2><p>P3 文案：追加 URL 保留报告时页面显示“仅补评估保留历史报告原文”，误用 assessment-only 语境。已交编码修正为适合实际操作的说明。pending 尚为英文状态，可读性可进一步优化。</p>
 <p>独立 testing060 发现另一个 P2：旧成功 text_excerpt 网页被当作未确认而重复读取。本次界面样本为 page_text，不覆盖该问题，不能据此关闭整个增量 URL 缺陷。主服务重启、真实新增 URL 读取、MCP/UI 提交链路和研究质量亦不在本次通过范围。</p>
-<p>临时查看器只使用隔离任务库并自动结束。最终服务退出及外连守卫记录以 JSON 为准；服务守卫不等于浏览器全网拦截证明。</p></html>
+<p>临时查看器只使用隔离任务库并自动结束。已观察进程 exit 0，JSON 记录 server_finished=true、server_outbound_attempts=[]；服务守卫不等于浏览器全网拦截证明。</p></html>
