@@ -112,7 +112,7 @@
     },
     {
       "path": "app/(gr)/_components/TaskEvidence.tsx",
-      "sha256": "609ce71f91f7b0c58ff16f0c4c54a109b36a6a893b76caa961bb572e80c17fe9",
+      "sha256": "d5cd24da3ffd0bfa57e8778ebdb908f9c1d0c00cdb8d7bfac77b42c9ba23a8df",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -310,7 +310,7 @@
     },
     {
       "path": "lib/research/labels.ts",
-      "sha256": "4de338a22d849919e1f47817e3a492974d83c28a3c894c3733c52f120976a5f3",
+      "sha256": "fd8707f586ee357a422f8e9d81a5d0bedfd485bf88881c39d68c3c920f4f73c1",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -737,6 +737,12 @@
     {
       "path": "UPSTREAM-NOTICE.md",
       "sha256": "ce066052409fbb5648d5c23b4bf35ba72f53c16c5a2122f1d5411603af647f91",
+      "upstream_sha256": null,
+      "change": "added"
+    },
+    {
+      "path": "lib/research/presentation.ts",
+      "sha256": "72dc40f6ac2dd9e6f6bd63ccfb98fdc0cc08976e4906f438589f81004028921c",
       "upstream_sha256": null,
       "change": "added"
     }
