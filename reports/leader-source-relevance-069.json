@@ -1,0 +1,166 @@
+{
+  "scope": "Leader manual interpretation of saved fields, not independent expert review or model quality acceptance",
+  "source": "reports\\leader-source-coverage-065-live.json",
+  "source_sha256": "4bc423764222624430d7644e909d5fa3fb9aa30d4bb07f3ab081d06f344f4719",
+  "new_source_calls": 0,
+  "new_model_calls": 0,
+  "rows": [
+    {
+      "query": "robot grasping",
+      "platform": "youtube",
+      "document_id": "youtube:jAhpRolF-zg",
+      "title": "Modern Robotics, Chapter 12:  Grasping and Manipulation",
+      "url": "https://www.youtube.com/watch?v=jAhpRolF-zg",
+      "read_depth": "metadata",
+      "judgment": "标题相关",
+      "reason": "机器人抓取与操作课程标题直接对应问题；没有字幕或正文，不能推断技术细节。",
+      "fields_reviewed": [
+        "title",
+        "author"
+      ],
+      "published_at": null
+    },
+    {
+      "query": "robot grasping",
+      "platform": "patents",
+      "document_id": "patents:GB2548959A",
+      "title": "Robotic gripping device system and method",
+      "url": "https://patents.google.com/patent/GB2548959A/en",
+      "read_depth": "abstract",
+      "judgment": "摘要相关",
+      "reason": "已读摘要明确描述计算机控制的机器人末端手指与不同物体抓取；权利要求未被接受，不能据此比较保护范围。",
+      "fields_reviewed": [
+        "title",
+        "abstract",
+        "snippet",
+        "claims"
+      ],
+      "published_at": "2017-10-04"
+    },
+    {
+      "query": "solid state battery",
+      "platform": "youtube",
+      "document_id": "youtube:FHc1HenZof8",
+      "title": "Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan",
+      "url": "https://www.youtube.com/watch?v=FHc1HenZof8",
+      "read_depth": "metadata",
+      "judgment": "标题相关",
+      "reason": "标题明确提及固态电池；没有读取内容，不能把标题的产业判断当作事实。",
+      "fields_reviewed": [
+        "title",
+        "author"
+      ],
+      "published_at": null
+    },
+    {
+      "query": "solid state battery",
+      "platform": "patents",
+      "document_id": "patents:US10886558B2",
+      "title": "Battery module",
+      "url": "https://patents.google.com/patent/US10886558B2/en",
+      "read_depth": "claims",
+      "judgment": "具体条件未确认",
+      "reason": "摘要与7项权利要求描述电池堆叠压力调节；已读字段不足以确认固态电池条件。不能据此断言整篇不相关。",
+      "fields_reviewed": [
+        "title",
+        "abstract",
+        "snippet",
+        "claims"
+      ],
+      "published_at": "2021-01-05"
+    },
+    {
+      "query": "industrial heat pump",
+      "platform": "youtube",
+      "document_id": "youtube:fViJHCFBjO0",
+      "title": "Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡",
+      "url": "https://www.youtube.com/watch?v=fViJHCFBjO0",
+      "read_depth": "metadata",
+      "judgment": "标题相关",
+      "reason": "标题明确提及工业热泵；效率倍数仅是标题主张，没有工况、基准或独立证据。",
+      "fields_reviewed": [
+        "title",
+        "author"
+      ],
+      "published_at": null
+    },
+    {
+      "query": "industrial heat pump",
+      "platform": "patents",
+      "document_id": "patents:US11573557B2",
+      "title": "Methods and systems of industrial processes with self organizing data …",
+      "url": "https://patents.google.com/patent/US11573557B2/en",
+      "read_depth": "snippet",
+      "judgment": "具体条件未确认",
+      "reason": "仅已读片段涉及工业加热过程的数据采集，未确立热泵技术关联；详情超限，不等于检索无结果。",
+      "fields_reviewed": [
+        "title",
+        "abstract",
+        "snippet",
+        "claims"
+      ],
+      "published_at": "2023-02-07"
+    },
+    {
+      "query": "semiconductor wafer inspection",
+      "platform": "youtube",
+      "document_id": "youtube:KmILHLrUJOQ",
+      "title": "Chroma Model 7940 Wafer Chip Inspection System",
+      "url": "https://www.youtube.com/watch?v=KmILHLrUJOQ",
+      "read_depth": "metadata",
+      "judgment": "标题相关",
+      "reason": "标题包含晶圆芯片检测系统；不能推断检测指标、部署成本或实际效果。",
+      "fields_reviewed": [
+        "title",
+        "author"
+      ],
+      "published_at": null
+    },
+    {
+      "query": "ultrasound image reconstruction",
+      "platform": "youtube",
+      "document_id": "youtube:SJvS0aQUuks",
+      "title": "UQxBIOIMG101x 4.6.3 3D Reconstruction",
+      "url": "https://www.youtube.com/watch?v=SJvS0aQUuks",
+      "read_depth": "metadata",
+      "judgment": "具体条件未确认",
+      "reason": "标题仅写3D重建，频道为生物医学成像；不足以确认超声成像模态。",
+      "fields_reviewed": [
+        "title",
+        "author"
+      ],
+      "published_at": null
+    }
+  ],
+  "not_run": [
+    {
+      "source": "patents",
+      "domain": "semiconductor",
+      "query": "semiconductor wafer inspection",
+      "reason": "Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform"
+    },
+    {
+      "source": "patents",
+      "domain": "medical_imaging",
+      "query": "ultrasound image reconstruction",
+      "reason": "Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform"
+    }
+  ],
+  "summary": {
+    "title_related_only": 4,
+    "abstract_related": 1,
+    "specific_condition_unconfirmed": 3,
+    "not_run": 2
+  },
+  "limits": [
+    "Top-one saved sample per executed query; no search recall/precision estimate.",
+    "No video watched or transcript read; publication timestamps unknown for all five YouTube documents.",
+    "No legal opinion or patent validity determination; assessment only addresses topic matching.",
+    "Original HTTP bodies not retained in this sample, so response hashes cannot be independently recomputed."
+  ],
+  "next_required": [
+    "Use confirmed research constraints and evidence-linked assessment to keep unconfirmed candidates visibly distinct from supported conclusions.",
+    "Two unexecuted patent topics remain not_run. Empty-result, pagination and time-filter live coverage cannot be inferred from these records.",
+    "Evaluate relevance and unsupported claims during the authorized real-model three-arm comparison; these eight records cannot substitute for that evaluation."
+  ]
+}

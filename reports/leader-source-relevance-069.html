@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>已采集来源相关性复核</title><style>body{font:16px/1.7 system-ui;max-width:1200px;margin:30px auto;padding:20px}td,th{padding:12px;border:1px solid #ccc;vertical-align:top}table{border-collapse:collapse}pre{white-space:pre-wrap}</style><h1>已采集来源相关性复核</h1><p>仅检查既有记录，零新增来源和模型调用。4条仅标题相关、1条摘要相关、3条具体条件未确认，另2题未执行。这不是产品准确率，也不是独立专家验收。</p><table><tr><th>平台</th><th>查询</th><th>标题</th><th>读取深度</th><th>判断</th><th>依据与限制</th></tr><tr><td>youtube</td><td>robot grasping</td><td>Modern Robotics, Chapter 12:  Grasping and Manipulation</td><td>metadata</td><td>标题相关</td><td>机器人抓取与操作课程标题直接对应问题；没有字幕或正文，不能推断技术细节。</td></tr><tr><td>patents</td><td>robot grasping</td><td>Robotic gripping device system and method</td><td>abstract</td><td>摘要相关</td><td>已读摘要明确描述计算机控制的机器人末端手指与不同物体抓取；权利要求未被接受，不能据此比较保护范围。</td></tr><tr><td>youtube</td><td>solid state battery</td><td>Solid-State Batteries Could Put America Back In The Battery Race — Here&#x27;s The Plan</td><td>metadata</td><td>标题相关</td><td>标题明确提及固态电池；没有读取内容，不能把标题的产业判断当作事实。</td></tr><tr><td>patents</td><td>solid state battery</td><td>Battery module</td><td>claims</td><td>具体条件未确认</td><td>摘要与7项权利要求描述电池堆叠压力调节；已读字段不足以确认固态电池条件。不能据此断言整篇不相关。</td></tr><tr><td>youtube</td><td>industrial heat pump</td><td>Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers &amp; Chillers! 🌍💡</td><td>metadata</td><td>标题相关</td><td>标题明确提及工业热泵；效率倍数仅是标题主张，没有工况、基准或独立证据。</td></tr><tr><td>patents</td><td>industrial heat pump</td><td>Methods and systems of industrial processes with self organizing data …</td><td>snippet</td><td>具体条件未确认</td><td>仅已读片段涉及工业加热过程的数据采集，未确立热泵技术关联；详情超限，不等于检索无结果。</td></tr><tr><td>youtube</td><td>semiconductor wafer inspection</td><td>Chroma Model 7940 Wafer Chip Inspection System</td><td>metadata</td><td>标题相关</td><td>标题包含晶圆芯片检测系统；不能推断检测指标、部署成本或实际效果。</td></tr><tr><td>youtube</td><td>ultrasound image reconstruction</td><td>UQxBIOIMG101x 4.6.3 3D Reconstruction</td><td>metadata</td><td>具体条件未确认</td><td>标题仅写3D重建，频道为生物医学成像；不足以确认超声成像模态。</td></tr></table><h2>完整记录与剩余验证</h2><pre>{
+  &quot;scope&quot;: &quot;Leader manual interpretation of saved fields, not independent expert review or model quality acceptance&quot;,
+  &quot;source&quot;: &quot;reports\\leader-source-coverage-065-live.json&quot;,
+  &quot;source_sha256&quot;: &quot;4bc423764222624430d7644e909d5fa3fb9aa30d4bb07f3ab081d06f344f4719&quot;,
+  &quot;new_source_calls&quot;: 0,
+  &quot;new_model_calls&quot;: 0,
+  &quot;rows&quot;: [
+    {
+      &quot;query&quot;: &quot;robot grasping&quot;,
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;document_id&quot;: &quot;youtube:jAhpRolF-zg&quot;,
+      &quot;title&quot;: &quot;Modern Robotics, Chapter 12:  Grasping and Manipulation&quot;,
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=jAhpRolF-zg&quot;,
+      &quot;read_depth&quot;: &quot;metadata&quot;,
+      &quot;judgment&quot;: &quot;标题相关&quot;,
+      &quot;reason&quot;: &quot;机器人抓取与操作课程标题直接对应问题；没有字幕或正文，不能推断技术细节。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;author&quot;
+      ],
+      &quot;published_at&quot;: null
+    },
+    {
+      &quot;query&quot;: &quot;robot grasping&quot;,
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;document_id&quot;: &quot;patents:GB2548959A&quot;,
+      &quot;title&quot;: &quot;Robotic gripping device system and method&quot;,
+      &quot;url&quot;: &quot;https://patents.google.com/patent/GB2548959A/en&quot;,
+      &quot;read_depth&quot;: &quot;abstract&quot;,
+      &quot;judgment&quot;: &quot;摘要相关&quot;,
+      &quot;reason&quot;: &quot;已读摘要明确描述计算机控制的机器人末端手指与不同物体抓取；权利要求未被接受，不能据此比较保护范围。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;abstract&quot;,
+        &quot;snippet&quot;,
+        &quot;claims&quot;
+      ],
+      &quot;published_at&quot;: &quot;2017-10-04&quot;
+    },
+    {
+      &quot;query&quot;: &quot;solid state battery&quot;,
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;document_id&quot;: &quot;youtube:FHc1HenZof8&quot;,
+      &quot;title&quot;: &quot;Solid-State Batteries Could Put America Back In The Battery Race — Here&#x27;s The Plan&quot;,
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=FHc1HenZof8&quot;,
+      &quot;read_depth&quot;: &quot;metadata&quot;,
+      &quot;judgment&quot;: &quot;标题相关&quot;,
+      &quot;reason&quot;: &quot;标题明确提及固态电池；没有读取内容，不能把标题的产业判断当作事实。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;author&quot;
+      ],
+      &quot;published_at&quot;: null
+    },
+    {
+      &quot;query&quot;: &quot;solid state battery&quot;,
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;document_id&quot;: &quot;patents:US10886558B2&quot;,
+      &quot;title&quot;: &quot;Battery module&quot;,
+      &quot;url&quot;: &quot;https://patents.google.com/patent/US10886558B2/en&quot;,
+      &quot;read_depth&quot;: &quot;claims&quot;,
+      &quot;judgment&quot;: &quot;具体条件未确认&quot;,
+      &quot;reason&quot;: &quot;摘要与7项权利要求描述电池堆叠压力调节；已读字段不足以确认固态电池条件。不能据此断言整篇不相关。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;abstract&quot;,
+        &quot;snippet&quot;,
+        &quot;claims&quot;
+      ],
+      &quot;published_at&quot;: &quot;2021-01-05&quot;
+    },
+    {
+      &quot;query&quot;: &quot;industrial heat pump&quot;,
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;document_id&quot;: &quot;youtube:fViJHCFBjO0&quot;,
+      &quot;title&quot;: &quot;Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers &amp; Chillers! 🌍💡&quot;,
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=fViJHCFBjO0&quot;,
+      &quot;read_depth&quot;: &quot;metadata&quot;,
+      &quot;judgment&quot;: &quot;标题相关&quot;,
+      &quot;reason&quot;: &quot;标题明确提及工业热泵；效率倍数仅是标题主张，没有工况、基准或独立证据。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;author&quot;
+      ],
+      &quot;published_at&quot;: null
+    },
+    {
+      &quot;query&quot;: &quot;industrial heat pump&quot;,
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;document_id&quot;: &quot;patents:US11573557B2&quot;,
+      &quot;title&quot;: &quot;Methods and systems of industrial processes with self organizing data …&quot;,
+      &quot;url&quot;: &quot;https://patents.google.com/patent/US11573557B2/en&quot;,
+      &quot;read_depth&quot;: &quot;snippet&quot;,
+      &quot;judgment&quot;: &quot;具体条件未确认&quot;,
+      &quot;reason&quot;: &quot;仅已读片段涉及工业加热过程的数据采集，未确立热泵技术关联；详情超限，不等于检索无结果。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;abstract&quot;,
+        &quot;snippet&quot;,
+        &quot;claims&quot;
+      ],
+      &quot;published_at&quot;: &quot;2023-02-07&quot;
+    },
+    {
+      &quot;query&quot;: &quot;semiconductor wafer inspection&quot;,
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;document_id&quot;: &quot;youtube:KmILHLrUJOQ&quot;,
+      &quot;title&quot;: &quot;Chroma Model 7940 Wafer Chip Inspection System&quot;,
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=KmILHLrUJOQ&quot;,
+      &quot;read_depth&quot;: &quot;metadata&quot;,
+      &quot;judgment&quot;: &quot;标题相关&quot;,
+      &quot;reason&quot;: &quot;标题包含晶圆芯片检测系统；不能推断检测指标、部署成本或实际效果。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;author&quot;
+      ],
+      &quot;published_at&quot;: null
+    },
+    {
+      &quot;query&quot;: &quot;ultrasound image reconstruction&quot;,
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;document_id&quot;: &quot;youtube:SJvS0aQUuks&quot;,
+      &quot;title&quot;: &quot;UQxBIOIMG101x 4.6.3 3D Reconstruction&quot;,
+      &quot;url&quot;: &quot;https://www.youtube.com/watch?v=SJvS0aQUuks&quot;,
+      &quot;read_depth&quot;: &quot;metadata&quot;,
+      &quot;judgment&quot;: &quot;具体条件未确认&quot;,
+      &quot;reason&quot;: &quot;标题仅写3D重建，频道为生物医学成像；不足以确认超声成像模态。&quot;,
+      &quot;fields_reviewed&quot;: [
+        &quot;title&quot;,
+        &quot;author&quot;
+      ],
+      &quot;published_at&quot;: null
+    }
+  ],
+  &quot;not_run&quot;: [
+    {
+      &quot;source&quot;: &quot;patents&quot;,
+      &quot;domain&quot;: &quot;semiconductor&quot;,
+      &quot;query&quot;: &quot;semiconductor wafer inspection&quot;,
+      &quot;reason&quot;: &quot;Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform&quot;
+    },
+    {
+      &quot;source&quot;: &quot;patents&quot;,
+      &quot;domain&quot;: &quot;medical_imaging&quot;,
+      &quot;query&quot;: &quot;ultrasound image reconstruction&quot;,
+      &quot;reason&quot;: &quot;Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform&quot;
+    }
+  ],
+  &quot;summary&quot;: {
+    &quot;title_related_only&quot;: 4,
+    &quot;abstract_related&quot;: 1,
+    &quot;specific_condition_unconfirmed&quot;: 3,
+    &quot;not_run&quot;: 2
+  },
+  &quot;limits&quot;: [
+    &quot;Top-one saved sample per executed query; no search recall/precision estimate.&quot;,
+    &quot;No video watched or transcript read; publication timestamps unknown for all five YouTube documents.&quot;,
+    &quot;No legal opinion or patent validity determination; assessment only addresses topic matching.&quot;,
+    &quot;Original HTTP bodies not retained in this sample, so response hashes cannot be independently recomputed.&quot;
+  ],
+  &quot;next_required&quot;: [
+    &quot;Use confirmed research constraints and evidence-linked assessment to keep unconfirmed candidates visibly distinct from supported conclusions.&quot;,
+    &quot;Two unexecuted patent topics remain not_run. Empty-result, pagination and time-filter live coverage cannot be inferred from these records.&quot;,
+    &quot;Evaluate relevance and unsupported claims during the authorized real-model three-arm comparison; these eight records cannot substitute for that evaluation.&quot;
+  ]
+}</pre></html>
