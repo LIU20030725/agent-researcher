@@ -34,6 +34,7 @@ body = section('尚未完成产品验收', '<p>继续复用实际 GPT Researcher
     f'<p>独立矩阵：{e(matrix.get("overall", "未验证"))}；{e(dict(counts))}。完整要求未验收，不按测试数量推断完成度。</p>')
 
 latest = [
+    ('leader-build-readiness-addendum-068.html', '继续推进：本地安装构建锁与产物核验', '独立审计发现仍可自主完成的C04/F15工程收尾，已交编码；不等待模型，不新增可搬迁发行格式。'),
     ('leader-readiness-audit-067.html', '完整第一版交付前核对', '保留39项要求和7个关键门槛；结论尚未完成，真实模型和三组对比仍未运行。'),
     ('leader-readable-host-ui-066.html', '原版深色界面的中文来源摘要', '实际浏览器验证默认摘要、计数与待读状态；模拟发现、零预算，不是真实宿主搜索。'),
     ('leader-source-coverage-065.html', '五领域真实免费来源补测', '16次来源请求：YouTube五题元数据；专利两题详情、一题超限、两题未执行。没有模型调用或自动重试。'),
