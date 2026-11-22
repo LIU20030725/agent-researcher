@@ -1,22 +1,178 @@
 {
-  "iteration": 58,
-  "freeze": "5cc203d",
-  "status": "pass",
-  "regression": "testing052 nonstring proxy AttributeError closed by independent direct constructor check",
-  "expected": "SourceError unconfigured sanitized zero HTTP",
-  "actual": {
-    "exception_type": "SourceError",
-    "status": "unconfigured",
-    "message": "Provide an explicit HTTP(S) proxy address without credentials or path."
+  "iteration": 59,
+  "freeze": "1a1fafa",
+  "status": "gap_reproduced",
+  "severity": "P2 contract ambiguity / silently ignored URL addition",
+  "observations": {
+    "initial": {
+      "task_id": "d342fcadf7bc46f59a67a09beb05d3c9",
+      "status": "completed",
+      "source_urls": [
+        "https://example.com/old-a"
+      ]
+    },
+    "url_only_revision": {
+      "http_status": 200,
+      "status": "partial",
+      "calls_reserved": 1,
+      "source_urls": [
+        "https://example.com/old-a"
+      ],
+      "revision_delta": {
+        "reused_document_ids": [
+          "web:67a96268b83e5338e23ad6068628019d2a0228cb659bba213b26342efb776c54"
+        ],
+        "new_source_calls": 0,
+        "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+        "start_calls_reserved": 1
+      },
+      "new_url_present": false
+    },
+    "supplemental_revision": {
+      "http_status": 200,
+      "status": "partial",
+      "source_urls": [
+        "https://example.com/old-a"
+      ],
+      "calls_reserved": 2,
+      "documents": [
+        "https://example.com/old-a"
+      ],
+      "last_request": {
+        "url": "https://example.com/old-a",
+        "task_id": "d342fcadf7bc46f59a67a09beb05d3c9",
+        "revision": 3,
+        "calls_reserved": 2,
+        "operation": "fetch",
+        "query": "read additional new-b material"
+      },
+      "report": "# selected URL collection\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Fixture /old-a — https://example.com/old-a (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+      "gaps": [
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ]
+    },
+    "resume": {
+      "http_status": 200,
+      "status": "partial",
+      "source_urls": [
+        "https://example.com/old-a"
+      ],
+      "calls_reserved": 2,
+      "last_request": {
+        "url": "https://example.com/old-a",
+        "task_id": "6ca38c1944ec429ab8a51d2111b8c065",
+        "revision": 2,
+        "calls_reserved": 2,
+        "operation": "fetch",
+        "query": "resume with new-b"
+      },
+      "documents": [
+        "https://example.com/old-a"
+      ],
+      "gaps": [
+        "Cancelled; dispatched requests cannot be recalled.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ]
+    },
+    "new_task_control": {
+      "status": "completed",
+      "source_urls": [
+        "https://example.com/new-b"
+      ],
+      "calls_reserved": 1
+    }
   },
-  "http_clients_created": 0,
+  "calls": [
+    {
+      "url": "https://example.com/old-a",
+      "task_id": "d342fcadf7bc46f59a67a09beb05d3c9",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "selected URL collection"
+    },
+    {
+      "url": "https://example.com/old-a",
+      "task_id": "d342fcadf7bc46f59a67a09beb05d3c9",
+      "revision": 3,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "read additional new-b material"
+    },
+    {
+      "url": "https://example.com/old-a",
+      "task_id": "6ca38c1944ec429ab8a51d2111b8c065",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "selected URL collection"
+    },
+    {
+      "url": "https://example.com/old-a",
+      "task_id": "6ca38c1944ec429ab8a51d2111b8c065",
+      "revision": 2,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "resume with new-b"
+    },
+    {
+      "url": "https://example.com/new-b",
+      "task_id": "2e820a210eb3437792638303f5f0ce8b",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "selected URL collection"
+    }
+  ],
   "network_attempts": [],
   "model_calls": 0,
+  "design_limit": "Revision and Resume declare no source_urls. Existing selected URLs take priority over supplemental web search queries; current supported behavior is re-fetch old selected URLs.",
+  "defect": "API accepts unknown source_urls with HTTP200 and silently drops it. Supplemental query consumes new budget fetching old A, finishes partial in both observed revision/resume cases, and never collects B. No false completed task status reproduced; any external claim that URL append is complete is unsupported.",
+  "suggested_minimal_contract": [
+    "Until append exists, reject unknown source_urls in Revision/Resume with422; explicitly explain selected-URL supplemental queries re-read existing URLs.",
+    "Add a distinct additional_source_urls list with strict schema, validated public URLs/domain scope, stable deduplication, bounded combined set, explicit additional_source_calls.",
+    "Persist append intent and actual requested URLs per revision/run before dispatch; fetch only newly accepted URLs, preserve old documents/evidence/history.",
+    "Keep retry/refresh of old URLs a distinct explicit action; supplemental query alone must not be described as discovering new material when selected URLs override search.",
+    "Return accepted/skipped/failed URLs and coverage gaps; completed must not imply ignored additions were read."
+  ],
+  "limits": [
+    "Minimal offline API/service reproduction only; no host discovery feature, MCP/UI implementation test or app edits.",
+    "Actual Web fetch/get/parser with only _single network seam routed to MockTransport; DNS/TLS/live fetching untested.",
+    "Old URL refresh may be intentional; absence of append is a feature limitation. Silent acceptance and claimed user-intent completion are separate contract concerns."
+  ],
   "hashes": {
-    "research_service/__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
-    "research_service/youtube_public.py": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b",
-    "research_service/bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
-    "research_service/storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303"
+    "research_service\\app.py": "b57b2afd08bca8dc0eb06ffaf3d445be588cd39977fd7b96e92bba170a941a92",
+    "research_service\\arxiv.py": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+    "research_service\\assessment.py": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9",
+    "research_service\\bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service\\bilibili_raw.py": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+    "research_service\\clarification.py": "99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42",
+    "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+    "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+    "research_service\\domains.py": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+    "research_service\\evidence.py": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477",
+    "research_service\\evidence_windows.py": "d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c",
+    "research_service\\gptr.py": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f",
+    "research_service\\gptr_worker.py": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52",
+    "research_service\\instance_identity.py": "dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64",
+    "research_service\\launcher.py": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+    "research_service\\local.py": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+    "research_service\\mcp_server.py": "c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea",
+    "research_service\\models.py": "58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853",
+    "research_service\\ownership.py": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+    "research_service\\patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+    "research_service\\patents_public.py": "ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe",
+    "research_service\\service.py": "65ecc7bbb0a51abd2b0afd571523a9cde495cbc4174272761b070fbe22fb6b93",
+    "research_service\\source_associations.py": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+    "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "research_service\\storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303",
+    "research_service\\tavily.py": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+    "research_service\\web.py": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+    "research_service\\x.py": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+    "research_service\\youtube.py": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8",
+    "research_service\\youtube_public.py": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b",
+    "research_service\\__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8"
   },
-  "scope": "Only proxy_url=123 constructor regression; no broader rerun or live test."
+  "completion_distinction": "Initial task and new-task control complete their selected URL collection. Both revision and resume are partial; source_run success means old A fetch succeeded, not B collected."
 }
