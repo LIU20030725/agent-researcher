@@ -1,0 +1,50 @@
+{
+  "batch": "045",
+  "finding": "UI077-P1-01",
+  "root_cause": "运行中的 Next 内部 URL 使用 localhost；浏览器页面使用127.0.0.1。旧校验直接比较 nextUrl.origin 导致同源请求403。",
+  "evidence": {
+    "author_live": [
+      {
+        "method": "GET",
+        "path": "/api/local/health",
+        "client_host": "127.0.0.1:3100",
+        "client_origin": null,
+        "status": 200,
+        "body": "health response received"
+      },
+      {
+        "method": "POST",
+        "path": "/api/local/api/clarifications",
+        "client_host": "127.0.0.1:3100",
+        "client_origin": "http://127.0.0.1:3100",
+        "status": 403,
+        "body": "{\"detail\":\"Same origin required\"}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/local/api/clarifications",
+        "client_host": "127.0.0.1:3100",
+        "client_origin": "https://evil.invalid",
+        "status": 403,
+        "body": "{\"detail\":\"Same origin required\"}"
+      }
+    ],
+    "leader_reported_get_comparison": {
+      "Origin http://127.0.0.1:3100": 403,
+      "Origin http://localhost:3100": 200,
+      "Origin https://outside.invalid": 403
+    },
+    "internal_header_limits": "未在服务器中新增日志或读取内部请求；内部URL主机名由实际对照和 Next 实现推断。"
+  },
+  "fix": "以严格限定为127.0.0.1/localhost/[::1]的实际Host构造期望Origin，精确匹配主机和端口；忽略forwarded-host；写入必须带Origin和application/json；cross-site拒绝。保留写开关与后端loopback限制。",
+  "checks": [
+    "npm run typecheck --prefix frontend: exit0",
+    "node scripts/check_next_origin.cjs: 4 groups passed; backend fetch mocked",
+    "实际旧构建 GET health 200；两次安全无效{} POST均403，没有创建草稿或任务"
+  ],
+  "dist_dir": "RESEARCH_UI_DIST_DIR仅允许.next或.next-verify；新增.next-verify忽略规则；start-next-ui.ps1 -VerifiedBuild选择验证构建并检查BUILD_ID；默认.next不变。",
+  "state": "源码待root在.next-verify构建。未build当前.next，未启动/停止服务。新实现尚未部署或真实浏览器复验。",
+  "fees": 0,
+  "model_source_calls": 0,
+  "main_database_writes": 0
+}

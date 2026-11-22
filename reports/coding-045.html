@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>生产同源校验修复 045</title><style>body{background:#eee7d8;color:#1a1612;max-width:960px;margin:40px auto;font:16px/1.7 serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}</style><h1>同源写入误拒修复与独立构建目录</h1><pre>{
+  &quot;batch&quot;: &quot;045&quot;,
+  &quot;finding&quot;: &quot;UI077-P1-01&quot;,
+  &quot;root_cause&quot;: &quot;运行中的 Next 内部 URL 使用 localhost；浏览器页面使用127.0.0.1。旧校验直接比较 nextUrl.origin 导致同源请求403。&quot;,
+  &quot;evidence&quot;: {
+    &quot;author_live&quot;: [
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/local/health&quot;,
+        &quot;client_host&quot;: &quot;127.0.0.1:3100&quot;,
+        &quot;client_origin&quot;: null,
+        &quot;status&quot;: 200,
+        &quot;body&quot;: &quot;health response received&quot;
+      },
+      {
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/local/api/clarifications&quot;,
+        &quot;client_host&quot;: &quot;127.0.0.1:3100&quot;,
+        &quot;client_origin&quot;: &quot;http://127.0.0.1:3100&quot;,
+        &quot;status&quot;: 403,
+        &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Same origin required\&quot;}&quot;
+      },
+      {
+        &quot;method&quot;: &quot;POST&quot;,
+        &quot;path&quot;: &quot;/api/local/api/clarifications&quot;,
+        &quot;client_host&quot;: &quot;127.0.0.1:3100&quot;,
+        &quot;client_origin&quot;: &quot;https://evil.invalid&quot;,
+        &quot;status&quot;: 403,
+        &quot;body&quot;: &quot;{\&quot;detail\&quot;:\&quot;Same origin required\&quot;}&quot;
+      }
+    ],
+    &quot;leader_reported_get_comparison&quot;: {
+      &quot;Origin http://127.0.0.1:3100&quot;: 403,
+      &quot;Origin http://localhost:3100&quot;: 200,
+      &quot;Origin https://outside.invalid&quot;: 403
+    },
+    &quot;internal_header_limits&quot;: &quot;未在服务器中新增日志或读取内部请求；内部URL主机名由实际对照和 Next 实现推断。&quot;
+  },
+  &quot;fix&quot;: &quot;以严格限定为127.0.0.1/localhost/[::1]的实际Host构造期望Origin，精确匹配主机和端口；忽略forwarded-host；写入必须带Origin和application/json；cross-site拒绝。保留写开关与后端loopback限制。&quot;,
+  &quot;checks&quot;: [
+    &quot;npm run typecheck --prefix frontend: exit0&quot;,
+    &quot;node scripts/check_next_origin.cjs: 4 groups passed; backend fetch mocked&quot;,
+    &quot;实际旧构建 GET health 200；两次安全无效{} POST均403，没有创建草稿或任务&quot;
+  ],
+  &quot;dist_dir&quot;: &quot;RESEARCH_UI_DIST_DIR仅允许.next或.next-verify；新增.next-verify忽略规则；start-next-ui.ps1 -VerifiedBuild选择验证构建并检查BUILD_ID；默认.next不变。&quot;,
+  &quot;state&quot;: &quot;源码待root在.next-verify构建。未build当前.next，未启动/停止服务。新实现尚未部署或真实浏览器复验。&quot;,
+  &quot;fees&quot;: 0,
+  &quot;model_source_calls&quot;: 0,
+  &quot;main_database_writes&quot;: 0
+}</pre></html>

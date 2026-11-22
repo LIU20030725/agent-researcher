@@ -4,7 +4,7 @@
   "files": [
     {
       "path": ".gitignore",
-      "sha256": "403ffa70b489557bcdf610489c3f476bacf6daf1783c4f87c8448bc13cc6fdb0",
+      "sha256": "fb5d74c36af61e80fb7a0c04544af8b57269977361de9a32d98558fa74a5ceab",
       "upstream_sha256": "72ab79652ff0462f2bd4623d0268d3269ac7d768021bd14ac6ba8725152dcb8f",
       "change": "adapted"
     },
@@ -256,7 +256,7 @@
     },
     {
       "path": "app/api/local/[...path]/route.ts",
-      "sha256": "c3cff72b2b001263f16a931b2f5e49c2a1fbbc8ed5df8b17280cfa903b34cb38",
+      "sha256": "21892d33ed143dea4b0c05d16144a286196e5903d59f070e571701ada1001da5",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -346,7 +346,7 @@
     },
     {
       "path": "next.config.mjs",
-      "sha256": "10486432d08070d30c372a120458b0b88d32e2ebb78f1f369a61b3aba131e7d7",
+      "sha256": "6f66863065e683fd1d91800ae838c3a677835bea5c57d4b3781a888b3f52eb01",
       "upstream_sha256": "d9bc53f19f45dd12346a70d355bc9496a8f5ddf133fc8cf3f25d17f50fe51e6e",
       "change": "adapted"
     },
@@ -712,7 +712,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "356b17ef0ddc286a643d7d2d475b3ec21982d4dd2502e32faa6738d6a9daefcf",
+      "sha256": "f358893ebab36da0ece4a71916db189178dcccd2ef3dd185816097da82982e6c",
       "upstream_sha256": "1cb3170a5fa822500178a6d4bdab5d726e1efbefd87a455542e973935499a7c9",
       "change": "adapted"
     },
@@ -749,6 +749,12 @@
     {
       "path": "lib/research/archive.ts",
       "sha256": "11c0c18fd13e95e8d7b8452062a9898091380fab8c4894d41896cfc3fe485226",
+      "upstream_sha256": null,
+      "change": "added"
+    },
+    {
+      "path": "lib/research/origin.ts",
+      "sha256": "3b02f1da082d8d6a7b55841de31cb23e17cce945913c8dcfd1431d97af98b4d9",
       "upstream_sha256": null,
       "change": "added"
     }

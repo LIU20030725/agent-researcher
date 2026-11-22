@@ -29,3 +29,9 @@ See `UPSTREAM-NOTICE.md`, `UPSTREAM-LICENSE`, `PREPARATION.json` and `MIGRATION-
 ## 中文界面与修复
 
 真实产品路由已中文化；协议枚举、原始接口诊断、用户需求和来源内容保持原值。未记录耗时显示“未记录”，只展示已记录的来源/模型阶段。条件表使用所选版本的模型建议并保留字面排除信息；切换版本重置来源筛选。此轮仅完成类型检查，需停服后重建并由独立测试验证。
+
+## 独立验证构建（不覆盖运行中的 .next）
+
+仅构建：在 PowerShell 设置 `$env:RESEARCH_UI_DIST_DIR='.next-verify'`，然后运行 `npm run build --prefix frontend`。配置仅允许 `.next` 和 `.next-verify`，其他路径会直接报错。此步骤不启动服务。
+
+新构建确认完成后，由用户停止原有前端，再手动运行 `./scripts/start-next-ui.ps1 -VerifiedBuild`。启动脚本检查所选目录的 BUILD_ID；默认不带参数仍使用 `.next`。脚本不会自动停止任何进程。

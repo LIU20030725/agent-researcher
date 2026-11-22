@@ -1,9 +1,10 @@
 import {NextRequest, NextResponse} from 'next/server';
+import {isLocalSameOrigin} from '@/lib/research/origin';
 export const dynamic='force-dynamic';
 async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const path='/'+params.path.join('/');
  if(!/^\/(health|api\/(sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
- const origin=req.headers.get('origin');if(origin&&origin!==req.nextUrl.origin)return NextResponse.json({detail:'Same origin required'},{status:403});
+ if(!isLocalSameOrigin(req.headers,req.method))return NextResponse.json({detail:'Same origin required'},{status:403});
  const backend=new URL(process.env.RESEARCH_UI_BACKEND||'http://127.0.0.1:8767');
  if(backend.protocol!=='http:'||!['127.0.0.1','localhost'].includes(backend.hostname)||backend.username||backend.password)return NextResponse.json({detail:'Explicit loopback backend required'},{status:503});
  if(req.method!=='GET'&&process.env.RESEARCH_UI_ALLOW_WRITES!=='1')return NextResponse.json({detail:'Preview is read-only. Enable writes only for an explicitly selected backend.'},{status:403});
