@@ -1,0 +1,369 @@
+<meta charset="utf-8"><title>部署前只读检查</title><style>body{max-width:1100px;margin:30px auto;font:16px/1.6 system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>部署前检查：未重启服务</h1><p>固定提交 1a1fafa；23 个任务，无活动任务或 prepared launch；root055 三任务不变。运行文件匹配目标，上游干净，已安装 launcher 指向本项目。</p><p>报告生成命令遭自动审批拒绝，未执行。没有拆分重试备份或停启，主8765保持旧服务。具体拒绝记录、状态和后续验证步骤如下。</p><pre>{
+  &quot;checked_at&quot;: &quot;2026-11-22T15:54:19.753774+08:00&quot;,
+  &quot;target_commit&quot;: &quot;1a1fafa4ad177335fdb298d81059bc22e8730921&quot;,
+  &quot;health_before&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+    &quot;paid_sources&quot;: false,
+    &quot;build_hash&quot;: &quot;52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496&quot;,
+    &quot;ui_build_hash&quot;: &quot;18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;expected_after&quot;: {
+    &quot;build_hash&quot;: &quot;10478adba8ad945b60ad3f1829e7e57b0cdcd6100424add8379074112766c8b0&quot;,
+    &quot;ui_build_hash&quot;: &quot;18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4&quot;,
+    &quot;instance_id&quot;: &quot;8dadfbbce6b39ccc077c37567c94f23913dc058aa1e9f84d44e2bc4d43bea947&quot;,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+  },
+  &quot;tasks&quot;: {
+    &quot;api_list_count&quot;: 23,
+    &quot;db_total&quot;: 23,
+    &quot;active_all_db&quot;: [],
+    &quot;api_list_matches_default_database&quot;: true,
+    &quot;prepared_launch_count&quot;: 0,
+    &quot;root055_selected&quot;: [
+      {
+        &quot;task_id&quot;: &quot;26b66aa8c37b419a92b70957492f4d25&quot;,
+        &quot;status&quot;: &quot;partial&quot;,
+        &quot;canonical_sha256&quot;: &quot;21b74dc0d2020edeb79113119af2fd7ba9637debbb687d840e9769e362904022&quot;,
+        &quot;root055_unchanged&quot;: true
+      },
+      {
+        &quot;task_id&quot;: &quot;7ed4b164080c405cbd1ac386b2ff082b&quot;,
+        &quot;status&quot;: &quot;partial&quot;,
+        &quot;canonical_sha256&quot;: &quot;6fc2e0323857e16b241bbe1e929b7ca24690043efb10e1f7dcae8ef4c1352f41&quot;,
+        &quot;root055_unchanged&quot;: true
+      },
+      {
+        &quot;task_id&quot;: &quot;b976dc623c0f48128a02e0c227ace904&quot;,
+        &quot;status&quot;: &quot;partial&quot;,
+        &quot;canonical_sha256&quot;: &quot;0c13300f1c227b56f84a44063812e12589bf8d59efd07a61f297a5b0d972aa0f&quot;,
+        &quot;root055_unchanged&quot;: true
+      }
+    ]
+  },
+  &quot;launcher&quot;: {
+    &quot;installed_config_matches_package&quot;: true,
+    &quot;installed_config&quot;: {
+      &quot;mcpServers&quot;: {
+        &quot;codex-research-local&quot;: {
+          &quot;command&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\.venv\\Scripts\\python.exe&quot;,
+          &quot;args&quot;: [
+            &quot;-m&quot;,
+            &quot;research_service.launcher&quot;
+          ]
+        }
+      }
+    },
+    &quot;loaded_module&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\research_service\\launcher.py&quot;,
+    &quot;healthy_now_read_only&quot;: false,
+    &quot;ensure_service_called&quot;: false
+  },
+  &quot;manifest&quot;: [
+    {
+      &quot;path&quot;: &quot;.mcp.json&quot;,
+      &quot;git_blob&quot;: &quot;f4ce757952f6ded724c7693bfd539e45ccb3a98f&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;82f25d0fc6dbadef53f6505b653682cdfb32083b3f1f80903bc68d3dae9e9fa6&quot;
+    },
+    {
+      &quot;path&quot;: &quot;plugins/codex-research-local/.codex-plugin/plugin.json&quot;,
+      &quot;git_blob&quot;: &quot;208b89d290a7fcb9a756f9f1f473cf15c67342df&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222&quot;
+    },
+    {
+      &quot;path&quot;: &quot;plugins/codex-research-local/.mcp.json&quot;,
+      &quot;git_blob&quot;: &quot;017120d8079419b74a272eb4a375aeb44cc7a3ed&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;2dba73a599dd29200a794463ee4eb74b4a18ff6c5c8aea85fed60e0320aa21a4&quot;
+    },
+    {
+      &quot;path&quot;: &quot;plugins/codex-research-local/skills/research/SKILL.md&quot;,
+      &quot;git_blob&quot;: &quot;677798bbd2ca28778e25c63e10db0e98d93aec01&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe&quot;
+    },
+    {
+      &quot;path&quot;: &quot;pyproject.toml&quot;,
+      &quot;git_blob&quot;: &quot;6a2ae6b6d492c597a44d2b3632d514fe4e5d9bc2&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;52d7fb2e18beefac9640c3652cc018edcfa0b70698fe1e41a6abfae9da8679d1&quot;
+    },
+    {
+      &quot;path&quot;: &quot;requirements.gptr.lock.txt&quot;,
+      &quot;git_blob&quot;: &quot;c6bc5d55f2582700a6ec83be589f383821d3ac56&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135&quot;
+    },
+    {
+      &quot;path&quot;: &quot;requirements.lock.txt&quot;,
+      &quot;git_blob&quot;: &quot;234102d741a6ae2fe798c648ef72629cffb113f8&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/__init__.py&quot;,
+      &quot;git_blob&quot;: &quot;a5db9ac64087348ea2ba3c94be7d7e4e0be6d64b&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/app.py&quot;,
+      &quot;git_blob&quot;: &quot;8941af058416082dcdf65f452557e65f77dfc7fb&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;b57b2afd08bca8dc0eb06ffaf3d445be588cd39977fd7b96e92bba170a941a92&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/arxiv.py&quot;,
+      &quot;git_blob&quot;: &quot;79debf7bb37f24670fbaff93d946e2a2261638fc&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/assessment.py&quot;,
+      &quot;git_blob&quot;: &quot;72ee6e56bd2fbfb19936abef00deea75ab2c3153&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/bilibili.py&quot;,
+      &quot;git_blob&quot;: &quot;44dedfea2eb5c8d1566a900b2337705f79ba2415&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/bilibili_raw.py&quot;,
+      &quot;git_blob&quot;: &quot;ed9b07cd1766ce30be41f70729f568905551a59f&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/clarification.py&quot;,
+      &quot;git_blob&quot;: &quot;e96e82bc298702e4a91a10c04016e1e1365f0e64&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/deep.py&quot;,
+      &quot;git_blob&quot;: &quot;762ac45f0d24cc34b434a55c07036b6fc1e3109d&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/detailed.py&quot;,
+      &quot;git_blob&quot;: &quot;ccaea6f3b09962664b279d66cd91087f12d8514a&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/domains.py&quot;,
+      &quot;git_blob&quot;: &quot;bd1ff267c1ab58c7414f5dc4f224c4e7bc9e6f21&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/evidence.py&quot;,
+      &quot;git_blob&quot;: &quot;bb05a8349494c29ff22d2dedf948c36fd1c449e3&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/evidence_windows.py&quot;,
+      &quot;git_blob&quot;: &quot;a68eefd5a4b5e41d8cc13966034cd48c49cd8a76&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;b5c0e4be0ba654859419ad7b5562aa1fb14be29700a63215fbcfd32ee1f6da2e&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/gptr.py&quot;,
+      &quot;git_blob&quot;: &quot;01921f8f74609ddaf818c8d996734c220596cd06&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/gptr_worker.py&quot;,
+      &quot;git_blob&quot;: &quot;5f37629850b9929d5efc23f1e19b20c22834f333&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/instance_identity.py&quot;,
+      &quot;git_blob&quot;: &quot;2f44ce23abdd368fb17632b3e36b7d56a6473ff9&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;4469df99e89e48048beb4e7f78ddfdbe88192e1803a314ae4358664f0d946b4e&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/launcher.py&quot;,
+      &quot;git_blob&quot;: &quot;90b306c60d99bdbdc60c83367668ee938523874e&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/local.py&quot;,
+      &quot;git_blob&quot;: &quot;0e1a58d62e80228774a1a7e72d2fe1114cf09360&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/mcp_server.py&quot;,
+      &quot;git_blob&quot;: &quot;b9aa61439086e6757084395a989407e48f6f9ed9&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/models.py&quot;,
+      &quot;git_blob&quot;: &quot;23d6e7c31950541f24e08b413d217fa998db0e64&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/ownership.py&quot;,
+      &quot;git_blob&quot;: &quot;878e325547ff7cd550d9d1966cedffa1a8f6c3be&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/patents.py&quot;,
+      &quot;git_blob&quot;: &quot;df962c15632653279199974db67f170f84913764&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/patents_public.py&quot;,
+      &quot;git_blob&quot;: &quot;9e5a8f8ed63869afcb55125713f809cd0dad8311&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;a299386a439567f309cba94ba0919b3cc8cc67009f314468b04727e0bf5cd102&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/service.py&quot;,
+      &quot;git_blob&quot;: &quot;ea564520b19110510d78a00dc9daddbbed3b80b9&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;65ecc7bbb0a51abd2b0afd571523a9cde495cbc4174272761b070fbe22fb6b93&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/source_associations.py&quot;,
+      &quot;git_blob&quot;: &quot;fa2980b15d324b541c931ee37113f57f06cf473d&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/source_selection.py&quot;,
+      &quot;git_blob&quot;: &quot;c18e6338bdd0688bf1e907b15cb552886c7a4aa5&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/static/research.css&quot;,
+      &quot;git_blob&quot;: &quot;3a269c365198c801b465a7f00b647a3748f0f10a&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/static/research.js&quot;,
+      &quot;git_blob&quot;: &quot;6b62752f45ccded0f9aca03dee71fdea74c6f85c&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/storage.py&quot;,
+      &quot;git_blob&quot;: &quot;e4a8e71661e38cedfb997fcf27029309461bac76&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/tavily.py&quot;,
+      &quot;git_blob&quot;: &quot;9c23ec9160348917ee8868d3d40f555b95734968&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/web.py&quot;,
+      &quot;git_blob&quot;: &quot;b10b29d92d3b0be379b9e5be94af80ff143fd9a2&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/x.py&quot;,
+      &quot;git_blob&quot;: &quot;e58efcaa312d35c456ba7830c0811625fd269d48&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/youtube.py&quot;,
+      &quot;git_blob&quot;: &quot;2e4189c7a01a6dda845c0dfe0750251a7d75f8da&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0&quot;
+    },
+    {
+      &quot;path&quot;: &quot;research_service/youtube_public.py&quot;,
+      &quot;git_blob&quot;: &quot;490e99c77f786019081d2da3428f939258b9b953&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b&quot;
+    },
+    {
+      &quot;path&quot;: &quot;upstream.lock.json&quot;,
+      &quot;git_blob&quot;: &quot;03f4fc5d40eba55b1d2ab720718d856ef448086d&quot;,
+      &quot;matches_target&quot;: true,
+      &quot;disk_sha256&quot;: &quot;eb9899888ae9cd147f3b4983a152c023f603e30e20fc8daf7e4a74fda515f38d&quot;
+    }
+  ],
+  &quot;all_runtime_paths_match_target&quot;: true,
+  &quot;runtime_diff&quot;: &quot;&quot;,
+  &quot;upstream_dirty&quot;: &quot;&quot;,
+  &quot;service_mutations&quot;: 0,
+  &quot;restart&quot;: false,
+  &quot;source_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;x_credentials_read&quot;: false,
+  &quot;batch&quot;: &quot;coding-031&quot;,
+  &quot;status&quot;: &quot;Read-only deployment readiness recorded; deployment not executed after automatic approval rejection&quot;,
+  &quot;independent_x&quot;: &quot;testing-057: seven groups pass at freeze 1a1fafa&quot;,
+  &quot;listener&quot;: {
+    &quot;port&quot;: 8765,
+    &quot;pid&quot;: 43980,
+    &quot;parent_pid&quot;: 27036,
+    &quot;parent_executable&quot;: &quot;H:/codex/skill插件安装/research-codex/.venv/Scripts/python.exe&quot;,
+    &quot;command&quot;: &quot;-m uvicorn research_service.app:app --host 127.0.0.1 --port 8765&quot;
+  },
+  &quot;existing_proxy&quot;: {
+    &quot;url&quot;: &quot;http://127.0.0.1:4780&quot;,
+    &quot;listener_pid&quot;: 2844,
+    &quot;request_sent&quot;: false
+  },
+  &quot;approval_rejection&quot;: {
+    &quot;operation&quot;: &quot;Generate plan report and update/re-run read-only preflight. The report text included illustrative SQLite backup and subprocess startup code, not an executed restart.&quot;,
+    &quot;tool_result&quot;: &quot;CreateProcess rejected: blocked by policy&quot;,
+    &quot;specific_reason_provided&quot;: false,
+    &quot;command_executed&quot;: false,
+    &quot;backup_performed&quot;: false,
+    &quot;service_stopped&quot;: false,
+    &quot;service_started&quot;: false,
+    &quot;response&quot;: &quot;No split or retry of backup/termination/start operation; service retained. Independent read-only report only.&quot;
+  },
+  &quot;planned_environment&quot;: {
+    &quot;RESEARCH_DB&quot;: &quot;H:/codex/skill插件安装/research-codex/state/research.sqlite3&quot;,
+    &quot;YOUTUBE_PUBLIC_PROXY&quot;: &quot;http://127.0.0.1:4780&quot;,
+    &quot;PATENTS_PUBLIC_ENABLED&quot;: &quot;1&quot;,
+    &quot;PATENTS_PUBLIC_PROXY&quot;: &quot;http://127.0.0.1:4780&quot;,
+    &quot;X_ENABLED&quot;: &quot;0&quot;,
+    &quot;RESEARCH_MODEL_CONFIG&quot;: &quot;absent; model disabled&quot;
+  },
+  &quot;deployment_sequence&quot;: [
+    &quot;Pause new submissions and repeat readiness checks immediately before any deployment; present snapshot alone does not lock task creation.&quot;,
+    &quot;Require no queued/running tasks and no prepared launches; require runtime files match fixed commit and recorded disk hashes, no extra runtime modules and clean pinned upstream.&quot;,
+    &quot;Preserve database and all stopped-task hashes in an explicitly authorized backup before stopping. No backup was made in this pass.&quot;,
+    &quot;Reconfirm current listener PID, parent checkout interpreter and uvicorn command. Any future stop/start is a separate action; no blind reuse of captured PID.&quot;,
+    &quot;Use this existing checkout and explicit absolute database. Configure public YouTube/patent proxy only, X disabled, model configuration absent. Do not inherit or inspect credential variables. Existing non-sensitive source configuration must be explicitly identified before preserving it; parent environment was not read.&quot;,
+    &quot;After approved startup verify exact expected_after health build, UI, upstream and instance hashes; verify launcher.healthy returns true without launcher auto-start.&quot;,
+    &quot;Read source status and stopped task records only, no source/model probes. Confirm root055 selected task hashes remain unchanged. Leader alone writes root055 after to avoid duplicate evidence.&quot;,
+    &quot;No automatic database restore, checkout reset, extra-port launch or package refresh. A failed preservation/identity check stops acceptance.&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Current old health lacks instance_id. Process chain and all 23 API records matching the default DB support the target, but new instance identity still requires after-start verification.&quot;,
+    &quot;Runtime code and package paths match frozen commit; unrelated coordination/report worktree edits are excluded. All recorded file hashes are available in manifest.&quot;,
+    &quot;Installed launcher configuration matches package and points to existing checkout; healthy_now false is expected for old backend. Do not run ensure_service against stale occupied port.&quot;,
+    &quot;README states environment must be inherited by the newly started process; variables set in another shell do not update a running service or Codex.&quot;,
+    &quot;Old service parent environment and X credentials were not read; preserving additional non-sensitive settings remains to be confirmed rather than guessed.&quot;,
+    &quot;No backup, deployment, service termination, model call, source call or root055 after was performed. Deployment is not product acceptance.&quot;
+  ]
+}</pre>

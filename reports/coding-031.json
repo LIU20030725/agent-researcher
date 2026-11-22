@@ -1,0 +1,369 @@
+{
+  "checked_at": "2026-11-22T15:54:19.753774+08:00",
+  "target_commit": "1a1fafa4ad177335fdb298d81059bc22e8730921",
+  "health_before": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "52b5fb6d350fea9f2164cce72138d268f1c42bbac5ba15693b876767fbfb2496",
+    "ui_build_hash": "18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "expected_after": {
+    "build_hash": "10478adba8ad945b60ad3f1829e7e57b0cdcd6100424add8379074112766c8b0",
+    "ui_build_hash": "18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4",
+    "instance_id": "8dadfbbce6b39ccc077c37567c94f23913dc058aa1e9f84d44e2bc4d43bea947",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "tasks": {
+    "api_list_count": 23,
+    "db_total": 23,
+    "active_all_db": [],
+    "api_list_matches_default_database": true,
+    "prepared_launch_count": 0,
+    "root055_selected": [
+      {
+        "task_id": "26b66aa8c37b419a92b70957492f4d25",
+        "status": "partial",
+        "canonical_sha256": "21b74dc0d2020edeb79113119af2fd7ba9637debbb687d840e9769e362904022",
+        "root055_unchanged": true
+      },
+      {
+        "task_id": "7ed4b164080c405cbd1ac386b2ff082b",
+        "status": "partial",
+        "canonical_sha256": "6fc2e0323857e16b241bbe1e929b7ca24690043efb10e1f7dcae8ef4c1352f41",
+        "root055_unchanged": true
+      },
+      {
+        "task_id": "b976dc623c0f48128a02e0c227ace904",
+        "status": "partial",
+        "canonical_sha256": "0c13300f1c227b56f84a44063812e12589bf8d59efd07a61f297a5b0d972aa0f",
+        "root055_unchanged": true
+      }
+    ]
+  },
+  "launcher": {
+    "installed_config_matches_package": true,
+    "installed_config": {
+      "mcpServers": {
+        "codex-research-local": {
+          "command": "H:\\codex\\skill插件安装\\research-codex\\.venv\\Scripts\\python.exe",
+          "args": [
+            "-m",
+            "research_service.launcher"
+          ]
+        }
+      }
+    },
+    "loaded_module": "H:\\codex\\skill插件安装\\research-codex\\research_service\\launcher.py",
+    "healthy_now_read_only": false,
+    "ensure_service_called": false
+  },
+  "manifest": [
+    {
+      "path": ".mcp.json",
+      "git_blob": "f4ce757952f6ded724c7693bfd539e45ccb3a98f",
+      "matches_target": true,
+      "disk_sha256": "82f25d0fc6dbadef53f6505b653682cdfb32083b3f1f80903bc68d3dae9e9fa6"
+    },
+    {
+      "path": "plugins/codex-research-local/.codex-plugin/plugin.json",
+      "git_blob": "208b89d290a7fcb9a756f9f1f473cf15c67342df",
+      "matches_target": true,
+      "disk_sha256": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222"
+    },
+    {
+      "path": "plugins/codex-research-local/.mcp.json",
+      "git_blob": "017120d8079419b74a272eb4a375aeb44cc7a3ed",
+      "matches_target": true,
+      "disk_sha256": "2dba73a599dd29200a794463ee4eb74b4a18ff6c5c8aea85fed60e0320aa21a4"
+    },
+    {
+      "path": "plugins/codex-research-local/skills/research/SKILL.md",
+      "git_blob": "677798bbd2ca28778e25c63e10db0e98d93aec01",
+      "matches_target": true,
+      "disk_sha256": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_blob": "6a2ae6b6d492c597a44d2b3632d514fe4e5d9bc2",
+      "matches_target": true,
+      "disk_sha256": "52d7fb2e18beefac9640c3652cc018edcfa0b70698fe1e41a6abfae9da8679d1"
+    },
+    {
+      "path": "requirements.gptr.lock.txt",
+      "git_blob": "c6bc5d55f2582700a6ec83be589f383821d3ac56",
+      "matches_target": true,
+      "disk_sha256": "19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135"
+    },
+    {
+      "path": "requirements.lock.txt",
+      "git_blob": "234102d741a6ae2fe798c648ef72629cffb113f8",
+      "matches_target": true,
+      "disk_sha256": "01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507"
+    },
+    {
+      "path": "research_service/__init__.py",
+      "git_blob": "a5db9ac64087348ea2ba3c94be7d7e4e0be6d64b",
+      "matches_target": true,
+      "disk_sha256": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63"
+    },
+    {
+      "path": "research_service/app.py",
+      "git_blob": "8941af058416082dcdf65f452557e65f77dfc7fb",
+      "matches_target": true,
+      "disk_sha256": "b57b2afd08bca8dc0eb06ffaf3d445be588cd39977fd7b96e92bba170a941a92"
+    },
+    {
+      "path": "research_service/arxiv.py",
+      "git_blob": "79debf7bb37f24670fbaff93d946e2a2261638fc",
+      "matches_target": true,
+      "disk_sha256": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415"
+    },
+    {
+      "path": "research_service/assessment.py",
+      "git_blob": "72ee6e56bd2fbfb19936abef00deea75ab2c3153",
+      "matches_target": true,
+      "disk_sha256": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9"
+    },
+    {
+      "path": "research_service/bilibili.py",
+      "git_blob": "44dedfea2eb5c8d1566a900b2337705f79ba2415",
+      "matches_target": true,
+      "disk_sha256": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820"
+    },
+    {
+      "path": "research_service/bilibili_raw.py",
+      "git_blob": "ed9b07cd1766ce30be41f70729f568905551a59f",
+      "matches_target": true,
+      "disk_sha256": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d"
+    },
+    {
+      "path": "research_service/clarification.py",
+      "git_blob": "e96e82bc298702e4a91a10c04016e1e1365f0e64",
+      "matches_target": true,
+      "disk_sha256": "99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42"
+    },
+    {
+      "path": "research_service/deep.py",
+      "git_blob": "762ac45f0d24cc34b434a55c07036b6fc1e3109d",
+      "matches_target": true,
+      "disk_sha256": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9"
+    },
+    {
+      "path": "research_service/detailed.py",
+      "git_blob": "ccaea6f3b09962664b279d66cd91087f12d8514a",
+      "matches_target": true,
+      "disk_sha256": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf"
+    },
+    {
+      "path": "research_service/domains.py",
+      "git_blob": "bd1ff267c1ab58c7414f5dc4f224c4e7bc9e6f21",
+      "matches_target": true,
+      "disk_sha256": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2"
+    },
+    {
+      "path": "research_service/evidence.py",
+      "git_blob": "bb05a8349494c29ff22d2dedf948c36fd1c449e3",
+      "matches_target": true,
+      "disk_sha256": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477"
+    },
+    {
+      "path": "research_service/evidence_windows.py",
+      "git_blob": "a68eefd5a4b5e41d8cc13966034cd48c49cd8a76",
+      "matches_target": true,
+      "disk_sha256": "b5c0e4be0ba654859419ad7b5562aa1fb14be29700a63215fbcfd32ee1f6da2e"
+    },
+    {
+      "path": "research_service/gptr.py",
+      "git_blob": "01921f8f74609ddaf818c8d996734c220596cd06",
+      "matches_target": true,
+      "disk_sha256": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f"
+    },
+    {
+      "path": "research_service/gptr_worker.py",
+      "git_blob": "5f37629850b9929d5efc23f1e19b20c22834f333",
+      "matches_target": true,
+      "disk_sha256": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52"
+    },
+    {
+      "path": "research_service/instance_identity.py",
+      "git_blob": "2f44ce23abdd368fb17632b3e36b7d56a6473ff9",
+      "matches_target": true,
+      "disk_sha256": "4469df99e89e48048beb4e7f78ddfdbe88192e1803a314ae4358664f0d946b4e"
+    },
+    {
+      "path": "research_service/launcher.py",
+      "git_blob": "90b306c60d99bdbdc60c83367668ee938523874e",
+      "matches_target": true,
+      "disk_sha256": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228"
+    },
+    {
+      "path": "research_service/local.py",
+      "git_blob": "0e1a58d62e80228774a1a7e72d2fe1114cf09360",
+      "matches_target": true,
+      "disk_sha256": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf"
+    },
+    {
+      "path": "research_service/mcp_server.py",
+      "git_blob": "b9aa61439086e6757084395a989407e48f6f9ed9",
+      "matches_target": true,
+      "disk_sha256": "c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea"
+    },
+    {
+      "path": "research_service/models.py",
+      "git_blob": "23d6e7c31950541f24e08b413d217fa998db0e64",
+      "matches_target": true,
+      "disk_sha256": "58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853"
+    },
+    {
+      "path": "research_service/ownership.py",
+      "git_blob": "878e325547ff7cd550d9d1966cedffa1a8f6c3be",
+      "matches_target": true,
+      "disk_sha256": "6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec"
+    },
+    {
+      "path": "research_service/patents.py",
+      "git_blob": "df962c15632653279199974db67f170f84913764",
+      "matches_target": true,
+      "disk_sha256": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af"
+    },
+    {
+      "path": "research_service/patents_public.py",
+      "git_blob": "9e5a8f8ed63869afcb55125713f809cd0dad8311",
+      "matches_target": true,
+      "disk_sha256": "a299386a439567f309cba94ba0919b3cc8cc67009f314468b04727e0bf5cd102"
+    },
+    {
+      "path": "research_service/service.py",
+      "git_blob": "ea564520b19110510d78a00dc9daddbbed3b80b9",
+      "matches_target": true,
+      "disk_sha256": "65ecc7bbb0a51abd2b0afd571523a9cde495cbc4174272761b070fbe22fb6b93"
+    },
+    {
+      "path": "research_service/source_associations.py",
+      "git_blob": "fa2980b15d324b541c931ee37113f57f06cf473d",
+      "matches_target": true,
+      "disk_sha256": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3"
+    },
+    {
+      "path": "research_service/source_selection.py",
+      "git_blob": "c18e6338bdd0688bf1e907b15cb552886c7a4aa5",
+      "matches_target": true,
+      "disk_sha256": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7"
+    },
+    {
+      "path": "research_service/static/research.css",
+      "git_blob": "3a269c365198c801b465a7f00b647a3748f0f10a",
+      "matches_target": true,
+      "disk_sha256": "cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45"
+    },
+    {
+      "path": "research_service/static/research.js",
+      "git_blob": "6b62752f45ccded0f9aca03dee71fdea74c6f85c",
+      "matches_target": true,
+      "disk_sha256": "18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4"
+    },
+    {
+      "path": "research_service/storage.py",
+      "git_blob": "e4a8e71661e38cedfb997fcf27029309461bac76",
+      "matches_target": true,
+      "disk_sha256": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303"
+    },
+    {
+      "path": "research_service/tavily.py",
+      "git_blob": "9c23ec9160348917ee8868d3d40f555b95734968",
+      "matches_target": true,
+      "disk_sha256": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582"
+    },
+    {
+      "path": "research_service/web.py",
+      "git_blob": "b10b29d92d3b0be379b9e5be94af80ff143fd9a2",
+      "matches_target": true,
+      "disk_sha256": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463"
+    },
+    {
+      "path": "research_service/x.py",
+      "git_blob": "e58efcaa312d35c456ba7830c0811625fd269d48",
+      "matches_target": true,
+      "disk_sha256": "1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493"
+    },
+    {
+      "path": "research_service/youtube.py",
+      "git_blob": "2e4189c7a01a6dda845c0dfe0750251a7d75f8da",
+      "matches_target": true,
+      "disk_sha256": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0"
+    },
+    {
+      "path": "research_service/youtube_public.py",
+      "git_blob": "490e99c77f786019081d2da3428f939258b9b953",
+      "matches_target": true,
+      "disk_sha256": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b"
+    },
+    {
+      "path": "upstream.lock.json",
+      "git_blob": "03f4fc5d40eba55b1d2ab720718d856ef448086d",
+      "matches_target": true,
+      "disk_sha256": "eb9899888ae9cd147f3b4983a152c023f603e30e20fc8daf7e4a74fda515f38d"
+    }
+  ],
+  "all_runtime_paths_match_target": true,
+  "runtime_diff": "",
+  "upstream_dirty": "",
+  "service_mutations": 0,
+  "restart": false,
+  "source_calls": 0,
+  "model_calls": 0,
+  "x_credentials_read": false,
+  "batch": "coding-031",
+  "status": "Read-only deployment readiness recorded; deployment not executed after automatic approval rejection",
+  "independent_x": "testing-057: seven groups pass at freeze 1a1fafa",
+  "listener": {
+    "port": 8765,
+    "pid": 43980,
+    "parent_pid": 27036,
+    "parent_executable": "H:/codex/skill插件安装/research-codex/.venv/Scripts/python.exe",
+    "command": "-m uvicorn research_service.app:app --host 127.0.0.1 --port 8765"
+  },
+  "existing_proxy": {
+    "url": "http://127.0.0.1:4780",
+    "listener_pid": 2844,
+    "request_sent": false
+  },
+  "approval_rejection": {
+    "operation": "Generate plan report and update/re-run read-only preflight. The report text included illustrative SQLite backup and subprocess startup code, not an executed restart.",
+    "tool_result": "CreateProcess rejected: blocked by policy",
+    "specific_reason_provided": false,
+    "command_executed": false,
+    "backup_performed": false,
+    "service_stopped": false,
+    "service_started": false,
+    "response": "No split or retry of backup/termination/start operation; service retained. Independent read-only report only."
+  },
+  "planned_environment": {
+    "RESEARCH_DB": "H:/codex/skill插件安装/research-codex/state/research.sqlite3",
+    "YOUTUBE_PUBLIC_PROXY": "http://127.0.0.1:4780",
+    "PATENTS_PUBLIC_ENABLED": "1",
+    "PATENTS_PUBLIC_PROXY": "http://127.0.0.1:4780",
+    "X_ENABLED": "0",
+    "RESEARCH_MODEL_CONFIG": "absent; model disabled"
+  },
+  "deployment_sequence": [
+    "Pause new submissions and repeat readiness checks immediately before any deployment; present snapshot alone does not lock task creation.",
+    "Require no queued/running tasks and no prepared launches; require runtime files match fixed commit and recorded disk hashes, no extra runtime modules and clean pinned upstream.",
+    "Preserve database and all stopped-task hashes in an explicitly authorized backup before stopping. No backup was made in this pass.",
+    "Reconfirm current listener PID, parent checkout interpreter and uvicorn command. Any future stop/start is a separate action; no blind reuse of captured PID.",
+    "Use this existing checkout and explicit absolute database. Configure public YouTube/patent proxy only, X disabled, model configuration absent. Do not inherit or inspect credential variables. Existing non-sensitive source configuration must be explicitly identified before preserving it; parent environment was not read.",
+    "After approved startup verify exact expected_after health build, UI, upstream and instance hashes; verify launcher.healthy returns true without launcher auto-start.",
+    "Read source status and stopped task records only, no source/model probes. Confirm root055 selected task hashes remain unchanged. Leader alone writes root055 after to avoid duplicate evidence.",
+    "No automatic database restore, checkout reset, extra-port launch or package refresh. A failed preservation/identity check stops acceptance."
+  ],
+  "limits": [
+    "Current old health lacks instance_id. Process chain and all 23 API records matching the default DB support the target, but new instance identity still requires after-start verification.",
+    "Runtime code and package paths match frozen commit; unrelated coordination/report worktree edits are excluded. All recorded file hashes are available in manifest.",
+    "Installed launcher configuration matches package and points to existing checkout; healthy_now false is expected for old backend. Do not run ensure_service against stale occupied port.",
+    "README states environment must be inherited by the newly started process; variables set in another shell do not update a running service or Codex.",
+    "Old service parent environment and X credentials were not read; preserving additional non-sensitive settings remains to be confirmed rather than guessed.",
+    "No backup, deployment, service termination, model call, source call or root055 after was performed. Deployment is not product acceptance."
+  ]
+}
