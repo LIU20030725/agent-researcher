@@ -1,0 +1,487 @@
+{
+  "freeze": "fa0be38 backend snapshot",
+  "checks": [
+    {
+      "name": "version/hash conflict and exact saved-card idempotent launch",
+      "status": "pass",
+      "task_id": "e4e35c39bbeb472f88f82d5d54411410",
+      "source_calls": 0
+    },
+    {
+      "name": "zero-budget additions save pending queue and preserve snapshot; empty resume rejected",
+      "status": "pass"
+    },
+    {
+      "name": "actual isolated JSON export retains task identity",
+      "status": "pass"
+    }
+  ],
+  "fixtures": {
+    "ready_draft": {
+      "assumptions": [],
+      "blockers": [],
+      "brief": {
+        "bilibili_backend": "raw",
+        "date_from": null,
+        "date_to": null,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "deep_depth": 2,
+        "detailed_max_subtopics": 1,
+        "discovery_mode": null,
+        "exclusions": [],
+        "generate_report": false,
+        "hard_conditions": [
+          "offline"
+        ],
+        "host_discovery": null,
+        "language": "",
+        "local_files": [],
+        "max_results": 2,
+        "max_source_calls": 0,
+        "outline": [],
+        "patents_backend": "serpapi",
+        "preferences": [],
+        "purpose": "",
+        "query": "Independent next UI offline test",
+        "query_domains": [],
+        "region": "",
+        "report_type": "research_report",
+        "source_queries": {},
+        "source_urls": [
+          "https://example.com/fixture"
+        ],
+        "sources": [
+          "web"
+        ],
+        "tone": "Objective",
+        "web_backend": "public",
+        "youtube_backend": "official"
+      },
+      "brief_hash": "9baf457cd08eecb48b38fe5a5de31c80b61d5187774edefadfd05169b3df6a55",
+      "conditions": [
+        {
+          "active": true,
+          "id": "d6746d522a2b4f7383a987367b591df4",
+          "kind": "hard_conditions",
+          "origin": "initial_request",
+          "original_text": "offline",
+          "text": "offline"
+        }
+      ],
+      "created_at": "2026-11-22T15:48:04.633176+00:00",
+      "draft_id": "b0e01c9321d2419e950193111f521ebd",
+      "execution_validation": {
+        "valid": true,
+        "errors": [],
+        "scope": "current_execution_rules"
+      },
+      "origin": "manual",
+      "patch_log": [],
+      "questions": [],
+      "raw_request": "Independent offline research",
+      "status": "ready",
+      "version": 1,
+      "version_diff": {
+        "from_version": 0,
+        "to_version": 1,
+        "changes": []
+      },
+      "view_url": "http://127.0.0.1:8765/?draft_id=b0e01c9321d2419e950193111f521ebd",
+      "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+    },
+    "task": {
+      "task_id": "e4e35c39bbeb472f88f82d5d54411410",
+      "revision_id": 1,
+      "status": "partial",
+      "created_at": "2026-11-22T15:48:04.654176+00:00",
+      "updated_at": "2026-11-22T15:48:04.664176+00:00",
+      "brief": {
+        "query": "Independent next UI offline test",
+        "purpose": "changed purpose",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "offline"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/fixture"
+        ],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 0,
+        "max_results": 2
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "status": "quota_exhausted",
+          "result_count": 0,
+          "provider_requests": 0,
+          "error": "Task call limit reached; no request sent."
+        }
+      ],
+      "documents": [],
+      "evidence": [],
+      "report": "# Independent next UI offline test\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- offline\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.",
+      "gaps": [
+        "web: Task call limit reached; no request sent."
+      ],
+      "revisions": [],
+      "calls_reserved": 0,
+      "request_origin": "clarification",
+      "_storage_version": 4,
+      "clarification": {
+        "launch_id": "14f3a555336749dead4e8d90f739a527",
+        "draft_id": "b0e01c9321d2419e950193111f521ebd",
+        "draft_version": 2,
+        "brief_hash": "bc3b350881ed76bf775440b63185c921c90ba1e38dc70241c5994143fdbcc782",
+        "authorization": {
+          "channel": "direct_ui",
+          "reference": "testing072",
+          "user_text": "Start this saved card explicitly",
+          "basis": "explicit_current_card"
+        },
+        "card_snapshot": {
+          "assumptions": [],
+          "blockers": [],
+          "brief": {
+            "bilibili_backend": "raw",
+            "date_from": null,
+            "date_to": null,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "deep_depth": 2,
+            "detailed_max_subtopics": 1,
+            "discovery_mode": null,
+            "exclusions": [],
+            "generate_report": false,
+            "hard_conditions": [
+              "offline"
+            ],
+            "host_discovery": null,
+            "language": "",
+            "local_files": [],
+            "max_results": 2,
+            "max_source_calls": 0,
+            "outline": [],
+            "patents_backend": "serpapi",
+            "preferences": [],
+            "purpose": "changed purpose",
+            "query": "Independent next UI offline test",
+            "query_domains": [],
+            "region": "",
+            "report_type": "research_report",
+            "source_queries": {},
+            "source_urls": [
+              "https://example.com/fixture"
+            ],
+            "sources": [
+              "web"
+            ],
+            "tone": "Objective",
+            "web_backend": "public",
+            "youtube_backend": "official"
+          },
+          "brief_hash": "bc3b350881ed76bf775440b63185c921c90ba1e38dc70241c5994143fdbcc782",
+          "conditions": [
+            {
+              "active": true,
+              "id": "d6746d522a2b4f7383a987367b591df4",
+              "kind": "hard_conditions",
+              "origin": "initial_request",
+              "original_text": "offline",
+              "text": "offline"
+            }
+          ],
+          "created_at": "2026-11-22T15:48:04.633176+00:00",
+          "draft_id": "b0e01c9321d2419e950193111f521ebd",
+          "execution_validation": {
+            "errors": [],
+            "scope": "current_execution_rules",
+            "valid": true
+          },
+          "origin": "manual",
+          "patch_log": [],
+          "questions": [],
+          "raw_request": "Independent offline research",
+          "status": "ready",
+          "version": 2
+        },
+        "dispatch_state": "claimed",
+        "dispatch_token": "d027601611ee402282a101bc3374f1e6"
+      },
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 0,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    "draft_history": {
+      "assumptions": [],
+      "blockers": [],
+      "brief": {
+        "bilibili_backend": "raw",
+        "date_from": null,
+        "date_to": null,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "deep_depth": 2,
+        "detailed_max_subtopics": 1,
+        "discovery_mode": null,
+        "exclusions": [],
+        "generate_report": false,
+        "hard_conditions": [
+          "offline"
+        ],
+        "host_discovery": null,
+        "language": "",
+        "local_files": [],
+        "max_results": 2,
+        "max_source_calls": 0,
+        "outline": [],
+        "patents_backend": "serpapi",
+        "preferences": [],
+        "purpose": "",
+        "query": "Independent next UI offline test",
+        "query_domains": [],
+        "region": "",
+        "report_type": "research_report",
+        "source_queries": {},
+        "source_urls": [
+          "https://example.com/fixture"
+        ],
+        "sources": [
+          "web"
+        ],
+        "tone": "Objective",
+        "web_backend": "public",
+        "youtube_backend": "official"
+      },
+      "brief_hash": "9baf457cd08eecb48b38fe5a5de31c80b61d5187774edefadfd05169b3df6a55",
+      "conditions": [
+        {
+          "active": true,
+          "id": "d6746d522a2b4f7383a987367b591df4",
+          "kind": "hard_conditions",
+          "origin": "initial_request",
+          "original_text": "offline",
+          "text": "offline"
+        }
+      ],
+      "created_at": "2026-11-22T15:48:04.633176+00:00",
+      "draft_id": "b0e01c9321d2419e950193111f521ebd",
+      "execution_validation": {
+        "valid": true,
+        "errors": [],
+        "scope": "current_execution_rules"
+      },
+      "origin": "manual",
+      "patch_log": [],
+      "questions": [],
+      "raw_request": "Independent offline research",
+      "status": "ready",
+      "version": 1,
+      "version_diff": {
+        "from_version": 0,
+        "to_version": 1,
+        "changes": []
+      },
+      "view_url": "http://127.0.0.1:8765/?draft_id=b0e01c9321d2419e950193111f521ebd",
+      "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+    },
+    "updated_draft": {
+      "assumptions": [],
+      "blockers": [],
+      "brief": {
+        "bilibili_backend": "raw",
+        "date_from": null,
+        "date_to": null,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "deep_depth": 2,
+        "detailed_max_subtopics": 1,
+        "discovery_mode": null,
+        "exclusions": [],
+        "generate_report": false,
+        "hard_conditions": [
+          "offline"
+        ],
+        "host_discovery": null,
+        "language": "",
+        "local_files": [],
+        "max_results": 2,
+        "max_source_calls": 0,
+        "outline": [],
+        "patents_backend": "serpapi",
+        "preferences": [],
+        "purpose": "changed purpose",
+        "query": "Independent next UI offline test",
+        "query_domains": [],
+        "region": "",
+        "report_type": "research_report",
+        "source_queries": {},
+        "source_urls": [
+          "https://example.com/fixture"
+        ],
+        "sources": [
+          "web"
+        ],
+        "tone": "Objective",
+        "web_backend": "public",
+        "youtube_backend": "official"
+      },
+      "brief_hash": "bc3b350881ed76bf775440b63185c921c90ba1e38dc70241c5994143fdbcc782",
+      "conditions": [
+        {
+          "active": true,
+          "id": "d6746d522a2b4f7383a987367b591df4",
+          "kind": "hard_conditions",
+          "origin": "initial_request",
+          "original_text": "offline",
+          "text": "offline"
+        }
+      ],
+      "created_at": "2026-11-22T15:48:04.633176+00:00",
+      "draft_id": "b0e01c9321d2419e950193111f521ebd",
+      "execution_validation": {
+        "valid": true,
+        "errors": [],
+        "scope": "current_execution_rules"
+      },
+      "origin": "manual",
+      "patch_log": [],
+      "questions": [],
+      "raw_request": "Independent offline research",
+      "status": "ready",
+      "version": 2,
+      "version_diff": {
+        "from_version": 1,
+        "to_version": 2,
+        "changes": [
+          {
+            "field": "brief",
+            "before": {
+              "bilibili_backend": "raw",
+              "date_from": null,
+              "date_to": null,
+              "deep_breadth": 1,
+              "deep_concurrency": 1,
+              "deep_depth": 2,
+              "detailed_max_subtopics": 1,
+              "discovery_mode": null,
+              "exclusions": [],
+              "generate_report": false,
+              "hard_conditions": [
+                "offline"
+              ],
+              "host_discovery": null,
+              "language": "",
+              "local_files": [],
+              "max_results": 2,
+              "max_source_calls": 0,
+              "outline": [],
+              "patents_backend": "serpapi",
+              "preferences": [],
+              "purpose": "",
+              "query": "Independent next UI offline test",
+              "query_domains": [],
+              "region": "",
+              "report_type": "research_report",
+              "source_queries": {},
+              "source_urls": [
+                "https://example.com/fixture"
+              ],
+              "sources": [
+                "web"
+              ],
+              "tone": "Objective",
+              "web_backend": "public",
+              "youtube_backend": "official"
+            },
+            "after": {
+              "bilibili_backend": "raw",
+              "date_from": null,
+              "date_to": null,
+              "deep_breadth": 1,
+              "deep_concurrency": 1,
+              "deep_depth": 2,
+              "detailed_max_subtopics": 1,
+              "discovery_mode": null,
+              "exclusions": [],
+              "generate_report": false,
+              "hard_conditions": [
+                "offline"
+              ],
+              "host_discovery": null,
+              "language": "",
+              "local_files": [],
+              "max_results": 2,
+              "max_source_calls": 0,
+              "outline": [],
+              "patents_backend": "serpapi",
+              "preferences": [],
+              "purpose": "changed purpose",
+              "query": "Independent next UI offline test",
+              "query_domains": [],
+              "region": "",
+              "report_type": "research_report",
+              "source_queries": {},
+              "source_urls": [
+                "https://example.com/fixture"
+              ],
+              "sources": [
+                "web"
+              ],
+              "tone": "Objective",
+              "web_backend": "public",
+              "youtube_backend": "official"
+            }
+          }
+        ]
+      },
+      "view_url": "http://127.0.0.1:8765/?draft_id=b0e01c9321d2419e950193111f521ebd",
+      "trust_note": "host_attested/direct_ui are client evidence channels, not independent human identity verification. ready is protocol readiness, not AI understanding or verified facts."
+    }
+  },
+  "scope": "Real ASGI/service/SQLite; zero source budget and model off under network deny; no server process or main DB"
+}

@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>072 Next UI interim</title><style>body{font:16px system-ui;max-width:1100px;margin:30px auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>072 新 UI 中间检查：后端3组通过，源码2项P2</h1><p>中文迁移尚未冻结。两个 UI 问题为源码确认，浏览器复现待执行；不可作为完整 UI 验收。</p><pre>{
+  &quot;batch&quot;: &quot;072&quot;,
+  &quot;phase&quot;: &quot;English production pre-Chinese-freeze; interim findings, not complete U01-U16 verdict&quot;,
+  &quot;backend&quot;: {
+    &quot;freeze&quot;: &quot;fa0be38&quot;,
+    &quot;groups_passed&quot;: 3,
+    &quot;scope&quot;: &quot;Real isolated ASGI/service/SQLite; source calls zero, models off, socket/DNS denied&quot;,
+    &quot;report&quot;: &quot;reports/testing-072-backend.json&quot;
+  },
+  &quot;findings&quot;: [
+    {
+      &quot;id&quot;: &quot;UI072-P2-01&quot;,
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;status&quot;: &quot;source_confirmed_browser_reproduction_pending&quot;,
+      &quot;file&quot;: &quot;frontend/app/(gr)/_components/TaskEvidence.tsx&quot;,
+      &quot;line&quot;: 10,
+      &quot;problem&quot;: &quot;Condition table ignores current validated assessment_run.result.assessments and displays original task.assessments unknown cells. Current model suggestions appear only in separate technical JSON. Legacy UI explicitly overlays model suggestions by document_id.&quot;,
+      &quot;reproduction&quot;: [
+        &quot;Use task.assessments document d1 with condition unknown and no references; assessment_run.status=success/result.assessments for d1 has supported, reason MODEL_RESULT and valid evidence_ids.&quot;,
+        &quot;Open task page and compare visible condition table with model-suggestion technical details.&quot;
+      ],
+      &quot;expected&quot;: &quot;Visible condition table reflects current version validated model suggestions, preserves reason/evidence IDs and model-not-fact disclaimer; missing result remains unknown.&quot;,
+      &quot;actual_source_evidence&quot;: &quot;ConditionTable rows read task.assessments only, with no overlay from task.assessment_run.result.assessments.&quot;,
+      &quot;runtime_observed&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;UI072-P2-02&quot;,
+      &quot;severity&quot;: &quot;P2&quot;,
+      &quot;status&quot;: &quot;source_confirmed_browser_reproduction_pending&quot;,
+      &quot;file&quot;: &quot;frontend/app/(gr)/_components/TaskEvidence.tsx&quot;,
+      &quot;line&quot;: 8,
+      &quot;problem&quot;: &quot;Source filter state is retained across revision change without checking whether the selected platform exists in the selected snapshot. A historical snapshot can appear to have no document cards despite containing documents.&quot;,
+      &quot;reproduction&quot;: [
+        &quot;Current task has web and arxiv documents; historical revision has only web.&quot;,
+        &quot;Select arxiv filter, then select historical revision without unmounting TaskEvidence.&quot;
+      ],
+      &quot;expected&quot;: &quot;Reset invalid filter to all (legacy behavior) or show an explicit valid empty filter state, preserving access to historical web document.&quot;,
+      &quot;actual_source_evidence&quot;: &quot;useState(all), options derived from new docs, docs.filter uses old filter; no reset effect/key. No-documents text checks docs.length rather than filtered list.&quot;,
+      &quot;runtime_observed&quot;: false
+    }
+  ],
+  &quot;automatic_approval_rejection&quot;: {
+    &quot;result&quot;: &quot;blocked by policy&quot;,
+    &quot;reason&quot;: &quot;No specific reason supplied&quot;,
+    &quot;action&quot;: &quot;PowerShell here-string writes tests/testing_next_ui_072.cjs, then node tests/testing_next_ui_072.cjs. Script launches headless Edge via Playwright, uses existing http://127.0.0.1:3100 production assets, intercepts ALL /api requests, simulates writes and downloads, saves screenshots/results.&quot;,
+    &quot;exact_command_tail&quot;: &quot;&#x27;@ | Set-Content -Encoding utf8 tests/testing_next_ui_072.cjs\nnode tests/testing_next_ui_072.cjs&quot;,
+    &quot;file_created&quot;: false,
+    &quot;browser_started&quot;: false,
+    &quot;executed&quot;: false,
+    &quot;retried_or_split&quot;: false,
+    &quot;needed_from_leader&quot;: &quot;Approve that specific script creation plus Node/Playwright execution via an allowed escalation path, or provide an explicitly approved existing browser interception harness. Current environment approval policy never does not allow require_escalated. No blanket request to relax deployment/stdio boundaries.&quot;
+  },
+  &quot;coverage_pending&quot;: [
+    &quot;Actual new UI browser U01–U16 and screenshots not executed this turn&quot;,
+    &quot;Chinese interface final freeze and regression&quot;,
+    &quot;Proxy real same-origin POST against isolated backend; no main/production backend POST attempted&quot;,
+    &quot;State mapping and archive count runtime checks (Leader working-tree edits not yet frozen)&quot;,
+    &quot;Sources/models with mock successful read/cancellation not newly rerun; this backend batch uses explicit zero budget, not live availability&quot;
+  ],
+  &quot;language_requirement&quot;: &quot;Chinese interface supersedes 071 original-English acceptance; preserve paper visual design and original user/source text&quot;,
+  &quot;source_review&quot;: {
+    &quot;file&quot;: &quot;frontend/app/(gr)/_components/TaskEvidence.tsx&quot;,
+    &quot;working_sha256&quot;: &quot;d08e4eaa4d879c9112b5b97edf07004aa392665af371c350b37d8dd8ed1c1242&quot;,
+    &quot;concurrent_edits&quot;: true,
+    &quot;not_final_freeze&quot;: true
+  },
+  &quot;harness_correction&quot;: &quot;First backend invocation omitted required attempts argument to deny_external_network; failed before asyncio execution. Corrected invocation passed 3 groups; no product change.&quot;,
+  &quot;limits&quot;: [
+    &quot;No application edits/build or new service. Existing .next untouched.&quot;,
+    &quot;No external source/model requests, keys, main DB write, deployment or rejected stdio retry.&quot;,
+    &quot;Browser checks in rejected script are NOT counted as executed or passed.&quot;
+  ]
+}</pre><h2>实际隔离后端证据</h2><pre>[
+  {
+    &quot;name&quot;: &quot;version/hash conflict and exact saved-card idempotent launch&quot;,
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;task_id&quot;: &quot;e4e35c39bbeb472f88f82d5d54411410&quot;,
+    &quot;source_calls&quot;: 0
+  },
+  {
+    &quot;name&quot;: &quot;zero-budget additions save pending queue and preserve snapshot; empty resume rejected&quot;,
+    &quot;status&quot;: &quot;pass&quot;
+  },
+  {
+    &quot;name&quot;: &quot;actual isolated JSON export retains task identity&quot;,
+    &quot;status&quot;: &quot;pass&quot;
+  }
+]</pre>

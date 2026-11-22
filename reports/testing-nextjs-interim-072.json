@@ -1,0 +1,73 @@
+{
+  "batch": "072",
+  "phase": "English production pre-Chinese-freeze; interim findings, not complete U01-U16 verdict",
+  "backend": {
+    "freeze": "fa0be38",
+    "groups_passed": 3,
+    "scope": "Real isolated ASGI/service/SQLite; source calls zero, models off, socket/DNS denied",
+    "report": "reports/testing-072-backend.json"
+  },
+  "findings": [
+    {
+      "id": "UI072-P2-01",
+      "severity": "P2",
+      "status": "source_confirmed_browser_reproduction_pending",
+      "file": "frontend/app/(gr)/_components/TaskEvidence.tsx",
+      "line": 10,
+      "problem": "Condition table ignores current validated assessment_run.result.assessments and displays original task.assessments unknown cells. Current model suggestions appear only in separate technical JSON. Legacy UI explicitly overlays model suggestions by document_id.",
+      "reproduction": [
+        "Use task.assessments document d1 with condition unknown and no references; assessment_run.status=success/result.assessments for d1 has supported, reason MODEL_RESULT and valid evidence_ids.",
+        "Open task page and compare visible condition table with model-suggestion technical details."
+      ],
+      "expected": "Visible condition table reflects current version validated model suggestions, preserves reason/evidence IDs and model-not-fact disclaimer; missing result remains unknown.",
+      "actual_source_evidence": "ConditionTable rows read task.assessments only, with no overlay from task.assessment_run.result.assessments.",
+      "runtime_observed": false
+    },
+    {
+      "id": "UI072-P2-02",
+      "severity": "P2",
+      "status": "source_confirmed_browser_reproduction_pending",
+      "file": "frontend/app/(gr)/_components/TaskEvidence.tsx",
+      "line": 8,
+      "problem": "Source filter state is retained across revision change without checking whether the selected platform exists in the selected snapshot. A historical snapshot can appear to have no document cards despite containing documents.",
+      "reproduction": [
+        "Current task has web and arxiv documents; historical revision has only web.",
+        "Select arxiv filter, then select historical revision without unmounting TaskEvidence."
+      ],
+      "expected": "Reset invalid filter to all (legacy behavior) or show an explicit valid empty filter state, preserving access to historical web document.",
+      "actual_source_evidence": "useState(all), options derived from new docs, docs.filter uses old filter; no reset effect/key. No-documents text checks docs.length rather than filtered list.",
+      "runtime_observed": false
+    }
+  ],
+  "automatic_approval_rejection": {
+    "result": "blocked by policy",
+    "reason": "No specific reason supplied",
+    "action": "PowerShell here-string writes tests/testing_next_ui_072.cjs, then node tests/testing_next_ui_072.cjs. Script launches headless Edge via Playwright, uses existing http://127.0.0.1:3100 production assets, intercepts ALL /api requests, simulates writes and downloads, saves screenshots/results.",
+    "exact_command_tail": "'@ | Set-Content -Encoding utf8 tests/testing_next_ui_072.cjs\nnode tests/testing_next_ui_072.cjs",
+    "file_created": false,
+    "browser_started": false,
+    "executed": false,
+    "retried_or_split": false,
+    "needed_from_leader": "Approve that specific script creation plus Node/Playwright execution via an allowed escalation path, or provide an explicitly approved existing browser interception harness. Current environment approval policy never does not allow require_escalated. No blanket request to relax deployment/stdio boundaries."
+  },
+  "coverage_pending": [
+    "Actual new UI browser U01–U16 and screenshots not executed this turn",
+    "Chinese interface final freeze and regression",
+    "Proxy real same-origin POST against isolated backend; no main/production backend POST attempted",
+    "State mapping and archive count runtime checks (Leader working-tree edits not yet frozen)",
+    "Sources/models with mock successful read/cancellation not newly rerun; this backend batch uses explicit zero budget, not live availability"
+  ],
+  "language_requirement": "Chinese interface supersedes 071 original-English acceptance; preserve paper visual design and original user/source text",
+  "source_review": {
+    "file": "frontend/app/(gr)/_components/TaskEvidence.tsx",
+    "working_sha256": "d08e4eaa4d879c9112b5b97edf07004aa392665af371c350b37d8dd8ed1c1242",
+    "concurrent_edits": true,
+    "not_final_freeze": true
+  },
+  "harness_correction": "First backend invocation omitted required attempts argument to deny_external_network; failed before asyncio execution. Corrected invocation passed 3 groups; no product change.",
+  "limits": [
+    "No application edits/build or new service. Existing .next untouched.",
+    "No external source/model requests, keys, main DB write, deployment or rejected stdio retry.",
+    "Browser checks in rejected script are NOT counted as executed or passed."
+  ]
+}
