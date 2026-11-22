@@ -1,0 +1,1453 @@
+<!doctype html><meta charset="utf-8"><h1>056 公共专利集成及旧草稿兼容：8组通过</h1><p>固定bac4620。复现 python tests/testing_patents_integration_056.py。实际API/service/MCP stdio/SQLite，HTTP只重放003/004保存夹具。旧48185c8、5cc203d各自生成ready与prepared记录：hash/字段集/历史版本不变，新运行时启动和恢复成功。新public草稿签名启动、18claims、请求前持久化计数、预算、失败无回退通过。未live/部署/模型，不能推出法律或来源可用性结论。055 YouTube文件未修改。</p><pre>{
+  &quot;iteration&quot;: 56,
+  &quot;freeze&quot;: &quot;bac4620&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;old frozen signed draft confirmation and prepared outbox compatibility&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;zero budget persists zero outbound and one budget retains metadata refuses detail&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;official default no fallback and invalid API backend422&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;timeout block and cancellation retain reservation and never retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;revision cannot borrow old unused budget and preserves backend/history&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual API service worker search detail persisted reservations claims unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual MCP subprocess stdio to same HTTP API preserves public and official defaults&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;after server shutdown reopen counts same no official quota no cross-task adapter cache no external/model&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;c162292a4775383e9eaf09604bb6840918a230d1262a055baf13190ad9a80567&quot;,
+      &quot;instance_id&quot;: &quot;547cf4593781eb3a869d6d0195c203b5435caa617512f388a374ea779ba83524&quot;,
+      &quot;ui_build_hash&quot;: &quot;de962d37de3ec0389c171ba5ee6578df902538cd835147881850771580830abd&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;fresh_public_draft&quot;: {
+      &quot;task_id&quot;: &quot;1af781a3384c4e7fb92af8cf89580114&quot;,
+      &quot;calls_reserved&quot;: 2,
+      &quot;brief_hash&quot;: &quot;d69a6f3632a1724c41d84ae3f40a49d1737d25eca6966ddabd11f60650e66788&quot;
+    },
+    &quot;legacy_briefs&quot;: {
+      &quot;old_freezes&quot;: [
+        &quot;48185c8&quot;,
+        &quot;5cc203d&quot;
+      ],
+      &quot;ready_start&quot;: true,
+      &quot;prepared_recovery&quot;: true,
+      &quot;immutable_versions_unchanged&quot;: true
+    },
+    &quot;success&quot;: {
+      &quot;task_id&quot;: &quot;2668b55b0fa64c72aa1e57cbe7386453&quot;,
+      &quot;revision_id&quot;: 1,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;created_at&quot;: &quot;2026-11-22T07:51:54.859784+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-22T07:51:57.218283+00:00&quot;,
+      &quot;brief&quot;: {
+        &quot;query&quot;: &quot;normal&quot;,
+        &quot;purpose&quot;: &quot;&quot;,
+        &quot;preferences&quot;: [],
+        &quot;region&quot;: &quot;&quot;,
+        &quot;language&quot;: &quot;&quot;,
+        &quot;date_from&quot;: null,
+        &quot;date_to&quot;: null,
+        &quot;hard_conditions&quot;: [
+          &quot;Patent legal scope is verified&quot;
+        ],
+        &quot;exclusions&quot;: [],
+        &quot;outline&quot;: [],
+        &quot;source_queries&quot;: {
+          &quot;patents&quot;: &quot;normal source&quot;
+        },
+        &quot;generate_report&quot;: false,
+        &quot;report_type&quot;: &quot;research_report&quot;,
+        &quot;detailed_max_subtopics&quot;: 1,
+        &quot;deep_depth&quot;: 2,
+        &quot;deep_breadth&quot;: 1,
+        &quot;deep_concurrency&quot;: 1,
+        &quot;tone&quot;: &quot;Objective&quot;,
+        &quot;query_domains&quot;: [],
+        &quot;bilibili_backend&quot;: &quot;raw&quot;,
+        &quot;web_backend&quot;: &quot;public&quot;,
+        &quot;youtube_backend&quot;: &quot;official&quot;,
+        &quot;patents_backend&quot;: &quot;public&quot;,
+        &quot;local_files&quot;: [],
+        &quot;source_urls&quot;: [],
+        &quot;sources&quot;: [
+          &quot;patents&quot;
+        ],
+        &quot;max_source_calls&quot;: 2,
+        &quot;max_results&quot;: 1
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;normal source&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-22T07:51:54.880282+00:00&quot;,
+          &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-22T07:51:54.889784+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;normal source&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-22T07:51:54.892784+00:00&quot;,
+          &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-22T07:51:57.201282+00:00&quot;
+        }
+      ],
+      &quot;documents&quot;: [
+        {
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;original_id&quot;: &quot;US12438891B1&quot;,
+          &quot;provider&quot;: &quot;google_patents_public&quot;,
+          &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+          &quot;url&quot;: &quot;https://patents.google.com/patent/US12438891B1/en&quot;,
+          &quot;title&quot;: &quot;Anomaly detection based on ensemble machine learning model&quot;,
+          &quot;author&quot;: [
+            &quot;Sudhakar Muddu&quot;,
+            &quot;Christos Tryfonas&quot;,
+            &quot;Joseph Auguste Zadeh&quot;,
+            &quot;Alexander Beebe Bond&quot;,
+            &quot;Ashwin Athalye&quot;
+          ],
+          &quot;inventors&quot;: [
+            &quot;Sudhakar Muddu&quot;,
+            &quot;Christos Tryfonas&quot;,
+            &quot;Joseph Auguste Zadeh&quot;,
+            &quot;Alexander Beebe Bond&quot;,
+            &quot;Ashwin Athalye&quot;
+          ],
+          &quot;assignees&quot;: [
+            &quot;Cisco Technology Inc&quot;
+          ],
+          &quot;publication_number&quot;: &quot;US12438891B1&quot;,
+          &quot;language&quot;: &quot;en&quot;,
+          &quot;priority_date&quot;: &quot;2015-08-31&quot;,
+          &quot;filing_date&quot;: &quot;2022-02-18&quot;,
+          &quot;published_at&quot;: &quot;2025-10-07&quot;,
+          &quot;fetched_at&quot;: &quot;2026-11-22T07:51:57.198782+00:00&quot;,
+          &quot;family_id&quot;: null,
+          &quot;abstract&quot;: &quot;A security platform employs a variety techniques and mechanisms to detect security related anomalies and threats in a computer network environment. The security platform is “big data” driven and employs machine learning to perform security analytics. The security platform performs user/entity behavioral analytics (UEBA) to detect the security related anomalies and threats, regardless of whether such anomalies/threats were previously known. The security platform can include both real-time and batch paths/modes for detecting anomalies and threats. By visually presenting analytical results scored with risk ratings and supporting evidence, the security platform enables network security administrators to respond to a detected anomaly or threat, and to take action promptly.&quot;,
+          &quot;snippet&quot;: null,
+          &quot;description&quot;: &quot;A security platform employs a variety techniques and mechanisms to detect security related anomalies and threats in a computer network environment. The security platform is “big data” driven and employs machine learning to perform security analytics. The security platform performs user/entity behavioral analytics (UEBA) to detect the security related anomalies and threats, regardless of whether such anomalies/threats were previously known. The security platform can include both real-time and batch paths/modes for detecting anomalies and threats. By visually presenting analytical results scored with risk ratings and supporting evidence, the security platform enables network security administrators to respond to a detected anomaly or threat, and to take action promptly.&quot;,
+          &quot;claims&quot;: [
+            &quot;1. A method comprising: receiving, by a computer system, event data associated with an entity on a computer network; analyzing, by the computer system, the event data; generating, by the computer system, a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores of the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+            &quot;2. The method of claim 1 , wherein the detected anomaly is indicative of a malware communication.&quot;,
+            &quot;3. The method of claim 1 , wherein each of the plurality of feature scores is representative of a quantified evaluation of risk associated with the entity.&quot;,
+            &quot;4. The method of claim 1 , wherein detecting the anomaly includes assigning the anomaly score based on a weighted combination of the plurality of feature scores.&quot;,
+            &quot;5. The method of claim 1 , wherein generating a feature score of the plurality of feature scores includes: processing the event data using a machine learning model, the machine learning model including: model processing logic defining a process for assigning the feature score based on the event data; and a model state defining a set of parameters for applying the model processing logic; wherein the anomaly is detected in response to determining that the anomaly score satisfies the specified criterion.&quot;,
+            &quot;6. The method of claim 1 , wherein detecting the anomaly includes: determining a volume of event data associated with a communication between the entity and another entity; using the ensemble-learning model if the volume of event data is determined to be at or above a threshold volume.&quot;,
+            &quot;7. The method of claim 1 , wherein the event data is associated with a communication between an internal entity within a computer network and an external entity outside the computer network.&quot;,
+            &quot;8. The method of claim 1 , wherein the event data includes an identifier associated with the entity, and wherein at least one feature score of the plurality of feature scores is indicative of a level of confidence that the identifier is machine generated.&quot;,
+            &quot;9. The method of claim 1 , further comprising: annotating, by the computer system, the detected anomaly with data from an external data source external to the computer network.&quot;,
+            &quot;10. The method of claim 1 , further comprising: outputting, by the computer system, via a user interface, an indication of the detected anomaly to a user.&quot;,
+            &quot;11. The method of claim 1 , wherein the event data is timestamped machine data.&quot;,
+            &quot;12. The method of claim 1 , wherein the event data include one or more of: domain name system (DNS) generated log data, firewall generated log data, or proxy generated log data.&quot;,
+            &quot;13. The method of claim 1 , wherein detecting the anomaly includes processing the entity profile using an anomaly model.&quot;,
+            &quot;14. A system comprising: a processor; and a memory having instructions stored therein, execution of which by the processor causes the system to: receive event data associated with an entity on a computer network; analyze the event data; generate a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores for the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble-learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+            &quot;15. The system of claim 14 , wherein the detected anomaly is indicative of a malware communication.&quot;,
+            &quot;16. The system of claim 14 , wherein each of the plurality of feature scores is representative of a quantified evaluation of risk associated with the particular entity.&quot;,
+            &quot;17. A non-transitory machine-readable storage medium containing instructions, execution of which by a computer system causes the computer system to perform operations comprising: receiving event data associated with an entity on a computer network; analyzing the event data; generating a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores for the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble-learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+            &quot;18. The non-transitory machine-readable storage medium of claim 17 , such that detecting the anomaly includes assigning the anomaly score based on a weighted combination of the plurality of feature scores.&quot;
+          ],
+          &quot;claim_locations&quot;: [
+            {
+              &quot;index&quot;: 1,
+              &quot;field&quot;: &quot;claims[0]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00001&quot;,
+              &quot;source_number&quot;: 1
+            },
+            {
+              &quot;index&quot;: 2,
+              &quot;field&quot;: &quot;claims[1]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00002&quot;,
+              &quot;source_number&quot;: 2
+            },
+            {
+              &quot;index&quot;: 3,
+              &quot;field&quot;: &quot;claims[2]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00003&quot;,
+              &quot;source_number&quot;: 3
+            },
+            {
+              &quot;index&quot;: 4,
+              &quot;field&quot;: &quot;claims[3]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00004&quot;,
+              &quot;source_number&quot;: 4
+            },
+            {
+              &quot;index&quot;: 5,
+              &quot;field&quot;: &quot;claims[4]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00005&quot;,
+              &quot;source_number&quot;: 5
+            },
+            {
+              &quot;index&quot;: 6,
+              &quot;field&quot;: &quot;claims[5]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00006&quot;,
+              &quot;source_number&quot;: 6
+            },
+            {
+              &quot;index&quot;: 7,
+              &quot;field&quot;: &quot;claims[6]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00007&quot;,
+              &quot;source_number&quot;: 7
+            },
+            {
+              &quot;index&quot;: 8,
+              &quot;field&quot;: &quot;claims[7]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00008&quot;,
+              &quot;source_number&quot;: 8
+            },
+            {
+              &quot;index&quot;: 9,
+              &quot;field&quot;: &quot;claims[8]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00009&quot;,
+              &quot;source_number&quot;: 9
+            },
+            {
+              &quot;index&quot;: 10,
+              &quot;field&quot;: &quot;claims[9]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00010&quot;,
+              &quot;source_number&quot;: 10
+            },
+            {
+              &quot;index&quot;: 11,
+              &quot;field&quot;: &quot;claims[10]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00011&quot;,
+              &quot;source_number&quot;: 11
+            },
+            {
+              &quot;index&quot;: 12,
+              &quot;field&quot;: &quot;claims[11]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00012&quot;,
+              &quot;source_number&quot;: 12
+            },
+            {
+              &quot;index&quot;: 13,
+              &quot;field&quot;: &quot;claims[12]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00013&quot;,
+              &quot;source_number&quot;: 13
+            },
+            {
+              &quot;index&quot;: 14,
+              &quot;field&quot;: &quot;claims[13]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00014&quot;,
+              &quot;source_number&quot;: 14
+            },
+            {
+              &quot;index&quot;: 15,
+              &quot;field&quot;: &quot;claims[14]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00015&quot;,
+              &quot;source_number&quot;: 15
+            },
+            {
+              &quot;index&quot;: 16,
+              &quot;field&quot;: &quot;claims[15]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00016&quot;,
+              &quot;source_number&quot;: 16
+            },
+            {
+              &quot;index&quot;: 17,
+              &quot;field&quot;: &quot;claims[16]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00017&quot;,
+              &quot;source_number&quot;: 17
+            },
+            {
+              &quot;index&quot;: 18,
+              &quot;field&quot;: &quot;claims[17]&quot;,
+              &quot;source_id&quot;: &quot;CLM-00018&quot;,
+              &quot;source_number&quot;: 18
+            }
+          ],
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;claims_status&quot;: &quot;retrieved&quot;,
+          &quot;query&quot;: &quot;normal source&quot;,
+          &quot;raw&quot;: {
+            &quot;title&quot;: &quot;Anomaly detection based on ensemble machine learning model&quot;,
+            &quot;publication_number&quot;: &quot;US12438891B1&quot;,
+            &quot;priority_date&quot;: &quot;2015-08-31&quot;,
+            &quot;filing_date&quot;: &quot;2022-02-18&quot;,
+            &quot;publication_date&quot;: &quot;2025-10-07&quot;,
+            &quot;abstract&quot;: &quot;A security platform employs a variety techniques and mechanisms to detect security related anomalies and threats in a computer network environment. The security platform is “big data” driven and employs machine learning to perform security analytics. The security platform performs user/entity behavioral analytics (UEBA) to detect the security related anomalies and threats, regardless of whether such anomalies/threats were previously known. The security platform can include both real-time and batch paths/modes for detecting anomalies and threats. By visually presenting analytical results scored with risk ratings and supporting evidence, the security platform enables network security administrators to respond to a detected anomaly or threat, and to take action promptly.&quot;,
+            &quot;claims&quot;: [
+              &quot;1. A method comprising: receiving, by a computer system, event data associated with an entity on a computer network; analyzing, by the computer system, the event data; generating, by the computer system, a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores of the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+              &quot;2. The method of claim 1 , wherein the detected anomaly is indicative of a malware communication.&quot;,
+              &quot;3. The method of claim 1 , wherein each of the plurality of feature scores is representative of a quantified evaluation of risk associated with the entity.&quot;,
+              &quot;4. The method of claim 1 , wherein detecting the anomaly includes assigning the anomaly score based on a weighted combination of the plurality of feature scores.&quot;,
+              &quot;5. The method of claim 1 , wherein generating a feature score of the plurality of feature scores includes: processing the event data using a machine learning model, the machine learning model including: model processing logic defining a process for assigning the feature score based on the event data; and a model state defining a set of parameters for applying the model processing logic; wherein the anomaly is detected in response to determining that the anomaly score satisfies the specified criterion.&quot;,
+              &quot;6. The method of claim 1 , wherein detecting the anomaly includes: determining a volume of event data associated with a communication between the entity and another entity; using the ensemble-learning model if the volume of event data is determined to be at or above a threshold volume.&quot;,
+              &quot;7. The method of claim 1 , wherein the event data is associated with a communication between an internal entity within a computer network and an external entity outside the computer network.&quot;,
+              &quot;8. The method of claim 1 , wherein the event data includes an identifier associated with the entity, and wherein at least one feature score of the plurality of feature scores is indicative of a level of confidence that the identifier is machine generated.&quot;,
+              &quot;9. The method of claim 1 , further comprising: annotating, by the computer system, the detected anomaly with data from an external data source external to the computer network.&quot;,
+              &quot;10. The method of claim 1 , further comprising: outputting, by the computer system, via a user interface, an indication of the detected anomaly to a user.&quot;,
+              &quot;11. The method of claim 1 , wherein the event data is timestamped machine data.&quot;,
+              &quot;12. The method of claim 1 , wherein the event data include one or more of: domain name system (DNS) generated log data, firewall generated log data, or proxy generated log data.&quot;,
+              &quot;13. The method of claim 1 , wherein detecting the anomaly includes processing the entity profile using an anomaly model.&quot;,
+              &quot;14. A system comprising: a processor; and a memory having instructions stored therein, execution of which by the processor causes the system to: receive event data associated with an entity on a computer network; analyze the event data; generate a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores for the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble-learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+              &quot;15. The system of claim 14 , wherein the detected anomaly is indicative of a malware communication.&quot;,
+              &quot;16. The system of claim 14 , wherein each of the plurality of feature scores is representative of a quantified evaluation of risk associated with the particular entity.&quot;,
+              &quot;17. A non-transitory machine-readable storage medium containing instructions, execution of which by a computer system causes the computer system to perform operations comprising: receiving event data associated with an entity on a computer network; analyzing the event data; generating a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores for the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble-learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+              &quot;18. The non-transitory machine-readable storage medium of claim 17 , such that detecting the anomaly includes assigning the anomaly score based on a weighted combination of the plurality of feature scores.&quot;
+            ],
+            &quot;public_fields&quot;: {
+              &quot;publication_number&quot;: &quot;US12438891B1&quot;,
+              &quot;date_texts&quot;: {
+                &quot;priority_date&quot;: &quot;2015-08-31&quot;,
+                &quot;filing_date&quot;: &quot;2022-02-18&quot;,
+                &quot;publication_date&quot;: &quot;2025-10-07&quot;
+              }
+            },
+            &quot;response_sha256&quot;: &quot;dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57&quot;,
+            &quot;html_bytes&quot;: 3628519,
+            &quot;http_requests&quot;: 1,
+            &quot;extraction&quot;: {
+              &quot;claim_nodes&quot;: 18,
+              &quot;all_div_claim_nodes&quot;: 21,
+              &quot;claim_text_nodes&quot;: 58,
+              &quot;declared_count&quot;: 18,
+              &quot;issues&quot;: [],
+              &quot;abstract_nodes&quot;: 1
+            },
+            &quot;claims_text_sha256&quot;: [
+              &quot;e082c9166fef41a9ba2ab36d300b9d7d018208a3c0d88cae46468555de88cf33&quot;,
+              &quot;20e7f487cbed9a82b247c61e5a0d2257b5a00d596103a7dfdc5608da5f8e80c8&quot;,
+              &quot;a3f878422d784686d2ad06451e1cfc3746d0574bc85bd49857a148227307910c&quot;,
+              &quot;261714f5cd85011d947f89df3ebfec63903272a9c5c882bdd1915acb591f8f71&quot;,
+              &quot;fa86f45a98ed631be5cd9a81e3af0a8bb5f666360e935a4ead783475f987f490&quot;,
+              &quot;9019eee2d988ffb098d521b641f40cf353fe9d908d1d7e854a178be87fc0bdb6&quot;,
+              &quot;5ec12bbd09ed7746e804109a84a50253f157b4ef1cf68a54f0c5a56fd9308377&quot;,
+              &quot;488d5f06a8bed227167c159c532c0b2cd3217684498cf21e2073577ffe546c8f&quot;,
+              &quot;656fd6c7e9aaf79bf7876b1c56b2116ff70b47730170553a896b6787659f2102&quot;,
+              &quot;30c7eaaf4ca5b334c4f75c4e2fcf5e7c02c45911e65e83b4aba6f1044fe25483&quot;,
+              &quot;e407029de7cf02fbbf71e73e6b1d8be49d3712d63e27f1c530f3061dad4704fe&quot;,
+              &quot;9efbb3c8086fb7920d1372bc3434d44c1fc79e308e5f87bfff1e61df93791366&quot;,
+              &quot;e2175a77241bc3e3c9bd4f353fc9882c805307b977609c6ab26df53c725bfb0e&quot;,
+              &quot;feb9b514f50b953b48a023c0e1cec1eee7974fa25bd8c3e91e83cf15dcc2620d&quot;,
+              &quot;133ea4ad3e3f9797817e65296a04eebdf1d1267d48dd1f6e5e3633d7f7a40849&quot;,
+              &quot;cf99375cd2f75def06da599ba0cc8d45fb88adf089d4c29531005878682c7dc6&quot;,
+              &quot;d3d5f72d94e473b080082811387f4f3875aa5878c53775dea77274c193205f9c&quot;,
+              &quot;652f2d56bc6b6c64fc8ead04216450bc1a793fa40375a7c710661449c664f194&quot;
+            ]
+          },
+          &quot;available&quot;: {
+            &quot;title&quot;: true,
+            &quot;abstract&quot;: true,
+            &quot;snippet&quot;: false,
+            &quot;claims&quot;: true,
+            &quot;priority_date&quot;: true,
+            &quot;published_at&quot;: true,
+            &quot;inventors&quot;: true,
+            &quot;assignees&quot;: true
+          },
+          &quot;content_hash&quot;: &quot;156a7c4ade2a5e2c24328614680660d5bcce379d3e1880b6b199b591e396c235&quot;,
+          &quot;evidence_ids&quot;: [
+            &quot;6f3a0143d5959a7dd3b1ab72&quot;,
+            &quot;af7c6647fbe5647c6c74bfea&quot;,
+            &quot;6d7974b557537d8e55892475&quot;,
+            &quot;2b26d43400e6649ad5a42b40&quot;,
+            &quot;c4c147fb2df73978b397910d&quot;,
+            &quot;dc55d343b2b36e2dbd3fc80f&quot;,
+            &quot;81035a48dbb1517e8d86315f&quot;,
+            &quot;8c2d72cee898a1b8233feeb2&quot;,
+            &quot;a5a3b11db986a52d2e61128f&quot;,
+            &quot;97c19bf9ca631fcfd7532bd1&quot;,
+            &quot;71a8a81564127b44f5b4bd34&quot;,
+            &quot;9ee13c83b42643de4ce41944&quot;,
+            &quot;6b18d9b8b2030895d1b18630&quot;,
+            &quot;e53b8debecb50ae880d0cf50&quot;,
+            &quot;dedc9ba3a180c384e6c268cc&quot;,
+            &quot;b4f5ed6b9e8d391279e0e52a&quot;,
+            &quot;a8970ea215d1fcaab76009e8&quot;,
+            &quot;9f54dcafc75d9f6237ffeba9&quot;,
+            &quot;fb3ede3be8465771b77bd588&quot;,
+            &quot;53ff14bd341a6f14776c3155&quot;,
+            &quot;77ed6a7092104d034c727586&quot;,
+            &quot;9bbbc68ffd1add2c04a2285b&quot;,
+            &quot;f632d86f5f8c5f1247d9f3f5&quot;
+          ],
+          &quot;evidence_coverage&quot;: {
+            &quot;schema_version&quot;: 2,
+            &quot;fields&quot;: [
+              {
+                &quot;field&quot;: &quot;title&quot;,
+                &quot;read_chars&quot;: 58,
+                &quot;covered_chars&quot;: 58,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    58
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;description&quot;,
+                &quot;read_chars&quot;: 778,
+                &quot;covered_chars&quot;: 778,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    778
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[0]&quot;,
+                &quot;read_chars&quot;: 1348,
+                &quot;covered_chars&quot;: 1348,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    1348
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[1]&quot;,
+                &quot;read_chars&quot;: 97,
+                &quot;covered_chars&quot;: 97,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    97
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[2]&quot;,
+                &quot;read_chars&quot;: 155,
+                &quot;covered_chars&quot;: 155,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    155
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[3]&quot;,
+                &quot;read_chars&quot;: 161,
+                &quot;covered_chars&quot;: 161,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    161
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[4]&quot;,
+                &quot;read_chars&quot;: 506,
+                &quot;covered_chars&quot;: 506,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    506
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[5]&quot;,
+                &quot;read_chars&quot;: 286,
+                &quot;covered_chars&quot;: 286,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    286
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[6]&quot;,
+                &quot;read_chars&quot;: 190,
+                &quot;covered_chars&quot;: 190,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    190
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[7]&quot;,
+                &quot;read_chars&quot;: 255,
+                &quot;covered_chars&quot;: 255,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    255
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[8]&quot;,
+                &quot;read_chars&quot;: 176,
+                &quot;covered_chars&quot;: 176,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    176
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[9]&quot;,
+                &quot;read_chars&quot;: 154,
+                &quot;covered_chars&quot;: 154,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    154
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[10]&quot;,
+                &quot;read_chars&quot;: 79,
+                &quot;covered_chars&quot;: 79,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    79
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[11]&quot;,
+                &quot;read_chars&quot;: 177,
+                &quot;covered_chars&quot;: 177,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    177
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[12]&quot;,
+                &quot;read_chars&quot;: 120,
+                &quot;covered_chars&quot;: 120,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    120
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[13]&quot;,
+                &quot;read_chars&quot;: 1391,
+                &quot;covered_chars&quot;: 1391,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    1391
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[14]&quot;,
+                &quot;read_chars&quot;: 99,
+                &quot;covered_chars&quot;: 99,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    99
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[15]&quot;,
+                &quot;read_chars&quot;: 168,
+                &quot;covered_chars&quot;: 168,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    168
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[16]&quot;,
+                &quot;read_chars&quot;: 1431,
+                &quot;covered_chars&quot;: 1431,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    1431
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              },
+              {
+                &quot;field&quot;: &quot;claims[17]&quot;,
+                &quot;read_chars&quot;: 205,
+                &quot;covered_chars&quot;: 205,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    205
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              }
+            ],
+            &quot;read_chars&quot;: 7834,
+            &quot;covered_chars&quot;: 7834,
+            &quot;complete&quot;: true,
+            &quot;stored_windows&quot;: 23,
+            &quot;per_document_limit&quot;: 32,
+            &quot;task_limit&quot;: 240,
+            &quot;scope&quot;: &quot;enumerated_source_fields_not_verified_reading_or_semantic_support&quot;
+          },
+          &quot;source_group_ids&quot;: [],
+          &quot;source_independence&quot;: &quot;unverified&quot;,
+          &quot;patent_family_status&quot;: &quot;unknown&quot;
+        }
+      ],
+      &quot;evidence&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;6f3a0143d5959a7dd3b1ab72&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;Anomaly detection based on ensemble machine learning model&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;title&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 58,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;f202ad279c5731daec92e5ef10615f49d6e50025e1aa71bf2d6b46e5c1a78af4&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;af7c6647fbe5647c6c74bfea&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;A security platform employs a variety techniques and mechanisms to detect security related anomalies and threats in a computer network environment. The security platform is “big data” driven and employs machine learning to perform security analytics. The security platform performs user/entity behavioral analytics (UEBA) to detect the security related anomalies and threats, regardless of whether such anomalies/threats were previously known. The security platform can include both real-time and batch paths/modes for detecting anomalies and threats. By visually presenting analytical results scored with risk ratings and supporting evidence, the security platform enables network security administrators to respond to a detected anomaly or threat, and to take action promptly.&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;description&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 778,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;c0d97936ca121a6e095ae3f148b0b3ed68047899e18544c37659e58d8d322744&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;6d7974b557537d8e55892475&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;1. A method comprising: receiving, by a computer system, event data associated with an entity on a computer network; analyzing, by the computer system, the event data; generating, by the computer system, a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores of the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble learning model; a&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 1,
+            &quot;field&quot;: &quot;claims[0]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 1200,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;e082c9166fef41a9ba2ab36d300b9d7d018208a3c0d88cae46468555de88cf33&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;2b26d43400e6649ad5a42b40&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;ed on processing the plurality of intermediate anomaly scores for the entity according to the ensemble learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 1,
+            &quot;field&quot;: &quot;claims[0]&quot;,
+            &quot;start&quot;: 1080,
+            &quot;end&quot;: 1348,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;e082c9166fef41a9ba2ab36d300b9d7d018208a3c0d88cae46468555de88cf33&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;c4c147fb2df73978b397910d&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;2. The method of claim 1 , wherein the detected anomaly is indicative of a malware communication.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 2,
+            &quot;field&quot;: &quot;claims[1]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 97,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;20e7f487cbed9a82b247c61e5a0d2257b5a00d596103a7dfdc5608da5f8e80c8&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;dc55d343b2b36e2dbd3fc80f&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;3. The method of claim 1 , wherein each of the plurality of feature scores is representative of a quantified evaluation of risk associated with the entity.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 3,
+            &quot;field&quot;: &quot;claims[2]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 155,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;a3f878422d784686d2ad06451e1cfc3746d0574bc85bd49857a148227307910c&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;81035a48dbb1517e8d86315f&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;4. The method of claim 1 , wherein detecting the anomaly includes assigning the anomaly score based on a weighted combination of the plurality of feature scores.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 4,
+            &quot;field&quot;: &quot;claims[3]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 161,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;261714f5cd85011d947f89df3ebfec63903272a9c5c882bdd1915acb591f8f71&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;8c2d72cee898a1b8233feeb2&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;5. The method of claim 1 , wherein generating a feature score of the plurality of feature scores includes: processing the event data using a machine learning model, the machine learning model including: model processing logic defining a process for assigning the feature score based on the event data; and a model state defining a set of parameters for applying the model processing logic; wherein the anomaly is detected in response to determining that the anomaly score satisfies the specified criterion.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 5,
+            &quot;field&quot;: &quot;claims[4]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 506,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;fa86f45a98ed631be5cd9a81e3af0a8bb5f666360e935a4ead783475f987f490&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;a5a3b11db986a52d2e61128f&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;6. The method of claim 1 , wherein detecting the anomaly includes: determining a volume of event data associated with a communication between the entity and another entity; using the ensemble-learning model if the volume of event data is determined to be at or above a threshold volume.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 6,
+            &quot;field&quot;: &quot;claims[5]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 286,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;9019eee2d988ffb098d521b641f40cf353fe9d908d1d7e854a178be87fc0bdb6&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;97c19bf9ca631fcfd7532bd1&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;7. The method of claim 1 , wherein the event data is associated with a communication between an internal entity within a computer network and an external entity outside the computer network.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 7,
+            &quot;field&quot;: &quot;claims[6]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 190,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;5ec12bbd09ed7746e804109a84a50253f157b4ef1cf68a54f0c5a56fd9308377&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;71a8a81564127b44f5b4bd34&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;8. The method of claim 1 , wherein the event data includes an identifier associated with the entity, and wherein at least one feature score of the plurality of feature scores is indicative of a level of confidence that the identifier is machine generated.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 8,
+            &quot;field&quot;: &quot;claims[7]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 255,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;488d5f06a8bed227167c159c532c0b2cd3217684498cf21e2073577ffe546c8f&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;9ee13c83b42643de4ce41944&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;9. The method of claim 1 , further comprising: annotating, by the computer system, the detected anomaly with data from an external data source external to the computer network.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 9,
+            &quot;field&quot;: &quot;claims[8]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 176,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;656fd6c7e9aaf79bf7876b1c56b2116ff70b47730170553a896b6787659f2102&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;6b18d9b8b2030895d1b18630&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;10. The method of claim 1 , further comprising: outputting, by the computer system, via a user interface, an indication of the detected anomaly to a user.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 10,
+            &quot;field&quot;: &quot;claims[9]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 154,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;30c7eaaf4ca5b334c4f75c4e2fcf5e7c02c45911e65e83b4aba6f1044fe25483&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;e53b8debecb50ae880d0cf50&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;11. The method of claim 1 , wherein the event data is timestamped machine data.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 11,
+            &quot;field&quot;: &quot;claims[10]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 79,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;e407029de7cf02fbbf71e73e6b1d8be49d3712d63e27f1c530f3061dad4704fe&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;dedc9ba3a180c384e6c268cc&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;12. The method of claim 1 , wherein the event data include one or more of: domain name system (DNS) generated log data, firewall generated log data, or proxy generated log data.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 12,
+            &quot;field&quot;: &quot;claims[11]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 177,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;9efbb3c8086fb7920d1372bc3434d44c1fc79e308e5f87bfff1e61df93791366&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;b4f5ed6b9e8d391279e0e52a&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;13. The method of claim 1 , wherein detecting the anomaly includes processing the entity profile using an anomaly model.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 13,
+            &quot;field&quot;: &quot;claims[12]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 120,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;e2175a77241bc3e3c9bd4f353fc9882c805307b977609c6ab26df53c725bfb0e&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;a8970ea215d1fcaab76009e8&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;14. A system comprising: a processor; and a memory having instructions stored therein, execution of which by the processor causes the system to: receive event data associated with an entity on a computer network; analyze the event data; generate a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores for the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity &quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 14,
+            &quot;field&quot;: &quot;claims[13]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 1200,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;feb9b514f50b953b48a023c0e1cec1eee7974fa25bd8c3e91e83cf15dcc2620d&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;9f54dcafc75d9f6237ffeba9&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;erating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble-learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 14,
+            &quot;field&quot;: &quot;claims[13]&quot;,
+            &quot;start&quot;: 1080,
+            &quot;end&quot;: 1391,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;feb9b514f50b953b48a023c0e1cec1eee7974fa25bd8c3e91e83cf15dcc2620d&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;fb3ede3be8465771b77bd588&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;15. The system of claim 14 , wherein the detected anomaly is indicative of a malware communication.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 15,
+            &quot;field&quot;: &quot;claims[14]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 99,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;133ea4ad3e3f9797817e65296a04eebdf1d1267d48dd1f6e5e3633d7f7a40849&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;53ff14bd341a6f14776c3155&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;16. The system of claim 14 , wherein each of the plurality of feature scores is representative of a quantified evaluation of risk associated with the particular entity.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 16,
+            &quot;field&quot;: &quot;claims[15]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 168,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;cf99375cd2f75def06da599ba0cc8d45fb88adf089d4c29531005878682c7dc6&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;77ed6a7092104d034c727586&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;17. A non-transitory machine-readable storage medium containing instructions, execution of which by a computer system causes the computer system to perform operations comprising: receiving event data associated with an entity on a computer network; analyzing the event data; generating a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, each based on processing of a respective one of the plurality of feature scores for the entity using a respective one of the plurality of machine-learning models; processing the plurality of intermediate anomaly scores for the entity according to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of int&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 17,
+            &quot;field&quot;: &quot;claims[16]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 1200,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;d3d5f72d94e473b080082811387f4f3875aa5878c53775dea77274c193205f9c&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;9bbbc68ffd1add2c04a2285b&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;rding to an ensemble-learning model; generating an anomaly score for the entity based on processing the plurality of intermediate anomaly scores for the entity according to the ensemble-learning model; and detecting an anomaly associated with the entity in response to determining that the anomaly score for the entity satisfies a specified criterion.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 17,
+            &quot;field&quot;: &quot;claims[16]&quot;,
+            &quot;start&quot;: 1080,
+            &quot;end&quot;: 1431,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;d3d5f72d94e473b080082811387f4f3875aa5878c53775dea77274c193205f9c&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        },
+        {
+          &quot;evidence_id&quot;: &quot;f632d86f5f8c5f1247d9f3f5&quot;,
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;quote&quot;: &quot;18. The non-transitory machine-readable storage medium of claim 17 , such that detecting the anomaly includes assigning the anomaly score based on a weighted combination of the plurality of feature scores.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 18,
+            &quot;field&quot;: &quot;claims[17]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 205,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;652f2d56bc6b6c64fc8ead04216450bc1a793fa40375a7c710661449c664f194&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        }
+      ],
+      &quot;report&quot;: &quot;# normal\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Patent legal scope is verified\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Anomaly detection based on ensemble machine learning model — https://patents.google.com/patent/US12438891B1/en (claims) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps&quot;,
+      &quot;gaps&quot;: [],
+      &quot;revisions&quot;: [],
+      &quot;calls_reserved&quot;: 2,
+      &quot;_storage_version&quot;: 8,
+      &quot;request_origin&quot;: &quot;direct_request&quot;,
+      &quot;evidence_schema_version&quot;: 2,
+      &quot;evidence_coverage&quot;: {
+        &quot;schema_version&quot;: 2,
+        &quot;stored_windows&quot;: 23,
+        &quot;task_limit&quot;: 240,
+        &quot;complete&quot;: true,
+        &quot;fact_verified&quot;: false
+      },
+      &quot;assessments&quot;: [
+        {
+          &quot;document_id&quot;: &quot;patents:US12438891B1&quot;,
+          &quot;disposition&quot;: &quot;unassessed&quot;,
+          &quot;date_status&quot;: &quot;not_requested&quot;,
+          &quot;literal_exclusions&quot;: [],
+          &quot;revision_id&quot;: 1,
+          &quot;conditions&quot;: [
+            {
+              &quot;condition&quot;: &quot;Patent legal scope is verified&quot;,
+              &quot;status&quot;: &quot;unknown&quot;,
+              &quot;evidence_ids&quot;: [],
+              &quot;reason&quot;: &quot;Not semantically verified from the available reading depth.&quot;
+            }
+          ]
+        }
+      ],
+      &quot;source_groups&quot;: [],
+      &quot;source_groups_revision_id&quot;: 1,
+      &quot;source_independence&quot;: {
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;policy&quot;: &quot;Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified.&quot;
+      },
+      &quot;source_selection&quot;: {
+        &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+        &quot;eligible_document_ids&quot;: [
+          &quot;patents:US12438891B1&quot;
+        ],
+        &quot;excluded&quot;: [],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;exclusion_is_not_retriever_omission&quot;: true
+      }
+    },
+    &quot;cancelled&quot;: {
+      &quot;task_id&quot;: &quot;01bd0d0ff5bf458090ea4ebec13c39d4&quot;,
+      &quot;revision_id&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;,
+      &quot;created_at&quot;: &quot;2026-11-22T07:51:59.476283+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-22T07:51:59.724282+00:00&quot;,
+      &quot;brief&quot;: {
+        &quot;query&quot;: &quot;hang&quot;,
+        &quot;purpose&quot;: &quot;&quot;,
+        &quot;preferences&quot;: [],
+        &quot;region&quot;: &quot;&quot;,
+        &quot;language&quot;: &quot;&quot;,
+        &quot;date_from&quot;: null,
+        &quot;date_to&quot;: null,
+        &quot;hard_conditions&quot;: [
+          &quot;Patent legal scope is verified&quot;
+        ],
+        &quot;exclusions&quot;: [],
+        &quot;outline&quot;: [],
+        &quot;source_queries&quot;: {
+          &quot;patents&quot;: &quot;hang source&quot;
+        },
+        &quot;generate_report&quot;: false,
+        &quot;report_type&quot;: &quot;research_report&quot;,
+        &quot;detailed_max_subtopics&quot;: 1,
+        &quot;deep_depth&quot;: 2,
+        &quot;deep_breadth&quot;: 1,
+        &quot;deep_concurrency&quot;: 1,
+        &quot;tone&quot;: &quot;Objective&quot;,
+        &quot;query_domains&quot;: [],
+        &quot;bilibili_backend&quot;: &quot;raw&quot;,
+        &quot;web_backend&quot;: &quot;public&quot;,
+        &quot;youtube_backend&quot;: &quot;official&quot;,
+        &quot;patents_backend&quot;: &quot;public&quot;,
+        &quot;local_files&quot;: [],
+        &quot;source_urls&quot;: [],
+        &quot;sources&quot;: [
+          &quot;patents&quot;
+        ],
+        &quot;max_source_calls&quot;: 2,
+        &quot;max_results&quot;: 1
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;patents&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;hang source&quot;,
+          &quot;status&quot;: &quot;unknown&quot;,
+          &quot;started_at&quot;: &quot;2026-11-22T07:51:59.497284+00:00&quot;,
+          &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+          &quot;error&quot;: &quot;Cancelled after dispatch; remote request may have completed.&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-22T07:51:59.715783+00:00&quot;
+        }
+      ],
+      &quot;documents&quot;: [],
+      &quot;evidence&quot;: [],
+      &quot;report&quot;: &quot;# hang\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Patent legal scope is verified\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- Cancelled; dispatched requests cannot be recalled.&quot;,
+      &quot;gaps&quot;: [
+        &quot;Cancelled; dispatched requests cannot be recalled.&quot;
+      ],
+      &quot;revisions&quot;: [],
+      &quot;calls_reserved&quot;: 1,
+      &quot;_storage_version&quot;: 6,
+      &quot;request_origin&quot;: &quot;direct_request&quot;,
+      &quot;source_selection&quot;: {
+        &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+        &quot;eligible_document_ids&quot;: [],
+        &quot;excluded&quot;: [],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;exclusion_is_not_retriever_omission&quot;: true
+      }
+    },
+    &quot;revision&quot;: {
+      &quot;calls_reserved&quot;: 3,
+      &quot;revision_call_limit&quot;: 3,
+      &quot;max_source_calls&quot;: 7
+    },
+    &quot;stdio_task&quot;: &quot;15e2759fbe7c4a30ae100280a9b87eca&quot;,
+    &quot;reopened_tasks&quot;: 15,
+    &quot;events&quot;: [
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 1,
+        &quot;task_id&quot;: &quot;1af781a3384c4e7fb92af8cf89580114&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;fresh public patent&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dfresh%2Bpublic%2Bpatent%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 1,
+        &quot;task_id&quot;: &quot;1af781a3384c4e7fb92af8cf89580114&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;fresh public patent&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/patent/US12438891B1/en&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 3,
+        &quot;task_id&quot;: &quot;2668b55b0fa64c72aa1e57cbe7386453&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;normal source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dnormal%2Bsource%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 3,
+        &quot;task_id&quot;: &quot;2668b55b0fa64c72aa1e57cbe7386453&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;normal source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/patent/US12438891B1/en&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 5,
+        &quot;task_id&quot;: &quot;29e7bb8289014acaabbd46528fd2de34&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;budget1 source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dbudget1%2Bsource%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 6,
+        &quot;task_id&quot;: &quot;1dd417b42503469bb3ec9d05ad8a089d&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;timeout source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dtimeout%2Bsource%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 7,
+        &quot;task_id&quot;: &quot;53f5cc3fa75345f2a430321737d2b25d&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;blocked source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dblocked%2Bsource%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 8,
+        &quot;task_id&quot;: &quot;01bd0d0ff5bf458090ea4ebec13c39d4&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;hang source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dhang%2Bsource%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 9,
+        &quot;task_id&quot;: &quot;f65cb157aebc42dc936cb1d8b9c783a7&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;revision source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Drevision%2Bsource%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 9,
+        &quot;task_id&quot;: &quot;f65cb157aebc42dc936cb1d8b9c783a7&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;revision source&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/patent/US12438891B1/en&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 10,
+        &quot;task_id&quot;: &quot;f65cb157aebc42dc936cb1d8b9c783a7&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 3,
+        &quot;query&quot;: &quot;revision second&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Drevision%2Bsecond%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 11,
+        &quot;task_id&quot;: &quot;15e2759fbe7c4a30ae100280a9b87eca&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;stdio public&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/xhr/query?url=q%3Dstdio%2Bpublic%26num%3D1&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 11,
+        &quot;task_id&quot;: &quot;15e2759fbe7c4a30ae100280a9b87eca&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;stdio public&quot;,
+        &quot;url&quot;: &quot;https://patents.google.com/patent/US12438891B1/en&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;google-patents-public-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      }
+    ]
+  },
+  &quot;hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;cc00ba86a2b1e73faa09cb03ba4b3add49acfac6c2af14172a27283af0f931a5&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+    &quot;research_service\\clarification.py&quot;: &quot;99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42&quot;,
+    &quot;research_service\\deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477&quot;,
+    &quot;research_service\\evidence_windows.py&quot;: &quot;d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52&quot;,
+    &quot;research_service\\instance_identity.py&quot;: &quot;dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228&quot;,
+    &quot;research_service\\local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea&quot;,
+    &quot;research_service\\models.py&quot;: &quot;58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853&quot;,
+    &quot;research_service\\ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+    &quot;research_service\\patents_public.py&quot;: &quot;ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe&quot;,
+    &quot;research_service\\service.py&quot;: &quot;d7a48c76c869f2a788ddb46617d663b07d61ad5ccb84942ac0cfba2f6bdeb5c6&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+    &quot;research_service\\web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+    &quot;research_service\\x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+    &quot;research_service\\youtube_public.py&quot;: &quot;dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Actual Uvicorn lifespan/API/service workers/SQLite and actual subprocess MCP. Only public adapter transport replaced; saved003 search and004 complete detail HTML, no live source/model.&quot;,
+    &quot;Loopback-only socket/DNS guard; no production8765/8766 or database access.&quot;,
+    &quot;No UI or host-installed plugin validation in this batch; no semantic video content claim.&quot;,
+    &quot;Legacy48185c8 and5cc203d each generated real ready draft and prepared outbox using their own archived modules; unchanged immutable version bytes checked after new-runtime confirmation/recovery. Explicit public new draft also dispatches with original signed hash.&quot;
+  ],
+  &quot;status&quot;: &quot;8 independent grouped checks passed&quot;
+}</pre>
