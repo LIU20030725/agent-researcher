@@ -1,0 +1,2092 @@
+{
+  "batch": "coding-039",
+  "status": "author validation passed; independent acceptance pending",
+  "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+  "implementation_commits": [
+    "52847b4",
+    "834dece",
+    "7daf83c"
+  ],
+  "scope": "Windows local retained-checkout/editable-venv/five-file marketplace; no standalone distribution added",
+  "contract": {
+    "checks": [
+      "200 exact runtime/build pins with separate hash locks accepted",
+      "reject requirements.artifacts.lock.txt missing hash/pin drift",
+      "reject requirements.build.artifacts.lock.txt missing hash/pin drift",
+      "reject requirements.build.lock.txt missing hash/pin drift",
+      "reject requirements.gptr.lock.txt missing hash/pin drift",
+      "exact installed set rejects added distribution and changed version",
+      "upstream lock rejected before editable build or upstream commands",
+      "wrong actual upstream HEAD and tracked modifications refused before build"
+    ]
+  },
+  "installation": {
+    "checks": [
+      "real new venv: exact distribution set and bytes, source/lock hashes, editable module origins and retriever entry point verified without imports/service",
+      "five-file marketplace generated and second prepare byte-identical",
+      "four generated file hashes plus build/source/tools/environment receipt associated in fifth record",
+      "changed existing marketplace rejected without overwrite",
+      "synthetic installed bytes mismatch in receipt refused; original receipt restored",
+      "synthetic source hash mismatch in receipt refused; original receipt restored"
+    ],
+    "python": "H:\\codex\\skill插件安装\\research-codex\\work\\coding-rebuild-039-final\\Scripts\\python.exe",
+    "output": "H:\\codex\\skill插件安装\\research-codex\\work\\coding-marketplace-039",
+    "marketplace_files": {
+      "local-install-record.json": "1afb2425ecb5862692d7320942db137ed0e8c8ac5cd274f96458360041ee9c86",
+      ".agents/plugins/marketplace.json": "853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f",
+      "plugins/codex-research-local/.mcp.json": "de41b4b43474ad21eef5057cf9dfc0274db273e532394d65ffe230ed116ae7b1",
+      "plugins/codex-research-local/.codex-plugin/plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+      "plugins/codex-research-local/skills/research/SKILL.md": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe"
+    },
+    "build_record_sha256": "2c51e639be3c9782796d53f38e46489909cf5ff167cd94c9e346f8df93ec01b3",
+    "project_commit": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+    "tracked_dirty": false,
+    "dependencies": 202,
+    "source_files": 972,
+    "network": "offline rebuild; installer only stdlib metadata/hash probes; no MCP or service subprocess"
+  },
+  "actual_bad_hash_probe": {
+    "package": "setuptools==84.2.1",
+    "mode": "uv --offline --no-config --require-hashes --no-deps in separate empty venv",
+    "result": "rejected Hash mismatch; no successful installation",
+    "evidence": "work/coding-bad-hash-result.txt"
+  },
+  "build_receipt": {
+    "schema_version": 1,
+    "kind": "local-source-reference-build",
+    "checkout": "H:\\codex\\skill插件安装\\research-codex",
+    "venv": "H:\\codex\\skill插件安装\\research-codex\\work\\coding-rebuild-039-final",
+    "source_files": {
+      ".codex-plugin/plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+      "pyproject.toml": "7b31bc4ff42bbc31bbeee7a24a9b96f9819cdc8c1cac6e5d2ad62432ede30999",
+      "requirements.artifacts.lock.txt": "ec0113d15adc15e7c1e0a9c278976caed9d08b243b36ed0ee63bca806c584162",
+      "requirements.build.artifacts.lock.txt": "911b86390c416f9a9147aec209b8cd8ae6eb7cef9af4fe7e7c128123419ec388",
+      "requirements.build.lock.txt": "0c8dde841536aef0190a0b9643d8969c8ddbd55687ebda6bff56933656933a3a",
+      "requirements.gptr.lock.txt": "19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135",
+      "requirements.lock.txt": "01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507",
+      "research_service/__init__.py": "c3bf976bd15bd36a7b93ec3917f88fe4a43a64b860aa317f92809a5a0daf0b63",
+      "research_service/app.py": "e03e9f0643720037e8695603060cf8e2ede997398ef0a4cc5058e88eb5aea4dc",
+      "research_service/arxiv.py": "279219cfd42e09601daf43634c87c2b9e89ba300b9a2034f44f266b306349415",
+      "research_service/assessment.py": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9",
+      "research_service/bilibili.py": "36c6cdad8295911da80eb1c699751153c8f52ca5f7aa8c935caddd8a5d616820",
+      "research_service/bilibili_raw.py": "823fe64ba7f31a49cd53acf38c6d5d6e121684e3c53195f30e7f926ee88f135d",
+      "research_service/clarification.py": "734f148498588a13eedbc9a63a2545c673330c574d6bc03c909356adf238e9af",
+      "research_service/deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+      "research_service/detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+      "research_service/domains.py": "2362b3ca70af7505ba1995dfda4cc61dee50b55d6a891662d6d79c9fb98498e2",
+      "research_service/evidence.py": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477",
+      "research_service/evidence_windows.py": "b5c0e4be0ba654859419ad7b5562aa1fb14be29700a63215fbcfd32ee1f6da2e",
+      "research_service/gptr.py": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f",
+      "research_service/gptr_worker.py": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52",
+      "research_service/host_discovery.py": "59161145e436f855c1bde148531706d0de99161c4bc91cab54f19d85808499e6",
+      "research_service/instance_identity.py": "4469df99e89e48048beb4e7f78ddfdbe88192e1803a314ae4358664f0d946b4e",
+      "research_service/launcher.py": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+      "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service/mcp_server.py": "0aa0b6cdb72a862724872bbbda7257fbb9d910c025201a7d3797c1b25b81bbbd",
+      "research_service/models.py": "5f34889b133100d4778a395c2b68a569be61e696f17515666d66019057877d45",
+      "research_service/ownership.py": "6f8edd4d1e96adcb6cf94732405905dd4b94d0e8b8eb08806600e571438ec2ec",
+      "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service/patents_public.py": "a299386a439567f309cba94ba0919b3cc8cc67009f314468b04727e0bf5cd102",
+      "research_service/service.py": "f846c226b2fdf27281af293ef1b3952345dea1ef8891074fd0b50e91dce39a82",
+      "research_service/source_associations.py": "61d277aba292262f440b9a4e5604b4b712a5d742168b291bb7c61342555449c3",
+      "research_service/source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+      "research_service/static/research.css": "d2aa39aad1bc5521ab689da9f2c548dfeb817888f74a44f0a2fab0939c555710",
+      "research_service/static/research.js": "0fa02ee1e23be0d0ef43e2922fcac807d9096a2ab393c722b19a3feeadf946b7",
+      "research_service/storage.py": "f32eb0a222a98ce3d8c93dc091af152181897334ad5e4fc0de5507cbbd2fe6ca",
+      "research_service/tavily.py": "4618a163ba6c62f7700a7c3c0a63e263fb92225ad4d0399052dd5cf979d8b582",
+      "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service/x.py": "1d86d41434fa5e33a4499fc275fd038b3f708e03384c4b80355117e22e812493",
+      "research_service/youtube.py": "63802289ea9349c90df3b66f9d99055107b9036e50bd0e1007a688b44c792cc0",
+      "research_service/youtube_public.py": "e34e57d63b67946d5268ce7ceefa204ae73d7e1b2a39192efdbdbfb99e0f45c0",
+      "scripts/dependency_provenance.py": "964c2e48fefbcb95e6f18a0fa02e5ac8cc113e482cad422f044c84716966b416",
+      "scripts/install_local.py": "0d2d8b5649b668226991e54da37ac07ce8ce598dbd8d127125827b709b87a448",
+      "scripts/rebuild_local.py": "d04f739a085df0449a66dd44a847d7508ccb24a605bc68ebf7d0f28c1e009475",
+      "skills/research/SKILL.md": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe",
+      "upstream.lock.json": "eb9899888ae9cd147f3b4983a152c023f603e30e20fc8daf7e4a74fda515f38d",
+      "upstream/.claude/SKILL.md": "80a4d32f44a006aceb4a0f8c99cad254aabc42cd44b8e27650d0995158544255",
+      "upstream/.claude/references/adding-features.md": "1d64595ec399098a04fec09228ca15a60b6e0d1bdc7f75f6dd41d7c7ec3e5fea",
+      "upstream/.claude/references/advanced-patterns.md": "256f94a9c7330ffe76c347c94d5bd6af720c3a2fbbfe4382b7f7837baad81d49",
+      "upstream/.claude/references/api-reference.md": "88d75337af1eebc0570dd1d35e3e592ccb65cbb2f091942d584f871beaf120ca",
+      "upstream/.claude/references/architecture.md": "66608ca22b0e35a66368654ecdc70cbc3d3b029eb2117220a7e6e17c88006311",
+      "upstream/.claude/references/components.md": "1b34f33764835076137a5083edc46225b17cb358fd5777921574ed86c7834f2e",
+      "upstream/.claude/references/config-reference.md": "8938183b774c5b851434931e568b4888c3693bf69191c6fc3664f62281b181e8",
+      "upstream/.claude/references/deep-research.md": "e8d5c0d082197cd0a629b76b2c9b6bdf5ccfae32d223efa0ba483da619705650",
+      "upstream/.claude/references/flows.md": "7f45c76528eebec97caa8dbcfeda18a81599a40bee974ca24df78bbab3cf7978",
+      "upstream/.claude/references/mcp.md": "5a74932624f3413ba2fd758990e7421ae4a3d5b8ab22c29236b05e44086511a9",
+      "upstream/.claude/references/multi-agents.md": "004644ba708a7bf9d79e864eb40530c7e2bf26ee3e68419431ee22efc772dfeb",
+      "upstream/.claude/references/prompts.md": "bf0a6f7772dc6986a7d0b04825c4f32e4244e5767eb75b40ebfe6486b9ee3a06",
+      "upstream/.claude/references/retrievers.md": "2f3218a2fb0bc5c76c3a151940cbc1aa8e1a3ca76139ae9e1e2c82d0534e0936",
+      "upstream/.codex-plugin/plugin.json": "837a7d91bb7a71d579c1f58b42080a5496cb1df130377f1c71234613aca287b5",
+      "upstream/.cursorignore": "22f22658c568f27c58ac172d6c7e53d33cce8a61f793feef56c6d1703042a0fa",
+      "upstream/.cursorrules": "bbcaa6edb0b5f2e610b5a741dae397dce9a860b1b679f573ddd1d425448bf4ad",
+      "upstream/.dockerignore": "e84bffe9afc3361974145da89ac3a61609c10645f397b4996fae3469baf21a98",
+      "upstream/.env.example": "fea5fef6e6f535a618f0fa40fc1f5b917b7a3923ff4d0fc216b937e3bc96980a",
+      "upstream/.github/ISSUE_TEMPLATE/bug_report.md": "020287ec0fe74741bc26ceab3b8a6810ad8f2d102b3f9b3a087e664ba9c82d50",
+      "upstream/.github/ISSUE_TEMPLATE/feature_request.md": "69d638f44706a1dcd55ec5a8dd74956bd7ec1f8809e207fa0cabaf3ef04a7fc2",
+      "upstream/.github/dependabot.yml": "9455ea23d96632a2f80a9017cd0c338484a385a38ff6f405a04635767f81ff57",
+      "upstream/.github/workflows/docker-build.yml": "5e5e2e466f17eda08d5839f0dbdbd2e7025d3cb9f02fc9a0dc1bc961aedfbeab",
+      "upstream/.github/workflows/docker-publish.yml": "02933c1f60c880e6e592d5e48809c14984b4e69c150f7dbe040ced3e6c81fe3a",
+      "upstream/.github/workflows/llm-costs.yml": "f250e9c329b39f2bf254405bf4d1b5f02796a14caac7b779fce131cebd42fe32",
+      "upstream/.github/workflows/plugin-quality-gate.yml": "3384ee6853eab485ca1b14e48ae2f964d2c8306a360d7f22687699c831e6096f",
+      "upstream/.github/workflows/tests.yml": "712a05ba74d24d07ec7b23ad34675d597ffd675b7d47dd1d05dc37503399d700",
+      "upstream/.gitignore": "817d0092a411959bb14ef83c7559e93534ef4a0242f245d151f71d85fde58cac",
+      "upstream/.mcp.json": "52b150d8fc4147d4a417494dc731ff3c1f6edc746c7fa82cbb73924bdec9d423",
+      "upstream/.python-version": "e3513f140a2128148168409173f65dbb71f331a464ba77905cb7ec0254bef0d8",
+      "upstream/CODE_OF_CONDUCT.md": "3635b312b310bfc3cc2f3191192a061c02945d89ed683e6802c28f3fe962fd69",
+      "upstream/CONTRIBUTING.md": "ee29f19df99c2445025f05330dd32cabb1a603894e3082d28c743f1ad1e5fd1f",
+      "upstream/CURSOR_RULES.md": "f57c85d65f9136faa3985fbee97d5cf1229b8ada8805333208e84955aebbea9f",
+      "upstream/Dockerfile": "31c1f4cb8fdedcda779e3daeae7fc6684367255dda37d61eaa4c9c3677f78f4d",
+      "upstream/Dockerfile.fullstack": "30976c4e13ba5bb66768c7dca33f7a8262fc7e1b0314a08ede5f0273d947fd0b",
+      "upstream/LICENSE": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "upstream/Procfile": "3f3bb5c5e960e9c24c046b08d3a1b8866fd1a25715297bea478b85323dec8d85",
+      "upstream/README-ja_JP.md": "808736d3ba3c7e69ba6dae9c8c2308f53471a4153c0719669da8d73f7ca04149",
+      "upstream/README-ko_KR.md": "0bed6e47a6a304d96b07dc2ff11b122c8fbe7772602b389004db540ac248ab84",
+      "upstream/README-ru_RU.md": "c89bb251716ddc76b40b57594ca229c25c2ac3b55f3676a1c6d04b214d43403c",
+      "upstream/README-zh_CN.md": "78b0a092a1abab86e6f2b0f24c6254a76e5e0c5baeca743f0a9da937c15ced62",
+      "upstream/README.md": "0a018887ec65bd8beb8c4e17f8323e1a223c01262cc3a7a8986735fe6e15f1c4",
+      "upstream/SECURITY.md": "f984f398896c89b62e2cf6429b34e2f5c6d11ced11de2963dc13ec89b88074d1",
+      "upstream/backend/Dockerfile": "08fcd43f9eb3e660f95eb21e6c95050a0a617873e2817f9e60e3a6811bfee449",
+      "upstream/backend/Procfile": "20da8ee0ff7dd37953d80d488e4e7269454f5c5420ab4460d646c643fecd79ff",
+      "upstream/backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/backend/chat/__init__.py": "fe34b405d60eff54e33fd648161bdcd88f1119b6c7003b8a71700b6383192a20",
+      "upstream/backend/chat/chat.py": "1869b4068148ca621c275ec394ce19299f29fbd42d1b6d5b56c0aaacd9ec577a",
+      "upstream/backend/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/backend/memory/draft.py": "0a1e2a28f7fd3a1724df31c18b237e407a0608a621949a855635ab2c8af3feb7",
+      "upstream/backend/memory/research.py": "b7541ba54e09570511994ee24ee43f409961eebcabfce1af56e68979e13b1e2a",
+      "upstream/backend/report_type/__init__.py": "cbc73017c81a51eb695776f2765bf7a71c72825b57de97f2757299c09009a824",
+      "upstream/backend/report_type/basic_report/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/backend/report_type/basic_report/basic_report.py": "3c15d97e9cfb920c6d03d4cf791234b294976f9218fb3c3f5b945da6c0a6e56b",
+      "upstream/backend/report_type/deep_research/README.md": "47b3fdcced74be45623c345d3d0fad8f77123ba2df892f34284fc8d0aebec954",
+      "upstream/backend/report_type/deep_research/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/backend/report_type/deep_research/example.py": "52664516faaea1bcc991f57ce0559dc9c89a16eab94bac240adef3d5b46d2ea8",
+      "upstream/backend/report_type/deep_research/main.py": "581f53fb58dd54876204370b84eaac40e68a9a7f10a5a7b9f0ab514a32206434",
+      "upstream/backend/report_type/detailed_report/README.md": "59afa842ca17e7dbafb9d472f5d58b92aa88e3e96a2eabe02647637533d11fa8",
+      "upstream/backend/report_type/detailed_report/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/backend/report_type/detailed_report/detailed_report.py": "673fbbddac8afdf5225f01ceaf6f21e117d25286766cb7611e97521521c568af",
+      "upstream/backend/requirements.txt": "2b092cf9b69adf8b443da325473e47e951d6e67ba330e219d2f30c1574752dc1",
+      "upstream/backend/run_server.py": "54984f9c15be4457b3a9554849bcfdf2c364dff83a2134eba4055a734e6dbf7f",
+      "upstream/backend/runtime.txt": "a68e8856a734b591da9e1359ee54e7da67e6da4d0e063fa53bb47b82c7130f05",
+      "upstream/backend/server/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/backend/server/agent_discovery.py": "8af921b161580a6be4e2a86042670e839e9f0e506001fc570eb11498022f4b99",
+      "upstream/backend/server/app.py": "0e072d2781479b9a4eba0991f9b18e92c5670f4e8c23e1588624608b42e499e8",
+      "upstream/backend/server/logging_config.py": "2cce136e5cd92a6386b041bafb148f60c6c6cd598a96d2459c6dc67507a05184",
+      "upstream/backend/server/multi_agent_runner.py": "18c0f0f4cfb0d8cadf326cee9825676bdd511f5ca9b31202e26b4e1a903c07dc",
+      "upstream/backend/server/report_store.py": "611f5cd1d2b2ea180dc8c8753ed47112b47cbf30e5ea49942559e3125f6084bd",
+      "upstream/backend/server/server_utils.py": "7cffbe37df068cd8bb6b7a095bd209b258e286e693690744ce4ab1aa9f394ec1",
+      "upstream/backend/server/websocket_manager.py": "9c046e299ebfcda3e483f826b052ade82e34f90b63512bb04348e64b946a6525",
+      "upstream/backend/styles/pdf_styles.css": "72e49e6ffb7701da96f4c156dad1bd262acad3f81540f09da8b87ce81ec5ffd7",
+      "upstream/backend/utils.py": "6c842872e28fa64a93cd92229ef3b0b1895aec24599378533a2f72132ead18ba",
+      "upstream/citation.cff": "8393307242e1855e1d408e529313e3e3edf2c233c2d9073d01d321b0e49927d4",
+      "upstream/cli.py": "7cfa071259d6d3c706e7e54c5d3a0176d20f16a1658d23b6582a4c5262730285",
+      "upstream/deep_agents/BENCHMARK.md": "bf2bc9e20f78f6e69bbda09bd03f27e69bd911a07f8f40e805d2f97a1f0052f8",
+      "upstream/deep_agents/README.md": "c2cf483ae41363f992cb22c131cf5e8994c4c1ffbcdbdcaca99ff9e5617a9598",
+      "upstream/deep_agents/SHARE_SUMMARY.md": "c12604a7b4e295fc974b24fe425540a1e388ae5f38200dcc28607f12484eaf95",
+      "upstream/deep_agents/__init__.py": "9f78867b1d8847675d6bc1d18b0e48971bda38c4f54e5f9d4884ad180c4bb341",
+      "upstream/deep_agents/agent.py": "9c22e4089e980ad0b2002df32e92379e2ce9f3efac675bda66eaa781380bd196",
+      "upstream/deep_agents/benchmark.py": "73e22b32473b79d23a560b5ab6f909e3f1d2c191e2422271c347a23d3e49e6c0",
+      "upstream/deep_agents/benchmark_data/build_corpus.py": "585a69af83ff375c1040e89bf1940c044797565b6cc639b5696152e44a76cbfa",
+      "upstream/deep_agents/benchmark_data/internal_docs/board/board_memo_2026_strategy.pdf": "594c2d59ebe665f010a65e8d547a76819511aa8145a9ae0a479c3af68a10dfa7",
+      "upstream/deep_agents/benchmark_data/internal_docs/board/board_minutes_2024_06.md": "ee944857724e503058ce51123b29599886d66816d474f754e36f0495d5e2f773",
+      "upstream/deep_agents/benchmark_data/internal_docs/company_overview.md": "e38a998c6e2469af992a981caad7deba03311ba30a1b97d8d5dfb4e37ae3d7e5",
+      "upstream/deep_agents/benchmark_data/internal_docs/engineering/oncall_rotation.md": "a316eb813c9872ffa10290bb1891d36070c307235c2e6251d2460fe2b1d12676",
+      "upstream/deep_agents/benchmark_data/internal_docs/engineering/simulation_cluster_usage.md": "ea3dd4dbc7d85097c618029087747a986da48ede3db8d29acceea0ec455a6f45",
+      "upstream/deep_agents/benchmark_data/internal_docs/engineering/veltrixos_release_notes_5_0_beta.md": "be70517e36578dc3b049f67320105e4edebe8cf4276ee35fb48a7dd86a4856b6",
+      "upstream/deep_agents/benchmark_data/internal_docs/finance/erp_migration_notes.md": "05d1dd339440513e6a6bcd2316bf8e68d385dfc16eb328825acaffc2a08bdbca",
+      "upstream/deep_agents/benchmark_data/internal_docs/finance/expense_policy.md": "4730f92f1f2bcb07fe7560e2c5182b221f69f3036c4ab0af357de1cd538edc3d",
+      "upstream/deep_agents/benchmark_data/internal_docs/hr/annual_leave_faq.md": "0a1c2c6c0fe3f1a05f1d13b7f6357013d8f9e362cf8852659701a546535f8837",
+      "upstream/deep_agents/benchmark_data/internal_docs/hr/onboarding_checklist.md": "fd6a89f22594e0f18eaa6da1ea658c5086efcab99d0e78d07ba94015f1f3ae60",
+      "upstream/deep_agents/benchmark_data/internal_docs/hr/remote_work_policy.md": "ca503e4d96b61bc68a4191475c531ad64c27a2468f306a86f3b55d6f620c57db",
+      "upstream/deep_agents/benchmark_data/internal_docs/it/access_review_2026.md": "5609c9cc3b455e227fe8325273d1ed66791fa0a164f72d2d1e26b5b12265c018",
+      "upstream/deep_agents/benchmark_data/internal_docs/it/incident_process.md": "ce2c1cc603145bb1633794d9f71592576036fc7b5214ff2990c28f5a1854d725",
+      "upstream/deep_agents/benchmark_data/internal_docs/it/laptop_runbook.md": "87589b9e904473caa794d755d2481019e1790056e50d2d7491562c62a6b06f4b",
+      "upstream/deep_agents/benchmark_data/internal_docs/legal/dpa_template_notes.md": "0d01ede02719d8ed47430becade279d59745319e87306dd26898f49c3129d0f7",
+      "upstream/deep_agents/benchmark_data/internal_docs/marketing/brand_guidelines.md": "d88ff4167ec9b86d11aacf7596df1f45ad963cf02da9f3b0954156a4a3b10117",
+      "upstream/deep_agents/benchmark_data/internal_docs/marketing/event_calendar_2026.md": "d68dfa0c02432d00074714d44bf50e543417d6737ab6d714931b3aadef043ff8",
+      "upstream/deep_agents/benchmark_data/internal_docs/marketing/website_faq_draft.md": "2ff6d292103b9121b4dc9a99f8202c32b9eefa50300f517f97e88893109dffd8",
+      "upstream/deep_agents/benchmark_data/internal_docs/ops/archive/q1_2024_ops_report.pdf": "413a069673a32f15910e9f3c93bd89cf398e65aba5429b2077850463c3fff4de",
+      "upstream/deep_agents/benchmark_data/internal_docs/ops/archive/q1_2025_ops_report.pdf": "465b28453c5200917ae8da992eb939728d2b4c726b1920d65125e4a9bf041352",
+      "upstream/deep_agents/benchmark_data/internal_docs/ops/q1_2026_ops_report.pdf": "fcf7f91f0a2c8e3c9b0e1852a17a9a3df1f70d460cd02a8e5e87729c9b155fa1",
+      "upstream/deep_agents/benchmark_data/internal_docs/ops/site_commissioning_playbook.md": "f88b39afa13aa4fb3325fc2a770a228325b51f06578b213529245813f068d2d8",
+      "upstream/deep_agents/benchmark_data/internal_docs/ops/warehouse_safety_bulletin_march2026.md": "1a229118307a6d9c7a7128d4b69fd472c0107649b4881ccf6a870b0f73289203",
+      "upstream/deep_agents/benchmark_data/internal_docs/product/archive/vlx500_concept_2025_superseded.md": "d4dc9140bfc0d64cfbc29828e34d56caeb1611965b22023fcac98de9dd928b0b",
+      "upstream/deep_agents/benchmark_data/internal_docs/product/vlx500_product_brief.docx": "248f4272d4d2874a8998fb581fec6ebebb7c38f9f3b1963377aa625506811e89",
+      "upstream/deep_agents/benchmark_data/internal_docs/sales/customer_reference_program.md": "664fcab962d0f702b44b4b36cbd89f1397372083243d419ebd408dc1cf57e248",
+      "upstream/deep_agents/benchmark_data/internal_docs/sales/discount_approval_matrix.md": "4f03b281d6d4247d163c8285ffd0fd396a5876e0632b4b457aa2b94dc367030e",
+      "upstream/deep_agents/benchmark_data/internal_docs_src/board_memo_2026_strategy.md": "201f393c8e45cdd2603439a79b25b1f9a9a587c4b627379e7f9f7697c114bb06",
+      "upstream/deep_agents/benchmark_data/internal_docs_src/company_overview.md": "e38a998c6e2469af992a981caad7deba03311ba30a1b97d8d5dfb4e37ae3d7e5",
+      "upstream/deep_agents/benchmark_data/internal_docs_src/q1_2026_ops_report.md": "efd074397618dda0438d58e127c74e502668ace5eccb175a662e979fd5416603",
+      "upstream/deep_agents/benchmark_data/internal_docs_src/vlx500_product_brief.md": "f9b68937196507f0f968197cd3189ff975403311bdd593c0e409f12ef8d16630",
+      "upstream/deep_agents/benchmark_results/baseline_files_check.json": "dfca906c7c797335446de1c5a70a920529238c63a3941d80237a75c5923969e0",
+      "upstream/deep_agents/benchmark_results/breadth_2026-07-04_22-39-24.json": "7608c16fc726fce1a8c4aaa49af077c4e19269ea53e90137567986d89c544c78",
+      "upstream/deep_agents/benchmark_results/breadth_2026-07-04_22-44-58.json": "8693fdd5b6921e3a2826e7a74d4829475a532b323d1afcfa60b8fc6e0a1967c5",
+      "upstream/deep_agents/benchmark_results/drb/baseline-tavily-deepagent_fact_result.txt": "a78a114018b414b1a04c565d490fc8072a059f2e687d1a62c109b5979fad78a9",
+      "upstream/deep_agents/benchmark_results/drb/baseline-tavily-deepagent_race_result.txt": "78356aba19bca5caea192009385412a852493a90748ee6220648b4f7e49a861d",
+      "upstream/deep_agents/benchmark_results/drb/gptr-deepagent_fact_result.txt": "abef7bb60cdf46d082bd127fa8d1f327ec12b86e5a42e90f020debca795ab646",
+      "upstream/deep_agents/benchmark_results/drb/gptr-deepagent_race_result.txt": "fbeee26e86fd7fa35e438d56b80922ab5827b6ae39587a4bd4f21c6c69fda944",
+      "upstream/deep_agents/benchmark_results/frames_2026-07-04_13-35-12_n20.json": "f065895dfe0de1ddd7ff5fc66f96b1a555580f28ba62ebde027e43320cc6b5d5",
+      "upstream/deep_agents/benchmark_results/frames_2026-07-04_14-38-19_n20.json": "06db79f5cdd0754eda32060173c1a3a2ce7d199c61dd442ec1ffd839af705e28",
+      "upstream/deep_agents/benchmark_results/frames_2026-07-04_14-43-11_n20.json": "3a1f6f9a93278eb6d83ea76b81f7616de7e6565cbd480bfb2fdd7cdb9662ed39",
+      "upstream/deep_agents/benchmark_results/hybrid_2026-07-04_22-06-28.json": "7d8ccfb3a17a4fae6caab1788bbd082110a090702640dcd76ac8271d481b8ad5",
+      "upstream/deep_agents/benchmark_results/hybrid_2026-07-04_22-16-55.json": "7a24a66bd144fc67d99f2fc8c022de5518b981907a0daacf2ebe2cf3c549dc80",
+      "upstream/deep_agents/benchmark_results/hybrid_2026-07-04_22-22-39.json": "af79091528d7af520a29400328e6180748e11db8a438bf512d4fe1cd5c622806",
+      "upstream/deep_agents/benchmark_results/hybrid_2026-07-05_14-29-57.json": "8b3280747ba2efd7997e77c5eee85cf53192ded503a40a08c0ddcebd31e30d01",
+      "upstream/deep_agents/benchmark_results/hybrid_2026-07-05_14-37-31.json": "f55b86df9020dbff38ed9745b1f8d20a677bf861b4c872451b7eda255b979ec8",
+      "upstream/deep_agents/benchmark_results/hybrid_2026-07-05_14-43-50.json": "d338ad33213a2b6590c78edfa372060fed440e1d8769629bd67846f66e8c8295",
+      "upstream/deep_agents/benchmark_results/recency_2026-07-04_18-54-47.json": "d3007907b3ea2a086bda96c972c3c6f26a0912cdd72f939bdae9bdc8124cece5",
+      "upstream/deep_agents/benchmark_results/recency_2026-07-04_19-10-24.json": "55a5831fdc5027daa58fc636be764cb7461f5da96207200191e55439e7ef573d",
+      "upstream/deep_agents/benchmark_results/recency_2026-07-04_22-11-41.json": "d106fc6f47e16c3b0b09c37876f0cf82e38c1b0c5f2eada4ed36e93c65e390e3",
+      "upstream/deep_agents/benchmark_results/reports_2026-07-04_14-33-21_n8.json": "3a43003b892b84001ff3bb5db6981fdaf87dfed276f1c8ab963080152bb035e9",
+      "upstream/deep_agents/benchmark_results/simpleqa_2026-07-04_12-44-58_n2.json": "97955962617ba9fc54420b6d3f947b79d11f0619272e3ab77599c9d3dd5dfe99",
+      "upstream/deep_agents/benchmark_results/simpleqa_2026-07-04_13-07-09_n30.json": "d2cf3153f71d8b19e6cdd5662445e69d1b8a70a2215084ed56d1f56b7472cc3b",
+      "upstream/deep_agents/benchmark_results/simpleqa_2026-07-04_13-55-24_n30.json": "917a0b422fd5aa94559ebef54fafbdfead31bb24c2cefd2bfcaa493730660f06",
+      "upstream/deep_agents/benchmark_results/simpleqa_2026-07-04_14-19-50_n30.json": "55e1e6852bb91dddc2c7f5b13e81c89899907db11ba1e8d80ba4cfd4c349c899",
+      "upstream/deep_agents/benchmark_results/simpleqa_2026-07-04_14-40-49_n30.json": "34a9006f25178300ad793e2f89f333b312b08b118d08285ac8c4616218e4c273",
+      "upstream/deep_agents/breadth_benchmark.py": "122d627237ffbc4c88efea52c8487b2a10b10d1aa244092cd9e8f190d9037034",
+      "upstream/deep_agents/drb_generate.py": "a2056cf278488a7d26f83310ccaf663e5caebe97a191a21ac64476876896fd3b",
+      "upstream/deep_agents/drb_harness.patch": "02c78c74177ef7ba904df1218a7c62df77bab4a7b2180ba2bfa96a1f3a6ce9dd",
+      "upstream/deep_agents/hybrid_benchmark.py": "5ae06a707ca4b26bcb16ec7b73a8d03a3dd15768a52cadd2533d1beff9ce91e6",
+      "upstream/deep_agents/main.py": "3fac2d5c1e5248a94c70189a4b39301fc5b4699c5306ecae86480b0c89226f2e",
+      "upstream/deep_agents/recency_benchmark.py": "095aac79b1523700332c5599b83ee9be077534e7c1d03a70c93eee56d2a11c67",
+      "upstream/deep_agents/report_benchmark.py": "f3bb3563cf43b3915f23cfa2e9e70c48e981988375460e1c96e8c56120c41de1",
+      "upstream/deep_agents/requirements.txt": "733ac8f35e7b39cea5d8db29853aaaca91fa4004218df9dafa7be67f9de0a405",
+      "upstream/deep_agents/task.json": "0dc075ee7c2594364596821c7e8c0b36d48ece12a10451d6336ee4988bf1d580",
+      "upstream/deep_agents/tools.py": "e54e3697efa1434359a0d7c282a1a38231e7a72d83d7e0b28ab59b5313a2a2cc",
+      "upstream/docker-compose.yml": "4166fe0c749a22429fd79c8e9b8e3368822ad7f53d18fbec0e46cf01bce59825",
+      "upstream/docs/CNAME": "4d33579440f40adb28b196298a1e5fddd5282cd630ffb2ecbf06e9403a30bdb3",
+      "upstream/docs/README.md": "caaf67977c4d0bb8ff26959ab91b51a00e87411c8f9338e37987ea58395b4741",
+      "upstream/docs/babel.config.js": "4449728a9d9e0d912800d34eafa1a9054e3a5887607a95f0b451542767cb4efd",
+      "upstream/docs/blog/2023-09-22-gpt-researcher/architecture.png": "93f7c083722105b00dc714d372a1075f4d5770b46fa19551dc2b772738f82d89",
+      "upstream/docs/blog/2023-09-22-gpt-researcher/index.md": "cfaa04e6f02e24c6553b517a46002366b142cb09525eea1a2ffbdd774b5285f8",
+      "upstream/docs/blog/2023-09-22-gpt-researcher/planner.jpeg": "8686560147e72d08dbdf97fd16fe2934d1621a08c881ceb6bf8fd3652f81a31b",
+      "upstream/docs/blog/2023-11-12-openai-assistant/diagram-1.png": "4e12a2244160ee286c0f83622695c64d0d577b9773beebfa7440d01e6e595ce9",
+      "upstream/docs/blog/2023-11-12-openai-assistant/diagram-assistant.jpeg": "82c3c5d7664cc740c3ee7c8f54e700e820b2cf2d232a476347788dcfe0eb6daa",
+      "upstream/docs/blog/2023-11-12-openai-assistant/index.md": "3f4b85a4a52c21f29ce297ebe6767fbfba50fc84c50aa5401e61199bfda3dad8",
+      "upstream/docs/blog/2024-05-19-gptr-langgraph/architecture.jpeg": "6c1d0d8a9d8671c834c42a4b17292e0c8d9ccd51b62316ce7b20614f7a14c0cf",
+      "upstream/docs/blog/2024-05-19-gptr-langgraph/blog-langgraph.jpeg": "58f12de290d61f39177ef2e9c6f284f7153f6860d2e97136036ff0b94df3b2ad",
+      "upstream/docs/blog/2024-05-19-gptr-langgraph/index.md": "816939c03ebb091e5f98b7942b678b62cde6932676034ba611b2646e34796c88",
+      "upstream/docs/blog/2024-09-7-hybrid-research/gptr-hybrid.png": "c5aa8651fbac012c82ac12d1009ef10a170ee1a356b2a7898858f920a2f6b17a",
+      "upstream/docs/blog/2024-09-7-hybrid-research/index.md": "9e76da4585fbfc6424e8fd18b92a38db9bdf1562fca1db1e87105f29694fd0f6",
+      "upstream/docs/blog/2025-02-26-deep-research/index.md": "1e0022cbf5854484023e8bc54f8e871c6b10c4b5a7857c9c5eff55db2928759e",
+      "upstream/docs/blog/2025-03-10-stepping-into-the-story/index.md": "0ff5515c8b0d3c66a0967fef4538dbd5bbf263a28a9d6c65e0fe1d96a6fb5de7",
+      "upstream/docs/blog/2026-03-03-gpt-researcher-ag2/img/gpt-researcher-ag2.webp": "59c49e121e1409d1a52bd268e5c9de3f5a9e20d47553f669896bf442ea0e06e0",
+      "upstream/docs/blog/2026-03-03-gpt-researcher-ag2/img/pipeline.webp": "2a69c4cb75a8969ae4e5398710c5c28eb41cf5fe1d6f18750b6888bb11f2e91b",
+      "upstream/docs/blog/2026-03-03-gpt-researcher-ag2/index.md": "7af9aed46e7f23ded0c94716999a1c46bada1a5055ef3ffa682ef9a9dcac226c",
+      "upstream/docs/blog/authors.yml": "77391fec243eea29eb5a1ae8c7cfa1f822d87efa81da44023bd53dcddaccea0e",
+      "upstream/docs/discord-bot/Dockerfile": "f6a138d37d8e834ec2b9e178d8a54849d8e79de7b2a35b90254322bd9d4b7bed",
+      "upstream/docs/discord-bot/Dockerfile.dev": "0a6ce01457453077641d1f1fb6dec4306548db1ad8064dcd083c3c428e6eda7b",
+      "upstream/docs/discord-bot/commands/ask.js": "65a90bf005805f0fb1d2d48c0c661078506fd150e1960a50ba58392fe9d920dc",
+      "upstream/docs/discord-bot/deploy-commands.js": "e738464a964a8a687f2409b4b089ae3737ece2294c9c151cdd5d553187d6efdd",
+      "upstream/docs/discord-bot/gptr-webhook.js": "3a7a67079690402b9e4dd4ac6efe2f6494c684c260432537008a6a92fd992498",
+      "upstream/docs/discord-bot/index.js": "04ecb9a67b81e9d7f8e07fc4e81b7844ed2c0604cec4f051aecef0e2f78ba490",
+      "upstream/docs/discord-bot/package.json": "99ddb46bdf37d8fb66b392576e4306acc8853c9c0b4a183ef88af17572c560a8",
+      "upstream/docs/discord-bot/server.js": "22c75d7ce0172ec82d404bc4a1e49eea77723b3ee32209091f1d41d8e0249790",
+      "upstream/docs/docs/contribute.md": "ae78a580271a13031448cfcf4b77042a9b5044ac93b158bfed3389a2048e2eae",
+      "upstream/docs/docs/examples/custom_prompt.py": "8a6433fa962e6e9e32a9171fb83bc6dbd88a0deae6db9f9cb07441310e4e2c05",
+      "upstream/docs/docs/examples/detailed_report.md": "1e24f4687931c0bcb7a703d1f56fe892144e1de3fd9df1f6a1269541a3702b33",
+      "upstream/docs/docs/examples/examples.ipynb": "d5a56ba83efb684a90dc0ebc2e86f2b93e448a455efb723a0b270fb4f480ce6c",
+      "upstream/docs/docs/examples/examples.md": "8f7d2a1ba012d848492c941f1bec3fdc298895b6d3396448cbb9d2c86da3cb85",
+      "upstream/docs/docs/examples/hybrid_research.md": "3423d508b3f52769f5cc9b3396929039a644111dda7b365e550eaaed88963377",
+      "upstream/docs/docs/examples/pip-run.ipynb": "17522b031152297cc5a5cd808655b8e2add0da1836a90d1a76cc959b30ea943a",
+      "upstream/docs/docs/examples/sample_report.py": "2e454c7f583da14fb3d9c282f0685eb14938744d00d2f874e23e6f48f1a8e3e7",
+      "upstream/docs/docs/examples/sample_sources_only.py": "0e8b052783ee4e10e136e1092a5a97e65bf1d0ebe8361d448d6f81c37e3ec9f5",
+      "upstream/docs/docs/faq.md": "3925da3c88c680c4ac76bc7936cb4b79c6a789c19ed3e1c0adb2784cbf7a264d",
+      "upstream/docs/docs/gpt-researcher/context/azure-storage.md": "8bda81b96bf8377cdecd0c4aa58baae1e3851a01b00c11ff4d14c6875d3dc27a",
+      "upstream/docs/docs/gpt-researcher/context/data-ingestion.md": "c10a5d3ea1f1bab26dae846fd12c7c621c144d51ee7f06bdb5e34f748be3c532",
+      "upstream/docs/docs/gpt-researcher/context/filtering-by-domain.md": "225421e04879aada96810d5d3a1129938996a8e8648f584abd202522b1dad63c",
+      "upstream/docs/docs/gpt-researcher/context/img/gptr-hybrid.png": "684394fa4ee4a17caab40113029ebc4d7a3f0ebf240d4b5a50d768e7b947a678",
+      "upstream/docs/docs/gpt-researcher/context/img/nextjs-filter-by-domain.JPG": "79be309b31ff97e20abe9b3ed45a6357d4c635bb635e25330b6c739c99ca6cb3",
+      "upstream/docs/docs/gpt-researcher/context/img/vanilla-filter-by-domains.png": "12e11ce87f4ca23779e06e2350b030c992e4158d51ff0369ce66b720d4089489",
+      "upstream/docs/docs/gpt-researcher/context/local-docs.md": "4e4a10b5287a1235dd3eac498b2589f7e977f2d68efb6f43b88eea1dc5f3e098",
+      "upstream/docs/docs/gpt-researcher/context/tailored-research.md": "9490d8a289ee49aa365dff37f8a437b461bbfed2827bad80556cb8fc12006e5c",
+      "upstream/docs/docs/gpt-researcher/context/vector-stores.md": "582aec45562016e62d162380836edc45f147ec6d9952d34693e94420c2c7fd54",
+      "upstream/docs/docs/gpt-researcher/frontend/discord-bot.md": "df84fca074249313e592edbd79e15edcf712d7b12794e40e124030bcd362a2f4",
+      "upstream/docs/docs/gpt-researcher/frontend/embed-script.md": "62a1e74d80ba48e185fa7782e49acaa22ab344837604d948da8a3864732f3936",
+      "upstream/docs/docs/gpt-researcher/frontend/img/bot-permissions.png": "04a4b47dbb2bb212db944e99fe58db042eb332961be4ce8d523524d9335607c5",
+      "upstream/docs/docs/gpt-researcher/frontend/img/oath2-url-generator.png": "8f2760f8a9ee9e407374bada3ee90022f0347b9d938d8302579a6d1fd44c8685",
+      "upstream/docs/docs/gpt-researcher/frontend/introduction.md": "fa63802c6017913b3095c87b217682a2a0df377379e16086fc5bf93ddc8bfadc",
+      "upstream/docs/docs/gpt-researcher/frontend/nextjs-frontend.md": "1dac163cfbbe169be72a83208d6dadcc43be06ae8601e4a0386cb965fce58a97",
+      "upstream/docs/docs/gpt-researcher/frontend/react-package.md": "a34b391af4a69c54a4d21b7fdb305b598b03ef53aea6c5d394530db01276721b",
+      "upstream/docs/docs/gpt-researcher/frontend/vanilla-js-frontend.md": "7b78b95aad8184e4ec91cae72397ce97b961a3a8062056067ca119a040ae9389",
+      "upstream/docs/docs/gpt-researcher/frontend/visualizing-websockets.md": "541beecbae5901fecb7484eb744e82a0906661ca51746b39b8a1d67df9f5ba28",
+      "upstream/docs/docs/gpt-researcher/getting-started/cli.md": "036ce01769c56e5d55f65ac09b6c681ece6866ea80028afc274b5aa72eae91c6",
+      "upstream/docs/docs/gpt-researcher/getting-started/deploy-on-render.md": "678f4080fd222ed13e8ac76554a55c658fd1987d0bf10c94692ce9275537f96d",
+      "upstream/docs/docs/gpt-researcher/getting-started/getting-started-with-docker.md": "8c5967ecb7c97625ab0216b7b653495cc1c170ad3cacf11cb18a1951ffc91ad4",
+      "upstream/docs/docs/gpt-researcher/getting-started/getting-started.md": "7c199c5274db1fbe69a13d4538e9096479000a04cc694ce9853c0988aa7d24be",
+      "upstream/docs/docs/gpt-researcher/getting-started/how-to-choose.md": "ec4b1ab990689ef58695a29d04dc87ce0b1d94cc8aedee96790e49422cd8f812",
+      "upstream/docs/docs/gpt-researcher/getting-started/introduction.md": "5c5b79b774a62206be3ab40c4f0b67aed615b1368f21fde1bafb61b94616b23e",
+      "upstream/docs/docs/gpt-researcher/getting-started/linux-deployment.md": "7b4c6cc804d6f8c56dd30c4a6d59fabb10ef084e5a4aa50521e5420d77d5111d",
+      "upstream/docs/docs/gpt-researcher/gptr/ai-development.md": "450248fc620a1baea42cd48433cd92254d6b12cc2126dbb1b73f144260bc081f",
+      "upstream/docs/docs/gpt-researcher/gptr/automated-tests.md": "f40c76867b91449477cee10e5cfb983191386bece7999a14ad9e8ac59b78a795",
+      "upstream/docs/docs/gpt-researcher/gptr/claude-skill.md": "af0635b13ac5463d02bd64b8043b539ccc8cff404a07cf0e94a0f5118200d1c6",
+      "upstream/docs/docs/gpt-researcher/gptr/config.md": "cc53ba5b951fe831764ae79b91c00a98cea2279dcf2eaf3b87087f5103d94a63",
+      "upstream/docs/docs/gpt-researcher/gptr/context-filter.md": "bc5eb76fd4a7202dee790cfdb1576e0435b1823c20eeb98ca76d12be4be20040",
+      "upstream/docs/docs/gpt-researcher/gptr/deep_research.md": "97d4a60cca4a5993eb7647dd06121626f54f76d994c97d99891e0ae2cf0d9788",
+      "upstream/docs/docs/gpt-researcher/gptr/example.md": "a67f2755838b1dae6bce8a6943f11dac330e960806ff80e5d35ba4f0a94111b4",
+      "upstream/docs/docs/gpt-researcher/gptr/image_generation.md": "2020d44dd43d47066ac533990edbb229b5a780b76419852e4662c53eadaca2d8",
+      "upstream/docs/docs/gpt-researcher/gptr/img/context-filter-results.png": "b85425b2a84f6cafeefaedec91f07e01bd9431cf0e878d3904449463d1014024",
+      "upstream/docs/docs/gpt-researcher/gptr/npm-package.md": "3bb02846939bfbb8365146c9aef1746f01d13c0a9c25d8f27d314bf4f4740e8d",
+      "upstream/docs/docs/gpt-researcher/gptr/pip-package.md": "8cb1b733146ecd7c06297e50f3641592765810626aa9b668f3b68e626b04b671",
+      "upstream/docs/docs/gpt-researcher/gptr/querying-the-backend.md": "513cbcb75f3c3feabebe9ed4d6cb334b3c7031bf6ec26a24a613695eb2b30662",
+      "upstream/docs/docs/gpt-researcher/gptr/scraping.md": "0eef94fa14bd356e92b585f46ff058647cba4bb8580b189bb35ac8bcfe30471f",
+      "upstream/docs/docs/gpt-researcher/gptr/troubleshooting.md": "7faf8d6528a7466fd9edbe393b5ed5127f5f9794353a71d11372595299c60bf7",
+      "upstream/docs/docs/gpt-researcher/handling-logs/all-about-logs.md": "70ec664576f73af1705cbaa7c78e1205f392c5f1420a044d0a4022735b49513b",
+      "upstream/docs/docs/gpt-researcher/handling-logs/langsmith-logs.md": "ce2035de224fafe10d7113c57ec544dd769fef940c0f6327dff7aa9a94da08f6",
+      "upstream/docs/docs/gpt-researcher/handling-logs/langsmith.png": "4c1fe4b3489b6db050a41c9d6ae3b2289dd2286409e1c325c7dbb9e9f564d0de",
+      "upstream/docs/docs/gpt-researcher/handling-logs/research-observer.md": "e7aaf8b290467f638277f257c923af8520d76dcde8c1ee44f48c9a324e2ea115",
+      "upstream/docs/docs/gpt-researcher/handling-logs/simple-logs-example.md": "293785193e8ca42213a8e687cbe3d4ec955b5c2bd48be5975426f50ea42e92ea",
+      "upstream/docs/docs/gpt-researcher/llms/llms.md": "72f12f43559dc957678a1d552f87ef442b804110f9214c1441b7e8648cbed337",
+      "upstream/docs/docs/gpt-researcher/llms/running-with-azure.md": "0badb00b0596625c853ee79f2e9cfd94d7eba5620080a2d13aa684480dcf91a2",
+      "upstream/docs/docs/gpt-researcher/llms/running-with-ollama.md": "6931f8687d73a943ba205ca99ab2593fdb8b7f1751dce7f93d1b79a01d1f8ac1",
+      "upstream/docs/docs/gpt-researcher/llms/supported-llms.md": "c8ce5d42a54aa8f64c19525825cfaee4c0b26d0eaba3f4016335572e9364e2ac",
+      "upstream/docs/docs/gpt-researcher/llms/testing-your-llm.md": "274f39613c80aea858ad2c7bcfa1018b2f92dc86491bfbe244d3edf42d8ce79b",
+      "upstream/docs/docs/gpt-researcher/mcp-server/advanced-usage.md": "f957f6adac0a1c782ac7482e443e4b73a5b2991822d374c0fcd7d767f19e64af",
+      "upstream/docs/docs/gpt-researcher/mcp-server/claude-integration.md": "7fb866a06e6c9e5bb1a9ba9dbb264f8169804898159c431e61ba3e53f755fcb3",
+      "upstream/docs/docs/gpt-researcher/mcp-server/getting-started.md": "0f63bec99baee428a4119991b319ef0772f3c668ac154e514b74d5ba70526c5e",
+      "upstream/docs/docs/gpt-researcher/multi_agents/ag2.md": "cf6f9b8e1b124625cdfe66377c13b46675fa029e86185a4b1f31c189237e5908",
+      "upstream/docs/docs/gpt-researcher/multi_agents/deepagents.md": "e26bb141803e7640bf81a03da3c837c6e1eef3cbe026bfa6ce6a87049c923d4f",
+      "upstream/docs/docs/gpt-researcher/multi_agents/langgraph.md": "40833f1e020b31d5b3eda9a734a717549b6e589be069672e6dfc028f3c04da3e",
+      "upstream/docs/docs/gpt-researcher/retrievers/mcp-configs.mdx": "342c53ec39280b64a223085d89e28bb4f9c95c055cf7f6ec3769c64bb11bfdce",
+      "upstream/docs/docs/gpt-researcher/search-engines/retriever-plugins.md": "5d64e863f6377a3a566f9cfa12e23489380173bac247400e07975aef14d4772f",
+      "upstream/docs/docs/gpt-researcher/search-engines/search-engines.md": "489725e4a1e31434be4672a6a930de500511ee28e59a1ce2a929026711fd101c",
+      "upstream/docs/docs/gpt-researcher/search-engines/test-your-retriever.md": "383a0f1201f6655bf948182805514d86c36e2199850b8f47c5fc979a0c17b186",
+      "upstream/docs/docs/proposals/adaptive-deep-research.md": "254c1e91b2488dc7717060ed1aab35338fa9a67e9838338bb81696475c1d1673",
+      "upstream/docs/docs/proposals/high-quality-content-scraping-architecture.md": "a84acad265329194977ccdfec6bddda0d1b9de9f0087d2a048f7fccfbcd2fe61",
+      "upstream/docs/docs/proposals/local-server-deployment-guide.md": "72a2a61c365dc85eb7c738192e75865c359aeccb262c0def7737d490e5bb5e0a",
+      "upstream/docs/docs/proposals/social-media-data-acquisition.md": "8aa4e62c5a95bbb5847b265475e2ad5c91db6f48c46551ea165d26ae38aade4f",
+      "upstream/docs/docs/reference/config/config.md": "3d992310d31900b81a39c8c1d077a0f190778576146050edfd0902bd886303b5",
+      "upstream/docs/docs/reference/config/singleton.md": "dcaadfe9be143a383be65000b4d5892514c45d95161c668c94fd01f1f0ecde0e",
+      "upstream/docs/docs/reference/processing/html.md": "1a36ceab2bf30050510c19e066bbf52b0671dee159a5293432946830c9aab851",
+      "upstream/docs/docs/reference/processing/text.md": "67a704c34b5054200e674ea739a67967d050e4524a15ad0fd64831ddc5f49a0d",
+      "upstream/docs/docs/reference/sidebar.json": "57934e56e9d84b9b961c5f7418918f67dfc6861a87738b1fd0bb8a62283866e0",
+      "upstream/docs/docs/roadmap.md": "5eb64dbe8f69eaa1e9f86b5ab9a07d21d7d4f21f4c142d264dadd41c36010b47",
+      "upstream/docs/docs/welcome.md": "7f108da211cc774add6ee1e17b2674f0bf3027cf8092988bac9a6607def81ef7",
+      "upstream/docs/docusaurus.config.mjs": "f003c7b004f4cbadde75f01f027e8cba4219fb3fdedef877805a7870f17857c0",
+      "upstream/docs/npm/Readme.md": "49977558310ab27c7ea9573f3ba7d31c74e7d0577d607efac42674c104a055f6",
+      "upstream/docs/npm/index.js": "67da84f7c1e3cb244635a14333826b566856d67551ef70d859a6130e193b4206",
+      "upstream/docs/npm/package.json": "54289f9975b54e987d02366e1bc1c65b9e80d60eefd2ff75dc4439a9b2d42bad",
+      "upstream/docs/package.json": "0f9f5131d2e645e576bb382444c0dd0d4ea94162d61f3f0e0f0aba081d735327",
+      "upstream/docs/pydoc-markdown.yml": "9228d1486a1f925f8c4344af9bf37edab5c1da3749f14f8f848f80aedca9d839",
+      "upstream/docs/sidebars.js": "55a7c380f673299e4a9d44890230c463f8a65fa1aefdf9b2c75e9571a8bd8729",
+      "upstream/docs/src/css/custom.css": "1badf65d446e61c214ed0200157a35ffcfe67c9cbafb0ff7b73b6b95308bdd17",
+      "upstream/docs/src/pages/index.js": "abf80938932b9cc6203fa77e9aafdb6d5a694c36c86dc5a119f2cf8af0fc5334",
+      "upstream/docs/src/pages/index.module.css": "b29c3ea8488817a9a6400465bda3a1c7dcba9ef439b9d23077ccbfaac6ab6b11",
+      "upstream/docs/static/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/docs/static/CNAME": "4d33579440f40adb28b196298a1e5fddd5282cd630ffb2ecbf06e9403a30bdb3",
+      "upstream/docs/static/img/ag2-pipeline.webp": "2a69c4cb75a8969ae4e5398710c5c28eb41cf5fe1d6f18750b6888bb11f2e91b",
+      "upstream/docs/static/img/architecture.png": "93f7c083722105b00dc714d372a1075f4d5770b46fa19551dc2b772738f82d89",
+      "upstream/docs/static/img/banner1.jpg": "f5f083077b4bbf8dae074d5179d6cb6aa6e55ecc00c69f1e55c4426f2d489c7c",
+      "upstream/docs/static/img/examples.png": "12147793cfad9d9c018c53830d8b94e3705ef9113694de2c5c2441a25be3ec11",
+      "upstream/docs/static/img/gptr-logo-black.png": "23671db1eaaf7f3ec990b41d565e06c8fe79f967dc388c389c8e62ec5f0644d6",
+      "upstream/docs/static/img/gptr-logo-tile.png": "ec3633073a1cd51a57a26b5c808a87f062807e8a52b3bab8e09686b6b80daf7a",
+      "upstream/docs/static/img/gptr-logo-white.png": "da6cff82783592130d692bfd4051519e59bf1ba44b345b4b14cd022763c733cb",
+      "upstream/docs/static/img/gptr-logo.png": "19e63f7dffecde6f20b085ff085356472dc15df471f9eb7bc74b7f5c12755931",
+      "upstream/docs/static/img/multi-agent.png": "aedf1bd82edf67f0c4073ac8ac6da8f76c33b904750eff9e37801864b624ac27",
+      "upstream/evals/README.md": "c852f98786a8d1f09a14291ea7732fed7aa4ab20e0f9ee44fc0a87bc0c7e835e",
+      "upstream/evals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/evals/context_filter/README.md": "dd3c610d5eb45aeea5e06aa080e0b4e04ebaf8ab50095e68d024b7e9c224337e",
+      "upstream/evals/context_filter/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/evals/context_filter/collect.py": "1093a14b1af0178344518725e621be8713c37c1fc35c3cb01187723287add2c2",
+      "upstream/evals/context_filter/judge.py": "dca6c2728dc9601f382f0507bc06f5178fa73d918d08bdd172d595efc4c6de31",
+      "upstream/evals/context_filter/queries.json": "b1c3606c021e4bdadf2de5b29d640f0253d76b882dd416c46cb96883dc7be919",
+      "upstream/evals/context_filter/replay.py": "72570d84f4d065167dc0cf5302cebdc96d58652a0ca099aac56bc50ecede0004",
+      "upstream/evals/context_filter/results.png": "b85425b2a84f6cafeefaedec91f07e01bd9431cf0e878d3904449463d1014024",
+      "upstream/evals/context_filter/results/pairwise_jev_vs_none.json": "b72dec76f57bd8a88f2cf2d2ca497846416ef53645e2af4a1858d79361beebd0",
+      "upstream/evals/context_filter/results/runs.json": "41a965a9e92c44708278d82caa8644adbb23106c2a6cd47613591fb0b996d03f",
+      "upstream/evals/context_filter/results/scored_vs_embeddings.json": "d4964fcd8cead6cf204af2388d1ab7492092ccc40f09ab01a84f67979053e09a",
+      "upstream/evals/context_filter/results/scored_vs_embeddings_bm25_bm25_rel_bm25_wide_none_capped.json": "4319f0736fa5d544d6b98590bd70fa006989883a7ff77a610e5cb146679966f4",
+      "upstream/evals/context_filter/results/scored_vs_embeddings_jev_broad.json": "0bc01550eb0e74715e990b14d2746fd6245082caddad6284ce91c9742061b26a",
+      "upstream/evals/context_filter/results/scored_vs_embeddings_jev_large_jev_wide.json": "909eef1934fde4a8c1ec7f574be85beb9357b43e844cf2321607917875f2b377",
+      "upstream/evals/context_filter/results/scored_vs_none_bm25_bm25_rel_bm25_wide_none_capped.json": "38b2cdcae3a349d65e072d9407150a49b6718305f2829d93b91a03b0ba623cf6",
+      "upstream/evals/context_filter/results/scored_vs_none_jev_broad.json": "098f9df1a101f280acbd757102c06af6348515355ad32cd4ca788ed73c2166d5",
+      "upstream/evals/context_filter/results/scored_vs_none_jev_jev_large_jev_wide_embeddings.json": "b866e2333a808c4e306f927c88b70b38d4554f443e8d95445b27f23896a79e2c",
+      "upstream/evals/context_filter/results/summary_vs_embeddings.json": "b4305b8db8a937b0b8c8f61e052ab7c07f1fa156e88ca89d3dc46df329dff14a",
+      "upstream/evals/context_filter/results/summary_vs_embeddings_bm25_bm25_rel_bm25_wide_none_capped.json": "3a26c515bb9883dc714c4d6db8cd949361d11d38868feab32c35510cbcd9a1f6",
+      "upstream/evals/context_filter/results/summary_vs_embeddings_jev_broad.json": "df87a885860ea8f4ea212b7c69197c2db10317fb6da296083e98a1bf24205ba9",
+      "upstream/evals/context_filter/results/summary_vs_embeddings_jev_large_jev_wide.json": "21fcc68ccf9e3bc8540265e036551213ec63ee18ab9588cf2247d46eebc31fbf",
+      "upstream/evals/context_filter/results/summary_vs_none_bm25_bm25_rel_bm25_wide_none_capped.json": "0dc3a0131f8906fca349d5359be44801c470d4b8b7cd8183251f244a62c8c48c",
+      "upstream/evals/context_filter/results/summary_vs_none_jev_broad.json": "db4910c8128b3272da7a793a29ce232e3f6962f765ffe5def18c2d0772384add",
+      "upstream/evals/context_filter/results/summary_vs_none_jev_jev_large_jev_wide_embeddings.json": "6ebe7714ec2dd84baf4f01b675c0471552c708bab47b6209c5b569db0b8f8b9e",
+      "upstream/evals/hallucination_eval/evaluate.py": "8e8f9f50ef77e8020f0d6fadd790b58f1c66fe535c65847da00b769861586956",
+      "upstream/evals/hallucination_eval/inputs/search_queries.jsonl": "4297db4284bba8ae6e9133fa01425a39cadd2b7804dc9953066094a01a2c6745",
+      "upstream/evals/hallucination_eval/requirements.txt": "e4a88dd6d3fcbf486ec03de6abeb898d6e1c5c3e2b28d2e5732b0fde5490dd08",
+      "upstream/evals/hallucination_eval/results/aggregate_results.json": "3d8ab36c4a7f535efb7bb591778f75cbe38ca6e7be8b00b56512c453605d363e",
+      "upstream/evals/hallucination_eval/results/evaluation_records.jsonl": "e7dd00cb48404b236998f56e20ac7c24905254621f793c7c4d3acc7d19b97a70",
+      "upstream/evals/hallucination_eval/run_eval.py": "dc98fd4ee7d027c5eb394958dd21425dc3060eaf8387d1245760a56c7aa74749",
+      "upstream/evals/quality_eval/README.md": "409e3b78f07f98192309e68d9c323ddd42e1d15cd732bbb3c02ee2b1b225351a",
+      "upstream/evals/quality_eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/evals/quality_eval/base.py": "be23579a43ce49099ba6e6d15aaa468e91d17ed4ced6f34d70af836a8dd2dd50",
+      "upstream/evals/quality_eval/benchmark.py": "224dddcfbe3aa97eea47d8dc3bd62f69c1a8a37b5c0441bf3dcb62a450131738",
+      "upstream/evals/quality_eval/fixtures/perturbation_fixtures.json": "dc1eb1b81a625362d2923debb996aa835b0653cf70e15faefb2fb0dd15b66d27",
+      "upstream/evals/quality_eval/metrics.py": "7510726fe2c868ba4ec6bf43ac7ca46383894a996b96ca76dc61e3c2d8ccdd12",
+      "upstream/evals/quality_eval/perturbation.py": "1f12df40b8b834c247c1fdae1e83f7da0b22b2bb3d4224ee68aae2f654db8bb9",
+      "upstream/evals/quality_eval/requirements.txt": "9b68037b071098d3405043bfb800e78bdbd77793ddb708043f8b75408b12c6a1",
+      "upstream/evals/quality_eval/run_eval.py": "6ca28f9aa0a91b21c9f619267a2198da5f4b4118a07a4e72c81d409727a9eba8",
+      "upstream/evals/quality_eval/suite.py": "a0e0683993b1572df01ac2e841b6c98b9ee89836cfa5a8ae93821b39f7a75e77",
+      "upstream/evals/simple_evals/.gitignore": "f21421a58486b1660a27f92662e0c4029339a133f808908d314eb2cd26f41a39",
+      "upstream/evals/simple_evals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/evals/simple_evals/example_output.json": "62aced73fdb5ee87eb92a8dcc160840cb48df40dae626ed3487db2246c061857",
+      "upstream/evals/simple_evals/logs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/evals/simple_evals/logs/README.md": "e4266cec6567f4d8dd4e17971bdf675cae5823312535081b1d2d5130e81d0117",
+      "upstream/evals/simple_evals/logs/SimpleQA Eval 100 Problems 2-22-25.txt": "c10be2dc6e531939696e3f9609058d593402b0a19321e8acf86623d9afdb8161",
+      "upstream/evals/simple_evals/logs/eval_2026-05-29_19-03-20_n3.jsonl": "95697a3eae17bc3f528172f8d376998e7b242e0fac64e129f7de69dc34c05663",
+      "upstream/evals/simple_evals/problems/Simple QA Test Set.csv": "334c967dab1dea572cdf7c1052e151fe65fd4206cc31ccbe78b6e1f3c4e1be6e",
+      "upstream/evals/simple_evals/requirements.txt": "cee0f191b5b956e418d817d7e69edaafeda367fd3152c400b81dcec3ba0a233f",
+      "upstream/evals/simple_evals/run_eval.py": "5a2474a0a11cdef3af8041a1852f4d705b4a064003dab1772d8617b9005a7e88",
+      "upstream/evals/simple_evals/simpleqa_eval.py": "c922346deb997920c1cc17145ce04c282d7b195fe048cdbbe397292eac536ef6",
+      "upstream/frontend/README.md": "10a49dccb486b348e1ad182e1f6ee9919c356e82ce73c83e964c686973d0ee8b",
+      "upstream/frontend/index.html": "d60a9b05ecc0eb3f9f129b8ac7ac8ca4c0429c3b3bb7a7ccdb024595772b2e05",
+      "upstream/frontend/nextjs/.babelrc.build.json": "bf282565f2a9249aa9168054d93dec8d2e3b7252876b6d7b5740bcc1acaca057",
+      "upstream/frontend/nextjs/.dockerignore": "9232b1ddcd7592474b3c9585465875354f251e3af5b11bc918b335c825412522",
+      "upstream/frontend/nextjs/.eslintrc.json": "78d935d77180d300c6d497ee4fbbd7f577c70102c6710912b49fcf43b759bef6",
+      "upstream/frontend/nextjs/.example.env": "214c83f9ee7a4b6cc7cc5d9ad8714a5ee4b1ec5697d9df12cd65f7ab73b3ad29",
+      "upstream/frontend/nextjs/.gitignore": "72ab79652ff0462f2bd4623d0268d3269ac7d768021bd14ac6ba8725152dcb8f",
+      "upstream/frontend/nextjs/.prettierrc": "664ca6a81e4a151d8de1f334ffcd71da77d979e00eb38bff3d2c76a0a0833dce",
+      "upstream/frontend/nextjs/.python-version": "e3513f140a2128148168409173f65dbb71f331a464ba77905cb7ec0254bef0d8",
+      "upstream/frontend/nextjs/Dockerfile": "47fbc65cb48e9b1cca37137d0e791f056d47e583d451026eb6abc58f58a476d6",
+      "upstream/frontend/nextjs/Dockerfile.dev": "04cffab343f12d340a458ab0d4097eeaaeabb186f15ec986a29dc45fa1082ccb",
+      "upstream/frontend/nextjs/README.md": "1cb3170a5fa822500178a6d4bdab5d726e1efbefd87a455542e973935499a7c9",
+      "upstream/frontend/nextjs/actions/apiActions.ts": "9a756ba59aaba012d8c18492ff80d7431792534ffdf6ad5a173fc3815622f08c",
+      "upstream/frontend/nextjs/app/(gr)/_components/ArchiveScreen.tsx": "3361ce2916d2da9c3d7bd6062f3a21d097efff2d145821acec19e4d67303302c",
+      "upstream/frontend/nextjs/app/(gr)/_components/Brief.tsx": "46885a0d504fffcb691d3671b079b545628fedb2ce27c168e561e8c9d6726c82",
+      "upstream/frontend/nextjs/app/(gr)/_components/Chat.tsx": "513739c336d8107323d273958b6588afc184acd5e11bd70de67f99ba69950614",
+      "upstream/frontend/nextjs/app/(gr)/_components/Favicon.tsx": "694385159e53cebf4137705aa65fa46f0781d15edd7ab2bb36bfd39e81d08daf",
+      "upstream/frontend/nextjs/app/(gr)/_components/HomeScreen.tsx": "3c4b23615bce00569a0199dd2e8c57df5bbf71fae2c003ff442ad382c3d84e73",
+      "upstream/frontend/nextjs/app/(gr)/_components/Lightbox.tsx": "13c0a465e3ad5f089b50e10c22b67de5f7a7b548fed3337ee2ca7048a17b7638",
+      "upstream/frontend/nextjs/app/(gr)/_components/RunScreen.tsx": "e994a4f008b826b08a66bd2879be520c4d4284f889e50cbf4037a549a152bbe3",
+      "upstream/frontend/nextjs/app/(gr)/_components/Settings.tsx": "a126f4cc8e5c8284b416970ef72f1c21151192770d4c2199333f3ea3ae94e7c3",
+      "upstream/frontend/nextjs/app/(gr)/_components/Sheet.tsx": "330ac0fba395bbe7e2b23a5c7ba7a9663f06bd7d445dea4ea4b203da3b7cf0d2",
+      "upstream/frontend/nextjs/app/(gr)/_components/Sources.tsx": "940fc206466e96b358cfbb479c3ffd41500be97df45f5b36605d07dca971cce1",
+      "upstream/frontend/nextjs/app/(gr)/_components/Stages.tsx": "f3d7b824291f07d7cd89d7fce55e600c528935deaa4a9e4123ad607be133e8ce",
+      "upstream/frontend/nextjs/app/(gr)/_components/backend.ts": "557e190496039a2fbbab451ff3b43b54171bd7946c1e1ede62642f1b325360db",
+      "upstream/frontend/nextjs/app/(gr)/_components/clipboard.ts": "683ddc034f670551361fc411206300f50e20751f65d177b09303762041de3844",
+      "upstream/frontend/nextjs/app/(gr)/_components/mode.tsx": "8e60bc67e1b21ad18d098269f82961b3759aaf07eed5d69cf9ffbc1b332b30da",
+      "upstream/frontend/nextjs/app/(gr)/_components/popover.ts": "da8bc726c41396c48e4a655cd5b1da1acdb2bc9126dcea6ae522367b21f47667",
+      "upstream/frontend/nextjs/app/(gr)/_components/preferences.ts": "2aeafa9d82c0afcfbe5546640fb3259217eddc70ea9d87ecb939023527cd7f68",
+      "upstream/frontend/nextjs/app/(gr)/_components/ui.tsx": "517100bbd5cbb312d1ecab7873f65da854d5ef39f57f0acc40b26db26cd6fb7b",
+      "upstream/frontend/nextjs/app/(gr)/_components/useReports.ts": "afbe355d12dbd93af619504c3d9695799ff4744b957933b80ca87f2e44987fd6",
+      "upstream/frontend/nextjs/app/(gr)/archive/page.tsx": "4b2b54929ca7c3177732f2374c438485e3df19b60051c93425817db4da08bb4e",
+      "upstream/frontend/nextjs/app/(gr)/gr.css": "7855e8dac4c563bdefdb14f6357946f982e1d636a950da443253b2faa2c28c11",
+      "upstream/frontend/nextjs/app/(gr)/layout.tsx": "f1b56fa70ea775362235a66e2d4a20809cf5c24e840505e7a84c3965806d6e44",
+      "upstream/frontend/nextjs/app/(gr)/mocks/_components/MockBar.tsx": "2d5ae8edc621a0d5b26aea43c47ff5d5dc244b7c3dc5abf41224ab05099bc1ed",
+      "upstream/frontend/nextjs/app/(gr)/mocks/_components/MockRun.tsx": "aa3d36548a15d66efb347f2bc43ea50003db9f069589f2d222e22d0ad61c9ae0",
+      "upstream/frontend/nextjs/app/(gr)/mocks/_data/archive.ts": "dc98dc4c6156b2efa98bc45256044cc8fc3ae967006a136fd25057699121fa70",
+      "upstream/frontend/nextjs/app/(gr)/mocks/_data/nvidia-run.json": "9b6fd1789f36951a5a79244b6bfb8f19193460d1fbcc85e49a21b2bf024c006d",
+      "upstream/frontend/nextjs/app/(gr)/mocks/_data/scenarios.ts": "6c280fe7311c33a0ef7510ab4a0462bf76eef0dec93fe2742b09efeacd0a62dc",
+      "upstream/frontend/nextjs/app/(gr)/mocks/archive/page.tsx": "8f79c5b24e6d5d4fb48f198da3317d90113b61158cdc3e60f9db8bdf25dfcd76",
+      "upstream/frontend/nextjs/app/(gr)/mocks/failed/page.tsx": "50f912b274acf558d69cec365017df44f708fbbc36b8f4eafb831c0020069ea1",
+      "upstream/frontend/nextjs/app/(gr)/mocks/home/page.tsx": "f5aca9f4cfa80c7d575e91e1c68146deff21e55d24c527eb52ea40f8d9ae7f62",
+      "upstream/frontend/nextjs/app/(gr)/mocks/layout.tsx": "927eb7de136525ec7c9d1b451bf35bd687afb853217a6dda43e5327759c6efe1",
+      "upstream/frontend/nextjs/app/(gr)/mocks/page.tsx": "d023cfdf4ab5d19235438781bf150a01d401550da36822068ed69d213a647925",
+      "upstream/frontend/nextjs/app/(gr)/mocks/report/page.tsx": "ac697df16a9c0febc1c02b54544ebc0ab8b101d28aeea9a5bf05a29c7a8b19a0",
+      "upstream/frontend/nextjs/app/(gr)/mocks/review/page.tsx": "9e3c38d762b030a10668eec7988a77b37511ae62ca2066a79dad20d6a13b646b",
+      "upstream/frontend/nextjs/app/(gr)/mocks/run/page.tsx": "a4deb4bd9b3b37e2392a0772678d1620a4c58d988f62f6597912e5909876c7bb",
+      "upstream/frontend/nextjs/app/(gr)/page.tsx": "829525abf71f79eda37e12f9210fed503ccef0d9a6f9cf48c7dc29a2e0346fef",
+      "upstream/frontend/nextjs/app/(gr)/research/[id]/ResearchScreen.tsx": "ad24f91eab4aa07afcf76853949c38bb486d5a9c91640b19f994eb36052c5f17",
+      "upstream/frontend/nextjs/app/(gr)/research/[id]/page.tsx": "3bd9a2e5185907c5df414fea600d257fae9f2f2865dc3b88ebeba70e1b4ed444",
+      "upstream/frontend/nextjs/app/api/chat/route.ts": "da6c74e9245bf85d94197357b024172906bbc6a477a29f4f53cbf7529fe12726",
+      "upstream/frontend/nextjs/app/api/reports/[id]/chat/route.ts": "6459164b94d08703db0f784efc1104fe4c487675c88bc77cfc0dcd96b147ee0a",
+      "upstream/frontend/nextjs/app/api/reports/[id]/route.ts": "3b51a96bcccb19916652df5cb2a933730ad1229028194b72aa15e6da7751a5d8",
+      "upstream/frontend/nextjs/app/api/reports/route.ts": "ec4ef309d3c96430fd1425a4cc7f27390544929d684014ba1adef00323577fc9",
+      "upstream/frontend/nextjs/app/classic/page.tsx": "a37b533e07bdfde249a747f8736bb394f10a4bb6963490b8cfc3618c2af1cf9b",
+      "upstream/frontend/nextjs/app/classic/research/[id]/page.tsx": "56f6b94e273ee50951e158ad5412257209312983699b1fbcd4886b27fd0d1dc5",
+      "upstream/frontend/nextjs/app/globals.css": "f950cb47cf7ac8c577597e7bf4df55b43ff646387f7de30fdb4d1413fe3f72cb",
+      "upstream/frontend/nextjs/app/layout.tsx": "ce39869e7f7b196f306f4ad9d2a20a7d5a42094ab6f45151be0701cf20b40a5c",
+      "upstream/frontend/nextjs/components/Footer.tsx": "6ddd90a00e3f2d5a4f6c9027da32e972d3f0ada323ae7ee2260371de44ca80c9",
+      "upstream/frontend/nextjs/components/Header.tsx": "74daa4589eb206a952f4206be4f36d9ba9ab029785deeb79bd383b487100c550",
+      "upstream/frontend/nextjs/components/Hero.tsx": "a672c1575dded0644949f43db833d987670d8fdec8c6c9f9bea716aebb84c6b2",
+      "upstream/frontend/nextjs/components/HumanFeedback.tsx": "40f3fe78ea5330b6a442a96b56f11fcf4e53157200742facfb28ba2c10f0960f",
+      "upstream/frontend/nextjs/components/Images/ImageModal.tsx": "21a9a53c96fadad9733b7a39d01a6fb952d92f7ec9b7aa3b632e12a23facf786",
+      "upstream/frontend/nextjs/components/Images/ImagesAlbum.tsx": "10a6260db6cc3c44d96a200c064de902c330957e9903089bf976044302ee88af",
+      "upstream/frontend/nextjs/components/Langgraph/Langgraph.js": "c7742a829838f8eedbde440d75f702e69e77241df2a95f28ce0ae14e5c69d377",
+      "upstream/frontend/nextjs/components/LoadingDots.tsx": "12afb35e10c2a4c2e8cda74f61a63bf1b993b87813d431fa669661bc3cacd01d",
+      "upstream/frontend/nextjs/components/ResearchBlocks/AccessReport.tsx": "b02c60518fb73335028fcbd5bf90fa9d1242638a6800e9a7b87b45ca61bb929f",
+      "upstream/frontend/nextjs/components/ResearchBlocks/ChatInterface.tsx": "c9840ba3c05299b9011cd1e7d87dc463a8c32b457f5eae69b9e94be72769c3cc",
+      "upstream/frontend/nextjs/components/ResearchBlocks/ChatResponse.tsx": "e6294f514d6d5c5f6e5ba6e469888da30c088fe3f637630ecd74fbdc070d701e",
+      "upstream/frontend/nextjs/components/ResearchBlocks/ImageSection.tsx": "f601bbe274ef95958421e560bb687b120fbe553eb5640e32aeda6ace4d6c0f95",
+      "upstream/frontend/nextjs/components/ResearchBlocks/LogsSection.tsx": "72564088f5d1edc227fff72049632a05096de8e6ad0215f2b496ceb306bc7947",
+      "upstream/frontend/nextjs/components/ResearchBlocks/Question.tsx": "b370654063304fd4ff2a1d9621dca63e827c88fe1523b53eca601a7d8b55de02",
+      "upstream/frontend/nextjs/components/ResearchBlocks/Report.tsx": "99665100f8f08f211df91f6fbeff904b15bc908c07dee21b4fe7835038827e48",
+      "upstream/frontend/nextjs/components/ResearchBlocks/Sources.tsx": "801b82101d6e7e9f96c6ee547b5e9289aab960743162e0b21e52a7bef03a44e6",
+      "upstream/frontend/nextjs/components/ResearchBlocks/elements/ChatInput.tsx": "b7814154d76755d3b6390df7a9b4413045013e872e85746f3d19a348c2e30db0",
+      "upstream/frontend/nextjs/components/ResearchBlocks/elements/InputArea.tsx": "d433270ca04cb1dcd7762ac148aa9390f540c6b086dbe6e8cfe5bad3b8bd3199",
+      "upstream/frontend/nextjs/components/ResearchBlocks/elements/LogMessage.tsx": "fabafcf327775e9501973866475840ca8caf31dd236a7b9cc36bff6b3449ff97",
+      "upstream/frontend/nextjs/components/ResearchBlocks/elements/SourceCard.tsx": "1fe12435b58392d5f7d54c515a8d5171856c87048e708363ab3dc7ec9463786b",
+      "upstream/frontend/nextjs/components/ResearchBlocks/elements/SubQuestions.tsx": "b0d00b1f10199fd0cc1be1b0512c4d2b71b318656bf5bfabf9d3ecaf036741f1",
+      "upstream/frontend/nextjs/components/ResearchResults.tsx": "ce67ff810b55e9cad127e2e2fa23606d0bfda78b2f499f1619074c46dd40d507",
+      "upstream/frontend/nextjs/components/ResearchSidebar.tsx": "8585a33bcacddb8faa55f895ad8415ff38fbcf381cae8aa67ffcbf1db447b5a3",
+      "upstream/frontend/nextjs/components/Settings/ChatBox.tsx": "f6b7bf59dda32ae605f3c37105db0424f3bf1d1c780056f6bb32450ca3700e76",
+      "upstream/frontend/nextjs/components/Settings/FileUpload.tsx": "edb3c6da9d0c11b40a6e7f7493219734743da6b39d6c06bfcab5bcaf6596b78a",
+      "upstream/frontend/nextjs/components/Settings/LayoutSelector.tsx": "860dd0d01ee6caddd51f76aa2833760388128fd10094c8b56434049f3b94177f",
+      "upstream/frontend/nextjs/components/Settings/MCPSelector.tsx": "597ffd57f48672ef2a09970e3f4d4ecd9076f9e7012a57e6ecbfff56c1321c31",
+      "upstream/frontend/nextjs/components/Settings/Modal.tsx": "4e39c1232a98077131364083862f09752465bc5ee4d1613120df9b1ced1de02a",
+      "upstream/frontend/nextjs/components/Settings/Settings.css": "2ce5502e613a3c79318664a219640d99d08108b6dc5e15dc898147eeb8805b82",
+      "upstream/frontend/nextjs/components/Settings/ToneSelector.tsx": "8117ae2d291ef34cf3b86ae15bef502b12d7557e5823459a0ea9de5fcfd783f4",
+      "upstream/frontend/nextjs/components/SimilarTopics.tsx": "0fdd2f9ce9a9e97683fa2818188260fd010ead2f1d940dd7af34058d391ea447",
+      "upstream/frontend/nextjs/components/Task/Accordion.tsx": "c54de6c3a1e0738a50e31066320284c2346bbc16de7aa5a8b51b948ef8f5670c",
+      "upstream/frontend/nextjs/components/Task/AgentLogs.tsx": "facb4e582a4306f6b6a4842abda82ac117d3f92d73bf149f652e81545d541eb1",
+      "upstream/frontend/nextjs/components/Task/DomainFilter.tsx": "46314888639e240b891076c7c0db5b37ab9aaa7dd1ec4222b7be710c21502021",
+      "upstream/frontend/nextjs/components/Task/Report.tsx": "ef12145fe30da64c138d1d38bcc9b9a0299f771e511f00928c9e1c630765b3bf",
+      "upstream/frontend/nextjs/components/Task/ResearchForm.tsx": "14783c33cbaa4e756ca01436799913fc2afc214530048ef01c16a6220b7fb65a",
+      "upstream/frontend/nextjs/components/TypeAnimation.tsx": "df9ca8ddc7f804d404a3dea8bd34767f00ce81c97364f2f2244932faaa1bc43e",
+      "upstream/frontend/nextjs/components/layouts/CopilotLayout.tsx": "48858f345cbe0607f818277f485e055776b064129e82e4eb6f5b3c209367d89d",
+      "upstream/frontend/nextjs/components/layouts/MobileLayout.tsx": "68b639ed4a266221eb79c38e742fa110adbe795f5e146cc333e5ba0a04c2d24d",
+      "upstream/frontend/nextjs/components/layouts/ResearchPageLayout.tsx": "e42904fe670597bf6cd67c480bae82f275da38282f8bf3d8ed31da71726fc1ae",
+      "upstream/frontend/nextjs/components/mobile/MobileChatPanel.tsx": "697bbe4377e0bb3dfba2c5d9a6b1b5bba331213868b1ed8fb56867177f7ac777",
+      "upstream/frontend/nextjs/components/mobile/MobileHomeScreen.tsx": "23148333efcb8edb7327bd835a1fc169b3ee61ad328ed7a5f17b6f9a52547015",
+      "upstream/frontend/nextjs/components/mobile/MobileResearchContent.tsx": "f3326a325cd62c835a3c8a1b7aa3ebe487823d8d278eefa4c69179974df2748f",
+      "upstream/frontend/nextjs/components/research/CopilotPanel.tsx": "06a9fb75f35360492fc78542c506e721bf884ec57328e50c0906afa3516d6f77",
+      "upstream/frontend/nextjs/components/research/CopilotResearchContent.tsx": "8b8b9f758a1aad0cf83d7cdd4237848649141e54d8d6d795f5c850c292d32dcf",
+      "upstream/frontend/nextjs/components/research/NotFoundContent.tsx": "3c1a1ea399b582c1071a075995a3966768081abffa00024ccd73a09304a642cf",
+      "upstream/frontend/nextjs/components/research/ResearchContent.tsx": "82307a9a849929f06dc3f271e7af42f22907bc3bfc1b46469d57698350b20fe7",
+      "upstream/frontend/nextjs/components/research/ResearchPanel.tsx": "e133889a17344bf35d5b69ecbea840690093e473186356e7990077e34b147bf9",
+      "upstream/frontend/nextjs/config/task.ts": "f4dc49147d77ad624b1b265c9db5a45b9fe157255a3ab60f328b89311ed77420",
+      "upstream/frontend/nextjs/helpers/findDifferences.ts": "d998d1d7a6c1e0b0da6991cd782cb4944b989af9dc7e085681f137ae53542156",
+      "upstream/frontend/nextjs/helpers/getHost.ts": "61dc8c8b788514becd61fe48f936c0444493fe573a016eeddb60e009b48dd4a9",
+      "upstream/frontend/nextjs/helpers/markdownHelper.ts": "57041ee6f1b0b235542f524474164c65a53b1b51d791f8637f123c610d69622b",
+      "upstream/frontend/nextjs/hooks/ResearchHistoryContext.tsx": "d4abb389c91a8b92e0376a493e3efd59e96bb43c889523424424aa70c40fa8f5",
+      "upstream/frontend/nextjs/hooks/useAnalytics.ts": "c1cfa94a30f06cbc9ac1743c10bd4541462682bb780e87e0d054b3f05b53db8c",
+      "upstream/frontend/nextjs/hooks/useResearchHistory.ts": "20b87b902dd46ff5b0a91c8e9948d116cefa34d39c9e3233b1f928022a0b66cf",
+      "upstream/frontend/nextjs/hooks/useScrollHandler.ts": "3b42ee93c4104df6244a9145a3fe70ca1308fadb1300d85d0133586b9730c036",
+      "upstream/frontend/nextjs/hooks/useWebSocket.ts": "0968fb0cc03a66c20e54995139b58bcda92c1fa12e36ca72b9f8c124edfd5167",
+      "upstream/frontend/nextjs/lib/research/brief.ts": "94a9e750c86d6cdacb5505104b8d32deeb54b050a8e9092c28ddd0071b39e2d2",
+      "upstream/frontend/nextjs/lib/research/citations.ts": "2cf080f813f5130fff5412852e9e43f7884d2f45f7d9abd92652abda4b4c2773",
+      "upstream/frontend/nextjs/lib/research/events.ts": "eb55eb32d6ae398f9cc5dce52516ebad8c5de780eed10887bb4fa28bd5edb270",
+      "upstream/frontend/nextjs/lib/research/live.ts": "dff3c2c0b8811f7db4795b8f80c468e1948c55ab932c50671aa651925e35cb16",
+      "upstream/frontend/nextjs/lib/research/mcp.ts": "8af71270aa53ab2f52751fdb1cabf0bbf2239458b854e328550ac56aec25e4bc",
+      "upstream/frontend/nextjs/lib/research/reports.ts": "e1d1f0abb77de29fe13a022b891449659d4bcd4114d62de4d5a8390376350fda",
+      "upstream/frontend/nextjs/lib/research/run.ts": "4da86115b4c5d658c4d6e0f39158115ffe01f2b77cd29c96e9ece08e4766d574",
+      "upstream/frontend/nextjs/next.config.mjs": "d9bc53f19f45dd12346a70d355bc9496a8f5ddf133fc8cf3f25d17f50fe51e6e",
+      "upstream/frontend/nextjs/nginx/default.conf": "28457c926e329ec36953a1cca9e405e8585bc7925398c126ec9c8f4418704713",
+      "upstream/frontend/nextjs/package.json": "94e58a6894ff6f207456de4a18666389a5a99ce3ca08d3731039e884d1aea9dc",
+      "upstream/frontend/nextjs/package.lib.json": "6236042a06327bd221235584e5b8383c8f86d5722f08ecd5ae27cfcabc86481e",
+      "upstream/frontend/nextjs/postcss.config.mjs": "da1e5e8147fb42cbc582a60607fea0df35171ae60bd5617846c841568bbe2272",
+      "upstream/frontend/nextjs/public/apple-touch-icon.png": "908dd7402e649a714a4b659fafc6b1742543e56ba6b04f266718bd3d95652b79",
+      "upstream/frontend/nextjs/public/embed.js": "65321f5ab6b6aba015027eda414c3442aaf5aac2e063029469e9ccba88d5b8bc",
+      "upstream/frontend/nextjs/public/favicon.ico": "9936c2b25942b667098e106f08316e888e26e0fe335de9f67649c86f5d3c508b",
+      "upstream/frontend/nextjs/public/icon-192.png": "fbde966c696c1957269ffd4ba836cae140c87c2777f95b22dfb0bdb7dae46414",
+      "upstream/frontend/nextjs/public/icon-512.png": "09ca12bac12c6f4e0612c135031c82c44dd30c0acdc7e83142182c94300c891b",
+      "upstream/frontend/nextjs/public/icon-maskable-512.png": "6b66b6e2f27e344792ad927aa306ac6ab5c065678268e7b87c6b4efe38c3d766",
+      "upstream/frontend/nextjs/public/img/F.svg": "d4e9e5907af6d600bd63fe3b97ec2b6f0ffa2f38d79751d15febc94fb3bb295e",
+      "upstream/frontend/nextjs/public/img/Info.svg": "82da1653cf12f0d642498a60338632431350a6a0d473fd537ef293a0c9eb5b73",
+      "upstream/frontend/nextjs/public/img/W.svg": "b85c79c05251fc0a0a70d33062fbeda5ee793e49b7a910215b79589b5b00f7c1",
+      "upstream/frontend/nextjs/public/img/agents/academicResearchAgentAvatar.png": "973db7494afb6143526ae2e47db1376286ffae67c16e85c5e3866df3840d7bd7",
+      "upstream/frontend/nextjs/public/img/agents/businessAnalystAgentAvatar.png": "65fbb3bbd3f17a101574519bb84078398df008ee5dd783b0a6579c1f09d4cb99",
+      "upstream/frontend/nextjs/public/img/agents/computerSecurityanalystAvatar.png": "ea4da6fe48e41f95cadea74e66ac66a087d9c17e3c3544010c3ec8acf53f5723",
+      "upstream/frontend/nextjs/public/img/agents/defaultAgentAvatar.JPG": "efc402d4f9ead017deaf0d133f756b966add60fd2d88d93e98d950159ea7381a",
+      "upstream/frontend/nextjs/public/img/agents/financeAgentAvatar.png": "0403d996ca0301365c7ab7c12f1d4f8cf50261196c27d295e5e90ef0f104a99e",
+      "upstream/frontend/nextjs/public/img/agents/mathAgentAvatar.png": "19034bf870cfbe98a62df80db0f9579616f4749525403a7036f5c33e4ef8dac8",
+      "upstream/frontend/nextjs/public/img/agents/travelAgentAvatar.png": "8e27aa79f62fc3b466fe6635c80c0034a8bc326f2f2758ee114de4dd83e6bb24",
+      "upstream/frontend/nextjs/public/img/arrow-circle-up-right.svg": "3588d5e6ff1f6011fbbefa1c1c9ea2c771e4b9081cf0cbfe1f5c1b9d3c3f5716",
+      "upstream/frontend/nextjs/public/img/arrow-narrow-right.svg": "d0a98975edddcdeed87438280a1199ed9d3f1c9b52f7eb438fddb932d877e290",
+      "upstream/frontend/nextjs/public/img/browser.svg": "7cbb59af57d7d836422ba6b8265eee4d3b8d238b99239557353d2b2d7ce341c4",
+      "upstream/frontend/nextjs/public/img/chat-check.svg": "50768ffdb8ef98d4d8429daa7bec1298c951f9a6c9d49a8a4aba44dc2a52c6a2",
+      "upstream/frontend/nextjs/public/img/chat.svg": "6fcaf99dbc6215e790f2fa13e84bd5a120feffc02bc706745967aaf4c34c0015",
+      "upstream/frontend/nextjs/public/img/copy-white.svg": "0c7921a8a845d8f46dc0658d875aa95828904b3a65df0d7d1caa7676948438d6",
+      "upstream/frontend/nextjs/public/img/copy.svg": "532fb53eb112f5c99d64123ef887d82c9324b8bb012052dd7c37bc071d9f0597",
+      "upstream/frontend/nextjs/public/img/dinosaur.svg": "093ea44041d20a40ffcb6c93278ff00f45fc8d15327e334e9130f307dac87b5e",
+      "upstream/frontend/nextjs/public/img/discord.svg": "905e326832c90667d6a5a802f326aa02c7926ea41bbdddb4c87b9b8765d1f79a",
+      "upstream/frontend/nextjs/public/img/docker-blue.svg": "0860b6275f9edf53af0e6feb958680ba759f5d20f29063805fc524e67afce611",
+      "upstream/frontend/nextjs/public/img/docker.svg": "5902e1e3bd16e9e109380acbaa7cfb5b1e741e0b0ae06589a0cbdc7920c5f521",
+      "upstream/frontend/nextjs/public/img/dunk.svg": "d666c0d55a7f2d7e4b8bc5296d88c52f7278b355b79eb8494a88cb3635df2c7e",
+      "upstream/frontend/nextjs/public/img/github-blue.svg": "b011614b6d9b2f33c329d303c7062c480a58bfd481b568a38ad0caa0aa5f6d23",
+      "upstream/frontend/nextjs/public/img/github-footer.svg": "b4ec98a4cbf881b001ded6a5491bf7233496b1455031c6b11d5699a41b8d497f",
+      "upstream/frontend/nextjs/public/img/github.svg": "74a26f86b96d2aa8f8ed8d244e4d16dffaa7065600b10281e30459311abcfd7d",
+      "upstream/frontend/nextjs/public/img/globe.svg": "60f071259ccd50da0031355aaf3049022bd133aaf9d02c23fa43e25578130bb7",
+      "upstream/frontend/nextjs/public/img/gptr-black-logo.png": "e56e0265cccef5a1429e6476ce9c06470b83a974f932a3a2f667372800cfda3c",
+      "upstream/frontend/nextjs/public/img/gptr-logo.png": "f435810648e5a47fca5b959ddbd28ecf99334c5b62df5ae1671d527d82ed6c59",
+      "upstream/frontend/nextjs/public/img/gptr-mark.png": "da6cff82783592130d692bfd4051519e59bf1ba44b345b4b14cd022763c733cb",
+      "upstream/frontend/nextjs/public/img/hiker.svg": "34c004a3f4298b26cf0dbf6efd5db4bf517425566a60b396416a5efc669dad97",
+      "upstream/frontend/nextjs/public/img/icon _atom_.svg": "6c7fcb674efc291207aba9c30d72eb18e2d0d13fd4ce3f4c33b8504893564786",
+      "upstream/frontend/nextjs/public/img/icon _dumbell_.svg": "6a5e45b77ce27cafb558ffaf916a80b3c964f764b471562c68cd7b8b8deadb64",
+      "upstream/frontend/nextjs/public/img/icon _leaf_.svg": "b14fc374dc580bea984e9fa03ce4a9de64faff4f3799ef9cc42cfdcdc00c66e7",
+      "upstream/frontend/nextjs/public/img/image.svg": "2ab63d13d5132d1c140ae912bae463823528b425859cc81316d64f308f3dc5fb",
+      "upstream/frontend/nextjs/public/img/indeed.svg": "28dc646e1ec08a16e96ea9544566f192a9ba37d21611d5bd06d1209ac52f4276",
+      "upstream/frontend/nextjs/public/img/link.svg": "221cea85110d28fffc1c24ce0d050fe9f968db0e6aeca41d0f2bba3932a365f4",
+      "upstream/frontend/nextjs/public/img/message-question-circle.svg": "eb6de83f3a0b569c591097879e30fb0a88ed6796c14807c78e10168aece10669",
+      "upstream/frontend/nextjs/public/img/news.svg": "cfcfeda9d665d0bf4cb5b3418584aeea7d1fb88c539761c9133c6307943e6cb9",
+      "upstream/frontend/nextjs/public/img/search.svg": "25a7c8fa25ea4b5dc9f9e6625c3988083dbd32b0eedd8c2c08399c80ac28095d",
+      "upstream/frontend/nextjs/public/img/share.svg": "d82a3debbaca57ad85b403a1922339c09add3fe59b155a7e3068624912f1d8bc",
+      "upstream/frontend/nextjs/public/img/similarTopics.svg": "2d78d6093695c6d76a89a6a4d9e67be07a7157f5601159a58cd39d49a015339a",
+      "upstream/frontend/nextjs/public/img/sources.svg": "630cb88546f4bf7c31fa6abb4939b39c3daaba3b73d534bddca462e8ad384ab4",
+      "upstream/frontend/nextjs/public/img/stock.svg": "bb5b3b38b40649a8490ca1e9c3d079b4f536ed3ebbf2d113ac47fe6d41836741",
+      "upstream/frontend/nextjs/public/img/stock2.svg": "d3eb634e365803fdf519e8cf12531e82b9001bf53a2ee39e9093d795b5819bf8",
+      "upstream/frontend/nextjs/public/img/thinking.svg": "4505dd6ae6ef7d59bc8cc0d8af624f02b0608e5f0930d21ab458908db02fde2a",
+      "upstream/frontend/nextjs/public/img/white-books.svg": "c31eae3bbeace905203bdefe8a47f9e52462d91924f01a0c3e18b830db7b1eae",
+      "upstream/frontend/nextjs/public/img/x.svg": "c6830dfe206e18cae5b29cd9f1b2666259856f741eab66dad577fc1f14cf3e4e",
+      "upstream/frontend/nextjs/public/manifest.json": "ce7a468d528c15beb0fa7d62764ba407d6b236d5f5e0fd7d25c60e9911454e3f",
+      "upstream/frontend/nextjs/public/next.svg": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc",
+      "upstream/frontend/nextjs/public/vercel.svg": "3fa5cd757b418e18afc68ddebad55f443206e410327921ddb2bf1be731658880",
+      "upstream/frontend/nextjs/rollup.config.js": "fbe88fe8eb328741a650f525789d2792c6c705501b03c95c9764b30fa6461757",
+      "upstream/frontend/nextjs/src/GPTResearcher.tsx": "57c58bd9a09012ec89d6b20a7dcad6152a11e2a86f3c742c1b49dbba04e79da8",
+      "upstream/frontend/nextjs/src/index.css": "2d81499a7094cd827cb15234b0ef8c1a80d6256134576f141baa07069423093c",
+      "upstream/frontend/nextjs/src/index.d.ts": "b7df27dbf6c05ab2d35ee93a47d8cf8f8276fb5f022675effa167003c91185ca",
+      "upstream/frontend/nextjs/src/index.ts": "76320c04a44e4f477c79a395bb2afa38be6d5708ece7a5d2450c5214946e21d3",
+      "upstream/frontend/nextjs/src/utils/imageTransformPlugin.js": "080b513f7cda80ffb8f8b96da3953f3916f2a5e477af4f49b1ba09e6193a01e2",
+      "upstream/frontend/nextjs/styles/markdown.css": "3247de3efbd0b7cc6db6ea69a06970e3e780a8e5ca7fd2144e3fc98b61ef496b",
+      "upstream/frontend/nextjs/tailwind.config.ts": "e44ae8de167e9db01cdb4c468e8f6464569236aad10b1ee54054332c54726841",
+      "upstream/frontend/nextjs/tsconfig.json": "b34bd56d12ad2d3cbe0b42c1a24bd6428e338662fd823c2cbc6b2a44d4fdfca0",
+      "upstream/frontend/nextjs/tsconfig.lib.json": "d50d03e38b7d2cad036caa968bfab039d6706237738dc8bd472e9cad6ea6e269",
+      "upstream/frontend/nextjs/types/data.ts": "804fb6aac86ad7aa904c0ccbacbeb1fc78304f8cb5dc13a476f5b12ff1cf4225",
+      "upstream/frontend/nextjs/types/react-ga4.d.ts": "07c4c8fda0b2d664776bf03ee231ea288b64740294e6bb515cc8455496ad531e",
+      "upstream/frontend/nextjs/utils/consolidateBlocks.ts": "689e83889b41334cd0530c69876daab140c27eec75e77fc045797ce3de048bfc",
+      "upstream/frontend/nextjs/utils/dataProcessing.ts": "48b13700f255e878c3549c2e64004ac8f7f746f9944b821a0163eed5e2bf13ff",
+      "upstream/frontend/nextjs/utils/getLayout.tsx": "aea45f9cd08a40b5e67ba661bfc09afe50c44f48877669511b2b84d074a938d5",
+      "upstream/frontend/pdf_styles.css": "72e49e6ffb7701da96f4c156dad1bd262acad3f81540f09da8b87ce81ec5ffd7",
+      "upstream/frontend/scripts.js": "ed4902b96dc3e6463410437cbdfddf8f00f88894e26f006dd9c4efbee76a61ac",
+      "upstream/frontend/static/academicResearchAgentAvatar.png": "973db7494afb6143526ae2e47db1376286ffae67c16e85c5e3866df3840d7bd7",
+      "upstream/frontend/static/businessAnalystAgentAvatar.png": "65fbb3bbd3f17a101574519bb84078398df008ee5dd783b0a6579c1f09d4cb99",
+      "upstream/frontend/static/computerSecurityanalystAvatar.png": "ea4da6fe48e41f95cadea74e66ac66a087d9c17e3c3544010c3ec8acf53f5723",
+      "upstream/frontend/static/defaultAgentAvatar.JPG": "efc402d4f9ead017deaf0d133f756b966add60fd2d88d93e98d950159ea7381a",
+      "upstream/frontend/static/favicon.ico": "6ac0121718f7b7458e8d35db64054feb829453b5990a68420006692a2116a9f7",
+      "upstream/frontend/static/financeAgentAvatar.png": "0403d996ca0301365c7ab7c12f1d4f8cf50261196c27d295e5e90ef0f104a99e",
+      "upstream/frontend/static/gptr-logo.png": "19e63f7dffecde6f20b085ff085356472dc15df471f9eb7bc74b7f5c12755931",
+      "upstream/frontend/static/mathAgentAvatar.png": "19034bf870cfbe98a62df80db0f9579616f4749525403a7036f5c33e4ef8dac8",
+      "upstream/frontend/static/travelAgentAvatar.png": "8e27aa79f62fc3b466fe6635c80c0034a8bc326f2f2758ee114de4dd83e6bb24",
+      "upstream/frontend/styles.css": "3e6ffb751a1e64699f96b5ef24dc5715524b90d6a94c75b6964076f911720666",
+      "upstream/frontend/vendor/LICENSE.bootstrap": "bae9c9b58e4fa857418202fbb782485cfb13504c5d59fe1ebb48bcf36b30989e",
+      "upstream/frontend/vendor/LICENSE.dompurify": "19cc10fa698417a4bac82b94d0fe3be54b1bb005193f182c9fcfcc885d21d3e1",
+      "upstream/frontend/vendor/LICENSE.fontawesome": "968baa6eecbe183738a1a56f62e23e0c561ea44031cc6ecea5f6b4ca303ce251",
+      "upstream/frontend/vendor/LICENSE.showdown": "0ff0036a9196181445bf8d895ba7523d58e255c3af3c0195853d79cdd30d461a",
+      "upstream/frontend/vendor/README.md": "a3c89e9049069ac71566a0fb02b2759bcff7a16aff1d374162a444b1756d1c21",
+      "upstream/frontend/vendor/css/bootstrap.min.css": "3c407529fa4f93133a8e1c085cff173348f42e6d92530a6a158c0ba1d247063e",
+      "upstream/frontend/vendor/css/fontawesome.min.css": "ce6f72d6b4c728f562906a8e51e2456a9011acb20b4c90e0eb79b580cce8f229",
+      "upstream/frontend/vendor/js/purify.min.js": "6175da110005ae54687936136a058cebcaa66a4e9e9c5c5b42af6b7ebbd7ade5",
+      "upstream/frontend/vendor/js/showdown.min.js": "8e5d7e0ceb12b3db800532a9a4e276185f245e87375d0cc1b451724b48bd5e8a",
+      "upstream/frontend/vendor/webfonts/fa-brands-400.woff2": "3a8924cd5203a28628716aedb5cef0943da4c3b44e3ffcee90ab06387b41c490",
+      "upstream/frontend/vendor/webfonts/fa-solid-900.woff2": "9fc85f3a4544ab0d570c7f8f9bbb88db8d92c359b2707580ea8b07c75673eae2",
+      "upstream/gpt_researcher/__init__.py": "5b97b7402dd276024a8f0ee3cb3b54e6dd0461d46f8f07eabc474704e84b98a4",
+      "upstream/gpt_researcher/actions/__init__.py": "2b770314e2cfbfadb7d9ecc216f98df70e28f4c7879fdd1c12a72a21a6f193ae",
+      "upstream/gpt_researcher/actions/agent_creator.py": "2c4bf7ffe3f1d0737815e628072a53b900c94e972aec6cc2e2038281e7908400",
+      "upstream/gpt_researcher/actions/markdown_processing.py": "51c71df3fdac907c226141f36d50d0715ea179dedfa2b01a3f95bba75b5bd2c3",
+      "upstream/gpt_researcher/actions/query_processing.py": "de8e06c5e5511d25dd033445b8fa3958099347152e0b586b6c9536c9441e247d",
+      "upstream/gpt_researcher/actions/report_generation.py": "7dde8e861f26d49ed14d79f8845678eedb5d6563ee12db5b922a4e1ef74c7c59",
+      "upstream/gpt_researcher/actions/retriever.py": "b40b42489bedadf536180b74868ed000a1bf1d80bf48382de977205c0b753455",
+      "upstream/gpt_researcher/actions/utils.py": "374210d76831f1701bc72ee0261eff293c122384ca9c72922aca61bc1de03b1d",
+      "upstream/gpt_researcher/actions/web_scraping.py": "d08f5b54ea94775eefc2456c4b59a52d4b63a1df5abe14470ea535e6ffe4d765",
+      "upstream/gpt_researcher/agent.py": "4f6de53f1ae2d2c697d4b79dc33d55483ffe1ed52d211ce356cb6b1c7ac406f6",
+      "upstream/gpt_researcher/config/__init__.py": "0a0b13db694dd817eaef671e780b88bf91ff98b1c73a136e771e1fde08e6ef23",
+      "upstream/gpt_researcher/config/config.py": "1f5b355f99ac200bd1a668356ebb3cb7f0439b7fe72f20b44c30858c05b59961",
+      "upstream/gpt_researcher/config/variables/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/config/variables/base.py": "8938d2aac251c51aa55ed27c8e4428907b8feed4357871a967e8b6bd1aade32f",
+      "upstream/gpt_researcher/config/variables/default.py": "52f07bb056012ea2016e3a67c50c2d3279984fd35f2310c8386daf392b4fa2f7",
+      "upstream/gpt_researcher/config/variables/test_local.json": "a316cfc52dbae667b5b44fa6951bc154102fb8600c0300923e17304356d1935b",
+      "upstream/gpt_researcher/context/__init__.py": "582d15f3d20926acac792c8498f5932a83dc1cb31b22d52e8e40e46ffe528cb4",
+      "upstream/gpt_researcher/context/compression.py": "a071de3c5fb5333d1e38696add7f97226ac7c683da596a49e5b05882edd6705c",
+      "upstream/gpt_researcher/context/jev_filter.py": "e91021cdd1260bf4fd2cfadde194775d215dd9b2d5bfb45d2eb31ff29637c6a4",
+      "upstream/gpt_researcher/context/lexical.py": "d219d9f6b13f6e706349714f5e4d8f16b65d07417198aa9b7a34ba52e0722c2f",
+      "upstream/gpt_researcher/context/retriever.py": "0768b2ad068759b0138e00542fa4cd790ac98701f261a93e2b6ab65b3a2b620f",
+      "upstream/gpt_researcher/context/select.py": "10ecdebdb4c58a9ddd8e1be0e5935837585d55b94d0f90bdd8ee5d2f79fa11f4",
+      "upstream/gpt_researcher/document/__init__.py": "e0f5502ea059e26ae9b56caa9973eb0db9d0d7945f4a8b02c490136165f15191",
+      "upstream/gpt_researcher/document/azure_document_loader.py": "1c16edb0e4506596335b26bd9b09010d83a60677a63390ca520ccd6fc285a8d7",
+      "upstream/gpt_researcher/document/document.py": "041573385652330b8b1aebf6e59f55f1efd2dc293783962868957c252c69ece6",
+      "upstream/gpt_researcher/document/langchain_document.py": "e165fe17c96573303c415e17dfdeda34025f8628ac75af329d3ea9f275369f08",
+      "upstream/gpt_researcher/document/online_document.py": "5922344a37cf46b7e102f89eacf16de1785811b1a313c42a0cdb4682484e9f0a",
+      "upstream/gpt_researcher/llm_provider/__init__.py": "cac399b46007336d9ca2b8df208ed5f548aa6511c5b135ba7ce0e5b681a92898",
+      "upstream/gpt_researcher/llm_provider/generic/__init__.py": "aea71d9310e81b491fce8651fda44fd0cea43959d41da69eee85b1a2ec2cbaef",
+      "upstream/gpt_researcher/llm_provider/generic/base.py": "74a9c5627a922a3dd1a822e127321ef92338d38d25c6908433a740eb624e3759",
+      "upstream/gpt_researcher/llm_provider/image/__init__.py": "73dd1eeef2920a32b288f688738a8240c2d627b0c554537e798886ae641509c3",
+      "upstream/gpt_researcher/llm_provider/image/image_generator.py": "8c4ba82882a2703007e9ccd2e8491fc0a8fed721d479a048d2644f94c6638572",
+      "upstream/gpt_researcher/llm_provider/image/modelslab_image_generator.py": "e19dbf8fa0db581ba964d01126e6923c07d5afc088bef0687704b8dd5ad755f7",
+      "upstream/gpt_researcher/llm_provider/minimax.py": "0516fbd2f5cd70f53bb0f48d53637fcb1d5b60e47f0a3767bb82bf437b25007c",
+      "upstream/gpt_researcher/mcp/README.md": "a77414f0070492712f9804c95bc67a4a0e1682b1884b91de9aaabbdd373cc20d",
+      "upstream/gpt_researcher/mcp/__init__.py": "90a604b9398f8dd1e38630bd2aede3b655996244182851b1a0c706919b906d99",
+      "upstream/gpt_researcher/mcp/client.py": "801d16809afaa674470b43f843f6b86b199b71e1f50efbc26c30996d0d5e00d9",
+      "upstream/gpt_researcher/mcp/research.py": "ff4bafe5cc0a15b245c53f82c8d7f3381a4c7d91041c51ba0134a79bf8319653",
+      "upstream/gpt_researcher/mcp/streaming.py": "4adca0f42bab6c1f4bd080d9e78907161eb260f9bceaf23112f255d155f143c0",
+      "upstream/gpt_researcher/mcp/tool_selector.py": "df0807e752b772a195c9af0e88afb8cafa68cb2ce3100e295d77dc016f28ba22",
+      "upstream/gpt_researcher/memory/__init__.py": "355e40a7b53d34a8110350f2a35e86fe88b96d9ee75afa9da545bf19279e24ef",
+      "upstream/gpt_researcher/memory/embeddings.py": "6484925d4fddd2982a39fadb3e403215a806b082b274b194f04d960a52d4e4a6",
+      "upstream/gpt_researcher/observability.py": "15875aed17d642faf4bcd9d5821f65a0c70a5a8d921f73df17357f42a3e1dfad",
+      "upstream/gpt_researcher/prompts.py": "d1dae4d4e6eba8930ef7be07d56101e745fe4aadc7faaf2be3ef645c959d492b",
+      "upstream/gpt_researcher/retrievers/__init__.py": "caa7884441b040e1a607c23f259cfa912aa5131bb9157e8d32cc552ebf30d85a",
+      "upstream/gpt_researcher/retrievers/arxiv/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/arxiv/arxiv.py": "f4e2653b7037eb51a7aabf6a9958170acccf0b93a99c7698d14d67c2f0fcb089",
+      "upstream/gpt_researcher/retrievers/base.py": "74668ee5c998d28fd2ba31860b709ba931b5dd66ea908815d899272489983670",
+      "upstream/gpt_researcher/retrievers/bing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/bing/bing.py": "f8c06051c3465b651bb0230bc3c7f97aa661740dbd015d41e2e8d24e9665f4c7",
+      "upstream/gpt_researcher/retrievers/bocha/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/bocha/bocha.py": "ea5552f4c1623a07f57bb7a767944a42c1bf8812f81cbdd5d811a5534dc24e81",
+      "upstream/gpt_researcher/retrievers/brave/__init__.py": "a1bd8bf7da2eef7462b8aaeeafd08648aaa49057e61c4b2f0b2f36bb43ea1c2c",
+      "upstream/gpt_researcher/retrievers/brave/brave.py": "c7fb8ba4798c1d6858d96d15aa1c08bb039290942195cecf112ec59eaa09bf78",
+      "upstream/gpt_researcher/retrievers/crw/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/crw/crw.py": "a8c494f68e1439e013f35c1252dac4c6aa65d09c3fcb05f0ca3ddcd4d6880e81",
+      "upstream/gpt_researcher/retrievers/custom/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/custom/custom.py": "0af7cc065004fa7bafe2a33a20fb1a32d13bd3d9250e87e49473445104af9aa0",
+      "upstream/gpt_researcher/retrievers/duckduckgo/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/duckduckgo/duckduckgo.py": "b703020a65a520b3cccf96ab42b0a2cd444eb8669c653137a91ae0b9aed20be2",
+      "upstream/gpt_researcher/retrievers/exa/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/exa/exa.py": "8a85b1f44b695649accdd2ecd50a6e4def920f17365bcd7956a5dcd7c5ae1164",
+      "upstream/gpt_researcher/retrievers/getxapi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/getxapi/getxapi.py": "0ec6c56f72a7c350d6f52c94beb0a5b2a3c1c48ac75414a496ccbb26d5c7985a",
+      "upstream/gpt_researcher/retrievers/google/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/google/google.py": "00dcad777ffc4c93a279637f0dfb9d9d0c9d044b8340ccc64bb485a906fcac22",
+      "upstream/gpt_researcher/retrievers/groundroute/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/groundroute/groundroute.py": "da388ab30de12512a2dc19da0642180656266ab6fa19c1b741bfd59e6f0b09a6",
+      "upstream/gpt_researcher/retrievers/mcp/__init__.py": "ce3181242750f5cf47ebe41d7ecd01c9cb6ff376b3605f5ac44ad090a9552105",
+      "upstream/gpt_researcher/retrievers/mcp/retriever.py": "13f4cc7de5c21decefdef37493580dcf99e0e756ab9422fdd4f9a37d62db26f9",
+      "upstream/gpt_researcher/retrievers/openalex/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/openalex/openalex.py": "61a0ba14267707d8fd188cf67bcf816224573cb1bc1bc4c39701e0d0dec40e9b",
+      "upstream/gpt_researcher/retrievers/pubmed_central/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/pubmed_central/pubmed_central.py": "2044dd95ef1f32b12d3751658f19e1d3d6c67b24e4f15e975b4c483ddabffad4",
+      "upstream/gpt_researcher/retrievers/searchapi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/searchapi/searchapi.py": "ad37465554abb76994f640a236a67d59dc898d96176a32da1bbb03005ffb9e0b",
+      "upstream/gpt_researcher/retrievers/searx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/searx/searx.py": "9ceb5fd77d793343724173be5898a7a513740196944fdcc2b12d2bf75c0f62b7",
+      "upstream/gpt_researcher/retrievers/semantic_scholar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/semantic_scholar/semantic_scholar.py": "b508cbbb6e8cb829f917abd39fe96e50aa15f7e3ad7f9d531f40660dc22f1e9a",
+      "upstream/gpt_researcher/retrievers/serpapi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/serpapi/serpapi.py": "d2165dbde22d92b6f8599df26d2c70d2dbcc6d6886f0a1d102ab90a59338053d",
+      "upstream/gpt_researcher/retrievers/serper/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/serper/serper.py": "42096ed66bff1c9c4cb146028a1e2a3ab9af1da076f82c76060979d01ee1e0cf",
+      "upstream/gpt_researcher/retrievers/tavily/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/tavily/tavily_search.py": "05add43b47269b2bf9b8d701c15ceb9f282cd39233ac5e4b2ec7206d81705979",
+      "upstream/gpt_researcher/retrievers/utils.py": "04e5b9d32c50c9fab0b1a8b114309c5f1cf03edbb15870b0cdc0881eb9458398",
+      "upstream/gpt_researcher/retrievers/xquik/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/retrievers/xquik/xquik.py": "d90b9149fa100a34b432c016b5723c0c2585bd7ec916c6c609e095acc5ad7172",
+      "upstream/gpt_researcher/scraper/__init__.py": "87253892046567d155c8776714c414162a3b041e9aa47920463cb0df7ade3d41",
+      "upstream/gpt_researcher/scraper/arxiv/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/arxiv/arxiv.py": "f2cfbde9cadf65fe2d60b807a0b8a1099f778ed4a36cab37dbb34d38fb994c74",
+      "upstream/gpt_researcher/scraper/beautiful_soup/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/beautiful_soup/beautiful_soup.py": "0baca8e870cb01926619351f083a9999c836aa416f45abc69f786856ea3fa3ea",
+      "upstream/gpt_researcher/scraper/browser/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/browser/browser.py": "95ac8c30f29b4bfb55c63b0086be946b5a5930107e93e022c294042eed1b795d",
+      "upstream/gpt_researcher/scraper/browser/js/overlay.js": "bff5400484dfd207045f2cb8d4c4901a1e8fcef5504230b8de8f05237e24cd58",
+      "upstream/gpt_researcher/scraper/browser/nodriver_scraper.py": "7e148aaf33683dbcd5e8d853eb7baea52c70a119d9a2593059be84991fd41b03",
+      "upstream/gpt_researcher/scraper/browser/processing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/browser/processing/html.py": "0caf98afa721d177df47dfd6956b194e1a23a889b73f165e9e95da9472c3bb14",
+      "upstream/gpt_researcher/scraper/browser/processing/scrape_skills.py": "a4ffb5172d39f447e22dc9006391bc14330a9605a7d59e97e7d8ca8973acb7f9",
+      "upstream/gpt_researcher/scraper/firecrawl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/firecrawl/firecrawl.py": "fcdef36cb099f91fd2a976b989b61d54473f21df18aa833d7529f5dc8a1eaac7",
+      "upstream/gpt_researcher/scraper/pymupdf/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/pymupdf/pymupdf.py": "57ff22e195a97e05b69bbd4b198538feaf5f056ad815575b8f9b385cee75d8b3",
+      "upstream/gpt_researcher/scraper/scraper.py": "a767652cd9f3f24bd827fd78081df94cdb7a357754b5e00ef1e4b26844bc0764",
+      "upstream/gpt_researcher/scraper/tavily_extract/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/tavily_extract/tavily_extract.py": "3e0a0445b3b3b343b4ece38f4e249adbf0cbb87a4671bd2d996a96d06a2d020e",
+      "upstream/gpt_researcher/scraper/utils.py": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514",
+      "upstream/gpt_researcher/scraper/web_base_loader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/scraper/web_base_loader/web_base_loader.py": "fe2d9692072d5bd6655a8c87bea8cf2e0758244024d87643dd8979606e9b43a4",
+      "upstream/gpt_researcher/skills/__init__.py": "02c84833901aa34f1140ea2804c8fa56f9ad83c1c94d6bccf031c6cbbd43c078",
+      "upstream/gpt_researcher/skills/browser.py": "00acacff750371a72f5532caeea910d5368aa8e01659ec3f73ed4f1fd1819e3c",
+      "upstream/gpt_researcher/skills/context_manager.py": "38b6219f85fd49fd86f346b1dd15e50b8a104ef20ccc7f71b53356fe485a634b",
+      "upstream/gpt_researcher/skills/curator.py": "af2ebd7aa05e12efbe21568c39d435934a2d3b02902f5782f5aed500c6851492",
+      "upstream/gpt_researcher/skills/deep_research.py": "0687dd091cbfb70010c2b7457ded33d75c5a54e8a6df27ac8ad44fa6a020adb0",
+      "upstream/gpt_researcher/skills/image_generator.py": "445452becddb5d46a7931eb02b47e4b385a1b211492f1e143ae02b4b4619dc2c",
+      "upstream/gpt_researcher/skills/researcher.py": "621403e282885726e55a31688877d0a9f883509eaec688eec5cf30091c5475fc",
+      "upstream/gpt_researcher/skills/writer.py": "f5305408532073f2d298b696ff7cef688bd6787ff56c7554df42ce8db0172346",
+      "upstream/gpt_researcher/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/gpt_researcher/utils/costs.py": "ee96265967ec9ed02f26729b8e7254114de852b213918047e80f379cd9d031f9",
+      "upstream/gpt_researcher/utils/enum.py": "c4985141dce51a47d23b9faa6e76e66d9627593a96e9f4d87ac350b5e51d1517",
+      "upstream/gpt_researcher/utils/llm.py": "de8131b42b2791670263724d4932fd93c6cede8fbac4294a3485a51330d032ad",
+      "upstream/gpt_researcher/utils/logger.py": "0c856308cc818ef8ca29a2a11d2aa41b1a5f77992c9467da1febf300706dbb9e",
+      "upstream/gpt_researcher/utils/logging_config.py": "a681e03538061d27a4db9d8aca35f2a4796af6d09360fd305b8774202316ccef",
+      "upstream/gpt_researcher/utils/rate_limiter.py": "e501764017a76a09311b0ef281ccd8af6c890eadfa8e7f6339dc12e1872111f6",
+      "upstream/gpt_researcher/utils/tools.py": "ce137cb7fde99e81d15c4d21adf5209eb295cfa0c9d0979e2851797dcbdc334a",
+      "upstream/gpt_researcher/utils/url_security.py": "12bb6b2e97d708c75a076e45b53bb06b54f656cfc02633a945a532de4cf0991f",
+      "upstream/gpt_researcher/utils/validators.py": "99ecdf60b4f711ae01fe7998ae1e9b40f5b548f78924c761da4a59f168ff7289",
+      "upstream/gpt_researcher/utils/workers.py": "53a3873c46d3ad7ebf795724b814e0bb921916aebdc7eef0412bab55c33b0bc2",
+      "upstream/gpt_researcher/vector_store/__init__.py": "b733b2da6ae1eb6840b3d444a629ace698af68338b5a08a8183bb126291bc1fd",
+      "upstream/gpt_researcher/vector_store/vector_store.py": "2d03d3b92213113a8be11e37245e4fb3943b46fe744736077bf69252113f406b",
+      "upstream/json_schema_generator.py": "5781c9fa8df9d56f328587209466f9a3ad3178d40b60929eaf44e4719848df37",
+      "upstream/langgraph.json": "73266f60edcddb9b93f2d534fdc3559299fb5874dfb1ece1aab2bafbae02719c",
+      "upstream/main.py": "c62fa57b34f7fd4c98c80981fc6af2c63dbd9924b933c70aa763de2f1205b2a0",
+      "upstream/mcp-server/README.md": "80442e4958a68fa33bb9aef6b0fa8ca15d03af53ffa2826322a1077b12294ca3",
+      "upstream/multi_agents/README.md": "2e291eee7517955a518a7b0c547ce2202ead1b3adad56ca07101eceb3c3df0f9",
+      "upstream/multi_agents/__init__.py": "04e57a78833989979508a4387e1e446a0a7c0353dd55647d98a512d9ae69f611",
+      "upstream/multi_agents/ag2/README.md": "769f002af2d30ca655928273a8199920ba94ec485940d73cde313bd3f68c7da9",
+      "upstream/multi_agents/ag2/__init__.py": "fd5581189d84c7aa99a04b3fd32ce69a4edeb798832aac7dce2c233c5f6aba21",
+      "upstream/multi_agents/ag2/agents/__init__.py": "7ee5afa09cc5c791bb9122adcf9fe3a08914261575bbde28a0fec4150a36cb92",
+      "upstream/multi_agents/ag2/agents/editor.py": "57a0bf3b66944e6e1bb8f6d420f8ad05cdeca2d5777b01d1feeab0605cf698dd",
+      "upstream/multi_agents/ag2/agents/orchestrator.py": "8bfdae0bd7cb3c002f789a89c1d6501fdce846cf8ffb250f801e964ba9f80174",
+      "upstream/multi_agents/ag2/main.py": "07a949e9d23a7d4c89e7a6f7d7906a871799cc1673e3ae09f4fd84cc22b6b6b5",
+      "upstream/multi_agents/ag2/requirements.txt": "9c7d22667d244d6f2f7428e3b3aece3c0e3506578065d78dc57ed0386ec1bfa3",
+      "upstream/multi_agents/ag2/task.json": "3a2203640390be57ea24406bc69a3c687477e9bb74ab4dff7ad4b7d021f97117",
+      "upstream/multi_agents/agent.py": "6986ecb5390fd790d89047ec3d3ae2406c353135ba1578956bc31497681b485b",
+      "upstream/multi_agents/agents/__init__.py": "a42abf9dc612e5bcb70f65690a3a6fa8d5b4ef26472899bd9b0e3d2432c44a5b",
+      "upstream/multi_agents/agents/draft_review.py": "a0838842eee591afff1d9a1681e042096080c7a6d144f8ef992e1a8353a8ffc6",
+      "upstream/multi_agents/agents/editor.py": "147c444b573cf3a0adf235b098aa562664fc0725ba2630fa1e39a4256f31c47f",
+      "upstream/multi_agents/agents/fact_checker.py": "17166875c7ac2456cc5f4e76561d3121946b4be869d16017f077b8b7bd93c8be",
+      "upstream/multi_agents/agents/fact_review.py": "e15f8eed7861f039868de69c3a881b22670cc3372f3a0e9655fa91c1bfd284af",
+      "upstream/multi_agents/agents/human.py": "cb1cc356e152411e2ecf30cc3e09b5ff7bfb04d3f8bdd3d8d15bf98c901c7f43",
+      "upstream/multi_agents/agents/orchestrator.py": "5b01185585236f9511de16c7bd47e8a44e6b7349c122cdc0510b213360454ba6",
+      "upstream/multi_agents/agents/plan_review.py": "bdd4aef7b200082f1515a7e9cec9bc1d3c902f3b9fdceb110e355d057ee88867",
+      "upstream/multi_agents/agents/publisher.py": "7b6606086456598868283a2f481d83dac27e496ac208eb66269aa2997c24e9de",
+      "upstream/multi_agents/agents/researcher.py": "9c072a917e68a33c83e67e4f92645247892f3f1d621b1c2b10ee0b7f59be38e1",
+      "upstream/multi_agents/agents/reviewer.py": "2e18d5f136e6472f8f5af1205aac610a3c1cb870343bbfda386e3f7da377faef",
+      "upstream/multi_agents/agents/reviser.py": "078a189fdbf5020136380dde3a0d8da2d2cdf3472de740151135e74df716eaab",
+      "upstream/multi_agents/agents/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/multi_agents/agents/utils/file_formats.py": "4c75077adbdaa056735a880253b5d72f820de4203a2314b699033cc6ce9db885",
+      "upstream/multi_agents/agents/utils/llms.py": "4ba0bf302d2ad32bd0e2421c3bc5459aade907b1dd90001b9695333142e4746e",
+      "upstream/multi_agents/agents/utils/none_sentinels.py": "c12b9b2ef4c0bff5a432661c61f0d7ac8278bfd44d4e1e1092def36200d16507",
+      "upstream/multi_agents/agents/utils/pdf_styles.css": "72e49e6ffb7701da96f4c156dad1bd262acad3f81540f09da8b87ce81ec5ffd7",
+      "upstream/multi_agents/agents/utils/utils.py": "ad88b06f9d0dd37756ffe07301b41c9d42937ccb7bb5137527053894771b59fd",
+      "upstream/multi_agents/agents/utils/views.py": "d01ca56060abb43a41e0ccbc883dcfeaf20baee1be0f42cf4e0f0d7f9a478bea",
+      "upstream/multi_agents/agents/visualizer.py": "abc3146df7b6f739a5ee361e2d3e3260de01e877d1d3c7b342e42c3b36cfbd1e",
+      "upstream/multi_agents/agents/writer.py": "c319fe159bbda245ee636c3cdc5daae000567a7323e43f057fd6955497d50350",
+      "upstream/multi_agents/langgraph.json": "aff6b8ca6bc4ff57c68c1ad622366035d7fe258ae1f3b3cb57009fccb2e89a16",
+      "upstream/multi_agents/main.py": "670c30115e63aba3ad6c8b6b49490a3f712fb86b8fefccd7b56cf601e22fe7fb",
+      "upstream/multi_agents/memory/__init__.py": "186468fcd1c690e79881b1cac30b2e54591c679c92417bd83adb04a6e4336bff",
+      "upstream/multi_agents/memory/draft.py": "7b1c0385fb58e61ffd745708ad46d6159618e5c8c156fa1aaaaf0a4795558ae2",
+      "upstream/multi_agents/memory/research.py": "d9f2574c90d540337562e81ccfddabb86a534dcc5a92f0deb2342ff8ebaa47e6",
+      "upstream/multi_agents/package.json": "7e83a467514a1ce8046b1a35f494e7096002d3e7c096116985a74f6359475cd6",
+      "upstream/multi_agents/requirements.txt": "68120a45fa0005897ffcc2488313c15b138ee12061fbcf3ed54049244562317b",
+      "upstream/multi_agents/task.json": "bd39b7718c35a73c90e9e2195b174ae90f2a400282575140298868746703e234",
+      "upstream/poetry.toml": "03117ffa8ef8551ed1c24d3d0b4fe45af5700d5914f29028eadcb9f9c85c056f",
+      "upstream/pyproject.toml": "95b46bb6fa7960c711f9de7ff976dc79c7d17da97ff394a2b08543e54cd0841c",
+      "upstream/render.yaml": "a6fdc74b84328bf5dae5303bdebb773f6bba2d142b68558f3e41060a59170866",
+      "upstream/requirements.txt": "8ea34c3659413d74828d9aa2a1ddd40ae5ef94f78efbcd31c509407b904aafdd",
+      "upstream/skills/gpt-researcher/SKILL.md": "ef5d0d544b93f0fb28cb684304d4880e0fe81d07009c74df2c43334e0bdbab0b",
+      "upstream/terraform/ecr-setup/main.tf": "d029feae769c06e0d360a6760c6f6a66cd6f9838135f6f5d4072a85a750dd9a8",
+      "upstream/terraform/ecr-setup/outputs.tf": "f0789dc0be22571f48625a582f878e416cd980060aea0905ee8ed8ccb3ad6fdf",
+      "upstream/terraform/ecr-setup/variables.tf": "d1091bc9c5dba088c39881a72bbf2dd226d0f19b14cad35878d68e921f2680c7",
+      "upstream/terraform/ecr-setup/versions.tf": "f1615c590783bf633282294774b98a02ba64d964d422b7a121b460191a56ff5c",
+      "upstream/terraform/github-actions-setup/main.tf": "679f2785f16ac85125f16dc93780d88351cb93fa4b1454f54b805cbef8d81e43",
+      "upstream/terraform/github-actions-setup/outputs.tf": "c9ee95b36e34afa4494c2532b69145824416cac4a85ef744a9eb4fa30c8e9905",
+      "upstream/terraform/github-actions-setup/variables.tf": "7e0394bf6ee74ed71d2ff054750b9232df1c87b4a86452b4cb4d7e0fd845cfb8",
+      "upstream/terraform/github-actions-setup/versions.tf": "efdc5d955684aa4e8738b6f3ad5f28b4b897b0480537c7c7fc10363b381382ae",
+      "upstream/terraform/main.tf": "b95a12c552681d771e7433a8c7c64b9caf4d785ff849ac988205581b23eb618c",
+      "upstream/terraform/outputs.tf": "7c4979997e33dc4797e0f1e7b5db55ef8f64e76de690adf96ab117466b589c05",
+      "upstream/terraform/variables.tf": "09aa4459a09ab60faf7b3e8332a8123aa190769d8986bf45d4a619cbd65411ad",
+      "upstream/terraform/versions.tf": "940720a1b50f8d1eab2f1c6820284ddda6412552e582ce3c2b8baf061d148a2d",
+      "upstream/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream/tests/backend/test_report_chat_route_uniqueness.py": "17701511b92e5c141b41917bef73dffef334bf13ea1b951127fb7c4c2256959b",
+      "upstream/tests/backend/test_self_hosted_frontend_assets.py": "457b9c3995459eb4c8afcc78b46e16e6df743e03f658c81a70ac21e2b20959e5",
+      "upstream/tests/backend/test_websocket_disconnect_cleanup.py": "538afc4aeae59be0eada614adab8ef33878a676da7f17e8df6c3c9e6085f38fd",
+      "upstream/tests/backend/test_write_md_to_pdf_filename.py": "73a74b64a1fbedadcce1916f7108b428e72f00dae8a4146755902f4d62848f56",
+      "upstream/tests/chat/test_chat_agent_rag_path.py": "134f0d7552f4d9f2e46a1d310230a421d54a7685396d32cab171951954023236",
+      "upstream/tests/chat/test_chat_search_sources.py": "f874c4887c9b7b28283ef2651bb12c3a11ebbffdff85a66387b13717ef8028e5",
+      "upstream/tests/conftest.py": "0c22a47becc95c1ab5e0134b7b00c4424c9b593dff61cb95558eae64a90ef461",
+      "upstream/tests/docs/doc.pdf": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "upstream/tests/documents-report-source.py": "2066bd595d22a21d185aecfa447dab7610de4e59d2531d2c10523f172034dffa",
+      "upstream/tests/gptr-logs-handler.py": "b020c37a9f030ed1d2e67712b2794b45213214a9aac1a5e5c49b5714e6fa0324",
+      "upstream/tests/report-types.py": "77c9f7a4a473fb143025a5b14bd11de7dc9e798b7340757d997c16fdb79a3639",
+      "upstream/tests/research_test.py": "458502636d1ccbd842da9045e831029926bdfaaba246e2d2b3ae0fa0172091bf",
+      "upstream/tests/retrievers/test_openalex_location_guards.py": "7168784fcaefed2a2b2b1fd71a66a7e0285e4d3257bcee2e54361af4dc9e823b",
+      "upstream/tests/skills/test_deep_research_costs.py": "a972167204ac4b8f8f110349e64e00eaecc25485867b247f7c16b63ab85c0b72",
+      "upstream/tests/skills/test_deep_research_empty_results.py": "c35f5194f4530db62c8cd00a49dc9bd2915bc742b003cee128267be4d191e6d5",
+      "upstream/tests/skills/test_deep_research_learnings_context.py": "9dab446fa2367325db2d9ed7ad751688e5dfa18d6b6c2f34a1a39fc92a89f4bf",
+      "upstream/tests/skills/test_deep_research_zero_queries.py": "2eb4119e6661ccfae8fc07ba45976103cb9087634842a8de419bf806db83d244",
+      "upstream/tests/skills/test_mcp_research_async.py": "b3024e50d5b95ecd745edb0cc506478c63cd0082e4db8890288d734208ea08f1",
+      "upstream/tests/skills/test_tavily_mcp_dedupe.py": "795506df91d683588c23ffb5379cb1bb00a284825ce4f22fa7bc4d397c9e1a26",
+      "upstream/tests/test-loaders.py": "7b4db9480da839f791739e5a677b35ad8880e5f1c59b89994434c184fec80fe5",
+      "upstream/tests/test-openai-llm.py": "3b860521afb63068e1fdc44347ac658d4d989424417c1285f6fd800ec43447cc",
+      "upstream/tests/test-your-embeddings.py": "ae00f2a7834fd6c6f385f0690d5b46e870dc54feafb84e884578bd22039a5b8d",
+      "upstream/tests/test-your-llm.py": "f19c485ff2afc478266e856050aa2ce4d609186f03e13f14edc332805c0b57e7",
+      "upstream/tests/test-your-retriever.py": "d75f9f4078fa77d91c3933b3a04a0e0e3ddd57ece7ec36a0aa4d1d757ef6ed79",
+      "upstream/tests/test_add_references_order.py": "80c37a766d47ba8e47e440ddc386258542d70d13fa7c6bd1fbd296f1b0c830db",
+      "upstream/tests/test_agent_creator_json_shape.py": "3f487e2be032b637faeb11d3ef744b9fffc483ef4aa6c246272ce5507767030b",
+      "upstream/tests/test_agent_discovery.py": "28cafa7f408ca7ab846b4957043cb69b9b78d27d96e829582498483fd7fdc8bd",
+      "upstream/tests/test_agent_visited_urls.py": "f0a676c8935631539058f1d140ea7534cbc031cacd90eec2be7f362c1065b685",
+      "upstream/tests/test_anthropic_cache_costs.py": "8b5db0c928d4b1c57556f55991776a4b8a072dbc36a897b4cd5e73665138f551",
+      "upstream/tests/test_arxiv_null_fields.py": "b37155f778585f74cc735a1582c6503fe75efbec8009b9dcd8c6f2db9b62c149",
+      "upstream/tests/test_arxiv_scraper.py": "9281f413996130d713c2ef06368ee20cdbb195877bf543f18a33f831400abc36",
+      "upstream/tests/test_arxiv_scraper_empty.py": "596745a13bed9a7dd439052b1a6cbe5275d3c98804a481304e05ca2d77d20edb",
+      "upstream/tests/test_azure_document_loader.py": "e777edd22c3791d75eb50ce0d50459f48eeeeac591248e6af0003830e8c54e55",
+      "upstream/tests/test_bing_query_domains.py": "48aaa6e46ba5a002b30a0d19012797de3158508835dc6cc0851b50abf31ffb56",
+      "upstream/tests/test_bing_retriever_malformed.py": "bf419f3651ed28d5b6ad4cab6aaa2bf49a39c32731035f287f184527967111fc",
+      "upstream/tests/test_bocha_error_handling.py": "fa907c211ff0221ee28920d762bfc26983283251dd9b2b586688c9f6a4195399",
+      "upstream/tests/test_bocha_malformed_results.py": "c16fa358b0583d16b64ba1830b79d58740e67823a4d4fa102720f57ec57c7f04",
+      "upstream/tests/test_bocha_retriever.py": "de8b9040fd25ce019400f05fc3e4aa3c1583871b46f2e7c67960903fba1715d4",
+      "upstream/tests/test_brave_malformed_results.py": "5397ede6675f68c5e1551d35885d9a415f636b479e62ab3b8fe334893f36e659",
+      "upstream/tests/test_brave_retriever.py": "45aceab1c7bbb16e46ed2eb5d788039e8f1334faab7019d3c076bcf65c749244",
+      "upstream/tests/test_browser_pdf_detection.py": "0ab0de70e56c8e1f4c221a8f83133de19de253d07939f4fae0bb63b97eea81ac",
+      "upstream/tests/test_bs_content_length_invalid.py": "a68216da2df53ee6a7f44b9227434dfff6383f8c3957cb617979fd6d605914dd",
+      "upstream/tests/test_bs_http_fallback.py": "844698c8156520d3ec62e0b4bf5e97b04b4fef924ff56bb733c5bbb82b99c117",
+      "upstream/tests/test_bs_session_none.py": "2cb543b06998f138b265a4fc51a9efb6ee683ca15f5ec3eacedca5b8aaa6face",
+      "upstream/tests/test_claude_temperature.py": "e9aae8e4bae61c864f37977267ffb6692f8355929e8ef628fd915645fc2e9a39",
+      "upstream/tests/test_config_default_isolation.py": "1bdcde97409169f74f82360ecabdaafe37e5e5ea5deae6162186db0786424449",
+      "upstream/tests/test_config_file_encoding.py": "6a47e20a12c4b6a06aa100274d05629c6399fbe99c5c9c4e2114cb55c375fb8a",
+      "upstream/tests/test_config_reasoning_effort.py": "e24bc3c9655b1948773c1c8125e1ebce7ac7beeef7db4f526f1f4464d52c8eb1",
+      "upstream/tests/test_construct_subtopics_error_log.py": "34a3937a692a66dd303d6740c57cfd16a1743c58edc8e7fc3aa5c38c319e48a4",
+      "upstream/tests/test_context_compressor_source_url.py": "e7a31d26a8a5882530dca586af2af21b9a0fab4f6460bca9371ed7978b5a216c",
+      "upstream/tests/test_convert_env_value_json_repair.py": "8173ce073b0d51d0d309c2c2bdb92c70b918f52cb25c1d67333f5c866c260506",
+      "upstream/tests/test_convert_env_value_optional.py": "da4b10af367e44137c24c94247c3488592f7d2dcfa2f3ddc6b083c99ab898327",
+      "upstream/tests/test_costs.py": "45f02d6ac282f3f6ca7dc46286dd853fded91f26ec7abdbba5d903561bdbd482",
+      "upstream/tests/test_create_agent_json_repair_primary.py": "de49c3eb2736f662d7d90f0f225d4de3bd96d5bc56708414d7001d65190f7ace",
+      "upstream/tests/test_crw_malformed_results.py": "1095e5902b5a70aabe6848270d61c6206a8995f19f0e1c1564f984797f6a97fa",
+      "upstream/tests/test_crw_retriever.py": "9967bcc5ca6f0ad2fde405fdac1c843c1e328cc31d2ccbfef1f88a1e6635b2da",
+      "upstream/tests/test_crw_retriever_malformed.py": "3f368929d5153dad976e293a9f1e28117810556abb45197504e4dbe4a6cd1f87",
+      "upstream/tests/test_custom_retriever_guard.py": "0c85fedb3daf756b7fad98e9be4fcbb4489647403f3723f7ed166e385ebcfb2e",
+      "upstream/tests/test_deep_research_parsing.py": "999eb950c64e25aa86d9936c77d048b2b63b9c328af9124c3686e593d00af849",
+      "upstream/tests/test_deep_research_reasoning_budget.py": "7b5874ba234e4ad733101a5662a60e23fb449dbf55b99b565e2a465c33306c22",
+      "upstream/tests/test_detailed_report_child_inputs.py": "7eb6e17a3bcbd7f035c8be2537cd7c241573b9305e9542db7776726970f4d03b",
+      "upstream/tests/test_document_loader_encoding.py": "c91958ee0fb8622dbbfe66c4c69ec35236676794e1f11a78196951aa039df65f",
+      "upstream/tests/test_document_loader_error_message.py": "176bad996ff0c9aa4b3b94b244378920d32f9d138c970e60804e73c7384073cb",
+      "upstream/tests/test_document_loader_metadata_source.py": "abd1a94ac0e221d6bfd5305427f6eddfee07cd04819a92f15f4dd86e8244751b",
+      "upstream/tests/test_duckduckgo_normalize.py": "a0aef0a279333ae404ba47c828c2c1bdb72b6187b7e5a9bb3d8de63a71742f39",
+      "upstream/tests/test_empty_source_urls_notification.py": "2eba3da14a822c70bfc37cdd5ca72b1b25d0617feb4fcc721e86b8c5334581a6",
+      "upstream/tests/test_estimate_embedding_cost_none.py": "e06ffb10e4e8a4b945845b35b2db60b3febcda624030556d37fedb4e8388845f",
+      "upstream/tests/test_estimate_llm_cost_none.py": "42f0de7f7081790069c874c8ac7a4d48484956ff70cff2d8fff911ab4d750850",
+      "upstream/tests/test_exa_null_attrs.py": "462ab4b058b874fa363d5ff7791bb226f99db0afde5733dfa9ea5979772300f7",
+      "upstream/tests/test_exa_search_errors.py": "b128ff591b5e8668bec22785094412ea6003e57454837b2c602ced63e67abe8e",
+      "upstream/tests/test_exa_similar_contents_errors.py": "a00a4849f421b5bad7ffaef092335392bef202b227f0fb279cf00a677c3a7025",
+      "upstream/tests/test_extract_json_with_regex.py": "6c7e463ffb09a203b4baaca824c5fcf1a58c8be9b059744dbd9ef48e8000ff07",
+      "upstream/tests/test_filter_urls_guards.py": "328a4ea5a3de0e8d1546a6b138aeb055147624211d37773c542a7c78e1e95dee",
+      "upstream/tests/test_firecrawl_concurrency.py": "c6092ac21556969ce158caa1c25e2f281a953684305a249efa88ee5c3270546b",
+      "upstream/tests/test_firecrawl_null_session.py": "09c299401f25e7f1428818f2b1ebc541fe920323610abd0d1ce84407c0baf28e",
+      "upstream/tests/test_get_retrievers_whitespace.py": "febe26daff73ae45ea1b667d6d8d59f2a1c5f0ee1aa53be2161e490ecf278d0f",
+      "upstream/tests/test_get_text_from_soup_lines.py": "678ca50c382f911c54cb1dba2a1cbb3c3dea1131ff79d9945a61f0cf13023b76",
+      "upstream/tests/test_get_text_from_soup_none.py": "ca1b1e69d850d91d62b1ac4b994596ac1d45dd2b3871f7fabb23fb45629c07a1",
+      "upstream/tests/test_getxapi_malformed.py": "d2ed08551f77e776359ad7fd3bdb296ab21e9f7779ce60b12891215626e1ff76",
+      "upstream/tests/test_google_malformed.py": "123dfcbc7dcc852a669cd7f61b892a0579095bb0756ba70d231225ff63142a84",
+      "upstream/tests/test_google_search_url_encoding.py": "51d92c6d560e069b7291d0eb57be413c17613b36e211c3a934a3faae008ceda4",
+      "upstream/tests/test_google_youtube_host_case.py": "492e3e937e26ed9b6119ecacc7c1c2e22234b9b13c97d7b3b69d5ec58cbfbcaa",
+      "upstream/tests/test_groundroute_malformed_results.py": "ae6cf3f0216b4bdca247bfe81c190048056f7d23faaa79e7d83a49a6f4fd63fa",
+      "upstream/tests/test_human_feedback_queue.py": "edc5d09c727ae91142050758e0f840be207eeeffe64b390b6263f4b54aebdda8",
+      "upstream/tests/test_image_generator_json_repair.py": "a5d190e79cbae5b612d963635830d4144dbdb633ea69ed39ec83435ab0742e89",
+      "upstream/tests/test_jev_context_filter.py": "e690fd55b7a06961f1c28c69435fb5d0a6326af711c5e8df584ccee9466b6556",
+      "upstream/tests/test_langchain_document_loader_guards.py": "d838a3319da814499231ed01eeebb7dcbea8d0051a784e84f51b6e8cff04fdf0",
+      "upstream/tests/test_legacy_google_embedding_model.py": "83aed6e16d15e712b29fb4b62706abd1abc0841e84f1720647dc0bb7303e9ea0",
+      "upstream/tests/test_lexical_context_filter.py": "b8649cf5f7286e35362a95d0a13fae83472598d0ecf1f58d3c9405f7e0a26ddf",
+      "upstream/tests/test_llm_empty_response_costs.py": "afff9c1d75a325c84463de9a61abd246737082cf6a62c63517660463e998f3c3",
+      "upstream/tests/test_llm_kwargs_override.py": "0f74df8a8d1fa386fc6b84f5af18d3bf36360de83abb6367b69a41d99864bc98",
+      "upstream/tests/test_llm_max_tokens.py": "d7c00b526e002aa31fbca12c85cabd1fd1b68c38da91b4ddc4fd86e1e5fc5d6b",
+      "upstream/tests/test_llm_timeout.py": "6f7b261da331057efea7da840187441090d1a0244a60b6d8daffb9218494bd3f",
+      "upstream/tests/test_llm_usage_tracking.py": "fa3fce90cbdbc68b1894c3bf925f708a7d98c45b48e2beb180f385726d9ed511",
+      "upstream/tests/test_logging.py": "68b8adecb922a6dddad957493faa9f98eb16d69b3e753b2602a363e01c9c85a6",
+      "upstream/tests/test_logging_output.py": "b6b48d7341a3bf543ca40030983bd9692a3454adda5638d0e58f920a494f05db",
+      "upstream/tests/test_logs.py": "68f6dcde5a1dd2131963078b4af9efd806a1c8006a27fd4da0e2044f2e6d1beb",
+      "upstream/tests/test_markdown_none_inputs.py": "0875586eda15f0844cec879ef01bb3c0858831dde6d65b843e48b37b08e4fe5a",
+      "upstream/tests/test_markdown_section_text.py": "62b15d6607a4fd5fbcc6903c9bb30d664059b4e8f0c4b2201cca35208fa8971b",
+      "upstream/tests/test_mcp.py": "ef01aa82527c7f7ea9e463fd40727805eb4a6bc6674bfbf48f5bf43aa7404916",
+      "upstream/tests/test_mcp_client_config.py": "5a9d1b6cf55a181d2992bc724be47858287e3bd6e2dace820c62a0be2fe47941",
+      "upstream/tests/test_mcp_client_non_dict_config.py": "2bf8caa361273b98ee4d6a6cddb5993bf4736c2f5cfbaf620517016acaffc4a2",
+      "upstream/tests/test_mcp_client_uppercase_url_schemes.py": "e32989833f7a0e85751dc74af00536a021826fd13c5ce2d35df25fd7722af27e",
+      "upstream/tests/test_mcp_config_values.py": "60a77a0553ce37dc43fc782e8254866623e143d876f0ccf51f06d9267fbc4f35",
+      "upstream/tests/test_mcp_tool_selector_json_repair.py": "2d5fc2e5ad42f121415fd4c71445361b717d87e0c1166904353f0c2b2e0a6852",
+      "upstream/tests/test_mcp_tool_selector_max_tools.py": "9537097ebf5e73fd4f1d500ce1de83e09c552747d112df0896ceee53def32cd4",
+      "upstream/tests/test_minimax_provider.py": "a56b4f6ddc236b7cbb4e503ff5555ecee21f96a6fc17f93e1233014f47593768",
+      "upstream/tests/test_module_stub_isolation.py": "777cda0a28c345a508e25160ff7be37fce4bd9cf14cea3421b31bc668a725822",
+      "upstream/tests/test_multi_agents_call_model.py": "1a58e9273983740585736b8a9d77c2ec0185c5523134195cda164de3e4ebe52f",
+      "upstream/tests/test_multi_agents_draft_revisions.py": "142c3e83853dc063462e15dfc09ca5ffb0e589a76ec2e6bd1409bc8989b5a6a3",
+      "upstream/tests/test_multi_agents_env_order.py": "5e19ee49f4d4b97466abbf38a8731cb9b558a3821248b667dc12524028554386",
+      "upstream/tests/test_multi_agents_fact_revisions.py": "60629331344e8700772620c2b16ed1b89d9aad13edc5949661521832a889df0e",
+      "upstream/tests/test_multi_agents_plan_revisions.py": "736c3f546a04652e66537906a77f3b3eaa77d539be96c062355675755210048f",
+      "upstream/tests/test_multi_agents_revision_caps.py": "14649caf4f17f0dc107178a263bd362b493303ace4e694e59bb7502d247e9472",
+      "upstream/tests/test_multi_agents_route_bindings.py": "2647a26b523c378716b08f20866b404177bc094f6781b76c8a2acba3e8be0f47",
+      "upstream/tests/test_multi_agents_sibling_sections.py": "31f605f818b362c3547867c6ad8273f5ad6ebee49a3dafc8290587a5ddd5d0cd",
+      "upstream/tests/test_nebius_provider.py": "406565dd230a2849dfcfc9667846bd4fedb72206efd2e78e10babc4d9f0dfe31",
+      "upstream/tests/test_new_agents.py": "36f54a1ec9610e9ea75e7b0150bd8b18b0b15a6607a828e38f9f4bc5c9d957c4",
+      "upstream/tests/test_none_accept_sentinels.py": "e9bd01cd7ad1093a963171f24288ac12d2cca89731d5c63c3b4d2a4266b04f87",
+      "upstream/tests/test_online_document_extension.py": "fe84eee99842d95e62a9135c03cb02a59969e5e062aaa10042a5263ee4c174a8",
+      "upstream/tests/test_openalex_malformed_results.py": "772f363b044a8451914bfae5c6dd53c0a6c1a121b8470c92f154bb66b9ebeda8",
+      "upstream/tests/test_package_imports.py": "fc6d61846bae2ac8d54b7077542269b6ae9471918362855f260136561cc041e8",
+      "upstream/tests/test_parse_dimension.py": "93982d03d4febfd99bc71977a06015fd8b94fe3f0e977c1dabb605ad8f856822",
+      "upstream/tests/test_parse_dimension_none.py": "a5d2ecefc11a5edd2b2cafa716004124f913a34f19174f2c7d9856930a82ca13",
+      "upstream/tests/test_planning_sources.py": "8acf6da11fdae3f9b945e3bb636d65be1a1a799c96087a275badf2d985a16ede",
+      "upstream/tests/test_process_scraped_data_guards.py": "3f4c19ff711efaa0cfb241b7266b766529f6ac939c4d9987145d9453c98ac26d",
+      "upstream/tests/test_prompt_family.py": "b7678746f2c943b37ceb7c2c2c5330ca0a73d6bf10737048e265beda1b86dd5b",
+      "upstream/tests/test_publisher_layout_guards.py": "93346244c94e78439973b4184a2b8d6aca3cf69b700afcb084837ac7334dd673",
+      "upstream/tests/test_pubmed_central_returns_list.py": "449260586997fab8cb33e0092bef2cc5f1023c5eae94b59728fc25f6bb3ab1d0",
+      "upstream/tests/test_pubmed_central_text.py": "6faf8b36672b44bdfd8ff247278295a478168156b48cbce5cf6f6537eff8a2d3",
+      "upstream/tests/test_pubmed_pmid_mapping.py": "b2a72a6df6aff6eeef12b75b1ae0420e3498689eaad5dfe89f73ba9f6347a351",
+      "upstream/tests/test_pubmed_title_itertext.py": "3661a389b754006d5eefbb0da8515f5b8ff7b1f01b4e5756e264c48a63902757",
+      "upstream/tests/test_pymupdf_tempfile_cleanup.py": "d4a73c4f8d015e1621937a00dc3ee014b19406e917321afa936cdab0105c6e0e",
+      "upstream/tests/test_quality_metrics.py": "bc534c3fd1a457a246cff05cb2a6ae01d2fbe898d3b9435991e7bb1f4ba67a1a",
+      "upstream/tests/test_quick_search.py": "c5506ea0a75447df440565cf3fa9aedc2e09285a82c10eb890316a9af3fea338",
+      "upstream/tests/test_quick_search_summary_context.py": "600ccdadb83ecbe1d2ef72463f8da5a17190bdd7a975e3c0ad780acc0f320f64",
+      "upstream/tests/test_rate_limiter_configure.py": "c3a633dec1c50b75edd816fdcab26efc86b82cc7cb991e1e918e45eeb618fd06",
+      "upstream/tests/test_report_generation_available_images.py": "6192816e688b0cb179a20764b4f5f15abc23dbd66e6b594110f8293f561b64a3",
+      "upstream/tests/test_report_generation_error_handling.py": "763c8c42d7001e99625ce151845ed78f2269bef398f91579843fbb309c306ffc",
+      "upstream/tests/test_report_generator_live_websocket.py": "499896005a3d03d5dea88b482aeace2762502a6976f76ee3d433b0709d81c463",
+      "upstream/tests/test_research_conductor_complement_context.py": "cbfd72cb4ded56c9cb5d7358ebd6d086602b0baf701757009ae241221595f29b",
+      "upstream/tests/test_research_conductor_retrieval.py": "5b391c8f713aaf570b7b4468f835e825dc05eeb5950147ac3d08cb7a501ce9f0",
+      "upstream/tests/test_research_observability.py": "b33529969a5e925813639b42d4f1b408f550a76da300efb162cb501179846f19",
+      "upstream/tests/test_researcher_logging.py": "5b623bf8c10b3a7d5e89533251aa1a88cdd929dbb25b607407bde6ced19aa454",
+      "upstream/tests/test_retriever_plugins.py": "f9b033cddbfe42ac722eb369e6bc2568210a6a1027ffe3a033f13934a885350e",
+      "upstream/tests/test_retriever_requires_scraping.py": "7f48e71679c881863ae18c556b048cee9d00ffe7ef4e437fbe560664dafe04ff",
+      "upstream/tests/test_reviewer_guidelines_guard.py": "379b942b32d2aab6a3d2bb39eb80a1073ca59717cbccb159b41b7a5620eca406",
+      "upstream/tests/test_scraper_arxiv_hostname.py": "acf080f2c44d065141306f464637244f92d20e007a7bf4e54650c595b974fd2b",
+      "upstream/tests/test_scraper_content_quality.py": "ac3ff65ca3a7f062d29eb7737e0b6a9cba9d44a3a0b70582f85b3358162ae7ea",
+      "upstream/tests/test_scraper_extract_title.py": "78830a9df8f2cf2a930effb4ffd9be9572cacc2149e8083e8a613e1a50bfac67",
+      "upstream/tests/test_scraper_get_scraper.py": "9708d51af9cf6a572b0bb5f634661d3f4328662092dece6636fd0d2c47c30744",
+      "upstream/tests/test_scraper_images_class_guard.py": "af814327c7f4be2c13dc52adc3051245a043f7725a226ac55b49d1f4bda7552b",
+      "upstream/tests/test_scraper_pdf_retry.py": "895af45343661fd307d883faa73684883d3a0057e56cbc154ee6d22ef69a21ba",
+      "upstream/tests/test_scraper_run_guards.py": "c86b1160b035138914aa49b2c727dfa56c9f5df1b0b0429878fd50118369bb84",
+      "upstream/tests/test_searchapi_missing_keys.py": "26d516bdfe6aef37fb8a19bae06700bc05192b4a0fd1d1817b597dfd9582752d",
+      "upstream/tests/test_searchapi_query_domains.py": "27ff1f5ea4543ec1c108b672e41c2b2b44d73052f6a37a55f2c31125b6feacd7",
+      "upstream/tests/test_searchapi_retriever_none.py": "050d865e945ff94efa12d3407261da272c3601b0391e18f4dce7c932247e787d",
+      "upstream/tests/test_searx_malformed_results.py": "a93c66c8034feb70d0c64481c33a2629eb4f02f6986206758d5e60b165f48b90",
+      "upstream/tests/test_security_fix.py": "edfd818e996eb5e8e58e31a62c476fc1ea81ae072738b69cdc28ee9750bb2e3a",
+      "upstream/tests/test_semantic_scholar_retriever.py": "344192dced77d349e01301d12b0db7dab8e68b512a67df1bad5b61c5d178d796",
+      "upstream/tests/test_semantic_scholar_sort.py": "2aa6ad3a1d5acdf8a208341e17683c4b783039f4a4a8a57c522168b6d5ad4789",
+      "upstream/tests/test_serpapi_malformed_results.py": "da91620009c1a43dcb84f37a649ccf71778c165d5f70b5f4636abc575f1b0adb",
+      "upstream/tests/test_serpapi_retriever_malformed.py": "d188c8e83fbcb57fecbfe693abb0088313a2ee345f775ac6b4061a280e975f59",
+      "upstream/tests/test_serper_non_dict_payload.py": "d9798cdb0533738e44649f1142dad3c9ecb09e6b5de6713e253207feb6fda0f9",
+      "upstream/tests/test_serper_retriever.py": "486f6409b933eb905e14b01dc11ab068c064f4f38656f136f6988e763d5e4b58",
+      "upstream/tests/test_serper_returns_list.py": "c0136058ac17574ecf0fdf25259402f76a95a02252e47f926162253d9bfa8eaf",
+      "upstream/tests/test_source_curator_json_parsing.py": "10b3bf9e008c29040a07d71ea71a6bc6a77c979bca10a81d17e77d029c107ff8",
+      "upstream/tests/test_sub_query_normalization.py": "594ad8c869c7578882b9b023285c5babc40ade0eb51483d95c759441aa498b8c",
+      "upstream/tests/test_tavily_extract_malformed.py": "20f044d2e5869520b3facb1b642a6d96411dcb5262fbf9fab691df0850d7417c",
+      "upstream/tests/test_tavily_malformed.py": "4282703ae14be139a84befdf2c8d66ef1e7957a29b21d1db252a8abbd5e9b194",
+      "upstream/tests/test_tavily_non_dict_response.py": "5b7cd6f3c512df7af83913c0943ecc2fc58b392a459d7a283e251d86a4428eaa",
+      "upstream/tests/test_url_security.py": "56b370b959b65f5c37e58d73d2cf60c3d2038a39b862f27c0452c96db7bbdecd",
+      "upstream/tests/test_utils_token_cost_guard.py": "e19f86d13843f41774861dfef1f97b6f13e9d83de8f1b554d11b19915e186fff",
+      "upstream/tests/test_vector_store_doc_guards.py": "75414bba079c34ea2d632959f8bcf5def3eb285139b3d691fdc61490ed379659",
+      "upstream/tests/test_vector_store_empty_load.py": "ae74dedbf3c3a97f73b997a38b8b8a35a3e71047722e487942a18d466dbe403e",
+      "upstream/tests/test_visualizer_none_sentinel.py": "fdb63c024f627974258f62fff7e04ab69d5a51b4372e202e57db2572194db7eb",
+      "upstream/tests/test_web_base_loader_docs_guard.py": "2ad76fefb2c7621a202450cdf7a6e8f62d727368eaf612b343016d635c6b319b",
+      "upstream/tests/test_web_base_loader_enrichment_guard.py": "98c6559f63cc9858f1c47ec4f584c4521e944e434e0b69647d32a5a24a502d5b",
+      "upstream/tests/test_websocket_manager.py": "c2c9ed0b5140bcf0da74b703ac03c2d62aaa59fc4600f21ea3c9d1c178fa4e65",
+      "upstream/tests/test_xquik_null_fields.py": "a87365e5a5ced88bb06cc5c45d8099a0c6e1a1112e472f9d242cb0094f1c3201",
+      "upstream/tests/vector-store.py": "58d07661ae2c7637f16ba67a9308ae6da25870885230059a66c510b1059db489"
+    },
+    "environment": {
+      "distributions": {
+        "aiofiles": {
+          "files": 17,
+          "files_sha256": "7bb2eb3a3b00e2182ceeddf507b6a483624eb291183ee56d34158b87e1a4d996",
+          "version": "25.1.0"
+        },
+        "aiohappyeyeballs": {
+          "files": 12,
+          "files_sha256": "ba9a577b77fdf3d8419324bf0a49ed557afab8eca315efda644b10555eb0c342",
+          "version": "2.7.1"
+        },
+        "aiohttp": {
+          "files": 75,
+          "files_sha256": "e0eabf3cbd7c3f325c391250ccfad2dc360e5eb1bea3fe254e634b796b5497f1",
+          "version": "3.14.5"
+        },
+        "aiosignal": {
+          "files": 9,
+          "files_sha256": "ca328944874432bdc9aaed34fd385c4aed31269d96ba1587f7a28ebfd89e460e",
+          "version": "1.4.0"
+        },
+        "annotated-doc": {
+          "files": 10,
+          "files_sha256": "46b8650f2b6c4e4def118a78a6134714957775d571814c40f490f4533a62324c",
+          "version": "0.0.7"
+        },
+        "annotated-types": {
+          "files": 9,
+          "files_sha256": "2c049bab593cd6a366c3bb2887accb0da530d8615faffa731eb77f8ff41cd575",
+          "version": "0.8.0"
+        },
+        "anyio": {
+          "files": 55,
+          "files_sha256": "979ce0af597ae63b70c032c23e8d496ad02de9d991d0173eece5ed115f202be2",
+          "version": "4.16.0"
+        },
+        "arxiv": {
+          "files": 8,
+          "files_sha256": "5ac52d53cd64fc934b396a5035af461149c9434aea6a9be114e5a0dc166aad9b",
+          "version": "4.1.0"
+        },
+        "attrs": {
+          "files": 37,
+          "files_sha256": "a2d0f0493b9d376acc9d71ab4fee1162f9ae4e9eba26b670629e0cead48849bb",
+          "version": "26.1.0"
+        },
+        "backoff": {
+          "files": 16,
+          "files_sha256": "65090652533808be5198afd6e6787e717bcde6df5d9a69305cb9294e910fb70a",
+          "version": "2.2.1"
+        },
+        "beautifulsoup4": {
+          "files": 23,
+          "files_sha256": "987727cce534ee0c7204eadacf9fe9c115b8534614a0414eaac7c98f50c0ef18",
+          "version": "4.15.0"
+        },
+        "blis": {
+          "files": 20,
+          "files_sha256": "3f0d58224d7d1a4a48884cc54356458fd0baacd76b1c7ba2f48e903cabfa0b5c",
+          "version": "1.3.4"
+        },
+        "boto3": {
+          "files": 64,
+          "files_sha256": "66ad7f447c9168f3955b999bde0eb29b836d9b5b190084d7ea583d3d9d16d7f3",
+          "version": "1.44.9"
+        },
+        "botocore": {
+          "files": 2063,
+          "files_sha256": "b19a1751248da92083cfc7a804166ebdb5fcf7f8b99380a98b721af99a4f7490",
+          "version": "1.44.9"
+        },
+        "brotli": {
+          "files": 9,
+          "files_sha256": "4a71c495978cf555324a4e63cdd36052e3d49fd17470ba2049fd7005376b31c6",
+          "version": "1.2.1"
+        },
+        "catalogue": {
+          "files": 13,
+          "files_sha256": "15e3a8c86d04413d725dc1fe22b035ef397b50ee78a6831bedbeb3a2d2f95320",
+          "version": "2.0.10"
+        },
+        "certifi": {
+          "files": 14,
+          "files_sha256": "0804f6c540e5debfe3be13388bd3c4e5b15c2db05903a8bcdd5ff6864b665826",
+          "version": "2026.11.20"
+        },
+        "cffi": {
+          "files": 34,
+          "files_sha256": "e84f4e34fefbd29fb265a3dfe6cfd1a65ad19cffbe55506bd218ba7c182a1981",
+          "version": "2.1.1"
+        },
+        "chardet": {
+          "files": 75,
+          "files_sha256": "9e49057e4e6d21dc1286cd35e72ff32912b9407ddb6f1aa0e4dfb698422bb991",
+          "version": "7.7.0"
+        },
+        "charset-normalizer": {
+          "files": 24,
+          "files_sha256": "95f23f595b7ebfd075c85076c9cf159eaa54c929afa0d6d73b3e45a731409c88",
+          "version": "3.5.2"
+        },
+        "click": {
+          "files": 24,
+          "files_sha256": "2a545540bc4b6c38bc0a08d103303f3fb7bd354602fe70fae901a0d59e7c097a",
+          "version": "8.5.1"
+        },
+        "cloudpathlib": {
+          "files": 36,
+          "files_sha256": "0b062529de0b4b7bce9c5c420d0ba5b6024946cc194d75ccfa17b119e5e63382",
+          "version": "0.26.0"
+        },
+        "cloudpickle": {
+          "files": 9,
+          "files_sha256": "9a4af5515046aec31818842e01e996c383119d9b7b9b686d4ecd6dcdff2a7683",
+          "version": "3.1.3"
+        },
+        "codex-research-service": {
+          "files": 12,
+          "files_sha256": "ffbb5ffd091d9dcd31d06fe2859e4e959533d83a2e019aa6645393872dcba284",
+          "version": "0.1.0"
+        },
+        "colorama": {
+          "files": 19,
+          "files_sha256": "86f0057cacc06205e034622f5a407cbf5c036351798bd8f478738553e7042144",
+          "version": "0.4.6"
+        },
+        "confection": {
+          "files": 18,
+          "files_sha256": "cafb020f75694786b1177af4c311f006f217baec13dd1d66463adec28d127b58",
+          "version": "1.3.4"
+        },
+        "cryptography": {
+          "files": 122,
+          "files_sha256": "dc5a868b5668f017232a49e3aa985fd44fa3c3fbfa3163ff75a12c869a9dfa96",
+          "version": "50.0.2"
+        },
+        "cssselect2": {
+          "files": 10,
+          "files_sha256": "31e0f7f241317243115e43a4b16d59440e0a42dabe1b73c2b9c8e0e1d1cbce7b",
+          "version": "0.10.1"
+        },
+        "cymem": {
+          "files": 15,
+          "files_sha256": "4ed44c75c82c4e45e9f592c1823e21f85eb3139ea90d46b4b77d553a6c68fbc6",
+          "version": "2.0.16"
+        },
+        "dataclasses-json": {
+          "files": 16,
+          "files_sha256": "ba81302f58387cb89c182b5d77cb937321be1dc6dafb7092c2246f32602daf1c",
+          "version": "0.6.7"
+        },
+        "defusedxml": {
+          "files": 18,
+          "files_sha256": "06263dc11b6a6e2325ed4756aa6b0c7dd3325daf40ab5adb6d242828cb889848",
+          "version": "0.7.1"
+        },
+        "distro": {
+          "files": 13,
+          "files_sha256": "ee11f4072b67d4a9510eec7a7e2e50f67d6b911801661e0749fe0f5e3052974b",
+          "version": "1.9.0"
+        },
+        "docopt": {
+          "files": 9,
+          "files_sha256": "537f4fff286c1ff5f12c79b8cc61ae0060f3c0f39b1ffb002837acb50eef9e1c",
+          "version": "0.6.2"
+        },
+        "duckduckgo-search": {
+          "files": 17,
+          "files_sha256": "0fd61c077de4be10f384bdb19bf5b4ae2b905283154e57753b30eafbaaf74d5d",
+          "version": "8.1.1"
+        },
+        "emoji": {
+          "files": 27,
+          "files_sha256": "7d92ebd07ba7c8ea155d81bf2e40126ae74b4bead3c458311f91e500d37acaae",
+          "version": "2.16.0"
+        },
+        "fastapi": {
+          "files": 53,
+          "files_sha256": "2639331313ceac0b8de05155c01d1693d5f541f9acc2970bb9e8c35de353ee9a",
+          "version": "0.115.12"
+        },
+        "fastuuid": {
+          "files": 10,
+          "files_sha256": "d3250de01454c1d133e1d92480a15bb32ce63313837c334d2bcb4dee0772853d",
+          "version": "0.14.0"
+        },
+        "feedparser": {
+          "files": 39,
+          "files_sha256": "436601ca4bad6a27327f485ec9c6d1994855b47e542cce666f3e2fbcc7b334bd",
+          "version": "6.0.14"
+        },
+        "feedparser-sgmllib": {
+          "files": 9,
+          "files_sha256": "ea4cbbdd94041899979081eb8f6f1495bab362d7ac5c0edb5cdabd16166264af",
+          "version": "2.1.0"
+        },
+        "filelock": {
+          "files": 31,
+          "files_sha256": "b923d18a3e3f6b36e7ac3af6892f453cc1a0a6da053a92ecb49d01b4e146e931",
+          "version": "4.2.12"
+        },
+        "filetype": {
+          "files": 26,
+          "files_sha256": "9386143d16a0c30b7924f739d4b588cae4eba0bc67c520e954aa431aadf31ab7",
+          "version": "1.2.0"
+        },
+        "flatbuffers": {
+          "files": 16,
+          "files_sha256": "be460720cd3addbae1f74ec0c19a4c1de0ad761226fd0b90f70e8c3909713a25",
+          "version": "25.12.19"
+        },
+        "fonttools": {
+          "files": 380,
+          "files_sha256": "4cb08f5b86fbcb0e98f47a1218523ece38225b8499c7aadfd33d0a6fa099a885",
+          "version": "4.68.0"
+        },
+        "frozenlist": {
+          "files": 12,
+          "files_sha256": "2733844e7c3b698621700b00b1db4fbc07d0c74d91f4e7bf4b7350ec148b376c",
+          "version": "1.8.0"
+        },
+        "fsspec": {
+          "files": 64,
+          "files_sha256": "ee4a99ec5434f231e085b2c806ce1843b80cb522744b7a73f91ba78e61ede36d",
+          "version": "2026.9.0"
+        },
+        "gpt-researcher": {
+          "files": 10,
+          "files_sha256": "57b7f7a1a22e71d1da27e9baedb038173c20dc9f931846bc736b1cbb711ff634",
+          "version": "0.17.0"
+        },
+        "greenlet": {
+          "files": 101,
+          "files_sha256": "70e5f04aa1dcef10e27fcea1fe65571ee560fc9d2273e5ecb20a1bb61dbd300a",
+          "version": "3.5.6"
+        },
+        "h11": {
+          "files": 19,
+          "files_sha256": "cb9b4d607da452f09da1925173f924f43a800964773603bff0a3198e82f027f8",
+          "version": "0.16.0"
+        },
+        "h2": {
+          "files": 20,
+          "files_sha256": "d94b3d7713b8125145fef0b3fabfdb8b70698976af8b888e65452cd817d1a560",
+          "version": "4.4.1"
+        },
+        "hf-xet": {
+          "files": 9,
+          "files_sha256": "fa5f20850125c6c9f4a778d6095b92d6630def67f66d30036b08f20f3aad78f4",
+          "version": "1.8.0"
+        },
+        "hpack": {
+          "files": 16,
+          "files_sha256": "483f841e350a91fbb700b1591e6d550723d936bc9d0c1a79cdc0fcbc3275a5bb",
+          "version": "4.2.0"
+        },
+        "html5lib": {
+          "files": 41,
+          "files_sha256": "1bcd0e6ca17c408a9bacaec1e18c8321ee1b810a914ed18af28396dbd0b007e0",
+          "version": "1.1"
+        },
+        "htmldocx": {
+          "files": 9,
+          "files_sha256": "bbb26d9c55ab528dee44978367cdf4bab6207c4afedeb031582a509fafdb4a7a",
+          "version": "0.0.6"
+        },
+        "httpcore": {
+          "files": 38,
+          "files_sha256": "15f7bc29ba8a34351efc4f03fea0040c0235bf5194ea68ab1dca265988de83a4",
+          "version": "1.0.9"
+        },
+        "httpcore2": {
+          "files": 39,
+          "files_sha256": "77cdd254324bd8a5cc6ab25981eda79d6890d4a2b8fced9fa748c2aee832b24b",
+          "version": "2.16.2"
+        },
+        "httpx": {
+          "files": 32,
+          "files_sha256": "9c2f9835e17a471b418ba9c97c1184432e71e2131c6b11733e0d48b790d64768",
+          "version": "0.28.1"
+        },
+        "httpx-aiohttp": {
+          "files": 13,
+          "files_sha256": "ebfc85767ea3b7916a1b444de882a93a49f006fb0a82ea9c8d43287deee4421c",
+          "version": "0.2.0"
+        },
+        "httpx-sse": {
+          "files": 13,
+          "files_sha256": "b6897d4dff17bd5eb8a338645454d810ab1547e22fca9daff47f06bd9466c994",
+          "version": "0.4.3"
+        },
+        "httpx2": {
+          "files": 40,
+          "files_sha256": "14ce26fe6570d51baf817d0dc83754a3e16e6328d4a78cc964acaf24ab2daef3",
+          "version": "2.16.2"
+        },
+        "huggingface-hub": {
+          "files": 195,
+          "files_sha256": "dd37814b81993bab313ab79970ab28889d25f36734f47e055376b6280c180125",
+          "version": "2.4.0"
+        },
+        "hyperframe": {
+          "files": 12,
+          "files_sha256": "b46f464e2597368c860cb056a6bf43920b9f1a2a2ea5df931106e02b93d00d36",
+          "version": "6.1.0"
+        },
+        "idna": {
+          "files": 19,
+          "files_sha256": "871c60ade0575a04a541132160d99eb8e135f65e5786b3c1868d0c9eacb162b2",
+          "version": "3.20"
+        },
+        "importlib-metadata": {
+          "files": 20,
+          "files_sha256": "53629ebe17529972c0e6c46e761fd328d05076bb655ba722de903505bffe72ea",
+          "version": "8.9.0"
+        },
+        "installer": {
+          "files": 25,
+          "files_sha256": "9770c2c8fb89a08a7cbcc30e71e6c425d72ce4ae9583e4ca1f2d28aa9130c701",
+          "version": "0.7.0"
+        },
+        "jinja2": {
+          "files": 33,
+          "files_sha256": "d8bcc42af19173ffa7a1142d00a31dffefeea05de41c6cd6cedf256af268550c",
+          "version": "3.1.6"
+        },
+        "jiter": {
+          "files": 11,
+          "files_sha256": "4f59603e57732664c3e286b9f127a62196e1f7ceb274f55d375d3e7310f2b77c",
+          "version": "0.19.0"
+        },
+        "jmespath": {
+          "files": 16,
+          "files_sha256": "4fed322ad55314b2443c029317ed3357c7c341395a7b25bfaab72dc446b548d8",
+          "version": "1.1.0"
+        },
+        "joblib": {
+          "files": 143,
+          "files_sha256": "a1936aedf32a1d04cf61fa5802fe10ad9fdc250f3ca3172e3d4d41c0ce812aaa",
+          "version": "1.6.0"
+        },
+        "json-repair": {
+          "files": 32,
+          "files_sha256": "227fe8df197306cf9c542e8cff5d4f4e9b322e8e09c355ae8c921e9d92237e42",
+          "version": "0.64.9"
+        },
+        "json5": {
+          "files": 17,
+          "files_sha256": "eecbf95be6c7fc13806a6ba431b9d296d8a3259b3510bb5707dd182231913872",
+          "version": "0.17.3"
+        },
+        "jsonpatch": {
+          "files": 13,
+          "files_sha256": "ab8a23622bb6e9a0b14d7e4cd8f51c5a9e70dd731e2b6eb6222cd77bf019bc81",
+          "version": "1.48"
+        },
+        "jsonpointer": {
+          "files": 11,
+          "files_sha256": "7bfb24837470a87ac2ceaa5b44d42cf9a393202a14328cfd048dd3674f4f2273",
+          "version": "3.12"
+        },
+        "jsonschema": {
+          "files": 46,
+          "files_sha256": "95580ce110f6432dc5c6a1521fe9132db81414e24b6df0d6fce803f55a1edef5",
+          "version": "4.26.0"
+        },
+        "jsonschema-specifications": {
+          "files": 30,
+          "files_sha256": "17b5a754ce0706931f4def7c286e30b8e9455c3752e0836cdeddc0fb0827e46b",
+          "version": "2025.9.1"
+        },
+        "kiwisolver": {
+          "files": 12,
+          "files_sha256": "a9249db2b22dc3d6f44a58518a5ab78f51fff7346dedb90a6126e6e5d79a1e46",
+          "version": "1.5.1"
+        },
+        "langchain": {
+          "files": 50,
+          "files_sha256": "cc0295138eb8758cc75f2fac5cf1b71b1b0261dcf3c5ea945db2528c15119645",
+          "version": "1.5.2"
+        },
+        "langchain-classic": {
+          "files": 1335,
+          "files_sha256": "193e67b08d69543b0865ffbe0ccba8d4f2a8a3f4a0ce5f61b3f9370f83eb7f35",
+          "version": "1.0.8"
+        },
+        "langchain-community": {
+          "files": 1213,
+          "files_sha256": "892b090e78087d2a2fc7cd9a9b42724564c2e8576d2fb0da11d6e805dedc4db6",
+          "version": "0.4.2"
+        },
+        "langchain-core": {
+          "files": 195,
+          "files_sha256": "6221ed265d5b9802580ee3487647055bdf948ced79a86c55468526c09673306c",
+          "version": "1.8.4"
+        },
+        "langchain-ollama": {
+          "files": 13,
+          "files_sha256": "1dbd1cab8c7d730d6eec2106f009a60679e85e2360418c32081b0b8dfcb83bbc",
+          "version": "1.1.0"
+        },
+        "langchain-openai": {
+          "files": 41,
+          "files_sha256": "b63e59e43403146321dcc0f846d3b4d0e893355f988d181159644a564d5db850",
+          "version": "1.8.5"
+        },
+        "langchain-protocol": {
+          "files": 9,
+          "files_sha256": "84ae473de30bfaad6c51c21bbb41f5ec33067f80d083093d9d8e775043210590",
+          "version": "0.0.22"
+        },
+        "langchain-text-splitters": {
+          "files": 21,
+          "files_sha256": "b7c7e56cdd7823a92a051d3dd61245655e5c3ae1b5780b087245c8e7016b3211",
+          "version": "1.1.3"
+        },
+        "langdetect": {
+          "files": 78,
+          "files_sha256": "94f26c5d8e093ac864d86f0bd34be13a6d9f7fea3df1c4b4d9ebba0ccb899796",
+          "version": "1.0.9"
+        },
+        "langgraph": {
+          "files": 86,
+          "files_sha256": "444a924de9e965ab51d91f46b9b7b0353f10d2a7c27c037d548414ecaf46f39e",
+          "version": "1.2.24"
+        },
+        "langgraph-checkpoint": {
+          "files": 29,
+          "files_sha256": "23d84eac282c0b0e72819abea5677b145adf2e79e18199a342e392fbf50daa5a",
+          "version": "4.3.2"
+        },
+        "langgraph-cli": {
+          "files": 30,
+          "files_sha256": "6db4604827cab6d160d3e2ddfe2081b5e4f675373533803ae0d760f84d8521a9",
+          "version": "0.4.43"
+        },
+        "langgraph-prebuilt": {
+          "files": 14,
+          "files_sha256": "6e92884ff9205ee8d09790651fc83db6bd5bdd8a1aebde99e92882fee067c63b",
+          "version": "1.1.3"
+        },
+        "langgraph-sdk": {
+          "files": 55,
+          "files_sha256": "a39095a3bdd7c68a9d9583f618d37cb59030417d635a5c34c7fb7845d7b60a3d",
+          "version": "0.4.14"
+        },
+        "langsmith": {
+          "files": 479,
+          "files_sha256": "21d9d6951a31420019dfa2073f0938494a029931a98b7201100c078abf7cceae",
+          "version": "0.16.0"
+        },
+        "litellm": {
+          "files": 4197,
+          "files_sha256": "b0a10b242c6a4f86d2425f2291310644d480ccdb3c281e397be9149229bed480",
+          "version": "1.110.2"
+        },
+        "llvmlite": {
+          "files": 49,
+          "files_sha256": "6538b0cc8162132ee2d6a2556b3795983a4169e31b1ff07aa2e3c32ae7eaf03a",
+          "version": "0.50.0"
+        },
+        "loguru": {
+          "files": 27,
+          "files_sha256": "80d4db6c4a1694753bc3975a73f69e14c784bfc05e3f3066988beb814192ab79",
+          "version": "0.8.0"
+        },
+        "lxml": {
+          "files": 180,
+          "files_sha256": "1e34976ecc1500683d59fa5e7eacc648e0059159b52f84843f5c0fbfc2b1137a",
+          "version": "6.1.3"
+        },
+        "markdown": {
+          "files": 42,
+          "files_sha256": "52bf3e3dc033e134ed5245e8a18780410fe2287c1acda44c6bed5195f49bddf0",
+          "version": "3.11.3"
+        },
+        "markdown-it-py": {
+          "files": 77,
+          "files_sha256": "a00a313206bfff059e3814504d8a8397d09465751991ff872e20a3c4e5d0591e",
+          "version": "4.3.0"
+        },
+        "markdown2": {
+          "files": 11,
+          "files_sha256": "1719b1176fa14c00fd8be3f1ebc3651b9e27bf123796a64dda3cd1c013bf811f",
+          "version": "2.5.5"
+        },
+        "markupsafe": {
+          "files": 13,
+          "files_sha256": "daf02483c481a2cd55325fb7de371c56b8f2d756846f99f713317daa9f58771d",
+          "version": "3.0.4"
+        },
+        "marshmallow": {
+          "files": 20,
+          "files_sha256": "cd1523ae204207c3c9849520895725b72acb79932e1546cc39146e2c6ac9a037",
+          "version": "3.26.2"
+        },
+        "mcp": {
+          "files": 82,
+          "files_sha256": "55b117ebef9bafa4590bd986f6ee15d7d0ee59eaf086a7769e9706c617419984",
+          "version": "1.9.4"
+        },
+        "md2pdf": {
+          "files": 14,
+          "files_sha256": "44251847fd0754c973684b7a1a783f991decca31584d518b80fcd18215337620",
+          "version": "5.0.0"
+        },
+        "mdurl": {
+          "files": 13,
+          "files_sha256": "a4aeb8d9205daf384d2fac45d9f1931aca0c293ac48534f82b787599cdfadfab",
+          "version": "0.1.2"
+        },
+        "mistune": {
+          "files": 49,
+          "files_sha256": "74694b08e65bfe2bed11f3be5ef282d289cd70c70476a5c9e55ad4e7b0fc16d1",
+          "version": "3.4.0"
+        },
+        "multidict": {
+          "files": 17,
+          "files_sha256": "26961ca3d8447623d476d416431d9c98df7e4de882119503def0fd2fc3181f88",
+          "version": "7.2.1"
+        },
+        "murmurhash": {
+          "files": 18,
+          "files_sha256": "ef96e1b7a79cddcf19231b2999a604479ac793feb136f697d36cf26919e6d34d",
+          "version": "1.0.16"
+        },
+        "mypy-extensions": {
+          "files": 7,
+          "files_sha256": "0c47ca582a94eea82057faa8fc1458180ed4a4aa724465994e94b1ed20ad397d",
+          "version": "1.2.0"
+        },
+        "nest-asyncio": {
+          "files": 8,
+          "files_sha256": "4a406e284d2afe450715b680a082d796b193d63889127ef7221606b4d6c4f0b4",
+          "version": "1.6.0"
+        },
+        "networkx": {
+          "files": 606,
+          "files_sha256": "6c49c88fbd06d3f80ccaa7cda671542356b55720b4bc1cbe0839886e4fb1fcfc",
+          "version": "3.7"
+        },
+        "nh3": {
+          "files": 11,
+          "files_sha256": "d5df0e140dae927b8fe2df774b3712306dedf10e53bfbdbc6467c4f8917c87ee",
+          "version": "0.3.8"
+        },
+        "nltk": {
+          "files": 385,
+          "files_sha256": "8f69775fe8d00d7e3e81f5cea7d8c2ea8b29a8f62de2b9be1e6bec0a5cbc83ff",
+          "version": "3.10.4"
+        },
+        "numba": {
+          "files": 824,
+          "files_sha256": "71c7092d394263d61bf6198139cf1ef2bd3d9d418fd58caf78fb9857fda1ca57",
+          "version": "0.68.1"
+        },
+        "numpy": {
+          "files": 949,
+          "files_sha256": "348b21eccf3c085e43a41d52dfb6256178414ad923c2a5c81f381e796f504788",
+          "version": "2.5.5"
+        },
+        "olefile": {
+          "files": 30,
+          "files_sha256": "123d1cfdadce22cd5d2ab46217f384cc7baf3be0883c00de42270f746f0e7f72",
+          "version": "0.47"
+        },
+        "ollama": {
+          "files": 11,
+          "files_sha256": "5690603055d1ecc1a33c94cda9bc19ef3e448ea00f434d53ad19e211af1a59ad",
+          "version": "0.6.3"
+        },
+        "onnxruntime": {
+          "files": 327,
+          "files_sha256": "0d56ffec2b8dc21840a28befbed01640dd8ea75bef1622e784aaf06bab2665f2",
+          "version": "1.32.0"
+        },
+        "openai": {
+          "files": 2095,
+          "files_sha256": "d37c2fc13ecfa04394ef7c4041eafd15865ab4e0aec817a026e5d8d5bd3c2a52",
+          "version": "3.57.0"
+        },
+        "orjson": {
+          "files": 13,
+          "files_sha256": "253c79eabf10e1bdd4195a77bc4549dff88cbb9d0e170532cc8f48b21c688613",
+          "version": "3.13.0"
+        },
+        "ormsgpack": {
+          "files": 15,
+          "files_sha256": "9c780f1791cc507f28c7eb7e336ab97de30e82afa325a798b143e246711500d2",
+          "version": "1.13.1"
+        },
+        "packaging": {
+          "files": 31,
+          "files_sha256": "5ea9cfa19d51dc6e985f00a89bd6e1537466ba97dac1987d14c89698da138f30",
+          "version": "26.3"
+        },
+        "pathspec": {
+          "files": 38,
+          "files_sha256": "9b836c85db4fe9e801a1be3b27ad2deeac4be41f3121a956f7bd77c16d915953",
+          "version": "1.1.1"
+        },
+        "pillow": {
+          "files": 122,
+          "files_sha256": "373ee557db63efe3cc95c1e79267baac2f829d3a7cd7433748db9820a4f6124d",
+          "version": "13.0.0"
+        },
+        "poetry-core": {
+          "files": 176,
+          "files_sha256": "f2bc9ca19aea3ff4974948263c3ce940ee6800aeef7288bb0fb253cad6887914",
+          "version": "2.5.0"
+        },
+        "preshed": {
+          "files": 26,
+          "files_sha256": "036cd89cb7960a1fa591ddc2a4c9c65792c752bdb7d9474be5a456df9cb10dbe",
+          "version": "3.0.15"
+        },
+        "primp": {
+          "files": 10,
+          "files_sha256": "4afbd15d6505912eef9157157b140fb6024ef64ba63f35a8341053dbfe9c4a27",
+          "version": "2.0.1"
+        },
+        "propcache": {
+          "files": 15,
+          "files_sha256": "d42a0bdb71bef39e5d0b507329a05fb7aa3a0f5e37e3c7d5d1b17db5deb480e3",
+          "version": "0.5.4"
+        },
+        "protobuf": {
+          "files": 65,
+          "files_sha256": "8de84004cea50056d644d7dff42855f13fd4fe6f4792977597f16ce289b8e63c",
+          "version": "7.36.2"
+        },
+        "psutil": {
+          "files": 18,
+          "files_sha256": "77825b3c902657d4e500ea8002c08baaef42bb5a7f6892314ecdefce10250520",
+          "version": "7.2.2"
+        },
+        "pycparser": {
+          "files": 15,
+          "files_sha256": "d1a2c2162e5ccc7792eb38dafa57b0e2eac475da28634a2d12a37b140d63ce1b",
+          "version": "3.12"
+        },
+        "pydantic": {
+          "files": 112,
+          "files_sha256": "330aae77471b6d165297df57d8d4080b9fdb018728cd9198f8573f2c516c43a1",
+          "version": "2.11.5"
+        },
+        "pydantic-core": {
+          "files": 11,
+          "files_sha256": "a833cc8c9400a300ada03827b17c1567945a7b7183fffb6a5c25f2d7979e5a5d",
+          "version": "2.33.2"
+        },
+        "pydantic-settings": {
+          "files": 29,
+          "files_sha256": "240e69acd11ad17ab0d222a0748c1ee09bafdd25f90aabf80a60293eda1becf9",
+          "version": "2.16.3"
+        },
+        "pydyf": {
+          "files": 7,
+          "files_sha256": "a4d6c04eaeb639a2a7568627e2602b8033219ae9b9b488d4b6f8fe31ae6e01cc",
+          "version": "0.13.0"
+        },
+        "pygments": {
+          "files": 352,
+          "files_sha256": "c17865d216dd63232c108566bd847fc5ff3210b6d810d69b1bfb0ace361e6062",
+          "version": "2.21.0"
+        },
+        "pymdown-extensions": {
+          "files": 51,
+          "files_sha256": "3458ac3b40873744c782ac6208235326a6763e0fc2626277f314c77dc2e000d9",
+          "version": "13.1.2"
+        },
+        "pymupdf": {
+          "files": 224,
+          "files_sha256": "3c8562f1799b5d594be6448bd0828c908a92da6e4da5771c52c6b8274bd99d08",
+          "version": "2.1"
+        },
+        "pymupdf-layout": {
+          "files": 5,
+          "files_sha256": "57028c95bda59e1ffebbfe7f03bf9c809dfe202f503e9b7de9ea1170464c5395",
+          "version": "2.1"
+        },
+        "pymupdf4llm": {
+          "files": 5,
+          "files_sha256": "389de250b71b5df6e8b9ce5e9e781d45120412ca91798d142e765886c40c2c45",
+          "version": "2.1"
+        },
+        "pypdf": {
+          "files": 66,
+          "files_sha256": "b13702b65b40235cafcdcb28bce8a6a422b4a752ea66b8660fe5bcc5b0555072",
+          "version": "7.1.1"
+        },
+        "pypdfium2": {
+          "files": 93,
+          "files_sha256": "b962fbd1f2ce7f9f2fc63299af76700be9ab13ffc74b01b1d250df33ee6885d9",
+          "version": "5.15.2"
+        },
+        "pyphen": {
+          "files": 94,
+          "files_sha256": "8075b25c68d054720dca04e0b7d7e5f2f48e3f748a67bcc316dbb058550dc632",
+          "version": "0.18.1"
+        },
+        "python-dateutil": {
+          "files": 27,
+          "files_sha256": "4fff0467a023c31350f190269c92e3772707efc9220881a0f268a7720f7426d1",
+          "version": "2.9.0.post0"
+        },
+        "python-docx": {
+          "files": 126,
+          "files_sha256": "fab4a9b36d4d6a2ac93e1ddb06e287f7d9b04baf98c47c59b88414b903bc39a4",
+          "version": "1.2.0"
+        },
+        "python-dotenv": {
+          "files": 18,
+          "files_sha256": "315ebc1128403ca6f0cb07edc9a121056f8e9bd6927ed5a35dc43ecf10a67fa3",
+          "version": "1.2.4"
+        },
+        "python-frontmatter": {
+          "files": 11,
+          "files_sha256": "b37e3fbd2344ecdd0759e2a4ce44e11fe890a853baa917779bf6197bdafbc45d",
+          "version": "1.3.0"
+        },
+        "python-iso639": {
+          "files": 15,
+          "files_sha256": "1ae5fae8b40d62a3a9c9e31f22d529842cbafa1042e2f9b2f510f9dc84b6ed24",
+          "version": "2026.11.7"
+        },
+        "python-magic": {
+          "files": 12,
+          "files_sha256": "38f6321e5e102c2af8d445b25b9a4b85ec9debd0f02523f2a9b7d9ec0e9c0167",
+          "version": "0.4.27"
+        },
+        "python-multipart": {
+          "files": 15,
+          "files_sha256": "aed0bc60559347a6b9ecaf86775978cebdcdb2926410019affd7b400849ea271",
+          "version": "0.0.34"
+        },
+        "python-oxmsg": {
+          "files": 23,
+          "files_sha256": "a31a61436dc78b72e89fe2b7afae65c6ff9e155cd4e06bfa69156413d224d7b0",
+          "version": "0.0.2"
+        },
+        "pyyaml": {
+          "files": 26,
+          "files_sha256": "a4f4e4c3626e7a2a66807709dc2faed82a064603b830991744653011b03d2391",
+          "version": "6.0.4"
+        },
+        "rapidfuzz": {
+          "files": 71,
+          "files_sha256": "1c99730c71b2f79d4107b2a1f1cebff4ff7304805974138c151572ea220eaccf",
+          "version": "3.14.6"
+        },
+        "referencing": {
+          "files": 21,
+          "files_sha256": "71d46c7e977b7fe36943e23fa31140077315a3b2ce25660e82eb03d49e8de921",
+          "version": "0.37.0"
+        },
+        "regex": {
+          "files": 12,
+          "files_sha256": "da294020d7048acae9d318c81e77fb9b2177aca8d8f4631dbb5127dd1dd7e713",
+          "version": "2026.11.19"
+        },
+        "requests": {
+          "files": 28,
+          "files_sha256": "9f7b7706041774ce2044211d92e9494ee6d3704997f1bf5f65d85be04eef9017",
+          "version": "2.34.2"
+        },
+        "requests-toolbelt": {
+          "files": 42,
+          "files_sha256": "1b7094fe5bc453128e38152e41e231de822dd90633e9c901a70eff05bce0c7a1",
+          "version": "1.0.0"
+        },
+        "rich": {
+          "files": 107,
+          "files_sha256": "8317f52a978e99eb4f37bcab470e8112136223f532aadb8c6b34cd9894647bbb",
+          "version": "15.0.0"
+        },
+        "rpds-py": {
+          "files": 11,
+          "files_sha256": "58914d6d578208e8b3ba71f51197149d60e11390f1b03e213db59c029388b32c",
+          "version": "2026.9.1"
+        },
+        "s3transfer": {
+          "files": 24,
+          "files_sha256": "cd4dbbdaa3e469f5391afdb366daf0d981b2b2b1bf8805ff5d7c7bc143842b2d",
+          "version": "0.19.3"
+        },
+        "setuptools": {
+          "files": 350,
+          "files_sha256": "ec384e86b34afe65b2d88ce72d58742cb501ec29b16aa623bd76787907278532",
+          "version": "84.2.1"
+        },
+        "sgmllib3k": {
+          "files": 8,
+          "files_sha256": "f3ebc5263089f334bd00c96ad8883ac818e01d5fe77761c6a470c2f59aa4f0a7",
+          "version": "1.0.0"
+        },
+        "shellingham": {
+          "files": 15,
+          "files_sha256": "3ef3f867123b907e1ae8f6e6d3be205671a1839df066aa6627d83447c6b22a64",
+          "version": "1.5.4"
+        },
+        "six": {
+          "files": 8,
+          "files_sha256": "db2ffd6c4b7f536f65a6a11cdd974fa081af562b6a7bf37996aceda9bcfa1191",
+          "version": "1.17.0"
+        },
+        "smart-open": {
+          "files": 27,
+          "files_sha256": "893fcf12c17b6de9dfefa841988b7e862a80e83d94f1588bfece72cd089e88db",
+          "version": "10.0.0"
+        },
+        "sniffio": {
+          "files": 15,
+          "files_sha256": "70bde198e342e1477f6570390bc44e9ee83d9b41c008ec08ed13db8f972fe05f",
+          "version": "1.3.1"
+        },
+        "soupsieve": {
+          "files": 15,
+          "files_sha256": "f10696feb20a1f6be0c896f92233b930834156cc0aa3247150025746b2530357",
+          "version": "4.1.3"
+        },
+        "spacy": {
+          "files": 1086,
+          "files_sha256": "29ec1bd7482bb340c950e91e27816161df37520766a80d58e8b7c09facee8bdf",
+          "version": "3.8.18"
+        },
+        "spacy-legacy": {
+          "files": 33,
+          "files_sha256": "40479a8e09a2931fc846d38ba1b6c0621d80b03240370d83b69888973b4d2ffb",
+          "version": "3.0.12"
+        },
+        "spacy-loggers": {
+          "files": 24,
+          "files_sha256": "07bdb30d3a93d88a9edc26f57b1226ac0fd30124728c2ea472df30c1a73dcbd5",
+          "version": "1.0.5"
+        },
+        "sqlalchemy": {
+          "files": 278,
+          "files_sha256": "970b5af9e4f1406d589f88da904626361ace97aa2714b506226ce4a4ba690496",
+          "version": "2.1.9"
+        },
+        "srsly": {
+          "files": 151,
+          "files_sha256": "de997a16081d233f7b7accdd38e1c730b3f85e3fa6a8078a7cef78311fdafdf5",
+          "version": "2.5.6"
+        },
+        "sse-starlette": {
+          "files": 12,
+          "files_sha256": "81346bb03cad2e0c4503b209deb110b379c15d46313fd07f4f67135798f3de76",
+          "version": "3.0.3"
+        },
+        "starlette": {
+          "files": 41,
+          "files_sha256": "ecbbfa39cb417cc4b53ab423d950a59f50bbc1b7202e9c59fa6fac3ed69381e5",
+          "version": "0.46.2"
+        },
+        "tabulate": {
+          "files": 10,
+          "files_sha256": "fcc023aa3de6eedfb0353e5108a28134a538f9e62b702f3cc48528c140def1e6",
+          "version": "0.10.0"
+        },
+        "tenacity": {
+          "files": 20,
+          "files_sha256": "1171a32c1eab2e13a5b9718534296351173021fa2c98e9729e3223f3bd88b3ae",
+          "version": "9.2.1"
+        },
+        "thinc": {
+          "files": 206,
+          "files_sha256": "b96c41070675b9764ce8ba1afed1e7dd087980313a665926c5b5e9904e4ea838",
+          "version": "8.3.14"
+        },
+        "tiktoken": {
+          "files": 16,
+          "files_sha256": "72c41aeb94f5a70c7ef4ffe27a1e7e5827cab4924d43c2efa97c71490e218212",
+          "version": "0.14.0"
+        },
+        "tinycss2": {
+          "files": 16,
+          "files_sha256": "49d51b6ab77118cd5e6614799d9430c4e99fb3ab2b0f2eb1c90a41ff33fe8ed4",
+          "version": "1.5.1"
+        },
+        "tinyhtml5": {
+          "files": 12,
+          "files_sha256": "a55c19853e363e26123d7f74c83b8014b2fde983ab628fc6f69cfae4cb6ffd4d",
+          "version": "2.1.0"
+        },
+        "tokenizers": {
+          "files": 33,
+          "files_sha256": "3014c59863ac1aa4b34737b87a7adb73d99f7cd0747bd2282bbd8aafbd4467b5",
+          "version": "0.23.3"
+        },
+        "tqdm": {
+          "files": 42,
+          "files_sha256": "69efd5f572ad3f85adce107bf4fd4a07b2848a265f8351b7775304e2dbd3bcec",
+          "version": "4.70.1"
+        },
+        "truststore": {
+          "files": 13,
+          "files_sha256": "f0fa463df6a4f0b7a4ab47cebdef81a61c7fbc20681d70f3835cb7bdfef34269",
+          "version": "0.10.5"
+        },
+        "typer": {
+          "files": 46,
+          "files_sha256": "d6bcf30335ebe7c44ee82b5a85dd89f085d5261539d5a9bb2c3b121e21e6b8a1",
+          "version": "0.29.2"
+        },
+        "typing-extensions": {
+          "files": 7,
+          "files_sha256": "c4c9cb355f8d4b5b030dfd5df13233c7c2acda12e5dbd4a65431b1c2a2ce6be2",
+          "version": "4.16.0"
+        },
+        "typing-inspect": {
+          "files": 8,
+          "files_sha256": "cc4422e4ccc6ca1d8bfdfc253d3c50423e45db8c0094f2ddf5c844fc52e3d654",
+          "version": "0.9.0"
+        },
+        "typing-inspection": {
+          "files": 11,
+          "files_sha256": "d50e94bba47e04f0b74f5234866ea4c36e23336b29f8ab2c608a4f7b799d11bf",
+          "version": "0.4.5"
+        },
+        "tzdata": {
+          "files": 635,
+          "files_sha256": "2572436216d8486975820fae14aea72bfea93d677fe5de494f29eb692aa60f2b",
+          "version": "2026.6"
+        },
+        "unstructured": {
+          "files": 150,
+          "files_sha256": "9d4b2df27d585e7843e32e9189bbdd9611f432eb70811c27c193be5cb1b21193",
+          "version": "0.27.37"
+        },
+        "unstructured-client": {
+          "files": 211,
+          "files_sha256": "69761677a84e9d7c7a299d8dcc1ec17656073e7d98a7fb2b1f66a37348a40a9e",
+          "version": "0.42.12"
+        },
+        "urllib3": {
+          "files": 44,
+          "files_sha256": "336f7beef3df489e10010b9e7e6823402ef63088a16f2c68dbbcbc576a45006f",
+          "version": "2.8.0"
+        },
+        "uuid-utils": {
+          "files": 13,
+          "files_sha256": "3dc8111de66f19e13266f7bc613e660a5cd5c9e7f73563685b32ded3051ef04e",
+          "version": "0.19.0"
+        },
+        "uvicorn": {
+          "files": 47,
+          "files_sha256": "49c8c7044d3535581974b71b75be390fc35d9f4e4087f557ecda5539cf05f54d",
+          "version": "0.34.2"
+        },
+        "wasabi": {
+          "files": 24,
+          "files_sha256": "589539ce8ee016769ee3347d99ed9a847124609f789f2c844004d1f956925965",
+          "version": "1.1.3"
+        },
+        "weasel": {
+          "files": 47,
+          "files_sha256": "ca928587709f7907ed54cda8606cb9d234658deed1dee9037d97c163b767cc31",
+          "version": "1.0.1"
+        },
+        "weasyprint": {
+          "files": 81,
+          "files_sha256": "da73ebac929060be49c1e9e98223db4c736cc3bc655176feb3b1fb332c848ef6",
+          "version": "70.0"
+        },
+        "webencodings": {
+          "files": 9,
+          "files_sha256": "f32891673db169f3ebbb418ae400b8eac3b9ec20743e2274f4fe6bfc34651059",
+          "version": "0.6.1"
+        },
+        "websockets": {
+          "files": 65,
+          "files_sha256": "95581563a69f7d5fc2e2260a17007a313c47e52ed75a567e873f394c31054506",
+          "version": "17.4"
+        },
+        "win32-setctime": {
+          "files": 10,
+          "files_sha256": "f30d8f0af039c76172a33970219f50296a0ae4c62900e1b5731c4ab16a23806c",
+          "version": "1.2.1"
+        },
+        "wrapt": {
+          "files": 24,
+          "files_sha256": "716b8ee79f931aee86afebf60083abe1a30833c87ebbb32c60a6836d7d48d1b4",
+          "version": "2.5.2"
+        },
+        "xxhash": {
+          "files": 12,
+          "files_sha256": "fc41016aacc80f0c12b7c24e1f5475e8489af0d77ebf24e73e37bf768b30b6b2",
+          "version": "4.1.0"
+        },
+        "yarl": {
+          "files": 19,
+          "files_sha256": "bb785cc8fb80f8cd1f55289fadc0685e51fadc1f5d88dffa10b4eea8168d6034",
+          "version": "1.25.1"
+        },
+        "zipp": {
+          "files": 14,
+          "files_sha256": "854302ee7d930b62559ec26b3251029bc652845326af155833beb3b973b863d2",
+          "version": "4.1.2"
+        },
+        "zopfli": {
+          "files": 16,
+          "files_sha256": "7346314c6a6f34db66de180faf0416ab088b900e730575362f6661eb4ac09c3d",
+          "version": "0.4.3"
+        },
+        "zstandard": {
+          "files": 13,
+          "files_sha256": "7514d2256109e4d87d468c8cd05c6d22cd6c77c61b9d7970cbc301314fd9ad48",
+          "version": "0.25.0"
+        }
+      },
+      "installed_tree_sha256": "1c481d52943a3b3602b5345d019d28634642f1efdf5f278f17c3fcd605b41f5f",
+      "machine": "AMD64",
+      "platform": "win32",
+      "python": "3.12.11"
+    },
+    "project_tracked_dirty": false,
+    "project_commit": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+    "materials": "Artifact hashes are approved registry hashes from offline cached index metadata; uv --require-hashes governs cache/install. environment file hashes describe installed bytes, not original wheel/sdist bytes.",
+    "tools": {
+      "uv_version": "uv 0.11.21 (5aa65dd7a 2026-06-11 x86_64-pc-windows-msvc)",
+      "uv_sha256": "5a7ec85884c2ccb1be560cb8fac3eb890df1adf49bfcc070a270ba70401bdd68",
+      "python_sha256": "a0130832c756d578e9d8544bf08c9474d96d6cd6fde46b270f7c4974435891ba"
+    },
+    "build": "offline, exact prepared backends, --no-build-isolation --no-deps",
+    "license": {
+      "project": "unspecified",
+      "upstream": "LICENSE Apache text conflicts with MIT package metadata; not resolved"
+    },
+    "conditional_helpers": "External Bili CLI / X helper environments not covered; their transitive locks/readiness are not claimed",
+    "limits": "Not cross-OS or bit-for-bit reproducibility; receipt is local integrity evidence, not signed attestation"
+  },
+  "bounds": {
+    "model_calls": 0,
+    "source_calls": 0,
+    "downloads": 0,
+    "global_installs": 0,
+    "main_restart": false,
+    "main_deployment": false,
+    "MCP_or_service_subprocess_verification": false,
+    "network_control": "uv --offline with no-config; no implicit online fallback; not a packet-capture attestation"
+  },
+  "limitations": [
+    "Registry-approved wheel/sdist hashes came from cached package-index metadata; installed-file hashes are separate and are not claimed to be original artifact bytes. uv hash checking was exercised with an actual invalid hash.",
+    "Installed non-pyc files and source bytes are rehashed; Python-generated pyc caches excluded. Local receipt is not signed authentication.",
+    "Bili CLI and X helper environments/transitive dependencies remain conditional, not fully locked or accepted.",
+    "Project license unspecified; upstream Apache LICENSE versus MIT metadata conflict preserved.",
+    "Not cross-OS or bit-for-bit reproducibility; retain checkout and venv.",
+    "Initial wheel-only attempt rejected docopt 0.6.2; final path uses exact prepared build backends and disables build isolation. Draft inventory stopped as obsolete, not counted as final acceptance. UTF-8 Windows checkout-path issue fixed before final successful run."
+  ],
+  "reproduce": [
+    ".venv/Scripts/python.exe scripts/check_build_contract.py",
+    ".venv/Scripts/python.exe scripts/rebuild_local.py --checkout . --venv work/NEW-NONEXISTENT-VENV --python .venv/Scripts/python.exe",
+    ".venv/Scripts/python.exe scripts/check_local_build.py --python work/NEW-NONEXISTENT-VENV/Scripts/python.exe --output work/NEW-MARKETPLACE"
+  ],
+  "handoff": "Do not deploy main or rerun MCP; independently inspect exact locks, source preflight and new offline installer path."
+}

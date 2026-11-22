@@ -1,0 +1,99 @@
+<!doctype html><meta charset="utf-8"><title>Coding039 本地构建与安装材料闭环</title><style>body{max-width:1100px;margin:40px auto;font:16px/1.65 system-ui;color:#182331}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f4f6;padding:20px}td,th{padding:8px;border:1px solid #ccc}table{border-collapse:collapse}</style><h1>本地构建依赖与最终安装产物</h1><p>冻结 7daf83c：作者验证通过，独立验收待进行。完整文件哈希与构建记录见同目录 coding-039.json。</p><table><tr><th>实际重建</th><td>Windows CPython 3.12.11 / uv 0.11.21；全新隔离环境；200个固定依赖及构建包 + 2份editable；972个源码/材料文件；工作树干净</td></tr><tr><th>构建约束</th><td>setuptools 84.2.1、poetry-core 2.5.0；先准备固定backend，再 --no-build-isolation --no-deps；上游固定且无修改</td></tr><tr><th>安装器</th><td>重新核对精确版本、实际文件摘要、源码及editable来源；五文件市场生成及二次字节幂等通过；不下载、不安装、不启动服务</td></tr><tr><th>作者验证</th><td>8组契约检查 + 6组安装/产物检查 + 1次实际错误分发hash拒绝。摘要不匹配的两个负例通过修改临时构建记录并复用已完成的真实环境扫描，未声称重新修改依赖字节。</td></tr><tr><th>边界</th><td>不新增独立发行包；不承诺跨OS/位级一致；helper传递依赖仍为条件项；项目许可未指定，上游许可冲突保留；主服务和MCP未操作</td></tr></table><pre>{
+  &quot;batch&quot;: &quot;coding-039&quot;,
+  &quot;status&quot;: &quot;author validation passed; independent acceptance pending&quot;,
+  &quot;freeze&quot;: &quot;7daf83cf38b6ec2fada2061936d5d141c98392ee&quot;,
+  &quot;implementation_commits&quot;: [
+    &quot;52847b4&quot;,
+    &quot;834dece&quot;,
+    &quot;7daf83c&quot;
+  ],
+  &quot;scope&quot;: &quot;Windows local retained-checkout/editable-venv/five-file marketplace; no standalone distribution added&quot;,
+  &quot;contract&quot;: {
+    &quot;checks&quot;: [
+      &quot;200 exact runtime/build pins with separate hash locks accepted&quot;,
+      &quot;reject requirements.artifacts.lock.txt missing hash/pin drift&quot;,
+      &quot;reject requirements.build.artifacts.lock.txt missing hash/pin drift&quot;,
+      &quot;reject requirements.build.lock.txt missing hash/pin drift&quot;,
+      &quot;reject requirements.gptr.lock.txt missing hash/pin drift&quot;,
+      &quot;exact installed set rejects added distribution and changed version&quot;,
+      &quot;upstream lock rejected before editable build or upstream commands&quot;,
+      &quot;wrong actual upstream HEAD and tracked modifications refused before build&quot;
+    ]
+  },
+  &quot;installation&quot;: {
+    &quot;checks&quot;: [
+      &quot;real new venv: exact distribution set and bytes, source/lock hashes, editable module origins and retriever entry point verified without imports/service&quot;,
+      &quot;five-file marketplace generated and second prepare byte-identical&quot;,
+      &quot;four generated file hashes plus build/source/tools/environment receipt associated in fifth record&quot;,
+      &quot;changed existing marketplace rejected without overwrite&quot;,
+      &quot;synthetic installed bytes mismatch in receipt refused; original receipt restored&quot;,
+      &quot;synthetic source hash mismatch in receipt refused; original receipt restored&quot;
+    ],
+    &quot;python&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\coding-rebuild-039-final\\Scripts\\python.exe&quot;,
+    &quot;output&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\coding-marketplace-039&quot;,
+    &quot;marketplace_files&quot;: {
+      &quot;local-install-record.json&quot;: &quot;1afb2425ecb5862692d7320942db137ed0e8c8ac5cd274f96458360041ee9c86&quot;,
+      &quot;.agents/plugins/marketplace.json&quot;: &quot;853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f&quot;,
+      &quot;plugins/codex-research-local/.mcp.json&quot;: &quot;de41b4b43474ad21eef5057cf9dfc0274db273e532394d65ffe230ed116ae7b1&quot;,
+      &quot;plugins/codex-research-local/.codex-plugin/plugin.json&quot;: &quot;9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222&quot;,
+      &quot;plugins/codex-research-local/skills/research/SKILL.md&quot;: &quot;3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe&quot;
+    },
+    &quot;build_record_sha256&quot;: &quot;2c51e639be3c9782796d53f38e46489909cf5ff167cd94c9e346f8df93ec01b3&quot;,
+    &quot;project_commit&quot;: &quot;7daf83cf38b6ec2fada2061936d5d141c98392ee&quot;,
+    &quot;tracked_dirty&quot;: false,
+    &quot;dependencies&quot;: 202,
+    &quot;source_files&quot;: 972,
+    &quot;network&quot;: &quot;offline rebuild; installer only stdlib metadata/hash probes; no MCP or service subprocess&quot;
+  },
+  &quot;actual_bad_hash_probe&quot;: {
+    &quot;package&quot;: &quot;setuptools==84.2.1&quot;,
+    &quot;mode&quot;: &quot;uv --offline --no-config --require-hashes --no-deps in separate empty venv&quot;,
+    &quot;result&quot;: &quot;rejected Hash mismatch; no successful installation&quot;,
+    &quot;evidence&quot;: &quot;work/coding-bad-hash-result.txt&quot;
+  },
+  &quot;bounds&quot;: {
+    &quot;model_calls&quot;: 0,
+    &quot;source_calls&quot;: 0,
+    &quot;downloads&quot;: 0,
+    &quot;global_installs&quot;: 0,
+    &quot;main_restart&quot;: false,
+    &quot;main_deployment&quot;: false,
+    &quot;MCP_or_service_subprocess_verification&quot;: false,
+    &quot;network_control&quot;: &quot;uv --offline with no-config; no implicit online fallback; not a packet-capture attestation&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Registry-approved wheel/sdist hashes came from cached package-index metadata; installed-file hashes are separate and are not claimed to be original artifact bytes. uv hash checking was exercised with an actual invalid hash.&quot;,
+    &quot;Installed non-pyc files and source bytes are rehashed; Python-generated pyc caches excluded. Local receipt is not signed authentication.&quot;,
+    &quot;Bili CLI and X helper environments/transitive dependencies remain conditional, not fully locked or accepted.&quot;,
+    &quot;Project license unspecified; upstream Apache LICENSE versus MIT metadata conflict preserved.&quot;,
+    &quot;Not cross-OS or bit-for-bit reproducibility; retain checkout and venv.&quot;,
+    &quot;Initial wheel-only attempt rejected docopt 0.6.2; final path uses exact prepared build backends and disables build isolation. Draft inventory stopped as obsolete, not counted as final acceptance. UTF-8 Windows checkout-path issue fixed before final successful run.&quot;
+  ],
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_build_contract.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/rebuild_local.py --checkout . --venv work/NEW-NONEXISTENT-VENV --python .venv/Scripts/python.exe&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_local_build.py --python work/NEW-NONEXISTENT-VENV/Scripts/python.exe --output work/NEW-MARKETPLACE&quot;
+  ],
+  &quot;handoff&quot;: &quot;Do not deploy main or rerun MCP; independently inspect exact locks, source preflight and new offline installer path.&quot;,
+  &quot;build_receipt_summary&quot;: {
+    &quot;project_commit&quot;: &quot;7daf83cf38b6ec2fada2061936d5d141c98392ee&quot;,
+    &quot;tracked_dirty&quot;: false,
+    &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+    &quot;source_file_count&quot;: 972,
+    &quot;distribution_count&quot;: 202,
+    &quot;tools&quot;: {
+      &quot;uv_version&quot;: &quot;uv 0.11.21 (5aa65dd7a 2026-06-11 x86_64-pc-windows-msvc)&quot;,
+      &quot;uv_sha256&quot;: &quot;5a7ec85884c2ccb1be560cb8fac3eb890df1adf49bfcc070a270ba70401bdd68&quot;,
+      &quot;python_sha256&quot;: &quot;a0130832c756d578e9d8544bf08c9474d96d6cd6fde46b270f7c4974435891ba&quot;
+    },
+    &quot;lock_hashes&quot;: {
+      &quot;pyproject.toml&quot;: &quot;7b31bc4ff42bbc31bbeee7a24a9b96f9819cdc8c1cac6e5d2ad62432ede30999&quot;,
+      &quot;requirements.artifacts.lock.txt&quot;: &quot;ec0113d15adc15e7c1e0a9c278976caed9d08b243b36ed0ee63bca806c584162&quot;,
+      &quot;requirements.build.artifacts.lock.txt&quot;: &quot;911b86390c416f9a9147aec209b8cd8ae6eb7cef9af4fe7e7c128123419ec388&quot;,
+      &quot;requirements.build.lock.txt&quot;: &quot;0c8dde841536aef0190a0b9643d8969c8ddbd55687ebda6bff56933656933a3a&quot;,
+      &quot;requirements.gptr.lock.txt&quot;: &quot;19b4a32649aead27df481c535fd6af8af6e6a582bcad0a9efd8f9ad48c789135&quot;,
+      &quot;requirements.lock.txt&quot;: &quot;01ae61ec42195d0c35dc70f67a52ecbaa52cbae2a0fb54344b3509a596411507&quot;,
+      &quot;upstream.lock.json&quot;: &quot;eb9899888ae9cd147f3b4983a152c023f603e30e20fc8daf7e4a74fda515f38d&quot;
+    }
+  }
+}</pre>

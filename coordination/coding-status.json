@@ -3,8 +3,8 @@
   "role": "coding",
   "updated_at": "2026-11-22T16:17:19.707327+08:00",
   "phase": "Separate freezes: YouTube safe diagnostics2887a78; historical body/hash dedupca63646; independent tests pending; no deployment",
-  "latest_commit": "2053ad7",
-  "latest_report": "reports/coding-038.html",
+  "latest_commit": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+  "latest_report": "reports/coding-039.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -1016,5 +1016,36 @@
     "deployed": false,
     "real_source_model_host_calls": 0,
     "independent_acceptance": "pending"
+  },
+  "local_build_provenance": {
+    "commit": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+    "report": "reports/coding-039.html",
+    "author_checks": 15,
+    "distribution_count": 202,
+    "source_files": 972,
+    "project_tracked_dirty": false,
+    "runtime_pins_unchanged": true,
+    "exact_build_tools": {
+      "setuptools": "84.2.1",
+      "poetry-core": "2.5.0",
+      "uv": "0.11.21"
+    },
+    "new_venv": "work/coding-rebuild-039-final",
+    "marketplace": "work/coding-marketplace-039",
+    "marketplace_five_file_hashes": {
+      "local-install-record.json": "1afb2425ecb5862692d7320942db137ed0e8c8ac5cd274f96458360041ee9c86",
+      ".agents/plugins/marketplace.json": "853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f",
+      "plugins/codex-research-local/.mcp.json": "de41b4b43474ad21eef5057cf9dfc0274db273e532394d65ffe230ed116ae7b1",
+      "plugins/codex-research-local/.codex-plugin/plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+      "plugins/codex-research-local/skills/research/SKILL.md": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe"
+    },
+    "source_and_artifact_hashes": "reports/coding-039.json",
+    "independent_acceptance": "pending",
+    "helper_transitive_dependencies": "conditional, not claimed locked",
+    "license": "project unspecified; upstream conflict retained",
+    "downloads": 0,
+    "main_restart": false,
+    "deployed": false,
+    "MCP_service_verification": false
   }
 }
