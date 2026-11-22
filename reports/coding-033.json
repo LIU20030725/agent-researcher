@@ -1,0 +1,17 @@
+{
+  "batch": "coding-033",
+  "status": "UI wording-only follow-up; separate from frozen60b96c1",
+  "evidence": "reports/leader-incremental-ui-061-ax.txt:113",
+  "expected": "Retained report notice must not falsely identify URL addition as assessment-only.",
+  "actual": "Neutral wording 保留历史报告原文; existing exclusion and citation caveats retained.",
+  "severity": "minor UI wording",
+  "changed_file": "research_service/static/research.js",
+  "before": "仅补评估保留历史报告原文；",
+  "after": "保留历史报告原文；",
+  "validation": "Exactly one text occurrence replaced; node --check and scoped diff inspection. No behavior change or new test suite.",
+  "source_calls": 0,
+  "model_calls": 0,
+  "backend_restart": false,
+  "limitation": "Static JS is served from worktree by current main service; text can update without backend restart. Frozen032 commit remains reproducible.",
+  "sha256": "0ed4e498a5c3370a38730fd9a2f0fe1d2ecc11e0bbf74ed54793c320731e2f77"
+}
