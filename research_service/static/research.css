@@ -25,3 +25,12 @@
 .rx-compact-summary { margin:12px 0; line-height:1.65; overflow-wrap:anywhere; }
 #rx-enhanced-settings { margin-top:16px; }
 #rx-toggle-settings { min-height:40px; }
+
+.rx-discovery { margin:16px 0; padding:14px; border:1px solid rgba(180,210,220,.25); border-radius:8px; overflow-wrap:anywhere; }
+.rx-discovery summary { cursor:pointer; font-weight:600; }
+.rx-discovery p { margin:8px 0; }
+.rx-discovery a { color:#80e4dc; }
+.rx-discovery-candidates { list-style:none; padding:0; margin:14px 0; }
+.rx-discovery-candidates li { padding:12px 0; border-top:1px solid rgba(180,210,220,.2); }
+.rx-discovery-read-state, .rx-discovery-counts { font-weight:600; }
+.rx-discovery-technical pre { white-space:pre-wrap; overflow-wrap:anywhere; color:#e8eef5; background:#182331; padding:12px; border-radius:6px; }
