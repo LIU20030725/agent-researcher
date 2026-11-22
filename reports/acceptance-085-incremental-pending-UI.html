@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><h1>085 Incremental pending UI boundaries</h1><pre>{
+  &quot;report&quot;: &quot;reports/acceptance-085-incremental-pending-UI.html&quot;,
+  &quot;freeze&quot;: &quot;60b96c1&quot;,
+  &quot;test_evidence_commit&quot;: &quot;82ba28a&quot;,
+  &quot;verdict&quot;: &quot;Zero-budget pending UI scoped positive; incremental P2 remains open; add historical-report wording P3&quot;,
+  &quot;service_recomputed&quot;: [
+    &quot;V2 with savedV1&quot;,
+    &quot;unchanged report and documents&quot;,
+    &quot;one pending added URL with zero attempts&quot;,
+    &quot;reserved1 unchanged and new_source_calls0&quot;
+  ],
+  &quot;UI&quot;: &quot;Reviewed leader screenshot and current/history AX: pending0 attempts, old report visible, historyV1 readonly/create disabled. Actual CUA performed by leader, not acceptance.&quot;,
+  &quot;testing060&quot;: {
+    &quot;pass&quot;: 8,
+    &quot;fail&quot;: 1,
+    &quot;failure&quot;: {
+      &quot;new_requests&quot;: [
+        {
+          &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+          &quot;task_id&quot;: &quot;c2a22f7d0ec24939963f79e98bd3eff9&quot;,
+          &quot;revision&quot;: 2,
+          &quot;calls_reserved&quot;: 2,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;URL fixture&quot;
+        }
+      ],
+      &quot;origin&quot;: &quot;legacy_selected_unconfirmed&quot;,
+      &quot;old_success_depth&quot;: &quot;text_excerpt&quot;
+    }
+  },
+  &quot;limits&quot;: [
+    &quot;Recorded page_text case does not cover successful text_excerpt legacy deduplication failure.&quot;,
+    &quot;Successful old excerpt is reclassified unconfirmed then fetched again; not a demonstrated budget overrun or history loss.&quot;,
+    &quot;No source live/model calls, deployment, actual UI submission, full MCP chain or incremental research quality acceptance.&quot;,
+    &quot;JSON currently lacks final server-exit/outbound attestation; auto-exit expected but not independently confirmed here.&quot;,
+    &quot;testing060 evidence verified against commit; no full-source hash manifest in this evidence file.&quot;,
+    &quot;Initial082 silent-ignore P2 remains open pending all repair boundaries; eight passing subgroups are retained.&quot;
+  ]
+}</pre>

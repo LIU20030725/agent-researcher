@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 83,
-  "updated_at": "2026-11-22T16:03:57.342389+08:00",
-  "status": "technical_query_limits_recorded_not_sourcewide_failure",
+  "iteration": 85,
+  "updated_at": "2026-11-22T16:11:27.096615+08:00",
+  "status": "incremental_pending_UI_scoped_pass_P2_open_P3_wording",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-083-technical-source-boundaries.html",
+  "report": "reports/acceptance-085-incremental-pending-UI.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -113,5 +113,6 @@
   "youtube_module": "testing055_5cc203d_7offline_integration_pass",
   "X_offline": "testing057_fixed1a1fafa_7pass_no_live_helper_or_real_credentials",
   "youtube_proxy_type": "resolved_testing058_fixed5cc203d",
-  "incremental_url": "testing059_fixed1a1fafa_silent_ignore_not_false_completed_or_budget_overrun"
+  "incremental_url": "testing059_fixed1a1fafa_silent_ignore_not_false_completed_or_budget_overrun",
+  "youtube_diagnostic": "001_rawhash_verified_frozen_pureparser17_not_service_retry"
 }

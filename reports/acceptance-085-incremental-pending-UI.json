@@ -1,0 +1,39 @@
+{
+  "report": "reports/acceptance-085-incremental-pending-UI.html",
+  "freeze": "60b96c1",
+  "test_evidence_commit": "82ba28a",
+  "verdict": "Zero-budget pending UI scoped positive; incremental P2 remains open; add historical-report wording P3",
+  "service_recomputed": [
+    "V2 with savedV1",
+    "unchanged report and documents",
+    "one pending added URL with zero attempts",
+    "reserved1 unchanged and new_source_calls0"
+  ],
+  "UI": "Reviewed leader screenshot and current/history AX: pending0 attempts, old report visible, historyV1 readonly/create disabled. Actual CUA performed by leader, not acceptance.",
+  "testing060": {
+    "pass": 8,
+    "fail": 1,
+    "failure": {
+      "new_requests": [
+        {
+          "url": "https://example.com/old-a",
+          "task_id": "c2a22f7d0ec24939963f79e98bd3eff9",
+          "revision": 2,
+          "calls_reserved": 2,
+          "operation": "fetch",
+          "query": "URL fixture"
+        }
+      ],
+      "origin": "legacy_selected_unconfirmed",
+      "old_success_depth": "text_excerpt"
+    }
+  },
+  "limits": [
+    "Recorded page_text case does not cover successful text_excerpt legacy deduplication failure.",
+    "Successful old excerpt is reclassified unconfirmed then fetched again; not a demonstrated budget overrun or history loss.",
+    "No source live/model calls, deployment, actual UI submission, full MCP chain or incremental research quality acceptance.",
+    "JSON currently lacks final server-exit/outbound attestation; auto-exit expected but not independently confirmed here.",
+    "testing060 evidence verified against commit; no full-source hash manifest in this evidence file.",
+    "Initial082 silent-ignore P2 remains open pending all repair boundaries; eight passing subgroups are retained."
+  ]
+}

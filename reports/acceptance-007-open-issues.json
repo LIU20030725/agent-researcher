@@ -852,6 +852,33 @@
     "not_regressed": [
       "historical snapshot preservation",
       "explicit source-budget guards"
-    ]
+    ],
+    "followup_085": {
+      "report": "reports/acceptance-085-incremental-pending-UI.html",
+      "freeze": "60b96c1",
+      "status": "repair_partial_legacy_successful_excerpt_dedup_failure",
+      "evidence": "reports/testing-060-evidence.json",
+      "actual": {
+        "new_requests": [
+          {
+            "url": "https://example.com/old-a",
+            "task_id": "c2a22f7d0ec24939963f79e98bd3eff9",
+            "revision": 2,
+            "calls_reserved": 2,
+            "operation": "fetch",
+            "query": "URL fixture"
+          }
+        ],
+        "origin": "legacy_selected_unconfirmed",
+        "old_success_depth": "text_excerpt"
+      }
+    }
+  },
+  "incremental_report_retained_wording": {
+    "severity": "P3",
+    "status": "open",
+    "report": "reports/acceptance-085-incremental-pending-UI.html",
+    "actual": "Additional URL revision with retained report displays assessment-only wording; AX confirms incorrect operation context.",
+    "closure_requires": "Operation-appropriate retained-report wording and focused UI regression; preserve warning that old citations were not revalidated."
   }
 }

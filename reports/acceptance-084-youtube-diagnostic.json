@@ -1,0 +1,20 @@
+{
+  "report": "reports/acceptance-084-youtube-diagnostic.html",
+  "evidence_commit": "98a49e8",
+  "frozen_parser_commit": "bac4620",
+  "verdict": "New single diagnostic response parses; original060 failure not reproduced and cause remains unknown",
+  "response_bytes": 1453651,
+  "response_sha256": "4eb70bc6da78d95371b8ba5f8cc19dc417ebbfe943412c4ef58756f62408b4bf",
+  "independently_executed_frozen_pure_parser_documents": 17,
+  "sample_fields_equal": 3,
+  "method": "AST extracted four exact frozen pure parsing functions; only time stubbed, no product HTTP/helper imports or probe rerun.",
+  "limits": [
+    "One separately authorized diagnostic GET, not original service task retry/resume or service integration success.",
+    "Metadata only; no detail GET, subtitles, exact date/duration or semantic relevance evaluation.",
+    "18 raw videoRenderer substring occurrences are not18 accepted documents; actual parser produced17.",
+    "Current response lacks tested consent/captcha markers; does not explain absent original060 response.",
+    "Original060 unavailable/partial0doc remains;058 successful sample remains. No sourcewide reliability or default fallback conclusion.",
+    "Anonymous public tracking fields retained only in raw artifact; not reproduced in this report.",
+    "Acceptance zero network/model calls; no main deployment conclusion."
+  ]
+}

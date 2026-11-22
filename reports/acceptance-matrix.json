@@ -2297,7 +2297,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：真实V1–V3条件重筛/定向补搜、旧资料报告快照与澄清历史保留，既有预算守卫不回退。剩余：testing059复现Revision/Resume静默忽略新source_urls，补充查询扣新预算重读旧URL（最终partial），新增资料API契约P2开放；自主补搜与增量研究效果未验。",
+      "actual": "已证实：历史/预算既有守卫保留；60b96c1追加URL八组离线子项通过，root061预算0显示pending/0次、旧报告及V1只读。剩余：成功text_excerpt旧URL被重读P2未闭，保留报告文案误称仅补评估P3；完整提交链路、live与增量质量未验。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -2332,7 +2332,8 @@
         "reports/leader-targeted-supplement-035.html",
         "reports/acceptance-043-v3-ui-review.html",
         "reports\\leader-ui-036.html",
-        "reports/acceptance-082-incremental-URL-P2.html"
+        "reports/acceptance-082-incremental-URL-P2.html",
+        "reports/acceptance-085-incremental-pending-UI.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "budget_issue": "原始失败保留；testing015的012 8/8通过，专利1预算不得启动2HTTP操作边界已在该快照复验解决；真实平台/完整费用门槛仍未通过。",
@@ -2521,9 +2522,9 @@
         ],
         "overall": "NOT_ACCEPTED_CORE_MISSING"
       },
-      "current_summary_updated": "2026-11-22 acceptance082",
+      "current_summary_updated": "2026-11-22 acceptance085",
       "current_summary_evidence": [
-        "reports/acceptance-082-incremental-URL-P2.html"
+        "reports/acceptance-085-incremental-pending-UI.html"
       ]
     },
     {
@@ -3762,7 +3763,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：058实际GPT Researcher查询search/oEmbed元数据成功，055离线集成及058代理P3修复已验。剩余：060工业视觉查询1次search缺initial data而partial/0文档，原因无原HTML未定；查询稳定性、五主题、真实UI/主部署与内容语义未验。",
+      "actual": "已证实：058实际search/oEmbed元数据成功；060工业查询partial/0文档；另一次诊断GET保存原文，bac解析器独立离线解析17条元数据。剩余：060原无body故原因unknown，诊断不等于service重试恢复；查询稳定性、五主题、UI/主部署与内容语义未验。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3770,7 +3771,8 @@
         "reports/acceptance-076-patent-body-youtube-module.html",
         "reports/acceptance-078-youtube-integrated-live.html",
         "reports/acceptance-081-youtube-proxy-P3-closure.html",
-        "reports/acceptance-083-technical-source-boundaries.html"
+        "reports/acceptance-083-technical-source-boundaries.html",
+        "reports/acceptance-084-youtube-diagnostic.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3783,9 +3785,10 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance083",
+      "current_summary_updated": "2026-11-22 acceptance084",
       "current_summary_evidence": [
-        "reports/acceptance-083-technical-source-boundaries.html"
+        "reports/acceptance-083-technical-source-boundaries.html",
+        "reports/acceptance-084-youtube-diagnostic.html"
       ]
     },
     {
