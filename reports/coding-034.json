@@ -1,0 +1,44 @@
+{
+  "batch": "coding-034",
+  "status": "Small fix frozen; independent retest pending",
+  "independent_finding": "testing060 at60b96c1: successful text_excerpt re-fetched (P2)",
+  "expected": "Successful bounded body reads deduplicate; metadata/snippet/unread are not body-read success.",
+  "actual": "Web success depths page_text and text_excerpt recognized; existing explicit-read path for snippet/metadata/unread retained. No blanket metadata success.",
+  "checks": {
+    "checks": [
+      "real bounded Web.fetch creates text_excerpt; explicit append deduplicates without HTTP or reservation, doc/report retained",
+      "explicit snippet prior record remains eligible; not falsely treated as successful body read",
+      "explicit metadata prior record remains eligible; not falsely treated as successful body read",
+      "explicit None prior record remains eligible; not falsely treated as successful body read"
+    ],
+    "count": 4,
+    "network_attempts": [],
+    "real_source_calls": 0,
+    "model_calls": 0
+  },
+  "incremental_regression": 10,
+  "reproduce": [
+    ".venv/Scripts/python.exe scripts/check_excerpt_dedup.py",
+    ".venv/Scripts/python.exe scripts/check_additional_urls.py"
+  ],
+  "paired_ui_p3": {
+    "commit": "5e809c7",
+    "report": "reports/coding-033.html",
+    "change": "neutral retained-report wording"
+  },
+  "frozen_original": "60b96c1 unchanged; independent testing can continue at that commit",
+  "source_calls": 0,
+  "model_calls": 0,
+  "deployment": false,
+  "temporary_8766_touched": false,
+  "files": {
+    "research_service/service.py": "b824ec28a602eeb6b11e942cd0743b4fa24903ff13fc8ce924e676d4aac4430a",
+    "README.md": "ec2d73e80757d8b8aa7c728ee84851b687ed68e20f67764ac8eea793c44573b0",
+    "scripts/check_excerpt_dedup.py": "f6ff385ecf370715c087078e73d3ef84e5b41f86fc70902af4f05df6b026aee7"
+  },
+  "limits": [
+    "Uses actual Web text truncation with locally supplied response bytes; no live source.",
+    "Successful body fetch is not complete reading or fact verification.",
+    "P3 and P2 are separate reviewable commits; this current branch includes both."
+  ]
+}

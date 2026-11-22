@@ -231,6 +231,6 @@ learning 只有关联到当前可用来源的引用才参与后续上下文，�
 
 修订／来源恢复新增 `additional_source_urls`（每次最多5条）；旧 `source_urls` 只用于创建，误传给修订／恢复会被拒绝，不再静默忽略。原 UI 的“本轮新增网页 URL”与 MCP 使用相同字段。新增0预算仅保存待办，正预算只读取本轮接受的URL，不借历史余额；无需改 `web_backend`，指定URL仍走既有受控公共 fetch，不调用搜索。指定URL任务的单独 supplemental web query 因语义含糊被拒绝。
 
-URL按既有规范去重（域名／默认端口／片段归一，路径与query保留），已有成功 page_text 不重读；重复队列项给出解释。初始已选但没有成功正文记录的URL，只有用户再次显式提交时才加入队列，标 `legacy_selected_unconfirmed`，旧预算不退回。每次派发前持久保存 URL、修订及 source_runs 索引。失败、未知、未派发可见；取消和重启不自动重试。
+URL按既有规范去重（域名／默认端口／片段归一，路径与query保留），已有成功 page_text 或受限正文 text_excerpt 不重读；重复队列项给出解释。初始已选但没有成功正文记录的URL，只有用户再次显式提交时才加入队列，标 `legacy_selected_unconfirmed`，旧预算不退回。每次派发前持久保存 URL、修订及 source_runs 索引。失败、未知、未派发可见；取消和重启不自动重试。
 
 已有未完成追加列表时，`resume(mode="sources", additional_source_calls=N)` 只处理该列表未成功项；成功项不会重读，失败重试保留旧尝试并使用新预算。成功后清除旧错误。新增正文保留原始证据并应用原排除条件，原报告正文保留且标明尚未针对新增资料重生成；旧修订冻结不变。report/assessment 恢复不能同时携带新URL。此功能不执行宿主搜索，不证明宿主工具免费或完成发现记录协议。

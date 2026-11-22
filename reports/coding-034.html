@@ -1,0 +1,44 @@
+<meta charset="utf-8"><title>受限正文成功读取去重修复</title><h1>text_excerpt 成功读取去重：独立小修</h1><p>4项定向检查及10项增量回归通过。page_text/text_excerpt成功读取均去重；snippet、metadata、未读仍可经明确追加读取。UI文案P3另见5e809c7。</p><pre style="white-space:pre-wrap">{
+  &quot;batch&quot;: &quot;coding-034&quot;,
+  &quot;status&quot;: &quot;Small fix frozen; independent retest pending&quot;,
+  &quot;independent_finding&quot;: &quot;testing060 at60b96c1: successful text_excerpt re-fetched (P2)&quot;,
+  &quot;expected&quot;: &quot;Successful bounded body reads deduplicate; metadata/snippet/unread are not body-read success.&quot;,
+  &quot;actual&quot;: &quot;Web success depths page_text and text_excerpt recognized; existing explicit-read path for snippet/metadata/unread retained. No blanket metadata success.&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;real bounded Web.fetch creates text_excerpt; explicit append deduplicates without HTTP or reservation, doc/report retained&quot;,
+      &quot;explicit snippet prior record remains eligible; not falsely treated as successful body read&quot;,
+      &quot;explicit metadata prior record remains eligible; not falsely treated as successful body read&quot;,
+      &quot;explicit None prior record remains eligible; not falsely treated as successful body read&quot;
+    ],
+    &quot;count&quot;: 4,
+    &quot;network_attempts&quot;: [],
+    &quot;real_source_calls&quot;: 0,
+    &quot;model_calls&quot;: 0
+  },
+  &quot;incremental_regression&quot;: 10,
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_excerpt_dedup.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_additional_urls.py&quot;
+  ],
+  &quot;paired_ui_p3&quot;: {
+    &quot;commit&quot;: &quot;5e809c7&quot;,
+    &quot;report&quot;: &quot;reports/coding-033.html&quot;,
+    &quot;change&quot;: &quot;neutral retained-report wording&quot;
+  },
+  &quot;frozen_original&quot;: &quot;60b96c1 unchanged; independent testing can continue at that commit&quot;,
+  &quot;source_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;deployment&quot;: false,
+  &quot;temporary_8766_touched&quot;: false,
+  &quot;files&quot;: {
+    &quot;research_service/service.py&quot;: &quot;b824ec28a602eeb6b11e942cd0743b4fa24903ff13fc8ce924e676d4aac4430a&quot;,
+    &quot;README.md&quot;: &quot;ec2d73e80757d8b8aa7c728ee84851b687ed68e20f67764ac8eea793c44573b0&quot;,
+    &quot;scripts/check_excerpt_dedup.py&quot;: &quot;f6ff385ecf370715c087078e73d3ef84e5b41f86fc70902af4f05df6b026aee7&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Uses actual Web text truncation with locally supplied response bytes; no live source.&quot;,
+    &quot;Successful body fetch is not complete reading or fact verification.&quot;,
+    &quot;P3 and P2 are separate reviewable commits; this current branch includes both.&quot;
+  ]
+}</pre>

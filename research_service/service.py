@@ -691,7 +691,7 @@ class ResearchService:
             try: legacy_selected.add(validate_url(supplied))
             except SourceError: pass
         for doc in task['documents']:
-            if doc.get('platform') != 'web' or doc.get('read_depth') != 'page_text':
+            if doc.get('platform') != 'web' or doc.get('read_depth') not in ('page_text', 'text_excerpt'):
                 continue
             for supplied in (doc.get('requested_url'), doc.get('url')):
                 try: known.add(validate_url(supplied))
@@ -704,7 +704,7 @@ class ResearchService:
                 raise ValueError('Additional URL outside explicit domain scope; no request sent.')
             if url in known:
                 existing = next((e for e in queue if e['url'] == url), None)
-                reason = ('already_read' if existing['status'] == 'success' else 'already_queued; explicit resume can retry unfinished entry') if existing else 'saved_successful_page_text; explicit additional operation does not reread successful pages'
+                reason = ('already_read' if existing['status'] == 'success' else 'already_queued; explicit resume can retry unfinished entry') if existing else 'saved_successful_body_read; explicit additional operation does not reread successful pages'
                 ignored.append({'url': url, 'reason': reason})
                 continue
             known.add(url); accepted.append(url)
