@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>062 真实新增网页读取</title><style>body{max-width:1050px;margin:40px auto;font:17px/1.7 system-ui;background:#111827;color:#e5e7eb}a{color:#67e8f9}li{margin:10px 0}</style>
+<h1>保留旧资料，实际只读取一个新增网页</h1><p>固定 ca644dc，独立 SQLite 和服务 worker，未部署主服务。初始 A 重放 root056 的真实公开英文 README；显式新增 B 为同一固定上游提交的 README-zh_CN.md。本轮只授权并执行 1 次新增公开网页读取，0 模型调用，没有付费 API、账号或代理新增。</p>
+<ul><li>新增预约恰为 1；B 取得 page_text，响应字节 hash 与本地固定 Git blob 一致。</li><li>A 文档、原报告及旧版本文档快照保留。</li><li>随后零预算再次提交 B，明确记录 ignored；没有新预约。实际有预算的成功项去重由独立测试另证，本次零预算重复操作不单独证明该强性质。</li><li>关闭并重新打开数据库，完整最终任务相等；进程正常退出。</li></ul>
+<p><a href="leader-live-incremental-062.json">实际任务、逐 URL 读取记录及所有检查</a> · <a href="leader-incremental-ui-061.html">原版 UI 待处理与历史展示</a></p>
+<h2>限定范围与未完成项</h2><p>正常成功 page_text/text_excerpt 去重已由测试角色复测，但异常历史记录只有读取标签、缺正文或响应 hash 的边界仍待修复；本次有效保存资料不覆盖该边界。因此不以此关闭整体增量缺陷。</p>
+<p>本轮新增资料会进入当前任务证据；保留的旧报告未重新生成，不声称新增内容已被模型分析。实际 API/MCP/UI 写入链路、其他页面类型和三组研究质量对照各有独立验收范围。未读取用户私有资料，原始任务库保持不变。</p></html>
