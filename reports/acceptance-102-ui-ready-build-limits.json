@@ -1,0 +1,20 @@
+{
+  "status": "limited_final_report_not_full_UI_acceptance",
+  "running_build": "8OXz0hlpvISuFPGWgSumB",
+  "ready_build": "JLsapLouUMc2fQfMKwg-O",
+  "origin_fix": "2b4b41c",
+  "independent_helper_checks": 13,
+  "origin_source_sha256": "3b02f1da082d8d6a7b55841de31cb23e17cce945913c8dcfd1431d97af98b4d9",
+  "test_report_sha256": "f20fc38000eff8240357b81e0677d82ffcfa70e618f09d8fac9e749a283da070",
+  "localhost_save_result": "unknown_pending_readonly_reconciliation",
+  "notes": [
+    "当前主界面仍为.next/8OXz0hlpvISuFPGWgSumB；已看到的中文米色视觉、归档筛选/关键词空态、只读历史/预算说明等仅属于旧运行构建。新.next-verify/JLsapLouUMc2fQfMKwg-O已独立构建，root记录exit0；2b4b41c同源修复和8393882语气中文化尚待用户切换，不能把新源码与旧界面拼成已通过版本。",
+    "独立testing079报告13/13通过，范围仅冻结isLocalSameOrigin helper：127/localhost精确匹配、跨主机/端口/null/缺Origin/外部/伪forwarded/scheme/cross-site/非法端口/non-json等。源码与2b4b41c匹配。真实Next请求封装、代理后端写入与浏览器保存未由此证明；UI077-P1-01保持运行时待复验。",
+    "localhost合法同源保存操作被Edge扩展界面中断，结果unknown。先只读按测试前缀核实草稿/任务ID与持久记录，再决定是否恢复；不重试保存、不断言成功或失败、不写成已产生验收记录。此前127实际403失败仍保留。",
+    "最新允许的交付方式：用户停止旧前端后，在项目根目录手动运行已存在 scripts/start-next-ui.ps1 -VerifiedBuild。脚本选择.next-verify并检查BUILD_ID，绑定127.0.0.1:3100，后端指向8765且ALLOW_WRITES=1；并非只读预览。后续验收写入仅限已授权测试前缀、源预算0、模型关闭、无本地路径，旧任务不得修改。此处仅说明已交付脚本，不执行或绕过任何启动审批。",
+    "最终结论仍是部分验证：中文视觉与部分只读流程已有实际CUA，语气与127同源修复源码/纯函数及新build准备完成；新构建切换后必须复验真实零预算保存/读取和后续U01–U16未执行路径。U14下载授权已拒绝，下载字节未验；精确中文fallback字体读取被拒也未验；不改方式绕过。完整增强功能端到端未完成，真实源/模型/费用账户效果未验证。"
+  ],
+  "acceptance_source_calls": 0,
+  "acceptance_model_calls": 0,
+  "acceptance_service_actions": 0
+}
