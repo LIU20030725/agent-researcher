@@ -1,0 +1,14 @@
+{
+  "scope": "local editable installation only",
+  "source_review": "read-only; no install or download executed",
+  "findings": [
+    "范围限定：Windows本机保留checkout+editable venv+本地marketplace；不要求独立wheel/可搬迁发行包，不改主部署，不重跑已有13工具stdio，不新增平台。",
+    "具体缺口：pyproject.toml的setuptools>=68和固定upstream/pyproject.toml的poetry-core未精确锁定；README.md第22–24行安装路径没有build约束。requirements.lock.txt、requirements.gptr.lock.txt只有版本pin，无依赖分发artifact hash。scripts/install_local.py只接受name==version行，直接往这两文件插入--hash会破坏解析；宜用独立构建约束/产物manifest，或明确兼容修改后只测相关解析。保留固定上游commit，不为锁build改上游工作树。",
+    "现存可复用产物：work/installation-package-f53a188-20261122/目标项目 中文（旧冻结clone及.venv/Scripts/python.exe）、同目录插件市场 中文，以及reports/installation-package-001-evidence.json。目标、Python、市场目录和原base Python均只读确认存在；这些是旧冻结证据，不能改写当成最终版本。市场五文件：local-install-record.json、.agents/plugins/marketplace.json、plugins/codex-research-local/.mcp.json、其.codex-plugin/plugin.json及skills/research/SKILL.md。record已有四个生成文件hash，不能说这些hash完全缺失；欠缺的是最终冻结checkout/构建依赖/安装材料到这五文件的完整关联。",
+    "离线可推进：本机uv cache路径C:/Users/liuchengji/AppData/Local/uv/cache。只读确认wheels-v6/pypi/setuptools有84.2.1缓存记录及目录，poetry-core有2.5.0缓存记录及目录；另有setuptools84.0.0历史缓存，故不能把隐式解析视为固定。既有installation-isolation-001有--offline安装201包含两editable构建成功记录。该证据支持优先离线实施，但本轮未重装，未逐一验证全缓存完整性；缓存目录/展开文件hash也不等于原wheel下载字节hash。",
+    "最小闭环1：精确冻结项目commit及固定上游，明确Python/uv与本地checkout保留要求，使用实际生效的build constraints或预装精确backend+禁隔离build路径；setuptools84.2.1与poetry-core2.5.0是当前可用候选，需由编码验证实际命令生效。不能只新增未被安装命令引用的锁文件。",
+    "最小闭环2：对实际选定安装材料生成可核验manifest（精确包版本、来源类别、可获得的artifact或本地材料hash，区分两类），记录项目与上游commit、两运行时锁/构建约束及必要源文件/静态UI/hash、现有许可声明原文来源和冲突。不要求为此新定自研许可。最终marketplace五文件及指向checkout/Python的映射也纳入manifest。",
+    "最小闭环3：仅针对新的安装路径，在新隔离目录用网络禁用/--offline验证锁定构建+依赖一致性、editable导入来源、必需UI文件存在、installer check-only与五文件一致性/二次幂等。保留旧产物证据，主任务库不动，不必再次运行功能绿色回归或模型。若完整安装确需较长时间，可复用历史201包检查，只新增验证变更的build约束和manifest；最终结论须标明哪些沿用旧快照。",
+    "下载边界：当前没有已证实必须下载的具体包；先离线解析/构建才能确定缓存缺项。若严格要求原wheel/sdist SHA256而缓存仅有展开目录，需从公开包索引取回锁定版本的原分发文件，或明确把本轮证据限为本地安装材料完整性，不能伪造原artifact hash。公开包下载通常不涉及模型/服务API费，但会产生网络流量，不能保证免费网络；不需要模型key。新增报告保存缺失包名/版本/平台tag，禁止静默升级或联网回退。"
+  ]
+}

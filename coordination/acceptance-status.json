@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 93,
-  "updated_at": "2026-11-22T16:54:24.235753+08:00",
+  "iteration": 94,
+  "updated_at": "2026-11-22T16:56:16.354710+08:00",
   "status": "UI8_scoped_and_actual8tasks16calls_verified_not_full_sources",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-093-readiness-audit.html",
+  "report": "reports/acceptance-094-local-build-closure.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -166,5 +166,10 @@
       "增量契约：testing060已有A→B保存旧证据、去重、0/1预算、失败续跑、取消unknown、旧未读恢复、非法输入/歧义/仅评估冲突和Store恢复；testing061已有真实stdio追加B/C与resume、原UI待处理/逐个恢复、旧后端禁用和旧签名兼容。062/063完成正常excerpt及人工缺body/hash的修复闭环，root062有真实新增URL。此次未定位需要再执行的具体离线增量缺陷或缺失用例，不把“完整契约汇总”当作未测功能。剩余是新增硬条件后的真实语义重筛/必要补搜质量、完整真实模型增量报告、当前主部署与宿主生命周期；061的旧增量stdio通过不替代新宿主来源链HD15。",
       "P3手机标题重叠归属未定、操作可达，维持原范围，不新设首发阻塞设计任务。不重跑绿色检查、不调用真实源/模型、不改主服务、不标记goal blocked。"
     ]
+  },
+  "local_build_closure_094": {
+    "report": "reports/acceptance-094-local-build-closure.html",
+    "scope": "local editable installation only; offline materials exist; full cache not revalidated",
+    "no_download_or_install_this_review": true
   }
 }
