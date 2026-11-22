@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T15:45:47.534336+08:00",
-  "phase": "YouTubePublic and public patents integration frozen for independent testing; main deployment held",
-  "latest_commit": "bac4620",
-  "latest_report": "reports/coding-029.html",
+  "updated_at": "2026-11-22T15:49:46.976222+08:00",
+  "phase": "Experimental X integration frozen for independent testing; all source batches undeployed",
+  "latest_commit": "1a1fafa",
+  "latest_report": "reports/coding-030.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -869,14 +869,15 @@
     "original_tasks_unchanged": true,
     "required_source_commits": [
       "5cc203d",
-      "bac4620"
+      "bac4620",
+      "1a1fafa"
     ],
     "main_restart": false
   },
   "next_source_batch": {
     "youtube": "implemented 5cc203d plus compatibility bac4620, independent testing pending",
     "patents": "implemented bac4620, independent testing pending",
-    "x": "deferred; not started"
+    "x": "implemented 1a1fafa experimental/default-disabled; independent testing pending"
   },
   "youtube_public_integration": {
     "commit": "5cc203d",
@@ -895,6 +896,19 @@
     "ui_checks": 2,
     "legacy_signed_brief_checks": 4,
     "old_runtime_capability_gate": true,
+    "independent_acceptance": "pending",
+    "deployed": false
+  },
+  "x_integration": {
+    "commit": "1a1fafa",
+    "report": "reports/coding-030.html",
+    "author_integration_checks": 7,
+    "experimental": true,
+    "default_enabled": false,
+    "real_source_calls": 0,
+    "real_model_calls": 0,
+    "credentials": "synthetic only in checks",
+    "adapter_unchanged": true,
     "independent_acceptance": "pending",
     "deployed": false
   }
