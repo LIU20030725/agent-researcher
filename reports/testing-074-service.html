@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><h1>074 隔离 CUA 后端已就绪</h1><p>仅127.0.0.1:8773。独立临时SQLite，socket外发禁止，模型关闭；example.com返回合成资料。尚无新UI验收结论。</p><pre>{
+  &quot;base&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-074-cua-03cbbf1f&quot;,
+  &quot;snapshot&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-074-cua-03cbbf1f\\snapshot&quot;,
+  &quot;database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-074-cua-03cbbf1f\\isolated.sqlite&quot;,
+  &quot;host&quot;: &quot;127.0.0.1&quot;,
+  &quot;port&quot;: 8773,
+  &quot;backend_freeze&quot;: &quot;fa0be38&quot;,
+  &quot;models&quot;: &quot;disabled&quot;,
+  &quot;source_transport&quot;: &quot;synthetic example.com text only&quot;,
+  &quot;served&quot;: true,
+  &quot;fixture_ids&quot;: {
+    &quot;assessment_overlay_task&quot;: &quot;1da70dbd3ff94c9188d584b47d551764&quot;,
+    &quot;after_sources_resume&quot;: &quot;00745a1f21874be08b2dea7493629845&quot;,
+    &quot;cancelled_model&quot;: &quot;ed3f2743d5f1454490b5c6dc1d663df3&quot;,
+    &quot;ready_draft&quot;: &quot;5d0e513238df4b4db0943e88a26d7b60&quot;,
+    &quot;questions_draft&quot;: &quot;1c6dbfaed5c645ccb9eec077f664d3a9&quot;
+  },
+  &quot;session_id&quot;: 53572,
+  &quot;pid&quot;: 20280,
+  &quot;health_status&quot;: 200,
+  &quot;ready_draft_status&quot;: 200,
+  &quot;model_write_guard_status&quot;: 422,
+  &quot;main_database_access&quot;: false,
+  &quot;main_backend_changed&quot;: false,
+  &quot;next3101_started_by_testing&quot;: false
+}</pre><p>启动命令：.venv/Scripts/python.exe tests/testing_cua_backend_074.py --config tests/clarification-074-cua-03cbbf1f/config.json</p><p>Next3101由Leader在中文冻结后构建/启动，RESEARCH_UI_BACKEND=http://127.0.0.1:8773，RESEARCH_UI_ALLOW_WRITES=1，仅作用于隔离Next进程。首轮配置读取缺UTF-8导致启动前失败，修正后服务启动及探针通过。未启动被拒Playwright脚本。</p>

@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><h1>073 隔离来源/模型模拟：3组通过</h1><p>实际ASGI、服务工作线程、临时SQLite及网页parser；来源传输和模型函数为模拟。不是来源可用性或语义验收。</p><pre>{
+  &quot;freeze&quot;: &quot;fa0be38 backend snapshot&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;simulated source/model success persists separate unknown baseline and supported model cells&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;real_model_calls&quot;: 0,
+      &quot;simulated_model_calls&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;zero-budget URL queue then explicit one-call recovery fetches only new URL, no model restart&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;explicit report-only mock starts with new bound limit; cancellation preserves unknown without source or auto retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;source_transport_calls&quot;: [
+    &quot;https://example.com/a&quot;,
+    &quot;https://example.com/b&quot;
+  ],
+  &quot;simulated_models&quot;: [
+    {
+      &quot;task_id&quot;: &quot;15eab0e0a77446f983fed2e404b9fbf7&quot;,
+      &quot;revision&quot;: 1,
+      &quot;limit&quot;: 2
+    },
+    {
+      &quot;task_id&quot;: &quot;15eab0e0a77446f983fed2e404b9fbf7&quot;,
+      &quot;revision&quot;: 4,
+      &quot;limit&quot;: 1
+    }
+  ],
+  &quot;unmocked_attempts&quot;: [],
+  &quot;scope&quot;: &quot;Real isolated ASGI/service/SQLite and public-web parser; source transport + model_config/synthesize are synthetic. No live model/provider or semantic validation; no new HTTP server.&quot;,
+  &quot;harness_corrections&quot;: [
+    &quot;Synthetic transport Content-Type key changed to lowercase internal response convention; initial unsupported_content outcome retained.&quot;,
+    &quot;calls_reserved is cumulative; check new consumption as calls_reserved minus revision_delta.start_calls_reserved. Initial overstrict absolute1 assertion retained.&quot;
+  ]
+}</pre><p>完整fixture及证据：testing-073-backend.json。该fixture实际持久化了 baseline unknown 与 model supported 两份评估，可供UI072-P2-01复现。</p>

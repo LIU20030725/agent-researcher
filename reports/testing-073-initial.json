@@ -1,0 +1,100 @@
+[
+  {
+    "task_id": "c62927fd48dc4407890f0f4dd379574d",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-22T15:51:45.497121+00:00",
+    "updated_at": "2026-11-22T15:51:45.520121+00:00",
+    "brief": {
+      "query": "offline synthetic UI scenario",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [
+        "offline"
+      ],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": true,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "official",
+      "patents_backend": "serpapi",
+      "local_files": [],
+      "source_urls": [
+        "https://example.com/a"
+      ],
+      "discovery_mode": null,
+      "host_discovery": null,
+      "sources": [
+        "web"
+      ],
+      "max_source_calls": 1,
+      "max_results": 2
+    },
+    "source_runs": [
+      {
+        "platform": "web",
+        "operation": "fetch",
+        "query": "offline synthetic UI scenario",
+        "status": "unsupported_content",
+        "started_at": "2026-11-22T15:51:45.507622+00:00",
+        "backend_version": "ddg-html+gptr-bs-utils-v1",
+        "result_count": 0,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "error": "Only declared HTML or plain-text pages are supported.",
+        "finished_at": "2026-11-22T15:51:45.510122+00:00"
+      }
+    ],
+    "documents": [],
+    "evidence": [],
+    "report": "# offline synthetic UI scenario\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- offline\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Only declared HTML or plain-text pages are supported.\n- No source material available for GPTR synthesis.",
+    "gaps": [
+      "web: Only declared HTML or plain-text pages are supported.",
+      "No source material available for GPTR synthesis."
+    ],
+    "revisions": [],
+    "calls_reserved": 1,
+    "_storage_version": 7,
+    "request_origin": "direct_request",
+    "evidence_schema_version": 2,
+    "evidence_coverage": {
+      "schema_version": 2,
+      "stored_windows": 0,
+      "task_limit": 240,
+      "complete": true,
+      "fact_verified": false
+    },
+    "assessments": [],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    },
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    },
+    "model_run": {
+      "status": "failed",
+      "outcome": "unknown_until_worker_returns"
+    }
+  }
+]

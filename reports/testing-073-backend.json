@@ -1,0 +1,2464 @@
+{
+  "freeze": "fa0be38 backend snapshot",
+  "checks": [
+    {
+      "name": "simulated source/model success persists separate unknown baseline and supported model cells",
+      "status": "pass",
+      "real_model_calls": 0,
+      "simulated_model_calls": 1
+    },
+    {
+      "name": "zero-budget URL queue then explicit one-call recovery fetches only new URL, no model restart",
+      "status": "pass"
+    },
+    {
+      "name": "explicit report-only mock starts with new bound limit; cancellation preserves unknown without source or auto retry",
+      "status": "pass"
+    }
+  ],
+  "fixtures": {
+    "assessment_overlay_task": {
+      "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+      "revision_id": 1,
+      "status": "completed",
+      "created_at": "2026-11-22T15:52:22.239491+00:00",
+      "updated_at": "2026-11-22T15:52:22.451492+00:00",
+      "brief": {
+        "query": "offline synthetic UI scenario",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "offline"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": true,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/a"
+        ],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 1,
+        "max_results": 2
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "offline synthetic UI scenario",
+          "status": "success",
+          "started_at": "2026-11-22T15:52:22.248991+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "finished_at": "2026-11-22T15:52:22.435989+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "platform": "web",
+          "original_id": "https://example.com/a",
+          "url": "https://example.com/a",
+          "requested_url": "https://example.com/a",
+          "title": "Synthetic offline source",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+          "query": "offline synthetic UI scenario",
+          "description": "Synthetic offline source\noffline evidence https://example.com/a",
+          "content": "Synthetic offline source\noffline evidence https://example.com/a",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+            "content_type": "text/html",
+            "bytes_received": 103,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+          "evidence_ids": [
+            "d13ca3f5a533905549905f58",
+            "d6f094c469f0845acf1682ea"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 24,
+                "covered_chars": 24,
+                "covered_ranges": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 63,
+                "covered_chars": 63,
+                "covered_ranges": [
+                  [
+                    0,
+                    63
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 87,
+            "covered_chars": 87,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d13ca3f5a533905549905f58",
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "quote": "Synthetic offline source",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 24,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "d6f094c469f0845acf1682ea",
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 63,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+      "gaps": [],
+      "revisions": [],
+      "calls_reserved": 1,
+      "_storage_version": 8,
+      "request_origin": "direct_request",
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 2,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "offline",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      },
+      "model_run": {
+        "status": "success",
+        "outcome": "unknown_until_worker_returns",
+        "reserved_budget": {
+          "max_calls": 2,
+          "max_total_input_bytes": 100000,
+          "max_total_output_tokens": 256
+        },
+        "ledger": [
+          {
+            "status": "success",
+            "simulated": true
+          }
+        ],
+        "engine": "GPTResearcher 0.17.0"
+      },
+      "assessment_run": {
+        "status": "completed",
+        "result": {
+          "validation_status": "fixture_only",
+          "assessments": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "conditions": [
+                {
+                  "condition_id": "c000",
+                  "condition": "offline",
+                  "status": "supported",
+                  "reason": "SIMULATED_RESULT",
+                  "evidence_ids": [
+                    "d13ca3f5a533905549905f58"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "after_sources_resume": {
+      "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+      "revision_id": 3,
+      "status": "partial",
+      "created_at": "2026-11-22T15:52:22.239491+00:00",
+      "updated_at": "2026-11-22T15:52:22.485990+00:00",
+      "brief": {
+        "query": "offline synthetic UI scenario",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "offline"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/a"
+        ],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 2,
+        "max_results": 2
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "offline synthetic UI scenario",
+          "status": "success",
+          "started_at": "2026-11-22T15:52:22.248991+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "finished_at": "2026-11-22T15:52:22.435989+00:00"
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "offline synthetic UI scenario",
+          "status": "success",
+          "started_at": "2026-11-22T15:52:22.474492+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/b",
+          "source_revision": 3,
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "final_url": "https://example.com/b",
+          "finished_at": "2026-11-22T15:52:22.478991+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "platform": "web",
+          "original_id": "https://example.com/a",
+          "url": "https://example.com/a",
+          "requested_url": "https://example.com/a",
+          "title": "Synthetic offline source",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+          "query": "offline synthetic UI scenario",
+          "description": "Synthetic offline source\noffline evidence https://example.com/a",
+          "content": "Synthetic offline source\noffline evidence https://example.com/a",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+            "content_type": "text/html",
+            "bytes_received": 103,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+          "evidence_ids": [
+            "d13ca3f5a533905549905f58",
+            "d6f094c469f0845acf1682ea"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 24,
+                "covered_chars": 24,
+                "covered_ranges": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 63,
+                "covered_chars": 63,
+                "covered_ranges": [
+                  [
+                    0,
+                    63
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 87,
+            "covered_chars": 87,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        },
+        {
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "platform": "web",
+          "original_id": "https://example.com/b",
+          "url": "https://example.com/b",
+          "requested_url": "https://example.com/b",
+          "title": "Synthetic offline source",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T15:52:22.478491+00:00",
+          "query": "offline synthetic UI scenario",
+          "description": "Synthetic offline source\noffline evidence https://example.com/b",
+          "content": "Synthetic offline source\noffline evidence https://example.com/b",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7523b9c3df594be1bf7f98395b9cce40ccb2f53953dacbaf1508533c758cdc59",
+            "content_type": "text/html",
+            "bytes_received": 103,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "content_hash": "41fd9f8fb421c8dfd9d5af75d6ef22093c3e4d32b57c75c45583a1f8b0a303b5",
+          "evidence_ids": [
+            "36145496485b5bdf452281b2",
+            "665ce7fe66ea7bc7024cc85b"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 24,
+                "covered_chars": 24,
+                "covered_ranges": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 63,
+                "covered_chars": 63,
+                "covered_ranges": [
+                  [
+                    0,
+                    63
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 87,
+            "covered_chars": 87,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d13ca3f5a533905549905f58",
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "quote": "Synthetic offline source",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 24,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "d6f094c469f0845acf1682ea",
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 63,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "36145496485b5bdf452281b2",
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "quote": "Synthetic offline source",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 24,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "665ce7fe66ea7bc7024cc85b",
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "quote": "Synthetic offline source\noffline evidence https://example.com/b",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 63,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "d3811bb39477c4a561db9a7370341babae74dc65fa149893017382a5cb53dcca",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+      "gaps": [
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ],
+      "revisions": [
+        {
+          "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+          "revision_id": 1,
+          "brief": {
+            "query": "offline synthetic UI scenario",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [
+              "offline"
+            ],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": true,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/a"
+            ],
+            "discovery_mode": null,
+            "host_discovery": null,
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 1,
+            "max_results": 2
+          },
+          "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+          "documents": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "platform": "web",
+              "original_id": "https://example.com/a",
+              "url": "https://example.com/a",
+              "requested_url": "https://example.com/a",
+              "title": "Synthetic offline source",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+              "query": "offline synthetic UI scenario",
+              "description": "Synthetic offline source\noffline evidence https://example.com/a",
+              "content": "Synthetic offline source\noffline evidence https://example.com/a",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+                "content_type": "text/html",
+                "bytes_received": 103,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+              "evidence_ids": [
+                "d13ca3f5a533905549905f58",
+                "d6f094c469f0845acf1682ea"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 24,
+                    "covered_chars": 24,
+                    "covered_ranges": [
+                      [
+                        0,
+                        24
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 63,
+                    "covered_chars": 63,
+                    "covered_ranges": [
+                      [
+                        0,
+                        63
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 87,
+                "covered_chars": 87,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "d13ca3f5a533905549905f58",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 24,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "d6f094c469f0845acf1682ea",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 63,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 2,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 1,
+              "conditions": [
+                {
+                  "condition": "offline",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            }
+          ],
+          "model_run": {
+            "status": "success",
+            "outcome": "unknown_until_worker_returns",
+            "reserved_budget": {
+              "max_calls": 2,
+              "max_total_input_bytes": 100000,
+              "max_total_output_tokens": 256
+            },
+            "ledger": [
+              {
+                "status": "success",
+                "simulated": true
+              }
+            ],
+            "engine": "GPTResearcher 0.17.0"
+          },
+          "assessment_run": {
+            "status": "completed",
+            "result": {
+              "validation_status": "fixture_only",
+              "assessments": [
+                {
+                  "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+                  "conditions": [
+                    {
+                      "condition_id": "c000",
+                      "condition": "offline",
+                      "status": "supported",
+                      "reason": "SIMULATED_RESULT",
+                      "evidence_ids": [
+                        "d13ca3f5a533905549905f58"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 1,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "offline synthetic UI scenario",
+              "status": "success",
+              "started_at": "2026-11-22T15:52:22.248991+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T15:52:22.435989+00:00"
+            }
+          ],
+          "url_ingestion": null,
+          "pending_url_ids": null,
+          "url_ingestion_revision": null,
+          "host_discovery_reads": null,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+            "revision_id": 1
+          }
+        },
+        {
+          "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+          "revision_id": 2,
+          "brief": {
+            "query": "offline synthetic UI scenario",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [
+              "offline"
+            ],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": false,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/a"
+            ],
+            "discovery_mode": null,
+            "host_discovery": null,
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 1,
+            "max_results": 2
+          },
+          "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+          "documents": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "platform": "web",
+              "original_id": "https://example.com/a",
+              "url": "https://example.com/a",
+              "requested_url": "https://example.com/a",
+              "title": "Synthetic offline source",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+              "query": "offline synthetic UI scenario",
+              "description": "Synthetic offline source\noffline evidence https://example.com/a",
+              "content": "Synthetic offline source\noffline evidence https://example.com/a",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+                "content_type": "text/html",
+                "bytes_received": 103,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+              "evidence_ids": [
+                "d13ca3f5a533905549905f58",
+                "d6f094c469f0845acf1682ea"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 24,
+                    "covered_chars": 24,
+                    "covered_ranges": [
+                      [
+                        0,
+                        24
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 63,
+                    "covered_chars": 63,
+                    "covered_ranges": [
+                      [
+                        0,
+                        63
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 87,
+                "covered_chars": 87,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "d13ca3f5a533905549905f58",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 24,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "d6f094c469f0845acf1682ea",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 63,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 2,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 2,
+              "conditions": [
+                {
+                  "condition": "offline",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            }
+          ],
+          "model_run": null,
+          "assessment_run": null,
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true,
+            "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 2,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "offline synthetic UI scenario",
+              "status": "success",
+              "started_at": "2026-11-22T15:52:22.248991+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T15:52:22.435989+00:00"
+            }
+          ],
+          "url_ingestion": [
+            {
+              "url": "https://example.com/b",
+              "status": "pending",
+              "origin": "additional_url",
+              "prior_read_status": "unconfirmed",
+              "added_revision": 2,
+              "attempts": [],
+              "discovery_result_ids": []
+            }
+          ],
+          "pending_url_ids": [
+            "https://example.com/b"
+          ],
+          "url_ingestion_revision": 2,
+          "host_discovery_reads": null,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+            "revision_id": 2
+          }
+        }
+      ],
+      "calls_reserved": 2,
+      "_storage_version": 15,
+      "request_origin": "direct_request",
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 4,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 3,
+          "conditions": [
+            {
+              "condition": "offline",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        },
+        {
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 3,
+          "conditions": [
+            {
+              "condition": "offline",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 3,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "revision_delta": {
+        "reused_document_ids": [
+          "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac"
+        ],
+        "new_source_calls": 1,
+        "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+        "start_calls_reserved": 1,
+        "resumed_from": "partial",
+        "resume_policy": "Explicit fresh source requests only; old unknown outcomes retained; no model restart.",
+        "supplemental_queries": {},
+        "additional_source_urls": [],
+        "ignored_source_urls": [],
+        "selected_url_work": [
+          "https://example.com/b"
+        ]
+      },
+      "revision_call_limit": 2,
+      "url_ingestion": [
+        {
+          "url": "https://example.com/b",
+          "status": "success",
+          "origin": "additional_url",
+          "prior_read_status": "unconfirmed",
+          "added_revision": 2,
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 3,
+              "status": "success"
+            }
+          ],
+          "discovery_result_ids": [],
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "final_url": "https://example.com/b"
+        }
+      ],
+      "pending_url_ids": [
+        "https://example.com/b"
+      ],
+      "url_ingestion_revision": 3,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true,
+        "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+      }
+    },
+    "cancelled_model": {
+      "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+      "revision_id": 4,
+      "status": "cancelled",
+      "created_at": "2026-11-22T15:52:22.239491+00:00",
+      "updated_at": "2026-11-22T15:52:22.521493+00:00",
+      "brief": {
+        "query": "offline synthetic UI scenario",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "offline"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": true,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/a"
+        ],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 2,
+        "max_results": 2
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "offline synthetic UI scenario",
+          "status": "success",
+          "started_at": "2026-11-22T15:52:22.248991+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "finished_at": "2026-11-22T15:52:22.435989+00:00"
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "offline synthetic UI scenario",
+          "status": "success",
+          "started_at": "2026-11-22T15:52:22.474492+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/b",
+          "source_revision": 3,
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "final_url": "https://example.com/b",
+          "finished_at": "2026-11-22T15:52:22.478991+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "platform": "web",
+          "original_id": "https://example.com/a",
+          "url": "https://example.com/a",
+          "requested_url": "https://example.com/a",
+          "title": "Synthetic offline source",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+          "query": "offline synthetic UI scenario",
+          "description": "Synthetic offline source\noffline evidence https://example.com/a",
+          "content": "Synthetic offline source\noffline evidence https://example.com/a",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+            "content_type": "text/html",
+            "bytes_received": 103,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+          "evidence_ids": [
+            "d13ca3f5a533905549905f58",
+            "d6f094c469f0845acf1682ea"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 24,
+                "covered_chars": 24,
+                "covered_ranges": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 63,
+                "covered_chars": 63,
+                "covered_ranges": [
+                  [
+                    0,
+                    63
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 87,
+            "covered_chars": 87,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        },
+        {
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "platform": "web",
+          "original_id": "https://example.com/b",
+          "url": "https://example.com/b",
+          "requested_url": "https://example.com/b",
+          "title": "Synthetic offline source",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T15:52:22.478491+00:00",
+          "query": "offline synthetic UI scenario",
+          "description": "Synthetic offline source\noffline evidence https://example.com/b",
+          "content": "Synthetic offline source\noffline evidence https://example.com/b",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7523b9c3df594be1bf7f98395b9cce40ccb2f53953dacbaf1508533c758cdc59",
+            "content_type": "text/html",
+            "bytes_received": 103,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "content_hash": "41fd9f8fb421c8dfd9d5af75d6ef22093c3e4d32b57c75c45583a1f8b0a303b5",
+          "evidence_ids": [
+            "36145496485b5bdf452281b2",
+            "665ce7fe66ea7bc7024cc85b"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 24,
+                "covered_chars": 24,
+                "covered_ranges": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 63,
+                "covered_chars": 63,
+                "covered_ranges": [
+                  [
+                    0,
+                    63
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 87,
+            "covered_chars": 87,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d13ca3f5a533905549905f58",
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "quote": "Synthetic offline source",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 24,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "d6f094c469f0845acf1682ea",
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 63,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "36145496485b5bdf452281b2",
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "quote": "Synthetic offline source",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 24,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "665ce7fe66ea7bc7024cc85b",
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "quote": "Synthetic offline source\noffline evidence https://example.com/b",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 63,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "d3811bb39477c4a561db9a7370341babae74dc65fa149893017382a5cb53dcca",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# offline synthetic UI scenario\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- offline\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Synthetic offline source — https://example.com/a (page_text) — 当前过滤后候选；相关性与硬条件未核实\n- Synthetic offline source — https://example.com/b (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.\n- Cancelled; dispatched requests cannot be recalled.",
+      "gaps": [
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Cancelled; dispatched requests cannot be recalled."
+      ],
+      "revisions": [
+        {
+          "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+          "revision_id": 1,
+          "brief": {
+            "query": "offline synthetic UI scenario",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [
+              "offline"
+            ],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": true,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/a"
+            ],
+            "discovery_mode": null,
+            "host_discovery": null,
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 1,
+            "max_results": 2
+          },
+          "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+          "documents": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "platform": "web",
+              "original_id": "https://example.com/a",
+              "url": "https://example.com/a",
+              "requested_url": "https://example.com/a",
+              "title": "Synthetic offline source",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+              "query": "offline synthetic UI scenario",
+              "description": "Synthetic offline source\noffline evidence https://example.com/a",
+              "content": "Synthetic offline source\noffline evidence https://example.com/a",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+                "content_type": "text/html",
+                "bytes_received": 103,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+              "evidence_ids": [
+                "d13ca3f5a533905549905f58",
+                "d6f094c469f0845acf1682ea"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 24,
+                    "covered_chars": 24,
+                    "covered_ranges": [
+                      [
+                        0,
+                        24
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 63,
+                    "covered_chars": 63,
+                    "covered_ranges": [
+                      [
+                        0,
+                        63
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 87,
+                "covered_chars": 87,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "d13ca3f5a533905549905f58",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 24,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "d6f094c469f0845acf1682ea",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 63,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 2,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 1,
+              "conditions": [
+                {
+                  "condition": "offline",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            }
+          ],
+          "model_run": {
+            "status": "success",
+            "outcome": "unknown_until_worker_returns",
+            "reserved_budget": {
+              "max_calls": 2,
+              "max_total_input_bytes": 100000,
+              "max_total_output_tokens": 256
+            },
+            "ledger": [
+              {
+                "status": "success",
+                "simulated": true
+              }
+            ],
+            "engine": "GPTResearcher 0.17.0"
+          },
+          "assessment_run": {
+            "status": "completed",
+            "result": {
+              "validation_status": "fixture_only",
+              "assessments": [
+                {
+                  "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+                  "conditions": [
+                    {
+                      "condition_id": "c000",
+                      "condition": "offline",
+                      "status": "supported",
+                      "reason": "SIMULATED_RESULT",
+                      "evidence_ids": [
+                        "d13ca3f5a533905549905f58"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 1,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "offline synthetic UI scenario",
+              "status": "success",
+              "started_at": "2026-11-22T15:52:22.248991+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T15:52:22.435989+00:00"
+            }
+          ],
+          "url_ingestion": null,
+          "pending_url_ids": null,
+          "url_ingestion_revision": null,
+          "host_discovery_reads": null,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+            "revision_id": 1
+          }
+        },
+        {
+          "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+          "revision_id": 2,
+          "brief": {
+            "query": "offline synthetic UI scenario",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [
+              "offline"
+            ],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": false,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/a"
+            ],
+            "discovery_mode": null,
+            "host_discovery": null,
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 1,
+            "max_results": 2
+          },
+          "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+          "documents": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "platform": "web",
+              "original_id": "https://example.com/a",
+              "url": "https://example.com/a",
+              "requested_url": "https://example.com/a",
+              "title": "Synthetic offline source",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+              "query": "offline synthetic UI scenario",
+              "description": "Synthetic offline source\noffline evidence https://example.com/a",
+              "content": "Synthetic offline source\noffline evidence https://example.com/a",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+                "content_type": "text/html",
+                "bytes_received": 103,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+              "evidence_ids": [
+                "d13ca3f5a533905549905f58",
+                "d6f094c469f0845acf1682ea"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 24,
+                    "covered_chars": 24,
+                    "covered_ranges": [
+                      [
+                        0,
+                        24
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 63,
+                    "covered_chars": 63,
+                    "covered_ranges": [
+                      [
+                        0,
+                        63
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 87,
+                "covered_chars": 87,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "d13ca3f5a533905549905f58",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 24,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "d6f094c469f0845acf1682ea",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 63,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 2,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 2,
+              "conditions": [
+                {
+                  "condition": "offline",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            }
+          ],
+          "model_run": null,
+          "assessment_run": null,
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true,
+            "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 2,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "offline synthetic UI scenario",
+              "status": "success",
+              "started_at": "2026-11-22T15:52:22.248991+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T15:52:22.435989+00:00"
+            }
+          ],
+          "url_ingestion": [
+            {
+              "url": "https://example.com/b",
+              "status": "pending",
+              "origin": "additional_url",
+              "prior_read_status": "unconfirmed",
+              "added_revision": 2,
+              "attempts": [],
+              "discovery_result_ids": []
+            }
+          ],
+          "pending_url_ids": [
+            "https://example.com/b"
+          ],
+          "url_ingestion_revision": 2,
+          "host_discovery_reads": null,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+            "revision_id": 2
+          }
+        },
+        {
+          "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+          "revision_id": 3,
+          "brief": {
+            "query": "offline synthetic UI scenario",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [
+              "offline"
+            ],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": false,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/a"
+            ],
+            "discovery_mode": null,
+            "host_discovery": null,
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 2,
+            "max_results": 2
+          },
+          "report": "# SYNTHETIC MODEL REPORT\n\nNot a real model result.",
+          "documents": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "platform": "web",
+              "original_id": "https://example.com/a",
+              "url": "https://example.com/a",
+              "requested_url": "https://example.com/a",
+              "title": "Synthetic offline source",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T15:52:22.435989+00:00",
+              "query": "offline synthetic UI scenario",
+              "description": "Synthetic offline source\noffline evidence https://example.com/a",
+              "content": "Synthetic offline source\noffline evidence https://example.com/a",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "fbe3afa8a97e8222ce4dc7ae7bec26c81ec82100bf2a213bb87cd990eabd0beb",
+                "content_type": "text/html",
+                "bytes_received": 103,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "content_hash": "fd2201102ec6d264fd74ad8759611cb55de0227cbe49f34098fc78e51274c335",
+              "evidence_ids": [
+                "d13ca3f5a533905549905f58",
+                "d6f094c469f0845acf1682ea"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 24,
+                    "covered_chars": 24,
+                    "covered_ranges": [
+                      [
+                        0,
+                        24
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 63,
+                    "covered_chars": 63,
+                    "covered_ranges": [
+                      [
+                        0,
+                        63
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 87,
+                "covered_chars": 87,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            },
+            {
+              "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+              "platform": "web",
+              "original_id": "https://example.com/b",
+              "url": "https://example.com/b",
+              "requested_url": "https://example.com/b",
+              "title": "Synthetic offline source",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T15:52:22.478491+00:00",
+              "query": "offline synthetic UI scenario",
+              "description": "Synthetic offline source\noffline evidence https://example.com/b",
+              "content": "Synthetic offline source\noffline evidence https://example.com/b",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "7523b9c3df594be1bf7f98395b9cce40ccb2f53953dacbaf1508533c758cdc59",
+                "content_type": "text/html",
+                "bytes_received": 103,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "content_hash": "41fd9f8fb421c8dfd9d5af75d6ef22093c3e4d32b57c75c45583a1f8b0a303b5",
+              "evidence_ids": [
+                "36145496485b5bdf452281b2",
+                "665ce7fe66ea7bc7024cc85b"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 24,
+                    "covered_chars": 24,
+                    "covered_ranges": [
+                      [
+                        0,
+                        24
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 63,
+                    "covered_chars": 63,
+                    "covered_ranges": [
+                      [
+                        0,
+                        63
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 87,
+                "covered_chars": 87,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "d13ca3f5a533905549905f58",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 24,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "d6f094c469f0845acf1682ea",
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "quote": "Synthetic offline source\noffline evidence https://example.com/a",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 63,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "efc4d3a485ecbf0aaff6b94c5e386baf9e16ad1aefd6e136659d7586320e1dca",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "36145496485b5bdf452281b2",
+              "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+              "quote": "Synthetic offline source",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 24,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "bf27ed2f143ef804f645c72fd5510a938d0d15c050bcccc1f0fa3f0d50b5c596",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "665ce7fe66ea7bc7024cc85b",
+              "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+              "quote": "Synthetic offline source\noffline evidence https://example.com/b",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 63,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "d3811bb39477c4a561db9a7370341babae74dc65fa149893017382a5cb53dcca",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 4,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 3,
+              "conditions": [
+                {
+                  "condition": "offline",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            },
+            {
+              "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 3,
+              "conditions": [
+                {
+                  "condition": "offline",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            }
+          ],
+          "model_run": null,
+          "assessment_run": null,
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+              "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true,
+            "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 3,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "offline synthetic UI scenario",
+              "status": "success",
+              "started_at": "2026-11-22T15:52:22.248991+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T15:52:22.435989+00:00"
+            },
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "offline synthetic UI scenario",
+              "status": "success",
+              "started_at": "2026-11-22T15:52:22.474492+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "requested_url": "https://example.com/b",
+              "source_revision": 3,
+              "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+              "final_url": "https://example.com/b",
+              "finished_at": "2026-11-22T15:52:22.478991+00:00"
+            }
+          ],
+          "url_ingestion": [
+            {
+              "url": "https://example.com/b",
+              "status": "success",
+              "origin": "additional_url",
+              "prior_read_status": "unconfirmed",
+              "added_revision": 2,
+              "attempts": [
+                {
+                  "run_index": 1,
+                  "revision_id": 3,
+                  "status": "success"
+                }
+              ],
+              "discovery_result_ids": [],
+              "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+              "final_url": "https://example.com/b"
+            }
+          ],
+          "pending_url_ids": [
+            "https://example.com/b"
+          ],
+          "url_ingestion_revision": 3,
+          "host_discovery_reads": null,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+            "revision_id": 3
+          }
+        }
+      ],
+      "calls_reserved": 2,
+      "_storage_version": 22,
+      "request_origin": "direct_request",
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 4,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 4,
+          "conditions": [
+            {
+              "condition": "offline",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        },
+        {
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 4,
+          "conditions": [
+            {
+              "condition": "offline",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 4,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "revision_delta": {
+        "reused_document_ids": [
+          "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b"
+        ],
+        "new_source_calls": 0,
+        "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+        "start_calls_reserved": 2,
+        "resumed_from": "partial",
+        "resume_policy": "Explicit report regeneration from saved sources; new model ledger; no source calls.",
+        "model_call_limit": 1
+      },
+      "revision_call_limit": 2,
+      "url_ingestion": [
+        {
+          "url": "https://example.com/b",
+          "status": "success",
+          "origin": "additional_url",
+          "prior_read_status": "unconfirmed",
+          "added_revision": 2,
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 3,
+              "status": "success"
+            }
+          ],
+          "discovery_result_ids": [],
+          "document_id": "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b",
+          "final_url": "https://example.com/b"
+        }
+      ],
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:2dce0a4c50441bfccfa9caf4b58c3cba6e06c420505dd829f0436de1aa44baac",
+          "web:d7fe568b31ae0fb9ee8a1311409b521aeb6a1b50f459bdf15c6f4a3f29dde53b"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      },
+      "model_resume_max_calls": 1,
+      "resume_mode": "report",
+      "model_run": {
+        "status": "unknown",
+        "outcome": "unknown_until_worker_returns",
+        "reserved_budget": {
+          "max_calls": 1,
+          "max_total_input_bytes": 100000,
+          "max_total_output_tokens": 128
+        }
+      }
+    }
+  },
+  "source_transport_calls": [
+    "https://example.com/a",
+    "https://example.com/b"
+  ],
+  "simulated_models": [
+    {
+      "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+      "revision": 1,
+      "limit": 2
+    },
+    {
+      "task_id": "15eab0e0a77446f983fed2e404b9fbf7",
+      "revision": 4,
+      "limit": 1
+    }
+  ],
+  "unmocked_attempts": [],
+  "scope": "Real isolated ASGI/service/SQLite and public-web parser; source transport + model_config/synthesize are synthetic. No live model/provider or semantic validation; no new HTTP server.",
+  "harness_corrections": [
+    "Synthetic transport Content-Type key changed to lowercase internal response convention; initial unsupported_content outcome retained.",
+    "calls_reserved is cumulative; check new consumption as calls_reserved minus revision_delta.start_calls_reserved. Initial overstrict absolute1 assertion retained."
+  ]
+}
