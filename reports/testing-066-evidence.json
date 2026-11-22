@@ -1,0 +1,2571 @@
+{
+  "iteration": 66,
+  "freeze": "f4dbcbb",
+  "plan": "reports/testing-host-discovery-plan-065.html",
+  "checks": [
+    {
+      "name": "HD01 top Brief and nested extras rejected API before writes",
+      "status": "pass"
+    },
+    {
+      "name": "HD02 frozen limits10 candidates2 runs1000snippet strict counts IDs and ranks",
+      "status": "pass"
+    },
+    {
+      "name": "HD03 selected whitelist equality URL safety domain case normalization query distinction",
+      "status": "pass"
+    },
+    {
+      "name": "HD04 duplicate selected URL one request preserves both candidate IDs",
+      "status": "pass"
+    },
+    {
+      "name": "HD05 fake receipt and knownfee remain declarations no authentication no requests",
+      "status": "pass"
+    },
+    {
+      "name": "HD06 actual API worker selected fetch only persistent reservation candidate document mapping",
+      "status": "pass"
+    },
+    {
+      "name": "HD07 failure candidate retained no snippet body or retry successful A remains",
+      "status": "pass"
+    },
+    {
+      "name": "HD08 budget0and1 pending candidates separate host count and null provider requests",
+      "status": "pass"
+    },
+    {
+      "name": "HD09 actual cancellation preserves success unknown association budget and read-only reopen",
+      "status": "pass"
+    },
+    {
+      "name": "HD10 snippets titles tool metadata absent evidence safe model payload assessment messages",
+      "status": "pass"
+    },
+    {
+      "name": "HD11 nested discovery changes new hash old confirmation rejected current start idempotent",
+      "status": "pass"
+    },
+    {
+      "name": "HD13 incremental host records and assessment conflict explicitly422 no mutation",
+      "status": "pass"
+    },
+    {
+      "name": "HD14 ordinary append works plain and host task preserves old chain no false B attribution",
+      "status": "pass"
+    },
+    {
+      "name": "HD17 safe fence longer than injected backticks JSON full metadata Markdown omits snippets",
+      "status": "pass"
+    },
+    {
+      "name": "HD18 Store reopen caller-copy and GET export preserve history rows zero requests",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "many_to_one": [
+      {
+        "url": "https://example.com/A",
+        "discovery_result_ids": [
+          "c0",
+          "c1"
+        ],
+        "status": "success",
+        "attempts": [
+          {
+            "run_index": 0,
+            "revision_id": 1,
+            "status": "success"
+          }
+        ],
+        "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+        "final_url": "https://example.com/A",
+        "evidence_ids": [
+          "d8e1b7909684fa4ca04635cf",
+          "848d19d6e149409d4b9c25a0"
+        ]
+      }
+    ],
+    "trust_declaration": {
+      "scope": "Client-declared host discovery, not authenticated; snippets are not fetched body or model evidence. Plugin requests exclude host calls; fee declarations are not billing verification.",
+      "discovery_mode": "host_discovered",
+      "host": "codex",
+      "trust": "receipt_available",
+      "accounting": {
+        "host_tool_calls_observed": 1,
+        "underlying_provider_requests": null,
+        "non_token_fee_status": "verified_no_incremental",
+        "fee_basis_reference": "FAKE_FEE_BASIS"
+      },
+      "runs": [
+        {
+          "run_id": "r0",
+          "query": "discovery fixture",
+          "observed_at": "2026-11-22T08:00:00Z",
+          "tool_name": "synthetic.tool",
+          "call_reference": "FAKE_DECLARED_RECEIPT",
+          "reference_kind": "tool_call",
+          "outcome": "results",
+          "returned_count": 2,
+          "omitted_count": 0,
+          "receipt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "results": [
+            {
+              "result_id": "c0",
+              "rank": 1,
+              "url": "https://example.com/A",
+              "selected": true,
+              "selection_reason": "explicit selection"
+            },
+            {
+              "result_id": "unselected",
+              "rank": 2,
+              "url": "https://example.com/C",
+              "selected": false,
+              "selection_reason": "explicit selection"
+            }
+          ]
+        }
+      ],
+      "plugin_reads": [
+        {
+          "url": "https://example.com/A",
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "status": "pending",
+          "attempts": [],
+          "error": "Task call limit reached; no request sent."
+        }
+      ],
+      "plugin_source_calls_reserved": 0,
+      "plugin_scope": "All plugin sources; not host search calls"
+    },
+    "success": {
+      "task_id": "2b10849f7f2c464db15d1c359c6fc1b2",
+      "revision_id": 1,
+      "status": "completed",
+      "created_at": "2026-11-22T08:35:44.426940+00:00",
+      "updated_at": "2026-11-22T08:35:44.484441+00:00",
+      "brief": {
+        "query": "Independent provenance fixture",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "BODY_ONLY supports source statement"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/A",
+          "https://example.com/B"
+        ],
+        "discovery_mode": "host_discovered",
+        "host_discovery": {
+          "schema_version": 1,
+          "host": "codex",
+          "trust": "host_attested",
+          "runs": [
+            {
+              "run_id": "r0",
+              "query": "discovery fixture",
+              "observed_at": "2026-11-22T08:00:00Z",
+              "tool_name": "synthetic.tool",
+              "call_reference": null,
+              "reference_kind": "unavailable",
+              "outcome": "results",
+              "results": [
+                {
+                  "result_id": "c0",
+                  "rank": 1,
+                  "url": "https://example.com/A",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "c1",
+                  "rank": 2,
+                  "url": "https://example.com/B",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "unselected",
+                  "rank": 3,
+                  "url": "https://example.com/C",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": false,
+                  "selection_reason": "explicit selection"
+                }
+              ],
+              "returned_count": 3,
+              "omitted_count": 0,
+              "receipt_hash": null
+            }
+          ],
+          "accounting": {
+            "host_tool_calls_observed": 1,
+            "underlying_provider_requests": null,
+            "non_token_fee_status": "unknown",
+            "fee_basis_reference": null
+          }
+        },
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 2,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:44.443940+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/A",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "finished_at": "2026-11-22T08:35:44.455440+00:00",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:44.463440+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/B",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "final_url": "https://example.com/B",
+          "finished_at": "2026-11-22T08:35:44.475441+00:00",
+          "evidence_ids": [
+            "fdf38a106c3a9fc5263b07db",
+            "3416c5dc269740cf7965197c"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "platform": "web",
+          "original_id": "https://example.com/A",
+          "url": "https://example.com/A",
+          "requested_url": "https://example.com/A",
+          "title": "BODY_ONLY Fixture /A",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:44.455440+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "content": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7c3fe51d05f1bc13d24e2c3181958194b87696a9439dbac37f413c76b645ce28",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "plugin_source_revision": 1,
+          "content_hash": "50403394c524e598c52b76344fab838c0d61ff581eb6628515bda87afd87ab82",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        },
+        {
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "platform": "web",
+          "original_id": "https://example.com/B",
+          "url": "https://example.com/B",
+          "requested_url": "https://example.com/B",
+          "title": "BODY_ONLY Fixture /B",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:44.475441+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /B\nSaved synthetic text at https://example.com/B",
+          "content": "BODY_ONLY Fixture /B\nSaved synthetic text at https://example.com/B",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7d330193c51dc593efa6ba11bb1599b8684488957c04f23a0192542ce42c2b59",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "plugin_source_revision": 1,
+          "content_hash": "2c9458bd58a0faf60cb196324d4fb3cbe2ebadea3ba8588cc16d5f06c79c1766",
+          "evidence_ids": [
+            "fdf38a106c3a9fc5263b07db",
+            "3416c5dc269740cf7965197c"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d8e1b7909684fa4ca04635cf",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "a7f49fbcd6d8f3eddd76ffac5fc7f22f220e240ff21f3cf0e202d6522caa6060",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "848d19d6e149409d4b9c25a0",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "0d15cb81b7083d7b0c02513d10950fa260e64659037ffd30ef61c7391bb89429",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "fdf38a106c3a9fc5263b07db",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "quote": "BODY_ONLY Fixture /B",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "b909cf6d6d24bd997c00a6ffe169cd57518f24b913d436a6461f70a8693c268c",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "3416c5dc269740cf7965197c",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "quote": "BODY_ONLY Fixture /B\nSaved synthetic text at https://example.com/B",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bd8d4a758c6ef4958500e1edee30a6a5579a97dc720a0d12809465cfbfb51725",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- BODY_ONLY Fixture /A — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n- BODY_ONLY Fixture /B — https://example.com/B (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+      "gaps": [],
+      "revisions": [],
+      "calls_reserved": 2,
+      "_storage_version": 11,
+      "request_origin": "direct_request",
+      "host_discovery_reads": [
+        {
+          "url": "https://example.com/A",
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "status": "success",
+          "attempts": [
+            {
+              "run_index": 0,
+              "revision_id": 1,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "url": "https://example.com/B",
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "status": "success",
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 1,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "final_url": "https://example.com/B",
+          "evidence_ids": [
+            "fdf38a106c3a9fc5263b07db",
+            "3416c5dc269740cf7965197c"
+          ]
+        }
+      ],
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 4,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        },
+        {
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    "failed": {
+      "task_id": "132090dd856741be993efaea61279dac",
+      "revision_id": 1,
+      "status": "partial",
+      "created_at": "2026-11-22T08:35:44.493942+00:00",
+      "updated_at": "2026-11-22T08:35:44.549941+00:00",
+      "brief": {
+        "query": "Independent provenance fixture",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "BODY_ONLY supports source statement"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/A",
+          "https://example.com/B"
+        ],
+        "discovery_mode": "host_discovered",
+        "host_discovery": {
+          "schema_version": 1,
+          "host": "codex",
+          "trust": "host_attested",
+          "runs": [
+            {
+              "run_id": "r0",
+              "query": "discovery fixture",
+              "observed_at": "2026-11-22T08:00:00Z",
+              "tool_name": "synthetic.tool",
+              "call_reference": null,
+              "reference_kind": "unavailable",
+              "outcome": "results",
+              "results": [
+                {
+                  "result_id": "c0",
+                  "rank": 1,
+                  "url": "https://example.com/A",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "c1",
+                  "rank": 2,
+                  "url": "https://example.com/B",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "unselected",
+                  "rank": 3,
+                  "url": "https://example.com/C",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": false,
+                  "selection_reason": "explicit selection"
+                }
+              ],
+              "returned_count": 3,
+              "omitted_count": 0,
+              "receipt_hash": null
+            }
+          ],
+          "accounting": {
+            "host_tool_calls_observed": 1,
+            "underlying_provider_requests": null,
+            "non_token_fee_status": "unknown",
+            "fee_basis_reference": null
+          }
+        },
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 2,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:44.509438+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/A",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "finished_at": "2026-11-22T08:35:44.521440+00:00",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "failed",
+          "started_at": "2026-11-22T08:35:44.531941+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 0,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/B",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "error": "Public web HTTP 503; no retry.",
+          "finished_at": "2026-11-22T08:35:44.540441+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "platform": "web",
+          "original_id": "https://example.com/A",
+          "url": "https://example.com/A",
+          "requested_url": "https://example.com/A",
+          "title": "BODY_ONLY Fixture /A",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:44.521440+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "content": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7c3fe51d05f1bc13d24e2c3181958194b87696a9439dbac37f413c76b645ce28",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "plugin_source_revision": 1,
+          "content_hash": "50403394c524e598c52b76344fab838c0d61ff581eb6628515bda87afd87ab82",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d8e1b7909684fa4ca04635cf",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "a7f49fbcd6d8f3eddd76ffac5fc7f22f220e240ff21f3cf0e202d6522caa6060",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "848d19d6e149409d4b9c25a0",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "0d15cb81b7083d7b0c02513d10950fa260e64659037ffd30ef61c7391bb89429",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- BODY_ONLY Fixture /A — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Selected URL https://example.com/B: Public web HTTP 503; no retry.",
+      "gaps": [
+        "Selected URL https://example.com/B: Public web HTTP 503; no retry."
+      ],
+      "revisions": [],
+      "calls_reserved": 2,
+      "_storage_version": 11,
+      "request_origin": "direct_request",
+      "host_discovery_reads": [
+        {
+          "url": "https://example.com/A",
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "status": "success",
+          "attempts": [
+            {
+              "run_index": 0,
+              "revision_id": 1,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "url": "https://example.com/B",
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "status": "failed",
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 1,
+              "status": "failed"
+            }
+          ],
+          "error": "Public web HTTP 503; no retry."
+        }
+      ],
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 2,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    "short_budget": {
+      "task_id": "a48177a8d6014c079e8ea8622f5b1b58",
+      "revision_id": 1,
+      "status": "partial",
+      "created_at": "2026-11-22T08:35:44.595441+00:00",
+      "updated_at": "2026-11-22T08:35:44.638942+00:00",
+      "brief": {
+        "query": "Independent provenance fixture",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "BODY_ONLY supports source statement"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/A",
+          "https://example.com/B"
+        ],
+        "discovery_mode": "host_discovered",
+        "host_discovery": {
+          "schema_version": 1,
+          "host": "codex",
+          "trust": "host_attested",
+          "runs": [
+            {
+              "run_id": "r0",
+              "query": "discovery fixture",
+              "observed_at": "2026-11-22T08:00:00Z",
+              "tool_name": "synthetic.tool",
+              "call_reference": null,
+              "reference_kind": "unavailable",
+              "outcome": "results",
+              "results": [
+                {
+                  "result_id": "c0",
+                  "rank": 1,
+                  "url": "https://example.com/A",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "c1",
+                  "rank": 2,
+                  "url": "https://example.com/B",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "unselected",
+                  "rank": 3,
+                  "url": "https://example.com/C",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": false,
+                  "selection_reason": "explicit selection"
+                }
+              ],
+              "returned_count": 3,
+              "omitted_count": 0,
+              "receipt_hash": null
+            }
+          ],
+          "accounting": {
+            "host_tool_calls_observed": 1,
+            "underlying_provider_requests": null,
+            "non_token_fee_status": "unknown",
+            "fee_basis_reference": null
+          }
+        },
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 1,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:44.613940+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/A",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "finished_at": "2026-11-22T08:35:44.623941+00:00",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "platform": "web",
+          "original_id": "https://example.com/A",
+          "url": "https://example.com/A",
+          "requested_url": "https://example.com/A",
+          "title": "BODY_ONLY Fixture /A",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:44.623941+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "content": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7c3fe51d05f1bc13d24e2c3181958194b87696a9439dbac37f413c76b645ce28",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "plugin_source_revision": 1,
+          "content_hash": "50403394c524e598c52b76344fab838c0d61ff581eb6628515bda87afd87ab82",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d8e1b7909684fa4ca04635cf",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "a7f49fbcd6d8f3eddd76ffac5fc7f22f220e240ff21f3cf0e202d6522caa6060",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "848d19d6e149409d4b9c25a0",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "0d15cb81b7083d7b0c02513d10950fa260e64659037ffd30ef61c7391bb89429",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- BODY_ONLY Fixture /A — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Selected URL https://example.com/B: Task call limit reached; no request sent.",
+      "gaps": [
+        "Selected URL https://example.com/B: Task call limit reached; no request sent."
+      ],
+      "revisions": [],
+      "calls_reserved": 1,
+      "_storage_version": 9,
+      "request_origin": "direct_request",
+      "host_discovery_reads": [
+        {
+          "url": "https://example.com/A",
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "status": "success",
+          "attempts": [
+            {
+              "run_index": 0,
+              "revision_id": 1,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "url": "https://example.com/B",
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "status": "pending",
+          "attempts": [],
+          "error": "Task call limit reached; no request sent."
+        }
+      ],
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 2,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    "cancelled": {
+      "task_id": "0480d0f33065446799bcfa35ed001104",
+      "revision_id": 1,
+      "status": "cancelled",
+      "created_at": "2026-11-22T08:35:44.647439+00:00",
+      "updated_at": "2026-11-22T08:35:44.709439+00:00",
+      "brief": {
+        "query": "Independent provenance fixture",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "BODY_ONLY supports source statement"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/A",
+          "https://example.com/B"
+        ],
+        "discovery_mode": "host_discovered",
+        "host_discovery": {
+          "schema_version": 1,
+          "host": "codex",
+          "trust": "host_attested",
+          "runs": [
+            {
+              "run_id": "r0",
+              "query": "discovery fixture",
+              "observed_at": "2026-11-22T08:00:00Z",
+              "tool_name": "synthetic.tool",
+              "call_reference": null,
+              "reference_kind": "unavailable",
+              "outcome": "results",
+              "results": [
+                {
+                  "result_id": "c0",
+                  "rank": 1,
+                  "url": "https://example.com/A",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "c1",
+                  "rank": 2,
+                  "url": "https://example.com/B",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "unselected",
+                  "rank": 3,
+                  "url": "https://example.com/C",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": false,
+                  "selection_reason": "explicit selection"
+                }
+              ],
+              "returned_count": 3,
+              "omitted_count": 0,
+              "receipt_hash": null
+            }
+          ],
+          "accounting": {
+            "host_tool_calls_observed": 1,
+            "underlying_provider_requests": null,
+            "non_token_fee_status": "unknown",
+            "fee_basis_reference": null
+          }
+        },
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 2,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:44.665440+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/A",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "finished_at": "2026-11-22T08:35:44.677440+00:00",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "unknown",
+          "started_at": "2026-11-22T08:35:44.686939+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 0,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/B",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "error": "Cancelled after dispatch; remote request may have completed.",
+          "finished_at": "2026-11-22T08:35:44.698942+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "platform": "web",
+          "original_id": "https://example.com/A",
+          "url": "https://example.com/A",
+          "requested_url": "https://example.com/A",
+          "title": "BODY_ONLY Fixture /A",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:44.677440+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "content": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7c3fe51d05f1bc13d24e2c3181958194b87696a9439dbac37f413c76b645ce28",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "plugin_source_revision": 1,
+          "content_hash": "50403394c524e598c52b76344fab838c0d61ff581eb6628515bda87afd87ab82",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d8e1b7909684fa4ca04635cf",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "a7f49fbcd6d8f3eddd76ffac5fc7f22f220e240ff21f3cf0e202d6522caa6060",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "848d19d6e149409d4b9c25a0",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "0d15cb81b7083d7b0c02513d10950fa260e64659037ffd30ef61c7391bb89429",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- BODY_ONLY Fixture /A — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Cancelled; dispatched requests cannot be recalled.",
+      "gaps": [
+        "Cancelled; dispatched requests cannot be recalled."
+      ],
+      "revisions": [],
+      "calls_reserved": 2,
+      "_storage_version": 11,
+      "request_origin": "direct_request",
+      "host_discovery_reads": [
+        {
+          "url": "https://example.com/A",
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "status": "success",
+          "attempts": [
+            {
+              "run_index": 0,
+              "revision_id": 1,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "url": "https://example.com/B",
+          "discovery_result_ids": [
+            "c1"
+          ],
+          "status": "unknown",
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 1,
+              "status": "unknown"
+            }
+          ]
+        }
+      ],
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      },
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 2,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      }
+    },
+    "signature": {
+      "old": "84e8bd2796602868c29a04f4180b209ba9844fcac818d5c8624b65f091d8173f",
+      "new": "801e60c9eb1f921a528bb465c487d66f917c79a4a29cf24ec659a217c018db1d"
+    },
+    "history_task": {
+      "task_id": "ce08dc19ebbc4b5c94e5421e29ea2bfd",
+      "revision_id": 2,
+      "status": "partial",
+      "created_at": "2026-11-22T08:35:45.095438+00:00",
+      "updated_at": "2026-11-22T08:35:45.222441+00:00",
+      "brief": {
+        "query": "Independent provenance fixture",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "BODY_ONLY supports source statement"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/A"
+        ],
+        "discovery_mode": "host_discovered",
+        "host_discovery": {
+          "schema_version": 1,
+          "host": "codex",
+          "trust": "host_attested",
+          "runs": [
+            {
+              "run_id": "r0",
+              "query": "discovery fixture",
+              "observed_at": "2026-11-22T08:00:00Z",
+              "tool_name": "synthetic.tool",
+              "call_reference": null,
+              "reference_kind": "unavailable",
+              "outcome": "results",
+              "results": [
+                {
+                  "result_id": "c0",
+                  "rank": 1,
+                  "url": "https://example.com/A",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": true,
+                  "selection_reason": "explicit selection"
+                },
+                {
+                  "result_id": "unselected",
+                  "rank": 2,
+                  "url": "https://example.com/C",
+                  "title": "HOST_TITLE_ONLY",
+                  "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                  "selected": false,
+                  "selection_reason": "explicit selection"
+                }
+              ],
+              "returned_count": 2,
+              "omitted_count": 0,
+              "receipt_hash": null
+            }
+          ],
+          "accounting": {
+            "host_tool_calls_observed": 1,
+            "underlying_provider_requests": null,
+            "non_token_fee_status": "unknown",
+            "fee_basis_reference": null
+          }
+        },
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 2,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:45.117442+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/A",
+          "source_revision": 1,
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "finished_at": "2026-11-22T08:35:45.135942+00:00",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "Independent provenance fixture",
+          "status": "success",
+          "started_at": "2026-11-22T08:35:45.183453+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/B",
+          "source_revision": 2,
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "final_url": "https://example.com/B",
+          "finished_at": "2026-11-22T08:35:45.205442+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "platform": "web",
+          "original_id": "https://example.com/A",
+          "url": "https://example.com/A",
+          "requested_url": "https://example.com/A",
+          "title": "BODY_ONLY Fixture /A",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:45.135942+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "content": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7c3fe51d05f1bc13d24e2c3181958194b87696a9439dbac37f413c76b645ce28",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "discovery_trust": "client_declared_not_authenticated",
+          "plugin_source_revision": 1,
+          "content_hash": "50403394c524e598c52b76344fab838c0d61ff581eb6628515bda87afd87ab82",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        },
+        {
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "platform": "web",
+          "original_id": "https://example.com/B",
+          "url": "https://example.com/B",
+          "requested_url": "https://example.com/B",
+          "title": "BODY_ONLY Fixture /B",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:35:45.204940+00:00",
+          "query": "Independent provenance fixture",
+          "description": "BODY_ONLY Fixture /B\nSaved synthetic text at https://example.com/B",
+          "content": "BODY_ONLY Fixture /B\nSaved synthetic text at https://example.com/B",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "7d330193c51dc593efa6ba11bb1599b8684488957c04f23a0192542ce42c2b59",
+            "content_type": "text/html; charset=utf-8",
+            "bytes_received": 126,
+            "http_requests": 1,
+            "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+          },
+          "content_hash": "2c9458bd58a0faf60cb196324d4fb3cbe2ebadea3ba8588cc16d5f06c79c1766",
+          "evidence_ids": [
+            "fdf38a106c3a9fc5263b07db",
+            "3416c5dc269740cf7965197c"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 20,
+                "covered_chars": 20,
+                "covered_ranges": [
+                  [
+                    0,
+                    20
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 66,
+                "covered_chars": 66,
+                "covered_ranges": [
+                  [
+                    0,
+                    66
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 86,
+            "covered_chars": 86,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "d8e1b7909684fa4ca04635cf",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "a7f49fbcd6d8f3eddd76ffac5fc7f22f220e240ff21f3cf0e202d6522caa6060",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "848d19d6e149409d4b9c25a0",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "0d15cb81b7083d7b0c02513d10950fa260e64659037ffd30ef61c7391bb89429",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "fdf38a106c3a9fc5263b07db",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "quote": "BODY_ONLY Fixture /B",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 20,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "b909cf6d6d24bd997c00a6ffe169cd57518f24b913d436a6461f70a8693c268c",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "3416c5dc269740cf7965197c",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "quote": "BODY_ONLY Fixture /B\nSaved synthetic text at https://example.com/B",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 66,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "bd8d4a758c6ef4958500e1edee30a6a5579a97dc720a0d12809465cfbfb51725",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- BODY_ONLY Fixture /A — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+      "gaps": [
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ],
+      "revisions": [
+        {
+          "task_id": "ce08dc19ebbc4b5c94e5421e29ea2bfd",
+          "revision_id": 1,
+          "brief": {
+            "query": "Independent provenance fixture",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [
+              "BODY_ONLY supports source statement"
+            ],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": false,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/A"
+            ],
+            "discovery_mode": "host_discovered",
+            "host_discovery": {
+              "schema_version": 1,
+              "host": "codex",
+              "trust": "host_attested",
+              "runs": [
+                {
+                  "run_id": "r0",
+                  "query": "discovery fixture",
+                  "observed_at": "2026-11-22T08:00:00Z",
+                  "tool_name": "synthetic.tool",
+                  "call_reference": null,
+                  "reference_kind": "unavailable",
+                  "outcome": "results",
+                  "results": [
+                    {
+                      "result_id": "c0",
+                      "rank": 1,
+                      "url": "https://example.com/A",
+                      "title": "HOST_TITLE_ONLY",
+                      "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                      "selected": true,
+                      "selection_reason": "explicit selection"
+                    },
+                    {
+                      "result_id": "unselected",
+                      "rank": 2,
+                      "url": "https://example.com/C",
+                      "title": "HOST_TITLE_ONLY",
+                      "snippet": "HOST_SNIPPET_ONLY <img src=\"https://evil.invalid/pixel\" onerror=\"window.probe=1\">",
+                      "selected": false,
+                      "selection_reason": "explicit selection"
+                    }
+                  ],
+                  "returned_count": 2,
+                  "omitted_count": 0,
+                  "receipt_hash": null
+                }
+              ],
+              "accounting": {
+                "host_tool_calls_observed": 1,
+                "underlying_provider_requests": null,
+                "non_token_fee_status": "unknown",
+                "fee_basis_reference": null
+              }
+            },
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 1,
+            "max_results": 1
+          },
+          "report": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- BODY_ONLY Fixture /A — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+          "documents": [
+            {
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "platform": "web",
+              "original_id": "https://example.com/A",
+              "url": "https://example.com/A",
+              "requested_url": "https://example.com/A",
+              "title": "BODY_ONLY Fixture /A",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T08:35:45.135942+00:00",
+              "query": "Independent provenance fixture",
+              "description": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+              "content": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "7c3fe51d05f1bc13d24e2c3181958194b87696a9439dbac37f413c76b645ce28",
+                "content_type": "text/html; charset=utf-8",
+                "bytes_received": 126,
+                "http_requests": 1,
+                "upstream_parser_sha256": "41d46a831baf4d7ef3ecf40802c78a9dd3161fa09b401a5bbb0f046a326b79ee"
+              },
+              "discovery_result_ids": [
+                "c0"
+              ],
+              "discovery_trust": "client_declared_not_authenticated",
+              "plugin_source_revision": 1,
+              "content_hash": "50403394c524e598c52b76344fab838c0d61ff581eb6628515bda87afd87ab82",
+              "evidence_ids": [
+                "d8e1b7909684fa4ca04635cf",
+                "848d19d6e149409d4b9c25a0"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 20,
+                    "covered_chars": 20,
+                    "covered_ranges": [
+                      [
+                        0,
+                        20
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 66,
+                    "covered_chars": 66,
+                    "covered_ranges": [
+                      [
+                        0,
+                        66
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 86,
+                "covered_chars": 86,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "d8e1b7909684fa4ca04635cf",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "quote": "BODY_ONLY Fixture /A",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 20,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "a7f49fbcd6d8f3eddd76ffac5fc7f22f220e240ff21f3cf0e202d6522caa6060",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "848d19d6e149409d4b9c25a0",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "quote": "BODY_ONLY Fixture /A\nSaved synthetic text at https://example.com/A",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 66,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "0d15cb81b7083d7b0c02513d10950fa260e64659037ffd30ef61c7391bb89429",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 2,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 1,
+              "conditions": [
+                {
+                  "condition": "BODY_ONLY supports source statement",
+                  "status": "unknown",
+                  "evidence_ids": [],
+                  "reason": "Not semantically verified from the available reading depth."
+                }
+              ]
+            }
+          ],
+          "model_run": null,
+          "assessment_run": null,
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 1,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "Independent provenance fixture",
+              "status": "success",
+              "started_at": "2026-11-22T08:35:45.117442+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "requested_url": "https://example.com/A",
+              "source_revision": 1,
+              "discovery_result_ids": [
+                "c0"
+              ],
+              "discovery_trust": "client_declared_not_authenticated",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "final_url": "https://example.com/A",
+              "finished_at": "2026-11-22T08:35:45.135942+00:00",
+              "evidence_ids": [
+                "d8e1b7909684fa4ca04635cf",
+                "848d19d6e149409d4b9c25a0"
+              ]
+            }
+          ],
+          "url_ingestion": null,
+          "pending_url_ids": null,
+          "url_ingestion_revision": null,
+          "host_discovery_reads": [
+            {
+              "url": "https://example.com/A",
+              "discovery_result_ids": [
+                "c0"
+              ],
+              "status": "success",
+              "attempts": [
+                {
+                  "run_index": 0,
+                  "revision_id": 1,
+                  "status": "success"
+                }
+              ],
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "final_url": "https://example.com/A",
+              "evidence_ids": [
+                "d8e1b7909684fa4ca04635cf",
+                "848d19d6e149409d4b9c25a0"
+              ]
+            }
+          ],
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "ce08dc19ebbc4b5c94e5421e29ea2bfd",
+            "revision_id": 1
+          }
+        }
+      ],
+      "calls_reserved": 2,
+      "_storage_version": 14,
+      "request_origin": "direct_request",
+      "host_discovery_reads": [
+        {
+          "url": "https://example.com/A",
+          "discovery_result_ids": [
+            "c0"
+          ],
+          "status": "success",
+          "attempts": [
+            {
+              "run_index": 0,
+              "revision_id": 1,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "final_url": "https://example.com/A",
+          "evidence_ids": [
+            "d8e1b7909684fa4ca04635cf",
+            "848d19d6e149409d4b9c25a0"
+          ]
+        }
+      ],
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 4,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 2,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        },
+        {
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 2,
+          "conditions": [
+            {
+              "condition": "BODY_ONLY supports source statement",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 2,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "revision_delta": {
+        "reused_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da"
+        ],
+        "new_source_calls": 1,
+        "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+        "start_calls_reserved": 1,
+        "supplemental_queries": {},
+        "additional_source_urls": [
+          "https://example.com/B"
+        ],
+        "ignored_source_urls": [],
+        "selected_url_work": [
+          "https://example.com/B"
+        ]
+      },
+      "revision_call_limit": 2,
+      "url_ingestion": [
+        {
+          "url": "https://example.com/B",
+          "status": "success",
+          "origin": "additional_url",
+          "prior_read_status": "unconfirmed",
+          "added_revision": 2,
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 2,
+              "status": "success"
+            }
+          ],
+          "discovery_result_ids": [],
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "final_url": "https://example.com/B",
+          "evidence_ids": [
+            "fdf38a106c3a9fc5263b07db",
+            "3416c5dc269740cf7965197c"
+          ]
+        }
+      ],
+      "pending_url_ids": [
+        "https://example.com/B"
+      ],
+      "url_ingestion_revision": 2,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true,
+        "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+      }
+    },
+    "markdown": "# Independent provenance fixture\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- BODY_ONLY supports source statement\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- Selected URL https://example.com/A: Task call limit reached; no request sent.\n\n## Host discovery provenance (client-declared; not body evidence)\n\n```````json\n{\n  \"scope\": \"Client-declared host discovery, not authenticated; snippets are not fetched body or model evidence. Plugin requests exclude host calls; fee declarations are not billing verification.\",\n  \"discovery_mode\": \"host_discovered\",\n  \"host\": \"codex\",\n  \"trust\": \"host_attested\",\n  \"accounting\": {\n    \"host_tool_calls_observed\": 1,\n    \"underlying_provider_requests\": null,\n    \"non_token_fee_status\": \"unknown\",\n    \"fee_basis_reference\": null\n  },\n  \"runs\": [\n    {\n      \"run_id\": \"r0\",\n      \"query\": \"host ``` break `````` <script>bad</script>\",\n      \"observed_at\": \"2026-11-22T08:00:00Z\",\n      \"tool_name\": \"synthetic.tool\",\n      \"call_reference\": null,\n      \"reference_kind\": \"unavailable\",\n      \"outcome\": \"results\",\n      \"returned_count\": 2,\n      \"omitted_count\": 0,\n      \"receipt_hash\": null,\n      \"results\": [\n        {\n          \"result_id\": \"c0\",\n          \"rank\": 1,\n          \"url\": \"https://example.com/A\",\n          \"selected\": true,\n          \"selection_reason\": \"explicit selection\"\n        },\n        {\n          \"result_id\": \"unselected\",\n          \"rank\": 2,\n          \"url\": \"https://example.com/C\",\n          \"selected\": false,\n          \"selection_reason\": \"explicit selection\"\n        }\n      ]\n    }\n  ],\n  \"plugin_reads\": [\n    {\n      \"url\": \"https://example.com/A\",\n      \"discovery_result_ids\": [\n        \"c0\"\n      ],\n      \"status\": \"pending\",\n      \"attempts\": [],\n      \"error\": \"Task call limit reached; no request sent.\"\n    }\n  ],\n  \"plugin_source_calls_reserved\": 0,\n  \"plugin_scope\": \"All plugin sources; not host search calls\"\n}\n```````\n"
+  },
+  "calls": [
+    {
+      "url": "https://example.com/A",
+      "task_id": "b7619b9661b04f01be5cfb6eac53773a",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/A",
+      "task_id": "2b10849f7f2c464db15d1c359c6fc1b2",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/B",
+      "task_id": "2b10849f7f2c464db15d1c359c6fc1b2",
+      "revision": 1,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/A",
+      "task_id": "132090dd856741be993efaea61279dac",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/B",
+      "task_id": "132090dd856741be993efaea61279dac",
+      "revision": 1,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/A",
+      "task_id": "a48177a8d6014c079e8ea8622f5b1b58",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/A",
+      "task_id": "0480d0f33065446799bcfa35ed001104",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/B",
+      "task_id": "0480d0f33065446799bcfa35ed001104",
+      "revision": 1,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/A",
+      "task_id": "f1e62f9e397c4603afb5f7afffed4d12",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/B",
+      "task_id": "f1e62f9e397c4603afb5f7afffed4d12",
+      "revision": 2,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/A",
+      "task_id": "ce08dc19ebbc4b5c94e5421e29ea2bfd",
+      "revision": 1,
+      "calls_reserved": 1,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    },
+    {
+      "url": "https://example.com/B",
+      "task_id": "ce08dc19ebbc4b5c94e5421e29ea2bfd",
+      "revision": 2,
+      "calls_reserved": 2,
+      "operation": "fetch",
+      "query": "Independent provenance fixture"
+    }
+  ],
+  "network_attempts": [],
+  "model_calls": 0,
+  "limits": [
+    "15 of18 planned groups in this core batch; HD12 old-schema,HD15 MCP,HD16 UI separate transport batch.",
+    "Actual ASGI service Web parser Store; only _single MockTransport. No real host discovery, fee validation, model, live source or main DB."
+  ],
+  "hashes": {
+    "app.py": "e03e9f0643720037e8695603060cf8e2ede997398ef0a4cc5058e88eb5aea4dc",
+    "arxiv.py": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+    "assessment.py": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9",
+    "bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "bilibili_raw.py": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+    "clarification.py": "734f148498588a13eedbc9a63a2545c673330c574d6bc03c909356adf238e9af",
+    "deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+    "detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+    "domains.py": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+    "evidence.py": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477",
+    "evidence_windows.py": "d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c",
+    "gptr.py": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f",
+    "gptr_worker.py": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52",
+    "host_discovery.py": "59161145e436f855c1bde148531706d0de99161c4bc91cab54f19d85808499e6",
+    "instance_identity.py": "dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64",
+    "launcher.py": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+    "local.py": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+    "mcp_server.py": "0aa0b6cdb72a862724872bbbda7257fbb9d910c025201a7d3797c1b25b81bbbd",
+    "models.py": "5f34889b133100d4778a395c2b68a569be61e696f17515666d66019057877d45",
+    "ownership.py": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+    "patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+    "patents_public.py": "ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe",
+    "service.py": "f846c226b2fdf27281af293ef1b3952345dea1ef8891074fd0b50e91dce39a82",
+    "source_associations.py": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+    "source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "storage.py": "f32eb0a222a98ce3d8c93dc091af152181897334ad5e4fc0de5507cbbd2fe6ca",
+    "tavily.py": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+    "web.py": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+    "x.py": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+    "youtube.py": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8",
+    "youtube_public.py": "e34e57d63b67946d5268ce7ceefa204ae73d7e1b2a39192efdbdbfb99e0f45c0",
+    "__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8"
+  }
+}
