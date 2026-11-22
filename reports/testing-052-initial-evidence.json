@@ -1,0 +1,125 @@
+{
+  "role": "testing",
+  "iteration": 52,
+  "snapshot_commit": "be3052c",
+  "hashes": {
+    "research_service/__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
+    "research_service/youtube_public.py": "b3f3dfb6dafc54913e3b62440699c74c2215db9b5bac932e5632a56c727591dc",
+    "research_service/bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service/storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303"
+  },
+  "snapshot_unchanged": true,
+  "checks": [
+    {
+      "name": "002 recorded metadata field contract one search one oEmbed GET no cookies or invented media/date",
+      "status": "pass"
+    },
+    {
+      "name": "query limit bool and video-ID boundaries invalid operations zero GET",
+      "status": "pass"
+    },
+    {
+      "name": "same-instance registration and cross-query overwrite empty-query inheritance no implicit refetch",
+      "status": "pass"
+    },
+    {
+      "name": "cache100 boundary evicted ID zero GET retained latest ID one GET no fallback",
+      "status": "pass"
+    },
+    {
+      "name": "challenge unavailable verified empty and invalid renderer-ID classification separated",
+      "status": "pass"
+    },
+    {
+      "name": "HTTP statuses and redirects classified one GET never followed retried or paid-fallback",
+      "status": "pass"
+    },
+    {
+      "name": "stream response exact2MB accepted 2MBplus1 rejected without second GET",
+      "status": "pass"
+    },
+    {
+      "name": "timeout and transport failure one attempt diagnostics do not leak response text",
+      "status": "pass"
+    },
+    {
+      "name": "cancellation propagates one in-flight GET no cache registration retry",
+      "status": "pass"
+    },
+    {
+      "name": "malformed oEmbed never upgrades metadata or retries",
+      "status": "pass"
+    },
+    {
+      "name": "dedup limit defensive cache copies and unsafe thumbnail reference never navigated",
+      "status": "pass"
+    },
+    {
+      "name": "explicit proxy only ambient env disabled invalid proxy rejected client settings recorded",
+      "status": "fail",
+      "error": "'int' object has no attribute 'decode'",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_public_052.py\", line 29, in check\n    try:await fn();checks.append(dict(name=name,status='pass'))\n        ^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_public_052.py\", line 106, in proxy_configuration\n    try:YouTubePublic(proxy_url=value);raise AssertionError('bad proxy accepted')\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-052-youtube-snapshot\\research_service\\youtube_public.py\", line 107, in __init__\n    p = urlsplit(proxy_url)\n        ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\parse.py\", line 491, in urlsplit\n    url, scheme, _coerce_result = _coerce_args(url, scheme)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\parse.py\", line 133, in _coerce_args\n    return _decode_args(args) + (_encode_result,)\n           ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\parse.py\", line 117, in _decode_args\n    return tuple(x.decode(encoding, errors) if x else '' for x in args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\parse.py\", line 117, in <genexpr>\n    return tuple(x.decode(encoding, errors) if x else '' for x in args)\n                 ^^^^^^^^\nAttributeError: 'int' object has no attribute 'decode'\n"
+    },
+    {
+      "name": "nonallowlisted endpoint rejected before GET",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "recorded002_contract": {
+      "video_id": "q4YF-txbo-I",
+      "raw": {
+        "search": {
+          "videoId": "q4YF-txbo-I",
+          "title": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic",
+          "author": "Josh Pocock",
+          "lengthText": "12:12",
+          "publishedTimeText": "2y ago",
+          "thumbnail_url": null
+        },
+        "oembed": {
+          "title": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic",
+          "author_name": "Josh Pocock",
+          "author_url": "https://www.youtube.com/@joshfpocock",
+          "thumbnail_url": "https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg",
+          "type": "video",
+          "provider_name": "YouTube"
+        }
+      },
+      "field_sha256": "0405ec2a1330eac372447da72bf1f409810838cc5d0afdec0188f1ead8dda240",
+      "calls": [
+        {
+          "method": "GET",
+          "url": "https://www.youtube.com/results?search_query=GPT+Researcher",
+          "cookie": null,
+          "authorization": null
+        },
+        {
+          "method": "GET",
+          "url": "https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dq4YF-txbo-I&format=json",
+          "cookie": null,
+          "authorization": null
+        }
+      ],
+      "fixture_note": "Actual002 retained fields inside synthetic HTML/contents; not complete captured HTML and not module live traffic"
+    },
+    "cross_query": "Same ID searched underB overwrites priorA provenance; A fetch rejected, empty query inherits latestB. No cross-instance registration.",
+    "cache_limit": {
+      "search_gets": 6,
+      "registered": 100,
+      "oldest_rejected_without_GET": true,
+      "policy": "bounded insertion-order dictionary; no persistence/recovery registration"
+    },
+    "classification_note": "No valid videoRenderer after validation yields empty, including invalid-ID-only contents; invalid caller IDs are failed before HTTP. Missing/malformed page is unavailable."
+  },
+  "network_attempts": [],
+  "live_requests": 0,
+  "model_calls": 0,
+  "limits": [
+    "Module-only frozen archive plus same-commit SourceError/clock dependencies; current coding files not imported or edited",
+    "Actual httpx streaming/MockTransport exercised under socket/DNS deny guard. Explicit proxy branch records real constructor arguments then test factory substitutes mock transport; no real proxy CONNECT test",
+    "002 video/oEmbed fields reused inside synthetic search HTML, not complete captured response; earlier live probe is not this module live acceptance",
+    "Same ID across queries stores latest search provenance; cache100 is instance-local insertion-order, no persistence or automatic refetch",
+    "No shared service ledger reservation, UI/MCP integration, real challenge handling completeness, subtitles/video/content reading or live module release acceptance"
+  ]
+}

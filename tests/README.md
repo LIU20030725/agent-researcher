@@ -51,3 +51,6 @@ U02 round050: `.venv/Scripts/python.exe tests/testing_ui_u02_050.py` creates exa
 
 
 Launcher051: run `testing_launcher_051.py` with prepared project Python. Localbb95e8d archives provide two same-code roots. Realuvicorn/app/lifespan/Store are launched once; test seams map only health URL and Popen port to isolated loopback, with child socket fence from `launcher_guard_051/sitecustomize.py`. Different root is a runtime ROOT binding to second archive; old health a real controlledHTTP listener. Actual Windows byte-lock holder process verifies post-lock occupation refusal. Seven independent groups passed; test ports confirmed closed. No主8765/8766 access/deployment. Root must separately coordinate deployment and post-deployment checks.
+
+
+YouTubePublic052: run `testing_youtube_public_052.py`. It archives only be3052c module and same-commit dependencies, uses actualhttpx MockTransport under DNS/socket deny guard, and reuses recorded002 metadata fields inside synthetic HTML. 13 groups pass; direct constructor proxy_url=123 remains a P3 AttributeError instead of structured unconfigured (no request); string/env proxy contract tested separately. No module live, shared ledger/service/UI integration, real proxy CONNECT, subtitles or video reading claim. Initial grouped failure retained.

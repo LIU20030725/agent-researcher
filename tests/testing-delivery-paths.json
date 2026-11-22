@@ -140,12 +140,17 @@
   "reports/testing-050.html",
   "reports/testing-051-evidence.json",
   "reports/testing-051.html",
+  "reports/testing-052-evidence.json",
+  "reports/testing-052-initial-evidence.json",
+  "reports/testing-052-initial.html",
+  "reports/testing-052.html",
   "reports/testing-clarification-freeze-046-048.html",
   "reports/testing-clarification-freeze-046-048.json",
   "reports/testing-clarification-p2-plan.html",
   "reports/testing-clarification-plan.html",
   "reports/testing-deep-plan.html",
   "reports/testing-detailed-plan.html",
+  "reports/testing-evidence-window-plan.html",
   "reports/testing-f09-plan.html",
   "reports/testing-history-ui-plan.html",
   "reports/testing-next-integration-plan.html",
@@ -171,6 +176,7 @@
   "tests/testing-deep-response-fixtures.json",
   "tests/testing-delivery-paths.json",
   "tests/testing-detailed-plan.json",
+  "tests/testing-evidence-window-plan.json",
   "tests/testing-f09-plan.json",
   "tests/testing-history-ui-plan.json",
   "tests/testing-model-resume-contract.json",
@@ -227,5 +233,6 @@
   "tests/testing_ui_u02_050.cjs",
   "tests/testing_ui_u02_050.py",
   "tests/testing_worker_020.py",
-  "tests/testing_worker_025.py"
+  "tests/testing_worker_025.py",
+  "tests/testing_youtube_public_052.py"
 ]
