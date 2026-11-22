@@ -22,12 +22,14 @@ p.add_argument('--source', choices=['youtube', 'patents'], required=True)
 p.add_argument('--live', action='store_true')
 p.add_argument('--proxy', default=None)
 p.add_argument('--attempt', choices=['1', '2'], default='1')
+p.add_argument('--scenario', choices=['baseline', 'technical'], default='baseline')
 args = p.parse_args()
 if args.live and args.proxy != 'http://127.0.0.1:4780':
     p.error('Live probe uses only the existing explicitly selected local proxy.')
 mode = 'live' if args.live else 'preflight'
 suffix = '' if args.attempt == '1' else '-attempt2'
-out = ROOT / 'reports' / f'leader-free-source-058-{args.source}-{mode}{suffix}.json'
+prefix = 'leader-free-source-058' if args.scenario == 'baseline' else 'leader-technical-source-060'
+out = ROOT / 'reports' / f'{prefix}-{args.source}-{mode}{suffix}.json'
 record = dict(commit=COMMIT, source=args.source, mode=mode,
               model_enabled=False, max_source_calls=2 if args.live else 0,
               scope='isolated full service worker; no model report or quality claim',
@@ -71,7 +73,9 @@ async def main():
     db = work / 'isolated.sqlite3'
     store = Store(str(db))
     service = ResearchService(store)
-    brief = ResearchBrief(query='GPT Researcher' if args.source == 'youtube' else 'machine learning',
+    queries = {'baseline': {'youtube': 'GPT Researcher', 'patents': 'machine learning'},
+               'technical': {'youtube': 'industrial visual inspection', 'patents': 'metal surface defect detection'}}
+    brief = ResearchBrief(query=queries[args.scenario][args.source],
                           sources=[args.source], max_results=1,
                           max_source_calls=record['max_source_calls'], generate_report=False,
                           **{args.source + '_backend': 'public'})
