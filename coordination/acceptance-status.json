@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 90,
-  "updated_at": "2026-11-22T16:44:13.347771+08:00",
-  "status": "host_provenance17_groups_HD15_partial_no_real_host",
+  "iteration": 92,
+  "updated_at": "2026-11-22T16:46:28.343574+08:00",
+  "status": "UI8_scoped_and_actual8tasks16calls_verified_not_full_sources",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-090-host-provenance-offline.html",
+  "report": "reports/acceptance-092-five-topic-source-samples.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -117,5 +117,6 @@
   "youtube_diagnostic": "testing064_offline_observability_pass_root060_cause_unknown",
   "root061_isolated_exit": "b0487af_server_finished_true_outbound_empty_not_browser_or_main_deployment",
   "host_discovery_UI": "root064_f4dbcbb_fixture_not_real_host_or_usability",
-  "host_provenance": "f4dbcbb_066067_offline17_HD15_parameters_API_only_stdio_unexecuted"
+  "host_provenance": "f4dbcbb_066067_offline17_HD15_parameters_API_only_stdio_unexecuted",
+  "host_summary_UI": "2053ad7_testing068_8controlled_groups"
 }

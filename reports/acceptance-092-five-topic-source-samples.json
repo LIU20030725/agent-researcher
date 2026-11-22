@@ -1,0 +1,192 @@
+{
+  "report": "reports/acceptance-092-five-topic-source-samples.html",
+  "freeze": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+  "evidence_commit": "e75612d",
+  "verdict": "Actual collection samples scoped verified; S05/S06/S07 remain partial",
+  "independent_readonly_SQLite_equal_tasks": 8,
+  "reserved_and_recorded_provider_requests": 16,
+  "rows": [
+    {
+      "source": "youtube",
+      "domain": "robotics",
+      "task_id": "b00c98eafa604842bba049f8748a7468",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "jAhpRolF-zg",
+      "title": "Modern Robotics, Chapter 12:  Grasping and Manipulation",
+      "depth": "metadata",
+      "claims": 0
+    },
+    {
+      "source": "patents",
+      "domain": "robotics",
+      "task_id": "9ced69c65fc74f72ba2b0a13909a10ef",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "GB2548959A",
+      "title": "Robotic gripping device system and method",
+      "depth": "abstract",
+      "claims": 0
+    },
+    {
+      "source": "youtube",
+      "domain": "energy_storage",
+      "task_id": "15d12a626e534020b9ddf175e8a0a19d",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "FHc1HenZof8",
+      "title": "Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan",
+      "depth": "metadata",
+      "claims": 0
+    },
+    {
+      "source": "patents",
+      "domain": "energy_storage",
+      "task_id": "2ae15e4bb6334abc802522c6a5e345cd",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "US10886558B2",
+      "title": "Battery module",
+      "depth": "claims",
+      "claims": 7
+    },
+    {
+      "source": "youtube",
+      "domain": "industrial_energy",
+      "task_id": "876633b474a84d25a168aac30e9d269b",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "fViJHCFBjO0",
+      "title": "Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡",
+      "depth": "metadata",
+      "claims": 0
+    },
+    {
+      "source": "patents",
+      "domain": "industrial_energy",
+      "task_id": "68a246c172b24d3b91ca57555093ebe1",
+      "status": "partial",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "too_large"
+        ]
+      ],
+      "original_id": "US11573557B2",
+      "title": "Methods and systems of industrial processes with self organizing data …",
+      "depth": "snippet",
+      "claims": 0
+    },
+    {
+      "source": "youtube",
+      "domain": "semiconductor",
+      "task_id": "498d43bf98af4d14a1ddf4b056cbad5d",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "KmILHLrUJOQ",
+      "title": "Chroma Model 7940 Wafer Chip Inspection System",
+      "depth": "metadata",
+      "claims": 0
+    },
+    {
+      "source": "youtube",
+      "domain": "medical_imaging",
+      "task_id": "37f1fd1657e9406383b6aeee9138c8a3",
+      "status": "completed",
+      "runs": [
+        [
+          "search",
+          "success"
+        ],
+        [
+          "fetch",
+          "success"
+        ]
+      ],
+      "original_id": "SJvS0aQUuks",
+      "title": "UQxBIOIMG101x 4.6.3 3D Reconstruction",
+      "depth": "metadata",
+      "claims": 0
+    }
+  ],
+  "not_run": [
+    {
+      "source": "patents",
+      "domain": "semiconductor",
+      "query": "semiconductor wafer inspection",
+      "reason": "Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform"
+    },
+    {
+      "source": "patents",
+      "domain": "medical_imaging",
+      "query": "ultrasound image reconstruction",
+      "reason": "Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform"
+    }
+  ],
+  "limits": [
+    "Five YouTube metadata tasks completed, not subtitles/full content/exact dates or stable-query guarantee; previous060failure retained.",
+    "Patent robotics abstract and battery7claims obtained; heatpump detail too_large leaves snippet, subsequent2topics not_run not empty.",
+    "Battery abstract describes pressure regulation, does not establish solid-state suitability; heatpump patent off-topic industrial data; medical video3D title insufficient for ultrasound confirmation.",
+    "No raw full HTTP bodies retained: response hashes are stored adapter claims, not independently recomputed original bytes.",
+    "No pagination/time/empty-result matrix completion, model entailment, legal/medical conclusion, actual host search, main deployment or A/B/C real benchmark.",
+    "Acceptance local evidence and read-onlyDB only, zero new source/model calls."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "report": "reports/acceptance-091-host-summary-UI.html",
+  "freeze": "2053ad7",
+  "test_commit": "bd4365e",
+  "verdict": "8 targeted controlled UI groups scoped pass, distinct from f4dbcbb",
+  "scope": [
+    "UI01 Chinese summary and default collapsed raw JSON",
+    "UI02 duplicate candidates and repeated attempts counted once; ordinary URLs separate",
+    "UI03 selected candidate statuses and unselected classification",
+    "UI04 hostile title reason snippet and URL remain inert",
+    "UI05 historical failed read never borrows current success or added URLs",
+    "UI06 unknown absent read remains unknown and fee enums retain declaration language",
+    "UI07 old backend blocks host-provenance submission and additional URL input",
+    "UI08 no external request, mutation request or script error"
+  ],
+  "screenshots_reviewed": [
+    "testing-068-current.png",
+    "testing-068-history.png"
+  ],
+  "limits": [
+    "Frozen UI with intercepted synthetic API fixtures; no backend/service/stdio started.",
+    "No live source, model, host discovery, main database or deployment access.",
+    "066/067 remains 17 fully scoped groups plus HD15 partial; new stdio not executed.",
+    "Unknown future read/fee enums are defensive rendering fixtures, not claims that backend accepts them.",
+    "Current screenshot captured technical details expanded; default-collapsed assertion comes from independent automated check, historical screenshot collapsed.",
+    "No full visual/a11y or user usability approval; rendered fixtures include backend-invalid future enums/unsafe URLs solely for defensive behavior.",
+    "17 complete protocol groups plus HD15 partial remain unchanged."
+  ]
+}

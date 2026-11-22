@@ -3768,7 +3768,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：058实际search/oEmbed元数据成功；060工业查询partial/0文档；独立诊断原文可离线解析17条，064八组诊断白名单/持久性范围通过。剩余：060原因unknown；非200未读正文、超限hash与marker范围不同，false不证明无challenge。查询稳定性、五主题、UI/主部署与内容语义未验。",
+      "actual": "已证实：065五领域各search/oEmbed成功，共10调用，均metadata且精确日期未知，SQLite核对一致；此前060失败与诊断限定证据保留。剩余：标题不等于内容/条件满足（医学3D标题不足证超声）；字幕、分页/时间/空结果、查询稳定性及质量未验。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3777,7 +3777,8 @@
         "reports/acceptance-078-youtube-integrated-live.html",
         "reports/acceptance-081-youtube-proxy-P3-closure.html",
         "reports/acceptance-083-technical-source-boundaries.html",
-        "reports/acceptance-084-youtube-diagnostic.html"
+        "reports/acceptance-084-youtube-diagnostic.html",
+        "reports/acceptance-092-five-topic-source-samples.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3790,12 +3791,9 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 consistency cleanup after acceptance088",
+      "current_summary_updated": "2026-11-22 acceptance092",
       "current_summary_evidence": [
-        "reports/acceptance-078-youtube-integrated-live.html",
-        "reports/acceptance-083-technical-source-boundaries.html",
-        "reports/acceptance-084-youtube-diagnostic.html",
-        "reports/acceptance-088-history-recovery-diagnostics.html"
+        "reports/acceptance-092-five-topic-source-samples.html"
       ]
     },
     {
@@ -3807,7 +3805,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：056离线集成及058单篇摘要/18claims实际采集；060金属表面缺陷查询2调用取得WO2020067262A1相关摘要，claims未取得，两个实际任务SQLite可核对。剩余：不保证每篇claims可读，五主题/真实UI/主部署、模型支持/研究质量未验；不作法律结论。",
+      "actual": "已证实：既有真实摘要/claims；065机器人摘要、电池7claims读取成功，热泵详情too_large仅保留snippet，后两题not_run；8实际来源任务账本独立核对。剩余：电池固态相关性未确认/热泵偏题，专利五题未全完成，分页/时间/空结果及法律/研究质量未验。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3816,7 +3814,8 @@
         "reports/acceptance-075-patent-discovery.html",
         "reports/acceptance-076-patent-body-youtube-module.html",
         "reports/acceptance-079-patent-integrated-web-gap.html",
-        "reports/acceptance-083-technical-source-boundaries.html"
+        "reports/acceptance-083-technical-source-boundaries.html",
+        "reports/acceptance-092-five-topic-source-samples.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3830,9 +3829,9 @@
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
       "latest_public_probe": "002导入完成且request_start已落盘，30秒硬截止，无headers，child已回收；inconclusive，核心专利live仍未过。",
-      "current_summary_updated": "2026-11-22 acceptance083",
+      "current_summary_updated": "2026-11-22 acceptance092",
       "current_summary_evidence": [
-        "reports/acceptance-083-technical-source-boundaries.html"
+        "reports/acceptance-092-five-topic-source-samples.html"
       ]
     },
     {
