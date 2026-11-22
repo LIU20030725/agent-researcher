@@ -1,0 +1,25 @@
+{
+  "report": "reports/acceptance-086-live-additional-URL.html",
+  "freeze": "ca644dc8f88cec01c2f0f217c232655f30ad5b28",
+  "evidence_commit": "33a57e7",
+  "verdict": "One actual new-URL read verified with preserved old content; overall incremental P2 remains open",
+  "task_id": "a636105cc2d54ac89591033f10d9f02f",
+  "verified": {
+    "B_bytes": 18413,
+    "B_response_sha256": "65b6aced222f184bfb1670c3ead2404ae57bfcdd0603be5311988158837af949",
+    "saved_B_content_equals_pinned_blob": true,
+    "only_new_source_run_B": true,
+    "new_reservations": 1,
+    "old_A_document_report_V1_preserved": true,
+    "duplicate_new_reservations": 0,
+    "actual_readonly_SQLite_equals_duplicate_final_task": true
+  },
+  "limits": [
+    "A was replayed saved public content; only B newly fetched. Direct service worker, not live API/MCP/UI submission.",
+    "Zero-budget duplicate does not independently demonstrate funded deduplication.",
+    "Valid page_text sample does not resolve malformed historical label-only/missing-body/hash cases; P2 remains open.",
+    "Old report retained without regeneration; no model analysis of B or research quality claim.",
+    "Record finished true and leader reports exit0; acceptance independently verified DB/evidence, not process session.",
+    "Acceptance zero HTTP/model calls; no main deployment."
+  ]
+}

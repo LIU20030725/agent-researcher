@@ -872,13 +872,57 @@
         "origin": "legacy_selected_unconfirmed",
         "old_success_depth": "text_excerpt"
       }
+    },
+    "normal_excerpt_resolution_087": {
+      "status": "resolved_normal_successful_excerpt_duplicate_read",
+      "report": "reports/acceptance-087-excerpt-wording-scope.html",
+      "remaining": "seeded_no_body_and_no_hash_history_P2_open_wait_ca63646_independent"
     }
   },
   "incremental_report_retained_wording": {
     "severity": "P3",
-    "status": "open",
+    "status": "resolved_testing062_fixedca644dc_controlled_UI_scope",
     "report": "reports/acceptance-085-incremental-pending-UI.html",
     "actual": "Additional URL revision with retained report displays assessment-only wording; AX confirms incorrect operation context.",
-    "closure_requires": "Operation-appropriate retained-report wording and focused UI regression; preserve warning that old citations were not revalidated."
+    "closure_requires": "Operation-appropriate retained-report wording and focused UI regression; preserve warning that old citations were not revalidated.",
+    "resolution": {
+      "report": "reports/acceptance-087-excerpt-wording-scope.html",
+      "freeze": "ca644dc",
+      "evidence_commit": "31e742c",
+      "verdict": "Close normal successful excerpt duplicate-read subcase and neutral wording P3; malformed history P2 stays open",
+      "normal_dedup": "Actual Web parser produces page_text and30000-character text_excerpt; adding same URL with1 new authorized call sends0 new HTTP, preserves report and used reservation1. This is stronger than zero-budget duplicate062 live check.",
+      "wording": "Frozen UI controlled-render test passes neutral retained-report warning including excluded IDs and unverified historic citations; JS hash verified against freeze.",
+      "remaining": {
+        "no_body": {
+          "new_requests": 0,
+          "ignored": [
+            {
+              "url": "https://example.com/old-a",
+              "reason": "saved_successful_body_read; explicit additional operation does not reread successful pages"
+            }
+          ],
+          "calls_reserved": 1
+        },
+        "no_hash": {
+          "new_requests": 0,
+          "ignored": [
+            {
+              "url": "https://example.com/old-a",
+              "reason": "saved_successful_body_read; explicit additional operation does not reread successful pages"
+            }
+          ],
+          "calls_reserved": 1
+        }
+      },
+      "limits": [
+        "Targeted regression only. Real Web parsing for valid page_text/excerpt. Malformed history deliberately seeded in isolated Store; not asserted reachable via normal public API.",
+        "No live/model/main service. UI warning separate controlled-render check.",
+        "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model.",
+        "Malformed no-body/no-hash cases are deliberately seeded isolated history; not asserted reachable through normal API.",
+        "No broad full incrementalP2 closure, new network/model calls or main deployment.",
+        "Initial UI harness wrong-container selector retained; correction only selects actual report container.",
+        "YouTube2887a78 diagnostics enhancement not proof of root060 cause or fix."
+      ]
+    }
   }
 }

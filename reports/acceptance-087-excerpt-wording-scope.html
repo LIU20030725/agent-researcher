@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><h1>087 Excerpt and wording closure scope</h1><pre>{
+  &quot;report&quot;: &quot;reports/acceptance-087-excerpt-wording-scope.html&quot;,
+  &quot;freeze&quot;: &quot;ca644dc&quot;,
+  &quot;evidence_commit&quot;: &quot;31e742c&quot;,
+  &quot;verdict&quot;: &quot;Close normal successful excerpt duplicate-read subcase and neutral wording P3; malformed history P2 stays open&quot;,
+  &quot;normal_dedup&quot;: &quot;Actual Web parser produces page_text and30000-character text_excerpt; adding same URL with1 new authorized call sends0 new HTTP, preserves report and used reservation1. This is stronger than zero-budget duplicate062 live check.&quot;,
+  &quot;wording&quot;: &quot;Frozen UI controlled-render test passes neutral retained-report warning including excluded IDs and unverified historic citations; JS hash verified against freeze.&quot;,
+  &quot;remaining&quot;: {
+    &quot;no_body&quot;: {
+      &quot;new_requests&quot;: 0,
+      &quot;ignored&quot;: [
+        {
+          &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+          &quot;reason&quot;: &quot;saved_successful_body_read; explicit additional operation does not reread successful pages&quot;
+        }
+      ],
+      &quot;calls_reserved&quot;: 1
+    },
+    &quot;no_hash&quot;: {
+      &quot;new_requests&quot;: 0,
+      &quot;ignored&quot;: [
+        {
+          &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+          &quot;reason&quot;: &quot;saved_successful_body_read; explicit additional operation does not reread successful pages&quot;
+        }
+      ],
+      &quot;calls_reserved&quot;: 1
+    }
+  },
+  &quot;limits&quot;: [
+    &quot;Targeted regression only. Real Web parsing for valid page_text/excerpt. Malformed history deliberately seeded in isolated Store; not asserted reachable via normal public API.&quot;,
+    &quot;No live/model/main service. UI warning separate controlled-render check.&quot;,
+    &quot;Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model.&quot;,
+    &quot;Malformed no-body/no-hash cases are deliberately seeded isolated history; not asserted reachable through normal API.&quot;,
+    &quot;No broad full incrementalP2 closure, new network/model calls or main deployment.&quot;,
+    &quot;Initial UI harness wrong-container selector retained; correction only selects actual report container.&quot;,
+    &quot;YouTube2887a78 diagnostics enhancement not proof of root060 cause or fix.&quot;
+  ]
+}</pre>

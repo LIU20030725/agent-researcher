@@ -32,8 +32,16 @@
     "Recorded page_text case does not cover successful text_excerpt legacy deduplication failure.",
     "Successful old excerpt is reclassified unconfirmed then fetched again; not a demonstrated budget overrun or history loss.",
     "No source live/model calls, deployment, actual UI submission, full MCP chain or incremental research quality acceptance.",
-    "JSON currently lacks final server-exit/outbound attestation; auto-exit expected but not independently confirmed here.",
     "testing060 evidence verified against commit; no full-source hash manifest in this evidence file.",
-    "Initial082 silent-ignore P2 remains open pending all repair boundaries; eight passing subgroups are retained."
-  ]
+    "Initial082 silent-ignore P2 remains open pending all repair boundaries; eight passing subgroups are retained.",
+    "Final isolated service completion now attested in committed leader JSON; not browser network or main deployment proof."
+  ],
+  "exit_addendum": {
+    "evidence_commit": "b0487afde4b735be2c3be162e29a57645dd2418b",
+    "server_finished": true,
+    "server_outbound_attempts": [],
+    "reported_exec_session_exit": "74163 exit0 per leader; acceptance verified committed final JSON, did not own exec session",
+    "scope": "Temporary isolated viewer exit only; not browser-wide interception or main deployment",
+    "prior_observation": "Initial085 review preceded exit attestation; historical unverified statement retained in prior commit"
+  }
 }

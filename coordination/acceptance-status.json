@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 85,
-  "updated_at": "2026-11-22T16:11:27.096615+08:00",
-  "status": "incremental_pending_UI_scoped_pass_P2_open_P3_wording",
+  "iteration": 87,
+  "updated_at": "2026-11-22T16:19:43.326254+08:00",
+  "status": "normal_excerpt_and_wording_closed_malformed_history_P2_open",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-085-incremental-pending-UI.html",
+  "report": "reports/acceptance-087-excerpt-wording-scope.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -114,5 +114,6 @@
   "X_offline": "testing057_fixed1a1fafa_7pass_no_live_helper_or_real_credentials",
   "youtube_proxy_type": "resolved_testing058_fixed5cc203d",
   "incremental_url": "testing059_fixed1a1fafa_silent_ignore_not_false_completed_or_budget_overrun",
-  "youtube_diagnostic": "001_rawhash_verified_frozen_pureparser17_not_service_retry"
+  "youtube_diagnostic": "001_rawhash_verified_frozen_pureparser17_not_service_retry",
+  "root061_isolated_exit": "b0487af_server_finished_true_outbound_empty_not_browser_or_main_deployment"
 }
