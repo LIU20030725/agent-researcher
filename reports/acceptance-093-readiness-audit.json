@@ -1,0 +1,51 @@
+{
+  "report": "reports/acceptance-093-readiness-audit.html",
+  "evidence_commit": "9ebf164",
+  "latest_observed_head": "e5271c54e0dbf3482396d1bd05b2947c2653005a",
+  "UI_freeze": "2053ad731c9200ba4d13d828f3c366785e2a9602",
+  "files_equal": {
+    "coordination/leader-readable-host-ui-066.py": true,
+    "reports/leader-readable-host-ui-066.html": true,
+    "reports/leader-readable-host-ui-066.json": true,
+    "reports/leader-readable-host-ui-066.jpg": true,
+    "reports/leader-readable-host-ui-066-ax.txt": true
+  },
+  "independent_task_SQLite_equal": true,
+  "independent_checks": {
+    "zero_plugin_calls": true,
+    "no_documents": true,
+    "pending_read": true,
+    "unknown_fee_retained": true,
+    "no_model": true
+  },
+  "audit_input_hashes_equal": {
+    "../search-research-plugin-plan/第一版方案.md": true,
+    "reports/acceptance-matrix.json": true,
+    "reports/acceptance-benchmark.json": true,
+    "reports/coding-031.json": true,
+    "reports/testing-066-evidence.json": true,
+    "reports/testing-067-evidence.json": true,
+    "reports/testing-068.json": true,
+    "reports/leader-source-coverage-065-live.json": true,
+    "examples/model-config.example.json": true,
+    "README.md": true
+  },
+  "full_matrix_equal": true,
+  "requirements_counts": {
+    "partial": 35,
+    "not_implemented": 3,
+    "blocked": 1
+  },
+  "real_benchmark_runs": 0,
+  "source_calls_this_review": 0,
+  "model_calls_this_review": 0,
+  "verdict": "not_achieved; existing C04/F15 release-artifact work remains safely actionable",
+  "findings": [
+    "066 五文件与9ebf164逐字节（文本统一换行）一致；实际隔离任务完整对象与SQLite只读查询一致，独立重算五项检查全真。截图/AX表明原深色界面中文摘要可读、摘要展开/技术详情折叠；候选完整文字在AX。仅复核leader CUA，没有独立点击，截图不代表用户视觉认可。",
+    "066 server_finished=true/outbound_attempts=[]；session55047 exit0为leader记录，未独立轮询该进程。网络限制和零调用是服务侧范围，不扩大为浏览器全链路抓包证明。宿主发现为模拟声明，实际源和模型调用均0。",
+    "067十项原始文件SHA256全部匹配，39条requirements与当前矩阵深度相等，not_achieved和三组真实比较0轮成立。七项门槛有效，但不等于安全自主工作已穷尽。",
+    "具体遗漏：C04构建/最终安装产物闭环。当前pyproject.toml build-system仍setuptools>=68；requirements.gptr.lock.txt虽有setuptools==84.2.1，却不自动约束隔离构建环境。两份requirements没有artifact hashes。可安全自主确定受支持安装路径、固定该路径实际构建依赖并生成精确最终候选清单/hash，核对必需源码/UI/许可声明随候选交付；这是既有C04/F15收尾，不需模型密钥或主部署。不是证明当前wheel缺文件，也不要求发布新wheel格式、引入可选来源或推定项目自研许可证。",
+    "增量契约：testing060已有A→B保存旧证据、去重、0/1预算、失败续跑、取消unknown、旧未读恢复、非法输入/歧义/仅评估冲突和Store恢复；testing061已有真实stdio追加B/C与resume、原UI待处理/逐个恢复、旧后端禁用和旧签名兼容。062/063完成正常excerpt及人工缺body/hash的修复闭环，root062有真实新增URL。此次未定位需要再执行的具体离线增量缺陷或缺失用例，不把“完整契约汇总”当作未测功能。剩余是新增硬条件后的真实语义重筛/必要补搜质量、完整真实模型增量报告、当前主部署与宿主生命周期；061的旧增量stdio通过不替代新宿主来源链HD15。",
+    "P3手机标题重叠归属未定、操作可达，维持原范围，不新设首发阻塞设计任务。不重跑绿色检查、不调用真实源/模型、不改主服务、不标记goal blocked。"
+  ]
+}
