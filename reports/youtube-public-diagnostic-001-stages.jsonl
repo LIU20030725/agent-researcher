@@ -1,0 +1,6 @@
+{"stage": "parent_start", "time": 1795334642.4194198, "hard_deadline_seconds": 9}
+{"stage": "child_imported", "time": 1795334642.7779236, "httpx_version": "0.28.1"}
+{"stage": "request_start", "time": 1795334643.47792, "url": "https://www.youtube.com/results", "params": {"search_query": "industrial visual inspection"}, "headers": {"accept": "*/*", "accept-encoding": "gzip, deflate, br, zstd", "connection": "keep-alive", "user-agent": "python-httpx/0.28.1"}}
+{"stage": "response_headers", "time": 1795334644.8674192, "status": 200, "content_type": "text/html; charset=utf-8", "location": null}
+{"stage": "body_saved", "time": 1795334645.9834204, "status": 200, "content_type": "text/html; charset=utf-8", "bytes": 1453651, "sha256": "4eb70bc6da78d95371b8ba5f8cc19dc417ebbfe943412c4ef58756f62408b4bf", "title": null, "adapter_initial_marker": true, "ytInitialData_occurrences": 2, "videoRenderer_occurrences": 18, "window_bracket_marker": false, "consent_domain_present": false, "captcha_markers": false, "consent_form": false}
+{"stage": "parent_finished", "time": 1795334646.0974214, "status": "completed", "elapsed_seconds": 3.672, "child_reaped": true}

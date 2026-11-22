@@ -1,0 +1,66 @@
+{
+  "frozen_commit": "bac462006c067d647c85884cbe259733e71e4932",
+  "frozen_module_sha256": "207b99903ef1455132723bc15cb52c180b4d7628f6bbd6a240e7ea013ec3a39a",
+  "response_sha256": "4eb70bc6da78d95371b8ba5f8cc19dc417ebbfe943412c4ef58756f62408b4bf",
+  "offline_frozen_parser": "passed",
+  "document_count": 17,
+  "samples": [
+    {
+      "original_id": "mvLK5krEWAM",
+      "title": "An Introduction to Visual Inspection",
+      "author": "Parenteral Drug Association",
+      "published_at": null,
+      "duration_seconds": null,
+      "read_depth": "metadata",
+      "raw": {
+        "search": {
+          "videoId": "mvLK5krEWAM",
+          "title": "An Introduction to Visual Inspection",
+          "author": "Parenteral Drug Association",
+          "lengthText": "6:17",
+          "publishedTimeText": "13y ago",
+          "thumbnail_url": "https://i.ytimg.com/vi/mvLK5krEWAM/hq720.jpg?sqp=-oaymwExCNAFEJQDSFryq4qpAyMIARUAAIhCGAHwAQH4Af4JgALQBYoCDAgAEAEYciBcKEQwDw==&rs=AOn4CLDj0Gx-c_Y7jvjGtzvli25OE_rHiw"
+        }
+      }
+    },
+    {
+      "original_id": "9YpFhQbzUQE",
+      "title": "Visual Inspection - Virtuosi Video Course",
+      "author": "Virtuosi Education & Training for Pharma & Biotech",
+      "published_at": null,
+      "duration_seconds": null,
+      "read_depth": "metadata",
+      "raw": {
+        "search": {
+          "videoId": "9YpFhQbzUQE",
+          "title": "Visual Inspection - Virtuosi Video Course",
+          "author": "Virtuosi Education & Training for Pharma & Biotech",
+          "lengthText": "1:18:19",
+          "publishedTimeText": "3y ago",
+          "thumbnail_url": "https://i.ytimg.com/vi/9YpFhQbzUQE/hq720.jpg?sqp=-oaymwExCNAFEJQDSFryq4qpAyMIARUAAIhCGAHwAQH4Af4JgALOBYoCDAgAEAEYZSBaKFQwDw==&rs=AOn4CLBApf-nN_FdTj3jMn6vxdsQarqECw"
+        }
+      }
+    },
+    {
+      "original_id": "JkD-JkoS-2k",
+      "title": "Visual Inspection at Berkshire Sterile Manufacturing",
+      "author": "Sharp Sterile Manufacturing",
+      "published_at": null,
+      "duration_seconds": null,
+      "read_depth": "metadata",
+      "raw": {
+        "search": {
+          "videoId": "JkD-JkoS-2k",
+          "title": "Visual Inspection at Berkshire Sterile Manufacturing",
+          "author": "Sharp Sterile Manufacturing",
+          "lengthText": "1:34",
+          "publishedTimeText": "5y ago",
+          "thumbnail_url": "https://i.ytimg.com/vi/JkD-JkoS-2k/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLAkkQ2_-RSrbbzIWewxW7jRyZTVfg"
+        }
+      }
+    }
+  ],
+  "new_network_calls": 0,
+  "root060_reproduced": false,
+  "root060_cause": "unknown: original failing response was not preserved in the supplied task record"
+}

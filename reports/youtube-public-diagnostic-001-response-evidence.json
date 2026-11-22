@@ -1,0 +1,18 @@
+{
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "bytes": 1453651,
+  "sha256": "4eb70bc6da78d95371b8ba5f8cc19dc417ebbfe943412c4ef58756f62408b4bf",
+  "title": null,
+  "adapter_initial_marker": true,
+  "ytInitialData_occurrences": 2,
+  "videoRenderer_occurrences": 18,
+  "window_bracket_marker": false,
+  "consent_domain_present": false,
+  "captcha_markers": false,
+  "consent_form": false,
+  "initial_marker_contexts": [
+    "l, '');}</script><script nonce=\"Ara-AV7sRaOKEQWPJszuYA\">var ytInitialData = {\"responseContext\":{\"serviceTrackingParams\":[{\"service\":\"GUIDED_HELP\",\"params\":[{\"key\":\"context\",\"value\"",
+    "nitialData(d.getInitialData())})(a.ytPageType,a.ytCommand,a.ytInitialData,a.ytInitialPlayerResponse,a.ytInitialReelWatchSequenceResponse,a.ytPreviousCsn,a.ytUrl);\n})();</script><li"
+  ]
+}
