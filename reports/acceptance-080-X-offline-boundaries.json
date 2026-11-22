@@ -1,0 +1,36 @@
+{
+  "report": "reports/acceptance-080-X-offline-boundaries.html",
+  "freeze": "1a1fafa",
+  "evidence_commit": "f20750b",
+  "verdict": "X default-disabled and per-HTTP service boundaries scoped offline pass, no live acceptance",
+  "groups": 7,
+  "verified_source_hashes": 31,
+  "reservation_sequence": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "operations": [
+    "prepare_home",
+    "prepare_script",
+    "search",
+    "fetch"
+  ],
+  "scope": [
+    "Disabled process rejects before X.from_env credential factory, helper or HTTP; no implicit activation.",
+    "Budget0/1/2 dispatch none, budget3 retains search candidate and refuses detail; returned cursor not followed.",
+    "Four-stage401 and timeout403cancel retain used reservations with no retry; revision cannot borrow old unused allowance.",
+    "Actual isolated Uvicorn/API/worker/SQLite and subprocess MCP, persistence and per-task adapter isolation."
+  ],
+  "limits": [
+    "Actual Uvicorn lifespan/API/service workers/SQLite and actual subprocess MCP. HTTP and pure-helper responses mocked; no real helper subprocess/live/model.",
+    "Loopback-only socket/DNS guard; no production8765/8766 or database access.",
+    "No UI or host-installed plugin validation in this batch; no semantic video content claim.",
+    "All X credentials synthetic. Actual X adapter HTTP/preparation/GraphQL/normalization paths; _pure overridden with controlled home/sign/parse values, no helper subprocess, installed dependency or real credential validity conclusion. Disabled process checks factory never entered.",
+    "All credentials and post text synthetic; helper home/sign/parse stubbed, no real helper subprocess/dependency/authentication verification.",
+    "No new live request, source account reading, model call or main-service deployment performed.",
+    "Seven grouped checks do not establish real X availability, content quality or all parser/security boundaries.",
+    "YouTube proxy123 P3 awaits independent focused regression; not closed in this report."
+  ]
+}

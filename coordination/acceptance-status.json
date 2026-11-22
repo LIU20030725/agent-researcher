@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 79,
-  "updated_at": "2026-11-22T15:53:43.149951+08:00",
-  "status": "single_patent_integrated_live_verified_web_core_not_restored",
+  "iteration": 81,
+  "updated_at": "2026-11-22T15:57:43.686969+08:00",
+  "status": "youtube_proxy_P3_closed_scoped_main_deploy_unverified",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-079-patent-integrated-web-gap.html",
+  "report": "reports/acceptance-081-youtube-proxy-P3-closure.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -110,5 +110,7 @@
   "evidence_coverage": "resolved_testing054_root057_fixed48185c8_not_semantic_or_main_deploy",
   "deployment_preservation": "root055_predeploy_only_postdeploy_pending",
   "youtube_live": "root058_bac4620_actual2operations_metadata_readonly_DB_equal_not_UI_quality_or_main_deploy",
-  "youtube_module": "testing055_5cc203d_7offline_integration_pass"
+  "youtube_module": "testing055_5cc203d_7offline_integration_pass",
+  "X_offline": "testing057_fixed1a1fafa_7pass_no_live_helper_or_real_credentials",
+  "youtube_proxy_type": "resolved_testing058_fixed5cc203d"
 }

@@ -804,13 +804,34 @@
   },
   "youtube_public_proxy_type": {
     "severity": "P3",
-    "status": "open_direct_constructor_non_string_proxy",
+    "status": "resolved_testing058_fixed5cc203d_direct_constructor_scope",
     "source_commit": "be3052c",
     "evidence": "reports/testing-052-evidence.json",
     "acceptance_report": "reports/acceptance-076-patent-body-youtube-module.html",
     "trigger": "Direct Python YouTubePublic(proxy_url=123)",
     "actual": "AttributeError instead of structured SourceError unconfigured; no request",
     "scope": "Non-string direct constructor only; from_env values are strings, no demonstrated configured-route failure",
-    "closure_requires": "Reject non-string proxy with structured SourceError before HTTP; independent frozen-fix check retaining normal explicit proxy/from_env behavior."
+    "closure_requires": "Reject non-string proxy with structured SourceError before HTTP; independent frozen-fix check retaining normal explicit proxy/from_env behavior.",
+    "resolution": {
+      "report": "reports/acceptance-081-youtube-proxy-P3-closure.html",
+      "verdict": "P3 closed for non-string direct constructor regression only",
+      "fix_commit": "5cc203d",
+      "test_commit": "ceef0bf",
+      "verified_source_hashes": 4,
+      "actual": {
+        "exception_type": "SourceError",
+        "status": "unconfigured",
+        "message": "Provide an explicit HTTP(S) proxy address without credentials or path."
+      },
+      "http_clients_created": 0,
+      "scope": "Only proxy_url=123 constructor regression; no broader rerun or live test.",
+      "basis": "Reviewed independent frozen test with AsyncClient creation forbidden and socket/DNS denial; source diff rejects non-string before urlsplit, leaves string branch unchanged. Existing normal-string offline/live evidence separately retained.",
+      "limits": [
+        "Historical testing052 AttributeError retained.",
+        "No general proxy availability, broader type fuzzing, UI or deployment claim.",
+        "Main service deployment remains unverified; reported automatic approval review block not bypassed or adjudicated by acceptance.",
+        "Acceptance used local evidence/code review only, no source/model calls or test rerun."
+      ]
+    }
   }
 }

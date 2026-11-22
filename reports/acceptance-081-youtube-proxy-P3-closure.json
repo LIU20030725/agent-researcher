@@ -1,0 +1,21 @@
+{
+  "report": "reports/acceptance-081-youtube-proxy-P3-closure.html",
+  "verdict": "P3 closed for non-string direct constructor regression only",
+  "fix_commit": "5cc203d",
+  "test_commit": "ceef0bf",
+  "verified_source_hashes": 4,
+  "actual": {
+    "exception_type": "SourceError",
+    "status": "unconfigured",
+    "message": "Provide an explicit HTTP(S) proxy address without credentials or path."
+  },
+  "http_clients_created": 0,
+  "scope": "Only proxy_url=123 constructor regression; no broader rerun or live test.",
+  "basis": "Reviewed independent frozen test with AsyncClient creation forbidden and socket/DNS denial; source diff rejects non-string before urlsplit, leaves string branch unchanged. Existing normal-string offline/live evidence separately retained.",
+  "limits": [
+    "Historical testing052 AttributeError retained.",
+    "No general proxy availability, broader type fuzzing, UI or deployment claim.",
+    "Main service deployment remains unverified; reported automatic approval review block not bypassed or adjudicated by acceptance.",
+    "Acceptance used local evidence/code review only, no source/model calls or test rerun."
+  ]
+}
