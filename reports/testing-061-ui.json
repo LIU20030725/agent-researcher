@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "name": "actual UI additional URLs zero budget creates visible pending list with preserved A",
+      "status": "pass"
+    },
+    {
+      "name": "actual UI budget1 recovery reads B only then C without rereading successful B",
+      "status": "pass"
+    },
+    {
+      "name": "legacy backend capability absent disables URL field",
+      "status": "pass"
+    }
+  ],
+  "posts": [
+    {
+      "url": "http://127.0.0.1:1953/api/research/9845a3f2dbb54433ab2c11279cb321c8/revise",
+      "data": {
+        "hard_conditions": [],
+        "exclusions": [],
+        "supplemental_queries": {},
+        "additional_source_calls": 0,
+        "additional_source_urls": [
+          "https://example.com/ui-B",
+          "https://example.com/ui-C"
+        ]
+      }
+    },
+    {
+      "url": "http://127.0.0.1:1953/api/research/9845a3f2dbb54433ab2c11279cb321c8/resume",
+      "data": {
+        "supplemental_queries": {},
+        "additional_source_calls": 1
+      }
+    },
+    {
+      "url": "http://127.0.0.1:1953/api/research/9845a3f2dbb54433ab2c11279cb321c8/resume",
+      "data": {
+        "supplemental_queries": {},
+        "additional_source_calls": 1
+      }
+    }
+  ],
+  "errors": [],
+  "external_blocked": []
+}

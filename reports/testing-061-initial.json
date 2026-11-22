@@ -1,0 +1,1205 @@
+{
+  "iteration": 61,
+  "freeze": "60b96c1",
+  "checks": [
+    {
+      "name": "actual old48185c8 and5cc203d signed ready start prepared recovery immutable bytes",
+      "status": "pass"
+    },
+    {
+      "name": "actual MCP stdio revise B and C budget1 then resume only C",
+      "status": "pass"
+    },
+    {
+      "name": "actual UI additional URLs zero budget creates visible pending list with preserved A",
+      "status": "fail",
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('本轮新增网页 URL', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"3\" class=\"form-control\" aria-label=\"本轮新增网页 URL\" id=\"rx-additional-source-urls\" placeholder=\"每行一个新 URL，最多5个；旧成功链接不会重读\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"https://example.com/ui-B\u001b[22m\n\u001b[2mhttps://example.com/ui-C\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "actual UI budget1 recovery reads B only then C without rereading successful B",
+      "status": "fail",
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('本轮新增网页 URL', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"3\" class=\"form-control\" aria-label=\"本轮新增网页 URL\" id=\"rx-additional-source-urls\" placeholder=\"每行一个新 URL，最多5个；旧成功链接不会重读\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "legacy backend capability absent disables URL field",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "a12d041f2dc8400639c609c0dfacecfc4f48d2421af009efe67d1a4384ae0e38",
+      "instance_id": "ecc3d75e6dd1bde9fbdecf8815fcc68c40d16d7abcf26332731b6dbdbbdcfb2a",
+      "ui_build_hash": "93b1eda61b499faa1ac6f0a209d71e7a3f56a0c4ead00906e5d0649614ce4281",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "legacy_briefs": "Both old frozen ready/prepared versions preserve exact briefs/hash/immutable bytes",
+    "stdio": {
+      "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+      "revision_id": 3,
+      "status": "partial",
+      "created_at": "2026-11-22T08:11:23.764116+00:00",
+      "updated_at": "2026-11-22T08:11:24.876613+00:00",
+      "brief": {
+        "query": "MCP URLs",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [
+          "https://example.com/A"
+        ],
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 3,
+        "max_results": 2
+      },
+      "source_runs": [
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "MCP URLs",
+          "status": "success",
+          "started_at": "2026-11-22T08:11:23.783614+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "finished_at": "2026-11-22T08:11:24.039115+00:00"
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "MCP URLs",
+          "status": "success",
+          "started_at": "2026-11-22T08:11:24.455112+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/B",
+          "source_revision": 2,
+          "finished_at": "2026-11-22T08:11:24.464115+00:00"
+        },
+        {
+          "platform": "web",
+          "operation": "fetch",
+          "query": "MCP URLs",
+          "status": "success",
+          "started_at": "2026-11-22T08:11:24.855113+00:00",
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "requested_url": "https://example.com/C",
+          "source_revision": 3,
+          "finished_at": "2026-11-22T08:11:24.865113+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "platform": "web",
+          "original_id": "https://example.com/A",
+          "url": "https://example.com/A",
+          "requested_url": "https://example.com/A",
+          "title": "Offline fixture",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:11:24.039115+00:00",
+          "query": "MCP URLs",
+          "description": "Offline fixture\nRetained body https://example.com/A",
+          "content": "Offline fixture\nRetained body https://example.com/A",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "0c066fa298d7538cef0d7b2f7652850b5013e68aca5efb54fd1a6bbb775a9ccd",
+            "content_type": "text/html",
+            "bytes_received": 111,
+            "http_requests": 1,
+            "upstream_parser_sha256": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514"
+          },
+          "content_hash": "b3f813d00a5a6a3eaaf7af3571f368dafc4138f2b68157ae80d66af2d506f9ff",
+          "evidence_ids": [
+            "be5befbc0ad5784a14f57cd9",
+            "0790ed8b7d7b68956da1caf3"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 15,
+                "covered_chars": 15,
+                "covered_ranges": [
+                  [
+                    0,
+                    15
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 51,
+                "covered_chars": 51,
+                "covered_ranges": [
+                  [
+                    0,
+                    51
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 66,
+            "covered_chars": 66,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        },
+        {
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "platform": "web",
+          "original_id": "https://example.com/B",
+          "url": "https://example.com/B",
+          "requested_url": "https://example.com/B",
+          "title": "Offline fixture",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:11:24.464115+00:00",
+          "query": "MCP URLs",
+          "description": "Offline fixture\nRetained body https://example.com/B",
+          "content": "Offline fixture\nRetained body https://example.com/B",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "e158a19303bcf7795a0550ff584f3fd9a4c044bc103d0d00b609881963b07567",
+            "content_type": "text/html",
+            "bytes_received": 111,
+            "http_requests": 1,
+            "upstream_parser_sha256": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514"
+          },
+          "content_hash": "9be936bb309df4022a94c5d6c102086deca4136d48427cda4c4cd22c53b41473",
+          "evidence_ids": [
+            "1d79592fa04c9d5c1d42d917",
+            "687e0cad04e78e277320914f"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 15,
+                "covered_chars": 15,
+                "covered_ranges": [
+                  [
+                    0,
+                    15
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 51,
+                "covered_chars": 51,
+                "covered_ranges": [
+                  [
+                    0,
+                    51
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 66,
+            "covered_chars": 66,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        },
+        {
+          "document_id": "web:3f0cb759d0ab09045cc73b59c7606c00e7c73f1181dad2d83efc4e287707e45d",
+          "platform": "web",
+          "original_id": "https://example.com/C",
+          "url": "https://example.com/C",
+          "requested_url": "https://example.com/C",
+          "title": "Offline fixture",
+          "author": null,
+          "published_at": null,
+          "fetched_at": "2026-11-22T08:11:24.865113+00:00",
+          "query": "MCP URLs",
+          "description": "Offline fixture\nRetained body https://example.com/C",
+          "content": "Offline fixture\nRetained body https://example.com/C",
+          "read_depth": "page_text",
+          "content_truncated": false,
+          "backend_version": "ddg-html+gptr-bs-utils-v1",
+          "source": "public_http",
+          "raw": {
+            "response_sha256": "aaa9c3fa340262f01df54b2cce079d6ac6e92fad686add40663a094c4f3778cd",
+            "content_type": "text/html",
+            "bytes_received": 111,
+            "http_requests": 1,
+            "upstream_parser_sha256": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514"
+          },
+          "content_hash": "c7d711190569b6838024fd06fb578fb456871e80b4e82d786dd26e974516d6f3",
+          "evidence_ids": [
+            "9bb84d8a4e3fbf8bf863000b",
+            "e075f317a6649c843aa9fe3b"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 15,
+                "covered_chars": 15,
+                "covered_ranges": [
+                  [
+                    0,
+                    15
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 51,
+                "covered_chars": 51,
+                "covered_ranges": [
+                  [
+                    0,
+                    51
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 66,
+            "covered_chars": 66,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "be5befbc0ad5784a14f57cd9",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "Offline fixture",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 15,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "acb7a2d0a476f0fef52897a32cb027b358e24da9b308121a01687c4a1f6045fc",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "0790ed8b7d7b68956da1caf3",
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "quote": "Offline fixture\nRetained body https://example.com/A",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 51,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "3b9940613519f8c68292cf8af5928d8f6f7b5f52a563a14075985c19dda5368f",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "1d79592fa04c9d5c1d42d917",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "quote": "Offline fixture",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 15,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "acb7a2d0a476f0fef52897a32cb027b358e24da9b308121a01687c4a1f6045fc",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "687e0cad04e78e277320914f",
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "quote": "Offline fixture\nRetained body https://example.com/B",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 51,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "8874a9e2967c638b3d36b275fadfc7a6d0ae2feb4dc041e3bd74c201d81a5e3a",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "9bb84d8a4e3fbf8bf863000b",
+          "document_id": "web:3f0cb759d0ab09045cc73b59c7606c00e7c73f1181dad2d83efc4e287707e45d",
+          "quote": "Offline fixture",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 15,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "acb7a2d0a476f0fef52897a32cb027b358e24da9b308121a01687c4a1f6045fc",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "e075f317a6649c843aa9fe3b",
+          "document_id": "web:3f0cb759d0ab09045cc73b59c7606c00e7c73f1181dad2d83efc4e287707e45d",
+          "quote": "Offline fixture\nRetained body https://example.com/C",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 51,
+            "line_start": 1,
+            "line_end": 2
+          },
+          "read_depth": "page_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "a532950afb907aa8629b29679415f348814673cd032dd8b1014652a3d6911603",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# MCP URLs\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Offline fixture — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+      "gaps": [
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Additional URL https://example.com/C: Task call limit reached; no request sent.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ],
+      "revisions": [
+        {
+          "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+          "revision_id": 1,
+          "brief": {
+            "query": "MCP URLs",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": false,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/A"
+            ],
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 1,
+            "max_results": 2
+          },
+          "report": "# MCP URLs\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Offline fixture — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+          "documents": [
+            {
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "platform": "web",
+              "original_id": "https://example.com/A",
+              "url": "https://example.com/A",
+              "requested_url": "https://example.com/A",
+              "title": "Offline fixture",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T08:11:24.039115+00:00",
+              "query": "MCP URLs",
+              "description": "Offline fixture\nRetained body https://example.com/A",
+              "content": "Offline fixture\nRetained body https://example.com/A",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "0c066fa298d7538cef0d7b2f7652850b5013e68aca5efb54fd1a6bbb775a9ccd",
+                "content_type": "text/html",
+                "bytes_received": 111,
+                "http_requests": 1,
+                "upstream_parser_sha256": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514"
+              },
+              "content_hash": "b3f813d00a5a6a3eaaf7af3571f368dafc4138f2b68157ae80d66af2d506f9ff",
+              "evidence_ids": [
+                "be5befbc0ad5784a14f57cd9",
+                "0790ed8b7d7b68956da1caf3"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 15,
+                    "covered_chars": 15,
+                    "covered_ranges": [
+                      [
+                        0,
+                        15
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 51,
+                    "covered_chars": 51,
+                    "covered_ranges": [
+                      [
+                        0,
+                        51
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 66,
+                "covered_chars": 66,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "be5befbc0ad5784a14f57cd9",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "quote": "Offline fixture",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 15,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "acb7a2d0a476f0fef52897a32cb027b358e24da9b308121a01687c4a1f6045fc",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "0790ed8b7d7b68956da1caf3",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "quote": "Offline fixture\nRetained body https://example.com/A",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 51,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "3b9940613519f8c68292cf8af5928d8f6f7b5f52a563a14075985c19dda5368f",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 2,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 1,
+              "conditions": []
+            }
+          ],
+          "model_run": null,
+          "assessment_run": null,
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 1,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "MCP URLs",
+              "status": "success",
+              "started_at": "2026-11-22T08:11:23.783614+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T08:11:24.039115+00:00"
+            }
+          ],
+          "url_ingestion": null,
+          "pending_url_ids": null,
+          "url_ingestion_revision": null,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+            "revision_id": 1
+          }
+        },
+        {
+          "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+          "revision_id": 2,
+          "brief": {
+            "query": "MCP URLs",
+            "purpose": "",
+            "preferences": [],
+            "region": "",
+            "language": "",
+            "date_from": null,
+            "date_to": null,
+            "hard_conditions": [],
+            "exclusions": [],
+            "outline": [],
+            "source_queries": {},
+            "generate_report": false,
+            "report_type": "research_report",
+            "detailed_max_subtopics": 1,
+            "deep_depth": 2,
+            "deep_breadth": 1,
+            "deep_concurrency": 1,
+            "tone": "Objective",
+            "query_domains": [],
+            "bilibili_backend": "raw",
+            "web_backend": "public",
+            "youtube_backend": "official",
+            "patents_backend": "serpapi",
+            "local_files": [],
+            "source_urls": [
+              "https://example.com/A"
+            ],
+            "sources": [
+              "web"
+            ],
+            "max_source_calls": 2,
+            "max_results": 2
+          },
+          "report": "# MCP URLs\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Offline fixture — https://example.com/A (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+          "documents": [
+            {
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "platform": "web",
+              "original_id": "https://example.com/A",
+              "url": "https://example.com/A",
+              "requested_url": "https://example.com/A",
+              "title": "Offline fixture",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T08:11:24.039115+00:00",
+              "query": "MCP URLs",
+              "description": "Offline fixture\nRetained body https://example.com/A",
+              "content": "Offline fixture\nRetained body https://example.com/A",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "0c066fa298d7538cef0d7b2f7652850b5013e68aca5efb54fd1a6bbb775a9ccd",
+                "content_type": "text/html",
+                "bytes_received": 111,
+                "http_requests": 1,
+                "upstream_parser_sha256": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514"
+              },
+              "content_hash": "b3f813d00a5a6a3eaaf7af3571f368dafc4138f2b68157ae80d66af2d506f9ff",
+              "evidence_ids": [
+                "be5befbc0ad5784a14f57cd9",
+                "0790ed8b7d7b68956da1caf3"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 15,
+                    "covered_chars": 15,
+                    "covered_ranges": [
+                      [
+                        0,
+                        15
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 51,
+                    "covered_chars": 51,
+                    "covered_ranges": [
+                      [
+                        0,
+                        51
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 66,
+                "covered_chars": 66,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            },
+            {
+              "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+              "platform": "web",
+              "original_id": "https://example.com/B",
+              "url": "https://example.com/B",
+              "requested_url": "https://example.com/B",
+              "title": "Offline fixture",
+              "author": null,
+              "published_at": null,
+              "fetched_at": "2026-11-22T08:11:24.464115+00:00",
+              "query": "MCP URLs",
+              "description": "Offline fixture\nRetained body https://example.com/B",
+              "content": "Offline fixture\nRetained body https://example.com/B",
+              "read_depth": "page_text",
+              "content_truncated": false,
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "source": "public_http",
+              "raw": {
+                "response_sha256": "e158a19303bcf7795a0550ff584f3fd9a4c044bc103d0d00b609881963b07567",
+                "content_type": "text/html",
+                "bytes_received": 111,
+                "http_requests": 1,
+                "upstream_parser_sha256": "6e9b577e2951a9da42704788742ae18cb1656e1f768c72adce5910166d0be514"
+              },
+              "content_hash": "9be936bb309df4022a94c5d6c102086deca4136d48427cda4c4cd22c53b41473",
+              "evidence_ids": [
+                "1d79592fa04c9d5c1d42d917",
+                "687e0cad04e78e277320914f"
+              ],
+              "evidence_coverage": {
+                "schema_version": 2,
+                "fields": [
+                  {
+                    "field": "title",
+                    "read_chars": 15,
+                    "covered_chars": 15,
+                    "covered_ranges": [
+                      [
+                        0,
+                        15
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  },
+                  {
+                    "field": "description",
+                    "read_chars": 51,
+                    "covered_chars": 51,
+                    "covered_ranges": [
+                      [
+                        0,
+                        51
+                      ]
+                    ],
+                    "omitted_ranges": []
+                  }
+                ],
+                "read_chars": 66,
+                "covered_chars": 66,
+                "complete": true,
+                "stored_windows": 2,
+                "per_document_limit": 32,
+                "task_limit": 240,
+                "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+              },
+              "source_group_ids": [],
+              "source_independence": "unverified"
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "be5befbc0ad5784a14f57cd9",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "quote": "Offline fixture",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 15,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "acb7a2d0a476f0fef52897a32cb027b358e24da9b308121a01687c4a1f6045fc",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "0790ed8b7d7b68956da1caf3",
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "quote": "Offline fixture\nRetained body https://example.com/A",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 51,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "3b9940613519f8c68292cf8af5928d8f6f7b5f52a563a14075985c19dda5368f",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "1d79592fa04c9d5c1d42d917",
+              "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+              "quote": "Offline fixture",
+              "locator": {
+                "field": "title",
+                "start": 0,
+                "end": 15,
+                "line_start": 1,
+                "line_end": 1
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "acb7a2d0a476f0fef52897a32cb027b358e24da9b308121a01687c4a1f6045fc",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            },
+            {
+              "evidence_id": "687e0cad04e78e277320914f",
+              "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+              "quote": "Offline fixture\nRetained body https://example.com/B",
+              "locator": {
+                "field": "description",
+                "start": 0,
+                "end": 51,
+                "line_start": 1,
+                "line_end": 2
+              },
+              "read_depth": "page_text",
+              "evidence_schema_version": 2,
+              "source_field_hash": "8874a9e2967c638b3d36b275fadfc7a6d0ae2feb4dc041e3bd74c201d81a5e3a",
+              "supports": "observed_source_text_only",
+              "unknowns": [
+                "No semantic condition judgment has been verified."
+              ]
+            }
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "stored_windows": 4,
+            "task_limit": 240,
+            "complete": true,
+            "fact_verified": false
+          },
+          "evidence_schema_version": 2,
+          "stage_draft": null,
+          "assessments": [
+            {
+              "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 2,
+              "conditions": []
+            },
+            {
+              "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+              "disposition": "unassessed",
+              "date_status": "not_requested",
+              "literal_exclusions": [],
+              "revision_id": 2,
+              "conditions": []
+            }
+          ],
+          "model_run": null,
+          "assessment_run": null,
+          "retrieval_coverage": null,
+          "source_selection": {
+            "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+            "eligible_document_ids": [
+              "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+              "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835"
+            ],
+            "excluded": [],
+            "excluded_document_ids": [],
+            "exclusion_is_not_retriever_omission": true,
+            "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+          },
+          "source_groups": [],
+          "source_groups_revision_id": 2,
+          "source_independence": {
+            "status": "unverified",
+            "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+          },
+          "source_runs": [
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "MCP URLs",
+              "status": "success",
+              "started_at": "2026-11-22T08:11:23.783614+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "finished_at": "2026-11-22T08:11:24.039115+00:00"
+            },
+            {
+              "platform": "web",
+              "operation": "fetch",
+              "query": "MCP URLs",
+              "status": "success",
+              "started_at": "2026-11-22T08:11:24.455112+00:00",
+              "backend_version": "ddg-html+gptr-bs-utils-v1",
+              "result_count": 1,
+              "retries": 0,
+              "provider_requests": 1,
+              "quota_reservation": null,
+              "requested_url": "https://example.com/B",
+              "source_revision": 2,
+              "finished_at": "2026-11-22T08:11:24.464115+00:00"
+            }
+          ],
+          "url_ingestion": [
+            {
+              "url": "https://example.com/B",
+              "status": "success",
+              "origin": "additional_url",
+              "prior_read_status": "unconfirmed",
+              "added_revision": 2,
+              "attempts": [
+                {
+                  "run_index": 1,
+                  "revision_id": 2,
+                  "status": "success"
+                }
+              ],
+              "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835"
+            },
+            {
+              "url": "https://example.com/C",
+              "status": "pending",
+              "origin": "additional_url",
+              "prior_read_status": "unconfirmed",
+              "added_revision": 2,
+              "attempts": [],
+              "error": "Task call limit reached; no request sent."
+            }
+          ],
+          "pending_url_ids": [
+            "https://example.com/B",
+            "https://example.com/C"
+          ],
+          "url_ingestion_revision": 2,
+          "citation_snapshot_status": "available",
+          "citation_scope": {
+            "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+            "revision_id": 2
+          }
+        }
+      ],
+      "calls_reserved": 3,
+      "_storage_version": 19,
+      "request_origin": "direct_request",
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 6,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 3,
+          "conditions": []
+        },
+        {
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 3,
+          "conditions": []
+        },
+        {
+          "document_id": "web:3f0cb759d0ab09045cc73b59c7606c00e7c73f1181dad2d83efc4e287707e45d",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 3,
+          "conditions": []
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 3,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "revision_delta": {
+        "reused_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835"
+        ],
+        "new_source_calls": 1,
+        "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+        "start_calls_reserved": 2,
+        "resumed_from": "partial",
+        "resume_policy": "Explicit fresh source requests only; old unknown outcomes retained; no model restart.",
+        "supplemental_queries": {},
+        "additional_source_urls": [],
+        "ignored_source_urls": [],
+        "selected_url_work": [
+          "https://example.com/C"
+        ]
+      },
+      "revision_call_limit": 3,
+      "url_ingestion": [
+        {
+          "url": "https://example.com/B",
+          "status": "success",
+          "origin": "additional_url",
+          "prior_read_status": "unconfirmed",
+          "added_revision": 2,
+          "attempts": [
+            {
+              "run_index": 1,
+              "revision_id": 2,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835"
+        },
+        {
+          "url": "https://example.com/C",
+          "status": "success",
+          "origin": "additional_url",
+          "prior_read_status": "unconfirmed",
+          "added_revision": 2,
+          "attempts": [
+            {
+              "run_index": 2,
+              "revision_id": 3,
+              "status": "success"
+            }
+          ],
+          "document_id": "web:3f0cb759d0ab09045cc73b59c7606c00e7c73f1181dad2d83efc4e287707e45d"
+        }
+      ],
+      "pending_url_ids": [
+        "https://example.com/C"
+      ],
+      "url_ingestion_revision": 3,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "web:aeb05612f62b8a95c5c1a3ed78542f1a0abb0ea478703001a44c540de67fb9da",
+          "web:7acd53834ca2774f5d4b411a54294798f863bd102d5d1cf2b05342be7f99e835",
+          "web:3f0cb759d0ab09045cc73b59c7606c00e7c73f1181dad2d83efc4e287707e45d"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true,
+        "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+      }
+    },
+    "browser_exit": 0,
+    "browser_stderr": "",
+    "browser": {
+      "checks": [
+        {
+          "name": "actual UI additional URLs zero budget creates visible pending list with preserved A",
+          "status": "fail",
+          "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('本轮新增网页 URL', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"3\" class=\"form-control\" aria-label=\"本轮新增网页 URL\" id=\"rx-additional-source-urls\" placeholder=\"每行一个新 URL，最多5个；旧成功链接不会重读\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"https://example.com/ui-B\u001b[22m\n\u001b[2mhttps://example.com/ui-C\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        },
+        {
+          "name": "actual UI budget1 recovery reads B only then C without rereading successful B",
+          "status": "fail",
+          "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('本轮新增网页 URL', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"3\" class=\"form-control\" aria-label=\"本轮新增网页 URL\" id=\"rx-additional-source-urls\" placeholder=\"每行一个新 URL，最多5个；旧成功链接不会重读\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        },
+        {
+          "name": "legacy backend capability absent disables URL field",
+          "status": "pass"
+        }
+      ],
+      "posts": [],
+      "errors": [],
+      "external_blocked": []
+    },
+    "ui_server_final": {
+      "url_ingestion": null,
+      "calls_reserved": 1,
+      "report_unchanged": true
+    },
+    "events": [
+      {
+        "event": "mock_GET",
+        "url": "https://example.com/A",
+        "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+        "revision": 1,
+        "calls_reserved": 1
+      },
+      {
+        "event": "mock_GET",
+        "url": "https://example.com/B",
+        "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+        "revision": 2,
+        "calls_reserved": 2
+      },
+      {
+        "event": "mock_GET",
+        "url": "https://example.com/C",
+        "task_id": "6fbb37fa07594369b7c7cdc1fdd6b3ef",
+        "revision": 3,
+        "calls_reserved": 3
+      },
+      {
+        "event": "mock_GET",
+        "url": "https://example.com/ui-A",
+        "task_id": "c89af23650694a158194d30d93fbea64",
+        "revision": 1,
+        "calls_reserved": 1
+      }
+    ]
+  },
+  "limits": [
+    "Actual isolated Uvicorn API SQLite service and stdio MCP; only Web _single responds through MockTransport.",
+    "Actual original pinned HTML/scripts and frozen extension. Browser POST strict exact-origin proxy maps Origin solely for isolated random-port app origin check.",
+    "No live/model/mainservice. Backend060 excerpt dedup P2 remains open regardless of these checks."
+  ]
+}

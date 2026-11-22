@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "name": "actual UI additional URLs zero budget creates visible pending list with preserved A",
+      "status": "fail",
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('本轮新增网页 URL', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"3\" class=\"form-control\" aria-label=\"本轮新增网页 URL\" id=\"rx-additional-source-urls\" placeholder=\"每行一个新 URL，最多5个；旧成功链接不会重读\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"https://example.com/ui-B\u001b[22m\n\u001b[2mhttps://example.com/ui-C\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "actual UI budget1 recovery reads B only then C without rereading successful B",
+      "status": "fail",
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('本轮新增网页 URL', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <textarea rows=\"3\" class=\"form-control\" aria-label=\"本轮新增网页 URL\" id=\"rx-additional-source-urls\" placeholder=\"每行一个新 URL，最多5个；旧成功链接不会重读\"></textarea>\u001b[22m\n\u001b[2m    - fill(\"\")\u001b[22m\n\u001b[2m  - attempting fill action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying fill action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible, enabled and editable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying fill action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "legacy backend capability absent disables URL field",
+      "status": "pass"
+    }
+  ],
+  "posts": [],
+  "errors": [],
+  "external_blocked": []
+}
