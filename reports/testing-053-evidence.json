@@ -1,0 +1,215 @@
+{
+  "role": "testing",
+  "iteration": 53,
+  "snapshot_commit": "b20cd4d",
+  "hashes": {
+    "research_service/__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
+    "research_service/patents_public.py": "ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe",
+    "research_service/patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+    "research_service/bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service/storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303"
+  },
+  "snapshot_unchanged": true,
+  "checks": [
+    {
+      "name": "actual003/004 fixtures client limit5 despite10rows exact18 numbered claims not21wrappers58text",
+      "status": "pass"
+    },
+    {
+      "name": "ID exact URL query limit and returned publication identity binding invalid inputs no GET",
+      "status": "pass"
+    },
+    {
+      "name": "abstract never promoted to claims duplicates nesting count ambiguity rejected",
+      "status": "pass"
+    },
+    {
+      "name": "empty schema challenge HTTP redirect errors remain distinct singleGET no retry navigation",
+      "status": "pass"
+    },
+    {
+      "name": "compressed response rejected before consuming stream no decoding retry",
+      "status": "pass"
+    },
+    {
+      "name": "2MB search8MiB detail stream cap stops at threshold without requesting extra chunk",
+      "status": "pass"
+    },
+    {
+      "name": "timeout network cancellation oneGET unknown outcome preserved no diagnostics leakage",
+      "status": "pass"
+    },
+    {
+      "name": "whole-operation9.5s configured deadline cancellation branch no retry",
+      "status": "pass"
+    },
+    {
+      "name": "config bool proxy types rejection explicit enable env isolation opaque status no credentials",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "real_fixture_contract": {
+      "detail_sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57",
+      "search_sha256": "35b58597c1e57eddfb9e51edda154dce041dbc34754981eda8d7cf5ee955878d",
+      "server_search_rows": 10,
+      "client_documents": 5,
+      "numbered_claims": 18,
+      "wrapper_nodes": 21,
+      "text_nodes": 58,
+      "locations": [
+        {
+          "index": 1,
+          "field": "claims[0]",
+          "source_id": "CLM-00001",
+          "source_number": 1
+        },
+        {
+          "index": 2,
+          "field": "claims[1]",
+          "source_id": "CLM-00002",
+          "source_number": 2
+        },
+        {
+          "index": 3,
+          "field": "claims[2]",
+          "source_id": "CLM-00003",
+          "source_number": 3
+        },
+        {
+          "index": 4,
+          "field": "claims[3]",
+          "source_id": "CLM-00004",
+          "source_number": 4
+        },
+        {
+          "index": 5,
+          "field": "claims[4]",
+          "source_id": "CLM-00005",
+          "source_number": 5
+        },
+        {
+          "index": 6,
+          "field": "claims[5]",
+          "source_id": "CLM-00006",
+          "source_number": 6
+        },
+        {
+          "index": 7,
+          "field": "claims[6]",
+          "source_id": "CLM-00007",
+          "source_number": 7
+        },
+        {
+          "index": 8,
+          "field": "claims[7]",
+          "source_id": "CLM-00008",
+          "source_number": 8
+        },
+        {
+          "index": 9,
+          "field": "claims[8]",
+          "source_id": "CLM-00009",
+          "source_number": 9
+        },
+        {
+          "index": 10,
+          "field": "claims[9]",
+          "source_id": "CLM-00010",
+          "source_number": 10
+        },
+        {
+          "index": 11,
+          "field": "claims[10]",
+          "source_id": "CLM-00011",
+          "source_number": 11
+        },
+        {
+          "index": 12,
+          "field": "claims[11]",
+          "source_id": "CLM-00012",
+          "source_number": 12
+        },
+        {
+          "index": 13,
+          "field": "claims[12]",
+          "source_id": "CLM-00013",
+          "source_number": 13
+        },
+        {
+          "index": 14,
+          "field": "claims[13]",
+          "source_id": "CLM-00014",
+          "source_number": 14
+        },
+        {
+          "index": 15,
+          "field": "claims[14]",
+          "source_id": "CLM-00015",
+          "source_number": 15
+        },
+        {
+          "index": 16,
+          "field": "claims[15]",
+          "source_id": "CLM-00016",
+          "source_number": 16
+        },
+        {
+          "index": 17,
+          "field": "claims[16]",
+          "source_id": "CLM-00017",
+          "source_number": 17
+        },
+        {
+          "index": 18,
+          "field": "claims[17]",
+          "source_id": "CLM-00018",
+          "source_number": 18
+        }
+      ],
+      "read_depth": "claims",
+      "query_binding": "Explicit fetch accepts independently supplied valid ID/query; no search-cache binding promised. Returned doc retains fetch query.",
+      "calls": [
+        {
+          "method": "GET",
+          "url": "https://patents.google.com/xhr/query?url=q%3Dmachine%2Blearning%2Banomaly%26num%3D5",
+          "cookie": null,
+          "authorization": null,
+          "accept_encoding": "identity"
+        },
+        {
+          "method": "GET",
+          "url": "https://patents.google.com/patent/US12438891B1/en",
+          "cookie": null,
+          "authorization": null,
+          "accept_encoding": "identity"
+        }
+      ]
+    },
+    "caps": {
+      "search_bytes": 2000000,
+      "detail_bytes": 8388608,
+      "network_cap": "reaching cap is rejected; no additional iterator request",
+      "parser_cap": "standalone parser accepts byte length<=cap; network policy stricter at exact cap"
+    },
+    "deadline_test": "Frozen constant9.5 checked; same outer asyncio deadline branch exercised with test-only .01s, not9.5s real-wall benchmark.",
+    "proxy_args": [
+      {
+        "proxy": "http://127.0.0.1:9999",
+        "trust_env": false,
+        "follow_redirects": false,
+        "timeout": 8
+      }
+    ]
+  },
+  "network_attempts": [],
+  "live_requests": 0,
+  "model_calls": 0,
+  "limits": [
+    "Module-only offline; fixed module and normalization dependencies archived, current coding files untouched",
+    "003 search/004 full HTML saved fixtures used with actual parser and httpx MockTransport under socket deny, not new live module testing",
+    "fetch accepts a validated publication ID independently of previous search; query is caller lineage not enforced same-instance search binding unlike YouTubePublic",
+    "Real proxy CONNECT not tested: constructor options captured then test transport substituted; outer deadline time scaled solely in test",
+    "Shared service reservation ledger, UI/MCP integration, legal status/patent scope/semantic claim interpretation remain unverified"
+  ]
+}
