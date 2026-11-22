@@ -1,0 +1,41 @@
+{
+  "batch": "coding-036",
+  "status": "Narrow historical read-evidence hardening frozen for independent retest",
+  "basis": "reports/testing-062.html / isolated synthetic no_body and no_hash cases atca644dc",
+  "expected": "Read depth alone must not suppress an explicitly requested read of unconfirmed historical data.",
+  "actual": "Historical web document dedup requires page_text/text_excerpt, nonempty content or description and64-hex persisted raw.response_sha256. Missing evidence stays eligible for explicit additional URL; no automatic repair/refetch.",
+  "checks": {
+    "checks": [
+      "real bounded Web.fetch creates text_excerpt; explicit append deduplicates without HTTP or reservation, doc/report retained",
+      "explicit snippet prior record remains eligible; not falsely treated as successful body read",
+      "explicit metadata prior record remains eligible; not falsely treated as successful body read",
+      "explicit None prior record remains eligible; not falsely treated as successful body read",
+      "synthetic historical no_body allows explicit read with new budget; original record/report preserved in history, no automatic repair",
+      "synthetic historical no_hash allows explicit read with new budget; original record/report preserved in history, no automatic repair",
+      "synthetic historical invalid_hash allows explicit read with new budget; original record/report preserved in history, no automatic repair"
+    ],
+    "count": 7,
+    "network_attempts": [],
+    "real_source_calls": 0,
+    "model_calls": 0
+  },
+  "incremental_regression": 10,
+  "reproduce": [
+    ".venv/Scripts/python.exe scripts/check_excerpt_dedup.py",
+    ".venv/Scripts/python.exe scripts/check_additional_urls.py"
+  ],
+  "limits": [
+    "Malformed history deliberately seeded in isolated Store; not asserted reachable through normal API, not evidence of real task corruption.",
+    "SHA256 format presence is read-provenance evidence, not independent authenticity, fact verification or a recomputation against parsed text.",
+    "No migration, broad field validation, budget refund, hidden network or live sample. Original records and report remain in frozen history.",
+    "Queue attempt/recovery contract unchanged.",
+    "Diagnostics2887a78 is an independent prior commit; this fix changes no diagnostics behavior.",
+    "No deployment or main/temporary server intervention."
+  ],
+  "files": {
+    "research_service/service.py": "ba36e34da190631e0189c2602a540561a157301272d4896379f773875ad9359d",
+    "README.md": "432417a6694cf0aaf34b6894bdfc091b3f1354bc912c3b5d1239813d2825c1ce",
+    "scripts/check_excerpt_dedup.py": "e730b384d31aa07091f1e86052646681565eff857d66ba1264a8e20299bd54af",
+    "scripts/check_additional_urls.py": "7510e4c5396441872c9f4417f637540d6e5049ba604a7ccd8f5875729a158507"
+  }
+}

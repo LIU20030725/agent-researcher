@@ -19,6 +19,15 @@ async def main():
   t=await settle(svc.revise(t['task_id'],Revision(hard_conditions=[],additional_source_urls=[url],additional_source_calls=1)));assert len(calls)==n and t['calls_reserved']==1 and t['documents']==old['documents'] and t['report']==old['report'];assert t['revision_delta']['ignored_source_urls'][0]['reason'].startswith('saved_successful_body_read');checks.append('real bounded Web.fetch creates text_excerpt; explicit append deduplicates without HTTP or reservation, doc/report retained')
   for depth in ['snippet','metadata',None]:
    t=st.create(ResearchBrief(query='fixture',sources=['web'],source_urls=[url],max_source_calls=1).model_dump());t.update(status='partial',calls_reserved=1);t['documents']=[] if depth is None else [dict(old['documents'][0],read_depth=depth)];st.save(t);n=len(calls);t=await settle(svc.revise(t['task_id'],Revision(hard_conditions=[],additional_source_urls=[url],additional_source_calls=1)));assert len(calls)==n+1 and t['calls_reserved']==2 and t['url_ingestion'][0]['status']=='success';checks.append('explicit '+str(depth)+' prior record remains eligible; not falsely treated as successful body read')
+  for kind in ['no_body','no_hash','invalid_hash']:
+   t=st.create(ResearchBrief(query='fixture',sources=['web'],source_urls=[url],max_source_calls=1).model_dump());t.update(status='partial',calls_reserved=1,report='UNCHANGED ORIGINAL');doc=copy.deepcopy(old['documents'][0]);doc['read_depth']='page_text'
+   if kind=='no_body':doc['content']='';doc['description']=' '
+   elif kind=='no_hash':doc['raw'].pop('response_sha256')
+   else:doc['raw']['response_sha256']='not-a-sha256'
+   t['documents']=[doc];st.save(t);before=copy.deepcopy(t);n=len(calls)
+   t=await settle(svc.revise(t['task_id'],Revision(hard_conditions=[],additional_source_urls=[url],additional_source_calls=1)))
+   assert len(calls)==n+1 and t['calls_reserved']==2 and t['report']=='UNCHANGED ORIGINAL' and t['revisions'][0]['documents']==before['documents'];assert t['url_ingestion'][0]['prior_read_status']=='unconfirmed'
+   checks.append('synthetic historical '+kind+' allows explicit read with new budget; original record/report preserved in history, no automatic repair')
   st.db.close()
 with deny_external_network(attempts):asyncio.run(main())
 assert not attempts

@@ -1,4 +1,4 @@
-import os,sys,json,asyncio,tempfile,copy,logging
+import os,sys,json,asyncio,tempfile,copy,logging,hashlib
 from pathlib import Path
 from unittest.mock import patch
 sys.path[:0]=[str(Path.cwd()),str(Path.cwd()/'tests')];logging.disable(logging.CRITICAL)
@@ -31,7 +31,7 @@ async def main():
    if worker:await worker
    return st.get(t['task_id'])
   def seed():
-   t=st.create(ResearchBrief(query='fixture',sources=['web'],source_urls=[A],query_domains=['example.com'],max_source_calls=10).model_dump());t.update(status='partial',calls_reserved=1,report='OLD REPORT BYTES',documents=[dict(document_id='web:old',platform='web',original_id=A,url=A,title='Old A',description='old source',read_depth='page_text',raw={})]);from research_service.evidence import materialize;materialize(t);st.save(t);return t
+   t=st.create(ResearchBrief(query='fixture',sources=['web'],source_urls=[A],query_domains=['example.com'],max_source_calls=10).model_dump());t.update(status='partial',calls_reserved=1,report='OLD REPORT BYTES',documents=[dict(document_id='web:old',platform='web',original_id=A,url=A,title='Old A',description='old source',read_depth='page_text',raw={'response_sha256':hashlib.sha256(b'old source').hexdigest()})]);from research_service.evidence import materialize;materialize(t);st.save(t);return t
   t=seed();old=copy.deepcopy(t);t=await settle(svc.revise(t['task_id'],Revision(hard_conditions=[],additional_source_urls=[B],additional_source_calls=1)));assert calls==[B] and t['calls_reserved']==2 and t['report']==old['report'];assert t['documents'][0]==old['documents'][0];assert t['revisions'][0]['documents']==old['documents'] and t['revisions'][0]['report']==old['report'];checks.append('A plus B requests only B; actual public parser, per-URL persisted reservation; A/doc/history/report retained')
   n=len(calls);t=await settle(svc.revise(t['task_id'],Revision(hard_conditions=[],additional_source_urls=[A,B,B+'#fragment'],additional_source_calls=1)));assert len(calls)==n and len(t['revision_delta']['ignored_source_urls'])==3
   t=await settle(svc.revise(t['task_id'],Revision(hard_conditions=[],additional_source_urls=[B+'?v=1',B+'?v=2'],additional_source_calls=1)));assert calls[-1]==B+'?v=1' and t['url_ingestion'][-1]['status']=='pending';t=await settle(svc.resume(t['task_id'],Resume(additional_source_calls=1)));assert calls[-1]==B+'?v=2' and calls.count(B+'?v=1')==1;checks.append('normalized exact duplicates ignored without requests; query differences retained; resume only unfinished')

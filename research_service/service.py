@@ -5,6 +5,7 @@ import json
 import os
 import uuid
 import hashlib
+import re
 from pydantic import ValidationError
 from .bilibili import Bilibili, SourceError
 from .bilibili_raw import BilibiliRaw
@@ -697,6 +698,11 @@ class ResearchService:
         for doc in task['documents']:
             if doc.get('platform') != 'web' or doc.get('read_depth') not in ('page_text', 'text_excerpt'):
                 continue
+            body_present = any(isinstance(doc.get(field), str) and doc[field].strip() for field in ('content', 'description'))
+            raw = doc.get('raw') if isinstance(doc.get('raw'), dict) else {}
+            response_hash = raw.get('response_sha256')
+            if not body_present or not isinstance(response_hash, str) or not re.fullmatch(r'[0-9a-fA-F]{64}', response_hash):
+                continue  # Unconfirmed historical read; only explicit URL addition can retry it.
             for supplied in (doc.get('requested_url'), doc.get('url')):
                 try: known.add(validate_url(supplied))
                 except SourceError: pass

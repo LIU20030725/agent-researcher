@@ -1,0 +1,41 @@
+<meta charset="utf-8"><title>历史读取成功凭据边界</title><h1>历史读取成功凭据：定向小修</h1><p>7项定向检查及10项增量回归通过。缺正文／响应hash的合成历史记录保持未确认，可经明确追加读取；不自动修复、不宣称真实数据损坏。</p><pre style="white-space:pre-wrap">{
+  &quot;batch&quot;: &quot;coding-036&quot;,
+  &quot;status&quot;: &quot;Narrow historical read-evidence hardening frozen for independent retest&quot;,
+  &quot;basis&quot;: &quot;reports/testing-062.html / isolated synthetic no_body and no_hash cases atca644dc&quot;,
+  &quot;expected&quot;: &quot;Read depth alone must not suppress an explicitly requested read of unconfirmed historical data.&quot;,
+  &quot;actual&quot;: &quot;Historical web document dedup requires page_text/text_excerpt, nonempty content or description and64-hex persisted raw.response_sha256. Missing evidence stays eligible for explicit additional URL; no automatic repair/refetch.&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;real bounded Web.fetch creates text_excerpt; explicit append deduplicates without HTTP or reservation, doc/report retained&quot;,
+      &quot;explicit snippet prior record remains eligible; not falsely treated as successful body read&quot;,
+      &quot;explicit metadata prior record remains eligible; not falsely treated as successful body read&quot;,
+      &quot;explicit None prior record remains eligible; not falsely treated as successful body read&quot;,
+      &quot;synthetic historical no_body allows explicit read with new budget; original record/report preserved in history, no automatic repair&quot;,
+      &quot;synthetic historical no_hash allows explicit read with new budget; original record/report preserved in history, no automatic repair&quot;,
+      &quot;synthetic historical invalid_hash allows explicit read with new budget; original record/report preserved in history, no automatic repair&quot;
+    ],
+    &quot;count&quot;: 7,
+    &quot;network_attempts&quot;: [],
+    &quot;real_source_calls&quot;: 0,
+    &quot;model_calls&quot;: 0
+  },
+  &quot;incremental_regression&quot;: 10,
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_excerpt_dedup.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_additional_urls.py&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Malformed history deliberately seeded in isolated Store; not asserted reachable through normal API, not evidence of real task corruption.&quot;,
+    &quot;SHA256 format presence is read-provenance evidence, not independent authenticity, fact verification or a recomputation against parsed text.&quot;,
+    &quot;No migration, broad field validation, budget refund, hidden network or live sample. Original records and report remain in frozen history.&quot;,
+    &quot;Queue attempt/recovery contract unchanged.&quot;,
+    &quot;Diagnostics2887a78 is an independent prior commit; this fix changes no diagnostics behavior.&quot;,
+    &quot;No deployment or main/temporary server intervention.&quot;
+  ],
+  &quot;files&quot;: {
+    &quot;research_service/service.py&quot;: &quot;ba36e34da190631e0189c2602a540561a157301272d4896379f773875ad9359d&quot;,
+    &quot;README.md&quot;: &quot;432417a6694cf0aaf34b6894bdfc091b3f1354bc912c3b5d1239813d2825c1ce&quot;,
+    &quot;scripts/check_excerpt_dedup.py&quot;: &quot;e730b384d31aa07091f1e86052646681565eff857d66ba1264a8e20299bd54af&quot;,
+    &quot;scripts/check_additional_urls.py&quot;: &quot;7510e4c5396441872c9f4417f637540d6e5049ba604a7ccd8f5875729a158507&quot;
+  }
+}</pre>
