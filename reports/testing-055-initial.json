@@ -1,0 +1,73 @@
+{
+  "iteration": 55,
+  "freeze": "5cc203d",
+  "checks": [
+    {
+      "name": "actual API service worker search detail persisted reservations metadata unknown",
+      "status": "fail",
+      "error": "",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 69, in check\n    try:fn();checks.append(dict(name=name,status='pass'))\n        ^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 74, in api_cases\n    success=done(create()['task_id']);assert success['calls_reserved']==2 and len(success['documents'])==1\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "name": "actual MCP subprocess stdio to same HTTP API preserves public and official defaults",
+      "status": "fail",
+      "error": "unhandled errors in a TaskGroup (1 sub-exception)",
+      "traceback": "  + Exception Group Traceback (most recent call last):\n  |   File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 69, in check\n  |     try:fn();checks.append(dict(name=name,status='pass'))\n  |         ^^^^\n  |   File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 139, in <lambda>\n  |     check('actual MCP subprocess stdio to same HTTP API preserves public and official defaults',lambda:asyncio.run(stdio(port)))\n  |                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^\n  |   File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 195, in run\n  |     return runner.run(main)\n  |            ^^^^^^^^^^^^^^^^\n  |   File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\runners.py\", line 118, in run\n  |     return self._loop.run_until_complete(task)\n  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |   File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\base_events.py\", line 691, in run_until_complete\n  |     return future.result()\n  |            ^^^^^^^^^^^^^^^\n  |   File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 117, in stdio\n  |     async with stdio_client(params,errlog=err) as (r,w):\n  |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  |   File \"C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\contextlib.py\", line 231, in __aexit__\n  |     await self.gen.athrow(value)\n  |   File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\mcp\\client\\stdio\\__init__.py\", line 173, in stdio_client\n  |     anyio.create_task_group() as tg,\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  |   File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py\", line 871, in __aexit__\n  |     raise BaseExceptionGroup(\n  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)\n  +-+---------------- 1 ----------------\n    | Exception Group Traceback (most recent call last):\n    |   File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\mcp\\client\\stdio\\__init__.py\", line 179, in stdio_client\n    |     yield read_stream, write_stream\n    |   File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 118, in stdio\n    |     async with ClientSession(r,w) as s:\n    |                ^^^^^^^^^^^^^^^^^^\n    |   File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\mcp\\shared\\session.py\", line 218, in __aexit__\n    |     return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)\n    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |   File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py\", line 871, in __aexit__\n    |     raise BaseExceptionGroup(\n    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)\n    +-+---------------- 1 ----------------\n      | Traceback (most recent call last):\n      |   File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 121, in stdio\n      |     t=json.loads(next(c.text for c in result.content if c.type=='text'));t=await asyncio.to_thread(done,t['task_id']);assert t['calls_reserved']==2 and t['brief']['youtube_backend']=='public';obs['stdio_task']=t['task_id']\n      |                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      | AssertionError\n      +------------------------------------\n"
+    },
+    {
+      "name": "after server shutdown reopen counts same no official quota no cross-task adapter cache no external/model",
+      "status": "fail",
+      "error": "",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 69, in check\n    try:fn();checks.append(dict(name=name,status='pass'))\n        ^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_integration_055.py\", line 144, in reopened\n    for t in rows:assert t['calls_reserved']==len([e for e in events() if e.get('task_id')==t['task_id']])\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ],
+  "observations": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "e545ce003391b30a4b714edd069a6a4e4a83eca655ec12405396a685478a0ff6",
+      "instance_id": "9e20283a421afb81ff07987b849ff4e9460ec69ba425d7d1b3a81e7485870cad",
+      "ui_build_hash": "c79be91055cd57e3dae31dfd485d0a567fc3aabf2d65cdd99f71b7c1b73c9c0d",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    }
+  },
+  "hashes": {
+    "research_service\\app.py": "b4545869dec9730374dd9074c18aca654a0e535f4d6b13efa82dd58fe21a95dd",
+    "research_service\\arxiv.py": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+    "research_service\\assessment.py": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9",
+    "research_service\\bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service\\bilibili_raw.py": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+    "research_service\\clarification.py": "17bfe610a0b7d417976d2b01439244cde5e32b3deabfd2895f94db1cdf9d90d6",
+    "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+    "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+    "research_service\\domains.py": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+    "research_service\\evidence.py": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477",
+    "research_service\\evidence_windows.py": "d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c",
+    "research_service\\gptr.py": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f",
+    "research_service\\gptr_worker.py": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52",
+    "research_service\\instance_identity.py": "dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64",
+    "research_service\\launcher.py": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+    "research_service\\local.py": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+    "research_service\\mcp_server.py": "129c080a9ee942459bfc0a8730fe26db0d356f37f7185a8ef4624a21555be749",
+    "research_service\\models.py": "093b5d784ee69f539c5c6ad3597725d910e17487ec3c130c287c87e4c5fbd9a1",
+    "research_service\\ownership.py": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+    "research_service\\patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+    "research_service\\patents_public.py": "ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe",
+    "research_service\\service.py": "cb1e5dbf63c9fc383cdc2fc90244f64a0cea65d1db9045964befcf0242dae602",
+    "research_service\\source_associations.py": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+    "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "research_service\\storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303",
+    "research_service\\tavily.py": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+    "research_service\\web.py": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+    "research_service\\x.py": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+    "research_service\\youtube.py": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8",
+    "research_service\\youtube_public.py": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b",
+    "research_service\\__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8"
+  },
+  "limits": [
+    "Actual Uvicorn lifespan/API/service workers/SQLite and actual subprocess MCP. Only public adapter transport replaced; saved002 metadata fields in synthetic search wrapper, no live source/model.",
+    "Loopback-only socket/DNS guard; no production8765/8766 or database access.",
+    "No UI or host-installed plugin validation in this batch; no semantic video content claim."
+  ]
+}

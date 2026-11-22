@@ -1,0 +1,514 @@
+<!doctype html><meta charset="utf-8"><h1>055 YouTube集成：7组通过</h1><p>固定5cc203d。实际Uvicorn/API/service/SQLite/MCP stdio；HTTP MockTransport，不是live。复现 python tests/testing_youtube_integration_055.py。初始夹具错误分别保留initial、fixture-shape、history-assertion JSON；非产品缺陷，首轮两次外部解析企图被guard阻断。修正后零外网企图、零模型。</p><pre>{
+  &quot;iteration&quot;: 55,
+  &quot;freeze&quot;: &quot;5cc203d&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;zero budget persists zero outbound and one budget retains metadata refuses detail&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;official default no fallback and invalid API backend422&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;timeout block and cancellation retain reservation and never retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;revision cannot borrow old unused budget and preserves backend/history&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual API service worker search detail persisted reservations metadata unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual MCP subprocess stdio to same HTTP API preserves public and official defaults&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;after server shutdown reopen counts same no official quota no cross-task adapter cache no external/model&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;health&quot;: {
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;mode&quot;: &quot;metadata-default-model-opt-in&quot;,
+      &quot;paid_sources&quot;: false,
+      &quot;build_hash&quot;: &quot;e545ce003391b30a4b714edd069a6a4e4a83eca655ec12405396a685478a0ff6&quot;,
+      &quot;instance_id&quot;: &quot;9e20283a421afb81ff07987b849ff4e9460ec69ba425d7d1b3a81e7485870cad&quot;,
+      &quot;ui_build_hash&quot;: &quot;c79be91055cd57e3dae31dfd485d0a567fc3aabf2d65cdd99f71b7c1b73c9c0d&quot;,
+      &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;
+    },
+    &quot;success&quot;: {
+      &quot;task_id&quot;: &quot;c4a7cd348c3c451096319fd8b7b70219&quot;,
+      &quot;revision_id&quot;: 1,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;created_at&quot;: &quot;2026-11-22T07:48:56.916722+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-22T07:48:56.979721+00:00&quot;,
+      &quot;brief&quot;: {
+        &quot;query&quot;: &quot;normal&quot;,
+        &quot;purpose&quot;: &quot;&quot;,
+        &quot;preferences&quot;: [],
+        &quot;region&quot;: &quot;&quot;,
+        &quot;language&quot;: &quot;&quot;,
+        &quot;date_from&quot;: null,
+        &quot;date_to&quot;: null,
+        &quot;hard_conditions&quot;: [
+          &quot;Video content proves claim&quot;
+        ],
+        &quot;exclusions&quot;: [],
+        &quot;outline&quot;: [],
+        &quot;source_queries&quot;: {
+          &quot;youtube&quot;: &quot;normal source&quot;
+        },
+        &quot;generate_report&quot;: false,
+        &quot;report_type&quot;: &quot;research_report&quot;,
+        &quot;detailed_max_subtopics&quot;: 1,
+        &quot;deep_depth&quot;: 2,
+        &quot;deep_breadth&quot;: 1,
+        &quot;deep_concurrency&quot;: 1,
+        &quot;tone&quot;: &quot;Objective&quot;,
+        &quot;query_domains&quot;: [],
+        &quot;bilibili_backend&quot;: &quot;raw&quot;,
+        &quot;web_backend&quot;: &quot;public&quot;,
+        &quot;youtube_backend&quot;: &quot;public&quot;,
+        &quot;local_files&quot;: [],
+        &quot;source_urls&quot;: [],
+        &quot;sources&quot;: [
+          &quot;youtube&quot;
+        ],
+        &quot;max_source_calls&quot;: 2,
+        &quot;max_results&quot;: 1
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;youtube&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;normal source&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-22T07:48:56.941222+00:00&quot;,
+          &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-22T07:48:56.953220+00:00&quot;
+        },
+        {
+          &quot;platform&quot;: &quot;youtube&quot;,
+          &quot;operation&quot;: &quot;fetch&quot;,
+          &quot;query&quot;: &quot;normal source&quot;,
+          &quot;status&quot;: &quot;success&quot;,
+          &quot;started_at&quot;: &quot;2026-11-22T07:48:56.956721+00:00&quot;,
+          &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+          &quot;result_count&quot;: 1,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-22T07:48:56.967720+00:00&quot;
+        }
+      ],
+      &quot;documents&quot;: [
+        {
+          &quot;document_id&quot;: &quot;youtube:q4YF-txbo-I&quot;,
+          &quot;platform&quot;: &quot;youtube&quot;,
+          &quot;original_id&quot;: &quot;q4YF-txbo-I&quot;,
+          &quot;url&quot;: &quot;https://www.youtube.com/watch?v=q4YF-txbo-I&quot;,
+          &quot;title&quot;: &quot;FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic&quot;,
+          &quot;description&quot;: &quot;&quot;,
+          &quot;author&quot;: &quot;Josh Pocock&quot;,
+          &quot;published_at&quot;: null,
+          &quot;duration_seconds&quot;: null,
+          &quot;thumbnail_url&quot;: &quot;https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg&quot;,
+          &quot;query&quot;: &quot;normal source&quot;,
+          &quot;fetched_at&quot;: &quot;2026-11-22T07:48:56.967720+00:00&quot;,
+          &quot;read_depth&quot;: &quot;metadata&quot;,
+          &quot;subtitle_status&quot;: &quot;not_requested&quot;,
+          &quot;media_status&quot;: &quot;not_read&quot;,
+          &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+          &quot;raw&quot;: {
+            &quot;search&quot;: {
+              &quot;videoId&quot;: &quot;q4YF-txbo-I&quot;,
+              &quot;title&quot;: &quot;FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic&quot;,
+              &quot;author&quot;: &quot;Josh Pocock&quot;,
+              &quot;lengthText&quot;: &quot;12:12&quot;,
+              &quot;publishedTimeText&quot;: &quot;2y ago&quot;,
+              &quot;thumbnail_url&quot;: null
+            },
+            &quot;oembed&quot;: {
+              &quot;title&quot;: &quot;FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic&quot;,
+              &quot;author_name&quot;: &quot;Josh Pocock&quot;,
+              &quot;author_url&quot;: &quot;https://www.youtube.com/@joshfpocock&quot;,
+              &quot;thumbnail_url&quot;: &quot;https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;provider_name&quot;: &quot;YouTube&quot;
+            }
+          },
+          &quot;field_sha256&quot;: &quot;0405ec2a1330eac372447da72bf1f409810838cc5d0afdec0188f1ead8dda240&quot;,
+          &quot;content_hash&quot;: &quot;d49d89ad35eb0742e3493f5702b557db88101a4e1a784fe1574941b7df6419e0&quot;,
+          &quot;evidence_ids&quot;: [
+            &quot;8f9896128793626a0ea7bd8d&quot;
+          ],
+          &quot;evidence_coverage&quot;: {
+            &quot;schema_version&quot;: 2,
+            &quot;fields&quot;: [
+              {
+                &quot;field&quot;: &quot;title&quot;,
+                &quot;read_chars&quot;: 95,
+                &quot;covered_chars&quot;: 95,
+                &quot;covered_ranges&quot;: [
+                  [
+                    0,
+                    95
+                  ]
+                ],
+                &quot;omitted_ranges&quot;: []
+              }
+            ],
+            &quot;read_chars&quot;: 95,
+            &quot;covered_chars&quot;: 95,
+            &quot;complete&quot;: true,
+            &quot;stored_windows&quot;: 1,
+            &quot;per_document_limit&quot;: 32,
+            &quot;task_limit&quot;: 240,
+            &quot;scope&quot;: &quot;enumerated_source_fields_not_verified_reading_or_semantic_support&quot;
+          },
+          &quot;source_group_ids&quot;: [],
+          &quot;source_independence&quot;: &quot;unverified&quot;
+        }
+      ],
+      &quot;evidence&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;8f9896128793626a0ea7bd8d&quot;,
+          &quot;document_id&quot;: &quot;youtube:q4YF-txbo-I&quot;,
+          &quot;quote&quot;: &quot;FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;title&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 95,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;metadata&quot;,
+          &quot;evidence_schema_version&quot;: 2,
+          &quot;source_field_hash&quot;: &quot;db7a79bf06e18230f08a4d8ebe20a78ad7d0094f35d419cb37c3c18b11b5245e&quot;,
+          &quot;supports&quot;: &quot;observed_source_text_only&quot;,
+          &quot;unknowns&quot;: [
+            &quot;No semantic condition judgment has been verified.&quot;
+          ]
+        }
+      ],
+      &quot;report&quot;: &quot;# normal\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Video content proves claim\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic — https://www.youtube.com/watch?v=q4YF-txbo-I (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps&quot;,
+      &quot;gaps&quot;: [],
+      &quot;revisions&quot;: [],
+      &quot;calls_reserved&quot;: 2,
+      &quot;_storage_version&quot;: 8,
+      &quot;request_origin&quot;: &quot;direct_request&quot;,
+      &quot;evidence_schema_version&quot;: 2,
+      &quot;evidence_coverage&quot;: {
+        &quot;schema_version&quot;: 2,
+        &quot;stored_windows&quot;: 1,
+        &quot;task_limit&quot;: 240,
+        &quot;complete&quot;: true,
+        &quot;fact_verified&quot;: false
+      },
+      &quot;assessments&quot;: [
+        {
+          &quot;document_id&quot;: &quot;youtube:q4YF-txbo-I&quot;,
+          &quot;disposition&quot;: &quot;unassessed&quot;,
+          &quot;date_status&quot;: &quot;not_requested&quot;,
+          &quot;literal_exclusions&quot;: [],
+          &quot;revision_id&quot;: 1,
+          &quot;conditions&quot;: [
+            {
+              &quot;condition&quot;: &quot;Video content proves claim&quot;,
+              &quot;status&quot;: &quot;unknown&quot;,
+              &quot;evidence_ids&quot;: [],
+              &quot;reason&quot;: &quot;Not semantically verified from the available reading depth.&quot;
+            }
+          ]
+        }
+      ],
+      &quot;source_groups&quot;: [],
+      &quot;source_groups_revision_id&quot;: 1,
+      &quot;source_independence&quot;: {
+        &quot;status&quot;: &quot;unverified&quot;,
+        &quot;policy&quot;: &quot;Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified.&quot;
+      },
+      &quot;source_selection&quot;: {
+        &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+        &quot;eligible_document_ids&quot;: [
+          &quot;youtube:q4YF-txbo-I&quot;
+        ],
+        &quot;excluded&quot;: [],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;exclusion_is_not_retriever_omission&quot;: true
+      }
+    },
+    &quot;cancelled&quot;: {
+      &quot;task_id&quot;: &quot;52f7a41ad53a401d909e472c554ad49e&quot;,
+      &quot;revision_id&quot;: 1,
+      &quot;status&quot;: &quot;cancelled&quot;,
+      &quot;created_at&quot;: &quot;2026-11-22T07:49:02.528223+00:00&quot;,
+      &quot;updated_at&quot;: &quot;2026-11-22T07:49:02.930223+00:00&quot;,
+      &quot;brief&quot;: {
+        &quot;query&quot;: &quot;hang&quot;,
+        &quot;purpose&quot;: &quot;&quot;,
+        &quot;preferences&quot;: [],
+        &quot;region&quot;: &quot;&quot;,
+        &quot;language&quot;: &quot;&quot;,
+        &quot;date_from&quot;: null,
+        &quot;date_to&quot;: null,
+        &quot;hard_conditions&quot;: [
+          &quot;Video content proves claim&quot;
+        ],
+        &quot;exclusions&quot;: [],
+        &quot;outline&quot;: [],
+        &quot;source_queries&quot;: {
+          &quot;youtube&quot;: &quot;hang source&quot;
+        },
+        &quot;generate_report&quot;: false,
+        &quot;report_type&quot;: &quot;research_report&quot;,
+        &quot;detailed_max_subtopics&quot;: 1,
+        &quot;deep_depth&quot;: 2,
+        &quot;deep_breadth&quot;: 1,
+        &quot;deep_concurrency&quot;: 1,
+        &quot;tone&quot;: &quot;Objective&quot;,
+        &quot;query_domains&quot;: [],
+        &quot;bilibili_backend&quot;: &quot;raw&quot;,
+        &quot;web_backend&quot;: &quot;public&quot;,
+        &quot;youtube_backend&quot;: &quot;public&quot;,
+        &quot;local_files&quot;: [],
+        &quot;source_urls&quot;: [],
+        &quot;sources&quot;: [
+          &quot;youtube&quot;
+        ],
+        &quot;max_source_calls&quot;: 2,
+        &quot;max_results&quot;: 1
+      },
+      &quot;source_runs&quot;: [
+        {
+          &quot;platform&quot;: &quot;youtube&quot;,
+          &quot;operation&quot;: &quot;search&quot;,
+          &quot;query&quot;: &quot;hang source&quot;,
+          &quot;status&quot;: &quot;unknown&quot;,
+          &quot;started_at&quot;: &quot;2026-11-22T07:49:02.545722+00:00&quot;,
+          &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+          &quot;result_count&quot;: 0,
+          &quot;retries&quot;: 0,
+          &quot;provider_requests&quot;: 1,
+          &quot;quota_reservation&quot;: null,
+          &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+          &quot;error&quot;: &quot;Cancelled after dispatch; remote request may have completed.&quot;,
+          &quot;finished_at&quot;: &quot;2026-11-22T07:49:02.925722+00:00&quot;
+        }
+      ],
+      &quot;documents&quot;: [],
+      &quot;evidence&quot;: [],
+      &quot;report&quot;: &quot;# hang\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Video content proves claim\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- Cancelled; dispatched requests cannot be recalled.&quot;,
+      &quot;gaps&quot;: [
+        &quot;Cancelled; dispatched requests cannot be recalled.&quot;
+      ],
+      &quot;revisions&quot;: [],
+      &quot;calls_reserved&quot;: 1,
+      &quot;_storage_version&quot;: 6,
+      &quot;request_origin&quot;: &quot;direct_request&quot;,
+      &quot;source_selection&quot;: {
+        &quot;policy&quot;: &quot;current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored&quot;,
+        &quot;eligible_document_ids&quot;: [],
+        &quot;excluded&quot;: [],
+        &quot;excluded_document_ids&quot;: [],
+        &quot;exclusion_is_not_retriever_omission&quot;: true
+      }
+    },
+    &quot;revision&quot;: {
+      &quot;calls_reserved&quot;: 3,
+      &quot;revision_call_limit&quot;: 3,
+      &quot;max_source_calls&quot;: 7
+    },
+    &quot;stdio_task&quot;: &quot;65d32917a33648099940e5aa7059133c&quot;,
+    &quot;reopened_tasks&quot;: 10,
+    &quot;events&quot;: [
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 2,
+        &quot;task_id&quot;: &quot;c4a7cd348c3c451096319fd8b7b70219&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;normal source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=normal+source&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 2,
+        &quot;task_id&quot;: &quot;c4a7cd348c3c451096319fd8b7b70219&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;normal source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dq4YF-txbo-I&amp;format=json&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 4,
+        &quot;task_id&quot;: &quot;5b71e69890fe4e61a80abdb98b2aa00a&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;budget1 source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=budget1+source&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 5,
+        &quot;task_id&quot;: &quot;ce235be52a044a9c9d8871c2a6533c77&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;timeout source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=timeout+source&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 6,
+        &quot;task_id&quot;: &quot;b43dd93e4323449792547b3a3102a5fa&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;blocked source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=blocked+source&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 7,
+        &quot;task_id&quot;: &quot;52f7a41ad53a401d909e472c554ad49e&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;hang source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=hang+source&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 8,
+        &quot;task_id&quot;: &quot;d3acdf1ee83145a08c53d8dc2fdcf835&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;revision source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=revision+source&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 8,
+        &quot;task_id&quot;: &quot;d3acdf1ee83145a08c53d8dc2fdcf835&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;revision source&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dq4YF-txbo-I&amp;format=json&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 9,
+        &quot;task_id&quot;: &quot;d3acdf1ee83145a08c53d8dc2fdcf835&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 3,
+        &quot;query&quot;: &quot;revision second&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=revision+second&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 10,
+        &quot;task_id&quot;: &quot;65d32917a33648099940e5aa7059133c&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;calls_reserved&quot;: 1,
+        &quot;query&quot;: &quot;stdio public&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/results?search_query=stdio+public&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      },
+      {
+        &quot;event&quot;: &quot;mock_GET&quot;,
+        &quot;instance&quot;: 10,
+        &quot;task_id&quot;: &quot;65d32917a33648099940e5aa7059133c&quot;,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;calls_reserved&quot;: 2,
+        &quot;query&quot;: &quot;stdio public&quot;,
+        &quot;url&quot;: &quot;https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dq4YF-txbo-I&amp;format=json&quot;,
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;backend&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;reservation_persisted&quot;: true
+      }
+    ]
+  },
+  &quot;hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;b4545869dec9730374dd9074c18aca654a0e535f4d6b13efa82dd58fe21a95dd&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+    &quot;research_service\\clarification.py&quot;: &quot;17bfe610a0b7d417976d2b01439244cde5e32b3deabfd2895f94db1cdf9d90d6&quot;,
+    &quot;research_service\\deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477&quot;,
+    &quot;research_service\\evidence_windows.py&quot;: &quot;d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52&quot;,
+    &quot;research_service\\instance_identity.py&quot;: &quot;dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228&quot;,
+    &quot;research_service\\local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;129c080a9ee942459bfc0a8730fe26db0d356f37f7185a8ef4624a21555be749&quot;,
+    &quot;research_service\\models.py&quot;: &quot;093b5d784ee69f539c5c6ad3597725d910e17487ec3c130c287c87e4c5fbd9a1&quot;,
+    &quot;research_service\\ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+    &quot;research_service\\patents_public.py&quot;: &quot;ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe&quot;,
+    &quot;research_service\\service.py&quot;: &quot;cb1e5dbf63c9fc383cdc2fc90244f64a0cea65d1db9045964befcf0242dae602&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+    &quot;research_service\\web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+    &quot;research_service\\x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+    &quot;research_service\\youtube_public.py&quot;: &quot;dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Actual Uvicorn lifespan/API/service workers/SQLite and actual subprocess MCP. Only public adapter transport replaced; saved002 metadata fields in synthetic search wrapper, no live source/model.&quot;,
+    &quot;Loopback-only socket/DNS guard; no production8765/8766 or database access.&quot;,
+    &quot;No UI or host-installed plugin validation in this batch; no semantic video content claim.&quot;
+  ],
+  &quot;initial_harness_failures&quot;: [
+    &quot;Wrong public transport attribute: two attempted external resolutions denied, zero external dispatch. Fixed to _transport.&quot;,
+    &quot;Synthetic contents list rejected; corrected to dict results wrapper matching retained052 fixture shape.&quot;,
+    &quot;Historical revision has source_runs, not calls_reserved; assertion now checks historical reservations and backend.&quot;
+  ],
+  &quot;status&quot;: &quot;7 grouped independent checks passed&quot;
+}</pre>
