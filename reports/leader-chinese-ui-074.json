@@ -1,0 +1,48 @@
+{
+  "tested_ui_freeze": "00458de",
+  "tested_build": "8OXz0hlpvISuFPGWgSumB",
+  "pending_fix_freeze": "2b4b41c",
+  "pending_build": "JLsapLouUMc2fQfMKwg-O",
+  "entry": "http://127.0.0.1:3100",
+  "checks": [
+    "Chinese home/zh-CN/paper rgb(238,231,216)",
+    "390px home and report no horizontal overflow",
+    "Archive status and keyword combination, empty state",
+    "Existing report collected vs model synthesis status, evidence and budget details",
+    "Unsupported chat disabled with Chinese explanation",
+    "Browser console error list empty"
+  ],
+  "findings": [
+    {
+      "id": "tone_labels",
+      "observed": "Settings tone radio labels still English",
+      "fix": "8393882 source/typecheck; included in verification build",
+      "deployed": false
+    },
+    {
+      "id": "UI077-P1-01",
+      "observed": "127.0.0.1 actual browser draft save rejected403",
+      "readonly_probe": {
+        "127_origin": 403,
+        "localhost_origin": 200,
+        "external_origin": 403
+      },
+      "fix": "Strict loopback Host and Origin equality plus JSON/port/write gates",
+      "deployed": false
+    }
+  ],
+  "denied": [
+    "Browser file download permission declined; no alternate download attempted",
+    "CDP font inspection permission declined; exact platform font unverified",
+    "Isolated Next3101 startup blocked by policy; no workaround startup"
+  ],
+  "zero_cost_scope": "No real sources or models invoked; localhost test draft persisted, no research launched",
+  "complete_ui_acceptance": false,
+  "localhost_save": {
+    "draft_id": "2fc6edfc2b1a4c688fa132bc32029b15",
+    "status": "ready",
+    "version": 1,
+    "evidence": "testing read-only prefix-scoped database confirmation",
+    "research_started": false
+  }
+}
