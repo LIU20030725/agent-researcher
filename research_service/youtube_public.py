@@ -103,6 +103,8 @@ def parse_search(html, query, limit):
 class YouTubePublic:
     def __init__(self, *, proxy_url=None, transport=None):
         if proxy_url is not None:
+            if not isinstance(proxy_url, str):
+                raise SourceError('unconfigured', 'Provide an explicit HTTP(S) proxy address without credentials or path.')
             try:
                 p = urlsplit(proxy_url)
                 valid = p.scheme in ('http','https') and p.hostname and not p.username and not p.password and p.path in ('','/') and not p.query and not p.fragment

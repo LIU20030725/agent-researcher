@@ -1,0 +1,62 @@
+{
+  "batch": "coding-028",
+  "status": "YouTubePublic explicit integration frozen for independent testing; not deployed",
+  "expected": "Explicit public backend, per-HTTP persistent budget, original official default, no fallback, old runtime UI capability gate",
+  "actual": "API/draft/MCP/UI preserve youtube_backend; same adapter throughout search/detail, per-task execution cache; status is unverified, optional explicit proxy only; non-string proxy becomes sanitized SourceError",
+  "checks": {
+    "checks": [
+      "search/detail same isolated adapter; persisted reservation before each actual mocked GET; metadata only; reopen preserves count",
+      "zero budget zero requests; one call keeps search metadata, refuses detail",
+      "revision ceiling cannot borrow prior unused budget",
+      "timeout/cancel/block retains one reservation; no retry or fallback",
+      "official remains default; unconfigured API never falls back to public",
+      "separate task execution caches; no hidden cross-task search cache reuse",
+      "non-string proxy is sanitized configuration failure, zero request",
+      "API and draft schema plus MCP forward explicit backend; legacy default official",
+      "status config-only, invalid proxy isolated and no secrets exposed"
+    ],
+    "count": 9,
+    "network_attempts": [],
+    "real_source_calls": 0,
+    "real_model_calls": 0
+  },
+  "ui": {
+    "checks": [
+      "old backend cannot select or submit unsupported public mode",
+      "declared backend enables explicit public mode; payload/persisted UI retains mode and zero budgets"
+    ],
+    "errors": [],
+    "network": "all mocked; no real source/model requests"
+  },
+  "regression": {
+    "compact_ui": 9,
+    "backend_integration": 22
+  },
+  "severity": "No known blocking author failure; independent acceptance pending",
+  "reproduce": [
+    ".venv/Scripts/python.exe scripts/check_youtube_integration.py",
+    "node scripts/check_youtube_ui.cjs",
+    "node scripts/check_compact_ui.cjs",
+    ".venv/Scripts/python.exe scripts/check_clarification_integration.py"
+  ],
+  "limits": [
+    "No live source/model calls; mocked HTTP is not live verification.",
+    "Metadata only, no transcripts/media, unknown publication date/duration.",
+    "Official default and quota route retained; no implicit public fallback.",
+    "No main restart, deploy, cache refresh or modification of saved real tasks.",
+    "Public UI selection disabled until /api/sources explicitly declares backend support; unsupported submission blocked.",
+    "Initial isolated browser fixture lacked UTF-8 Content-Type; fixed fixture, rerun passed.",
+    "Patents and X not integrated in this commit."
+  ],
+  "hashes": {
+    "research_service/models.py": "093b5d784ee69f539c5c6ad3597725d910e17487ec3c130c287c87e4c5fbd9a1",
+    "research_service/youtube_public.py": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b",
+    "research_service/service.py": "cb1e5dbf63c9fc383cdc2fc90244f64a0cea65d1db9045964befcf0242dae602",
+    "research_service/app.py": "b4545869dec9730374dd9074c18aca654a0e535f4d6b13efa82dd58fe21a95dd",
+    "research_service/mcp_server.py": "129c080a9ee942459bfc0a8730fe26db0d356f37f7185a8ef4624a21555be749",
+    "research_service/static/research.js": "c79be91055cd57e3dae31dfd485d0a567fc3aabf2d65cdd99f71b7c1b73c9c0d",
+    "README.md": "288168992922507411095138d8b0ac67997cc429795bb283dd5473101fa8efee",
+    "scripts/check_youtube_integration.py": "a38c411eece1ce79e960b274076813eb3067d50c6479b87c964108db6a65a481",
+    "scripts/check_youtube_ui.cjs": "d6cf588acc583ae69b5b26ae657c4ba6ce0221a0a94121f40c8c905226778393"
+  }
+}

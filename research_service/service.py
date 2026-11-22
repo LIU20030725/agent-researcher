@@ -14,6 +14,7 @@ from .arxiv import Arxiv, build_query
 from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint, read_draft_checkpoint, assessment_resume_report
 from .assessment import unknown_assessments, AssessmentInputError
 from .youtube import YouTube
+from .youtube_public import YouTubePublic, BACKEND_VERSION as YOUTUBE_PUBLIC_VERSION
 from .patents import Patents
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -196,6 +197,8 @@ class ResearchService:
             run.update(backend_version='bilibili-public-raw-v1', request_accounting='at_most_one_http_per_reserved_operation; no_retry')
         if backend_version:
             run['backend_version'] = backend_version
+            if backend_version == YOUTUBE_PUBLIC_VERSION:
+                run['request_accounting'] = 'at_most_one_GET_per_persisted_reservation; no_retry'
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
         try:
@@ -219,9 +222,24 @@ class ResearchService:
             run['finished_at'] = now()
             self.store.save(task)
 
+    def youtube_status(self):
+        official = {'status': 'unverified' if self.youtube.configured() else 'unconfigured', 'backend_version': 'youtube-data-v3', 'paid': False, 'capabilities': ['search', 'fetch']}
+        try:
+            YouTubePublic.from_env()  # Configuration only; no request or credentials.
+            public_status = 'unverified'
+        except SourceError:
+            public_status = 'unconfigured'
+        public = {'status': public_status, 'backend_version': YOUTUBE_PUBLIC_VERSION, 'paid': False, 'capabilities': ['search', 'fetch'], 'read_depth': 'metadata', 'subtitle_status': 'not_requested', 'request_accounting': 'at_most_one_GET_per_persisted_reservation; no_retry', 'note': 'Explicit public selection; optional YOUTUBE_PUBLIC_PROXY; no automatic fallback or proof of live availability.'}
+        return {**official, 'default_backend': 'official', 'backends': {'official': official, 'public': public}}
+
     async def specialized(self, task, source):
         query = task['brief'].get('source_queries', {}).get(source, task['brief']['query'])
-        if source == 'youtube':
+        if source == 'youtube' and task['brief'].get('youtube_backend', 'official') == 'public':
+            adapter = YouTubePublic.from_env()  # One isolated cache for this search/detail sequence.
+            async def call(operation, identifier=None):
+                return await self.invoke(task, operation, lambda: adapter.search(query, task['brief']['max_results']) if operation == 'search' else adapter.fetch(identifier, query),
+                                         platform=source, query=query, backend_version=YOUTUBE_PUBLIC_VERSION)
+        elif source == 'youtube':
             self.youtube.require_configured()
             period = datetime.now(ZoneInfo('America/Los_Angeles')).date().isoformat()
             async def call(operation, identifier=None):

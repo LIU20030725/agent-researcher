@@ -1,0 +1,62 @@
+<meta charset="utf-8"><title>YouTube 显式公开路线整合</title><h1>YouTube 显式公开路线：冻结待独立测试</h1><p>9 项整合、2 项 UI、9 项紧凑界面及 22 项后端检查通过。无真实请求，未部署。</p><pre style="white-space:pre-wrap">{
+  &quot;batch&quot;: &quot;coding-028&quot;,
+  &quot;status&quot;: &quot;YouTubePublic explicit integration frozen for independent testing; not deployed&quot;,
+  &quot;expected&quot;: &quot;Explicit public backend, per-HTTP persistent budget, original official default, no fallback, old runtime UI capability gate&quot;,
+  &quot;actual&quot;: &quot;API/draft/MCP/UI preserve youtube_backend; same adapter throughout search/detail, per-task execution cache; status is unverified, optional explicit proxy only; non-string proxy becomes sanitized SourceError&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;search/detail same isolated adapter; persisted reservation before each actual mocked GET; metadata only; reopen preserves count&quot;,
+      &quot;zero budget zero requests; one call keeps search metadata, refuses detail&quot;,
+      &quot;revision ceiling cannot borrow prior unused budget&quot;,
+      &quot;timeout/cancel/block retains one reservation; no retry or fallback&quot;,
+      &quot;official remains default; unconfigured API never falls back to public&quot;,
+      &quot;separate task execution caches; no hidden cross-task search cache reuse&quot;,
+      &quot;non-string proxy is sanitized configuration failure, zero request&quot;,
+      &quot;API and draft schema plus MCP forward explicit backend; legacy default official&quot;,
+      &quot;status config-only, invalid proxy isolated and no secrets exposed&quot;
+    ],
+    &quot;count&quot;: 9,
+    &quot;network_attempts&quot;: [],
+    &quot;real_source_calls&quot;: 0,
+    &quot;real_model_calls&quot;: 0
+  },
+  &quot;ui&quot;: {
+    &quot;checks&quot;: [
+      &quot;old backend cannot select or submit unsupported public mode&quot;,
+      &quot;declared backend enables explicit public mode; payload/persisted UI retains mode and zero budgets&quot;
+    ],
+    &quot;errors&quot;: [],
+    &quot;network&quot;: &quot;all mocked; no real source/model requests&quot;
+  },
+  &quot;regression&quot;: {
+    &quot;compact_ui&quot;: 9,
+    &quot;backend_integration&quot;: 22
+  },
+  &quot;severity&quot;: &quot;No known blocking author failure; independent acceptance pending&quot;,
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_youtube_integration.py&quot;,
+    &quot;node scripts/check_youtube_ui.cjs&quot;,
+    &quot;node scripts/check_compact_ui.cjs&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_clarification_integration.py&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;No live source/model calls; mocked HTTP is not live verification.&quot;,
+    &quot;Metadata only, no transcripts/media, unknown publication date/duration.&quot;,
+    &quot;Official default and quota route retained; no implicit public fallback.&quot;,
+    &quot;No main restart, deploy, cache refresh or modification of saved real tasks.&quot;,
+    &quot;Public UI selection disabled until /api/sources explicitly declares backend support; unsupported submission blocked.&quot;,
+    &quot;Initial isolated browser fixture lacked UTF-8 Content-Type; fixed fixture, rerun passed.&quot;,
+    &quot;Patents and X not integrated in this commit.&quot;
+  ],
+  &quot;hashes&quot;: {
+    &quot;research_service/models.py&quot;: &quot;093b5d784ee69f539c5c6ad3597725d910e17487ec3c130c287c87e4c5fbd9a1&quot;,
+    &quot;research_service/youtube_public.py&quot;: &quot;dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b&quot;,
+    &quot;research_service/service.py&quot;: &quot;cb1e5dbf63c9fc383cdc2fc90244f64a0cea65d1db9045964befcf0242dae602&quot;,
+    &quot;research_service/app.py&quot;: &quot;b4545869dec9730374dd9074c18aca654a0e535f4d6b13efa82dd58fe21a95dd&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;129c080a9ee942459bfc0a8730fe26db0d356f37f7185a8ef4624a21555be749&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;c79be91055cd57e3dae31dfd485d0a567fc3aabf2d65cdd99f71b7c1b73c9c0d&quot;,
+    &quot;README.md&quot;: &quot;288168992922507411095138d8b0ac67997cc429795bb283dd5473101fa8efee&quot;,
+    &quot;scripts/check_youtube_integration.py&quot;: &quot;a38c411eece1ce79e960b274076813eb3067d50c6479b87c964108db6a65a481&quot;,
+    &quot;scripts/check_youtube_ui.cjs&quot;: &quot;d6cf588acc583ae69b5b26ae657c4ba6ce0221a0a94121f40c8c905226778393&quot;
+  }
+}</pre>
