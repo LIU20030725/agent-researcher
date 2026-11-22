@@ -1,0 +1,933 @@
+{
+  "iteration": 57,
+  "freeze": "1a1fafa",
+  "checks": [
+    {
+      "name": "budgets0to2 send zero requests budget3 retains search refuses detail no cursor follow",
+      "status": "pass"
+    },
+    {
+      "name": "disabled default before credential factory helper HTTP",
+      "status": "pass"
+    },
+    {
+      "name": "401 at each of four stages plus timeout403cancel retain reservations no retry",
+      "status": "pass"
+    },
+    {
+      "name": "revision cannot borrow old unused budget and preserves backend/history",
+      "status": "pass"
+    },
+    {
+      "name": "actual API service worker four stages reservations post text unknown",
+      "status": "pass"
+    },
+    {
+      "name": "actual MCP subprocess stdio to same HTTP API runs explicit X source",
+      "status": "pass"
+    },
+    {
+      "name": "after server shutdown reopen counts same no official quota no cross-task adapter cache no external/model",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "health": {
+      "status": "ok",
+      "mode": "metadata-default-model-opt-in",
+      "paid_sources": false,
+      "build_hash": "b34c47a48a329997c0dcead7b401665a96053c843e70857819222a23032bd849",
+      "instance_id": "465ed4afd6053aea206ad5233d28e496fbd1ab19e181642c19599eec7909069a",
+      "ui_build_hash": "18b9e7508bfdfff70fd2aad9a146acf11181aca81588beec131ab690e486b5a4",
+      "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+    },
+    "success": {
+      "task_id": "07535df0dd42428e9b59048b64963143",
+      "revision_id": 1,
+      "status": "completed",
+      "created_at": "2026-11-22T07:53:43.027953+00:00",
+      "updated_at": "2026-11-22T07:53:43.082950+00:00",
+      "brief": {
+        "query": "normal",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "Video content proves claim"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {
+          "x": "normal source"
+        },
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [],
+        "sources": [
+          "x"
+        ],
+        "max_source_calls": 4,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "x",
+          "operation": "prepare_home",
+          "query": "normal source",
+          "status": "success",
+          "started_at": "2026-11-22T07:53:43.038952+00:00",
+          "backend_version": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+          "finished_at": "2026-11-22T07:53:43.047451+00:00"
+        },
+        {
+          "platform": "x",
+          "operation": "prepare_script",
+          "query": "normal source",
+          "status": "success",
+          "started_at": "2026-11-22T07:53:43.049952+00:00",
+          "backend_version": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+          "finished_at": "2026-11-22T07:53:43.056453+00:00"
+        },
+        {
+          "platform": "x",
+          "operation": "search",
+          "query": "normal source",
+          "status": "success",
+          "started_at": "2026-11-22T07:53:43.059452+00:00",
+          "backend_version": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+          "pagination": "not_followed",
+          "has_next_cursor": true,
+          "finished_at": "2026-11-22T07:53:43.067953+00:00"
+        },
+        {
+          "platform": "x",
+          "operation": "fetch",
+          "query": "normal source",
+          "status": "success",
+          "started_at": "2026-11-22T07:53:43.069951+00:00",
+          "backend_version": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+          "result_count": 1,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+          "finished_at": "2026-11-22T07:53:43.075453+00:00"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "x:123456",
+          "platform": "x",
+          "original_id": "123456",
+          "url": "https://x.com/i/status/123456",
+          "title": "Synthetic retained X post body",
+          "description": "Synthetic retained X post body",
+          "author": "synthetic",
+          "published_at": "2024-01-01T00:00:00Z",
+          "fetched_at": "2026-11-22T07:53:43.075453+00:00",
+          "query": "normal source",
+          "backend_version": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+          "read_depth": "post_text",
+          "is_repost": false,
+          "content_author": "synthetic",
+          "content_id": "123456",
+          "content_published_at": "2024-01-01T00:00:00Z",
+          "in_reply_to_id": null,
+          "quoted_post": null,
+          "article_status": "not_requested",
+          "media_status": "not_read",
+          "subtitle_status": "not_requested",
+          "metrics": {
+            "likes": null,
+            "reposts": null,
+            "replies": null
+          },
+          "raw": {
+            "tweet": {
+              "rest_id": "123456",
+              "legacy": {
+                "full_text": "Synthetic retained X post body",
+                "created_at": "Mon Jan 01 00:00:00 +0000 2024"
+              }
+            }
+          },
+          "content_hash": "836f488bb50aa6255966f3789f45f892486926aae02ac4cb2f35da5ce1a69612",
+          "evidence_ids": [
+            "65209c838f1b6900b6880b8f",
+            "73f14c537d0d1feca4f385b3"
+          ],
+          "evidence_coverage": {
+            "schema_version": 2,
+            "fields": [
+              {
+                "field": "title",
+                "read_chars": 30,
+                "covered_chars": 30,
+                "covered_ranges": [
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "omitted_ranges": []
+              },
+              {
+                "field": "description",
+                "read_chars": 30,
+                "covered_chars": 30,
+                "covered_ranges": [
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                "omitted_ranges": []
+              }
+            ],
+            "read_chars": 60,
+            "covered_chars": 60,
+            "complete": true,
+            "stored_windows": 2,
+            "per_document_limit": 32,
+            "task_limit": 240,
+            "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+          },
+          "source_group_ids": [],
+          "source_independence": "unverified"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "65209c838f1b6900b6880b8f",
+          "document_id": "x:123456",
+          "quote": "Synthetic retained X post body",
+          "locator": {
+            "field": "title",
+            "start": 0,
+            "end": 30,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "post_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "02e95fdbf80ec704c091926eb607de0efffbccf727a5be1e48eede860af089ef",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        },
+        {
+          "evidence_id": "73f14c537d0d1feca4f385b3",
+          "document_id": "x:123456",
+          "quote": "Synthetic retained X post body",
+          "locator": {
+            "field": "description",
+            "start": 0,
+            "end": 30,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "read_depth": "post_text",
+          "evidence_schema_version": 2,
+          "source_field_hash": "02e95fdbf80ec704c091926eb607de0efffbccf727a5be1e48eede860af089ef",
+          "supports": "observed_source_text_only",
+          "unknowns": [
+            "No semantic condition judgment has been verified."
+          ]
+        }
+      ],
+      "report": "# normal\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Video content proves claim\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Synthetic retained X post body — https://x.com/i/status/123456 (post_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+      "gaps": [],
+      "revisions": [],
+      "calls_reserved": 4,
+      "_storage_version": 12,
+      "request_origin": "direct_request",
+      "evidence_schema_version": 2,
+      "evidence_coverage": {
+        "schema_version": 2,
+        "stored_windows": 2,
+        "task_limit": 240,
+        "complete": true,
+        "fact_verified": false
+      },
+      "assessments": [
+        {
+          "document_id": "x:123456",
+          "disposition": "unassessed",
+          "date_status": "not_requested",
+          "literal_exclusions": [],
+          "revision_id": 1,
+          "conditions": [
+            {
+              "condition": "Video content proves claim",
+              "status": "unknown",
+              "evidence_ids": [],
+              "reason": "Not semantically verified from the available reading depth."
+            }
+          ]
+        }
+      ],
+      "source_groups": [],
+      "source_groups_revision_id": 1,
+      "source_independence": {
+        "status": "unverified",
+        "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+      },
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [
+          "x:123456"
+        ],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    "cancelled": {
+      "task_id": "7a6a0fecdbd2483a9d076af1e6e6fa5c",
+      "revision_id": 1,
+      "status": "cancelled",
+      "created_at": "2026-11-22T07:53:47.165452+00:00",
+      "updated_at": "2026-11-22T07:53:47.350951+00:00",
+      "brief": {
+        "query": "hang",
+        "purpose": "",
+        "preferences": [],
+        "region": "",
+        "language": "",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "Video content proves claim"
+        ],
+        "exclusions": [],
+        "outline": [],
+        "source_queries": {
+          "x": "hang source"
+        },
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [],
+        "sources": [
+          "x"
+        ],
+        "max_source_calls": 4,
+        "max_results": 1
+      },
+      "source_runs": [
+        {
+          "platform": "x",
+          "operation": "prepare_home",
+          "query": "hang source",
+          "status": "unknown",
+          "started_at": "2026-11-22T07:53:47.183951+00:00",
+          "backend_version": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+          "result_count": 0,
+          "retries": 0,
+          "provider_requests": 1,
+          "quota_reservation": null,
+          "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+          "error": "Cancelled after dispatch; remote request may have completed.",
+          "finished_at": "2026-11-22T07:53:47.347450+00:00"
+        }
+      ],
+      "documents": [],
+      "evidence": [],
+      "report": "# hang\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Video content proves claim\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- Cancelled; dispatched requests cannot be recalled.",
+      "gaps": [
+        "Cancelled; dispatched requests cannot be recalled."
+      ],
+      "revisions": [],
+      "calls_reserved": 1,
+      "_storage_version": 6,
+      "request_origin": "direct_request",
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    "revision": {
+      "calls_reserved": 4,
+      "revision_call_limit": 6,
+      "max_source_calls": 10
+    },
+    "stdio_task": "a28fae269c784427b9662c5ea7b457a4",
+    "reopened_tasks": 14,
+    "events": [
+      {
+        "event": "mock_GET",
+        "instance": 2,
+        "task_id": "07535df0dd42428e9b59048b64963143",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "normal source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 2,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 2,
+        "task_id": "07535df0dd42428e9b59048b64963143",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "normal source",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 2,
+        "action": "sign"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 2,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 2,
+        "task_id": "07535df0dd42428e9b59048b64963143",
+        "operation": "search",
+        "calls_reserved": 3,
+        "query": "normal source",
+        "url": "https://x.com/i/api/graphql/synthetic/SearchTimeline?variables=%7B%22rawQuery%22%3A+%22normal+source%22%2C+%22querySource%22%3A+%22typed_query%22%2C+%22product%22%3A+%22Latest%22%2C+%22count%22%3A+1%7D&features=%7B%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 2,
+        "action": "parse"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 2,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 2,
+        "task_id": "07535df0dd42428e9b59048b64963143",
+        "operation": "fetch",
+        "calls_reserved": 4,
+        "query": "normal source",
+        "url": "https://x.com/i/api/graphql/synthetic/TweetDetail?variables=%7B%22focalTweetId%22%3A+%22123456%22%2C+%22referrer%22%3A+%22tweet%22%2C+%22with_rux_injections%22%3A+false%2C+%22includePromotedContent%22%3A+false%2C+%22rankingMode%22%3A+%22Relevance%22%2C+%22withCommunity%22%3A+true%2C+%22withQuickPromoteEligibilityTweetFields%22%3A+true%2C+%22withBirdwatchNotes%22%3A+true%2C+%22withVoice%22%3A+true%7D&features=%7B%7D&fieldToggles=%7B%22withArticleRichContentState%22%3A+false%2C+%22withArticlePlainText%22%3A+false%2C+%22withGrokAnalyze%22%3A+false%2C+%22withDisallowedReplyControls%22%3A+false%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 2,
+        "action": "parse"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 6,
+        "task_id": "5a632fdc44c94d2993657d59606b5364",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "budget3 source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 6,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 6,
+        "task_id": "5a632fdc44c94d2993657d59606b5364",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "budget3 source",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 6,
+        "action": "sign"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 6,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 6,
+        "task_id": "5a632fdc44c94d2993657d59606b5364",
+        "operation": "search",
+        "calls_reserved": 3,
+        "query": "budget3 source",
+        "url": "https://x.com/i/api/graphql/synthetic/SearchTimeline?variables=%7B%22rawQuery%22%3A+%22budget3+source%22%2C+%22querySource%22%3A+%22typed_query%22%2C+%22product%22%3A+%22Latest%22%2C+%22count%22%3A+1%7D&features=%7B%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 6,
+        "action": "parse"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 7,
+        "task_id": "423138442a2344c695d30d8b559ddb42",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "fail401-prepare_home source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 8,
+        "task_id": "4dca456a38fa494f8b2f26e13981970e",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "fail401-prepare_script source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 8,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 8,
+        "task_id": "4dca456a38fa494f8b2f26e13981970e",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "fail401-prepare_script source",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 9,
+        "task_id": "28a20ad087cd45bd80e359b4f3785ab0",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "fail401-search source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 9,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 9,
+        "task_id": "28a20ad087cd45bd80e359b4f3785ab0",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "fail401-search source",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 9,
+        "action": "sign"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 9,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 9,
+        "task_id": "28a20ad087cd45bd80e359b4f3785ab0",
+        "operation": "search",
+        "calls_reserved": 3,
+        "query": "fail401-search source",
+        "url": "https://x.com/i/api/graphql/synthetic/SearchTimeline?variables=%7B%22rawQuery%22%3A+%22fail401-search+source%22%2C+%22querySource%22%3A+%22typed_query%22%2C+%22product%22%3A+%22Latest%22%2C+%22count%22%3A+1%7D&features=%7B%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 10,
+        "task_id": "94451802c5d24ae599527586cb323f84",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "fail401-fetch source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 10,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 10,
+        "task_id": "94451802c5d24ae599527586cb323f84",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "fail401-fetch source",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 10,
+        "action": "sign"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 10,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 10,
+        "task_id": "94451802c5d24ae599527586cb323f84",
+        "operation": "search",
+        "calls_reserved": 3,
+        "query": "fail401-fetch source",
+        "url": "https://x.com/i/api/graphql/synthetic/SearchTimeline?variables=%7B%22rawQuery%22%3A+%22fail401-fetch+source%22%2C+%22querySource%22%3A+%22typed_query%22%2C+%22product%22%3A+%22Latest%22%2C+%22count%22%3A+1%7D&features=%7B%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 10,
+        "action": "parse"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 10,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 10,
+        "task_id": "94451802c5d24ae599527586cb323f84",
+        "operation": "fetch",
+        "calls_reserved": 4,
+        "query": "fail401-fetch source",
+        "url": "https://x.com/i/api/graphql/synthetic/TweetDetail?variables=%7B%22focalTweetId%22%3A+%22123456%22%2C+%22referrer%22%3A+%22tweet%22%2C+%22with_rux_injections%22%3A+false%2C+%22includePromotedContent%22%3A+false%2C+%22rankingMode%22%3A+%22Relevance%22%2C+%22withCommunity%22%3A+true%2C+%22withQuickPromoteEligibilityTweetFields%22%3A+true%2C+%22withBirdwatchNotes%22%3A+true%2C+%22withVoice%22%3A+true%7D&features=%7B%7D&fieldToggles=%7B%22withArticleRichContentState%22%3A+false%2C+%22withArticlePlainText%22%3A+false%2C+%22withGrokAnalyze%22%3A+false%2C+%22withDisallowedReplyControls%22%3A+false%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 11,
+        "task_id": "8b6c782f36dd43e0915ac24044c2a461",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "timeout source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 12,
+        "task_id": "a02394954d5943d8ac51399eba008ec9",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "blocked source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 13,
+        "task_id": "7a6a0fecdbd2483a9d076af1e6e6fa5c",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "hang source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "mock_GET",
+        "instance": 14,
+        "task_id": "7bdff5901cfb48a4b5afcb88573c99db",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "revision source",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 14,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 14,
+        "task_id": "7bdff5901cfb48a4b5afcb88573c99db",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "revision source",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 14,
+        "action": "sign"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 14,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 14,
+        "task_id": "7bdff5901cfb48a4b5afcb88573c99db",
+        "operation": "search",
+        "calls_reserved": 3,
+        "query": "revision source",
+        "url": "https://x.com/i/api/graphql/synthetic/SearchTimeline?variables=%7B%22rawQuery%22%3A+%22revision+source%22%2C+%22querySource%22%3A+%22typed_query%22%2C+%22product%22%3A+%22Latest%22%2C+%22count%22%3A+1%7D&features=%7B%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 14,
+        "action": "parse"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 14,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 14,
+        "task_id": "7bdff5901cfb48a4b5afcb88573c99db",
+        "operation": "fetch",
+        "calls_reserved": 4,
+        "query": "revision source",
+        "url": "https://x.com/i/api/graphql/synthetic/TweetDetail?variables=%7B%22focalTweetId%22%3A+%22123456%22%2C+%22referrer%22%3A+%22tweet%22%2C+%22with_rux_injections%22%3A+false%2C+%22includePromotedContent%22%3A+false%2C+%22rankingMode%22%3A+%22Relevance%22%2C+%22withCommunity%22%3A+true%2C+%22withQuickPromoteEligibilityTweetFields%22%3A+true%2C+%22withBirdwatchNotes%22%3A+true%2C+%22withVoice%22%3A+true%7D&features=%7B%7D&fieldToggles=%7B%22withArticleRichContentState%22%3A+false%2C+%22withArticlePlainText%22%3A+false%2C+%22withGrokAnalyze%22%3A+false%2C+%22withDisallowedReplyControls%22%3A+false%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 14,
+        "action": "parse"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 16,
+        "task_id": "a28fae269c784427b9662c5ea7b457a4",
+        "operation": "prepare_home",
+        "calls_reserved": 1,
+        "query": "stdio X",
+        "url": "https://x.com",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 16,
+        "action": "home"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 16,
+        "task_id": "a28fae269c784427b9662c5ea7b457a4",
+        "operation": "prepare_script",
+        "calls_reserved": 2,
+        "query": "stdio X",
+        "url": "https://abs.twimg.com/responsive-web/client-web/ondemand.s.synthetic.js",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 16,
+        "action": "sign"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 16,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 16,
+        "task_id": "a28fae269c784427b9662c5ea7b457a4",
+        "operation": "search",
+        "calls_reserved": 3,
+        "query": "stdio X",
+        "url": "https://x.com/i/api/graphql/synthetic/SearchTimeline?variables=%7B%22rawQuery%22%3A+%22stdio+X%22%2C+%22querySource%22%3A+%22typed_query%22%2C+%22product%22%3A+%22Latest%22%2C+%22count%22%3A+1%7D&features=%7B%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 16,
+        "action": "parse"
+      },
+      {
+        "event": "pure_stub",
+        "instance": 16,
+        "action": "sign"
+      },
+      {
+        "event": "mock_GET",
+        "instance": 16,
+        "task_id": "a28fae269c784427b9662c5ea7b457a4",
+        "operation": "fetch",
+        "calls_reserved": 4,
+        "query": "stdio X",
+        "url": "https://x.com/i/api/graphql/synthetic/TweetDetail?variables=%7B%22focalTweetId%22%3A+%22123456%22%2C+%22referrer%22%3A+%22tweet%22%2C+%22with_rux_injections%22%3A+false%2C+%22includePromotedContent%22%3A+false%2C+%22rankingMode%22%3A+%22Relevance%22%2C+%22withCommunity%22%3A+true%2C+%22withQuickPromoteEligibilityTweetFields%22%3A+true%2C+%22withBirdwatchNotes%22%3A+true%2C+%22withVoice%22%3A+true%7D&features=%7B%7D&fieldToggles=%7B%22withArticleRichContentState%22%3A+false%2C+%22withArticlePlainText%22%3A+false%2C+%22withGrokAnalyze%22%3A+false%2C+%22withDisallowedReplyControls%22%3A+false%7D",
+        "method": "GET",
+        "backend": "twitter-cli 0.8.5 / xclienttransaction 1.0.3 bounded",
+        "reservation_persisted": true
+      },
+      {
+        "event": "pure_stub",
+        "instance": 16,
+        "action": "parse"
+      }
+    ]
+  },
+  "hashes": {
+    "research_service\\app.py": "b57b2afd08bca8dc0eb06ffaf3d445be588cd39977fd7b96e92bba170a941a92",
+    "research_service\\arxiv.py": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+    "research_service\\assessment.py": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9",
+    "research_service\\bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service\\bilibili_raw.py": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+    "research_service\\clarification.py": "99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42",
+    "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+    "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+    "research_service\\domains.py": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+    "research_service\\evidence.py": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477",
+    "research_service\\evidence_windows.py": "d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c",
+    "research_service\\gptr.py": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f",
+    "research_service\\gptr_worker.py": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52",
+    "research_service\\instance_identity.py": "dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64",
+    "research_service\\launcher.py": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+    "research_service\\local.py": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+    "research_service\\mcp_server.py": "c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea",
+    "research_service\\models.py": "58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853",
+    "research_service\\ownership.py": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+    "research_service\\patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+    "research_service\\patents_public.py": "ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe",
+    "research_service\\service.py": "65ecc7bbb0a51abd2b0afd571523a9cde495cbc4174272761b070fbe22fb6b93",
+    "research_service\\source_associations.py": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+    "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "research_service\\storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303",
+    "research_service\\tavily.py": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+    "research_service\\web.py": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+    "research_service\\x.py": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+    "research_service\\youtube.py": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8",
+    "research_service\\youtube_public.py": "dacd640f6a5ad01a94e057feeccbbc346734257e81de6965a11807008edf7b2b",
+    "research_service\\__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8"
+  },
+  "limits": [
+    "Actual Uvicorn lifespan/API/service workers/SQLite and actual subprocess MCP. HTTP and pure-helper responses mocked; no real helper subprocess/live/model.",
+    "Loopback-only socket/DNS guard; no production8765/8766 or database access.",
+    "No UI or host-installed plugin validation in this batch; no semantic video content claim.",
+    "All X credentials synthetic. Actual X adapter HTTP/preparation/GraphQL/normalization paths; _pure overridden with controlled home/sign/parse values, no helper subprocess, installed dependency or real credential validity conclusion. Disabled process checks factory never entered."
+  ],
+  "status": "7 independent grouped checks passed"
+}
