@@ -234,3 +234,9 @@ learning 只有关联到当前可用来源的引用才参与后续上下文，�
 URL按既有规范去重（域名／默认端口／片段归一，路径与query保留），已有成功 page_text 或受限正文 text_excerpt 不重读；重复队列项给出解释。初始已选但没有成功正文记录的URL，只有用户再次显式提交时才加入队列，标 `legacy_selected_unconfirmed`，旧预算不退回。每次派发前持久保存 URL、修订及 source_runs 索引。失败、未知、未派发可见；取消和重启不自动重试。
 
 已有未完成追加列表时，`resume(mode="sources", additional_source_calls=N)` 只处理该列表未成功项；成功项不会重读，失败重试保留旧尝试并使用新预算。成功后清除旧错误。新增正文保留原始证据并应用原排除条件，原报告正文保留且标明尚未针对新增资料重生成；旧修订冻结不变。report/assessment 恢复不能同时携带新URL。此功能不执行宿主搜索，不证明宿主工具免费或完成发现记录协议。
+
+### YouTube 失败诊断白名单
+
+公开 YouTube 路线在既有单次请求失败时，将安全 `diagnostics` 保存到对应 `source_runs`：HTTP状态、受限规范MIME、已消费解码字节数及SHA256、body_complete，以及初始化／videoRenderer／consent／captcha结构布尔。无响应时状态与哈希未知；非200保持原有不读取正文策略。中断或超限时hash只针对已经消费的字节，结构检查只覆盖有界保留前缀，false不证明整页没有该结构。MIME参数和未知自定义类型不直接保存。
+
+不保存原headers、HTML、标题、Cookie、visitor或查询token，不增加请求、重试、跳转、回退、字节上限或超时预算。诊断用于将来的失败归因；root060原失败响应缺失，原因仍未知，此改动不是该失败的修复证明。

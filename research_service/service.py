@@ -16,7 +16,7 @@ from .assessment import unknown_assessments, AssessmentInputError
 from .x import X, BACKEND_VERSION as X_VERSION
 from pathlib import Path
 from .youtube import YouTube
-from .youtube_public import YouTubePublic, BACKEND_VERSION as YOUTUBE_PUBLIC_VERSION
+from .youtube_public import YouTubePublic, safe_diagnostics as safe_youtube_diagnostics, BACKEND_VERSION as YOUTUBE_PUBLIC_VERSION
 from .patents import Patents
 from .patents_public import PublicPatents, BACKEND_VERSION as PATENTS_PUBLIC_VERSION
 from datetime import datetime
@@ -217,9 +217,13 @@ class ResearchService:
             run['result_count'] = len(result) if isinstance(result, list) else 1
             return result
         except SourceError as exc:
+            if backend_version == YOUTUBE_PUBLIC_VERSION:
+                run['diagnostics'] = safe_youtube_diagnostics(getattr(exc, 'diagnostics', None))
             run.update(status=exc.status, error=exc.message)
             raise
-        except asyncio.CancelledError:
+        except asyncio.CancelledError as exc:
+            if backend_version == YOUTUBE_PUBLIC_VERSION:
+                run['diagnostics'] = safe_youtube_diagnostics(getattr(exc, 'diagnostics', None))
             run.update(status='unknown', error='Cancelled after dispatch; remote request may have completed.')
             raise
         except (sqlite3.Error, StaleTaskError, MemoryError):

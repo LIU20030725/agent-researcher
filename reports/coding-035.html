@@ -1,0 +1,56 @@
+<meta charset="utf-8"><title>YouTube失败安全诊断</title><h1>YouTube失败安全诊断：独立冻结</h1><p>9项诊断、9项整合回归通过。只保存既有单次请求的白名单摘要，不增加调用或保存原文。root060原因仍未知，不宣称修复。</p><pre style="white-space:pre-wrap">{
+  &quot;batch&quot;: &quot;coding-035&quot;,
+  &quot;status&quot;: &quot;Safe YouTube failure diagnostics frozen for independent testing; no claim of root060 fix&quot;,
+  &quot;basis&quot;: &quot;98a49e8 / reports/youtube-public-diagnostic-001.html&quot;,
+  &quot;expected&quot;: &quot;Persist safe diagnostics from existing single request only; no raw response or secrets; same bounds and request count.&quot;,
+  &quot;actual&quot;: &quot;Adapter attaches whitelist to SourceError and cancellation; invoke applies whitelist again before source_runs persistence. Parser/oEmbed failures use latest response.&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;saved1453651-byte response parses same17 metadata via one mocked request; exact body hash/count and complete markers; original file unchanged&quot;,
+      &quot;missing initialData/consent/malformed JSON keep safe complete-body diagnostics; no page/title/header/visitor content exported&quot;,
+      &quot;non200 does not add body read; HTTP status retained, body incomplete&quot;,
+      &quot;midstream timeout/cancel retain exact consumed-prefix count/hash, incomplete; no second request&quot;,
+      &quot;no-response network error stays unknown, no invented response/hash&quot;,
+      &quot;original2MB cap still fails oversized body; no retry or changed timeout&quot;,
+      &quot;actual service worker preserves failure diagnostics after reserved single GET and DB reopen; no retry/oEmbed, no synthetic secrets&quot;,
+      &quot;explicit oEmbed parse failure records latest detail response only; no stale search diagnostics or extra request&quot;,
+      &quot;strict primitive whitelist drops arbitrary fields, malformed hashes/MIME, bool-as-int and secret strings&quot;
+    ],
+    &quot;count&quot;: 9,
+    &quot;network_attempts&quot;: [],
+    &quot;real_source_calls&quot;: 0,
+    &quot;real_model_calls&quot;: 0
+  },
+  &quot;youtube_integration_regression&quot;: 9,
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_youtube_diagnostics.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_youtube_integration.py&quot;
+  ],
+  &quot;fields&quot;: [
+    &quot;http_status&quot;,
+    &quot;content_type&quot;,
+    &quot;body_bytes_read&quot;,
+    &quot;body_sha256&quot;,
+    &quot;body_complete&quot;,
+    &quot;has_initial_data_assignment&quot;,
+    &quot;has_video_renderer&quot;,
+    &quot;has_consent_marker&quot;,
+    &quot;has_captcha_marker&quot;
+  ],
+  &quot;privacy&quot;: &quot;No headers/body/title/visitor/cookie/query token. MIME parameters dropped, unknown MIME reduced to other; strict primitive types/ranges and SHA256 form.&quot;,
+  &quot;limits&quot;: [
+    &quot;2MB body cap,10s overall request /8s HTTP timeout unchanged; no new requests, retries, redirects, credentials or fallback.&quot;,
+    &quot;body_bytes_read counts consumed decoded chunks; overlimit last chunk can make count exceed2MB by up to one65536-byte chunk, as already read by old loop. No added chunk read.&quot;,
+    &quot;Hash covers consumed bytes; markers inspect bounded retained prefix. body_complete false means hash is not a complete-body assertion; false marker is not proof of absence.&quot;,
+    &quot;Non200 still does not consume response body. No response means unknown status/hash.&quot;,
+    &quot;Saved1453651-byte fixture still parses17 results, not live verification. Original root060 cause remains unknown.&quot;,
+    &quot;No UI body rendering, real source/model calls, deployment or temporary-server intervention.&quot;,
+    &quot;Excerpt-success evidence hardening requested later is separate and not included.&quot;
+  ],
+  &quot;files&quot;: {
+    &quot;research_service/youtube_public.py&quot;: &quot;e34e57d63b67946d5268ce7ceefa204ae73d7e1b2a39192efdbdbfb99e0f45c0&quot;,
+    &quot;research_service/service.py&quot;: &quot;ea579f135341858f88351b5593807ee6b36e1d66fdb937a232853f57b01e68bd&quot;,
+    &quot;README.md&quot;: &quot;5891f4b264918a01ea012d533ed8ab2cc388c857d9f548177d9da2fa169fa733&quot;,
+    &quot;scripts/check_youtube_diagnostics.py&quot;: &quot;8f9f5243fab28c5d7e538d888a0f0b710ec0e5ee65d57c0d883b18e6207a18ba&quot;
+  }
+}</pre>

@@ -23,6 +23,33 @@ SEARCH_URL = 'https://www.youtube.com/results'
 OEMBED_URL = 'https://www.youtube.com/oembed'
 
 
+_DIAGNOSTIC_MIMES = {'text/html', 'text/plain', 'application/json', 'application/octet-stream', 'application/javascript', 'text/javascript', 'other'}
+_DIAGNOSTIC_MARKERS = ('has_initial_data_assignment', 'has_video_renderer', 'has_consent_marker', 'has_captcha_marker')
+
+
+def safe_diagnostics(value):
+    """Copy only bounded primitive diagnostics; never headers, URLs or page text."""
+    if not isinstance(value, dict):
+        return {}
+    result = {}
+    status = value.get('http_status')
+    if status is None or type(status) is int and 100 <= status <= 599:
+        result['http_status'] = status
+    mime = value.get('content_type')
+    if mime is None or isinstance(mime, str) and mime in _DIAGNOSTIC_MIMES:
+        result['content_type'] = mime
+    count = value.get('body_bytes_read')
+    if type(count) is int and 0 <= count <= MAX_BYTES + 65536:
+        result['body_bytes_read'] = count
+    digest = value.get('body_sha256')
+    if digest is None or isinstance(digest, str) and re.fullmatch(r'[0-9a-f]{64}', digest):
+        result['body_sha256'] = digest
+    for key in ('body_complete',) + _DIAGNOSTIC_MARKERS:
+        if type(value.get(key)) is bool:
+            result[key] = value[key]
+    return result
+
+
 def _text(value):
     if not isinstance(value, dict):
         return ''
@@ -115,6 +142,7 @@ class YouTubePublic:
                 raise SourceError('unconfigured', 'Provide an explicit HTTP(S) proxy address without credentials or path.')
         self._proxy_url, self._transport = proxy_url, transport
         self._known = {}
+        self._last_diagnostics = None
 
     @classmethod
     def from_env(cls):
@@ -124,12 +152,17 @@ class YouTubePublic:
     async def _request(self, endpoint, params):
         if endpoint not in (SEARCH_URL, OEMBED_URL):
             raise SourceError('failed', 'Unexpected YouTube endpoint.')
+        self._last_diagnostics = None
+        body = bytearray(); digest = hashlib.sha256(); count = 0
+        status = None; mime = None; complete = False; caught = None
         try:
             async with asyncio.timeout(10):
                 async with httpx.AsyncClient(proxy=None if self._transport is not None else self._proxy_url, transport=self._transport,
                         trust_env=False, follow_redirects=False, timeout=8) as client:
                     async with client.stream('GET', endpoint, params=params) as response:
                         status = response.status_code
+                        candidate = response.headers.get('content-type', '').split(';', 1)[0].strip().lower()[:64]
+                        mime = candidate if candidate in _DIAGNOSTIC_MIMES else 'other'
                         if 300 <= status < 400:
                             target = response.headers.get('location', '')
                             code = 'challenge_required' if 'consent.youtube.com' in target or 'accounts.google.com' in target else 'blocked'
@@ -137,27 +170,49 @@ class YouTubePublic:
                         if status != 200:
                             code = {401:'auth_required',403:'blocked',429:'rate_limited',404:'not_found'}.get(status,'unavailable')
                             raise SourceError(code, 'YouTube metadata unavailable (HTTP %d).' % status)
-                        body = bytearray()
                         async for chunk in response.aiter_bytes(chunk_size=65536):
+                            count += len(chunk); digest.update(chunk)
                             if len(body)+len(chunk)>MAX_BYTES:
+                                body.extend(chunk[:MAX_BYTES-len(body)])
                                 raise SourceError('unavailable', 'YouTube metadata response exceeds size limit.')
                             body.extend(chunk)
+                        complete = True
                         text = bytes(body).decode('utf-8',errors='replace')
                         if re.search(r'<form[^>]+(?:consent\.youtube\.com|/sorry/)|id=["\']captcha|class=["\']g-recaptcha', text, re.I):
                             raise SourceError('challenge_required', 'YouTube challenge detected; no challenge handling attempted.')
                         return text
-        except SourceError:
+        except (SourceError, asyncio.CancelledError) as exc:
+            caught = exc
             raise
         except (TimeoutError,httpx.TimeoutException):
-            raise SourceError('timeout', 'YouTube metadata request timed out.') from None
+            caught = SourceError('timeout', 'YouTube metadata request timed out.')
+            raise caught from None
         except httpx.HTTPError:
-            raise SourceError('network_error', 'YouTube metadata request failed.') from None
+            caught = SourceError('network_error', 'YouTube metadata request failed.')
+            raise caught from None
+        finally:
+            # Markers inspect only the bounded retained prefix. False is not a
+            # proof of absence, especially when body_complete is false.
+            observed = bytes(body).decode('utf-8', errors='replace')
+            self._last_diagnostics = safe_diagnostics({
+                'http_status': status, 'content_type': mime, 'body_bytes_read': count,
+                'body_sha256': digest.hexdigest() if status is not None else None, 'body_complete': complete,
+                'has_initial_data_assignment': bool(re.search(r'(?:var\s+)?ytInitialData\s*=\s*', observed)),
+                'has_video_renderer': 'videoRenderer' in observed,
+                'has_consent_marker': bool(re.search(r'consent\.youtube\.com|consent\.google\.com', observed, re.I)),
+                'has_captcha_marker': bool(re.search(r'/sorry/|captcha|g-recaptcha', observed, re.I))})
+            if caught is not None:
+                caught.diagnostics = dict(self._last_diagnostics)
 
     async def search_page(self, query, limit=5):
         if not isinstance(query,str) or not query.strip() or len(query)>500 or type(limit) is not int or not 1<=limit<=20:
             raise SourceError('failed', 'Provide a YouTube query and integer result limit 1–20.')
         text = await self._request(SEARCH_URL, {'search_query':query})
-        docs = parse_search(text,query,limit)
+        try:
+            docs = parse_search(text,query,limit)
+        except SourceError as exc:
+            exc.diagnostics = safe_diagnostics(self._last_diagnostics)
+            raise
         for doc in docs:
             self._known[doc['original_id']] = copy.deepcopy(doc)
         while len(self._known)>100:
@@ -181,7 +236,9 @@ class YouTubePublic:
             if not isinstance(data,dict) or data.get('type')!='video' or data.get('provider_name')!='YouTube' or not isinstance(data.get('title'),str):
                 raise ValueError()
         except (ValueError,RecursionError):
-            raise SourceError('unavailable', 'YouTube oEmbed response lacks expected video metadata.') from None
+            exc = SourceError('unavailable', 'YouTube oEmbed response lacks expected video metadata.')
+            exc.diagnostics = safe_diagnostics(self._last_diagnostics)
+            raise exc from None
         raw = {k:data[k] for k in ('title','author_name','author_url','thumbnail_url','type','provider_name') if isinstance(data.get(k),str)}
         doc = copy.deepcopy(saved)
         doc.update(title=data['title'],author=raw.get('author_name',saved['author']),
