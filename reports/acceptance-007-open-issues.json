@@ -660,7 +660,7 @@
   },
   "launcher_instance_identity": {
     "severity": "P1",
-    "status": "open_instance_binding_validation_gap",
+    "status": "resolved_code_bb95e8d_testing051_main_deployment_pending",
     "report": "reports/acceptance-067-launcher-instance-P1.html",
     "evidence": "reports/installation-launcher-001-evidence.json",
     "original_sha256": "f5fe6c0c385c955f201428da48a5a910904fe3f4573a8e1c73b184cff4d720d9",
@@ -686,6 +686,131 @@
       "Same instance reuse allowed; different checkout/DB, absent identity and changed code refused without killing/spawning takeover",
       "Independent fixed-version regression of normalization, alternate cwd, explicit DB override and identity privacy",
       "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
-    ]
+    ],
+    "previous_status": "open_instance_binding_validation_gap",
+    "resolution": {
+      "report": "reports/acceptance-073-launcher-code-fix.html",
+      "fix_commit": "bb95e8d",
+      "test_commit": "ce450c0",
+      "checks": 7,
+      "scope": "Actual isolated uvicorn/lifespan/Store/health and launcher reuse/refusal, cwd normalization, Windows cross-process lock-race occupancy recheck; test seams map ports only",
+      "hash_files_verified": 30,
+      "limits": [
+        "Production source unchanged. Runtime test seams translate only literal health URL8765 to chosen loopback port and real Popen --port argument; actual original uvicorn research_service.app:app and lifespan/Store/identity run unchanged",
+        "Different-root case binds launcher ROOT to second byte-identical checkout; does not install/launch a second MCP plugin",
+        "Lock race uses actual Windows byte lock held by separate test process and a real foreign HTTP listener; legacy health is controlled HTTP fixture",
+        "No primary8765/8766 contact or deployment, no source/model tasks; no claim of authentication or all environment-config identity",
+        "All spawned test Uvicorn/lock-holder PIDs terminated; production service untouched"
+      ],
+      "deployment": "Main8765 not deployed/verified; root055 three-task preservation postcheck pending",
+      "status": "resolved_code_scope_deployment_pending"
+    }
+  },
+  "compact_ui_mobile_heading_overlap": {
+    "severity": "P3",
+    "status": "open_visual_observation_attribution_uncertain",
+    "title": "390px captured scroll position: fixed navigation overlaps heading; new regression not established",
+    "evidence": "reports/testing-050-expanded-panel-390.png",
+    "reproduction": "Run050; viewport390x844, populate then expand enhancement and align enhanced section near viewport top (locator screenshot does this). Status/History fixed toolbar overlays heading.",
+    "observed": "Title obscured at this scroll position; safety summary/model permission below remains readable and usable.",
+    "origin": "Original pinned index.html defines .nav-buttons position:fixed top20 right20 z-index100; observed interaction with extension heading, not attributed as a newly introduced backend defect.",
+    "suggested_review": "Retain as scoped visibility observation; do not require a new-regression fix solely from this scroll-aligned capture. Attribution can be reviewed in a future UI batch if needed.",
+    "regression_established": false,
+    "comparison": "Original desktop screenshot and unchanged upstream CSS confirm fixed Status/History navigation existed before U02. No original screenshot at the same390px viewport and identical scroll alignment was captured, so existing evidence does not establish new overlap caused by U02.",
+    "reachability": "Only heading overlap observed. No operation was shown unreachable; compact toggle, inputs, submit and readonly/dirty guards were exercised. Safety summary and model cost permission remain readable and accessible.",
+    "acceptance_report": "reports/acceptance-071-compact-ui.html"
+  },
+  "long_text_body_evidence_coverage": {
+    "severity": "P2",
+    "status": "resolved_testing054_root057_fixed48185c8_bounded_scope",
+    "report": "reports/acceptance-072-evidence-coverage-P2.html",
+    "evidence": "reports/architecture-evidence-coverage-001.json",
+    "original_sha256": "d9b8d39b05713b72af6ea956465a55c9a585d8f8ba22fd760b03917df9aa9655",
+    "source_hashes": {
+      "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+      "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+      "research_service/gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+      "research_service/gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+      "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+      "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+      "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+      "research_service/service.py": "bb109c0bf2d756f7dc1703e8ef04bc3bf51a39935524569e3e3400c6e8005110"
+    },
+    "actual": "README technical requirement offset6120 line102 absent from saved body evidence and assessment prompt; body evidence prefix0:1200 only; pure validator accepts constructed correct nonzero locator",
+    "scope": "Actual saved public README plus offline materialization/assessment evidence; synthetic long web and claim tails also uncovered",
+    "not_claimed": [
+      "All GPTR model inputs contain only prefixes",
+      "Actual model wrong answer or mis-citation",
+      "Real patent/video content failure",
+      "Legal claims interpretation"
+    ],
+    "closure_requires": [
+      "Bounded deterministic windows preserve original coordinates and disclose covered/uncovered ranges and cap reasons",
+      "README line102 and another later technical passage exact substring/line evidence; synthetic web/claim/PDF/repeated text and Unicode/CRLF boundaries",
+      "Budgeted assessment selection remains within existing byte/count/dispatcher limits without extra model/source calls or raised defaults; increased input tokens acknowledged",
+      "Existing short-text IDs and historical revision citation universes retained; repeated quotes at different offsets distinguishable",
+      "Independent frozen-commit tests of actual payload/validator, stable IDs and exports; semantic relevance and report quality separately tested"
+    ],
+    "real_public_sample_074": {
+      "task_id": "bf685b6d3cf34f3bab4f145849366c4f",
+      "body_bytes": 19389,
+      "body_sha256": "56d6ed0327b47e8e0986ff08af8db3e1b46ab2edbb83ad2427c67888e8ef9fac",
+      "blob_and_saved_body_equal": true,
+      "worktree_bytes": 19768,
+      "worktree_crlf": 379,
+      "initial_false_preserved": true,
+      "fact_offset": 6120,
+      "fact_line": 102,
+      "fact_in_evidence": false,
+      "source_requests": 1,
+      "model_enabled": false
+    },
+    "resolution": {
+      "report": "reports/acceptance-077-body-evidence-P2-closure.html",
+      "fix_commit": "48185c8",
+      "test_evidence_commit": "c4762eb",
+      "leader_evidence_commit": "f66d6fd",
+      "verdict": "P2 closed within frozen bounded evidence generation, selection, provenance and UI display scope; no overall acceptance upgrade",
+      "independent_checks": {
+        "source_hashes": 32,
+        "groups": "5 algorithm/storage +3 controlled UI =8",
+        "saved_root056_text_identical": true,
+        "all18_quotes_coordinates_line_ranges_hashes_match": true,
+        "covered_chars_recomputed": 19251,
+        "screenshots_reviewed": 2,
+        "AX_coverage_disclaimer_verified": true
+      },
+      "selection": {
+        "stored": 240,
+        "selected": 77,
+        "omitted": 163,
+        "second_selection_identical": true,
+        "prompt_bytes": 94348,
+        "model_evidence_bytes": 95007
+      },
+      "limits": [
+        "Offline structural provenance only; no semantic entailment or live/model acceptance.",
+        "UI display verification separately recorded.",
+        "Ordinary GPTR already had full source text before this change; test does not claim prefix-only previous model input.",
+        "No ordinary GPTR worker/model execution; safe_source_payload full-text preservation checked. UI uses controlled GET fixtures, not production service. Snapshot from fixed git archive; no dynamic working-tree code.",
+        "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model.",
+        "Acceptance reviewed saved images/AX; actual CUA performed by leader, no acceptance UI clicks.",
+        "Root057 is isolated service replay of saved public content, no new fetch/model; server outbound deny record is not browser-wide network proof.",
+        "No main8765 deployment attestation, semantic entailment, full-model reading, citation quality, source recall or real comparison benchmark pass.",
+        "Initial testing054 newline/JSON harness assertion and historical072/074 P2 failures retained.",
+        "Larger evidence selection may increase input tokens; byte caps and existing guards verified, not claim of unchanged token cost."
+      ]
+    }
+  },
+  "youtube_public_proxy_type": {
+    "severity": "P3",
+    "status": "open_direct_constructor_non_string_proxy",
+    "source_commit": "be3052c",
+    "evidence": "reports/testing-052-evidence.json",
+    "acceptance_report": "reports/acceptance-076-patent-body-youtube-module.html",
+    "trigger": "Direct Python YouTubePublic(proxy_url=123)",
+    "actual": "AttributeError instead of structured SourceError unconfigured; no request",
+    "scope": "Non-string direct constructor only; from_env values are strings, no demonstrated configured-route failure",
+    "closure_requires": "Reject non-string proxy with structured SourceError before HTTP; independent frozen-fix check retaining normal explicit proxy/from_env behavior."
   }
 }

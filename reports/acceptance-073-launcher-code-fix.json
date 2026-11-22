@@ -1,0 +1,17 @@
+{
+  "report": "reports/acceptance-073-launcher-code-fix.html",
+  "fix_commit": "bb95e8d",
+  "test_commit": "ce450c0",
+  "checks": 7,
+  "scope": "Actual isolated uvicorn/lifespan/Store/health and launcher reuse/refusal, cwd normalization, Windows cross-process lock-race occupancy recheck; test seams map ports only",
+  "hash_files_verified": 30,
+  "limits": [
+    "Production source unchanged. Runtime test seams translate only literal health URL8765 to chosen loopback port and real Popen --port argument; actual original uvicorn research_service.app:app and lifespan/Store/identity run unchanged",
+    "Different-root case binds launcher ROOT to second byte-identical checkout; does not install/launch a second MCP plugin",
+    "Lock race uses actual Windows byte lock held by separate test process and a real foreign HTTP listener; legacy health is controlled HTTP fixture",
+    "No primary8765/8766 contact or deployment, no source/model tasks; no claim of authentication or all environment-config identity",
+    "All spawned test Uvicorn/lock-holder PIDs terminated; production service untouched"
+  ],
+  "deployment": "Main8765 not deployed/verified; root055 three-task preservation postcheck pending",
+  "status": "resolved_code_scope_deployment_pending"
+}

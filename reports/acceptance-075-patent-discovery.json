@@ -1,0 +1,47 @@
+{
+  "report": "reports/acceptance-075-patent-discovery.html",
+  "evidence_commit": "5f96103f4aef2f2f5033c05e26029e76a55cf658",
+  "verdict": "S06 exploration progress only; partial unchanged; await004 before adapter feasibility conclusion",
+  "verified_files": [
+    "patent-public-audit-003-probe.py",
+    "patent-public-audit-003-search.jsonl",
+    "patent-public-audit-003-detail.jsonl",
+    "patent-public-audit-003-search-body.txt",
+    "patent-public-audit-003-fixture.jsonl",
+    "patent-public-audit-003-hang.jsonl"
+  ],
+  "search": {
+    "raw_body_bytes": 69088,
+    "independently_parsed_results": 10,
+    "requested_num": 5,
+    "all_ten_metadata_and_snippets_matched": true,
+    "abstract_or_claims_obtained": false
+  },
+  "detail": {
+    "http_status": 200,
+    "elapsed_seconds": 5.48399999999674,
+    "child_reaped": true,
+    "requests": 1,
+    "url": "https://patents.google.com/patent/US12438891B1/en",
+    "status": "response_limit",
+    "read_depth": "none_body_not_retained",
+    "title": null,
+    "abstract": null,
+    "claims": [],
+    "claims_status": "not_obtained",
+    "response_headers_received": true,
+    "body_retained": false,
+    "limit_bytes": 2000000,
+    "buffer_limit_note": "Stop when next 65536-byte decoded chunk would exceed cap. Buffered body never exceeds 2000000; network/decoder may already deliver up to one extra chunk. This is not a proven exact wire-byte <=2MB cap. No retry to repair evidence."
+  },
+  "limits": [
+    "Existing explicit proxy route, one query and one detail only; no service/UI integration or five-topic/boundary pass.",
+    "Two target GETs; CONNECT transport separate. Parent deadline9s plus kill/reap timeout1s is intended bound, actual elapsed below10s, not universal OS scheduling guarantee.",
+    "2,000,000 decoded-byte buffer cap; next chunk may already be delivered. Not exact wire-byte cap, not 2MiB.",
+    "HTTP200 detail is not successful body reading; no abstract/claims retained.",
+    "Requested num5 not respected by this response; future adapter needs local result cap.",
+    "001/002 direct failures preserved, not global route impossibility.",
+    "004 separately authorized single same-URL8MiB bounded attempt pending; acceptance did not execute it.",
+    "Local evidence review only, zero network/model calls and no new tasks."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "report": "reports/acceptance-069-public-web-not-restored.html",
+  "evidence": "reports/architecture-free-web-probe-001.json",
+  "evidence_sha256": "8ee8c5cb655009b822ce4d1c99292d81028c06dadf3412ff9f10e0cde247fa82",
+  "attempts": 3,
+  "results_counts": [
+    5,
+    5,
+    0
+  ],
+  "verdict": "S01_not_restored",
+  "scope": "Saved actual public-request evidence reviewed; first five RSS entries per route are dictionary/general-industrial snippets, not relevant industrial visual inspection open-source candidates; Searx HTML challenge is not successful empty search",
+  "limits": [
+    "Single query/two RSS routes: no general search-quality estimate or root-cause determination",
+    "No result-body fetch, GPTR model research or application integration",
+    "Response hashes recorded but raw response bytes not archived; cannot independently recompute response hashes",
+    "Three-request allocation exhausted; acceptance performed no additional request"
+  ],
+  "remaining": "Core free web search and real GPTR web report still required; Tavily explicit free configuration remains pending, Searx optional per plan"
+}

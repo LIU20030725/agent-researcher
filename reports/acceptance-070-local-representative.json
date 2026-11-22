@@ -1,0 +1,29 @@
+{
+  "report": "reports/acceptance-070-local-representative.html",
+  "evidence": "reports/local-representative-evidence.json",
+  "project_snapshot": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
+  "upstream": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "verified": {
+    "source_bytes": 19389,
+    "source_lines": 379,
+    "full_segment_equals_git_text": true,
+    "sha256_matches": true,
+    "quote_equals_first1200": true,
+    "line_locator_recomputed": true,
+    "markdown_equals_stored_report": true
+  },
+  "reviewed_not_rerun": [
+    "ASGI real worker and SQLite integration",
+    "reopened new Store/service/lifespan equality",
+    "no network/model attempts except event-loop IPC"
+  ],
+  "boundary": "Full-text storage is not full-text evidence coverage; one first1200-character badge excerpt cannot support later technical conclusions",
+  "status": "S02_partial_real_document_handling_subcheck_pass",
+  "no_claim": [
+    "Model reading quality",
+    "Relevant passage selection",
+    "Model mis-citation incident",
+    "All local formats/PDF/OCR",
+    "New bug severity assigned"
+  ]
+}

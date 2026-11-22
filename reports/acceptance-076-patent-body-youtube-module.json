@@ -1,0 +1,48 @@
+{
+  "report": "reports/acceptance-076-patent-body-youtube-module.html",
+  "patent_evidence_commit": "ee98e6f",
+  "patent_verdict": "One public patent abstract and claims obtained; S06 remains partial",
+  "independent_parser": "BeautifulSoup html.parser; original audit used lxml; no audit script rerun",
+  "patent_verified": {
+    "raw_bytes": 3628519,
+    "sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57",
+    "abstract_characters": 778,
+    "abstract_hash_and_excerpt_equal": true,
+    "div_claim": 21,
+    "numbered_claims": 18,
+    "unnumbered_wrappers": 3,
+    "nested_claim_text": 58,
+    "all18_text_hashes_lengths_ids_numbers_equal": true,
+    "one_GET_elapsed_seconds": 4.7810000000026776
+  },
+  "youtube": {
+    "source_commit": "be3052c",
+    "evidence_commit": "b7288bd",
+    "counts": {
+      "passed": 13,
+      "failed": 1
+    },
+    "limits": [
+      "Module-only frozen archive plus same-commit SourceError/clock dependencies; current coding files not imported or edited",
+      "Actual httpx streaming/MockTransport exercised under socket/DNS deny guard. Explicit proxy branch records real constructor arguments then test factory substitutes mock transport; no real proxy CONNECT test",
+      "002 video/oEmbed fields reused inside synthetic search HTML, not complete captured response; earlier live probe is not this module live acceptance",
+      "Same ID across queries stores latest search provenance; cache100 is instance-local insertion-order, no persistence or automatic refetch",
+      "No shared service ledger reservation, UI/MCP integration, real challenge handling completeness, subtitles/video/content reading or live module release acceptance"
+    ],
+    "P3": {
+      "severity": "P3",
+      "status": "open",
+      "trigger": "Direct Python YouTubePublic(proxy_url=123)",
+      "actual": "AttributeError instead of structured SourceError unconfigured; no request",
+      "scope": "Non-string direct constructor only; from_env values are strings, no demonstrated configured-route failure"
+    }
+  },
+  "limits": [
+    "No new HTTP/model calls or media requests; acceptance reviewed saved evidence only.",
+    "Patent single sample via existing proxy; no application integration, five-topic coverage, model condition assessment, citation quality or legal conclusion.",
+    "003 cap failure and initial004 selector correction preserved;21 divs and58 text nodes are not claim counts.",
+    "8MiB decoded cap not total memory guarantee; recorded downloaded bytes exclude HTTP headers/TLS framing.",
+    "YouTube13 groups are offline frozen module contracts, not module live or service/UI/ledger integration; original002 sample fields embedded in synthetic HTML.",
+    "P3 only non-string direct Python constructor; environment values are strings, no demonstrated normal configured-route failure."
+  ]
+}

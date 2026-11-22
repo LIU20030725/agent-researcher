@@ -226,7 +226,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：实际锁定GPTR原前端源码加扩展，已有运行页和原控件证据。剩余：当前简洁/展开UI尚待冻结与独立验收，不以工作树展示代替最终源码/UI一致性。",
+      "actual": "已证实：实际锁定GPTR原前端源码加扩展，已有运行页和原控件证据。剩余：固定1e6951e简洁/展开UI已通过独立16项和截图范围验收；最终发布视觉/功能覆盖仍不足，不以工作树展示代替最终源码/UI一致性。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -257,11 +257,46 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance071",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
-      ]
+        "reports/acceptance-071-compact-ui.html"
+      ],
+      "compact_UI_071": {
+        "report": "reports/acceptance-071-compact-ui.html",
+        "fix_snapshot": "1e6951e",
+        "test_commit": "b94f5a8",
+        "checks": 16,
+        "ui_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+        "root054_hash_matches": true,
+        "scope": "Compact/expanded presentation, hidden values and payload, zero-request toggles, visible cost permission and budgets, validation remediation, historical/dirty guards; real API SQLite one task with worker spy",
+        "visual_review": "Acceptance viewed original/compact desktop and compact/expanded390 panel screenshots; original hero/layout retained, headings partially obscured at mobile scroll alignment; summary/cost/toggle readable",
+        "limits": [
+          "Original pinned upstream HTML/scripts served unchanged with frozen extension; actual Uvicorn/SQLite; worker run spy only",
+          "Browser POST proxy only for exact test origin maps Origin to8765; not deployment-origin validation",
+          "One explicit synthetic direct task with0source budget/model off; no actual sources/models or main DB;8765/8766 unused",
+          "Runtime is frozen1e6951e archive, not evolving launcher/current production service"
+        ],
+        "visual_observation": {
+          "severity": "P3",
+          "status": "open_visual_observation_attribution_uncertain",
+          "title": "390px captured scroll position: fixed navigation overlaps heading; new regression not established",
+          "evidence": "reports/testing-050-expanded-panel-390.png",
+          "reproduction": "Run050; viewport390x844, populate then expand enhancement and align enhanced section near viewport top (locator screenshot does this). Status/History fixed toolbar overlays heading.",
+          "observed": "Title obscured at this scroll position; safety summary/model permission below remains readable and usable.",
+          "origin": "Original pinned index.html defines .nav-buttons position:fixed top20 right20 z-index100; observed interaction with extension heading, not attributed as a newly introduced backend defect.",
+          "suggested_review": "Retain as scoped visibility observation; do not require a new-regression fix solely from this scroll-aligned capture. Attribution can be reviewed in a future UI batch if needed.",
+          "regression_established": false,
+          "comparison": "Original desktop screenshot and unchanged upstream CSS confirm fixed Status/History navigation existed before U02. No original screenshot at the same390px viewport and identical scroll alignment was captured, so existing evidence does not establish new overlap caused by U02.",
+          "reachability": "Only heading overlap observed. No operation was shown unreachable; compact toggle, inputs, submit and readonly/dirty guards were exercised. Safety summary and model cost permission remain readable and accessible."
+        },
+        "not_claimed": [
+          "Same390 original baseline comparison",
+          "New-regression attribution",
+          "All report types execution or real GPTR model quality",
+          "Full accessibility or typography acceptance",
+          "Launcher P1 closure"
+        ]
+      }
     },
     {
       "id": "U02",
@@ -272,7 +307,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：Summary/Resource和有限Detailed/Deep原链离线回归、澄清原UI流程及历史保护有局部证据，空报告对比度P2已范围关闭。剩余：真实模型基础研究、关闭增强回归及最新简洁UI独立测试未完成。",
+      "actual": "已证实：Summary/Resource和有限Detailed/Deep原链离线回归、澄清原UI流程及历史保护有局部证据，空报告对比度P2已范围关闭。剩余：真实模型基础研究、关闭增强回归仍未完成；固定简洁UI16项已局部通过，390px标题遮挡P3归属未定。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -612,12 +647,46 @@
         ],
         "overall": "NOT_ACCEPTED_CORE_MISSING"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance071",
       "current_summary_evidence": [
-        "reports/acceptance-058-empty-report-contrast.html",
-        "reports/acceptance-063-clarification-freeze.html",
-        "reports/acceptance-067-launcher-instance-P1.html"
-      ]
+        "reports/acceptance-071-compact-ui.html"
+      ],
+      "compact_UI_071": {
+        "report": "reports/acceptance-071-compact-ui.html",
+        "fix_snapshot": "1e6951e",
+        "test_commit": "b94f5a8",
+        "checks": 16,
+        "ui_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+        "root054_hash_matches": true,
+        "scope": "Compact/expanded presentation, hidden values and payload, zero-request toggles, visible cost permission and budgets, validation remediation, historical/dirty guards; real API SQLite one task with worker spy",
+        "visual_review": "Acceptance viewed original/compact desktop and compact/expanded390 panel screenshots; original hero/layout retained, headings partially obscured at mobile scroll alignment; summary/cost/toggle readable",
+        "limits": [
+          "Original pinned upstream HTML/scripts served unchanged with frozen extension; actual Uvicorn/SQLite; worker run spy only",
+          "Browser POST proxy only for exact test origin maps Origin to8765; not deployment-origin validation",
+          "One explicit synthetic direct task with0source budget/model off; no actual sources/models or main DB;8765/8766 unused",
+          "Runtime is frozen1e6951e archive, not evolving launcher/current production service"
+        ],
+        "visual_observation": {
+          "severity": "P3",
+          "status": "open_visual_observation_attribution_uncertain",
+          "title": "390px captured scroll position: fixed navigation overlaps heading; new regression not established",
+          "evidence": "reports/testing-050-expanded-panel-390.png",
+          "reproduction": "Run050; viewport390x844, populate then expand enhancement and align enhanced section near viewport top (locator screenshot does this). Status/History fixed toolbar overlays heading.",
+          "observed": "Title obscured at this scroll position; safety summary/model permission below remains readable and usable.",
+          "origin": "Original pinned index.html defines .nav-buttons position:fixed top20 right20 z-index100; observed interaction with extension heading, not attributed as a newly introduced backend defect.",
+          "suggested_review": "Retain as scoped visibility observation; do not require a new-regression fix solely from this scroll-aligned capture. Attribution can be reviewed in a future UI batch if needed.",
+          "regression_established": false,
+          "comparison": "Original desktop screenshot and unchanged upstream CSS confirm fixed Status/History navigation existed before U02. No original screenshot at the same390px viewport and identical scroll alignment was captured, so existing evidence does not establish new overlap caused by U02.",
+          "reachability": "Only heading overlap observed. No operation was shown unreachable; compact toggle, inputs, submit and readonly/dirty guards were exercised. Safety summary and model cost permission remain readable and accessible."
+        },
+        "not_claimed": [
+          "Same390 original baseline comparison",
+          "New-regression attribution",
+          "All report types execution or real GPTR model quality",
+          "Full accessibility or typography acceptance",
+          "Launcher P1 closure"
+        ]
+      }
     },
     {
       "id": "U03",
@@ -1131,7 +1200,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：原生CLI get_research及草稿create/get/update/start/get已实际调用，053合法正常零预算链和独立stdio13工具有证据。剩余：当前桌面动态发现、真实研究全生命周期未验；launcher实例绑定P1开放，不能称完整Codex接入通过。",
+      "actual": "已证实：原生CLI get_research及草稿create/get/update/start/get已实际调用，053合法正常零预算链和独立stdio13工具有证据。剩余：当前桌面动态发现、真实研究全生命周期未验；launcher实例绑定P1已由bb95e8d独立七组在代码范围关闭，主8765部署及任务保留复验待做，不能称完整Codex接入通过。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1410,11 +1479,28 @@
           "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
         ]
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance073",
       "current_summary_evidence": [
         "reports/acceptance-065-query-recovery-fixes.html",
         "reports/acceptance-067-launcher-instance-P1.html"
-      ]
+      ],
+      "launcher_fix_073": {
+        "report": "reports/acceptance-073-launcher-code-fix.html",
+        "fix_commit": "bb95e8d",
+        "test_commit": "ce450c0",
+        "checks": 7,
+        "scope": "Actual isolated uvicorn/lifespan/Store/health and launcher reuse/refusal, cwd normalization, Windows cross-process lock-race occupancy recheck; test seams map ports only",
+        "hash_files_verified": 30,
+        "limits": [
+          "Production source unchanged. Runtime test seams translate only literal health URL8765 to chosen loopback port and real Popen --port argument; actual original uvicorn research_service.app:app and lifespan/Store/identity run unchanged",
+          "Different-root case binds launcher ROOT to second byte-identical checkout; does not install/launch a second MCP plugin",
+          "Lock race uses actual Windows byte lock held by separate test process and a real foreign HTTP listener; legacy health is controlled HTTP fixture",
+          "No primary8765/8766 contact or deployment, no source/model tasks; no claim of authentication or all environment-config identity",
+          "All spawned test Uvicorn/lock-holder PIDs terminated; production service untouched"
+        ],
+        "deployment": "Main8765 not deployed/verified; root055 three-task preservation postcheck pending",
+        "status": "resolved_code_scope_deployment_pending"
+      }
     },
     {
       "id": "F04",
@@ -1850,7 +1936,39 @@
       "current_summary_evidence": [
         "reports/acceptance-release-gates-059.html",
         "reports/acceptance-068-matrix-current.html"
-      ]
+      ],
+      "body_evidence_coverage_072": {
+        "severity": "P2",
+        "status": "open_bounded_body_evidence_coverage",
+        "report": "reports/acceptance-072-evidence-coverage-P2.html",
+        "evidence": "reports/architecture-evidence-coverage-001.json",
+        "original_sha256": "d9b8d39b05713b72af6ea956465a55c9a585d8f8ba22fd760b03917df9aa9655",
+        "source_hashes": {
+          "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+          "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+          "research_service/gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+          "research_service/gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+          "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+          "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+          "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+          "research_service/service.py": "bb109c0bf2d756f7dc1703e8ef04bc3bf51a39935524569e3e3400c6e8005110"
+        },
+        "actual": "README technical requirement offset6120 line102 absent from saved body evidence and assessment prompt; body evidence prefix0:1200 only; pure validator accepts constructed correct nonzero locator",
+        "scope": "Actual saved public README plus offline materialization/assessment evidence; synthetic long web and claim tails also uncovered",
+        "not_claimed": [
+          "All GPTR model inputs contain only prefixes",
+          "Actual model wrong answer or mis-citation",
+          "Real patent/video content failure",
+          "Legal claims interpretation"
+        ],
+        "closure_requires": [
+          "Bounded deterministic windows preserve original coordinates and disclose covered/uncovered ranges and cap reasons",
+          "README line102 and another later technical passage exact substring/line evidence; synthetic web/claim/PDF/repeated text and Unicode/CRLF boundaries",
+          "Budgeted assessment selection remains within existing byte/count/dispatcher limits without extra model/source calls or raised defaults; increased input tokens acknowledged",
+          "Existing short-text IDs and historical revision citation universes retained; repeated quotes at different offsets distinguishable",
+          "Independent frozen-commit tests of actual payload/validator, stable IDs and exports; semantic relevance and report quality separately tested"
+        ]
+      }
     },
     {
       "id": "F08",
@@ -1861,7 +1979,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：引用定位/结构校验及过滤后的上下文有离线worker证据。剩余：至少20条真实关键判断到已读取原文的人工抽查未完成，字幕/权利要求不得虚构深度。",
+      "actual": "已证实：48185c8正文窗口/位置/覆盖声明、240条任务上限与96KB模型证据选择通过testing054八组；root057原版UI可见中段安装正文，正文覆盖P2在该冻结范围关闭。剩余：真实模型支持关系、引用质量、主服务部署及完整研究验收未通过。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -1886,7 +2004,8 @@
         "reports/acceptance-039-exclusion-payload.html",
         "reports/leader-exclusion-payload-034.html",
         "reports/acceptance-040-exclusion-fix.html",
-        "reports/testing-036.html"
+        "reports/testing-036.html",
+        "reports/acceptance-077-body-evidence-P2-closure.html"
       ],
       "preparation": "T5合成材料与7项预期判断已冻结；未执行产品测试",
       "preparation_evidence": [
@@ -2009,11 +2128,42 @@
         "status": "resolved_testing036_recorded_hashes_core_fix_matches_e39a42d",
         "report": "reports/acceptance-040-exclusion-fix.html"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance077",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
-      ]
+        "reports/acceptance-077-body-evidence-P2-closure.html"
+      ],
+      "body_evidence_coverage_072": {
+        "severity": "P2",
+        "status": "open_bounded_body_evidence_coverage",
+        "report": "reports/acceptance-072-evidence-coverage-P2.html",
+        "evidence": "reports/architecture-evidence-coverage-001.json",
+        "original_sha256": "d9b8d39b05713b72af6ea956465a55c9a585d8f8ba22fd760b03917df9aa9655",
+        "source_hashes": {
+          "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+          "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+          "research_service/gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+          "research_service/gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+          "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+          "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+          "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+          "research_service/service.py": "bb109c0bf2d756f7dc1703e8ef04bc3bf51a39935524569e3e3400c6e8005110"
+        },
+        "actual": "README technical requirement offset6120 line102 absent from saved body evidence and assessment prompt; body evidence prefix0:1200 only; pure validator accepts constructed correct nonzero locator",
+        "scope": "Actual saved public README plus offline materialization/assessment evidence; synthetic long web and claim tails also uncovered",
+        "not_claimed": [
+          "All GPTR model inputs contain only prefixes",
+          "Actual model wrong answer or mis-citation",
+          "Real patent/video content failure",
+          "Legal claims interpretation"
+        ],
+        "closure_requires": [
+          "Bounded deterministic windows preserve original coordinates and disclose covered/uncovered ranges and cap reasons",
+          "README line102 and another later technical passage exact substring/line evidence; synthetic web/claim/PDF/repeated text and Unicode/CRLF boundaries",
+          "Budgeted assessment selection remains within existing byte/count/dispatcher limits without extra model/source calls or raised defaults; increased input tokens acknowledged",
+          "Existing short-text IDs and historical revision citation universes retained; repeated quotes at different offsets distinguishable",
+          "Independent frozen-commit tests of actual payload/validator, stable IDs and exports; semantic relevance and report quality separately tested"
+        ]
+      }
     },
     {
       "id": "F09",
@@ -2881,7 +3031,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：同机独立Git副本、新venv201包、真实installer检查与五文件幂等生成、中文不同cwd及直接stdio13工具通过。剩余：launcher实例绑定P1开放；ensure_service完整启动、最终升级卸载/部署及干净环境边界未闭环。",
+      "actual": "已证实：同机独立Git副本、新venv201包、真实installer检查与五文件幂等生成、中文不同cwd及直接stdio13工具通过。剩余：launcher实例绑定P1已由bb95e8d独立七组在代码范围关闭，主8765部署及任务保留复验待做；ensure_service完整启动、最终升级卸载/部署及干净环境边界未闭环。",
       "evidence": [
         "reports/acceptance-010-install-regression.html",
         "reports/testing-015.html",
@@ -3061,11 +3211,28 @@
           "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
         ]
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance073",
       "current_summary_evidence": [
         "reports/acceptance-066-installation-package.html",
         "reports/acceptance-067-launcher-instance-P1.html"
-      ]
+      ],
+      "launcher_fix_073": {
+        "report": "reports/acceptance-073-launcher-code-fix.html",
+        "fix_commit": "bb95e8d",
+        "test_commit": "ce450c0",
+        "checks": 7,
+        "scope": "Actual isolated uvicorn/lifespan/Store/health and launcher reuse/refusal, cwd normalization, Windows cross-process lock-race occupancy recheck; test seams map ports only",
+        "hash_files_verified": 30,
+        "limits": [
+          "Production source unchanged. Runtime test seams translate only literal health URL8765 to chosen loopback port and real Popen --port argument; actual original uvicorn research_service.app:app and lifespan/Store/identity run unchanged",
+          "Different-root case binds launcher ROOT to second byte-identical checkout; does not install/launch a second MCP plugin",
+          "Lock race uses actual Windows byte lock held by separate test process and a real foreign HTTP listener; legacy health is controlled HTTP fixture",
+          "No primary8765/8766 contact or deployment, no source/model tasks; no claim of authentication or all environment-config identity",
+          "All spawned test Uvicorn/lock-holder PIDs terminated; production service untouched"
+        ],
+        "deployment": "Main8765 not deployed/verified; root055 three-task preservation postcheck pending",
+        "status": "resolved_code_scope_deployment_pending"
+      }
     },
     {
       "id": "S01",
@@ -3076,7 +3243,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：网页/链接适配与离线边界存在；公共网页真实探针遇challenge或超时，诚实记录受限。剩余：免费网页成功搜索/正文→真实GPTR报告、指定域名和链接真实研究未通过，Tavily账号未实测。",
+      "actual": "已证实：指定公开URL全文与固定Git blob一致；48185c8离线重放后中后段证据及UI显示通过，正文覆盖P2局部关闭。剩余：公开关键词搜索未恢复，真实GPTR报告及域名约束研究未通过；Tavily免费配置未实测。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -3087,7 +3254,9 @@
         "reports/acceptance-017-tavily-boundary.html",
         "reports/testing-024.html",
         "reports/acceptance-019-tavily-reservations.html",
-        "reports/acceptance-023-service-tavily.html"
+        "reports/acceptance-023-service-tavily.html",
+        "reports/acceptance-074-public-entry-points.html",
+        "reports/acceptance-077-body-evidence-P2-closure.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "live_gate": "blocked_challenged_http202",
@@ -3110,11 +3279,30 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance077",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
-      ]
+        "reports/acceptance-077-body-evidence-P2-closure.html"
+      ],
+      "public_web_probe_069": {
+        "report": "reports/acceptance-069-public-web-not-restored.html",
+        "evidence": "reports/architecture-free-web-probe-001.json",
+        "evidence_sha256": "8ee8c5cb655009b822ce4d1c99292d81028c06dadf3412ff9f10e0cde247fa82",
+        "attempts": 3,
+        "results_counts": [
+          5,
+          5,
+          0
+        ],
+        "verdict": "S01_not_restored",
+        "scope": "Saved actual public-request evidence reviewed; first five RSS entries per route are dictionary/general-industrial snippets, not relevant industrial visual inspection open-source candidates; Searx HTML challenge is not successful empty search",
+        "limits": [
+          "Single query/two RSS routes: no general search-quality estimate or root-cause determination",
+          "No result-body fetch, GPTR model research or application integration",
+          "Response hashes recorded but raw response bytes not archived; cannot independently recompute response hashes",
+          "Three-request allocation exhausted; acceptance performed no additional request"
+        ],
+        "remaining": "Core free web search and real GPTR web report still required; Tavily explicit free configuration remains pending, Searx optional per plan"
+      }
     },
     {
       "id": "S02",
@@ -3125,7 +3313,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：指定根/文件解析与合成资料准备，草稿操作不读本地内容有独立探针。剩余：代表本地/混合文件经真实模型报告与定位验收未完成，PDF/OCR仅按实际能力声明。",
+      "actual": "已证实：固定真实GPTR README经实际ASGI/service/独立SQLite完成全文读取、定位、导出及重开；验收重算19389字节/379行/hash与全文一致。剩余：唯一证据仅首1200字符徽章，未验证相关段落选择、真实模型阅读/报告与其他格式；来源清单不等于研究报告。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -3144,11 +3332,71 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance070",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
-      ]
+        "reports/acceptance-070-local-representative.html"
+      ],
+      "local_representative_070": {
+        "report": "reports/acceptance-070-local-representative.html",
+        "evidence": "reports/local-representative-evidence.json",
+        "project_snapshot": "1e6951e0020b211ab2bf6e4aad346cb5a38e0b19",
+        "upstream": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+        "verified": {
+          "source_bytes": 19389,
+          "source_lines": 379,
+          "full_segment_equals_git_text": true,
+          "sha256_matches": true,
+          "quote_equals_first1200": true,
+          "line_locator_recomputed": true,
+          "markdown_equals_stored_report": true
+        },
+        "reviewed_not_rerun": [
+          "ASGI real worker and SQLite integration",
+          "reopened new Store/service/lifespan equality",
+          "no network/model attempts except event-loop IPC"
+        ],
+        "boundary": "Full-text storage is not full-text evidence coverage; one first1200-character badge excerpt cannot support later technical conclusions",
+        "status": "S02_partial_real_document_handling_subcheck_pass",
+        "no_claim": [
+          "Model reading quality",
+          "Relevant passage selection",
+          "Model mis-citation incident",
+          "All local formats/PDF/OCR",
+          "New bug severity assigned"
+        ]
+      },
+      "body_evidence_coverage_072": {
+        "severity": "P2",
+        "status": "open_bounded_body_evidence_coverage",
+        "report": "reports/acceptance-072-evidence-coverage-P2.html",
+        "evidence": "reports/architecture-evidence-coverage-001.json",
+        "original_sha256": "d9b8d39b05713b72af6ea956465a55c9a585d8f8ba22fd760b03917df9aa9655",
+        "source_hashes": {
+          "research_service/evidence.py": "a682626721929883949da4a70379ff0e1a3fcb469d2cd1d7d917af6fcd3b459e",
+          "research_service/assessment.py": "1b4b7f6da9216e5000a479e9fa3a6b7902e49a9f3561953ad06e1caa746d40c0",
+          "research_service/gptr_worker.py": "2ce70447a82df09d34a8430fe8586bf139f139cec0b5a7104c0475eba71ae203",
+          "research_service/gptr.py": "166b5e24f172e9f5e079ecbd5c1f847af00ba6eb6bbc30c4ca04604cf75ef7ed",
+          "research_service/local.py": "4c9614dce1bd0e2f342873b7adaa67bf2c30592ff201b37be85c8b40950d19bf",
+          "research_service/web.py": "f4cc9a2aaa881da4c301658d44979296685ca7e24efc3d673a624238e4781463",
+          "research_service/patents.py": "f6205764f7ab1f79dfd321422371a0641d0acddadfee0d444fae42c311b437af",
+          "research_service/service.py": "bb109c0bf2d756f7dc1703e8ef04bc3bf51a39935524569e3e3400c6e8005110"
+        },
+        "actual": "README technical requirement offset6120 line102 absent from saved body evidence and assessment prompt; body evidence prefix0:1200 only; pure validator accepts constructed correct nonzero locator",
+        "scope": "Actual saved public README plus offline materialization/assessment evidence; synthetic long web and claim tails also uncovered",
+        "not_claimed": [
+          "All GPTR model inputs contain only prefixes",
+          "Actual model wrong answer or mis-citation",
+          "Real patent/video content failure",
+          "Legal claims interpretation"
+        ],
+        "closure_requires": [
+          "Bounded deterministic windows preserve original coordinates and disclose covered/uncovered ranges and cap reasons",
+          "README line102 and another later technical passage exact substring/line evidence; synthetic web/claim/PDF/repeated text and Unicode/CRLF boundaries",
+          "Budgeted assessment selection remains within existing byte/count/dispatcher limits without extra model/source calls or raised defaults; increased input tokens acknowledged",
+          "Existing short-text IDs and historical revision citation universes retained; repeated quotes at different offsets distinguishable",
+          "Independent frozen-commit tests of actual payload/validator, stable IDs and exports; semantic relevance and report quality separately tested"
+        ]
+      }
     },
     {
       "id": "S03",
@@ -3513,10 +3761,12 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：YouTube专用适配及离线字段/预算契约已开发。剩余：免费key下真实专用搜索/详情及五主题边界未验；不得删除必选项或用网页命中替代。",
+      "actual": "已证实：既有代理发现入口单样本搜索/oEmbed成功；be3052c独立模块13组离线契约通过。剩余：非字符串proxy构造P3未修；模块live、共享预算/服务/UI整合及五主题边界未验，未读取字幕或视频内容。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
-        "reports/acceptance-006-capabilities.html"
+        "reports/acceptance-006-capabilities.html",
+        "reports/acceptance-074-public-entry-points.html",
+        "reports/acceptance-076-patent-body-youtube-module.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3529,10 +3779,9 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance076",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
+        "reports/acceptance-076-patent-body-youtube-module.html"
       ]
     },
     {
@@ -3544,12 +3793,14 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：专利适配与离线契约已开发，公共探针超时如实保留。剩余：至少一个免费专利库真实搜索/详情尚未成功，正式首发门槛未解除。",
+      "actual": "已证实：公开搜索10条原始元数据/片段；004单次详情GET取得3628519字节完整HTML，独立解析778字符摘要及18条编号claims，全部文本哈希一致。剩余：仅一篇样本，应用整合、五主题边界、模型条件核验与引用质量未验；不构成法律结论。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
         "reports/patent-public-audit-evidence.json",
-        "reports/acceptance-020-patent-worker.html"
+        "reports/acceptance-020-patent-worker.html",
+        "reports/acceptance-075-patent-discovery.html",
+        "reports/acceptance-076-patent-body-youtube-module.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3563,10 +3814,9 @@
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
       "latest_public_probe": "002导入完成且request_start已落盘，30秒硬截止，无headers，child已回收；inconclusive，核心专利live仍未过。",
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance076",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
+        "reports/acceptance-076-patent-body-youtube-module.html"
       ]
     },
     {
@@ -4082,7 +4332,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：独立新venv与Git副本能离线安装并直接stdio初始化，已明确外部helper前置。剩余：完整launcher存在实例绑定P1；最终无隐藏环境/服务依赖与全部native能力未证实。",
+      "actual": "已证实：独立新venv与Git副本能离线安装并直接stdio初始化，已明确外部helper前置。剩余：launcher实例绑定P1代码范围已修复并独立验证，主8765部署/保留复验待做；最终无隐藏环境/服务依赖与全部native能力未证实。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html"
@@ -4131,11 +4381,28 @@
           "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
         ]
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance073",
       "current_summary_evidence": [
         "reports/acceptance-release-gates-059.html",
         "reports/acceptance-068-matrix-current.html"
-      ]
+      ],
+      "launcher_fix_073": {
+        "report": "reports/acceptance-073-launcher-code-fix.html",
+        "fix_commit": "bb95e8d",
+        "test_commit": "ce450c0",
+        "checks": 7,
+        "scope": "Actual isolated uvicorn/lifespan/Store/health and launcher reuse/refusal, cwd normalization, Windows cross-process lock-race occupancy recheck; test seams map ports only",
+        "hash_files_verified": 30,
+        "limits": [
+          "Production source unchanged. Runtime test seams translate only literal health URL8765 to chosen loopback port and real Popen --port argument; actual original uvicorn research_service.app:app and lifespan/Store/identity run unchanged",
+          "Different-root case binds launcher ROOT to second byte-identical checkout; does not install/launch a second MCP plugin",
+          "Lock race uses actual Windows byte lock held by separate test process and a real foreign HTTP listener; legacy health is controlled HTTP fixture",
+          "No primary8765/8766 contact or deployment, no source/model tasks; no claim of authentication or all environment-config identity",
+          "All spawned test Uvicorn/lock-holder PIDs terminated; production service untouched"
+        ],
+        "deployment": "Main8765 not deployed/verified; root055 three-task preservation postcheck pending",
+        "status": "resolved_code_scope_deployment_pending"
+      }
     }
   ],
   "status_legend": {

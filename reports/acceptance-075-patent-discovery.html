@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><h1>075 Patent discovery evidence</h1><pre>{
+  &quot;report&quot;: &quot;reports/acceptance-075-patent-discovery.html&quot;,
+  &quot;evidence_commit&quot;: &quot;5f96103f4aef2f2f5033c05e26029e76a55cf658&quot;,
+  &quot;verdict&quot;: &quot;S06 exploration progress only; partial unchanged; await004 before adapter feasibility conclusion&quot;,
+  &quot;verified_files&quot;: [
+    &quot;patent-public-audit-003-probe.py&quot;,
+    &quot;patent-public-audit-003-search.jsonl&quot;,
+    &quot;patent-public-audit-003-detail.jsonl&quot;,
+    &quot;patent-public-audit-003-search-body.txt&quot;,
+    &quot;patent-public-audit-003-fixture.jsonl&quot;,
+    &quot;patent-public-audit-003-hang.jsonl&quot;
+  ],
+  &quot;search&quot;: {
+    &quot;raw_body_bytes&quot;: 69088,
+    &quot;independently_parsed_results&quot;: 10,
+    &quot;requested_num&quot;: 5,
+    &quot;all_ten_metadata_and_snippets_matched&quot;: true,
+    &quot;abstract_or_claims_obtained&quot;: false
+  },
+  &quot;detail&quot;: {
+    &quot;http_status&quot;: 200,
+    &quot;elapsed_seconds&quot;: 5.48399999999674,
+    &quot;child_reaped&quot;: true,
+    &quot;requests&quot;: 1,
+    &quot;url&quot;: &quot;https://patents.google.com/patent/US12438891B1/en&quot;,
+    &quot;status&quot;: &quot;response_limit&quot;,
+    &quot;read_depth&quot;: &quot;none_body_not_retained&quot;,
+    &quot;title&quot;: null,
+    &quot;abstract&quot;: null,
+    &quot;claims&quot;: [],
+    &quot;claims_status&quot;: &quot;not_obtained&quot;,
+    &quot;response_headers_received&quot;: true,
+    &quot;body_retained&quot;: false,
+    &quot;limit_bytes&quot;: 2000000,
+    &quot;buffer_limit_note&quot;: &quot;Stop when next 65536-byte decoded chunk would exceed cap. Buffered body never exceeds 2000000; network/decoder may already deliver up to one extra chunk. This is not a proven exact wire-byte &lt;=2MB cap. No retry to repair evidence.&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Existing explicit proxy route, one query and one detail only; no service/UI integration or five-topic/boundary pass.&quot;,
+    &quot;Two target GETs; CONNECT transport separate. Parent deadline9s plus kill/reap timeout1s is intended bound, actual elapsed below10s, not universal OS scheduling guarantee.&quot;,
+    &quot;2,000,000 decoded-byte buffer cap; next chunk may already be delivered. Not exact wire-byte cap, not 2MiB.&quot;,
+    &quot;HTTP200 detail is not successful body reading; no abstract/claims retained.&quot;,
+    &quot;Requested num5 not respected by this response; future adapter needs local result cap.&quot;,
+    &quot;001/002 direct failures preserved, not global route impossibility.&quot;,
+    &quot;004 separately authorized single same-URL8MiB bounded attempt pending; acceptance did not execute it.&quot;,
+    &quot;Local evidence review only, zero network/model calls and no new tasks.&quot;
+  ]
+}</pre>

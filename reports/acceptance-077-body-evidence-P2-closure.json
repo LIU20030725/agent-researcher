@@ -1,0 +1,36 @@
+{
+  "report": "reports/acceptance-077-body-evidence-P2-closure.html",
+  "fix_commit": "48185c8",
+  "test_evidence_commit": "c4762eb",
+  "leader_evidence_commit": "f66d6fd",
+  "verdict": "P2 closed within frozen bounded evidence generation, selection, provenance and UI display scope; no overall acceptance upgrade",
+  "independent_checks": {
+    "source_hashes": 32,
+    "groups": "5 algorithm/storage +3 controlled UI =8",
+    "saved_root056_text_identical": true,
+    "all18_quotes_coordinates_line_ranges_hashes_match": true,
+    "covered_chars_recomputed": 19251,
+    "screenshots_reviewed": 2,
+    "AX_coverage_disclaimer_verified": true
+  },
+  "selection": {
+    "stored": 240,
+    "selected": 77,
+    "omitted": 163,
+    "second_selection_identical": true,
+    "prompt_bytes": 94348,
+    "model_evidence_bytes": 95007
+  },
+  "limits": [
+    "Offline structural provenance only; no semantic entailment or live/model acceptance.",
+    "UI display verification separately recorded.",
+    "Ordinary GPTR already had full source text before this change; test does not claim prefix-only previous model input.",
+    "No ordinary GPTR worker/model execution; safe_source_payload full-text preservation checked. UI uses controlled GET fixtures, not production service. Snapshot from fixed git archive; no dynamic working-tree code.",
+    "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model.",
+    "Acceptance reviewed saved images/AX; actual CUA performed by leader, no acceptance UI clicks.",
+    "Root057 is isolated service replay of saved public content, no new fetch/model; server outbound deny record is not browser-wide network proof.",
+    "No main8765 deployment attestation, semantic entailment, full-model reading, citation quality, source recall or real comparison benchmark pass.",
+    "Initial testing054 newline/JSON harness assertion and historical072/074 P2 failures retained.",
+    "Larger evidence selection may increase input tokens; byte caps and existing guards verified, not claim of unchanged token cost."
+  ]
+}

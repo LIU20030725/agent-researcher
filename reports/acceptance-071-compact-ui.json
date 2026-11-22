@@ -1,0 +1,36 @@
+{
+  "report": "reports/acceptance-071-compact-ui.html",
+  "fix_snapshot": "1e6951e",
+  "test_commit": "b94f5a8",
+  "checks": 16,
+  "ui_hash": "f2a2dc6c5c4ebc9a1805d036076c812998a18fd8915c0e9d3d2b2dfe98902241",
+  "root054_hash_matches": true,
+  "scope": "Compact/expanded presentation, hidden values and payload, zero-request toggles, visible cost permission and budgets, validation remediation, historical/dirty guards; real API SQLite one task with worker spy",
+  "visual_review": "Acceptance viewed original/compact desktop and compact/expanded390 panel screenshots; original hero/layout retained, headings partially obscured at mobile scroll alignment; summary/cost/toggle readable",
+  "limits": [
+    "Original pinned upstream HTML/scripts served unchanged with frozen extension; actual Uvicorn/SQLite; worker run spy only",
+    "Browser POST proxy only for exact test origin maps Origin to8765; not deployment-origin validation",
+    "One explicit synthetic direct task with0source budget/model off; no actual sources/models or main DB;8765/8766 unused",
+    "Runtime is frozen1e6951e archive, not evolving launcher/current production service"
+  ],
+  "visual_observation": {
+    "severity": "P3",
+    "status": "open_visual_observation_attribution_uncertain",
+    "title": "390px captured scroll position: fixed navigation overlaps heading; new regression not established",
+    "evidence": "reports/testing-050-expanded-panel-390.png",
+    "reproduction": "Run050; viewport390x844, populate then expand enhancement and align enhanced section near viewport top (locator screenshot does this). Status/History fixed toolbar overlays heading.",
+    "observed": "Title obscured at this scroll position; safety summary/model permission below remains readable and usable.",
+    "origin": "Original pinned index.html defines .nav-buttons position:fixed top20 right20 z-index100; observed interaction with extension heading, not attributed as a newly introduced backend defect.",
+    "suggested_review": "Retain as scoped visibility observation; do not require a new-regression fix solely from this scroll-aligned capture. Attribution can be reviewed in a future UI batch if needed.",
+    "regression_established": false,
+    "comparison": "Original desktop screenshot and unchanged upstream CSS confirm fixed Status/History navigation existed before U02. No original screenshot at the same390px viewport and identical scroll alignment was captured, so existing evidence does not establish new overlap caused by U02.",
+    "reachability": "Only heading overlap observed. No operation was shown unreachable; compact toggle, inputs, submit and readonly/dirty guards were exercised. Safety summary and model cost permission remain readable and accessible."
+  },
+  "not_claimed": [
+    "Same390 original baseline comparison",
+    "New-regression attribution",
+    "All report types execution or real GPTR model quality",
+    "Full accessibility or typography acceptance",
+    "Launcher P1 closure"
+  ]
+}
