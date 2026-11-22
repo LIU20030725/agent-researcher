@@ -1,0 +1,966 @@
+{
+  "commit": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+  "mode": "preflight",
+  "finished": true,
+  "max_total_source_calls": 0,
+  "model_calls": 0,
+  "results": [
+    {
+      "source": "youtube",
+      "domain": "robotics",
+      "query": "robot grasping",
+      "task_id": "795d24afb9a4467eb7a98d5f35a393dd",
+      "finished": true,
+      "final": {
+        "task_id": "795d24afb9a4467eb7a98d5f35a393dd",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.362534+00:00",
+        "updated_at": "2026-11-22T08:42:35.376034+00:00",
+        "brief": {
+          "query": "robot grasping",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# robot grasping\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- youtube: Task call limit reached; no request sent.",
+        "gaps": [
+          "youtube: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "robotics",
+      "query": "robot grasping",
+      "task_id": "cdbc35abd6d14cc8b46fe166e6b42266",
+      "finished": true,
+      "final": {
+        "task_id": "cdbc35abd6d14cc8b46fe166e6b42266",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.382034+00:00",
+        "updated_at": "2026-11-22T08:42:35.400536+00:00",
+        "brief": {
+          "query": "robot grasping",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# robot grasping\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- patents: Task call limit reached; no request sent.",
+        "gaps": [
+          "patents: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "energy_storage",
+      "query": "solid state battery",
+      "task_id": "1c74ebf24b804049a5c890f2b1d7d5de",
+      "finished": true,
+      "final": {
+        "task_id": "1c74ebf24b804049a5c890f2b1d7d5de",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.407035+00:00",
+        "updated_at": "2026-11-22T08:42:35.421532+00:00",
+        "brief": {
+          "query": "solid state battery",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# solid state battery\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- youtube: Task call limit reached; no request sent.",
+        "gaps": [
+          "youtube: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "energy_storage",
+      "query": "solid state battery",
+      "task_id": "956da224db4e4027befbb8ecc8d5bbdf",
+      "finished": true,
+      "final": {
+        "task_id": "956da224db4e4027befbb8ecc8d5bbdf",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.427535+00:00",
+        "updated_at": "2026-11-22T08:42:35.441532+00:00",
+        "brief": {
+          "query": "solid state battery",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# solid state battery\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- patents: Task call limit reached; no request sent.",
+        "gaps": [
+          "patents: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "industrial_energy",
+      "query": "industrial heat pump",
+      "task_id": "40513fd05ca043c4ac4afd676be993d3",
+      "finished": true,
+      "final": {
+        "task_id": "40513fd05ca043c4ac4afd676be993d3",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.448033+00:00",
+        "updated_at": "2026-11-22T08:42:35.464534+00:00",
+        "brief": {
+          "query": "industrial heat pump",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# industrial heat pump\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- youtube: Task call limit reached; no request sent.",
+        "gaps": [
+          "youtube: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "industrial_energy",
+      "query": "industrial heat pump",
+      "task_id": "c267e89863dc49948e43d927d6aad96c",
+      "finished": true,
+      "final": {
+        "task_id": "c267e89863dc49948e43d927d6aad96c",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.470036+00:00",
+        "updated_at": "2026-11-22T08:42:35.483535+00:00",
+        "brief": {
+          "query": "industrial heat pump",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# industrial heat pump\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- patents: Task call limit reached; no request sent.",
+        "gaps": [
+          "patents: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "semiconductor",
+      "query": "semiconductor wafer inspection",
+      "task_id": "94641ee69bde442e9e8cb7df77362aeb",
+      "finished": true,
+      "final": {
+        "task_id": "94641ee69bde442e9e8cb7df77362aeb",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.490036+00:00",
+        "updated_at": "2026-11-22T08:42:35.506035+00:00",
+        "brief": {
+          "query": "semiconductor wafer inspection",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# semiconductor wafer inspection\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- youtube: Task call limit reached; no request sent.",
+        "gaps": [
+          "youtube: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "semiconductor",
+      "query": "semiconductor wafer inspection",
+      "task_id": "1b7bb28a68bf4bc8b375db9c8375bd55",
+      "finished": true,
+      "final": {
+        "task_id": "1b7bb28a68bf4bc8b375db9c8375bd55",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.514035+00:00",
+        "updated_at": "2026-11-22T08:42:35.530535+00:00",
+        "brief": {
+          "query": "semiconductor wafer inspection",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# semiconductor wafer inspection\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- patents: Task call limit reached; no request sent.",
+        "gaps": [
+          "patents: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "medical_imaging",
+      "query": "ultrasound image reconstruction",
+      "task_id": "c17bdb83878a40dd97786c895fe53529",
+      "finished": true,
+      "final": {
+        "task_id": "c17bdb83878a40dd97786c895fe53529",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.539034+00:00",
+        "updated_at": "2026-11-22T08:42:35.557547+00:00",
+        "brief": {
+          "query": "ultrasound image reconstruction",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# ultrasound image reconstruction\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- youtube: Task call limit reached; no request sent.",
+        "gaps": [
+          "youtube: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "medical_imaging",
+      "query": "ultrasound image reconstruction",
+      "task_id": "f2a808e3573c4cfaa2030536d286d832",
+      "finished": true,
+      "final": {
+        "task_id": "f2a808e3573c4cfaa2030536d286d832",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:42:35.566038+00:00",
+        "updated_at": "2026-11-22T08:42:35.585034+00:00",
+        "brief": {
+          "query": "ultrasound image reconstruction",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 0,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "status": "quota_exhausted",
+            "result_count": 0,
+            "provider_requests": 0,
+            "error": "Task call limit reached; no request sent."
+          }
+        ],
+        "documents": [],
+        "evidence": [],
+        "report": "# ultrasound image reconstruction\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- patents: Task call limit reached; no request sent.",
+        "gaps": [
+          "patents: Task call limit reached; no request sent."
+        ],
+        "revisions": [],
+        "calls_reserved": 0,
+        "_storage_version": 4,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 0,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    }
+  ],
+  "skipped": [],
+  "scope": "five topic search/detail sample; not model research, full pagination/time filtering, or relevance quality acceptance",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-coverage-f222fbfda2\\isolated.sqlite3",
+  "total_source_calls": 0,
+  "stopped_platforms": {},
+  "network_guard_attempts": [],
+  "reopened_tasks_equal": true
+}

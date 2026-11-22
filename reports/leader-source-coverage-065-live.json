@@ -1,0 +1,2260 @@
+{
+  "commit": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+  "mode": "live",
+  "finished": true,
+  "max_total_source_calls": 20,
+  "model_calls": 0,
+  "results": [
+    {
+      "source": "youtube",
+      "domain": "robotics",
+      "query": "robot grasping",
+      "task_id": "b00c98eafa604842bba049f8748a7468",
+      "finished": true,
+      "final": {
+        "task_id": "b00c98eafa604842bba049f8748a7468",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:42:48.814032+00:00",
+        "updated_at": "2026-11-22T08:42:56.636533+00:00",
+        "brief": {
+          "query": "robot grasping",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "operation": "search",
+            "query": "robot grasping",
+            "status": "success",
+            "started_at": "2026-11-22T08:42:48.825035+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:42:55.369534+00:00"
+          },
+          {
+            "platform": "youtube",
+            "operation": "fetch",
+            "query": "robot grasping",
+            "status": "success",
+            "started_at": "2026-11-22T08:42:55.383533+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:42:56.614034+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "youtube:jAhpRolF-zg",
+            "platform": "youtube",
+            "original_id": "jAhpRolF-zg",
+            "url": "https://www.youtube.com/watch?v=jAhpRolF-zg",
+            "title": "Modern Robotics, Chapter 12:  Grasping and Manipulation",
+            "description": "",
+            "author": "Northwestern Robotics",
+            "published_at": null,
+            "duration_seconds": null,
+            "thumbnail_url": "https://i.ytimg.com/vi/jAhpRolF-zg/hqdefault.jpg",
+            "query": "robot grasping",
+            "fetched_at": "2026-11-22T08:42:56.614034+00:00",
+            "read_depth": "metadata",
+            "subtitle_status": "not_requested",
+            "media_status": "not_read",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "raw": {
+              "search": {
+                "videoId": "jAhpRolF-zg",
+                "title": "Modern Robotics, Chapter 12:  Grasping and Manipulation",
+                "author": "Northwestern Robotics",
+                "lengthText": "4:56",
+                "publishedTimeText": "8y ago",
+                "thumbnail_url": "https://i.ytimg.com/vi/jAhpRolF-zg/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLBTjnIgj4L5axbQ82ezozckE7e5CQ"
+              },
+              "oembed": {
+                "title": "Modern Robotics, Chapter 12:  Grasping and Manipulation",
+                "author_name": "Northwestern Robotics",
+                "author_url": "https://www.youtube.com/@NorthwesternRobotics",
+                "thumbnail_url": "https://i.ytimg.com/vi/jAhpRolF-zg/hqdefault.jpg",
+                "type": "video",
+                "provider_name": "YouTube"
+              }
+            },
+            "field_sha256": "ead7507e08154e233b039b3d9901d2fa14264de475c7f316fa1cbb5038432fe7",
+            "content_hash": "8fd85fcaa1a65337330e234b37979abfae2c7a0142796d75eea3e1cffaf9ee3d",
+            "evidence_ids": [
+              "fded8032b154975a74886055"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 55,
+                  "covered_chars": 55,
+                  "covered_ranges": [
+                    [
+                      0,
+                      55
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 55,
+              "covered_chars": 55,
+              "complete": true,
+              "stored_windows": 1,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "fded8032b154975a74886055",
+            "document_id": "youtube:jAhpRolF-zg",
+            "quote": "Modern Robotics, Chapter 12:  Grasping and Manipulation",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 55,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "metadata",
+            "evidence_schema_version": 2,
+            "source_field_hash": "d9eea24ce8202b0ec933ddcfe6ed3584fcd39af1e8f7dc77d3071d31da6bf891",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# robot grasping\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Modern Robotics, Chapter 12:  Grasping and Manipulation — https://www.youtube.com/watch?v=jAhpRolF-zg (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 1,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "youtube:jAhpRolF-zg",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "youtube:jAhpRolF-zg"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "robotics",
+      "query": "robot grasping",
+      "task_id": "9ced69c65fc74f72ba2b0a13909a10ef",
+      "finished": true,
+      "final": {
+        "task_id": "9ced69c65fc74f72ba2b0a13909a10ef",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:42:56.642534+00:00",
+        "updated_at": "2026-11-22T08:43:05.907686+00:00",
+        "brief": {
+          "query": "robot grasping",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "operation": "search",
+            "query": "robot grasping",
+            "status": "success",
+            "started_at": "2026-11-22T08:42:56.658034+00:00",
+            "backend_version": "google-patents-public-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:03.861183+00:00"
+          },
+          {
+            "platform": "patents",
+            "operation": "fetch",
+            "query": "robot grasping",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:03.876186+00:00",
+            "backend_version": "google-patents-public-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:05.903183+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "patents:GB2548959A",
+            "platform": "patents",
+            "original_id": "GB2548959A",
+            "provider": "google_patents_public",
+            "backend_version": "google-patents-public-v1",
+            "url": "https://patents.google.com/patent/GB2548959A/en",
+            "title": "Robotic gripping device system and method",
+            "author": [
+              "Deacon Graham"
+            ],
+            "inventors": [
+              "Deacon Graham"
+            ],
+            "assignees": [
+              "Ocado Innovation Ltd"
+            ],
+            "publication_number": "GB2548959A",
+            "language": "en",
+            "priority_date": "2016-02-02",
+            "filing_date": "2017-02-01",
+            "published_at": "2017-10-04",
+            "fetched_at": "2026-11-22T08:43:05.902684+00:00",
+            "family_id": null,
+            "abstract": "A robotic gripping device comprises an end effector having at least one finger, the fingers being capable of manipulating objects in the vicinity of the device under computer control. The device is capable of manipulating objects of varying sizes, dimensions and positions with reference to the device, without requiring information as to the precise location of the object with reference to the device. The finger may comprise an articulated linkage connected by motor controlled revolute joints whose forces or torques are under computer control. The contact point between an object and the linkage may be offset from an axis wy of a wrench frame of reference such that when a force is commanded in the -wy direction a reaction force will be generated at the contact point in turn inducing a moment around the wrench frame of reference w resulting in motion of the distal link around the contact point until the contact point is coincident with the wrench frame of reference. The device may be used to manipulate inventory items in a warehouse.",
+            "snippet": null,
+            "description": "A robotic gripping device comprises an end effector having at least one finger, the fingers being capable of manipulating objects in the vicinity of the device under computer control. The device is capable of manipulating objects of varying sizes, dimensions and positions with reference to the device, without requiring information as to the precise location of the object with reference to the device. The finger may comprise an articulated linkage connected by motor controlled revolute joints whose forces or torques are under computer control. The contact point between an object and the linkage may be offset from an axis wy of a wrench frame of reference such that when a force is commanded in the -wy direction a reaction force will be generated at the contact point in turn inducing a moment around the wrench frame of reference w resulting in motion of the distal link around the contact point until the contact point is coincident with the wrench frame of reference. The device may be used to manipulate inventory items in a warehouse.",
+            "claims": [],
+            "claim_locations": [],
+            "read_depth": "abstract",
+            "claims_status": "ambiguous_not_accepted",
+            "query": "robot grasping",
+            "raw": {
+              "title": "Robotic gripping device system and method",
+              "publication_number": "GB2548959A",
+              "priority_date": "2016-02-02",
+              "filing_date": "2017-02-01",
+              "publication_date": "2017-10-04",
+              "abstract": "A robotic gripping device comprises an end effector having at least one finger, the fingers being capable of manipulating objects in the vicinity of the device under computer control. The device is capable of manipulating objects of varying sizes, dimensions and positions with reference to the device, without requiring information as to the precise location of the object with reference to the device. The finger may comprise an articulated linkage connected by motor controlled revolute joints whose forces or torques are under computer control. The contact point between an object and the linkage may be offset from an axis wy of a wrench frame of reference such that when a force is commanded in the -wy direction a reaction force will be generated at the contact point in turn inducing a moment around the wrench frame of reference w resulting in motion of the distal link around the contact point until the contact point is coincident with the wrench frame of reference. The device may be used to manipulate inventory items in a warehouse.",
+              "claims": [],
+              "public_fields": {
+                "publication_number": "GB2548959A",
+                "date_texts": {
+                  "priority_date": "2016-02-02",
+                  "filing_date": "2017-02-01",
+                  "publication_date": "2017-10-04"
+                }
+              },
+              "response_sha256": "dde63641dae1c1bc03ae9bb82d2622a368aea5bee89b918a75d8b030288b85e1",
+              "html_bytes": 96188,
+              "http_requests": 1,
+              "extraction": {
+                "claim_nodes": 0,
+                "all_div_claim_nodes": 10,
+                "claim_text_nodes": 8,
+                "declared_count": 8,
+                "issues": [
+                  "claim_count_mismatch"
+                ],
+                "abstract_nodes": 1
+              },
+              "claims_text_sha256": []
+            },
+            "available": {
+              "title": true,
+              "abstract": true,
+              "snippet": false,
+              "claims": false,
+              "priority_date": true,
+              "published_at": true,
+              "inventors": true,
+              "assignees": true
+            },
+            "content_hash": "4a0fb3a65becd8a73e4fddacfb8f8d00d5d6074fef0296e4a0cfb7e91a5813fc",
+            "evidence_ids": [
+              "a20efca58d8e0838f2c45313",
+              "67959d8842aa02ad3855d11b"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 41,
+                  "covered_chars": 41,
+                  "covered_ranges": [
+                    [
+                      0,
+                      41
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "description",
+                  "read_chars": 1046,
+                  "covered_chars": 1046,
+                  "covered_ranges": [
+                    [
+                      0,
+                      1046
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 1087,
+              "covered_chars": 1087,
+              "complete": true,
+              "stored_windows": 2,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified",
+            "patent_family_status": "unknown"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "a20efca58d8e0838f2c45313",
+            "document_id": "patents:GB2548959A",
+            "quote": "Robotic gripping device system and method",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 41,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "abstract",
+            "evidence_schema_version": 2,
+            "source_field_hash": "9e42c96b1686149a57e988cb119c45b5d8424162872f62ea32cd63546eafe635",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "67959d8842aa02ad3855d11b",
+            "document_id": "patents:GB2548959A",
+            "quote": "A robotic gripping device comprises an end effector having at least one finger, the fingers being capable of manipulating objects in the vicinity of the device under computer control. The device is capable of manipulating objects of varying sizes, dimensions and positions with reference to the device, without requiring information as to the precise location of the object with reference to the device. The finger may comprise an articulated linkage connected by motor controlled revolute joints whose forces or torques are under computer control. The contact point between an object and the linkage may be offset from an axis wy of a wrench frame of reference such that when a force is commanded in the -wy direction a reaction force will be generated at the contact point in turn inducing a moment around the wrench frame of reference w resulting in motion of the distal link around the contact point until the contact point is coincident with the wrench frame of reference. The device may be used to manipulate inventory items in a warehouse.",
+            "locator": {
+              "field": "description",
+              "start": 0,
+              "end": 1046,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "abstract",
+            "evidence_schema_version": 2,
+            "source_field_hash": "74dd1aebe836ecd3530aa5323ecb47b766999d5485dfbd427aeb040559885fbe",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# robot grasping\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Robotic gripping device system and method — https://patents.google.com/patent/GB2548959A/en (abstract) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 2,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "patents:GB2548959A",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "patents:GB2548959A"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "energy_storage",
+      "query": "solid state battery",
+      "task_id": "15d12a626e534020b9ddf175e8a0a19d",
+      "finished": true,
+      "final": {
+        "task_id": "15d12a626e534020b9ddf175e8a0a19d",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:43:05.912685+00:00",
+        "updated_at": "2026-11-22T08:43:17.104587+00:00",
+        "brief": {
+          "query": "solid state battery",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "operation": "search",
+            "query": "solid state battery",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:05.922688+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:12.727337+00:00"
+          },
+          {
+            "platform": "youtube",
+            "operation": "fetch",
+            "query": "solid state battery",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:12.742343+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:17.089580+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "youtube:FHc1HenZof8",
+            "platform": "youtube",
+            "original_id": "FHc1HenZof8",
+            "url": "https://www.youtube.com/watch?v=FHc1HenZof8",
+            "title": "Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan",
+            "description": "",
+            "author": "The Electric Viking",
+            "published_at": null,
+            "duration_seconds": null,
+            "thumbnail_url": "https://i.ytimg.com/vi/FHc1HenZof8/hqdefault.jpg",
+            "query": "solid state battery",
+            "fetched_at": "2026-11-22T08:43:17.089580+00:00",
+            "read_depth": "metadata",
+            "subtitle_status": "not_requested",
+            "media_status": "not_read",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "raw": {
+              "search": {
+                "videoId": "FHc1HenZof8",
+                "title": "Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan",
+                "author": "The Electric Viking",
+                "lengthText": "4:00",
+                "publishedTimeText": "16h ago",
+                "thumbnail_url": "https://i.ytimg.com/vi/FHc1HenZof8/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLCN3_fwPzCILEc9GKvFqG2MerS7rQ"
+              },
+              "oembed": {
+                "title": "Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan",
+                "author_name": "The Electric Viking",
+                "author_url": "https://www.youtube.com/@electricviking",
+                "thumbnail_url": "https://i.ytimg.com/vi/FHc1HenZof8/hqdefault.jpg",
+                "type": "video",
+                "provider_name": "YouTube"
+              }
+            },
+            "field_sha256": "d263398226e522fb89770c745793db752d682a7e6430d77309ff9db51692f780",
+            "content_hash": "a53582071cd1fa29fe2bf294a3536b0a6015c490083dacf7de7641f7521360f6",
+            "evidence_ids": [
+              "067933d0daccf566c381f36c"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 82,
+                  "covered_chars": 82,
+                  "covered_ranges": [
+                    [
+                      0,
+                      82
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 82,
+              "covered_chars": 82,
+              "complete": true,
+              "stored_windows": 1,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "067933d0daccf566c381f36c",
+            "document_id": "youtube:FHc1HenZof8",
+            "quote": "Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 82,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "metadata",
+            "evidence_schema_version": 2,
+            "source_field_hash": "34402b9651996eebc9b6a34b4369ee71863dfcecf4dde7cac44367d29f4deab8",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# solid state battery\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Solid-State Batteries Could Put America Back In The Battery Race — Here's The Plan — https://www.youtube.com/watch?v=FHc1HenZof8 (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 1,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "youtube:FHc1HenZof8",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "youtube:FHc1HenZof8"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "energy_storage",
+      "query": "solid state battery",
+      "task_id": "2ae15e4bb6334abc802522c6a5e345cd",
+      "finished": true,
+      "final": {
+        "task_id": "2ae15e4bb6334abc802522c6a5e345cd",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:43:17.109082+00:00",
+        "updated_at": "2026-11-22T08:43:21.721091+00:00",
+        "brief": {
+          "query": "solid state battery",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "operation": "search",
+            "query": "solid state battery",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:17.120085+00:00",
+            "backend_version": "google-patents-public-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:19.465590+00:00"
+          },
+          {
+            "platform": "patents",
+            "operation": "fetch",
+            "query": "solid state battery",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:19.480591+00:00",
+            "backend_version": "google-patents-public-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:21.705590+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "patents:US10886558B2",
+            "platform": "patents",
+            "original_id": "US10886558B2",
+            "provider": "google_patents_public",
+            "backend_version": "google-patents-public-v1",
+            "url": "https://patents.google.com/patent/US10886558B2/en",
+            "title": "Battery module",
+            "author": [
+              "Takuma Sakamoto",
+              "Satomi Yamamoto",
+              "Koichi Tanimoto",
+              "Shinya OMURA"
+            ],
+            "inventors": [
+              "Takuma Sakamoto",
+              "Satomi Yamamoto",
+              "Koichi Tanimoto",
+              "Shinya OMURA"
+            ],
+            "assignees": [
+              "Toyota Motor Corp"
+            ],
+            "publication_number": "US10886558B2",
+            "language": "en",
+            "priority_date": "2018-01-19",
+            "filing_date": "2019-01-17",
+            "published_at": "2021-01-05",
+            "fetched_at": "2026-11-22T08:43:21.704092+00:00",
+            "family_id": null,
+            "abstract": "Provided is a battery module that allows suppressing impairment of battery performance, through suitable control of a restraining pressure that is exerted in the stacking direction of a stack, also in a case where unit cells expand/shrink when charged/discharged. The battery module is provided with a stack in which a plurality of unit cells is stacked, and with a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack. The pressure regulation member is provided with a liquid holding section and a liquid storage section. The liquid holding section is provided with a liquid holding body capable of holding a liquid. The liquid storage section has a space capable of storing the liquid.",
+            "snippet": null,
+            "description": "Provided is a battery module that allows suppressing impairment of battery performance, through suitable control of a restraining pressure that is exerted in the stacking direction of a stack, also in a case where unit cells expand/shrink when charged/discharged. The battery module is provided with a stack in which a plurality of unit cells is stacked, and with a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack. The pressure regulation member is provided with a liquid holding section and a liquid storage section. The liquid holding section is provided with a liquid holding body capable of holding a liquid. The liquid storage section has a space capable of storing the liquid.",
+            "claims": [
+              "1. A battery module, comprising: a stack in which two or more unit cells are stacked; and a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack, wherein the unit cell is provided with an exterior body, an electrode body accommodated in the exterior body, and a positive electrode terminal and a negative electrode terminal electrically connected to the electrode body and led out from the exterior body; the pressure regulation member is provided with a liquid holding section and a liquid storage section; the liquid holding section is formed at a position at which the restraining pressure is applied, and includes a liquid and a liquid holding body capable of holding the liquid, wherein the liquid holding body is capable of reversibly releasing and absorbing the liquid; the liquid holding section is formed at a position at which the restraining pressure is not applied, and has a space capable of storing the liquid; and a boundary between the liquid holding section and the liquid storage section is formed so that the liquid can move reversibly therethrough while movement of the liquid holding body towards the liquid storage section is hindered.",
+              "2. The battery module of claim 1 , wherein the liquid holding body contains a water-absorbing polymer having temperature responsiveness.",
+              "3. The battery module of claim 1 , wherein the liquid holding body contains a polymer porous body that deforms elastically on account of the restraining pressure.",
+              "4. The battery module of claim 1 , wherein the liquid holding body is held in the liquid holding section in a state in which the liquid holding body is accommodated in a container into and out of which the liquid can reversibly flow.",
+              "5. The battery module of claim 1 , wherein two or more liquid storage sections are formed at positions in mutually different directions with respect to the liquid holding section.",
+              "6. The battery module of claim 1 , wherein the liquid storage section is formed at a region overlapping the positive electrode terminal and/or the negative electrode terminal in the stacking direction.",
+              "7. The battery module of claim 1 , wherein the positive electrode terminal and the negative electrode terminal are each led out in different directions from two opposing sides of the exterior body; the pressure regulation member has two liquid storage sections; and the two liquid storage sections are respectively formed at regions overlapping the positive electrode terminal and the negative electrode terminal in the stacking direction."
+            ],
+            "claim_locations": [
+              {
+                "index": 1,
+                "field": "claims[0]",
+                "source_id": "CLM-00001",
+                "source_number": 1
+              },
+              {
+                "index": 2,
+                "field": "claims[1]",
+                "source_id": "CLM-00002",
+                "source_number": 2
+              },
+              {
+                "index": 3,
+                "field": "claims[2]",
+                "source_id": "CLM-00003",
+                "source_number": 3
+              },
+              {
+                "index": 4,
+                "field": "claims[3]",
+                "source_id": "CLM-00004",
+                "source_number": 4
+              },
+              {
+                "index": 5,
+                "field": "claims[4]",
+                "source_id": "CLM-00005",
+                "source_number": 5
+              },
+              {
+                "index": 6,
+                "field": "claims[5]",
+                "source_id": "CLM-00006",
+                "source_number": 6
+              },
+              {
+                "index": 7,
+                "field": "claims[6]",
+                "source_id": "CLM-00007",
+                "source_number": 7
+              }
+            ],
+            "read_depth": "claims",
+            "claims_status": "retrieved",
+            "query": "solid state battery",
+            "raw": {
+              "title": "Battery module",
+              "publication_number": "US10886558B2",
+              "priority_date": "2018-01-19",
+              "filing_date": "2019-01-17",
+              "publication_date": "2021-01-05",
+              "abstract": "Provided is a battery module that allows suppressing impairment of battery performance, through suitable control of a restraining pressure that is exerted in the stacking direction of a stack, also in a case where unit cells expand/shrink when charged/discharged. The battery module is provided with a stack in which a plurality of unit cells is stacked, and with a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack. The pressure regulation member is provided with a liquid holding section and a liquid storage section. The liquid holding section is provided with a liquid holding body capable of holding a liquid. The liquid storage section has a space capable of storing the liquid.",
+              "claims": [
+                "1. A battery module, comprising: a stack in which two or more unit cells are stacked; and a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack, wherein the unit cell is provided with an exterior body, an electrode body accommodated in the exterior body, and a positive electrode terminal and a negative electrode terminal electrically connected to the electrode body and led out from the exterior body; the pressure regulation member is provided with a liquid holding section and a liquid storage section; the liquid holding section is formed at a position at which the restraining pressure is applied, and includes a liquid and a liquid holding body capable of holding the liquid, wherein the liquid holding body is capable of reversibly releasing and absorbing the liquid; the liquid holding section is formed at a position at which the restraining pressure is not applied, and has a space capable of storing the liquid; and a boundary between the liquid holding section and the liquid storage section is formed so that the liquid can move reversibly therethrough while movement of the liquid holding body towards the liquid storage section is hindered.",
+                "2. The battery module of claim 1 , wherein the liquid holding body contains a water-absorbing polymer having temperature responsiveness.",
+                "3. The battery module of claim 1 , wherein the liquid holding body contains a polymer porous body that deforms elastically on account of the restraining pressure.",
+                "4. The battery module of claim 1 , wherein the liquid holding body is held in the liquid holding section in a state in which the liquid holding body is accommodated in a container into and out of which the liquid can reversibly flow.",
+                "5. The battery module of claim 1 , wherein two or more liquid storage sections are formed at positions in mutually different directions with respect to the liquid holding section.",
+                "6. The battery module of claim 1 , wherein the liquid storage section is formed at a region overlapping the positive electrode terminal and/or the negative electrode terminal in the stacking direction.",
+                "7. The battery module of claim 1 , wherein the positive electrode terminal and the negative electrode terminal are each led out in different directions from two opposing sides of the exterior body; the pressure regulation member has two liquid storage sections; and the two liquid storage sections are respectively formed at regions overlapping the positive electrode terminal and the negative electrode terminal in the stacking direction."
+              ],
+              "public_fields": {
+                "publication_number": "US10886558B2",
+                "date_texts": {
+                  "priority_date": "2018-01-19",
+                  "filing_date": "2019-01-17",
+                  "publication_date": "2021-01-05"
+                }
+              },
+              "response_sha256": "b981f4619c329d01e8b353e25dcef1f6483fc325f7682dfa9cee782a89712912",
+              "html_bytes": 395765,
+              "http_requests": 1,
+              "extraction": {
+                "claim_nodes": 7,
+                "all_div_claim_nodes": 8,
+                "claim_text_nodes": 21,
+                "declared_count": 7,
+                "issues": [],
+                "abstract_nodes": 1
+              },
+              "claims_text_sha256": [
+                "d72e7616dd180b36450be0e78f6e94ab44c12cbb3e1b67996cc6e40a1538759c",
+                "f735807ba9e29944da3968571f7142f017c2a798104a4fa8b418922b25e9a654",
+                "2f89b7956f4fed154aff9e82e9f9b072dcbac805eb9515d903867b2af2fa51de",
+                "16144283389add826ad2889709712f3b1140dae5deee391e72f4647b2b912ff6",
+                "f805330a88c263050d0a55f12056788510a5c02c2631878c5594b4bda645a36b",
+                "b0e5a9db52179881bdc5eb8697abc6e373fa037c9e29b0bfa55f040926d06836",
+                "96972fbf3e6659590a6c1e43229f19858db11cbd301e9bd7644396bdb65b7d81"
+              ]
+            },
+            "available": {
+              "title": true,
+              "abstract": true,
+              "snippet": false,
+              "claims": true,
+              "priority_date": true,
+              "published_at": true,
+              "inventors": true,
+              "assignees": true
+            },
+            "content_hash": "af62eb17ea28e75818ab37be366d0db6df23d78db23f5ae7bc2fd9ac65cb0c13",
+            "evidence_ids": [
+              "f1833cbc2baf6360ce2b17cb",
+              "f1c58cae2aafe718bfdba00f",
+              "bf92ec938231fb1c707013a3",
+              "a2991c950454f718e5ac047d",
+              "3bf3ca0288ce7acdfd6deda6",
+              "ee3c54220105ab80765e9b58",
+              "c7dcea46c83a9b36a1fe1ac8",
+              "4a8d593a7ccf8ba2cbbec1ae",
+              "d51c1e330548e0a4983e00f4",
+              "d199fd8e9802444a6ed8237f"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 14,
+                  "covered_chars": 14,
+                  "covered_ranges": [
+                    [
+                      0,
+                      14
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "description",
+                  "read_chars": 900,
+                  "covered_chars": 900,
+                  "covered_ranges": [
+                    [
+                      0,
+                      900
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[0]",
+                  "read_chars": 1370,
+                  "covered_chars": 1370,
+                  "covered_ranges": [
+                    [
+                      0,
+                      1370
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[1]",
+                  "read_chars": 136,
+                  "covered_chars": 136,
+                  "covered_ranges": [
+                    [
+                      0,
+                      136
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[2]",
+                  "read_chars": 162,
+                  "covered_chars": 162,
+                  "covered_ranges": [
+                    [
+                      0,
+                      162
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[3]",
+                  "read_chars": 233,
+                  "covered_chars": 233,
+                  "covered_ranges": [
+                    [
+                      0,
+                      233
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[4]",
+                  "read_chars": 179,
+                  "covered_chars": 179,
+                  "covered_ranges": [
+                    [
+                      0,
+                      179
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[5]",
+                  "read_chars": 201,
+                  "covered_chars": 201,
+                  "covered_ranges": [
+                    [
+                      0,
+                      201
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "claims[6]",
+                  "read_chars": 439,
+                  "covered_chars": 439,
+                  "covered_ranges": [
+                    [
+                      0,
+                      439
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 3634,
+              "covered_chars": 3634,
+              "complete": true,
+              "stored_windows": 10,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified",
+            "patent_family_status": "unknown"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "f1833cbc2baf6360ce2b17cb",
+            "document_id": "patents:US10886558B2",
+            "quote": "Battery module",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 14,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "4c3659b7f316939b20bdb686d996c18e5a0db53bff5e35c5780d26b34e89ed07",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "f1c58cae2aafe718bfdba00f",
+            "document_id": "patents:US10886558B2",
+            "quote": "Provided is a battery module that allows suppressing impairment of battery performance, through suitable control of a restraining pressure that is exerted in the stacking direction of a stack, also in a case where unit cells expand/shrink when charged/discharged. The battery module is provided with a stack in which a plurality of unit cells is stacked, and with a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack. The pressure regulation member is provided with a liquid holding section and a liquid storage section. The liquid holding section is provided with a liquid holding body capable of holding a liquid. The liquid storage section has a space capable of storing the liquid.",
+            "locator": {
+              "field": "description",
+              "start": 0,
+              "end": 900,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "7927f1ac56f1df772e28327f89af31dddf77720671ec2eaaa04b186d5ca1b611",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "bf92ec938231fb1c707013a3",
+            "document_id": "patents:US10886558B2",
+            "quote": "1. A battery module, comprising: a stack in which two or more unit cells are stacked; and a pressure regulation member, which is disposed at least at one site from among a gap between the stacked unit cells, and a first end and a second end in the stacking direction, and which regulates a restraining pressure exerted in the stacking direction of the stack, wherein the unit cell is provided with an exterior body, an electrode body accommodated in the exterior body, and a positive electrode terminal and a negative electrode terminal electrically connected to the electrode body and led out from the exterior body; the pressure regulation member is provided with a liquid holding section and a liquid storage section; the liquid holding section is formed at a position at which the restraining pressure is applied, and includes a liquid and a liquid holding body capable of holding the liquid, wherein the liquid holding body is capable of reversibly releasing and absorbing the liquid; the liquid holding section is formed at a position at which the restraining pressure is not applied, and has a space capable of storing the liquid; and a boundary between the liquid holding section and the liqu",
+            "locator": {
+              "claim_index": 1,
+              "field": "claims[0]",
+              "start": 0,
+              "end": 1200,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "d72e7616dd180b36450be0e78f6e94ab44c12cbb3e1b67996cc6e40a1538759c",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "a2991c950454f718e5ac047d",
+            "document_id": "patents:US10886558B2",
+            "quote": "t applied, and has a space capable of storing the liquid; and a boundary between the liquid holding section and the liquid storage section is formed so that the liquid can move reversibly therethrough while movement of the liquid holding body towards the liquid storage section is hindered.",
+            "locator": {
+              "claim_index": 1,
+              "field": "claims[0]",
+              "start": 1080,
+              "end": 1370,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "d72e7616dd180b36450be0e78f6e94ab44c12cbb3e1b67996cc6e40a1538759c",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "3bf3ca0288ce7acdfd6deda6",
+            "document_id": "patents:US10886558B2",
+            "quote": "2. The battery module of claim 1 , wherein the liquid holding body contains a water-absorbing polymer having temperature responsiveness.",
+            "locator": {
+              "claim_index": 2,
+              "field": "claims[1]",
+              "start": 0,
+              "end": 136,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "f735807ba9e29944da3968571f7142f017c2a798104a4fa8b418922b25e9a654",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "ee3c54220105ab80765e9b58",
+            "document_id": "patents:US10886558B2",
+            "quote": "3. The battery module of claim 1 , wherein the liquid holding body contains a polymer porous body that deforms elastically on account of the restraining pressure.",
+            "locator": {
+              "claim_index": 3,
+              "field": "claims[2]",
+              "start": 0,
+              "end": 162,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "2f89b7956f4fed154aff9e82e9f9b072dcbac805eb9515d903867b2af2fa51de",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "c7dcea46c83a9b36a1fe1ac8",
+            "document_id": "patents:US10886558B2",
+            "quote": "4. The battery module of claim 1 , wherein the liquid holding body is held in the liquid holding section in a state in which the liquid holding body is accommodated in a container into and out of which the liquid can reversibly flow.",
+            "locator": {
+              "claim_index": 4,
+              "field": "claims[3]",
+              "start": 0,
+              "end": 233,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "16144283389add826ad2889709712f3b1140dae5deee391e72f4647b2b912ff6",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "4a8d593a7ccf8ba2cbbec1ae",
+            "document_id": "patents:US10886558B2",
+            "quote": "5. The battery module of claim 1 , wherein two or more liquid storage sections are formed at positions in mutually different directions with respect to the liquid holding section.",
+            "locator": {
+              "claim_index": 5,
+              "field": "claims[4]",
+              "start": 0,
+              "end": 179,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "f805330a88c263050d0a55f12056788510a5c02c2631878c5594b4bda645a36b",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "d51c1e330548e0a4983e00f4",
+            "document_id": "patents:US10886558B2",
+            "quote": "6. The battery module of claim 1 , wherein the liquid storage section is formed at a region overlapping the positive electrode terminal and/or the negative electrode terminal in the stacking direction.",
+            "locator": {
+              "claim_index": 6,
+              "field": "claims[5]",
+              "start": 0,
+              "end": 201,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "b0e5a9db52179881bdc5eb8697abc6e373fa037c9e29b0bfa55f040926d06836",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "d199fd8e9802444a6ed8237f",
+            "document_id": "patents:US10886558B2",
+            "quote": "7. The battery module of claim 1 , wherein the positive electrode terminal and the negative electrode terminal are each led out in different directions from two opposing sides of the exterior body; the pressure regulation member has two liquid storage sections; and the two liquid storage sections are respectively formed at regions overlapping the positive electrode terminal and the negative electrode terminal in the stacking direction.",
+            "locator": {
+              "claim_index": 7,
+              "field": "claims[6]",
+              "start": 0,
+              "end": 439,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "claims",
+            "evidence_schema_version": 2,
+            "source_field_hash": "96972fbf3e6659590a6c1e43229f19858db11cbd301e9bd7644396bdb65b7d81",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# solid state battery\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Battery module — https://patents.google.com/patent/US10886558B2/en (claims) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 10,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "patents:US10886558B2",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "patents:US10886558B2"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "industrial_energy",
+      "query": "industrial heat pump",
+      "task_id": "876633b474a84d25a168aac30e9d269b",
+      "finished": true,
+      "final": {
+        "task_id": "876633b474a84d25a168aac30e9d269b",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:43:21.727092+00:00",
+        "updated_at": "2026-11-22T08:43:25.283148+00:00",
+        "brief": {
+          "query": "industrial heat pump",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "operation": "search",
+            "query": "industrial heat pump",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:21.740091+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:24.081610+00:00"
+          },
+          {
+            "platform": "youtube",
+            "operation": "fetch",
+            "query": "industrial heat pump",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:24.096609+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:25.266646+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "youtube:fViJHCFBjO0",
+            "platform": "youtube",
+            "original_id": "fViJHCFBjO0",
+            "url": "https://www.youtube.com/watch?v=fViJHCFBjO0",
+            "title": "Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡",
+            "description": "",
+            "author": "Dalrada Technology Group",
+            "published_at": null,
+            "duration_seconds": null,
+            "thumbnail_url": "https://i.ytimg.com/vi/fViJHCFBjO0/hqdefault.jpg",
+            "query": "industrial heat pump",
+            "fetched_at": "2026-11-22T08:43:25.266646+00:00",
+            "read_depth": "metadata",
+            "subtitle_status": "not_requested",
+            "media_status": "not_read",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "raw": {
+              "search": {
+                "videoId": "fViJHCFBjO0",
+                "title": "Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡",
+                "author": "Dalrada Technology Group",
+                "lengthText": "3:02",
+                "publishedTimeText": "2y ago",
+                "thumbnail_url": "https://i.ytimg.com/vi/fViJHCFBjO0/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLB5Ilcbt7LjkEEfVn35tgNHSbsltA"
+              },
+              "oembed": {
+                "title": "Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡",
+                "author_name": "Dalrada Technology Group",
+                "author_url": "https://www.youtube.com/@dalradacorporation",
+                "thumbnail_url": "https://i.ytimg.com/vi/fViJHCFBjO0/hqdefault.jpg",
+                "type": "video",
+                "provider_name": "YouTube"
+              }
+            },
+            "field_sha256": "b8763ce0f133bdc5722bcb8082db2825184b2ca2ea873f50c87dd0c49c2bce26",
+            "content_hash": "d5a18a29d0b4537dfb3070962444893a6f7befa565013317cc63a4211fa2f306",
+            "evidence_ids": [
+              "b590579bf433d3caa523a2b8"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 87,
+                  "covered_chars": 87,
+                  "covered_ranges": [
+                    [
+                      0,
+                      87
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 87,
+              "covered_chars": 87,
+              "complete": true,
+              "stored_windows": 1,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "b590579bf433d3caa523a2b8",
+            "document_id": "youtube:fViJHCFBjO0",
+            "quote": "Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 87,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "metadata",
+            "evidence_schema_version": 2,
+            "source_field_hash": "e3059e6d4e2f8436f77695d9dfd90f73db8d728d0efe1ddaaca6e80fd9ba415b",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# industrial heat pump\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Revolutionary Industrial Heat Pump: up to 7x More Efficient Than Boilers & Chillers! 🌍💡 — https://www.youtube.com/watch?v=fViJHCFBjO0 (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 1,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "youtube:fViJHCFBjO0",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "youtube:fViJHCFBjO0"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "patents",
+      "domain": "industrial_energy",
+      "query": "industrial heat pump",
+      "task_id": "68a246c172b24d3b91ca57555093ebe1",
+      "finished": true,
+      "final": {
+        "task_id": "68a246c172b24d3b91ca57555093ebe1",
+        "revision_id": 1,
+        "status": "partial",
+        "created_at": "2026-11-22T08:43:25.290147+00:00",
+        "updated_at": "2026-11-22T08:43:35.465774+00:00",
+        "brief": {
+          "query": "industrial heat pump",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "official",
+          "patents_backend": "public",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "patents"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "patents",
+            "operation": "search",
+            "query": "industrial heat pump",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:25.304144+00:00",
+            "backend_version": "google-patents-public-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:27.700685+00:00"
+          },
+          {
+            "platform": "patents",
+            "operation": "fetch",
+            "query": "industrial heat pump",
+            "status": "too_large",
+            "started_at": "2026-11-22T08:43:27.714186+00:00",
+            "backend_version": "google-patents-public-v1",
+            "result_count": 0,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "error": "Public patent decoded body reached limit; no additional chunk or retry.",
+            "finished_at": "2026-11-22T08:43:35.447278+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "patents:US11573557B2",
+            "platform": "patents",
+            "original_id": "US11573557B2",
+            "provider": "google_patents_public",
+            "backend_version": "google-patents-public-v1",
+            "url": "https://patents.google.com/patent/US11573557B2/en",
+            "title": "Methods and systems of industrial processes with self organizing data …",
+            "author": [
+              "Charles Howard Cella"
+            ],
+            "inventors": [
+              "Charles Howard Cella"
+            ],
+            "assignees": [
+              "Strong Force Iot Portfolio 2016, Llc"
+            ],
+            "publication_number": "US11573557B2",
+            "language": "en",
+            "priority_date": "2016-05-09",
+            "filing_date": "2018-12-19",
+            "published_at": "2023-02-07",
+            "fetched_at": "2026-11-22T08:43:27.700184+00:00",
+            "family_id": null,
+            "abstract": null,
+            "snippet": "Systems and methods for data collection for an industrial heating process are disclosed. The system according to one embodiment can include a plurality of data collectors, including a swarm of self-organized data collector members, wherein the swarm of self-organized data collector members …",
+            "description": "Systems and methods for data collection for an industrial heating process are disclosed. The system according to one embodiment can include a plurality of data collectors, including a swarm of self-organized data collector members, wherein the swarm of self-organized data collector members …",
+            "claims": [],
+            "claim_locations": [],
+            "read_depth": "snippet",
+            "claims_status": "not_requested",
+            "query": "industrial heat pump",
+            "raw": {
+              "title": "Methods and systems of industrial processes with self organizing data …",
+              "publication_number": "US11573557B2",
+              "priority_date": "2016-05-09",
+              "filing_date": "2018-12-19",
+              "publication_date": "2023-02-07",
+              "snippet": "Systems and methods for data collection for an industrial heating process are disclosed. The system according to one embodiment can include a plurality of data collectors, including a swarm of self-organized data collector members, wherein the swarm of self-organized data collector members …",
+              "public_fields": {
+                "publication_number": "US11573557B2",
+                "title": " Methods and systems of industrial processes with self organizing data &hellip;",
+                "snippet": " Systems and methods for data collection for an industrial heating process are disclosed. The system according to one embodiment can include a plurality of data collectors, including a swarm of self-organized data collector members, wherein the swarm of self-organized data collector members &hellip;",
+                "priority_date": "2016-05-09",
+                "filing_date": "2018-12-19",
+                "publication_date": "2023-02-07",
+                "inventor": "Charles Howard Cella",
+                "assignee": "Strong Force Iot Portfolio 2016, Llc"
+              },
+              "response_sha256": "6c91011ef80321869326caa66ed586f95cad53ccc566180f334f3d04a9809cdc",
+              "http_requests": 1
+            },
+            "available": {
+              "title": true,
+              "abstract": false,
+              "snippet": true,
+              "claims": false,
+              "priority_date": true,
+              "published_at": true,
+              "inventors": true,
+              "assignees": true
+            },
+            "content_hash": "e5c2716c68b77b98382fec6a6d855287c800bb06b3b4853ce2438df7146b6e6d",
+            "evidence_ids": [
+              "036d71cc5dd0ded28b3869c6",
+              "60ef391eebaa4f1a52be35a9"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 71,
+                  "covered_chars": 71,
+                  "covered_ranges": [
+                    [
+                      0,
+                      71
+                    ]
+                  ],
+                  "omitted_ranges": []
+                },
+                {
+                  "field": "description",
+                  "read_chars": 292,
+                  "covered_chars": 292,
+                  "covered_ranges": [
+                    [
+                      0,
+                      292
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 363,
+              "covered_chars": 363,
+              "complete": true,
+              "stored_windows": 2,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified",
+            "patent_family_status": "unknown"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "036d71cc5dd0ded28b3869c6",
+            "document_id": "patents:US11573557B2",
+            "quote": "Methods and systems of industrial processes with self organizing data …",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 71,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "snippet",
+            "evidence_schema_version": 2,
+            "source_field_hash": "35df90bc44ec3aff06881458fa84432b38a3e5ba3a7c5cb953b78fdf3fa4e630",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          },
+          {
+            "evidence_id": "60ef391eebaa4f1a52be35a9",
+            "document_id": "patents:US11573557B2",
+            "quote": "Systems and methods for data collection for an industrial heating process are disclosed. The system according to one embodiment can include a plurality of data collectors, including a swarm of self-organized data collector members, wherein the swarm of self-organized data collector members …",
+            "locator": {
+              "field": "description",
+              "start": 0,
+              "end": 292,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "snippet",
+            "evidence_schema_version": 2,
+            "source_field_hash": "6129eea64345aa7a95a17704b11f1ae960a978b9b4621f63c28327471c694676",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# industrial heat pump\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Methods and systems of industrial processes with self organizing data … — https://patents.google.com/patent/US11573557B2/en (snippet) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- patents: Public patent decoded body reached limit; no additional chunk or retry.",
+        "gaps": [
+          "patents: Public patent decoded body reached limit; no additional chunk or retry."
+        ],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 2,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "patents:US11573557B2",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "patents:US11573557B2"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "semiconductor",
+      "query": "semiconductor wafer inspection",
+      "task_id": "498d43bf98af4d14a1ddf4b056cbad5d",
+      "finished": true,
+      "final": {
+        "task_id": "498d43bf98af4d14a1ddf4b056cbad5d",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:43:35.474275+00:00",
+        "updated_at": "2026-11-22T08:43:40.717248+00:00",
+        "brief": {
+          "query": "semiconductor wafer inspection",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "operation": "search",
+            "query": "semiconductor wafer inspection",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:35.489278+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:39.504188+00:00"
+          },
+          {
+            "platform": "youtube",
+            "operation": "fetch",
+            "query": "semiconductor wafer inspection",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:39.519691+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:40.702246+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "youtube:KmILHLrUJOQ",
+            "platform": "youtube",
+            "original_id": "KmILHLrUJOQ",
+            "url": "https://www.youtube.com/watch?v=KmILHLrUJOQ",
+            "title": "Chroma Model 7940 Wafer Chip Inspection System",
+            "description": "",
+            "author": "Chroma ATE, Inc. (USA)",
+            "published_at": null,
+            "duration_seconds": null,
+            "thumbnail_url": "https://i.ytimg.com/vi/KmILHLrUJOQ/hqdefault.jpg",
+            "query": "semiconductor wafer inspection",
+            "fetched_at": "2026-11-22T08:43:40.702246+00:00",
+            "read_depth": "metadata",
+            "subtitle_status": "not_requested",
+            "media_status": "not_read",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "raw": {
+              "search": {
+                "videoId": "KmILHLrUJOQ",
+                "title": "Chroma Model 7940 Wafer Chip Inspection System",
+                "author": "Chroma ATE, Inc. (USA)",
+                "lengthText": "1:57",
+                "publishedTimeText": "3y ago",
+                "thumbnail_url": "https://i.ytimg.com/vi/KmILHLrUJOQ/hq720.jpg?sqp=-oaymwExCNAFEJQDSFryq4qpAyMIARUAAIhCGAHwAQH4Af4JgALQBYoCDAgAEAEYZSBlKGUwDw==&rs=AOn4CLDL9SS5Cl-MjtMTynG5q_WFrd-IeA"
+              },
+              "oembed": {
+                "title": "Chroma Model 7940 Wafer Chip Inspection System",
+                "author_name": "Chroma ATE, Inc. (USA)",
+                "author_url": "https://www.youtube.com/@chromaus",
+                "thumbnail_url": "https://i.ytimg.com/vi/KmILHLrUJOQ/hqdefault.jpg",
+                "type": "video",
+                "provider_name": "YouTube"
+              }
+            },
+            "field_sha256": "80aec4954ab378ef195cee079fdf241983383ae67b02b1bfa341ae750524efe6",
+            "content_hash": "ab1da586d15f00ed284f3427225cb089c59708669c99b7a73071f7f29d42c7d6",
+            "evidence_ids": [
+              "6ab4cdab5ec4ca79e2bba64f"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 46,
+                  "covered_chars": 46,
+                  "covered_ranges": [
+                    [
+                      0,
+                      46
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 46,
+              "covered_chars": 46,
+              "complete": true,
+              "stored_windows": 1,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "6ab4cdab5ec4ca79e2bba64f",
+            "document_id": "youtube:KmILHLrUJOQ",
+            "quote": "Chroma Model 7940 Wafer Chip Inspection System",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 46,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "metadata",
+            "evidence_schema_version": 2,
+            "source_field_hash": "c361975467734dba044e5bf61ee41c820638648ca7b57d2e68e1c7868e2d5b4d",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# semiconductor wafer inspection\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Chroma Model 7940 Wafer Chip Inspection System — https://www.youtube.com/watch?v=KmILHLrUJOQ (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 1,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "youtube:KmILHLrUJOQ",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "youtube:KmILHLrUJOQ"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    },
+    {
+      "source": "youtube",
+      "domain": "medical_imaging",
+      "query": "ultrasound image reconstruction",
+      "task_id": "37f1fd1657e9406383b6aeee9138c8a3",
+      "finished": true,
+      "final": {
+        "task_id": "37f1fd1657e9406383b6aeee9138c8a3",
+        "revision_id": 1,
+        "status": "completed",
+        "created_at": "2026-11-22T08:43:40.733747+00:00",
+        "updated_at": "2026-11-22T08:43:44.155255+00:00",
+        "brief": {
+          "query": "ultrasound image reconstruction",
+          "purpose": "",
+          "preferences": [],
+          "region": "",
+          "language": "",
+          "date_from": null,
+          "date_to": null,
+          "hard_conditions": [],
+          "exclusions": [],
+          "outline": [],
+          "source_queries": {},
+          "generate_report": false,
+          "report_type": "research_report",
+          "detailed_max_subtopics": 1,
+          "deep_depth": 2,
+          "deep_breadth": 1,
+          "deep_concurrency": 1,
+          "tone": "Objective",
+          "query_domains": [],
+          "bilibili_backend": "raw",
+          "web_backend": "public",
+          "youtube_backend": "public",
+          "patents_backend": "serpapi",
+          "local_files": [],
+          "source_urls": [],
+          "discovery_mode": null,
+          "host_discovery": null,
+          "sources": [
+            "youtube"
+          ],
+          "max_source_calls": 2,
+          "max_results": 1
+        },
+        "source_runs": [
+          {
+            "platform": "youtube",
+            "operation": "search",
+            "query": "ultrasound image reconstruction",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:40.747246+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:42.817755+00:00"
+          },
+          {
+            "platform": "youtube",
+            "operation": "fetch",
+            "query": "ultrasound image reconstruction",
+            "status": "success",
+            "started_at": "2026-11-22T08:43:42.833256+00:00",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "result_count": 1,
+            "retries": 0,
+            "provider_requests": 1,
+            "quota_reservation": null,
+            "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+            "finished_at": "2026-11-22T08:43:44.139758+00:00"
+          }
+        ],
+        "documents": [
+          {
+            "document_id": "youtube:SJvS0aQUuks",
+            "platform": "youtube",
+            "original_id": "SJvS0aQUuks",
+            "url": "https://www.youtube.com/watch?v=SJvS0aQUuks",
+            "title": "UQxBIOIMG101x 4.6.3 3D Reconstruction",
+            "description": "",
+            "author": "UQx Bioimg101x Biomedical Imaging",
+            "published_at": null,
+            "duration_seconds": null,
+            "thumbnail_url": "https://i.ytimg.com/vi/SJvS0aQUuks/hqdefault.jpg",
+            "query": "ultrasound image reconstruction",
+            "fetched_at": "2026-11-22T08:43:44.139258+00:00",
+            "read_depth": "metadata",
+            "subtitle_status": "not_requested",
+            "media_status": "not_read",
+            "backend_version": "youtube-public-html-oembed-v1",
+            "raw": {
+              "search": {
+                "videoId": "SJvS0aQUuks",
+                "title": "UQxBIOIMG101x 4.6.3 3D Reconstruction",
+                "author": "UQx Bioimg101x Biomedical Imaging",
+                "lengthText": "4:47",
+                "publishedTimeText": "12y ago",
+                "thumbnail_url": "https://i.ytimg.com/vi/SJvS0aQUuks/hq720.jpg?sqp=-oaymwEXCNAFEJQDSFryq4qpAwkIARUAAIhCGAE=&rs=AOn4CLDyjDt4x3ne8PiB7Qp7UtH_c5srwQ"
+              },
+              "oembed": {
+                "title": "UQxBIOIMG101x 4.6.3 3D Reconstruction",
+                "author_name": "UQx Bioimg101x Biomedical Imaging",
+                "author_url": "https://www.youtube.com/@uqxbioimg101xbiomedicalima7",
+                "thumbnail_url": "https://i.ytimg.com/vi/SJvS0aQUuks/hqdefault.jpg",
+                "type": "video",
+                "provider_name": "YouTube"
+              }
+            },
+            "field_sha256": "d29765c8cb53ef6be8a61c40cf6a317cc287e60ca695aa1e913bf13c53978ca4",
+            "content_hash": "a12207db82d4fa4e7c5a97cd039b07c27aa48d205d56000485adb234154f6bba",
+            "evidence_ids": [
+              "296e5cc4d940d740f2c1abf0"
+            ],
+            "evidence_coverage": {
+              "schema_version": 2,
+              "fields": [
+                {
+                  "field": "title",
+                  "read_chars": 37,
+                  "covered_chars": 37,
+                  "covered_ranges": [
+                    [
+                      0,
+                      37
+                    ]
+                  ],
+                  "omitted_ranges": []
+                }
+              ],
+              "read_chars": 37,
+              "covered_chars": 37,
+              "complete": true,
+              "stored_windows": 1,
+              "per_document_limit": 32,
+              "task_limit": 240,
+              "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+            },
+            "source_group_ids": [],
+            "source_independence": "unverified"
+          }
+        ],
+        "evidence": [
+          {
+            "evidence_id": "296e5cc4d940d740f2c1abf0",
+            "document_id": "youtube:SJvS0aQUuks",
+            "quote": "UQxBIOIMG101x 4.6.3 3D Reconstruction",
+            "locator": {
+              "field": "title",
+              "start": 0,
+              "end": 37,
+              "line_start": 1,
+              "line_end": 1
+            },
+            "read_depth": "metadata",
+            "evidence_schema_version": 2,
+            "source_field_hash": "75752c129bb29b837e2614df8ff3a884ae780248532043771e020c10a1d5bc42",
+            "supports": "observed_source_text_only",
+            "unknowns": [
+              "No semantic condition judgment has been verified."
+            ]
+          }
+        ],
+        "report": "# ultrasound image reconstruction\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- UQxBIOIMG101x 4.6.3 3D Reconstruction — https://www.youtube.com/watch?v=SJvS0aQUuks (metadata) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps",
+        "gaps": [],
+        "revisions": [],
+        "calls_reserved": 2,
+        "_storage_version": 8,
+        "request_origin": "direct_request",
+        "evidence_schema_version": 2,
+        "evidence_coverage": {
+          "schema_version": 2,
+          "stored_windows": 1,
+          "task_limit": 240,
+          "complete": true,
+          "fact_verified": false
+        },
+        "assessments": [
+          {
+            "document_id": "youtube:SJvS0aQUuks",
+            "disposition": "unassessed",
+            "date_status": "not_requested",
+            "literal_exclusions": [],
+            "revision_id": 1,
+            "conditions": []
+          }
+        ],
+        "source_groups": [],
+        "source_groups_revision_id": 1,
+        "source_independence": {
+          "status": "unverified",
+          "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+        },
+        "source_selection": {
+          "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+          "eligible_document_ids": [
+            "youtube:SJvS0aQUuks"
+          ],
+          "excluded": [],
+          "excluded_document_ids": [],
+          "exclusion_is_not_retriever_omission": true
+        }
+      },
+      "checks": {
+        "within_task_ceiling": true,
+        "no_model": true,
+        "terminal": true,
+        "correct_backend": true
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "source": "patents",
+      "domain": "semiconductor",
+      "query": "semiconductor wafer inspection",
+      "reason": "Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform"
+    },
+    {
+      "source": "patents",
+      "domain": "medical_imaging",
+      "query": "ultrasound image reconstruction",
+      "reason": "Stopped after earlier platform failure: partial; no automatic retry or further topic on this platform"
+    }
+  ],
+  "scope": "five topic search/detail sample; not model research, full pagination/time filtering, or relevance quality acceptance",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\work\\leader-coverage-0859056f74\\isolated.sqlite3",
+  "total_source_calls": 16,
+  "stopped_platforms": {
+    "patents": "partial; no automatic retry or further topic on this platform"
+  },
+  "network_guard_attempts": [],
+  "reopened_tasks_equal": true
+}
