@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>语气中文标签修复 044</title><style>body{background:#eee7d8;color:#1a1612;max-width:900px;margin:40px auto;font:16px/1.7 serif}pre{white-space:pre-wrap;background:#f6f1e7;padding:24px}</style><h1>设置中的语气标签修复</h1><pre>{
+  &quot;batch&quot;: &quot;044&quot;,
+  &quot;trigger&quot;: &quot;root 在真实 3100 中文界面的 Settings AX 中观察到语气 radio 仍显示 Objective/Formal/Analytical 等英文&quot;,
+  &quot;change&quot;: &quot;Settings 语气选项改用 TONES 的中文 label，并显式设置 aria-label=t.label；value、checked 和 onChange 仍使用原 t.value 协议枚举。&quot;,
+  &quot;review&quot;: &quot;扫描 (gr) 所有 TSX 中 .value 用法；其他匹配仅为 key、value 或状态比较，没有发现同类直接可见文本用法。&quot;,
+  &quot;validation&quot;: &quot;npm run typecheck --prefix frontend: exit0&quot;,
+  &quot;runtime&quot;: &quot;没有 build、启动、停止服务或浏览器操作；当前 3100 仍运行原构建，新源码待协调重建后 CUA 复验。&quot;,
+  &quot;calls&quot;: {
+    &quot;model&quot;: 0,
+    &quot;source&quot;: 0,
+    &quot;main_db_writes&quot;: 0
+  }
+}</pre></html>

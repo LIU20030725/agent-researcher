@@ -1,0 +1,13 @@
+{
+  "batch": "044",
+  "trigger": "root 在真实 3100 中文界面的 Settings AX 中观察到语气 radio 仍显示 Objective/Formal/Analytical 等英文",
+  "change": "Settings 语气选项改用 TONES 的中文 label，并显式设置 aria-label=t.label；value、checked 和 onChange 仍使用原 t.value 协议枚举。",
+  "review": "扫描 (gr) 所有 TSX 中 .value 用法；其他匹配仅为 key、value 或状态比较，没有发现同类直接可见文本用法。",
+  "validation": "npm run typecheck --prefix frontend: exit0",
+  "runtime": "没有 build、启动、停止服务或浏览器操作；当前 3100 仍运行原构建，新源码待协调重建后 CUA 复验。",
+  "calls": {
+    "model": 0,
+    "source": 0,
+    "main_db_writes": 0
+  }
+}

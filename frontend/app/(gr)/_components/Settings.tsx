@@ -122,8 +122,8 @@ function ResearchPanel({ brief, onChange }: { brief: BriefValue; onChange: (brie
               title={t.hint}
               className="inline-flex h-8 cursor-pointer items-center bg-paper px-3 text-[13px] shadow-[inset_0_0_0_1px_rgba(29,25,21,0.2)] transition-colors hover:shadow-[inset_0_0_0_1px_rgba(29,25,21,0.5)] has-[:checked]:bg-ink has-[:checked]:text-paper-hi has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
             >
-              <input type="radio" name="tone" value={t.value} checked={t.value === brief.tone} onChange={() => onChange({ ...brief, tone: t.value })} className="sr-only" />
-              {t.value}
+              <input type="radio" name="tone" aria-label={t.label} value={t.value} checked={t.value === brief.tone} onChange={() => onChange({ ...brief, tone: t.value })} className="sr-only" />
+              {t.label}
             </label>
           ))}
         </div>

@@ -88,7 +88,7 @@
     },
     {
       "path": "app/(gr)/_components/Settings.tsx",
-      "sha256": "b1c1461e8a5a356ec1b51eb21dd5585d64ba2107ba9ed4ce7097a3cd6f24fc22",
+      "sha256": "e29db4f57da61de2f59435b819fcf6e2558770bdc60b7fb8d775bd10acfb388b",
       "upstream_sha256": "a126f4cc8e5c8284b416970ef72f1c21151192770d4c2199333f3ea3ae94e7c3",
       "change": "adapted"
     },
