@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T03:52:33.613806+08:00",
-  "phase": "Launcher identity fix frozen; independent verification and coordinated main deployment pending; UI unchanged",
-  "latest_commit": "bb95e8dacff9dd332aaee749cc5bdc02f48224b7",
-  "latest_report": "reports/coding-026.html",
+  "updated_at": "2026-11-22T15:37:07.767488+08:00",
+  "phase": "Body evidence windows frozen; independent verification pending; main deployment held",
+  "latest_commit": "48185c8f20a5a56dc6205aea552117696b11dc79",
+  "latest_report": "reports/coding-027.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -845,5 +845,36 @@
     "backend_restart": false,
     "clarification_integration": "in progress, excluded from this commit",
     "limitation": "Synthetic isolated browser checks do not establish a real data exfiltration incident or full-release readiness."
+  },
+  "application_frozen": true,
+  "evidence_windows_batch": {
+    "commit": "48185c8f20a5a56dc6205aea552117696b11dc79",
+    "report": "reports/coding-027.json",
+    "window_checks": 12,
+    "ui_checks": 3,
+    "real_model_calls": 0,
+    "real_source_calls": 0,
+    "main_restart": false,
+    "independent_testing": "pending",
+    "reproduce": [
+      ".venv/Scripts/python.exe scripts/check_evidence_windows.py",
+      "node scripts/check_evidence_ui.cjs"
+    ]
+  },
+  "deployment_hold": {
+    "launcher_commit": "bb95e8d",
+    "disk_runtime_intentionally_different": true,
+    "main_snapshot": "reports/leader-deploy-preservation-055.json",
+    "real_web_sample": "reports/leader-public-document-056.json",
+    "original_tasks_unchanged": true
+  },
+  "next_source_batch": {
+    "order": [
+      "YouTubePublic explicit backend",
+      "public patents after release",
+      "X later"
+    ],
+    "started": false,
+    "youtube_proxy_type_guard": "proxy_url non-string should become SourceError; deferred to integration batch"
   }
 }
