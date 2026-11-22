@@ -1777,7 +1777,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：B站BV/日期/时长与arxiv元数据已有真实采集及离线归一验证。剩余：YouTube/专利真实字段、分页及所有search/fetch输出契约仍待必选源实测。",
+      "actual": "已证实：B站/arxiv真实字段及离线归一；058实际YouTube ID/标题/作者与原始元数据、专利摘要/18claims已核对，060另一专利仅取得摘要，字段读取层级明确。剩余：YouTube精确日期/时长未知，专利不保证每篇claims可取；全部必选源、分页/截断边界及所有search/fetch契约尚未完整验收。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -1824,10 +1824,11 @@
         "scope": "同一真实HTTP任务BiliRaw prepare/search/fetch3 + arxiv search1，2文档；采集完成且模型关闭",
         "limits": "非模型质量/条件支持/完整来源矩阵/UI筛选通过；验收仅独立回读leader证据，不重复调用"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 consistency cleanup after acceptance088",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
+        "reports/acceptance-078-youtube-integrated-live.html",
+        "reports/acceptance-079-patent-integrated-web-gap.html",
+        "reports/acceptance-083-technical-source-boundaries.html"
       ]
     },
     {
@@ -3318,7 +3319,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：固定真实GPTR README经实际ASGI/service/独立SQLite完成全文读取、定位、导出及重开；验收重算19389字节/379行/hash与全文一致。剩余：唯一证据仅首1200字符徽章，未验证相关段落选择、真实模型阅读/报告与其他格式；来源清单不等于研究报告。",
+      "actual": "已证实：真实本地GPTR README经ASGI/service/独立SQLite全文读取、导出与重开；19389字节/379行核对一致。48185c8已验证本地及公开重放的中后段窗口/精确位置/预算选择，057 UI展示公开重放安装段，覆盖P2限定关闭。剩余：真实模型语义阅读/报告、更多本地格式与代表材料未验；来源清单不等于研究报告。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -3337,9 +3338,10 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance070",
+      "current_summary_updated": "2026-11-22 consistency cleanup after acceptance088",
       "current_summary_evidence": [
-        "reports/acceptance-070-local-representative.html"
+        "reports/acceptance-070-local-representative.html",
+        "reports/acceptance-077-body-evidence-P2-closure.html"
       ],
       "local_representative_070": {
         "report": "reports/acceptance-070-local-representative.html",
@@ -3766,7 +3768,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：058实际search/oEmbed元数据成功；060工业查询partial/0文档；另一次诊断GET保存原文，bac解析器独立离线解析17条元数据。剩余：060原无body故原因unknown，诊断不等于service重试恢复；查询稳定性、五主题、UI/主部署与内容语义未验。",
+      "actual": "已证实：058实际search/oEmbed元数据成功；060工业查询partial/0文档；独立诊断原文可离线解析17条，064八组诊断白名单/持久性范围通过。剩余：060原因unknown；非200未读正文、超限hash与marker范围不同，false不证明无challenge。查询稳定性、五主题、UI/主部署与内容语义未验。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3788,10 +3790,12 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance084",
+      "current_summary_updated": "2026-11-22 consistency cleanup after acceptance088",
       "current_summary_evidence": [
+        "reports/acceptance-078-youtube-integrated-live.html",
         "reports/acceptance-083-technical-source-boundaries.html",
-        "reports/acceptance-084-youtube-diagnostic.html"
+        "reports/acceptance-084-youtube-diagnostic.html",
+        "reports/acceptance-088-history-recovery-diagnostics.html"
       ]
     },
     {
