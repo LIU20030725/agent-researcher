@@ -836,7 +836,7 @@
   },
   "incremental_url_silent_ignore": {
     "severity": "P2",
-    "status": "open_revision_resume_URL_contract",
+    "status": "targeted_defects_resolved_full_incremental_contract_review_pending",
     "report": "reports/acceptance-082-incremental-URL-P2.html",
     "evidence": "reports/testing-059-evidence.json",
     "freeze": "1a1fafa",
@@ -877,6 +877,10 @@
       "status": "resolved_normal_successful_excerpt_duplicate_read",
       "report": "reports/acceptance-087-excerpt-wording-scope.html",
       "remaining": "seeded_no_body_and_no_hash_history_P2_open_wait_ca63646_independent"
+    },
+    "malformed_history_resolution_088": {
+      "status": "resolved_testing063_fixedca63646_seeded_body_hash_scope",
+      "report": "reports/acceptance-088-history-recovery-diagnostics.html"
     }
   },
   "incremental_report_retained_wording": {

@@ -2297,7 +2297,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：062实际仅新增B一次且保留A/报告/V1；testing062正常page_text/excerpt有预算重复零请求，中性报告文案P3限定关闭，历史/预算守卫保留。剩余：人工异常历史缺正文/hash被误认成功的P2仍开放，待ca63646独立回归；完整增量研究质量未验。",
+      "actual": "已证实：实际新增B并保留A/报告/V1；正常正文/excerpt有预算去重、文案P3及人工缺body/hash恢复P2分别经062/063限定关闭，历史和预算守卫保留。剩余：完整增量契约汇总、主部署及真实研究质量未通过。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -2335,7 +2335,8 @@
         "reports/acceptance-082-incremental-URL-P2.html",
         "reports/acceptance-085-incremental-pending-UI.html",
         "reports/acceptance-086-live-additional-URL.html",
-        "reports/acceptance-087-excerpt-wording-scope.html"
+        "reports/acceptance-087-excerpt-wording-scope.html",
+        "reports/acceptance-088-history-recovery-diagnostics.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "budget_issue": "原始失败保留；testing015的012 8/8通过，专利1预算不得启动2HTTP操作边界已在该快照复验解决；真实平台/完整费用门槛仍未通过。",
@@ -2524,9 +2525,9 @@
         ],
         "overall": "NOT_ACCEPTED_CORE_MISSING"
       },
-      "current_summary_updated": "2026-11-22 acceptance087",
+      "current_summary_updated": "2026-11-22 acceptance088",
       "current_summary_evidence": [
-        "reports/acceptance-087-excerpt-wording-scope.html"
+        "reports/acceptance-088-history-recovery-diagnostics.html"
       ]
     },
     {

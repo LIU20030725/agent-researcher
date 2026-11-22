@@ -1,0 +1,50 @@
+{
+  "report": "reports/acceptance-088-history-recovery-diagnostics.html",
+  "history": {
+    "freeze": "ca63646",
+    "test_commit": "89092f4",
+    "groups": 4,
+    "source_hashes_verified": 31,
+    "verdict": "Close seeded missing-body/hash recovery P2 subcase; normal page_text/excerpt funded dedup retained",
+    "observations": {
+      "no_body": {
+        "new_requests": 1,
+        "ignored": [],
+        "calls_reserved": 2
+      },
+      "no_hash": {
+        "new_requests": 1,
+        "ignored": [],
+        "calls_reserved": 2
+      }
+    },
+    "limits": [
+      "Targeted regression only. Real Web parsing for valid page_text/excerpt. Malformed history deliberately seeded in isolated Store; not asserted reachable via normal public API.",
+      "No live/model/main service. No unrelated sources or UI rerun;062 warning result remains separately scoped."
+    ],
+    "metadata_note": "testing063 JSON iteration mistakenly remains62; filename, freeze, report status and commit identify063; no result count ambiguity."
+  },
+  "diagnostics": {
+    "freeze": "2887a78",
+    "test_commit": "86b9db7",
+    "groups": 8,
+    "source_hashes_verified": 31,
+    "verdict": "Offline observability contract passed, root060 cause/failure not fixed",
+    "limits": [
+      "Diagnostics observability only; does not repair or revalidate root060 live failure. No live external source or model call.",
+      "Actual adapter HTTP through MockTransport and real ResearchService/Store; saved002 fields wrapped in synthetic search HTML.",
+      "HTTP non200 bodies intentionally unread: empty hash means zero bytes consumed, not hash of server page; false markers are not proof of absence.",
+      "Oversize digest covers consumed chunk bytes while marker scan covers retained prefix only."
+    ]
+  },
+  "interpretation": [
+    "Non200 response body intentionally unread: bytes0 and empty digest refer to consumed empty buffer, not server response content.",
+    "Oversize digest includes consumed overflow chunk (2031616 bytes in case); markers scan retained prefix only.",
+    "False marker values are not proof of no challenge, especially unread/partial bodies; even complete marker scan only tests configured patterns.",
+    "Timeout/cancel diagnostics persist with one reserved call; cancellation remains unknown, no refund/retry proof beyond tested boundary.",
+    "Strict primitive whitelist reapplied at service persistence; saved002 synthetic wrapper positive path remains2 operations, no extra diagnostic HTTP.",
+    "Historical seeded body/hash recovery is explicit authorized read with one new reservation, old spend retained; no normalAPI corruptibility or cryptographic source authenticity guarantee.",
+    "No new live source/model calls, main deployment or research-quality acceptance.",
+    "Prior059/060/062 failures and064 harness correction retained; do not overwrite history."
+  ]
+}
