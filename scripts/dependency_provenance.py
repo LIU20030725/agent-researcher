@@ -5,12 +5,12 @@ LOCKS=('requirements.lock.txt','requirements.gptr.lock.txt','requirements.build.
 UV_VERSION='0.11.21'
 PIN='ddd4db36208d9c8e49f3b2436efda97baecb5433'
 def validate_source_checkout(root):
- if Path(subprocess.check_output(['git','-C',str(root),'rev-parse','--show-toplevel'],text=True).strip()).resolve()!=root:raise ValueError('Selected checkout must be its Git root')
+ if Path(subprocess.check_output(['git','-C',str(root),'rev-parse','--show-toplevel'],text=True,encoding='utf-8').strip()).resolve()!=root:raise ValueError('Selected checkout must be its Git root')
  if json.loads((root/'upstream.lock.json').read_text(encoding='utf-8-sig')).get('commit')!=PIN:raise ValueError('Wrong upstream lock pin')
  upstream=root/'upstream'
- if Path(subprocess.check_output(['git','-C',str(upstream),'rev-parse','--show-toplevel'],text=True).strip()).resolve()!=upstream:raise ValueError('Upstream must be its own Git root')
- if subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True).strip()!=PIN:raise ValueError('Wrong upstream HEAD; no build permitted')
- if subprocess.check_output(['git','-C',str(upstream),'status','--porcelain','--untracked-files=no'],text=True).strip():raise ValueError('Modified tracked upstream; no build permitted')
+ if Path(subprocess.check_output(['git','-C',str(upstream),'rev-parse','--show-toplevel'],text=True,encoding='utf-8').strip()).resolve()!=upstream:raise ValueError('Upstream must be its own Git root')
+ if subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True,encoding='utf-8').strip()!=PIN:raise ValueError('Wrong upstream HEAD; no build permitted')
+ if subprocess.check_output(['git','-C',str(upstream),'status','--porcelain','--untracked-files=no'],text=True,encoding='utf-8').strip():raise ValueError('Modified tracked upstream; no build permitted')
  for name in ('research_service/__init__.py','research_service/launcher.py','upstream/gpt_researcher/__init__.py','upstream/frontend/index.html'):
   p=root/name
   if not p.is_file() or not p.resolve().is_relative_to(root):raise ValueError('Missing/redirected build source: '+name)
