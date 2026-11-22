@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><h1>078 同源回归设计与证据边界</h1><p>只设计，未新增POST；请求Origin和返回headers未捕获，不能补造。</p><pre style="white-space:pre-wrap">{
+  &quot;batch&quot;: &quot;078&quot;,
+  &quot;status&quot;: &quot;regression_design_only_no_new_POST&quot;,
+  &quot;existing_observation&quot;: {
+    &quot;page_url&quot;: &quot;http://127.0.0.1:3100/&quot;,
+    &quot;action&quot;: &quot;保存澄清草稿&quot;,
+    &quot;visible_response&quot;: &quot;HTTP403 Same origin required&quot;,
+    &quot;actual_request_target&quot;: &quot;Not captured. Source api helper constructs /api/local/api/clarifications, inferred target http://127.0.0.1:3100/api/local/api/clarifications, not wire evidence.&quot;,
+    &quot;request_origin_header&quot;: &quot;Not captured; browser same-origin expectation is inference only.&quot;,
+    &quot;response_headers&quot;: &quot;Not captured.&quot;,
+    &quot;evidence&quot;: [
+      &quot;reports/testing-077-save-403.jpg&quot;,
+      &quot;reports/testing-077-save-403.txt&quot;
+    ],
+    &quot;previous_pure_gap&quot;: &quot;075/076 deliberately constructed NextRequest URL and Origin both http://localhost:3101. This bypasses possible production hostname normalization and therefore did not establish real deployment acceptance.&quot;
+  },
+  &quot;matrix&quot;: [
+    {
+      &quot;id&quot;: &quot;O01&quot;,
+      &quot;input&quot;: &quot;外部页面127.0.0.1:3100；Origin同值；实际Next生产代理内部URL可能localhost&quot;,
+      &quot;expected&quot;: &quot;合法同源应通过origin检查；若写开关关闭则由独立写门槛拒绝&quot;,
+      &quot;method&quot;: &quot;必须在获准可访问的真实修复build复测，纯构造URL不能替代&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O02&quot;,
+      &quot;input&quot;: &quot;页面localhost:3100；Origin同值&quot;,
+      &quot;expected&quot;: &quot;合法同源通过；不得仅硬编码127.0.0.1&quot;,
+      &quot;method&quot;: &quot;实际浏览器入口或忠实记录框架构造后测试&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O03&quot;,
+      &quot;input&quot;: &quot;请求目标127.0.0.1:3100，Origin=http://localhost:3100&quot;,
+      &quot;expected&quot;: &quot;不同host视为跨源并拒绝，即使都解析到loopback&quot;,
+      &quot;method&quot;: &quot;纯路由处理函数，确认后端fetch零次&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O04&quot;,
+      &quot;input&quot;: &quot;请求目标127.0.0.1:3100，Origin=http://127.0.0.1:3101&quot;,
+      &quot;expected&quot;: &quot;不同端口拒绝&quot;,
+      &quot;method&quot;: &quot;纯路由处理函数，确认fetch零次&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O05&quot;,
+      &quot;input&quot;: &quot;Origin=https://evil.invalid 或 null 字符串&quot;,
+      &quot;expected&quot;: &quot;拒绝外部/不透明Origin&quot;,
+      &quot;method&quot;: &quot;纯路由处理函数，确认fetch零次&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O06&quot;,
+      &quot;input&quot;: &quot;Origin=https://127.0.0.1:3100，目标http&quot;,
+      &quot;expected&quot;: &quot;不同scheme拒绝&quot;,
+      &quot;method&quot;: &quot;纯路由处理函数&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O07&quot;,
+      &quot;input&quot;: &quot;Origin外部，伪造Host/X-Forwarded-Host/X-Forwarded-Proto组合&quot;,
+      &quot;expected&quot;: &quot;不能凭未经信任的转发头放行；明确哪些头由本机Next实际生成/控制&quot;,
+      &quot;method&quot;: &quot;修复方案明确可信地址来源后测试，不能把任意header当授权&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O08&quot;,
+      &quot;input&quot;: &quot;无Origin的GET与POST，以及Origin格式错误/多值&quot;,
+      &quot;expected&quot;: &quot;明确产品策略；不能以缺Origin自动获得跨源写权限；GET只读仍可工作&quot;,
+      &quot;method&quot;: &quot;分别测试，不把同源与写开关检查混为一项&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O09&quot;,
+      &quot;input&quot;: &quot;合法同源+写开关关闭/开启+有效隔离backend&quot;,
+      &quot;expected&quot;: &quot;关闭拒绝且不fetch；开启仅转发限定loopback和白名单路径，body不丢失、禁止redirect&quot;,
+      &quot;method&quot;: &quot;mock backend纯路由执行；实际联调仅授权零预算测试&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    },
+    {
+      &quot;id&quot;: &quot;O10&quot;,
+      &quot;input&quot;: &quot;已修复build，实际页面再次保存原077草稿一次&quot;,
+      &quot;expected&quot;: &quot;保存成功且获得draft_id；0预算/模型off，不能因修复默认增加请求&quot;,
+      &quot;method&quot;: &quot;受控CUA一次操作；先核对表单未变，不重复POST；不下载&quot;,
+      &quot;execution&quot;: &quot;pending fix&quot;
+    }
+  ],
+  &quot;boundaries&quot;: [
+    &quot;No additional POST, service restart, CDP capture or browser/download attempt in078.&quot;,
+    &quot;JSON and Markdown browser downloads remain user-declined/unverified; do not retest without changed user authorization.&quot;,
+    &quot;077 form values were last observed preserved after403; no subsequent UI action changed them. Temporary tab survival is not guaranteed by tool cleanup; input values are recorded in077.&quot;,
+    &quot;No claim of captured Origin, response headers, or confirmed root cause.&quot;
+  ]
+}</pre>
