@@ -1,0 +1,26 @@
+{
+  "freeze": "1219b93",
+  "verdict": "static review only; browser acceptance pending approval",
+  "source_hashes": {
+    "frontend/lib/research/presentation.ts": "72dc40f6ac2dd9e6f6bd63ccfb98fdc0cc08976e4906f438589f81004028921c",
+    "frontend/lib/research/labels.ts": "fd8707f586ee357a422f8e9d81a5d0bedfd485bf88881c39d68c3c920f4f73c1",
+    "frontend/app/(gr)/_components/TaskEvidence.tsx": "d5cd24da3ffd0bfa57e8778ebdb908f9c1d0c00cdb8d7bfac77b42c9ba23a8df",
+    "frontend/package.json": "75e96d7c3480d4d430b52030968bed693e3607848090e91923aede3b47f1a6f4",
+    "frontend/next.config.mjs": "10486432d08070d30c372a120458b0b88d32e2ebb78f1f369a61b3aba131e7d7"
+  },
+  "backend_groups_reviewed": 6,
+  "backend_freeze": "fa0be38",
+  "notes": [
+    "判定：静态复核及隔离后端协议证据成立，中文UI尚未通过最终浏览器验收。五个重点源码文件与1219b93冻结一致；本轮没有执行build/类型检查/服务启动/浏览器或测试。",
+    "072三组：实际隔离ASGI/service/SQLite验证版本/hash冲突与幂等启动、零预算追加队列/旧快照保持/空恢复拒绝、JSON任务身份。073三组：模拟源与模型结果分离保存、显式新增预算只读新URL不重启模型、仅报告模拟恢复与取消unknown。后端均标fa0be38；不能合并成1219b93浏览器六项通过。073的源transport和model配置/合成为替代实现，实计费调用0，不能证明语义质量或源可达性。",
+    "UI072-P2-01源码已引入conditionRows：仅completed/partial、valid/partial、若提供revision_id则匹配、单元格校验标记、同文档证据且非unknown非空证据时覆盖；保留模型建议非事实与原排除信息。P2-02源码已有版本变化相关筛选重置。仅记代码修复待浏览器复核，不关闭运行时验收。",
+    "中文标签和来源状态已有映射；协议值及原文不翻译。原字体本地依赖、米色样式保留；CSP限制connect/img/font同源是静态配置，不代替实际字体、中文fallback、请求日志或被动资源边界检查。",
+    "生产构建成功为root交付记录；本地.next/BUILD_ID可读为 uTI_3dLmQ2VrMpWiMUFWA。仅BUILD_ID存在不能独立证明全部产物对应冻结commit；应随交付附本次成功build日志及最终commit/关键构建资源清单。不重复构建。coding043仍记待停服build是历史阶段描述，不把它当当前已启动证据。",
+    "未浏览器验收：中文首页/设置/错误/可访问名称与字体回退；运行中NOW/计划及完成状态；条件建议可见覆盖/旧历史筛选修复；U01–U16真实点击、payload、轮询/重复提交、历史只读、下载字节、窄屏/键盘焦点和内容安全；实际Next同源代理到隔离后端的写入链路。072旧英文截图/作者检查不替代。",
+    "批准步骤（说明，不执行）：由用户/控制端恢复能明确批准进程启动的执行路径，批准在仓库frontend目录运行package.json既有 npm run start（next start -H 127.0.0.1 -p 3100）；批准范围仅运行已构建前端，不升级/重启8765、不执行研究。启动前明确后端目的地址及验收只读主库或另获授权隔离后端写入范围。获准后启动确认版本再做CUA；不换3101、不变换命令/后台包装绕过拒绝。never策略下不能靠重复口头批准或require_escalated完成技术授权。",
+    "阻断记录：root停止旧3100后，新版启动被自动审批拒绝，具体原因只有blocked by policy；3101未执行。testing072浏览器脚本生成/执行亦曾被拒且未创建脚本/未启浏览器；这些未执行步骤不能计失败产品或通过。既有主后端部署/stdio限制保持。"
+  ],
+  "source_calls": 0,
+  "model_calls": 0,
+  "service_started": false
+}
