@@ -1,0 +1,104 @@
+{
+  "report": "reports/acceptance-082-incremental-URL-P2.html",
+  "freeze": "1a1fafa",
+  "evidence_commit": "c963da3",
+  "severity": "P2",
+  "verdict": "Open incremental URL API contract gap; plan F6 maps to matrix F10, not F06 raw fields",
+  "verified_source_hashes": 31,
+  "observations": {
+    "initial": {
+      "task_id": "d342fcadf7bc46f59a67a09beb05d3c9",
+      "status": "completed",
+      "source_urls": [
+        "https://example.com/old-a"
+      ]
+    },
+    "url_only_revision": {
+      "http_status": 200,
+      "status": "partial",
+      "calls_reserved": 1,
+      "source_urls": [
+        "https://example.com/old-a"
+      ],
+      "revision_delta": {
+        "reused_document_ids": [
+          "web:67a96268b83e5338e23ad6068628019d2a0228cb659bba213b26342efb776c54"
+        ],
+        "new_source_calls": 0,
+        "filter_method": "literal exclusions only; semantic condition assessment remains unknown",
+        "start_calls_reserved": 1
+      },
+      "new_url_present": false
+    },
+    "supplemental_revision": {
+      "http_status": 200,
+      "status": "partial",
+      "source_urls": [
+        "https://example.com/old-a"
+      ],
+      "calls_reserved": 2,
+      "documents": [
+        "https://example.com/old-a"
+      ],
+      "last_request": {
+        "url": "https://example.com/old-a",
+        "task_id": "d342fcadf7bc46f59a67a09beb05d3c9",
+        "revision": 3,
+        "calls_reserved": 2,
+        "operation": "fetch",
+        "query": "read additional new-b material"
+      },
+      "report": "# selected URL collection\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Fixture /old-a — https://example.com/old-a (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+      "gaps": [
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ]
+    },
+    "resume": {
+      "http_status": 200,
+      "status": "partial",
+      "source_urls": [
+        "https://example.com/old-a"
+      ],
+      "calls_reserved": 2,
+      "last_request": {
+        "url": "https://example.com/old-a",
+        "task_id": "6ca38c1944ec429ab8a51d2111b8c065",
+        "revision": 2,
+        "calls_reserved": 2,
+        "operation": "fetch",
+        "query": "resume with new-b"
+      },
+      "documents": [
+        "https://example.com/old-a"
+      ],
+      "gaps": [
+        "Cancelled; dispatched requests cannot be recalled.",
+        "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+      ]
+    },
+    "new_task_control": {
+      "status": "completed",
+      "source_urls": [
+        "https://example.com/new-b"
+      ],
+      "calls_reserved": 1
+    }
+  },
+  "scope": "Actual isolated ASGI/lifespan/worker/Store and Web parsing with _single HTTP seam mocked. Revision/Resume schemas omit source_urls and ignore it; existing selected URL overrides supplemental query. New-task B control succeeds.",
+  "distinctions": [
+    "URL-only revision consumes zero additional requests; supplemental revision/resume consume one new reservation reading old A.",
+    "Observed revision/resume final status is partial, not falsely completed. Successful fetch means A fetched, not B.",
+    "Missing append capability and silent unknown-field acceptance are separate concerns.",
+    "Existing history preservation and explicit budget safeguards are not invalidated; no budget overrun or historical data loss reproduced.",
+    "No MCP/UI/host discovery, real HTTP, source model calls, repair or deployment verified."
+  ],
+  "closure": [
+    "Explicit validated additional_source_urls batch across API/MCP/UI; reject unknown or incompatible fields before dispatch.",
+    "A to B reads B only and preserves old material/history; duplicate handling explicit and no unintended paid reservation.",
+    "Persist accepted/skipped/failed/pending URLs per revision/run; obey0/1 new budget without borrowing old allowance.",
+    "Validate public URL/domain/redirect/content limits; retain failure/cancel/unknown outcomes and resume only eligible pending work.",
+    "Preserve old signed briefs and assessment-only no-source contract; selected URL plus supplemental query semantics explicit.",
+    "Independent frozen tests and separately bounded live sample; implementation under development is not closure."
+  ]
+}

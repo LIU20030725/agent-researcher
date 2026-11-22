@@ -1,0 +1,104 @@
+<!doctype html><meta charset="utf-8"><h1>082 Incremental URL P2</h1><pre>{
+  &quot;report&quot;: &quot;reports/acceptance-082-incremental-URL-P2.html&quot;,
+  &quot;freeze&quot;: &quot;1a1fafa&quot;,
+  &quot;evidence_commit&quot;: &quot;c963da3&quot;,
+  &quot;severity&quot;: &quot;P2&quot;,
+  &quot;verdict&quot;: &quot;Open incremental URL API contract gap; plan F6 maps to matrix F10, not F06 raw fields&quot;,
+  &quot;verified_source_hashes&quot;: 31,
+  &quot;observations&quot;: {
+    &quot;initial&quot;: {
+      &quot;task_id&quot;: &quot;d342fcadf7bc46f59a67a09beb05d3c9&quot;,
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;source_urls&quot;: [
+        &quot;https://example.com/old-a&quot;
+      ]
+    },
+    &quot;url_only_revision&quot;: {
+      &quot;http_status&quot;: 200,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;calls_reserved&quot;: 1,
+      &quot;source_urls&quot;: [
+        &quot;https://example.com/old-a&quot;
+      ],
+      &quot;revision_delta&quot;: {
+        &quot;reused_document_ids&quot;: [
+          &quot;web:67a96268b83e5338e23ad6068628019d2a0228cb659bba213b26342efb776c54&quot;
+        ],
+        &quot;new_source_calls&quot;: 0,
+        &quot;filter_method&quot;: &quot;literal exclusions only; semantic condition assessment remains unknown&quot;,
+        &quot;start_calls_reserved&quot;: 1
+      },
+      &quot;new_url_present&quot;: false
+    },
+    &quot;supplemental_revision&quot;: {
+      &quot;http_status&quot;: 200,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;source_urls&quot;: [
+        &quot;https://example.com/old-a&quot;
+      ],
+      &quot;calls_reserved&quot;: 2,
+      &quot;documents&quot;: [
+        &quot;https://example.com/old-a&quot;
+      ],
+      &quot;last_request&quot;: {
+        &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+        &quot;task_id&quot;: &quot;d342fcadf7bc46f59a67a09beb05d3c9&quot;,
+        &quot;revision&quot;: 3,
+        &quot;calls_reserved&quot;: 2,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;query&quot;: &quot;read additional new-b material&quot;
+      },
+      &quot;report&quot;: &quot;# selected URL collection\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Fixture /old-a — https://example.com/old-a (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.&quot;,
+      &quot;gaps&quot;: [
+        &quot;Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.&quot;,
+        &quot;Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.&quot;
+      ]
+    },
+    &quot;resume&quot;: {
+      &quot;http_status&quot;: 200,
+      &quot;status&quot;: &quot;partial&quot;,
+      &quot;source_urls&quot;: [
+        &quot;https://example.com/old-a&quot;
+      ],
+      &quot;calls_reserved&quot;: 2,
+      &quot;last_request&quot;: {
+        &quot;url&quot;: &quot;https://example.com/old-a&quot;,
+        &quot;task_id&quot;: &quot;6ca38c1944ec429ab8a51d2111b8c065&quot;,
+        &quot;revision&quot;: 2,
+        &quot;calls_reserved&quot;: 2,
+        &quot;operation&quot;: &quot;fetch&quot;,
+        &quot;query&quot;: &quot;resume with new-b&quot;
+      },
+      &quot;documents&quot;: [
+        &quot;https://example.com/old-a&quot;
+      ],
+      &quot;gaps&quot;: [
+        &quot;Cancelled; dispatched requests cannot be recalled.&quot;,
+        &quot;Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.&quot;
+      ]
+    },
+    &quot;new_task_control&quot;: {
+      &quot;status&quot;: &quot;completed&quot;,
+      &quot;source_urls&quot;: [
+        &quot;https://example.com/new-b&quot;
+      ],
+      &quot;calls_reserved&quot;: 1
+    }
+  },
+  &quot;scope&quot;: &quot;Actual isolated ASGI/lifespan/worker/Store and Web parsing with _single HTTP seam mocked. Revision/Resume schemas omit source_urls and ignore it; existing selected URL overrides supplemental query. New-task B control succeeds.&quot;,
+  &quot;distinctions&quot;: [
+    &quot;URL-only revision consumes zero additional requests; supplemental revision/resume consume one new reservation reading old A.&quot;,
+    &quot;Observed revision/resume final status is partial, not falsely completed. Successful fetch means A fetched, not B.&quot;,
+    &quot;Missing append capability and silent unknown-field acceptance are separate concerns.&quot;,
+    &quot;Existing history preservation and explicit budget safeguards are not invalidated; no budget overrun or historical data loss reproduced.&quot;,
+    &quot;No MCP/UI/host discovery, real HTTP, source model calls, repair or deployment verified.&quot;
+  ],
+  &quot;closure&quot;: [
+    &quot;Explicit validated additional_source_urls batch across API/MCP/UI; reject unknown or incompatible fields before dispatch.&quot;,
+    &quot;A to B reads B only and preserves old material/history; duplicate handling explicit and no unintended paid reservation.&quot;,
+    &quot;Persist accepted/skipped/failed/pending URLs per revision/run; obey0/1 new budget without borrowing old allowance.&quot;,
+    &quot;Validate public URL/domain/redirect/content limits; retain failure/cancel/unknown outcomes and resume only eligible pending work.&quot;,
+    &quot;Preserve old signed briefs and assessment-only no-source contract; selected URL plus supplemental query semantics explicit.&quot;,
+    &quot;Independent frozen tests and separately bounded live sample; implementation under development is not closure.&quot;
+  ]
+}</pre>

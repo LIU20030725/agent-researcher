@@ -1,0 +1,49 @@
+{
+  "report": "reports/acceptance-083-technical-source-boundaries.html",
+  "freeze": "bac4620",
+  "verdict": "Record query-dependent YouTube failure and patent abstract-only success; prior058 success retained",
+  "evidence_hashes": {
+    "reports\\leader-technical-source-060-youtube-live.json": "d961fff7ba2caa9e0970d00d7294be408ce5c0b96e2e35b87487426f5c0cdd77",
+    "reports\\leader-technical-source-060-patents-live.json": "9889af1b53961b921439da8b18647caa68e23bcc215150b8e93d9ff32e2587a2"
+  },
+  "independent_readonly_DB_equality": "both complete saved task objects equal",
+  "youtube": {
+    "task_id": "ae04eca7f2fe4732b69e1c772695357b",
+    "status": "partial",
+    "documents": 0,
+    "source_runs": [
+      {
+        "platform": "youtube",
+        "operation": "search",
+        "query": "industrial visual inspection",
+        "status": "unavailable",
+        "started_at": "2026-11-22T08:02:07.087978+00:00",
+        "backend_version": "youtube-public-html-oembed-v1",
+        "result_count": 0,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+        "error": "YouTube page lacks expected initial search data.",
+        "finished_at": "2026-11-22T08:02:09.332478+00:00"
+      }
+    ],
+    "harness_checks_all_true_is_not_search_success": true
+  },
+  "patent": {
+    "task_id": "bbd22d3f7e61494b9d60076ebd745e01",
+    "original_id": "WO2020067262A1",
+    "read_depth": "abstract",
+    "claims_obtained": 0,
+    "abstract_sha256": "dffde5f7a70cceaae409352b08de47504af8b7e65d05648a21645f438e6db415",
+    "topicality": "Title and abstract explicitly describe imaged steel sheet, threshold processing and surface defects; narrow topic relation only."
+  },
+  "limits": [
+    "Total3 recorded source operations, no retries/model; acceptance no HTTP calls, SQLite read-only.",
+    "No raw YouTube response HTML: cannot determine consent/challenge/format/result-type cause or claim verified empty search.",
+    "No patent raw HTML in this delivery to diagnose missing claims; claims not obtained does not imply nonexistent.",
+    "No inference of <=100-image suitability, local deployment, open-source licensing, semantic condition support or legal conclusion.",
+    "Two queries are cases, not platform-wide reliability estimate;058 metadata/18-claims success remains valid within its scope.",
+    "Not main-service deployment, UI acceptance, five-topic coverage or research benchmark."
+  ]
+}

@@ -2297,7 +2297,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：真实V1–V3条件重筛/定向补搜、旧资料与报告快照保留，以及澄清条件历史有证据。剩余：补搜曾人工辅助，尚未证明模型自主必要补搜策略与真实增量研究效果。",
+      "actual": "已证实：真实V1–V3条件重筛/定向补搜、旧资料报告快照与澄清历史保留，既有预算守卫不回退。剩余：testing059复现Revision/Resume静默忽略新source_urls，补充查询扣新预算重读旧URL（最终partial），新增资料API契约P2开放；自主补搜与增量研究效果未验。",
       "evidence": [
         "reports/acceptance-007-benchmark-readiness.html",
         "reports/acceptance-benchmark.json",
@@ -2331,7 +2331,8 @@
         "reports/acceptance-041-targeted-supplement.html",
         "reports/leader-targeted-supplement-035.html",
         "reports/acceptance-043-v3-ui-review.html",
-        "reports\\leader-ui-036.html"
+        "reports\\leader-ui-036.html",
+        "reports/acceptance-082-incremental-URL-P2.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "budget_issue": "原始失败保留；testing015的012 8/8通过，专利1预算不得启动2HTTP操作边界已在该快照复验解决；真实平台/完整费用门槛仍未通过。",
@@ -2520,10 +2521,9 @@
         ],
         "overall": "NOT_ACCEPTED_CORE_MISSING"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance082",
       "current_summary_evidence": [
-        "reports/acceptance-release-gates-059.html",
-        "reports/acceptance-068-matrix-current.html"
+        "reports/acceptance-082-incremental-URL-P2.html"
       ]
     },
     {
@@ -3762,14 +3762,15 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：testing055七组离线集成及root058实际search+oEmbed各一次、2预约、元数据级通过，SQLite完整一致；testing058关闭非字符串proxy构造P3。剩余：五主题边界、真实UI/主部署与内容语义未验；精确日期/时长未知。",
+      "actual": "已证实：058实际GPT Researcher查询search/oEmbed元数据成功，055离线集成及058代理P3修复已验。剩余：060工业视觉查询1次search缺initial data而partial/0文档，原因无原HTML未定；查询稳定性、五主题、真实UI/主部署与内容语义未验。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
         "reports/acceptance-074-public-entry-points.html",
         "reports/acceptance-076-patent-body-youtube-module.html",
         "reports/acceptance-078-youtube-integrated-live.html",
-        "reports/acceptance-081-youtube-proxy-P3-closure.html"
+        "reports/acceptance-081-youtube-proxy-P3-closure.html",
+        "reports/acceptance-083-technical-source-boundaries.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3782,10 +3783,9 @@
         ],
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
-      "current_summary_updated": "2026-11-22 acceptance081",
+      "current_summary_updated": "2026-11-22 acceptance083",
       "current_summary_evidence": [
-        "reports/acceptance-078-youtube-integrated-live.html",
-        "reports/acceptance-081-youtube-proxy-P3-closure.html"
+        "reports/acceptance-083-technical-source-boundaries.html"
       ]
     },
     {
@@ -3797,7 +3797,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：testing056冻结bac4620八组集成通过；root058实际worker搜索/详情各一次，摘要778字符与18条claims逐条哈希匹配004，独立只读SQLite完整任务相等。剩余：单样本采集，真实UI/主部署、五主题边界、模型支持/引用质量与法律判断未验。",
+      "actual": "已证实：056离线集成及058单篇摘要/18claims实际采集；060金属表面缺陷查询2调用取得WO2020067262A1相关摘要，claims未取得，两个实际任务SQLite可核对。剩余：不保证每篇claims可读，五主题/真实UI/主部署、模型支持/研究质量未验；不作法律结论。",
       "evidence": [
         "reports/acceptance-006-task-evidence.json",
         "reports/acceptance-006-capabilities.html",
@@ -3805,7 +3805,8 @@
         "reports/acceptance-020-patent-worker.html",
         "reports/acceptance-075-patent-discovery.html",
         "reports/acceptance-076-patent-body-youtube-module.html",
-        "reports/acceptance-079-patent-integrated-web-gap.html"
+        "reports/acceptance-079-patent-integrated-web-gap.html",
+        "reports/acceptance-083-technical-source-boundaries.html"
       ],
       "evidence_limits": "部分依据testing-003转引已标明；只读既有任务、源码与HTTP，未新执行live研究或浏览器交互。",
       "snapshot_review": {
@@ -3819,9 +3820,9 @@
         "verification": "read-only git show pinned snapshot; existing scoped tests cited separately"
       },
       "latest_public_probe": "002导入完成且request_start已落盘，30秒硬截止，无headers，child已回收；inconclusive，核心专利live仍未过。",
-      "current_summary_updated": "2026-11-22 acceptance079",
+      "current_summary_updated": "2026-11-22 acceptance083",
       "current_summary_evidence": [
-        "reports/acceptance-079-patent-integrated-web-gap.html"
+        "reports/acceptance-083-technical-source-boundaries.html"
       ]
     },
     {

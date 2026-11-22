@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><h1>083 Technical source boundaries</h1><pre>{
+  &quot;report&quot;: &quot;reports/acceptance-083-technical-source-boundaries.html&quot;,
+  &quot;freeze&quot;: &quot;bac4620&quot;,
+  &quot;verdict&quot;: &quot;Record query-dependent YouTube failure and patent abstract-only success; prior058 success retained&quot;,
+  &quot;evidence_hashes&quot;: {
+    &quot;reports\\leader-technical-source-060-youtube-live.json&quot;: &quot;d961fff7ba2caa9e0970d00d7294be408ce5c0b96e2e35b87487426f5c0cdd77&quot;,
+    &quot;reports\\leader-technical-source-060-patents-live.json&quot;: &quot;9889af1b53961b921439da8b18647caa68e23bcc215150b8e93d9ff32e2587a2&quot;
+  },
+  &quot;independent_readonly_DB_equality&quot;: &quot;both complete saved task objects equal&quot;,
+  &quot;youtube&quot;: {
+    &quot;task_id&quot;: &quot;ae04eca7f2fe4732b69e1c772695357b&quot;,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;documents&quot;: 0,
+    &quot;source_runs&quot;: [
+      {
+        &quot;platform&quot;: &quot;youtube&quot;,
+        &quot;operation&quot;: &quot;search&quot;,
+        &quot;query&quot;: &quot;industrial visual inspection&quot;,
+        &quot;status&quot;: &quot;unavailable&quot;,
+        &quot;started_at&quot;: &quot;2026-11-22T08:02:07.087978+00:00&quot;,
+        &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+        &quot;result_count&quot;: 0,
+        &quot;retries&quot;: 0,
+        &quot;provider_requests&quot;: 1,
+        &quot;quota_reservation&quot;: null,
+        &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+        &quot;error&quot;: &quot;YouTube page lacks expected initial search data.&quot;,
+        &quot;finished_at&quot;: &quot;2026-11-22T08:02:09.332478+00:00&quot;
+      }
+    ],
+    &quot;harness_checks_all_true_is_not_search_success&quot;: true
+  },
+  &quot;patent&quot;: {
+    &quot;task_id&quot;: &quot;bbd22d3f7e61494b9d60076ebd745e01&quot;,
+    &quot;original_id&quot;: &quot;WO2020067262A1&quot;,
+    &quot;read_depth&quot;: &quot;abstract&quot;,
+    &quot;claims_obtained&quot;: 0,
+    &quot;abstract_sha256&quot;: &quot;dffde5f7a70cceaae409352b08de47504af8b7e65d05648a21645f438e6db415&quot;,
+    &quot;topicality&quot;: &quot;Title and abstract explicitly describe imaged steel sheet, threshold processing and surface defects; narrow topic relation only.&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Total3 recorded source operations, no retries/model; acceptance no HTTP calls, SQLite read-only.&quot;,
+    &quot;No raw YouTube response HTML: cannot determine consent/challenge/format/result-type cause or claim verified empty search.&quot;,
+    &quot;No patent raw HTML in this delivery to diagnose missing claims; claims not obtained does not imply nonexistent.&quot;,
+    &quot;No inference of &lt;=100-image suitability, local deployment, open-source licensing, semantic condition support or legal conclusion.&quot;,
+    &quot;Two queries are cases, not platform-wide reliability estimate;058 metadata/18-claims success remains valid within its scope.&quot;,
+    &quot;Not main-service deployment, UI acceptance, five-topic coverage or research benchmark.&quot;
+  ]
+}</pre>

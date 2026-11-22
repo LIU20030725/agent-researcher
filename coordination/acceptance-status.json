@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 81,
-  "updated_at": "2026-11-22T15:57:43.686969+08:00",
-  "status": "youtube_proxy_P3_closed_scoped_main_deploy_unverified",
+  "iteration": 83,
+  "updated_at": "2026-11-22T16:03:57.342389+08:00",
+  "status": "technical_query_limits_recorded_not_sourcewide_failure",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-081-youtube-proxy-P3-closure.html",
+  "report": "reports/acceptance-083-technical-source-boundaries.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -72,7 +72,7 @@
   "paygo_verification": "usage alone insufficient; retain explicit account-side confirmation",
   "reviewed_ui_hash": "ff4a057b06b76986fcdd0126e4dc2d8407e4709a3e7cefa831bf1474ba542714",
   "tavily_active_reservation": "resolved_local_scope_testing027_not_live_PAYGO",
-  "patent_public_live": "058_bac4620_2operations_abstract18claims_004hashes_DB_equal",
+  "patent_public_live": "058_18claims_success_060_related_abstract_claims_not_obtained",
   "worker025": "21_pass_stable_offline_worker_only",
   "service_persistence_coverage": "testing026 7/7 stable offline passed; candidate coverage only",
   "reviewed_snapshot": "bcff4127642d57abf55a76a79cc786019b55f44b",
@@ -109,8 +109,9 @@
   "local_representative": "full_text_verified_first1200_evidence_only_S02_partial",
   "evidence_coverage": "resolved_testing054_root057_fixed48185c8_not_semantic_or_main_deploy",
   "deployment_preservation": "root055_predeploy_only_postdeploy_pending",
-  "youtube_live": "root058_bac4620_actual2operations_metadata_readonly_DB_equal_not_UI_quality_or_main_deploy",
+  "youtube_live": "058_success_060_industrial_query_unavailable_no_raw_cause_unknown",
   "youtube_module": "testing055_5cc203d_7offline_integration_pass",
   "X_offline": "testing057_fixed1a1fafa_7pass_no_live_helper_or_real_credentials",
-  "youtube_proxy_type": "resolved_testing058_fixed5cc203d"
+  "youtube_proxy_type": "resolved_testing058_fixed5cc203d",
+  "incremental_url": "testing059_fixed1a1fafa_silent_ignore_not_false_completed_or_budget_overrun"
 }

@@ -833,5 +833,25 @@
         "Acceptance used local evidence/code review only, no source/model calls or test rerun."
       ]
     }
+  },
+  "incremental_url_silent_ignore": {
+    "severity": "P2",
+    "status": "open_revision_resume_URL_contract",
+    "report": "reports/acceptance-082-incremental-URL-P2.html",
+    "evidence": "reports/testing-059-evidence.json",
+    "freeze": "1a1fafa",
+    "actual": "Actual isolated ASGI/lifespan/worker/Store and Web parsing with _single HTTP seam mocked. Revision/Resume schemas omit source_urls and ignore it; existing selected URL overrides supplemental query. New-task B control succeeds.",
+    "closure_requires": [
+      "Explicit validated additional_source_urls batch across API/MCP/UI; reject unknown or incompatible fields before dispatch.",
+      "A to B reads B only and preserves old material/history; duplicate handling explicit and no unintended paid reservation.",
+      "Persist accepted/skipped/failed/pending URLs per revision/run; obey0/1 new budget without borrowing old allowance.",
+      "Validate public URL/domain/redirect/content limits; retain failure/cancel/unknown outcomes and resume only eligible pending work.",
+      "Preserve old signed briefs and assessment-only no-source contract; selected URL plus supplemental query semantics explicit.",
+      "Independent frozen tests and separately bounded live sample; implementation under development is not closure."
+    ],
+    "not_regressed": [
+      "historical snapshot preservation",
+      "explicit source-budget guards"
+    ]
   }
 }
