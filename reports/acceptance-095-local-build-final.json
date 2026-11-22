@@ -1,0 +1,85 @@
+{
+  "report": "reports/acceptance-095-local-build-final.html",
+  "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+  "author_evidence_commit": "9cd16a4",
+  "independent_test_commit": "c1c53de",
+  "verdict": "local-build-and-install-integrity subgate passed; C04/F15 remain partial",
+  "independent_groups": 8,
+  "product_defects": [],
+  "read_only_material_review": {
+    "checks": {
+      "embedded_build_equal": true,
+      "embedded_install_equal": true,
+      "build_sha_equal": true,
+      "market_embedded_build_equal": true,
+      "market_build_sha_equal": true
+    },
+    "source_count": 972,
+    "source_hash_mismatches": [],
+    "frozen_normalized_mismatches": [],
+    "market_hash_mismatches": [],
+    "distribution_count": 202,
+    "source_calls": 0,
+    "model_calls": 0,
+    "scope": "read-only source/material review; author checks not independent test execution; testing report pending"
+  },
+  "frozen_test_source_hashes_match": {
+    "dependency_provenance.py": true,
+    "install_local.py": true,
+    "rebuild_local.py": true
+  },
+  "evidence_sha256": {
+    "reports/testing-build-069-070.html": "19b65e2719ec70901af3b91a36ec3cede14b948f7455ecea598793b93f733f51",
+    "reports/testing-build-069-070.json": "547b2c2f47df4614d5902b4e4a0fb057b1c2584ca95084d0194ca6b7527fa01f",
+    "reports/testing-069.html": "b301030210639969820763a6dd90a33919ebede760989dcf1be58e05a153d178",
+    "reports/testing-069.json": "e228e5df7631f8d2d992c37c1056741dfd60ead8e4ed685017050589beed8ac9",
+    "reports/testing-070.html": "b84b05ae512802b9397664ceb814261b49d7f8de268a15ee1fa25f7b8c748715",
+    "reports/testing-070.json": "c3eb7dff21f39cccdfb9363beb9e5a884031023cbc2fb216afb3005cc413ba57",
+    "tests/testing_build_069.py": "d156ee51ec021522fbfc8bd2ad2d543c7d9fdb3541eb10ab06a990e4844a4fd0",
+    "tests/testing_build_negatives_070.py": "cf6855ac83a9ce16f5aaf3649887f2537066c7be690952f763250dc6c142bae5"
+  },
+  "findings": [
+    "本轮限定通过：7daf83c本机Windows保留checkout+editable venv+五文件marketplace的构建及完整性子门槛满足acceptance094。coding039作者15项不冒充独立测试；c1c53de独立069五组+070三组通过，无本批产品缺陷。",
+    "验收只读重算972源码/材料raw SHA256并逐项对照冻结Git内容（统一checkout换行），五文件marketplace hash及内嵌build/install记录全部一致；本轮复核测试使用的三个脚本SHA256匹配7daf83c，八个报告/脚本文件匹配c1c53de。",
+    "完整202包作者创建的最终环境由独立测试实际重新扫描版本、文件、导入来源及retriever入口；新隔离环境实际安装两精确后端并构建两个editable，没有独立重装全部运行时。069实际错误artifact hash被离线uv拒绝、错误上游/修改上游在build前拒绝、市场二次幂等及篡改拒绝。",
+    "070只把预期依赖集合缩为四包并使用合成receipt，其真实文件修改/缺失、Git、导入来源子进程和inventory均实际执行，不能说完整202包负例或receipt认证。缺失文件导致metadata枚举省略、inventory digest改变，最终安装器比较receipt而拒绝；不是每次inventory立即抛异常。",
+    "初始测试夹具的浅clone HEAD^假设、CRLF及缺失文件断言已更正，原失败记录保留；没有将这些测试夹具修正登记为产品修复。",
+    "仍保留：本地完整性记录非签名认证；缓存索引中批准的分发hash不同于安装文件hash，未独立下载原wheel/sdist或核实索引真实性；不宣称干净机器全新全量运行时重建、跨平台/位级重现、主部署、真实MCP/宿主实用效果。条件Bili/X helper未纳入，项目许可未指定与上游Apache正文/MIT metadata冲突保留。",
+    "本轮未执行安装、服务、源、模型或stdio；仅阅读测试证据与源码/材料。已通过子门槛不要求继续重复绿色测试或新增独立发行包。"
+  ],
+  "remaining_required_work": [
+    {
+      "class": "requires_user_configuration_or_external_state",
+      "work": "真实模型运行与三组比较",
+      "detail": "需要明确可用且授权的模型ID、配置路径及预算，验证GPTR/普通Codex/增强插件的模型、推理、工具与窗口可比性；完成真实基础报告、关闭增强回归、增量语义重筛/必要补搜、引用质量与任务生命周期。真实比较仍0轮，不能用本轮build替代。"
+    },
+    {
+      "class": "requires_external_state",
+      "work": "主部署与新来源链stdio",
+      "detail": "部署操作及新stdio既有自动审批拒绝仍hold；不得拆分重试规避。具备可执行条件后才做版本升级、旧任务保留、启动器和新来源链stdio针对验证；老stdio证据不替代HD15。"
+    },
+    {
+      "class": "mixed",
+      "work": "核心来源真实覆盖与零非token费用",
+      "detail": "web/B站/YouTube/第一专利源及必要学术/本地样本仍需相关性与领域/空/分页/时间/失败覆盖。可自主复核已保存正文/metadata的相关性和生成确切缺样本清单；实际补采依赖已授权预算、来源可达性、明确免费档/禁PAYGO及必要账号。专利too_large后两题not_run不能写成空结果；不因网络问题新增可选来源。"
+    },
+    {
+      "class": "requires_host_state",
+      "work": "真实宿主来源链与费用依据",
+      "detail": "需要实际可用宿主工具、可证明费用政策/账单范围及原生调用生命周期；模拟声明与receipt hash不是调用已发生或免费的证明。"
+    },
+    {
+      "class": "requires_user_confirmation",
+      "work": "最终前端视觉认可",
+      "detail": "提供现有最终冻结界面与版本对应资料后由用户确认；截图/AX和机械检查不能替代认可。手机P3不新增为必改首发设计任务。"
+    },
+    {
+      "class": "safe_autonomous_preparation_only",
+      "work": "最终证据归并和具体缺口定位",
+      "detail": "更新发布概览引用本次限定闭环；按现有测试/冻结证据消除笼统的“待完整验收”表述，并整理现有样本人工核对。C02/C03/C05–C08若仍缺覆盖，应先列具体入口/触发和证据缺口，不能凭旧概括直接启动全套重测。本轮未定位新增离线代码缺陷，也不声称全部可自主工作已耗尽。"
+    }
+  ],
+  "source_calls_this_review": 0,
+  "model_calls_this_review": 0,
+  "real_benchmark_runs": 0
+}

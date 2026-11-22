@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 94,
-  "updated_at": "2026-11-22T16:56:16.354710+08:00",
+  "iteration": 95,
+  "updated_at": "2026-11-22T17:23:33.821759+08:00",
   "status": "UI8_scoped_and_actual8tasks16calls_verified_not_full_sources",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-094-local-build-closure.html",
+  "report": "reports/acceptance-095-local-build-final.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -17,7 +17,7 @@
     "original UI selection/runtime and application acceptance pending",
     "core source live evidence pending"
   ],
-  "next": "C04/F15固定实际安装路径的构建依赖并形成最终候选清单/hash；其余真实模型、主部署审批hold、新来源链stdio、真实host和用户视觉门槛保持原范围。未发现需重跑的具体离线增量用例。",
+  "next": "本地构建子门槛已关闭；剩余按acceptance095区分模型配置/真实比较、来源覆盖、部署与新stdio hold、真实宿主、用户视觉确认，以及可自主的现有样本核对和精确证据归并。",
   "ownership_note": "仅按本轮明确要求写本角色状态；不编辑leader其他coordination文件",
   "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
   "upstream_dirty": false,
@@ -171,5 +171,12 @@
     "report": "reports/acceptance-094-local-build-closure.html",
     "scope": "local editable installation only; offline materials exist; full cache not revalidated",
     "no_download_or_install_this_review": true
+  },
+  "local_build_final_095": {
+    "report": "reports/acceptance-095-local-build-final.html",
+    "independent_groups": 8,
+    "scope": "local installation integrity only",
+    "C04": "partial",
+    "F15": "partial"
   }
 }

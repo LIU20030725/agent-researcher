@@ -168,8 +168,10 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：固定GPTR及依赖清单、20组件/205分发metadata/118文件溯源，GPTR源码与metadata许可声明冲突已保留。剩余：构建锁、分发hash、外部helper完整依赖和最终包声明未闭环；溯源采样非全工作树固定快照。",
-      "evidence": [],
+      "actual": "已证实：7daf83c精确构建后端及分发hash锁生效；独立069/070八组通过，完整202包环境复核、972源码材料与五文件市场关联核对完成，本地构建完整性子门槛关闭。剩余：条件helper环境未涵盖；自研许可未指定及上游许可冲突保留，不声称签名认证、跨平台或独立原分发获取。",
+      "evidence": [
+        "reports/acceptance-095-local-build-final.html"
+      ],
       "snapshot_review": {
         "commit": "bcff4127642d57abf55a76a79cc786019b55f44b",
         "implementation": "上游commit及依赖锁、Raw/CLI显式路径存在",
@@ -212,10 +214,24 @@
         ],
         "status": "C04_partial_provenance_strengthened"
       },
-      "current_summary_updated": "2026-11-22 acceptance068",
+      "current_summary_updated": "2026-11-22 acceptance095",
       "current_summary_evidence": [
         "reports/acceptance-064-dependency-provenance.html"
-      ]
+      ],
+      "actual_history": [
+        {
+          "recorded_at": "2026-11-22 acceptance095",
+          "actual": "已证实：固定GPTR及依赖清单、20组件/205分发metadata/118文件溯源，GPTR源码与metadata许可声明冲突已保留。剩余：构建锁、分发hash、外部helper完整依赖和最终包声明未闭环；溯源采样非全工作树固定快照。",
+          "reason": "local build scoped closure"
+        }
+      ],
+      "local_build_095": {
+        "report": "reports/acceptance-095-local-build-final.html",
+        "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+        "test_commit": "c1c53de",
+        "groups": 8,
+        "status": "passed_local_integrity_subgate_only"
+      }
     },
     {
       "id": "U01",
@@ -3036,7 +3052,7 @@
       "gate": "core",
       "severity": "P1",
       "status": "partial",
-      "actual": "已证实：同机独立Git副本、新venv201包、真实installer检查与五文件幂等生成、中文不同cwd及直接stdio13工具通过。剩余：launcher实例绑定P1已由bb95e8d独立七组在代码范围关闭，主8765部署及任务保留复验待做；ensure_service完整启动、最终升级卸载/部署及干净环境边界未闭环。",
+      "actual": "已证实：本地保留源码引用安装的精确后端、两editable离线构建、最终202包环境独立复核、市场五文件关联/幂等及实际篡改拒绝，经069/070八组限定通过。剩余：主部署/旧任务保留与真实宿主生命周期待验，既有审批hold不绕过；不要求新增可搬迁发行包，不把作者全量重建说成独立干净机器重建。",
       "evidence": [
         "reports/acceptance-010-install-regression.html",
         "reports/testing-015.html",
@@ -3049,7 +3065,8 @@
         "reports/acceptance-052-native-cli-read.html",
         "reports/leader-codex-host-046.html",
         "reports/acceptance-056-content-install-isolation.html",
-        "reports/installation-isolation-001.html"
+        "reports/installation-isolation-001.html",
+        "reports/acceptance-095-local-build-final.html"
       ],
       "snapshot_regression": "testing015：29项0失败；011/012/013/009对应可复现缺陷在记录快照内解决，非发布完成。目标文件前后稳定；本轮evidence/service/models/launcher仍匹配，assessment已变化。",
       "snapshot_review": {
@@ -3155,6 +3172,11 @@
           "recorded_at": "2026-11-22T02:30:25.405170+08:00",
           "actual": "testing031 独立6/6、稳定哈希：ready-checkout本地重建子门槛通过；共享依赖，非clean-machine发行。宿主动态发现/E2E、安装卸载完整发行仍未验。；原生CLI038发现get_research但审批策略拒绝，无数据；039路由失败无tool事件。桌面聊天发现及host E2E仍未过。",
           "reason": "native CLI read046 scoped success"
+        },
+        {
+          "recorded_at": "2026-11-22 acceptance095",
+          "actual": "已证实：同机独立Git副本、新venv201包、真实installer检查与五文件幂等生成、中文不同cwd及直接stdio13工具通过。剩余：launcher实例绑定P1已由bb95e8d独立七组在代码范围关闭，主8765部署及任务保留复验待做；ensure_service完整启动、最终升级卸载/部署及干净环境边界未闭环。",
+          "reason": "local build scoped closure"
         }
       ],
       "isolated_dependencies001": {
@@ -3216,7 +3238,7 @@
           "Document default state and explicit override; identity is not authentication or proof of all configuration freshness"
         ]
       },
-      "current_summary_updated": "2026-11-22 acceptance073",
+      "current_summary_updated": "2026-11-22 acceptance095",
       "current_summary_evidence": [
         "reports/acceptance-066-installation-package.html",
         "reports/acceptance-067-launcher-instance-P1.html"
@@ -3237,6 +3259,13 @@
         ],
         "deployment": "Main8765 not deployed/verified; root055 three-task preservation postcheck pending",
         "status": "resolved_code_scope_deployment_pending"
+      },
+      "local_build_095": {
+        "report": "reports/acceptance-095-local-build-final.html",
+        "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+        "test_commit": "c1c53de",
+        "groups": 8,
+        "status": "passed_local_integrity_subgate_only"
       }
     },
     {
