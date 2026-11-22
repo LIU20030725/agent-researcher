@@ -5,8 +5,8 @@
   "acceptance": "01a1fec1-752f-70c1-b267-58ba271cfeea",
   "hostId": "local",
   "status": "active",
-  "phase": "Body evidence UI verified; free YouTube and patent integration under independent validation",
-  "current_scope": "Frozen48185c8 original UI replay verified; testing054 reports8 offline groups; YouTube5cc203d frozen; public patent integration in progress; no deployment",
+  "phase": "Body evidence P2 scoped closed; YouTube and patents independent integration checks ongoing",
+  "current_scope": "Acceptance077 closes frozen bounded body evidence only; testing055 in progress after harness correction; free web bounded3request audit delegated; no source live058 yet",
   "latest_real_scenario": "reports/leader-public-document-056.html",
   "latest_real_ui": "reports/leader-evidence-ui-057.html",
   "latest_independent_test": "reports/testing-054.html",
@@ -14,8 +14,8 @@
   "constraint": "no added non-token spending",
   "patent_adapter_agent": "/root/patent_adapter",
   "youtube_adapter_agent": "/root/youtube_adapter",
-  "latest_acceptance": "reports/acceptance-076-patent-body-youtube-module.html",
-  "latest_root_audit": "reports/leader-deploy-preservation-055.html",
+  "latest_acceptance": "reports/acceptance-077-body-evidence-P2-closure.html",
+  "latest_root_audit": "reports/leader-free-source-058.html",
   "clarification": "Integration34 and fixes21 independent checks; native053 positive path; scoped acceptance065 closure; real research quality pending",
   "deep": "testing042 52/52 +043 regression16/16; root047 isolated actual UI; real quality and full defaults pending",
   "host": "Native CLI draft create/read/update/start/get verified within synthetic zero-source budget; current desktop dynamic discovery and real report quality pending",
@@ -23,5 +23,7 @@
   "installation": "Independent clones/new venv201; installer idempotency and stdio13 verified. Launcher startup, desktop discovery and clean-machine scope unproven",
   "x": "e9597c3 independent adapter offline13 author checks; not integrated or live verified",
   "youtube_public": "5cc203d explicit service/API/MCP/UI integration frozen; independent integration checks pending; no integrated live call yet",
-  "patents_public": "b20cd4d standalone module; real003/004 search and abstract/18claims verified; service integration coding active"
+  "patents_public": "bac4620 integration frozen incl legacy signed-draft compatibility; independent module053 passed; integrated test queued",
+  "body_evidence": "48185c8; testing054 8 groups; actual UI057; scoped independent acceptance077 closed, no model quality or deployment claim",
+  "free_web": "architecture_free_web002 bounded <=3 explicit existing-proxy public requests assigned; core keyword search not yet restored"
 }
