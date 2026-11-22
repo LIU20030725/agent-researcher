@@ -1,0 +1,7 @@
+{"stage": "parent_start", "deadline_seconds": 9.5, "decoded_cap_bytes": 8388608}
+{"stage": "imports_complete", "time": 1795332503.5977726, "httpx_version": "0.28.1"}
+{"stage": "request_start", "time": 1795332504.3622732, "url": "https://patents.google.com/patent/US12438891B1/en", "proxy": "http://127.0.0.1:4780", "auth": false, "retries": 0}
+{"stage": "headers", "time": 1795332505.9582522, "http_status": 200, "content_length": null, "content_encoding": null, "content_type": "text/html", "location": null}
+{"stage": "body_read", "time": 1795332507.8907533, "decoded_bytes": 3628519, "decoded_chunks": 56, "chunk_size": 65536, "decoded_cap_bytes": 8388608, "complete": true, "wire_bytes_consumed": 3628519, "sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57"}
+{"stage": "complete_html_saved", "time": 1795332507.8947546, "read_depth": "html_unparsed"}
+{"stage": "parent_complete", "time": 1795332507.9547515, "status": "completed", "elapsed_seconds": 4.7810000000026776, "child_reaped": true}

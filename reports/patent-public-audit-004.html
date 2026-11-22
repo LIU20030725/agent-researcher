@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>公开专利详情004</title><style>body{font:16px/1.7 system-ui;max-width:1100px;margin:40px auto;color:#192438}pre{white-space:pre-wrap;background:#f4f6fa;padding:16px}td,th{padding:12px;border:1px solid #ccc}table{border-collapse:collapse;width:100%}</style><h1>公开无key专利详情：摘要和18条编号claims已读取</h1><p>本轮恰好一次额外授权公开GET：<a href="https://patents.google.com/patent/US12438891B1/en">US12438891B1</a>。沿用003真实返回URL和已有4780代理，不搜索、不换ID、不重试、无账号/cookie/API key/模型/付费/媒体请求。</p><table><tr><th>指标</th><th>真实结果</th></tr><tr><td>HTTP / 时间</td><td>200；父进程总4.781秒，硬deadline9.5秒，子进程已回收。</td></tr><tr><td>头部</td><td>Content-Type text/html；Content-Length和Content-Encoding均缺省；请求Accept-Encoding identity。</td></tr><tr><td>正文</td><td>完整EOF，3,628,519字节；56块，每块至多65,536，尾块24,039；低于8MiB上限，未发生cap边界截断。</td></tr><tr><td>标题 / 编号</td><td>Anomaly detection based on ensemble machine learning model / US12438891B1。</td></tr><tr><td>摘要</td><td>唯一abstract节点，778字符。</td></tr><tr><td>Claims</td><td>声明18；实际带id和num的编号节点18，CLM-00001到CLM-00018。全div.claim共21（含3个无编号容器）；58个claim-text是嵌套文本块，不是58条claim。</td></tr></table><h2>少量原文与范围</h2><p>仅展示归一化文本首段；原HTML与每条文本hash保留供复核，不是法律有效性/侵权/授权范围/自由实施结论。</p><h3>摘要前500字符</h3><pre>A security platform employs a variety techniques and mechanisms to detect security related anomalies and threats in a computer network environment. The security platform is “big data” driven and employs machine learning to perform security analytics. The security platform performs user/entity behavioral analytics (UEBA) to detect the security related anomalies and threats, regardless of whether such anomalies/threats were previously known. The security platform can include both real-time and bat</pre><h3>第1条claim前600字符</h3><pre>1. A method comprising: receiving, by a computer system, event data associated with an entity on a computer network; analyzing, by the computer system, the event data; generating, by the computer system, a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the e</pre><h2>有界读取与解析</h2><p>collect循环达到8,388,608解码字节时立即停止，不再向迭代器取下一块。三个离线fixture验证EOF、恰好cap不多取、超大输入块截断。httpx内部可能缓存网络/解码块，不将此解释为总进程内存上限；num_bytes_downloaded计数也不包含HTTP/TLS协议开销。本样本完整正文低于cap。</p><p>BeautifulSoup4+lxml离线解析唯一abstract section、claims section和带CLM编号/num的claim节点。初始全选div.claim的18条断言失败，发现3个无编号包装后修正；不隐藏这次解析修正。未加载图片、PDF或任何远程引用。</p><h2>结论边界</h2><p>003直连/代理证据保留；003超2MB是体积上限而不是网络失败。004是额外明确授权的一次有界读取，确认这一专利的abstract与claims存在且可取得，可标read_depth=claims。不能推广为全部专利稳定可用；未来若超过8MiB或超时仍停止，不能自动无限增cap。当前应用适配器未改动。</p><p><a href="patent-public-audit-004-evidence.json">完整证据与哈希</a> · <a href="patent-public-audit-004-parsed.json">节点数/范围/逐条hash</a> · <a href="patent-public-audit-004-detail.html.txt">公开原HTML（3.63MB）</a> · <a href="patent-public-audit-004-parse.py">纯离线解析脚本</a></p><pre>{
+  &quot;status&quot;: &quot;live_public_detail_abstract_claims_verified_single_sample&quot;,
+  &quot;released&quot;: true,
+  &quot;report&quot;: &quot;reports/patent-public-audit-004.html&quot;,
+  &quot;evidence&quot;: &quot;reports/patent-public-audit-004-evidence.json&quot;,
+  &quot;live_search_verified_in_003&quot;: true,
+  &quot;live_detail_verified&quot;: true,
+  &quot;read_depth&quot;: &quot;claims&quot;,
+  &quot;patent&quot;: &quot;US12438891B1&quot;,
+  &quot;claim_nodes&quot;: 18,
+  &quot;all_div_claim_nodes&quot;: 21,
+  &quot;claim_text_nodes&quot;: 58,
+  &quot;html_bytes&quot;: 3628519,
+  &quot;elapsed_seconds&quot;: 4.781,
+  &quot;live_get_invocations_this_round&quot;: 1,
+  &quot;total_003_004_gets&quot;: 3,
+  &quot;fees&quot;: 0,
+  &quot;application_changes&quot;: false,
+  &quot;prior_reports_preserved&quot;: true
+}</pre></html>

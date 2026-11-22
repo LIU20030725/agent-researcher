@@ -1,0 +1,216 @@
+{
+  "status": "live_public_detail_abstract_claims_verified_single_sample",
+  "url": "https://patents.google.com/patent/US12438891B1/en",
+  "headers": {
+    "stage": "headers",
+    "time": 1795332505.9582522,
+    "http_status": 200,
+    "content_length": null,
+    "content_encoding": null,
+    "content_type": "text/html",
+    "location": null
+  },
+  "body": {
+    "stage": "body_read",
+    "time": 1795332507.8907533,
+    "decoded_bytes": 3628519,
+    "decoded_chunks": 56,
+    "chunk_size": 65536,
+    "decoded_cap_bytes": 8388608,
+    "complete": true,
+    "wire_bytes_consumed": 3628519,
+    "sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57"
+  },
+  "parent": {
+    "stage": "parent_complete",
+    "time": 1795332507.9547515,
+    "status": "completed",
+    "elapsed_seconds": 4.7810000000026776,
+    "child_reaped": true
+  },
+  "parsed": {
+    "url": "https://patents.google.com/patent/US12438891B1/en",
+    "title": "Anomaly detection based on ensemble machine learning model",
+    "publication_number": "US12438891B1",
+    "read_depth": "claims",
+    "available": {
+      "title": true,
+      "publication_number": true,
+      "abstract": true,
+      "claims": true
+    },
+    "html_bytes": 3628519,
+    "html_sha256": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57",
+    "original_encoding": "utf-8",
+    "parser": {
+      "beautifulsoup4": "4.15.0",
+      "lxml": "6.1.3",
+      "script_sha256": "4e69bc80ca7cfe3faf3dc65956ebf612fe59a33b2933a362a93cb01d750f0c50"
+    },
+    "abstract": {
+      "selector": "section[itemprop=\"abstract\"] div.abstract",
+      "nodes": 1,
+      "characters": 778,
+      "sha256": "c0d97936ca121a6e095ae3f148b0b3ed68047899e18544c37659e58d8d322744",
+      "excerpt": "A security platform employs a variety techniques and mechanisms to detect security related anomalies and threats in a computer network environment. The security platform is “big data” driven and employs machine learning to perform security analytics. The security platform performs user/entity behavioral analytics (UEBA) to detect the security related anomalies and threats, regardless of whether such anomalies/threats were previously known. The security platform can include both real-time and bat",
+      "excerpt_char_range": [
+        0,
+        500
+      ]
+    },
+    "claims": {
+      "selector": "section[itemprop=\"claims\"] div.claim[id][num]",
+      "all_div_claim_nodes": 21,
+      "unnumbered_wrapper_nodes": 3,
+      "declared_count": 18,
+      "actual_node_count": 18,
+      "nested_claim_text_nodes": 58,
+      "range": [
+        "CLM-00001",
+        "CLM-00018"
+      ],
+      "normalization": "Each div.claim get_text once, collapse whitespace; no double-count of nested claim-text divs",
+      "items": [
+        {
+          "id": "CLM-00001",
+          "number": "00001",
+          "characters": 1348,
+          "sha256": "e082c9166fef41a9ba2ab36d300b9d7d018208a3c0d88cae46468555de88cf33"
+        },
+        {
+          "id": "CLM-00002",
+          "number": "00002",
+          "characters": 97,
+          "sha256": "20e7f487cbed9a82b247c61e5a0d2257b5a00d596103a7dfdc5608da5f8e80c8"
+        },
+        {
+          "id": "CLM-00003",
+          "number": "00003",
+          "characters": 155,
+          "sha256": "a3f878422d784686d2ad06451e1cfc3746d0574bc85bd49857a148227307910c"
+        },
+        {
+          "id": "CLM-00004",
+          "number": "00004",
+          "characters": 161,
+          "sha256": "261714f5cd85011d947f89df3ebfec63903272a9c5c882bdd1915acb591f8f71"
+        },
+        {
+          "id": "CLM-00005",
+          "number": "00005",
+          "characters": 506,
+          "sha256": "fa86f45a98ed631be5cd9a81e3af0a8bb5f666360e935a4ead783475f987f490"
+        },
+        {
+          "id": "CLM-00006",
+          "number": "00006",
+          "characters": 286,
+          "sha256": "9019eee2d988ffb098d521b641f40cf353fe9d908d1d7e854a178be87fc0bdb6"
+        },
+        {
+          "id": "CLM-00007",
+          "number": "00007",
+          "characters": 190,
+          "sha256": "5ec12bbd09ed7746e804109a84a50253f157b4ef1cf68a54f0c5a56fd9308377"
+        },
+        {
+          "id": "CLM-00008",
+          "number": "00008",
+          "characters": 255,
+          "sha256": "488d5f06a8bed227167c159c532c0b2cd3217684498cf21e2073577ffe546c8f"
+        },
+        {
+          "id": "CLM-00009",
+          "number": "00009",
+          "characters": 176,
+          "sha256": "656fd6c7e9aaf79bf7876b1c56b2116ff70b47730170553a896b6787659f2102"
+        },
+        {
+          "id": "CLM-00010",
+          "number": "00010",
+          "characters": 154,
+          "sha256": "30c7eaaf4ca5b334c4f75c4e2fcf5e7c02c45911e65e83b4aba6f1044fe25483"
+        },
+        {
+          "id": "CLM-00011",
+          "number": "00011",
+          "characters": 79,
+          "sha256": "e407029de7cf02fbbf71e73e6b1d8be49d3712d63e27f1c530f3061dad4704fe"
+        },
+        {
+          "id": "CLM-00012",
+          "number": "00012",
+          "characters": 177,
+          "sha256": "9efbb3c8086fb7920d1372bc3434d44c1fc79e308e5f87bfff1e61df93791366"
+        },
+        {
+          "id": "CLM-00013",
+          "number": "00013",
+          "characters": 120,
+          "sha256": "e2175a77241bc3e3c9bd4f353fc9882c805307b977609c6ab26df53c725bfb0e"
+        },
+        {
+          "id": "CLM-00014",
+          "number": "00014",
+          "characters": 1391,
+          "sha256": "feb9b514f50b953b48a023c0e1cec1eee7974fa25bd8c3e91e83cf15dcc2620d"
+        },
+        {
+          "id": "CLM-00015",
+          "number": "00015",
+          "characters": 99,
+          "sha256": "133ea4ad3e3f9797817e65296a04eebdf1d1267d48dd1f6e5e3633d7f7a40849"
+        },
+        {
+          "id": "CLM-00016",
+          "number": "00016",
+          "characters": 168,
+          "sha256": "cf99375cd2f75def06da599ba0cc8d45fb88adf089d4c29531005878682c7dc6"
+        },
+        {
+          "id": "CLM-00017",
+          "number": "00017",
+          "characters": 1431,
+          "sha256": "d3d5f72d94e473b080082811387f4f3875aa5878c53775dea77274c193205f9c"
+        },
+        {
+          "id": "CLM-00018",
+          "number": "00018",
+          "characters": 205,
+          "sha256": "652f2d56bc6b6c64fc8ead04216450bc1a793fa40375a7c710661449c664f194"
+        }
+      ],
+      "first_claim_excerpt": "1. A method comprising: receiving, by a computer system, event data associated with an entity on a computer network; analyzing, by the computer system, the event data; generating, by the computer system, a plurality of feature scores for the entity based on a result of analyzing the event data; creating, by the computer system, an entity profile uniquely associated with the entity, the entity profile including the plurality of feature scores for the entity; accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the e",
+      "first_claim_excerpt_char_range": [
+        0,
+        600
+      ]
+    },
+    "legal_conclusion": null,
+    "scope": "This one page has actual abstract and claims text; no legal validity/scope/infringement conclusion and no coverage guarantee for other patents."
+  },
+  "requests": 1,
+  "search_requests": 0,
+  "proxy": "http://127.0.0.1:4780",
+  "paid_calls": 0,
+  "model_calls": 0,
+  "credentials": false,
+  "cookies": false,
+  "media_pdf_requests": 0,
+  "application_modified": false,
+  "limits": [
+    "One actual patent; no general coverage or legal conclusion",
+    "Decoded body cap 8388608, chunks65536, stop at cap without asking next chunk; internal httpx buffers not a total-memory guarantee",
+    "num_bytes_downloaded refers to HTTP body bytes, not transport headers/TLS framing",
+    "No further live retry if timeout/cap failure; application adapter unchanged"
+  ],
+  "parser_correction": "Initial div.claim selector returned21 including3 unnumbered wrappers; assertion caught mismatch. div.claim[id][num] yields18 unique CLM00001..00018. claim-text58 are nested text blocks, not separate claims.",
+  "hashes": {
+    "patent-public-audit-004-probe.py": "2c42760cc839ab6497f696e61c332770e75096e86afa6d107adc2f6f9005353f",
+    "patent-public-audit-004-parse.py": "4e69bc80ca7cfe3faf3dc65956ebf612fe59a33b2933a362a93cb01d750f0c50",
+    "patent-public-audit-004-live.jsonl": "e32c9fc4075f53b5edb11fd16d80719e4c20e03ed9b97865493408bebfd03e8d",
+    "patent-public-audit-004-offline.json": "c092d1113341a5e78e54848a9a44595f81648b476bd4806b98452ca0ef0ebebf",
+    "patent-public-audit-004-detail.html.txt": "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57",
+    "patent-public-audit-004-parsed.json": "247e331d1525ac80505b1a0e079db7f7e6acd9ea29f7f588d6ef4bbd032d8844"
+  }
+}
