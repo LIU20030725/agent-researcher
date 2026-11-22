@@ -34,11 +34,14 @@ body = section('尚未完成产品验收', '<p>继续复用实际 GPT Researcher
     f'<p>独立矩阵：{e(matrix.get("overall", "未验证"))}；{e(dict(counts))}。完整要求未验收，不按测试数量推断完成度。</p>')
 
 latest = [
+    ('leader-readiness-audit-067.html', '完整第一版交付前核对', '保留39项要求和7个关键门槛；结论尚未完成，真实模型和三组对比仍未运行。'),
+    ('leader-readable-host-ui-066.html', '原版深色界面的中文来源摘要', '实际浏览器验证默认摘要、计数与待读状态；模拟发现、零预算，不是真实宿主搜索。'),
+    ('leader-source-coverage-065.html', '五领域真实免费来源补测', '16次来源请求：YouTube五题元数据；专利两题详情、一题超限、两题未执行。没有模型调用或自动重试。'),
     ('leader-live-incremental-062.html', '追加真实链接', '一次新网页读取，原资料、报告及 V1 保留；SQLite 重开一致。零预算重复追加样本本身不证明有预算去重。'),
     ('leader-incremental-ui-061.html', '原 UI 中的等待队列和历史', '实际浏览器显示零预算待读取链接和 V1 只读历史；隔离服务已退出，截图与证据仍可查看。'),
     ('testing-063.html', '历史读取凭据回归', '四组独立离线检查：缺正文/hash 可显式重读，正常正文/截断正文去重。人工异常记录不代表真实数据库发生损坏。'),
     ('testing-064.html', 'YouTube 诊断回归', '八组离线检查通过；诊断不增加请求，不代表先前真实搜索失败已修复。'),
-    ('leader-host-discovery-contract-063.html', '正在开发：宿主发现来源链', 'Codex 找到候选 URL，插件读取正文并保留来历。尚未验收；不替代独立网页搜索或视频/专利专用搜索。'),
+    ('testing-068.html', '来源链中文展示独立检查', '8组展示检查通过；来源链协议另有17组范围验证及HD15部分检查，新stdio未运行。不是实际宿主或费用认证。'),
 ]
 body += section('最近可以核对的效果', '<ul>' + ''.join(f'<li>{link(n,t)}：{e(d)}</li>' for n,t,d in latest) + '</ul>')
 
@@ -46,8 +49,8 @@ sources = [
     ('B站与 arXiv', 'leader-five-topics-031.html', '真实五主题采集', 'B站简介/元数据和论文摘要已取得；存在偏题视频，未证明语义筛选或字幕/论文全文效果。'),
     ('指定网页', 'leader-public-document-056.html', '真实公开 README 读取', '指定 URL 正文已取得。通用关键词搜索仍有挑战/相关性缺口；不能混为一项成功。'),
     ('本地资料与正文证据', 'leader-evidence-ui-057.html', '原 UI 正文窗口验证', '真实 README 中段可定位摘录已展示，正文覆盖修复有独立验收；尚未验证真实模型支持关系。'),
-    ('YouTube', 'leader-free-source-058.html', '隔离服务真实搜索/详情', '公开后端已集成，取得标题/作者等元数据；工业查询曾失败，非字幕或视频内容读取。主服务未升级。'),
-    ('Google Patents', 'leader-technical-source-060.html', '真实技术查询', '已集成，两个真实样本分别取得摘要+18项权利要求、仅摘要；不是每篇都可读 claims，不作法律结论。'),
+    ('YouTube', 'leader-source-coverage-065.html', '五领域隔离服务真实搜索/详情', '五题取得标题/作者等元数据；此前工业查询曾失败，非字幕或视频内容读取。主服务未升级。'),
+    ('Google Patents', 'leader-source-coverage-065.html', '实际专利字段与大小限制', '本轮两题详情含一篇7项claims，一题详情过大仅保留片段、两题停止未执行；另有先前18claims样本，不保证每篇可读。'),
     ('X', 'testing-057.html', '离线集成检查', '已集成但默认禁用；真实认证尚未跑通，不能标成可用资源。'),
 ]
 body += section('第一版资源池：当前实际边界', '<table><tr><th>来源</th><th>证据</th><th>范围与缺口</th></tr>' + ''.join(f'<tr><td>{e(n)}</td><td>{link(p,t)}</td><td>{e(d)}</td></tr>' for n,p,t,d in sources) + '</table><p>YouTube 与公开专利样本使用已有显式本地代理，没有购买新代理。官方免费配额路线继续保留，不自动切换或假定账号额度可用。</p>')
