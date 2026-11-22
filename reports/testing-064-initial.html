@@ -1,0 +1,164 @@
+<!doctype html><meta charset="utf-8"><h1>064 YouTube诊断白名单与落库独立测试</h1><p>固定2887a78，复现 python tests/testing_youtube_diagnostics_064.py。仅离线诊断，不是root060 live问题修复证据。</p><pre>{
+  &quot;iteration&quot;: 64,
+  &quot;freeze&quot;: &quot;2887a78&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;strict primitive whitelist enums bounds bool types no headers URLs page text nested extras&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;non200 and redirect persist status without reading secret response body no follow retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;HTML schema failure challenge complete body hash size markers stored no raw page leakage&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;search success then invalid oEmbed fresh diagnostics no stale search fields two requests only&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;size cap stops before extra chunk bounded retained prefix hash consumed overflow bytes marker caveat&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;partial stream timeout cancellation diagnostics survive Store reopen one reserved request&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_diagnostics_064.py\&quot;, line 23, in check\n    try:await fn();checks.append(dict(name=name,status=&#x27;pass&#x27;))\n        ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_youtube_diagnostics_064.py\&quot;, line 88, in interrupted\n    event=asyncio.Event();stream=Stream(mode,event);t,r=await scenario(lambda req:httpx.Response(200,stream=stream,headers={&#x27;Content-Type&#x27;:&#x27;text/html&#x27;}),event if mode==&#x27;cancel&#x27; else None);d=t[&#x27;source_runs&#x27;][0][&#x27;diagnostics&#x27;];assert len(r)==1 and not d[&#x27;body_complete&#x27;] and d[&#x27;body_bytes_read&#x27;]==65536 and d[&#x27;body_sha256&#x27;]==hashlib.sha256(b&#x27;&#x27;.join(stream.yielded)).hexdigest();assert t[&#x27;source_runs&#x27;][0][&#x27;status&#x27;]==(&#x27;timeout&#x27; if mode==&#x27;timeout&#x27; else &#x27;unknown&#x27;);obs[mode]=t[&#x27;source_runs&#x27;][0]\n                                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;service applies whitelist again before persistent write even malicious adapter diagnostics&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;saved002 positive metadata still exactly search and detail no added diagnostic HTTP&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;whitelist&quot;: {
+      &quot;http_status&quot;: 200,
+      &quot;content_type&quot;: &quot;application/json&quot;,
+      &quot;body_bytes_read&quot;: 2065536,
+      &quot;body_sha256&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+      &quot;body_complete&quot;: false,
+      &quot;has_initial_data_assignment&quot;: true,
+      &quot;has_video_renderer&quot;: false,
+      &quot;has_consent_marker&quot;: false,
+      &quot;has_captcha_marker&quot;: false
+    },
+    &quot;http_error_last&quot;: {
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;query&quot;: &quot;offline diagnostics&quot;,
+      &quot;status&quot;: &quot;unavailable&quot;,
+      &quot;started_at&quot;: &quot;2026-11-22T08:20:28.849541+00:00&quot;,
+      &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+      &quot;result_count&quot;: 0,
+      &quot;retries&quot;: 0,
+      &quot;provider_requests&quot;: 1,
+      &quot;quota_reservation&quot;: null,
+      &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+      &quot;diagnostics&quot;: {
+        &quot;http_status&quot;: 500,
+        &quot;content_type&quot;: &quot;other&quot;,
+        &quot;body_bytes_read&quot;: 0,
+        &quot;body_sha256&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+        &quot;body_complete&quot;: false,
+        &quot;has_initial_data_assignment&quot;: false,
+        &quot;has_video_renderer&quot;: false,
+        &quot;has_consent_marker&quot;: false,
+        &quot;has_captcha_marker&quot;: false
+      },
+      &quot;error&quot;: &quot;YouTube metadata unavailable (HTTP 500).&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-22T08:20:28.855543+00:00&quot;
+    },
+    &quot;challenge&quot;: {
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;query&quot;: &quot;offline diagnostics&quot;,
+      &quot;status&quot;: &quot;challenge_required&quot;,
+      &quot;started_at&quot;: &quot;2026-11-22T08:20:28.983041+00:00&quot;,
+      &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+      &quot;result_count&quot;: 0,
+      &quot;retries&quot;: 0,
+      &quot;provider_requests&quot;: 1,
+      &quot;quota_reservation&quot;: null,
+      &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+      &quot;diagnostics&quot;: {
+        &quot;http_status&quot;: 200,
+        &quot;content_type&quot;: &quot;text/html&quot;,
+        &quot;body_bytes_read&quot;: 73,
+        &quot;body_sha256&quot;: &quot;c5effd7f9d68085be0324d3148219b643abd02953b168c0b2d21311cce76097e&quot;,
+        &quot;body_complete&quot;: true,
+        &quot;has_initial_data_assignment&quot;: false,
+        &quot;has_video_renderer&quot;: false,
+        &quot;has_consent_marker&quot;: true,
+        &quot;has_captcha_marker&quot;: true
+      },
+      &quot;error&quot;: &quot;YouTube challenge detected; no challenge handling attempted.&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-22T08:20:28.989541+00:00&quot;
+    },
+    &quot;oembed&quot;: {
+      &quot;platform&quot;: &quot;youtube&quot;,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;offline diagnostics&quot;,
+      &quot;status&quot;: &quot;unavailable&quot;,
+      &quot;started_at&quot;: &quot;2026-11-22T08:20:29.047541+00:00&quot;,
+      &quot;backend_version&quot;: &quot;youtube-public-html-oembed-v1&quot;,
+      &quot;result_count&quot;: 0,
+      &quot;retries&quot;: 0,
+      &quot;provider_requests&quot;: 1,
+      &quot;quota_reservation&quot;: null,
+      &quot;request_accounting&quot;: &quot;at_most_one_GET_per_persisted_reservation; no_retry&quot;,
+      &quot;diagnostics&quot;: {
+        &quot;http_status&quot;: 200,
+        &quot;content_type&quot;: &quot;application/json&quot;,
+        &quot;body_bytes_read&quot;: 46,
+        &quot;body_sha256&quot;: &quot;c3dffdf8c6fadec2a19f4b24bed4c56bd44cdd3943a30f118d45771423dc03c6&quot;,
+        &quot;body_complete&quot;: true,
+        &quot;has_initial_data_assignment&quot;: false,
+        &quot;has_video_renderer&quot;: false,
+        &quot;has_consent_marker&quot;: false,
+        &quot;has_captcha_marker&quot;: false
+      },
+      &quot;error&quot;: &quot;YouTube oEmbed response lacks expected video metadata.&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-22T08:20:29.056044+00:00&quot;
+    },
+    &quot;oversize&quot;: {
+      &quot;diagnostics&quot;: {
+        &quot;http_status&quot;: 200,
+        &quot;content_type&quot;: &quot;text/html&quot;,
+        &quot;body_bytes_read&quot;: 2031616,
+        &quot;body_sha256&quot;: &quot;a1e532707a9c7f345da62b3bd84ddfd2995f785c1e5d3df7c4f6fa4d55779968&quot;,
+        &quot;body_complete&quot;: false,
+        &quot;has_initial_data_assignment&quot;: false,
+        &quot;has_video_renderer&quot;: false,
+        &quot;has_consent_marker&quot;: false,
+        &quot;has_captcha_marker&quot;: false
+      },
+      &quot;chunks_yielded&quot;: 31,
+      &quot;meaning&quot;: &quot;Hash counts consumed bytes including rejected overflow chunk; markers inspect only retainedMAX_BYTES prefix, false does not prove absence.&quot;
+    },
+    &quot;positive_requests&quot;: [
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/results&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/oembed&quot;
+      }
+    ]
+  },
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;limits&quot;: [
+    &quot;Diagnostics observability only; does not repair or revalidate root060 live failure. No live external source or model call.&quot;,
+    &quot;Actual adapter HTTP through MockTransport and real ResearchService/Store; saved002 fields wrapped in synthetic search HTML.&quot;,
+    &quot;HTTP non200 bodies intentionally unread: empty hash means zero bytes consumed, not hash of server page; false markers are not proof of absence.&quot;,
+    &quot;Oversize digest covers consumed chunk bytes while marker scan covers retained prefix only.&quot;
+  ]
+}</pre>
