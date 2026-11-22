@@ -12,7 +12,7 @@
     "app/(gr)/_components/Stages.tsx": "f3d7b824291f07d7cd89d7fce55e600c528935deaa4a9e4123ad607be133e8ce"
   },
   "baseline": [
-    "本基准来自固定上游Next.js (gr)源码；本聊天尚未看到用户原截图，不声称已做截图逐像素对比。后续以用户图和可运行冻结页面补核。旧深色静态HTML验收不替代此次米色英文UI要求。",
+    "本基准来自固定上游Next.js (gr)源码；现已只读查看用户原截图；尚未与迁移后运行页面对比。旧深色静态HTML验收不替代此次米色英文UI要求。",
     "字体：Gelasio负责展示标题/报告正文（400/500/600），Instrument Sans负责界面正文，JetBrains Mono负责标签、状态数字和代码；验收需确认实际加载而非仅CSS声明。",
     "色彩和质感：paper #EEE7D8、sheet #F6F1E7、ink #1A1612、rubric #B8381C；保留官方轻纸纹、细分隔线、克制阴影与红色像素点缀。",
     "结构：原TopBar为64px sticky顶栏，保留品牌及New research / Archive / Docs /设置的原布局与响应方式。首页保留max860px问题输入中心结构；报告沿用RunScreen、StageStrip/StageList、Contents和Sheet及原响应式布局，不另建dashboard。",
@@ -20,5 +20,29 @@
     "增强功能：来源/预算/历史修订/未读等新增控件沿用原按钮、标签、边框和字体层级；系统UI新增文案保持英文，用户输入和来源内容无需强制翻译。不得混入旧中文版深色浮层或另一套导航设计。",
     "最小最终取证：同一冻结版本的首页、研究进度、已保存报告、增强控件展开状态截图；补一处窄屏布局与实际字体检查，确认无覆盖主要操作/横向溢出。只核视觉及基本展示，不重复39项矩阵或模型质量；截图通过不冒充用户认可。",
     "仅建立视觉基准，未启动服务或修改应用；用户数据、免费约束、既有主后端部署与stdio审批限制保持。"
-  ]
+  ],
+  "reference_image_review": {
+    "path": "H:\\系统缓存\\codex-clipboard-ab67c94b-83d0-4a13-bea7-5a7e31398549.png",
+    "sha256": "43b7bd74c31162eaccf5a2771f5ca91ae37cf10db35dd5d9d7803eea2bbf8f32",
+    "viewed": true,
+    "product_region_approx_px": {
+      "left": 121,
+      "top": 51,
+      "right": 921,
+      "bottom": 551
+    },
+    "observed": [
+      "外层白底GitHub README Demo标题/分隔线不属于产品。",
+      "产品米色底，顶部细栏含GPT Researcher、New research / Archive / Docs、Settings/Star。",
+      "居中浅色报告纸张，上方细分段进度条、研究状态/来源页数、计时和STOP RESEARCH。",
+      "报告以大衬线标题Why is Nvidia stock going up in 2026?为中心层级，细小等宽报告类型/日期，左侧淡红竖线。",
+      "NOW活动日志在纸内，THE PLAN, 4 QUESTIONS下按Q1–Q4细分隔线展示计划及小型右侧状态；低饱和墨色、红棕点缀、宽留白。"
+    ],
+    "limits": [
+      "图为研究进行中的一个裁切帧，不证明最终报告/侧栏/其他状态必须隐藏。",
+      "图中底部Watch the researchers work, live黑色提示可能属于演示叠层，不作为产品必需控件。",
+      "报告题目、日期、计时、数量和问题内容是样例数据，不要求硬编码或逐字复刻。",
+      "图片不能独立识别实际字体文件；字体以官方源码与运行时加载检查为准。"
+    ]
+  }
 }
