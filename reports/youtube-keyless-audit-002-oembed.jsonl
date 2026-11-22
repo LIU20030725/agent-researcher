@@ -1,0 +1,7 @@
+{"stage": "parent_started", "time": 1795291209.2190435, "hard_deadline_seconds": 9}
+{"stage": "child_started", "time": 1795291209.298541}
+{"stage": "request_start", "time": 1795291210.6100411, "url": "https://www.youtube.com/oembed", "params": {"url": "https://www.youtube.com/watch?v=q4YF-txbo-I", "format": "json"}, "proxy": "http://127.0.0.1:4780"}
+{"stage": "response_headers", "time": 1795291211.208543, "http_status": 200, "content_type": "application/json"}
+{"stage": "body_complete", "time": 1795291211.2230418, "bytes": 943}
+{"stage": "metadata", "time": 1795291211.2240398, "video_id": "q4YF-txbo-I", "fields": {"title": "FREE GPT Researcher AI Agent Powerhouse!🤖Open Source Perplexity Self Hosted - Perplica, Morphic", "author_name": "Josh Pocock", "author_url": "https://www.youtube.com/@joshfpocock", "thumbnail_url": "https://i.ytimg.com/vi/q4YF-txbo-I/hqdefault.jpg", "type": "video", "provider_name": "YouTube"}, "read_depth": "basic_metadata_only"}
+{"stage": "parent_finished", "time": 1795291211.29054, "status": "completed", "elapsed_seconds": 2.062, "child_reaped": true}
