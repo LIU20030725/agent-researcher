@@ -16,6 +16,7 @@ from .assessment import unknown_assessments, AssessmentInputError
 from .youtube import YouTube
 from .youtube_public import YouTubePublic, BACKEND_VERSION as YOUTUBE_PUBLIC_VERSION
 from .patents import Patents
+from .patents_public import PublicPatents, BACKEND_VERSION as PATENTS_PUBLIC_VERSION
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from .evidence import materialize
@@ -92,7 +93,7 @@ class ResearchService:
                 if not row: raise KeyError(launch_id)
                 state, encoded = row
                 if state == 'quarantined': raise Conflict('Launch quarantined; manual review required; no dispatch')
-                try: launch = PreparedLaunch.model_validate(_launch_json(encoded, 'invalid_launch_json')).model_dump()
+                try: launch = PreparedLaunch.model_validate(_launch_json(encoded, 'invalid_launch_json')).model_dump(exclude_unset=True)
                 except ValidationError: raise InvalidLaunchRecord('invalid_launch_schema') from None
                 if launch['launch_id'] != launch_id: raise InvalidLaunchRecord('launch_id_mismatch')
                 existing = db.execute('SELECT data FROM tasks WHERE id=?', (launch['task_id'],)).fetchone()
@@ -197,7 +198,7 @@ class ResearchService:
             run.update(backend_version='bilibili-public-raw-v1', request_accounting='at_most_one_http_per_reserved_operation; no_retry')
         if backend_version:
             run['backend_version'] = backend_version
-            if backend_version == YOUTUBE_PUBLIC_VERSION:
+            if backend_version in (YOUTUBE_PUBLIC_VERSION, PATENTS_PUBLIC_VERSION):
                 run['request_accounting'] = 'at_most_one_GET_per_persisted_reservation; no_retry'
         task['source_runs'].append(run)
         self.store.save(task)  # Reservation persisted before dispatch, including unknown outcomes.
@@ -232,6 +233,15 @@ class ResearchService:
         public = {'status': public_status, 'backend_version': YOUTUBE_PUBLIC_VERSION, 'paid': False, 'capabilities': ['search', 'fetch'], 'read_depth': 'metadata', 'subtitle_status': 'not_requested', 'request_accounting': 'at_most_one_GET_per_persisted_reservation; no_retry', 'note': 'Explicit public selection; optional YOUTUBE_PUBLIC_PROXY; no automatic fallback or proof of live availability.'}
         return {**official, 'default_backend': 'official', 'backends': {'official': official, 'public': public}}
 
+    def patents_status(self):
+        official = self.patents.configuration_status()
+        try:
+            public = PublicPatents.from_env().configuration_status()
+        except ValueError:
+            public = {'status': 'unconfigured', 'backend_version': PATENTS_PUBLIC_VERSION}
+        public.update(paid=False, request_accounting='at_most_one_GET_per_persisted_reservation; no_retry', note='Explicit patents_backend=public and PATENTS_PUBLIC_ENABLED=1; optional PATENTS_PUBLIC_PROXY; configuration is not live verification.')
+        return {**official, 'default_backend': 'serpapi', 'backends': {'serpapi': official, 'public': public}}
+
     async def specialized(self, task, source):
         query = task['brief'].get('source_queries', {}).get(source, task['brief']['query'])
         if source == 'youtube' and task['brief'].get('youtube_backend', 'official') == 'public':
@@ -246,6 +256,16 @@ class ResearchService:
                 bucket, limit = ('youtube:search_queries', 100) if operation == 'search' else ('youtube:general', 10000)
                 return await self.invoke(task, operation, lambda: self.youtube.search(query, task['brief']['max_results']) if operation == 'search' else self.youtube.fetch(identifier, query),
                                          platform=source, query=query, quota=dict(bucket=bucket, period=period, limit=limit))
+        elif source == 'patents' and task['brief'].get('patents_backend', 'serpapi') == 'public':
+            try:
+                adapter = PublicPatents.from_env()
+            except ValueError:
+                raise SourceError('unconfigured', 'Invalid explicit public patent configuration; no request sent.') from None
+            if adapter.configuration_status()['status'] != 'unverified':
+                raise SourceError('unconfigured', 'Explicit PATENTS_PUBLIC_ENABLED=1 required; no request sent.')
+            async def call(operation, identifier=None):
+                return await self.invoke(task, operation, lambda: adapter.search(query, task['brief']['max_results']) if operation == 'search' else adapter.fetch(identifier, query),
+                                         platform=source, query=query, backend_version=PATENTS_PUBLIC_VERSION)
         else:
             if self.patents.configuration_status()['status'] != 'unverified':
                 raise SourceError('unconfigured', 'Explicit confirmed free patent configuration required; no request sent.')

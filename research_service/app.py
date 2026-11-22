@@ -168,7 +168,7 @@ async def get_source_status():
                          'note': 'Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.'},
             'arxiv': {'status': 'unverified', 'backend_version': 'arxiv-atom-v1', 'capabilities': ['search', 'fetch'], 'read_depth': 'abstract', 'paid': False},
             'youtube': service.youtube_status(),
-            'patents': service.patents.configuration_status(),
+            'patents': service.patents_status(),
             'local': {'status': 'unverified' if os.environ.get('RESEARCH_LOCAL_ROOTS') else 'unconfigured', 'paid': False, 'capabilities': ['selected_files'], 'formats': ['txt', 'md', 'pdf_text_layer']},
             'web': {**service.web.configuration_status(), 'tavily': service.tavily.configuration_status()},
             'x': {'status': 'unconfigured', 'paid': False}}

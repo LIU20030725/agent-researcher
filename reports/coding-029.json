@@ -1,0 +1,78 @@
+{
+  "batch": "coding-029",
+  "status": "Public patents explicit integration frozen for independent testing; not deployed",
+  "expected": "Explicit public backend, persisted per-HTTP budget, old SerpApi default retained, historical signed drafts compatible",
+  "actual": "API/draft/MCP/UI preserve patents_backend; public requires PATENTS_PUBLIC_ENABLED=1; each search/detail reserves before GET; no account preflight for public; original SerpApi two-call operations retained",
+  "checks": {
+    "checks": [
+      "saved real search/detail parses abstract and 18 numbered claims through service; two persistent reservations before mocked GETs, no account check",
+      "zero budget zero requests; one reservation retains snippet, refuses detail",
+      "revision ceiling enforced separately",
+      "timeout/cancel/redirect/block retains reservation, no retry or fallback; reopened DB retains count",
+      "explicit server enable required before reservation or dispatch",
+      "default SerpApi route never silently falls back",
+      "original SerpApi account-check/search/account-check/detail sequence and separate provider quota preserved",
+      "API/draft/MCP explicit backend retained; default remains SerpApi",
+      "configuration status only; disabled/invalid proxy isolated, no secrets or requests"
+    ],
+    "count": 9,
+    "network_attempts": [],
+    "real_source_calls": 0,
+    "real_model_calls": 0,
+    "fixtures_sha256": [
+      "35b58597c1e57eddfb9e51edda154dce041dbc34754981eda8d7cf5ee955878d",
+      "dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57"
+    ]
+  },
+  "ui": {
+    "checks": [
+      "old backend cannot select or submit unsupported public mode",
+      "declared backend enables explicit public mode; payload/persisted UI retains mode and zero budgets"
+    ],
+    "errors": [],
+    "network": "all mocked; no real source/model requests"
+  },
+  "history": {
+    "checks": [
+      "legacy immutable brief absent ('youtube_backend', 'patents_backend') consumed/materialized with exact signed field set; no rewrite or dispatch",
+      "legacy immutable brief absent ('patents_backend',) consumed/materialized with exact signed field set; no rewrite or dispatch",
+      "legacy immutable brief absent () consumed/materialized with exact signed field set; no rewrite or dispatch",
+      "explicit changed backend rejected by immutable snapshot check"
+    ]
+  },
+  "regression": {
+    "youtube_ui": 2,
+    "compact_ui": 9,
+    "backend_integration": 22,
+    "outbox_quarantine": 7,
+    "evidence_windows": 12
+  },
+  "severity": "Author-discovered old signed draft default injection fixed; independent acceptance pending",
+  "reproduce": [
+    ".venv/Scripts/python.exe scripts/check_patents_integration.py",
+    "node scripts/check_patents_ui.cjs",
+    ".venv/Scripts/python.exe scripts/check_source_schema_history.py",
+    ".venv/Scripts/python.exe scripts/check_outbox_quarantine.py"
+  ],
+  "limits": [
+    "No live source/model requests; saved real003/004 fixtures only, original files unchanged.",
+    "18 numbered claims from saved sample, not complete patent-family coverage or legal analysis.",
+    "Module last_request is diagnostics only; durable service source_runs/calls_reserved is accounting.",
+    "No main restart/deploy/cache refresh; old backend cannot select or submit new public mode.",
+    "Historical compatibility fix also covers YouTube new backend field: validate without injecting absent defaults, preserving exact signed snapshots; explicit field tampering still rejected.",
+    "For coordinated deployment, include this commit after YouTube 5cc203d; do not deploy 5cc203d alone without the historical compatibility fix.",
+    "X remains deferred."
+  ],
+  "hashes": {
+    "research_service/models.py": "58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853",
+    "research_service/service.py": "d7a48c76c869f2a788ddb46617d663b07d61ad5ccb84942ac0cfba2f6bdeb5c6",
+    "research_service/app.py": "cc00ba86a2b1e73faa09cb03ba4b3add49acfac6c2af14172a27283af0f931a5",
+    "research_service/mcp_server.py": "c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea",
+    "research_service/clarification.py": "99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42",
+    "research_service/static/research.js": "de962d37de3ec0389c171ba5ee6578df902538cd835147881850771580830abd",
+    "README.md": "317e6ba4354f0059f16012c9fdc78e9f876abc72de572dfc5dc5a429f3257e3e",
+    "scripts/check_patents_integration.py": "4a35c562355544b8d2dde956c52db8220a0b8426a760c5b318e6c845c86d1197",
+    "scripts/check_patents_ui.cjs": "c528094982bf4a684db8a7232d993684db8fd3568d63ba1e5c5e520b545c1a36",
+    "scripts/check_source_schema_history.py": "9a99fc29674e47622954c85e1edce0058142b8892af14899ff532550b52c180f"
+  }
+}

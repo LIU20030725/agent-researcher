@@ -1,0 +1,78 @@
+<meta charset="utf-8"><title>公共专利显式路线整合</title><h1>公共专利显式路线：冻结待独立测试</h1><p>9 项整合、2 项 UI、4 项历史字段兼容检查通过；原 SerpApi 路线保持。无真实请求，未部署。</p><p>包含 YouTube 新字段的历史草稿兼容修复；部署应包含本提交，不单独部署 5cc203d。</p><pre style="white-space:pre-wrap">{
+  &quot;batch&quot;: &quot;coding-029&quot;,
+  &quot;status&quot;: &quot;Public patents explicit integration frozen for independent testing; not deployed&quot;,
+  &quot;expected&quot;: &quot;Explicit public backend, persisted per-HTTP budget, old SerpApi default retained, historical signed drafts compatible&quot;,
+  &quot;actual&quot;: &quot;API/draft/MCP/UI preserve patents_backend; public requires PATENTS_PUBLIC_ENABLED=1; each search/detail reserves before GET; no account preflight for public; original SerpApi two-call operations retained&quot;,
+  &quot;checks&quot;: {
+    &quot;checks&quot;: [
+      &quot;saved real search/detail parses abstract and 18 numbered claims through service; two persistent reservations before mocked GETs, no account check&quot;,
+      &quot;zero budget zero requests; one reservation retains snippet, refuses detail&quot;,
+      &quot;revision ceiling enforced separately&quot;,
+      &quot;timeout/cancel/redirect/block retains reservation, no retry or fallback; reopened DB retains count&quot;,
+      &quot;explicit server enable required before reservation or dispatch&quot;,
+      &quot;default SerpApi route never silently falls back&quot;,
+      &quot;original SerpApi account-check/search/account-check/detail sequence and separate provider quota preserved&quot;,
+      &quot;API/draft/MCP explicit backend retained; default remains SerpApi&quot;,
+      &quot;configuration status only; disabled/invalid proxy isolated, no secrets or requests&quot;
+    ],
+    &quot;count&quot;: 9,
+    &quot;network_attempts&quot;: [],
+    &quot;real_source_calls&quot;: 0,
+    &quot;real_model_calls&quot;: 0,
+    &quot;fixtures_sha256&quot;: [
+      &quot;35b58597c1e57eddfb9e51edda154dce041dbc34754981eda8d7cf5ee955878d&quot;,
+      &quot;dfabca484e452121e44c053d325c3a430c890baec37c68a871b5f44e5fc3db57&quot;
+    ]
+  },
+  &quot;ui&quot;: {
+    &quot;checks&quot;: [
+      &quot;old backend cannot select or submit unsupported public mode&quot;,
+      &quot;declared backend enables explicit public mode; payload/persisted UI retains mode and zero budgets&quot;
+    ],
+    &quot;errors&quot;: [],
+    &quot;network&quot;: &quot;all mocked; no real source/model requests&quot;
+  },
+  &quot;history&quot;: {
+    &quot;checks&quot;: [
+      &quot;legacy immutable brief absent (&#x27;youtube_backend&#x27;, &#x27;patents_backend&#x27;) consumed/materialized with exact signed field set; no rewrite or dispatch&quot;,
+      &quot;legacy immutable brief absent (&#x27;patents_backend&#x27;,) consumed/materialized with exact signed field set; no rewrite or dispatch&quot;,
+      &quot;legacy immutable brief absent () consumed/materialized with exact signed field set; no rewrite or dispatch&quot;,
+      &quot;explicit changed backend rejected by immutable snapshot check&quot;
+    ]
+  },
+  &quot;regression&quot;: {
+    &quot;youtube_ui&quot;: 2,
+    &quot;compact_ui&quot;: 9,
+    &quot;backend_integration&quot;: 22,
+    &quot;outbox_quarantine&quot;: 7,
+    &quot;evidence_windows&quot;: 12
+  },
+  &quot;severity&quot;: &quot;Author-discovered old signed draft default injection fixed; independent acceptance pending&quot;,
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe scripts/check_patents_integration.py&quot;,
+    &quot;node scripts/check_patents_ui.cjs&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_source_schema_history.py&quot;,
+    &quot;.venv/Scripts/python.exe scripts/check_outbox_quarantine.py&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;No live source/model requests; saved real003/004 fixtures only, original files unchanged.&quot;,
+    &quot;18 numbered claims from saved sample, not complete patent-family coverage or legal analysis.&quot;,
+    &quot;Module last_request is diagnostics only; durable service source_runs/calls_reserved is accounting.&quot;,
+    &quot;No main restart/deploy/cache refresh; old backend cannot select or submit new public mode.&quot;,
+    &quot;Historical compatibility fix also covers YouTube new backend field: validate without injecting absent defaults, preserving exact signed snapshots; explicit field tampering still rejected.&quot;,
+    &quot;For coordinated deployment, include this commit after YouTube 5cc203d; do not deploy 5cc203d alone without the historical compatibility fix.&quot;,
+    &quot;X remains deferred.&quot;
+  ],
+  &quot;hashes&quot;: {
+    &quot;research_service/models.py&quot;: &quot;58e87592caa7e2feb84df903172b60c4977a77c2cff327274954de4bfda36853&quot;,
+    &quot;research_service/service.py&quot;: &quot;d7a48c76c869f2a788ddb46617d663b07d61ad5ccb84942ac0cfba2f6bdeb5c6&quot;,
+    &quot;research_service/app.py&quot;: &quot;cc00ba86a2b1e73faa09cb03ba4b3add49acfac6c2af14172a27283af0f931a5&quot;,
+    &quot;research_service/mcp_server.py&quot;: &quot;c8e0d086bf6641968b69157cc68c3de11f4e99dbddbb9d7aa1bd2f9703eda1ea&quot;,
+    &quot;research_service/clarification.py&quot;: &quot;99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42&quot;,
+    &quot;research_service/static/research.js&quot;: &quot;de962d37de3ec0389c171ba5ee6578df902538cd835147881850771580830abd&quot;,
+    &quot;README.md&quot;: &quot;317e6ba4354f0059f16012c9fdc78e9f876abc72de572dfc5dc5a429f3257e3e&quot;,
+    &quot;scripts/check_patents_integration.py&quot;: &quot;4a35c562355544b8d2dde956c52db8220a0b8426a760c5b318e6c845c86d1197&quot;,
+    &quot;scripts/check_patents_ui.cjs&quot;: &quot;c528094982bf4a684db8a7232d993684db8fd3568d63ba1e5c5e520b545c1a36&quot;,
+    &quot;scripts/check_source_schema_history.py&quot;: &quot;9a99fc29674e47622954c85e1edce0058142b8892af14899ff532550b52c180f&quot;
+  }
+}</pre>

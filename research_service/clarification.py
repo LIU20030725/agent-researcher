@@ -297,7 +297,8 @@ class ClarificationStore:
                 if d['status']!='ready' or d['blockers']:raise InvalidDraft('Unresolved questions/assumptions or missing sources')
                 if r.basis=='clear_original_request' and (d['version']!=1 or d['questions'] or d['assumptions'] or r.evidence.user_text!=d['raw_request']):
                     raise InvalidDraft('Clear original authorization requires unchanged original request')
-                brief=ResearchBrief.model_validate(d['brief']).model_dump()
+                # Preserve the signed historical field set when new optional backend defaults are introduced.
+                brief=ResearchBrief.model_validate(d['brief']).model_dump(exclude_unset=True)
                 launch=dict(launch_id=uuid.uuid4().hex,task_id=uuid.uuid4().hex,draft_id=draft_id,draft_version=d['version'],brief_hash=d['brief_hash'],brief=brief,
                     authorization=dict(basis=r.basis,**r.evidence.model_dump()),dispatch_allowed=False)
                 self.db.execute('INSERT INTO clarification_outbox VALUES(?,?,?,?,?,?)',(launch['launch_id'],draft_id,r.idempotency_key,fingerprint,'prepared',_json(launch)))

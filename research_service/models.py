@@ -27,6 +27,7 @@ class ResearchBrief(BaseModel):
     bilibili_backend: Literal['raw', 'cli'] = 'raw'
     web_backend: Literal['public', 'tavily'] = 'public'
     youtube_backend: Literal['official', 'public'] = 'official'
+    patents_backend: Literal['serpapi', 'public'] = 'serpapi'
     local_files: list[str] = Field(default_factory=list, max_length=10)
     source_urls: list[str] = Field(default_factory=list, max_length=5)
     sources: list[Literal['bilibili', 'web', 'x', 'youtube', 'patents', 'arxiv', 'local']] = Field(default_factory=lambda: ['bilibili'], min_length=1, max_length=7)
