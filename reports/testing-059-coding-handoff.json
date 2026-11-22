@@ -1,0 +1,27 @@
+{
+  "recipient_role": "coding",
+  "state": "ready_for_implementation",
+  "baseline_freeze": "1a1fafa",
+  "reproduction_commit": "c963da3",
+  "reproduction": "tests/testing_append_urls_059.py",
+  "report": "reports/testing-059.html",
+  "actual": [
+    "Revision/Resume accept unknown source_urls with HTTP200 and silently discard new B.",
+    "With supplemental web query and one additional call, only existing A is fetched; B absent.",
+    "Both revision/resume ended partial, not completed. Initial A task and separate new B task completed normally.",
+    "No app edits, external network/model calls or production DB access."
+  ],
+  "target_contract": "reports/leader-incremental-url-contract-059.html",
+  "target_is_not_implemented_evidence": true,
+  "next_independent_cases": [
+    "A to B fetch B only, retain A and historic bytes",
+    "exact duplicate URL without extra reservation; path/query differences retained",
+    "zero/one new-call budget, explicit pending URLs, no borrowing old capacity",
+    "per-URL failure/unknown/cancel and restart recovery; never reread successful items automatically",
+    "URL/domain rejection before dispatch",
+    "legacy signed draft hash preserved",
+    "assessment-only plus new URLs rejected before dispatch",
+    "actual API/MCP/original UI agreement"
+  ],
+  "handoff_note": "Shared workspace handoff for coding; report and reproduction are already committed. No application modifications by testing."
+}
