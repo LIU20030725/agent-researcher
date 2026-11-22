@@ -54,4 +54,13 @@
   &quot;checks&quot;: &quot;npm run typecheck --prefix frontend exit0; node scripts/check_next_archive.cjs 4 groups passed&quot;,
   &quot;build&quot;: &quot;本次源码改变后尚未重建；1219b93 构建通过仅属于上一冻结&quot;,
   &quot;runtime&quot;: &quot;未启动服务或浏览器；原审批拒绝保持，不重试&quot;
+}</pre><h2>testing075 两项修复</h2><pre>{
+  &quot;UI075-P2-01&quot;: &quot;model_run.status=running 时 write 阶段为 active；未执行 read 阶段不伪造完成。&quot;,
+  &quot;UI075-P2-02&quot;: &quot;verified_no_incremental=声明已核实无新增费用（非账单核验）；incurs_fee=声明会产生费用（非账单核验）；unknown 仍为未知。&quot;,
+  &quot;checks&quot;: [
+    &quot;typecheck exit0&quot;,
+    &quot;scripts/check_next_075_regressions.cjs: 2 regression groups passed&quot;,
+    &quot;scripts/check_next_archive.cjs: 4 groups passed again&quot;
+  ],
+  &quot;scope&quot;: &quot;作者针对 testing075 同一输入的纯函数复现；未覆盖独立测试证据，也不声称独立验收通过。未启动服务、浏览器或模型来源调用。&quot;
 }</pre></html>

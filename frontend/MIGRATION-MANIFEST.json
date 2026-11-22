@@ -310,7 +310,7 @@
     },
     {
       "path": "lib/research/labels.ts",
-      "sha256": "fd8707f586ee357a422f8e9d81a5d0bedfd485bf88881c39d68c3c920f4f73c1",
+      "sha256": "4e9ac03eddc7b13d2d90e0fab4497e84a1b90d86f36f73295681fa9b7d041d23",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -322,7 +322,7 @@
     },
     {
       "path": "lib/research/local.ts",
-      "sha256": "78d5bb2d9035f851ebef5f4909cd55664fb5765ecb205d84de10a1467b96640b",
+      "sha256": "0c42fdefbc5ac6b9a0b45835f2f2aec1e82e6faed71457bd100626b3f6cf9a8d",
       "upstream_sha256": null,
       "change": "added"
     },

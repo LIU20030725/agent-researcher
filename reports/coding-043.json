@@ -1,6 +1,6 @@
 {
   "batch": "043",
-  "status": "Archive state filter repaired; typecheck and 4 pure-function groups passed; new build pending",
+  "status": "Archive and testing075 defects fixed; new source frozen pending production build",
   "changes": [
     "真实产品首页、设置、归档、任务、澄清、证据、无障碍标签中文化",
     "只映射显示标签，不改协议枚举、用户内容或来源内容",
@@ -54,5 +54,15 @@
     "checks": "npm run typecheck --prefix frontend exit0; node scripts/check_next_archive.cjs 4 groups passed",
     "build": "本次源码改变后尚未重建；1219b93 构建通过仅属于上一冻结",
     "runtime": "未启动服务或浏览器；原审批拒绝保持，不重试"
+  },
+  "testing075_fixes": {
+    "UI075-P2-01": "model_run.status=running 时 write 阶段为 active；未执行 read 阶段不伪造完成。",
+    "UI075-P2-02": "verified_no_incremental=声明已核实无新增费用（非账单核验）；incurs_fee=声明会产生费用（非账单核验）；unknown 仍为未知。",
+    "checks": [
+      "typecheck exit0",
+      "scripts/check_next_075_regressions.cjs: 2 regression groups passed",
+      "scripts/check_next_archive.cjs: 4 groups passed again"
+    ],
+    "scope": "作者针对 testing075 同一输入的纯函数复现；未覆盖独立测试证据，也不声称独立验收通过。未启动服务、浏览器或模型来源调用。"
   }
 }
