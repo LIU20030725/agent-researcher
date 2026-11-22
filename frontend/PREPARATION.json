@@ -1,0 +1,23 @@
+{
+  "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "source": "upstream/frontend/nextjs",
+  "copied_directories": [
+    "lib",
+    "helpers",
+    "public",
+    "app/(gr)"
+  ],
+  "copied_configs": [
+    "tailwind.config.ts",
+    "postcss.config.mjs",
+    "tsconfig.json"
+  ],
+  "status": "source preparation only; API adaptation and external-request removal pending; not runnable product acceptance",
+  "changes": [
+    "minimal root layout without analytics",
+    "same font families via local npm fonts",
+    "exact dependency requests pending registry verification and package-lock",
+    "same-origin content policy; no service startup"
+  ],
+  "license": "Original upstream declarations retained where copied; project license not inferred."
+}

@@ -1058,5 +1058,42 @@
     "service_starts": 0,
     "product_changes": 0,
     "conclusion": "No newly identified autonomous mandatory fix. Remaining meaningful release validation requires configured real model/source/host/fee evidence, user UI acceptance, or removal of existing deployment/stdio execution hold. Specific limited evidence gaps are documented, not promoted into optional feature work."
+  },
+  "next_ui_migration": {
+    "status": "implementation_and_production_build_complete_preview_validation_pending",
+    "report": "reports/coding-042.html",
+    "rejection": {
+      "action": "Combined prepare command: copy pinned Next source to frontend, create local project configuration/font dependencies, then npm install from official registry",
+      "reason": "blocked by policy; no specific reason provided",
+      "response": "No splitting, alternate-tool replay, deployment or stdio retry"
+    },
+    "frontend_exists": true,
+    "preview": null,
+    "upstream_clean": true,
+    "preview_handoff": {
+      "frontend_command": "npm run start --prefix frontend",
+      "url": "http://127.0.0.1:3100",
+      "backend_env": "RESEARCH_UI_BACKEND=http://127.0.0.1:8767; RESEARCH_UI_ALLOW_WRITES=1 only for explicitly authorized isolated backend",
+      "default": "read-only proxy to 8767; existing main8765 untouched"
+    },
+    "implemented": [
+      "pinned original components/local original-family fonts",
+      "task create/list/restore/poll/cancel/revisions/recovery",
+      "clarification version/save/auditable condition patches/stable launch key",
+      "evidence/host provenance/export",
+      "generated-file ignore rules"
+    ],
+    "checks": [
+      "npm run typecheck --prefix frontend: exit0",
+      "npm run build --prefix frontend: exit0"
+    ],
+    "real_source_model_calls": 0,
+    "evidence": "reports/coding-042.json",
+    "browser_check_command": "node scripts/check_nextjs_ui.cjs",
+    "leader_review_fixes": [
+      "Readable condition table now implemented",
+      "Malformed http URL safely filtered with try/catch"
+    ],
+    "manifest": "frontend/MIGRATION-MANIFEST.json"
   }
 }

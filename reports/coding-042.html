@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Next.js migration — coding 042</title><style>body{background:#eee7d8;color:#1a1612;font:16px/1.6 Georgia;margin:48px auto;max-width:920px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}h1{font-size:34px}</style><h1>Original Next.js UI migration</h1><p>Actual pinned components, local original-family fonts, controlled local API adapter and enhanced workflows are implemented. Production build and TypeScript checks pass. Running preview/browser acceptance remains pending; this report is not a passing visual acceptance.</p><pre>{
+  &quot;batch&quot;: &quot;042&quot;,
+  &quot;status&quot;: &quot;implementation_and_production_build_complete_preview_validation_pending&quot;,
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;frontend_files&quot;: 122,
+  &quot;unchanged_upstream_files&quot;: 89,
+  &quot;build&quot;: &quot;npm run build --prefix frontend: exit 0&quot;,
+  &quot;typecheck&quot;: &quot;npm run typecheck --prefix frontend: exit 0&quot;,
+  &quot;preview_url&quot;: &quot;http://127.0.0.1:3100&quot;,
+  &quot;preview_command&quot;: &quot;npm run start --prefix frontend&quot;,
+  &quot;preview_running&quot;: false,
+  &quot;browser_checks&quot;: &quot;scripts/check_nextjs_ui.cjs prepared; requires leader-authorized preview&quot;,
+  &quot;source_model_calls&quot;: 0,
+  &quot;upstream_tracked_clean&quot;: true,
+  &quot;main_8765_unchanged&quot;: true,
+  &quot;feature_groups&quot;: &quot;U01–U16 implemented for testing; independent R/M acceptance not claimed&quot;,
+  &quot;limits&quot;: [
+    &quot;Browser render, downloads and interactions not yet executed against running preview.&quot;,
+    &quot;Live model, source, billing, persistence and cross-process idempotency acceptance are not established by UI build.&quot;,
+    &quot;Existing 8765 backend not restarted or upgraded.&quot;
+  ]
+}</pre></html>

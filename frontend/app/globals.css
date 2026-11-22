@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body{margin:0;background:#EEE7D8;}
+.gr-local-fonts{--font-display:"Gelasio";--font-body:"Instrument Sans Variable";--font-code:"JetBrains Mono Variable";}

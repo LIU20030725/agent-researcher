@@ -1,0 +1,22 @@
+{
+  "batch": "042",
+  "status": "implementation_and_production_build_complete_preview_validation_pending",
+  "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "frontend_files": 122,
+  "unchanged_upstream_files": 89,
+  "build": "npm run build --prefix frontend: exit 0",
+  "typecheck": "npm run typecheck --prefix frontend: exit 0",
+  "preview_url": "http://127.0.0.1:3100",
+  "preview_command": "npm run start --prefix frontend",
+  "preview_running": false,
+  "browser_checks": "scripts/check_nextjs_ui.cjs prepared; requires leader-authorized preview",
+  "source_model_calls": 0,
+  "upstream_tracked_clean": true,
+  "main_8765_unchanged": true,
+  "feature_groups": "U01–U16 implemented for testing; independent R/M acceptance not claimed",
+  "limits": [
+    "Browser render, downloads and interactions not yet executed against running preview.",
+    "Live model, source, billing, persistence and cross-process idempotency acceptance are not established by UI build.",
+    "Existing 8765 backend not restarted or upgraded."
+  ]
+}

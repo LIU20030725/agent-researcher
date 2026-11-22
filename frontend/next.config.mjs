@@ -1,0 +1,1 @@
+export default { poweredByHeader:false, experimental:{cpus:2}, async headers(){return [{source:"/:path*",headers:[{key:"Content-Security-Policy",value:"connect-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'"}]}]}};
