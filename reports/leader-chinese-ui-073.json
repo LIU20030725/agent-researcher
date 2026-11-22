@@ -1,0 +1,34 @@
+{
+  "scope": "Chinese original-style UI and no-cost regression",
+  "source_freeze": "00458de",
+  "build_id": "8OXz0hlpvISuFPGWgSumB",
+  "build": "passed, including TypeScript validation",
+  "presentation_checks": "3 groups passed; no browser or network",
+  "independent_backend_checks": [
+    "reports/testing-072-backend.json",
+    "reports/testing-073-backend.json"
+  ],
+  "changes": [
+    "Chinese UI labels and accessible names; protocol/source prose preserved",
+    "Validated current-revision model assessment display with evidence binding",
+    "Source filter reset on revision change",
+    "Unknown elapsed time explicitly unrecorded",
+    "Archive filters use actual task statuses",
+    "Writing stage follows recorded model state",
+    "Fee declarations translated without implying billing verification"
+  ],
+  "browser": "not executed against the Chinese build",
+  "startup": "rejected by automatic approval: blocked by policy; no specific reason supplied",
+  "policy": "danger-full-access filesystem, approval never; escalation unavailable",
+  "main_ui": "old 3100 stopped for build; new 3100 not started",
+  "test_ui": "3101 not attempted after preceding startup rejection",
+  "real_source_calls": 0,
+  "real_model_calls": 0,
+  "full_acceptance": false,
+  "independent_pure_checks": {
+    "freeze": "00458de",
+    "passed": 14,
+    "failed": 0,
+    "report": "reports/testing-nextjs-retest-076.html"
+  }
+}
