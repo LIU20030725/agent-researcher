@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T16:07:33.957480+08:00",
-  "phase": "text_excerpt dedup P2 fix frozen separately; UI P3 at5e809c7; original60b96c1 independent protocol testing continues; undeployed",
-  "latest_commit": "ca644dc",
-  "latest_report": "reports/coding-034.html",
+  "updated_at": "2026-11-22T16:17:19.707327+08:00",
+  "phase": "Separate freezes: YouTube safe diagnostics2887a78; historical body/hash dedupca63646; independent tests pending; no deployment",
+  "latest_commit": "ca63646",
+  "latest_report": "reports/coding-036.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -961,6 +961,24 @@
     "incremental_regression": 10,
     "independent_retest": "pending",
     "paired_ui_commit": "5e809c7",
+    "deployed": false
+  },
+  "youtube_failure_diagnostics": {
+    "commit": "2887a78",
+    "report": "reports/coding-035.html",
+    "checks": 9,
+    "youtube_regression": 9,
+    "root060_cause": "still unknown; not claimed fixed",
+    "independent_retest": "pending",
+    "deployed": false
+  },
+  "historical_read_evidence_fix": {
+    "commit": "ca63646",
+    "report": "reports/coding-036.html",
+    "checks": 7,
+    "incremental_regression": 10,
+    "scope": "synthetic malformed historical records only; depth + nonempty body + response hash",
+    "independent_retest": "pending",
     "deployed": false
   }
 }
