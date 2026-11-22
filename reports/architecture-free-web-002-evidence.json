@@ -1,0 +1,211 @@
+{
+  "queries": [
+    "anomalib",
+    "工业视觉缺陷检测开源",
+    "\"visual anomaly detection\" open source"
+  ],
+  "maximum_requests": 3,
+  "actual_requests_attempted": 3,
+  "model_calls": 0,
+  "total_wall_seconds": 2.703,
+  "results": [
+    {
+      "name": "bing_rss_002_1",
+      "url": "https://www.bing.com/search?q=anomalib&format=rss",
+      "proxy": "http://127.0.0.1:4780",
+      "started": "2026-11-22T07:49:33.760720+00:00",
+      "retries": 0,
+      "redirects_followed": 0,
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "location": null,
+      "bytes": 5607,
+      "sha256": "0d8ed1f4b75857b14abb914f75910a73da9fe7d0dbcd898426d03c8384844344",
+      "results": [
+        {
+          "title": "Anomalib Documentation — Anomalib documentation",
+          "link": "https://anomalib.readthedocs.io/en/latest/",
+          "description": "Anomalib is a deep learning library that aims to collect state-of-the-art anomaly detection algorithms for benchmarking on both public and private datasets."
+        },
+        {
+          "title": "anomalib实战学习记录：安装及训练官方数据-CSDN博客",
+          "link": "https://blog.csdn.net/liyun52/article/details/140487055",
+          "description": "VIP 工业质检实战：用Anomalib在Win11上训练复杂火腿肠缺陷数据集（附完整代码与显存优化心得） 本文详细介绍了如何利用Anomalib框架在Win11环境下训练复杂火腿肠缺陷数据集，包括数据预处理、显存优化和工业部署实践。"
+        },
+        {
+          "title": "Anomalib：使用Anomalib 2.1.0训练自己的数据集进行异常检测_anomalib数据集-CSDN博客",
+          "link": "https://blog.csdn.net/FriendshipTang/article/details/150561799",
+          "description": "Anomalib是一个深刻的学习库，旨在收集国家的技术异常检测的算法为基准，在公共和私人数据集。 Anomalib提供了若干准备使用的实现的异常检测算法中描述的最近的文献，以及一套工具，便于发展和执行情况的定制模型。"
+        },
+        {
+          "title": "Anomalib：开启视觉异常检测的新篇章 - 知乎",
+          "link": "https://zhuanlan.zhihu.com/p/1898057766611982328",
+          "description": "什么是 Anomalib？ Anomalib 是一个专注于视觉异常检测的开源库，旨在为开发者、研究人员和工业用户提供一站式解决方案。 无论是检测生产线上的产品缺陷、监控视频中的异常行为，还是识别 医疗影像 中的病灶，Anomalib 都能胜任。"
+        },
+        {
+          "title": "基于 Anomalib 实现缺陷检测 (步骤 + 代码 + 加速) - 知乎",
+          "link": "https://zhuanlan.zhihu.com/p/1939400215238014650",
+          "description": "Anomalib 的核心旨在检测异常——视觉数据中偏离“正常”的模式或特征。 与需要每种缺陷类型的标记示例的传统分类模型不同，Anomalib 使用无监督和半监督学习技术。"
+        },
+        {
+          "title": "Anomalib: A Deep Learning Library for Anomaly Detection",
+          "link": "https://arxiv.org/abs/2202.08341",
+          "description": "With reproducibility and modularity in mind, this open-source library provides algorithms from the literature and a set of tools to design custom anomaly detection algorithms via a plug-and-play approach."
+        },
+        {
+          "title": "anomalib · PyPI",
+          "link": "https://pypi.org/project/anomalib/",
+          "description": "Anomalib is a deep learning library that aims to collect state-of-the-art anomaly detection algorithms for benchmarking on both public and private datasets."
+        },
+        {
+          "title": "【重磅升级】工业异常检测库 Anomalibv2.0正式发布-腾讯云开发者社区-腾讯云",
+          "link": "https://cloud.tencent.com/developer/article/2649789",
+          "description": "Anomalib 是一个深度学习库，旨在收集最先进的异常检测算法，以便在公共和私有数据集上进行基准测试。 Anomalib 提供了几个预先实现的异常检测算法的实现，这些算法描述在最近的研究文献中，还提供了一套工具，以促进自定义模型的开发和实施。"
+        },
+        {
+          "title": "Anomalib: A Deep Learning Library for Anomaly Detection",
+          "link": "https://ieeexplore.ieee.org/abstract/document/9897283",
+          "description": "Anomalib comprises state-of-the-art anomaly detection algorithms that achieve top performance on the benchmarks and that can be used off-the-shelf. In addition, the library provides components to design custom algorithms that could be tailored towards specific needs."
+        },
+        {
+          "title": "Anomalib：使用Anomalib 2.1.0训练自己的数据集进行异常检测",
+          "link": "https://blog.51cto.com/u_15953612/14163672",
+          "description": "Anomalib是一个深刻的学习库，旨在收集国家的技术异常检测的算法为基准，在公共和私人数据集。 Anomalib提供了若干准备使用的实现的异常检测算法中描述的最近的文献，以及一套工具，便于发展和执行情况的定制模型。"
+        }
+      ],
+      "elapsed_seconds": 2.703
+    },
+    {
+      "name": "bing_rss_002_2",
+      "url": "https://www.bing.com/search?q=%E5%B7%A5%E4%B8%9A%E8%A7%86%E8%A7%89%E7%BC%BA%E9%99%B7%E6%A3%80%E6%B5%8B%E5%BC%80%E6%BA%90&format=rss",
+      "proxy": "http://127.0.0.1:4780",
+      "started": "2026-11-22T07:49:34.571223+00:00",
+      "retries": 0,
+      "redirects_followed": 0,
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "location": null,
+      "bytes": 6350,
+      "sha256": "f9ccb263cbd1d39d4beeb1b40450c73d964fafd1f3082496b962605e8aaa6684",
+      "results": [
+        {
+          "title": "Tracking Your Shipment or Packages | FedEx",
+          "link": "https://www.fedex.com/en-us/tracking.html",
+          "description": "Where is my package? Enter your FedEx tracking number, track by reference, obtain proof of delivery, or TCN. See FedEx Express, Ground, Freight, and Custom Critical tracking services."
+        },
+        {
+          "title": "How to Return a Defective Service Part to Dell After Receiving a ...",
+          "link": "https://www.dell.com/support/kbdoc/en-us/000178919/returning-service-parts-to-dell-us-only",
+          "description": "Do one of the following: Place the package in a residential mailbox. Drop the package in a USPS mailbox. Take the package to a Post Office. Schedule a pickup with USPS. Drop the package at a FedEx Service Station or an authorized FedEx shipping site. Step 6. Keep your tracking record Keep a record of your return waybill number."
+        },
+        {
+          "title": "Shipped duplicate system under same Tracking number - Dell",
+          "link": "https://www.dell.com/community/en/conversations/customer-care/shipped-duplicate-system-under-same-tracking-number/647f5deaf4ccf8a8de907f98",
+          "description": "Shipped duplicate system under same Tracking number First time ordering a Dell has turned into a colossal nightmare that involves both FedEx and Dell. I ordered one computer. Dell shipped 2 to me under identical tracking numbers, in identical boxes, with identical packing lists."
+        },
+        {
+          "title": "Truckingboards | The Premier LTL Trucking Forum & Driver Community",
+          "link": "https://www.truckingboards.com/bb/",
+          "description": "The premier LTL trucking forum and community. Connect with professional drivers, discuss general trucking, freight companies, gear, and daily life on the road. Join the conversation today!"
+        },
+        {
+          "title": "What Is FedEx Tracking Scam — How to Remove It",
+          "link": "https://sensorstechforum.com/fedex-tracking-scam/",
+          "description": "The FedEx tracking scam is a type of phishing scam that uses the FedEx tracking system to fool unsuspecting victims into providing personal and financial information. The scammer will create a fake tracking number and send it to the victim, claiming that they have an important package that needs to be tracked."
+        },
+        {
+          "title": "FedEx Freight | - Fedex | Truckingboards | The Premier LTL Trucking ...",
+          "link": "https://www.truckingboards.com/bb/threads/fedex.9274/",
+          "description": "This thread is closed. All threads automatically lock after 200 replies or 3 months of inactivity. Create a fresh thread to continue the discussion. Jeff Everyday is Saturday Administrator PREMIUM Super Administrator Oct 21, 2006 #1 fedex kinkos fedex fedex ground fedex freight fedex jobs fedex track fedex field fedex location fedex career com fedex site web fedex kinko fedex employment fedex ..."
+        },
+        {
+          "title": "FedEx 追跡詐欺とは — 削除する方法 - SensorsTechForum.com",
+          "link": "https://sensorstechforum.com/ja/fedex-tracking-scam/",
+          "description": "The FedEx Tracking Scam is a malware infection that is being spread on the Internet by unknown computer hackers."
+        },
+        {
+          "title": "Dell Order Support Frequently Asked Questions | FAQs",
+          "link": "https://www.dell.com/support/contents/en-us/article/esupport-order-support/frequently-asked-questions",
+          "description": "Tracking Information: Carriers may occasionally recycle or reuse tracking numbers. If an older delivery date appears on the tracking number, allow 24 hours for the waybill information to update. Which shipping methods and carriers are available? Shipping Methods We offer three shipping options: Standard Ground, Expedited, and Express Shipping."
+        },
+        {
+          "title": "In Services Parts Return | Dell US",
+          "link": "https://www.dell.com/support/Contents/en-us/article/warranty/warranty-parts-return",
+          "description": "Keep a record of your return Ground waybill or SmartPost number for tracking. Before you return storage hardware (CPU, hard disks) or devices containing storage hardware to us, make sure to back up your data. Remove any confidential, proprietary or personal information, and removable media such as floppy disks, CDs or PC Cards."
+        },
+        {
+          "title": "A week of \"out for delivery\" stop using FedEx",
+          "link": "https://www.dell.com/community/en/conversations/inspiron/a-week-of-out-for-delivery-stop-using-fedex/66500062d8f8be5741e32c0a",
+          "description": "Dell has insured shipping with FedEx. Your order will be replaced if something was happened to the original shipment. Besides waiting for Dell support agent working with FedEx to track the order on your behalf, nothing customers could do to change what have had happened. However, you will have a choice in case of the current shipment becomes undeliverable due to loss or damage You can accept ..."
+        }
+      ],
+      "elapsed_seconds": 1.875
+    },
+    {
+      "name": "bing_rss_002_3",
+      "url": "https://www.bing.com/search?q=%22visual+anomaly+detection%22+open+source&format=rss",
+      "proxy": "http://127.0.0.1:4780",
+      "started": "2026-11-22T07:49:35.198721+00:00",
+      "retries": 0,
+      "redirects_followed": 0,
+      "status": 200,
+      "content_type": "text/xml; charset=utf-8",
+      "location": null,
+      "bytes": 4497,
+      "sha256": "9889d647420e5c908f5a7c6702b759d86a8243667f7e8e19be0d340d571559ae",
+      "results": [
+        {
+          "title": "Visual Studio Code - Build what comes next",
+          "link": "https://code.visualstudio.com/",
+          "description": "Code with precision, collaborate with or orchestrate a team of agents, and continue your work wherever you are. Write, debug, test, and refactor without breaking your flow. Rich language support, precise navigation, and integrated debuggers keep you close to your code. Learn more about editing code."
+        },
+        {
+          "title": "Visual Studio: IDE and Code Editor for Software Development",
+          "link": "https://visualstudio.microsoft.com/",
+          "description": "Visual Studio dev tools & services make app development easy for any developer, on any platform & language. Develop with our code editor or IDE anywhere for free."
+        },
+        {
+          "title": "Visual Studio Downloads for Windows",
+          "link": "https://visualstudio.microsoft.com/downloads/",
+          "description": "Download Visual Studio IDE for free. Try out Visual Studio Professional or Enterprise editions."
+        },
+        {
+          "title": "Download Visual Studio Code - Free AI Code Editor for Mac, Linux, Windows",
+          "link": "https://code.visualstudio.com/download",
+          "description": "Download Visual Studio Code for free on Linux, macOS, and Windows. The open source AI code editor for agent-first development, with built-in multi-agent workflows and AI-powered coding."
+        },
+        {
+          "title": "Latest Supported Visual C++ Redistributable Downloads",
+          "link": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170",
+          "description": "If you need to install Visual C++ Runtime libraries with you app, this article includes downloads for ARM64, x86, and x64, plus legacy packages."
+        },
+        {
+          "title": "VISUAL Definition & Meaning - Merriam-Webster",
+          "link": "https://www.merriam-webster.com/dictionary/visual",
+          "description": "The meaning of VISUAL is of, relating to, or used in vision. How to use visual in a sentence."
+        },
+        {
+          "title": "Visual Studio - Wikipedia",
+          "link": "https://en.wikipedia.org/wiki/Visual_Studio",
+          "description": "Visual Studio is an integrated development environment (IDE) developed by Microsoft. It is used to develop computer programs including websites, web apps, web services and mobile apps."
+        },
+        {
+          "title": "VISUAL | English meaning - Cambridge Dictionary",
+          "link": "https://dictionary.cambridge.org/dictionary/english/visual",
+          "description": "VISUAL definition: 1. relating to seeing: 2. something such as a picture, photograph, or piece of film used to give a…. Learn more."
+        },
+        {
+          "title": "Search Images - Bing",
+          "link": "https://www.bing.com/camera",
+          "description": "The photos you provide may be used to improve Bing image processing services."
+        },
+        {
+          "title": "Visual - definition of visual by The Free Dictionary",
+          "link": "https://www.thefreedictionary.com/visual",
+          "description": "Visual means 'relating to sight'. Visual jokes are an increasing part of modern fashion."
+        }
+      ],
+      "elapsed_seconds": 1.25
+    }
+  ]
+}
