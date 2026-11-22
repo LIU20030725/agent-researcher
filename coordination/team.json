@@ -5,8 +5,8 @@
   "acceptance": "01a1fec1-752f-70c1-b267-58ba271cfeea",
   "hostId": "local",
   "status": "active",
-  "phase": "Local build integrity accepted; remaining full-product evidence review",
-  "current_scope": "Acceptance095 closes only local build/install integrity subgate with testing069-070 eight groups. Next safe work: assess existing source samples and identify concrete coverage gaps; no repeat green build tests. Real model/comparison, deployment, host and visual gates remain.",
+  "phase": "Awaiting external prerequisites for real research and full acceptance",
+  "current_scope": "coding040 bounded entry review found no new required code defect; acceptance095 local build subgate and096 saved-field relevance review completed. No active role work remains. Need exact model/config/budget, real source/host evidence, visual confirmation and resolution of prior deployment/stdio holds. Do not repeat green tests or invent optional scope.",
   "latest_real_scenario": "reports/leader-source-coverage-065.html",
   "latest_real_ui": "reports/leader-readable-host-ui-066.html",
   "latest_independent_test": "reports/testing-build-069-070.html",
@@ -14,7 +14,7 @@
   "constraint": "no added non-token spending",
   "patent_adapter_agent": "/root/patent_adapter",
   "youtube_adapter_agent": "/root/youtube_adapter",
-  "latest_acceptance": "reports/acceptance-095-local-build-final.html",
+  "latest_acceptance": "reports/acceptance-096-saved-source-relevance.html",
   "latest_root_audit": "reports/leader-live-incremental-062.html",
   "clarification": "Integration34 and fixes21 independent checks; native053 positive path; scoped acceptance065 closure; real research quality pending",
   "deep": "testing042 52/52 +043 regression16/16; root047 isolated actual UI; real quality and full defaults pending",
@@ -27,5 +27,10 @@
   "body_evidence": "48185c8; testing054 8 groups; actual UI057; scoped independent acceptance077 closed, no model quality or deployment claim",
   "free_web": "Audit002 exact entity anomalib relevant10/10; two broad queries0/10; general keyword search not restored; no automatic fallback",
   "deployment": "coding031 read-only readiness:23 tasks none active;3 selected hashes unchanged; no backup/restart. Automatic review rejected report-generation command containing illustrative deployment code; specific reason absent. No split retry.",
-  "youtube_diagnostic": "98a49e8 one diagnostic GET200, raw hash preserved; frozen offline parse17; original060 failure cause unknown, not service repair"
+  "youtube_diagnostic": "98a49e8 one diagnostic GET200, raw hash preserved; frozen offline parse17; original060 failure cause unknown, not service repair",
+  "blocked_audit": {
+    "basis": "First terminal role review establishing no further identified safe autonomous repair; goal remains active pending threshold",
+    "evidence": "reports/coding-040.html",
+    "consecutive_impasse_turns": 1
+  }
 }
