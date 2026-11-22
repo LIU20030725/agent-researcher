@@ -1,0 +1,33 @@
+{
+  "role": "testing",
+  "iteration": "066-067",
+  "freeze": "f4dbcbb",
+  "plan": "reports/testing-host-discovery-plan-065.html",
+  "state": "offline scoped checks passed; new stdio transport not executed",
+  "plan_groups": 18,
+  "groups_completed_at_planned_scope": 17,
+  "partial_group": {
+    "id": "HD15",
+    "passed": "Actual FastMCP mutation argument models, advertised extra-forbid schemas, strict nested input, create/export provenance, in-process ASGI request bridge",
+    "not_executed": "New isolated MCP stdio subprocess for this freeze; prior batches do not substitute"
+  },
+  "core_report": "reports/testing-066.html",
+  "transport_ui_report": "reports/testing-067.html",
+  "core_checks_passed": 15,
+  "inprocess_checks_passed": 2,
+  "ui_subchecks_passed": 4,
+  "product_failures": [],
+  "tool_rejection": {
+    "action": "PowerShell/Python command generating tests/testing_host_transport_067.py and tests/testing_legacy_briefs_067.py from existing subprocess harness plus new MCP cases",
+    "result": "blocked by policy",
+    "specific_reason": "not supplied",
+    "executed": false,
+    "retry": "No split/replay; changed to in-process no service/MCP subprocess architecture"
+  },
+  "limits": [
+    "No real host discovery, fee/billing verification, live sources, models, production DB or deployment.",
+    "Fake receipts/free-status remain client declarations; source title/snippet excluded from evidence/model source payload.",
+    "UI runs frozen extension on original pinned HTML with upstream scripts removed and browser-intercepted saved API responses; no integrated current-server UI claim.",
+    "Schema/request validation pass is not host-installed plugin discovery or stdio transport acceptance."
+  ]
+}

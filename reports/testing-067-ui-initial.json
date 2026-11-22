@@ -1,0 +1,118 @@
+{
+  "freeze": "f4dbcbb",
+  "js_sha256": "f970b869c893559e4bd0a84402aa154f999c1ef3c3e114735ce8797e9e182ea2",
+  "checks": [
+    {
+      "name": "HD16 current provenance safe text no active injected HTML host/plugin null accounting",
+      "status": "pass"
+    },
+    {
+      "name": "HD16 historical revision renders its own preserved provenance no newer URL ingestion",
+      "status": "pass"
+    },
+    {
+      "name": "HD16 failed and zero-budget unread remain declared candidate states not body docs",
+      "status": "pass"
+    },
+    {
+      "name": "HD16 no POST external resource request or JS exception",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(requests.every(r=>r.method==='GET'))\n"
+    }
+  ],
+  "requests": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "path": "/site/styles.css"
+    },
+    {
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "path": "/extension/research.js"
+    },
+    {
+      "path": "/extension/research.css"
+    },
+    {
+      "path": "/api/sources"
+    },
+    {
+      "path": "/api/research/ce08dc19ebbc4b5c94e5421e29ea2bfd"
+    },
+    {
+      "path": "/api/sources"
+    },
+    {
+      "path": "/"
+    },
+    {
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "path": "/site/styles.css"
+    },
+    {
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "path": "/extension/research.js"
+    },
+    {
+      "path": "/extension/research.css"
+    },
+    {
+      "path": "/api/sources"
+    },
+    {
+      "path": "/api/research/132090dd856741be993efaea61279dac"
+    },
+    {
+      "path": "/api/sources"
+    },
+    {
+      "path": "/"
+    },
+    {
+      "path": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "path": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "path": "/site/styles.css"
+    },
+    {
+      "path": "/static/gptr-logo.png"
+    },
+    {
+      "path": "/extension/research.js"
+    },
+    {
+      "path": "/extension/research.css"
+    },
+    {
+      "path": "/api/sources"
+    },
+    {
+      "path": "/api/research/a48177a8d6014c079e8ea8622f5b1b58"
+    },
+    {
+      "path": "/api/sources"
+    }
+  ],
+  "blocked": [],
+  "errors": [],
+  "scope": "Actual frozen extension on pinned original HTML with original scripts removed, controlled saved API responses via browser interception. No local HTTP server or service subprocess; rendering only, not host discovery or integrated stdio."
+}

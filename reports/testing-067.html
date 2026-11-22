@@ -1,0 +1,265 @@
+<!doctype html><meta charset="utf-8"><h1>067 宿主来历签名、FastMCP参数与原UI</h1><p>固定f4dbcbb。复现 python tests/testing_host_inprocess_067.py；node tests/testing_host_ui_067.cjs。HD12三版旧签名通过；HD16四项当前/历史/失败未读/安全渲染通过；HD15实际FastMCP参数模型六入口严格拒绝及ASGI桥接通过，但新stdio子进程未运行。</p><p>自动审批拒绝生成含隔离服务/MCP子进程编排的测试脚本命令，只返回blocked by policy，无具体原因。命令未执行；未拆分重试。替代范围为同进程ASGI与FastMCP，不冒充stdio。浏览器使用全部拦截的保存夹具，未启动服务。</p><img style="max-width:900px" src="testing-067-ui-history.png"><img style="max-width:900px" src="testing-067-ui-coverage.png"><pre>{
+  &quot;iteration&quot;: 67,
+  &quot;freeze&quot;: &quot;f4dbcbb&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;HD12 three old signed schemas ready start prepared recovery exact immutable rows&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;HD15 FastMCP actual argument models six top boundaries nested extras no ASGI dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;legacy&quot;: &quot;6 real archived ready/prepared records across48185c8,5cc203d,ca63646; signed fieldset/hash/immutable rows retained; new ASGI lifespan recovery no source dispatch.&quot;,
+    &quot;mcp&quot;: {
+      &quot;six_mutation_schemas_extra_forbid&quot;: true,
+      &quot;nested_rejected_before_bridge&quot;: true,
+      &quot;provenance_create_export&quot;: true,
+      &quot;transport&quot;: &quot;FastMCP.call_tool -&gt; patched request bridge -&gt; actual ASGI TestClient; NOT stdio subprocess&quot;
+    }
+  },
+  &quot;api_bridge_calls&quot;: [
+    {
+      &quot;path&quot;: &quot;/api/clarifications/1c4428be76574125872ac0c5be0c8f19&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/1c4428be76574125872ac0c5be0c8f19/start&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/1c4428be76574125872ac0c5be0c8f19/start&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/ec18dd3bb26a4fca86103e119503f16f&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/dc052f4c4fd64e4c867ca24a33f0331f&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/adcb4c0a200144618e307e6a3b04368e&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/8178d524724d49acb5df07dd8d7f3ae1&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/8178d524724d49acb5df07dd8d7f3ae1/start&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/8178d524724d49acb5df07dd8d7f3ae1/start&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/9b1dba6adcba460eb2be8c4b66978279&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/615574f112f344019af4575a6fe4351b&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/df5d94b41a694ee78c885f7a304cfa4e&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/2a0630d26ee24950b3e1113de6823374&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/2a0630d26ee24950b3e1113de6823374/start&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/2a0630d26ee24950b3e1113de6823374/start&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/d5f50c58db49481c96ad99fdf90c1ee4&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications/f92785960da24e8db4358295eacd5b03&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/8cbd3427d07340878c09795f73f723d4&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/clarifications&quot;,
+      &quot;method&quot;: &quot;POST&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/api/research/d96f53cd424044779ba1ee1673a2d7c0/export?format=json&quot;,
+      &quot;method&quot;: &quot;GET&quot;
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;limits&quot;: [
+    &quot;Automatic approval rejected generating prior subprocess integration harness, reason only blocked by policy. Command never ran; no split/retry.&quot;,
+    &quot;This replacement uses in-process aliased old packages and ASGI TestClient; no new server or MCP subprocess. Actual FastMCP validation tested, stdio transport remains unexecuted for this freeze.&quot;,
+    &quot;HD16 UI separately executed. No real host discovery/billing/source/model.&quot;
+  ],
+  &quot;ui&quot;: {
+    &quot;freeze&quot;: &quot;f4dbcbb&quot;,
+    &quot;js_sha256&quot;: &quot;f970b869c893559e4bd0a84402aa154f999c1ef3c3e114735ce8797e9e182ea2&quot;,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;HD16 current provenance safe text no active injected HTML host/plugin null accounting&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;name&quot;: &quot;HD16 historical revision renders its own preserved provenance no newer URL ingestion&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;name&quot;: &quot;HD16 failed and budget-limited unread remain declared candidate states not body docs&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;name&quot;: &quot;HD16 no POST external resource request or JS exception&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      }
+    ],
+    &quot;requests&quot;: [
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/styles.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.js&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/research/ce08dc19ebbc4b5c94e5421e29ea2bfd&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/styles.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.js&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/research/132090dd856741be993efaea61279dac&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/site/styles.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.js&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/extension/research.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/research/a48177a8d6014c079e8ea8622f5b1b58&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;path&quot;: &quot;/api/sources&quot;
+      }
+    ],
+    &quot;blocked&quot;: [],
+    &quot;errors&quot;: [],
+    &quot;scope&quot;: &quot;Actual frozen extension on pinned original HTML with original scripts removed, controlled saved API responses via browser interception. No local HTTP server or service subprocess; rendering only, not host discovery or integrated stdio.&quot;
+  },
+  &quot;initial_ui_harness_failure&quot;: &quot;Request logger saved req.method function rather than req.method() value, causing GET-only assertion to fail with undefined method. Initial UI JSON retained. Fixed logger only; all observed requests GET.&quot;,
+  &quot;status&quot;: &quot;HD12 passes; HD16 four rendering checks pass; HD15 actual FastMCP arguments and ASGI bridge pass, new stdio not executed&quot;
+}</pre>

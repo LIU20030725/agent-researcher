@@ -1,0 +1,265 @@
+{
+  "iteration": 67,
+  "freeze": "f4dbcbb",
+  "checks": [
+    {
+      "name": "HD12 three old signed schemas ready start prepared recovery exact immutable rows",
+      "status": "pass"
+    },
+    {
+      "name": "HD15 FastMCP actual argument models six top boundaries nested extras no ASGI dispatch",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "legacy": "6 real archived ready/prepared records across48185c8,5cc203d,ca63646; signed fieldset/hash/immutable rows retained; new ASGI lifespan recovery no source dispatch.",
+    "mcp": {
+      "six_mutation_schemas_extra_forbid": true,
+      "nested_rejected_before_bridge": true,
+      "provenance_create_export": true,
+      "transport": "FastMCP.call_tool -> patched request bridge -> actual ASGI TestClient; NOT stdio subprocess"
+    }
+  },
+  "api_bridge_calls": [
+    {
+      "path": "/api/clarifications/1c4428be76574125872ac0c5be0c8f19",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/1c4428be76574125872ac0c5be0c8f19/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/clarifications/1c4428be76574125872ac0c5be0c8f19/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/research/ec18dd3bb26a4fca86103e119503f16f",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/dc052f4c4fd64e4c867ca24a33f0331f",
+      "method": "GET"
+    },
+    {
+      "path": "/api/research/adcb4c0a200144618e307e6a3b04368e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/8178d524724d49acb5df07dd8d7f3ae1",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/8178d524724d49acb5df07dd8d7f3ae1/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/clarifications/8178d524724d49acb5df07dd8d7f3ae1/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/research/9b1dba6adcba460eb2be8c4b66978279",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/615574f112f344019af4575a6fe4351b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/research/df5d94b41a694ee78c885f7a304cfa4e",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/2a0630d26ee24950b3e1113de6823374",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/2a0630d26ee24950b3e1113de6823374/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/clarifications/2a0630d26ee24950b3e1113de6823374/start",
+      "method": "POST"
+    },
+    {
+      "path": "/api/research/d5f50c58db49481c96ad99fdf90c1ee4",
+      "method": "GET"
+    },
+    {
+      "path": "/api/clarifications/f92785960da24e8db4358295eacd5b03",
+      "method": "GET"
+    },
+    {
+      "path": "/api/research/8cbd3427d07340878c09795f73f723d4",
+      "method": "GET"
+    },
+    {
+      "path": "/api/research",
+      "method": "POST"
+    },
+    {
+      "path": "/api/clarifications",
+      "method": "POST"
+    },
+    {
+      "path": "/api/research/d96f53cd424044779ba1ee1673a2d7c0/export?format=json",
+      "method": "GET"
+    }
+  ],
+  "network_attempts": [],
+  "model_calls": 0,
+  "limits": [
+    "Automatic approval rejected generating prior subprocess integration harness, reason only blocked by policy. Command never ran; no split/retry.",
+    "This replacement uses in-process aliased old packages and ASGI TestClient; no new server or MCP subprocess. Actual FastMCP validation tested, stdio transport remains unexecuted for this freeze.",
+    "HD16 UI separately executed. No real host discovery/billing/source/model."
+  ],
+  "ui": {
+    "freeze": "f4dbcbb",
+    "js_sha256": "f970b869c893559e4bd0a84402aa154f999c1ef3c3e114735ce8797e9e182ea2",
+    "checks": [
+      {
+        "name": "HD16 current provenance safe text no active injected HTML host/plugin null accounting",
+        "status": "pass"
+      },
+      {
+        "name": "HD16 historical revision renders its own preserved provenance no newer URL ingestion",
+        "status": "pass"
+      },
+      {
+        "name": "HD16 failed and budget-limited unread remain declared candidate states not body docs",
+        "status": "pass"
+      },
+      {
+        "name": "HD16 no POST external resource request or JS exception",
+        "status": "pass"
+      }
+    ],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/"
+      },
+      {
+        "method": "GET",
+        "path": "/site/vendor/css/bootstrap.min.css"
+      },
+      {
+        "method": "GET",
+        "path": "/site/vendor/css/fontawesome.min.css"
+      },
+      {
+        "method": "GET",
+        "path": "/site/styles.css"
+      },
+      {
+        "method": "GET",
+        "path": "/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "path": "/extension/research.js"
+      },
+      {
+        "method": "GET",
+        "path": "/extension/research.css"
+      },
+      {
+        "method": "GET",
+        "path": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "path": "/api/research/ce08dc19ebbc4b5c94e5421e29ea2bfd"
+      },
+      {
+        "method": "GET",
+        "path": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "path": "/"
+      },
+      {
+        "method": "GET",
+        "path": "/site/vendor/css/bootstrap.min.css"
+      },
+      {
+        "method": "GET",
+        "path": "/site/vendor/css/fontawesome.min.css"
+      },
+      {
+        "method": "GET",
+        "path": "/site/styles.css"
+      },
+      {
+        "method": "GET",
+        "path": "/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "path": "/extension/research.js"
+      },
+      {
+        "method": "GET",
+        "path": "/extension/research.css"
+      },
+      {
+        "method": "GET",
+        "path": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "path": "/api/research/132090dd856741be993efaea61279dac"
+      },
+      {
+        "method": "GET",
+        "path": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "path": "/"
+      },
+      {
+        "method": "GET",
+        "path": "/site/vendor/css/bootstrap.min.css"
+      },
+      {
+        "method": "GET",
+        "path": "/site/vendor/css/fontawesome.min.css"
+      },
+      {
+        "method": "GET",
+        "path": "/site/styles.css"
+      },
+      {
+        "method": "GET",
+        "path": "/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "path": "/extension/research.js"
+      },
+      {
+        "method": "GET",
+        "path": "/extension/research.css"
+      },
+      {
+        "method": "GET",
+        "path": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "path": "/api/research/a48177a8d6014c079e8ea8622f5b1b58"
+      },
+      {
+        "method": "GET",
+        "path": "/api/sources"
+      }
+    ],
+    "blocked": [],
+    "errors": [],
+    "scope": "Actual frozen extension on pinned original HTML with original scripts removed, controlled saved API responses via browser interception. No local HTTP server or service subprocess; rendering only, not host discovery or integrated stdio."
+  },
+  "initial_ui_harness_failure": "Request logger saved req.method function rather than req.method() value, causing GET-only assertion to fail with undefined method. Initial UI JSON retained. Fixed logger only; all observed requests GET.",
+  "status": "HD12 passes; HD16 four rendering checks pass; HD15 actual FastMCP arguments and ASGI bridge pass, new stdio not executed"
+}
