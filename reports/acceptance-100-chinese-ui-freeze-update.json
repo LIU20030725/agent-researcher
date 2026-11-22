@@ -1,0 +1,27 @@
+{
+  "freeze": "00458de",
+  "verdict": "static update; no UI acceptance",
+  "source_sha256": {
+    "frontend/lib/research/archive.ts": "11c0c18fd13e95e8d7b8452062a9898091380fab8c4894d41896cfc3fe485226",
+    "frontend/lib/research/reports.ts": "1a00aa7cceb3655d08519dce90529ed5a45df9aafdf576b1a520f6e66bc02c05",
+    "frontend/lib/research/local.ts": "0c42fdefbc5ac6b9a0b45835f2f2aec1e82e6faed71457bd100626b3f6cf9a8d",
+    "frontend/lib/research/labels.ts": "4e9ac03eddc7b13d2d90e0fab4497e84a1b90d86f36f73295681fa9b7d041d23",
+    "frontend/app/(gr)/_components/ArchiveScreen.tsx": "cfb9ffe2484068f717af4a727d3ba1e71ba7b4126ee1313359c43c7939cc48be"
+  },
+  "provisional_test_report": "reports/testing-076-pure.json",
+  "provisional_test_sha256": "aa3a451a08b79880feec4be27ad49cc41abcbc664007c5b7881ff8361410d60f",
+  "provisional_checks": 14,
+  "report_uncommitted_when_reviewed": true,
+  "build_log_sha256": "65390185db2459291d39092865a907dd581f0c764f362ecdbc8b4ba52b8c1875",
+  "notes": [
+    "当前静态复核freeze更新为00458de，保留099作为1219b93历史，不覆盖原失败记录。五份归档/状态/费用标签相关源码与新freeze匹配；未运行测试、启动服务或浏览器。",
+    "归档真实模式按记录status生成中文筛选，unknown保留，过期筛选回退all；mock模式仍按type分组。writing阶段在model_run.running时设active；verified_no_incremental与incurs_fee中文显示为声明且明确非账单核验。静态修复存在，不据此宣告交互通过。",
+    "发现testing-076-pure.json已生成但本轮读取时未提交：14项pass，范围为冻结TS内存转译、mock fetch、源码接线；A12函数组合/A13筛选边界/A14源码接线不等于真实列表API或浏览器筛选。075原9pass/2fail为旧freeze历史。076可作待正式归档的局部结果，不计最终独立浏览器验收，待测试角色提交完整报告。",
+    "root构建日志leader-chinese-ui-073-build.log现有Compiled successfully与最终路由表，当前BUILD_ID为8OXz0hlpvISuFPGWgSumB；日志未提交、未含本轮独立观察的进程退出码，记录为root生产构建材料，不据此宣布服务已启动。",
+    "未验项保持：中文字体/回退/视觉/窄屏，NOW/计划和writing动态展示，归档筛选点击/数据刷新，条件表与历史筛选effect，U01–U16交互/安全/下载/实际代理隔离写入。旧英文截图与纯函数不能替代。",
+    "新3100启动仍受自动审批blocked by policy限制（无更具体原因）；3101未执行，不更换端口/命令绕过、不重启服务，既有主后端/stdio限制不变。获允许执行路径后按099说明启动已构建前端，再进行浏览器验收。"
+  ],
+  "source_calls": 0,
+  "model_calls": 0,
+  "service_started": false
+}
