@@ -2,9 +2,9 @@
   "schema_version": 2,
   "role": "coding",
   "updated_at": "2026-11-22T16:07:33.957480+08:00",
-  "phase": "Incremental URLs60b96c1 remain frozen; separate neutral retained-report wording5e809c7 delivered; no deployment",
-  "latest_commit": "60b96c1",
-  "latest_report": "reports/coding-032.html",
+  "phase": "text_excerpt dedup P2 fix frozen separately; UI P3 at5e809c7; original60b96c1 independent protocol testing continues; undeployed",
+  "latest_commit": "ca644dc",
+  "latest_report": "reports/coding-034.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -953,5 +953,14 @@
     "scope": "neutral wording only",
     "syntax_check": "pass",
     "backend_restart": false
+  },
+  "excerpt_dedup_fix": {
+    "commit": "ca644dc",
+    "report": "reports/coding-034.html",
+    "targeted_checks": 4,
+    "incremental_regression": 10,
+    "independent_retest": "pending",
+    "paired_ui_commit": "5e809c7",
+    "deployed": false
   }
 }
