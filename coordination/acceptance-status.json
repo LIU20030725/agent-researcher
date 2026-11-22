@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 88,
-  "updated_at": "2026-11-22T16:22:23.603780+08:00",
-  "status": "seeded_history_P2_closed_diagnostics_scoped_pass",
+  "iteration": 89,
+  "updated_at": "2026-11-22T16:41:17.063647+08:00",
+  "status": "synthetic_host_UI_zero_budget_scoped_positive_independent_protocol_pending",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-088-history-recovery-diagnostics.html",
+  "report": "reports/acceptance-089-host-declaration-UI.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -115,5 +115,6 @@
   "youtube_proxy_type": "resolved_testing058_fixed5cc203d",
   "incremental_url": "targeted_defects_resolved_full_contract_review_pending",
   "youtube_diagnostic": "testing064_offline_observability_pass_root060_cause_unknown",
-  "root061_isolated_exit": "b0487af_server_finished_true_outbound_empty_not_browser_or_main_deployment"
+  "root061_isolated_exit": "b0487af_server_finished_true_outbound_empty_not_browser_or_main_deployment",
+  "host_discovery_UI": "root064_f4dbcbb_fixture_not_real_host_or_usability"
 }

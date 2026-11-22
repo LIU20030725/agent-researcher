@@ -1,0 +1,30 @@
+{
+  "report": "reports/acceptance-089-host-declaration-UI.html",
+  "freeze": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
+  "evidence_commit": "e12f2f8",
+  "verdict": "Synthetic declaration plus actual zero-budget worker UI scoped positive; not real host execution or usability acceptance",
+  "verified_files": [
+    "coordination/leader-host-ui-064.py",
+    "reports/leader-host-ui-064-ax.txt",
+    "reports/leader-host-ui-064.html",
+    "reports/leader-host-ui-064.jpg",
+    "reports/leader-host-ui-064.json"
+  ],
+  "verified": [
+    "Zero plugin calls/no documents/no model",
+    "Pending reads with empty attempts",
+    "Declared host count1, unknown fees, underlyingHTTP null preserved",
+    "Independent read-only SQLite entire task equals record",
+    "Screenshot shows partial/0of0/budget gap/declaration disclaimer; expanded AX contains complete JSON and literal img snippet",
+    "Final server_finished true/outbound attempts empty"
+  ],
+  "limits": [
+    "Actual CUA performed by leader; acceptance reviewed saved image/AX, did not operate UI.",
+    "Count1 is synthetic client declaration, not observed host search. Fee basis and real tool execution unverified.",
+    "JSON contents require inner scrolling; screenshot does not show full detail. Usability not passed.",
+    "Server guard only test process; not browser-wide network audit or main deployment.",
+    "Leader reports17 independent groups complete and HD15 parameters/API pass but new stdio blocked by approval; formal testing065 artifacts not present at review time, no18-group verdict or independent stdio pass claimed.",
+    "New UI summary batch must be assessed under own freeze, not backported into f4dbcbb evidence.",
+    "S01 general search,F03 real host/fees,B01 real comparison0 remain open. Acceptance no source/model calls."
+  ]
+}
