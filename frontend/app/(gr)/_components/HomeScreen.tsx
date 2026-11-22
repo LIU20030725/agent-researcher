@@ -15,9 +15,9 @@ import { Arrow, Connection } from './ui';
 import { useReports } from './useReports';
 
 const suggestions = [
-  'Why is Nvidia stock going up?',
-  'How close are solid state batteries to mass production?',
-  'What does the EU AI Act require from a small startup?',
+  "英伟达股价上涨的原因是什么？",
+  "固态电池距离大规模量产还有多远？",
+  "欧盟《人工智能法案》对小型初创企业有哪些要求？",
 ];
 
 const size = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} KB` : `${(bytes / 1e6).toFixed(1)} MB`);
@@ -55,14 +55,14 @@ export default function HomeScreen({
     if (settingsTab) openSettings(settingsTab);
   }, [settingsTab]);
 
-  const addFiles = (_list: FileList | null) => { setProblem('Uploads are disabled. Use explicit local paths in Settings.'); };
+  const addFiles = (_list: FileList | null) => { setProblem("已禁用上传，请在设置中填写明确的本地路径。"); };
   const unusedAddFiles = (list: FileList | null) => {
     const incoming = Array.from(list ?? []);
     if (!incoming.length) return;
     setFiles((current) => [...current, ...incoming.filter((f) => !current.some((c) => c.name === f.name))]);
     if (brief.report_source === 'web') {
       setBrief({ ...brief, report_source: 'hybrid' });
-      setNote('Now reading the web and your documents.');
+      setNote("来源已设为网页和本地文档。");
     }
   };
 
@@ -73,19 +73,19 @@ export default function HomeScreen({
     setStarting(true);
     setProblem('');
     try {
-      if(files.length)throw new Error("Select explicit authorized local paths in Settings; uploads are disabled.");
+      if(files.length)throw new Error("请在设置中选择已授权的本地路径；不支持上传。");
     } catch (e) {
       setStarting(false);startLock.current=false;
       return setProblem(e instanceof Error ? e.message : String(e));
     }
-    try {const existing=await api('/api/research');const tasks=Array.isArray(existing)?existing:existing.tasks||[];if(tasks.some((t:any)=>['queued','running'].includes(t.status)))throw Error('A local task is already active. Open it from Recent research before creating another.');const b=card(question.trim(),brief);await validateCapabilities(b);const task=await api('/api/research',b);router.push('/research/'+task.task_id);}catch(e){setProblem(String(e));setStarting(false);startLock.current=false;}
+    try {const existing=await api('/api/research');const tasks=Array.isArray(existing)?existing:existing.tasks||[];if(tasks.some((t:any)=>['queued','running'].includes(t.status)))throw Error("已有本地任务正在运行。请先从最近研究中打开该任务。");const b=card(question.trim(),brief);await validateCapabilities(b);const task=await api('/api/research',b);router.push('/research/'+task.task_id);}catch(e){setProblem(String(e));setStarting(false);startLock.current=false;}
   };
 
   return (
     <>
       <main className="mx-auto w-full max-w-[860px] px-5 pb-6 pt-[9vh] sm:px-8 sm:pt-[12vh]">
         <h1 className="font-display text-[clamp(2.4rem,4.6vw,4.2rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
-          What should we research?
+          你想研究什么？
         </h1>
 
         <form
@@ -111,7 +111,7 @@ export default function HomeScreen({
             }`}
           >
             <label htmlFor="question" className="sr-only">
-              Research question
+              研究问题
             </label>
             <textarea
               id="question"
@@ -124,11 +124,11 @@ export default function HomeScreen({
                   void start();
                 }
               }}
-              placeholder={dragging ? 'Drop files to add them' : 'Ask a question, name a topic, or paste a link'}
+              placeholder={dragging ? "不支持上传，请在设置中填写明确的本地路径" : "输入问题、研究主题或链接"}
               className="gr-input w-full resize-none bg-transparent font-display text-[21px] leading-snug outline-none sm:text-[23px]"
             />
             {files.length > 0 && (
-              <ul className="mb-1 mt-2 flex flex-wrap gap-1.5" aria-label="Files to research">
+              <ul className="mb-1 mt-2 flex flex-wrap gap-1.5" aria-label="研究文件">
                 {files.map((f) => (
                   <li key={f.name} className="inline-flex h-8 max-w-full items-center gap-2 bg-paper pl-3 pr-1 shadow-[inset_0_0_0_1px_rgba(29,25,21,0.14)]">
                     <span className="truncate text-[13px] font-medium">{f.name}</span>
@@ -136,7 +136,7 @@ export default function HomeScreen({
                     <button
                       type="button"
                       onClick={() => setFiles(files.filter((x) => x !== f))}
-                      aria-label={`Remove ${f.name}`}
+                      aria-label={`移除 ${f.name}`}
                       className="grid h-6 w-6 place-items-center text-ink-3 hover:text-rubric"
                     >
                       ×
@@ -147,7 +147,7 @@ export default function HomeScreen({
             )}
             <div className="mt-3 flex items-center justify-between gap-4">
               <button type="button" className="gr-btn-line" onClick={() => openSettings('documents')}>
-                + Add files
+                选择本地文件路径
               </button>
               <input
                 ref={picker}
@@ -167,7 +167,7 @@ export default function HomeScreen({
                   <span className="font-body">⌘</span> Enter
                 </kbd>
                 <button type="submit" className="gr-btn" disabled={!canStart}>
-                  {starting ? (files.length ? 'Uploading' : 'Starting') : 'Research'} <Arrow />
+                  {starting ? (files.length ? "上传中" : "启动中") : "开始研究"} <Arrow />
                 </button>
               </div>
             </div>
@@ -179,7 +179,7 @@ export default function HomeScreen({
           )}
           {offline && (
             <p role="alert" className="mt-3 text-[14px] leading-snug text-rubric">
-              The selected local backend is unavailable. Check the preview configuration in Settings.
+              所选本地后端不可用，请在设置中检查连接配置。
             </p>
           )}
           <div className="mt-5">
@@ -193,7 +193,7 @@ export default function HomeScreen({
         <HomeActions query={question} brief={brief}/>
         <section className="mt-16" aria-labelledby="try-h">
           <h2 id="try-h" className="gr-meta border-b border-rule pb-3">
-            Try
+            试试这些问题
           </h2>
           <ul>
             {suggestions.map((s) => (
@@ -218,10 +218,10 @@ export default function HomeScreen({
         <section className="mt-16" aria-labelledby="recent-h">
           <div className="flex items-baseline justify-between border-b border-ink pb-3">
             <h2 id="recent-h" className="gr-meta">
-              Recent reports
+              最近研究
             </h2>
             <Link href={links.archive} className="inline-flex items-center gap-2 text-[13.5px] font-medium hover:text-rubric">
-              Archive <Arrow />
+              归档 <Arrow />
             </Link>
           </div>
           <ul>
@@ -232,7 +232,7 @@ export default function HomeScreen({
                   <span className="font-display text-[17.5px] font-semibold leading-snug">{r.title}</span>
                   <span className="col-start-2 inline-flex items-center gap-2.5 font-code text-[11px] tabular-nums text-ink-3 sm:col-start-auto sm:self-center">
                     <FaviconStack domains={r.domains} max={3} />
-                    {r.type} · {r.words.toLocaleString('en-US')} words
+                    {r.type}{mock && <> · {r.words.toLocaleString('zh-CN')} 字词</>}
                   </span>
                 </Link>
               </li>
@@ -242,7 +242,7 @@ export default function HomeScreen({
         )}
 
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule-soft pt-4">
-          <p className="text-[12.5px] text-ink-3">GPT Researcher can make mistakes. Check the sources before you rely on a report.</p>
+          <p className="text-[12.5px] text-ink-3">GPT Researcher 可能出错。使用报告前请核查来源。</p>
           <Connection />
         </footer>
       </main>

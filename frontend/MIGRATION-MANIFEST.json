@@ -1,5 +1,6 @@
 {
   "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "interface_language": "zh-CN; user-requested; protocol/user/source data unchanged",
   "files": [
     {
       "path": ".gitignore",
@@ -9,25 +10,25 @@
     },
     {
       "path": "app/(gr)/_components/ArchiveScreen.tsx",
-      "sha256": "7095f17e74d3a15386964672a1d9d92e45d035b86183ce10722bab55b0e42a84",
+      "sha256": "956eced3429946e7164ac7a88135831b8204bc47ab99cb846e52b29daa629b44",
       "upstream_sha256": "3361ce2916d2da9c3d7bd6062f3a21d097efff2d145821acec19e4d67303302c",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/backend.ts",
-      "sha256": "96d34c22c2f45fb1c1d6a8a793eff42a3c34afd00fc3b4bcc1d0a2a7be5981a6",
+      "sha256": "449a7002b150c842df47e3eac66de9a97d00897596bbe2262ce4fb005de043c3",
       "upstream_sha256": "557e190496039a2fbbab451ff3b43b54171bd7946c1e1ede62642f1b325360db",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Brief.tsx",
-      "sha256": "86f60d358ffa3a10cdc6414018de1d7ef347744cbf5f7a4606ed080995985848",
+      "sha256": "9852266f6bc031eb04b9e14911d4f37e72837bc55b926ef39a006b49c3dafc31",
       "upstream_sha256": "46885a0d504fffcb691d3671b079b545628fedb2ce27c168e561e8c9d6726c82",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Chat.tsx",
-      "sha256": "83e9e4dbd25d71639c9800210d84d6fc5309bb6340234c99f1369e6935c06939",
+      "sha256": "2a05d387bda8777809ad2935332b4ef179ba0ba36ac8ca9dfa2e7d6bb20d6592",
       "upstream_sha256": "513739c336d8107323d273958b6588afc184acd5e11bd70de67f99ba69950614",
       "change": "adapted"
     },
@@ -39,7 +40,7 @@
     },
     {
       "path": "app/(gr)/_components/Enhanced.tsx",
-      "sha256": "c7bf9cdbcf3c39cd26e1fab57b5a3aab2b02bb899a6f75da45bb1083d37fd3aa",
+      "sha256": "dd6f02d5b9160c3d3ded8835d0956f529e262edf78de73c52ef72b0ca1756317",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -51,15 +52,15 @@
     },
     {
       "path": "app/(gr)/_components/HomeScreen.tsx",
-      "sha256": "79b05939404acb658ea1d248bc991bc6c724b47d038c4c2aff6853ddcb145d66",
+      "sha256": "d26b58e66917f9bc36f38df72a51dec15752d48af783662530594cf9d6ce702e",
       "upstream_sha256": "3c4b23615bce00569a0199dd2e8c57df5bbf71fae2c003ff442ad382c3d84e73",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Lightbox.tsx",
-      "sha256": "13c0a465e3ad5f089b50e10c22b67de5f7a7b548fed3337ee2ca7048a17b7638",
+      "sha256": "ebc57f64186a2c86ce2b63b57cf330dd359fdaa272a06599f8c5741628e13f2a",
       "upstream_sha256": "13c0a465e3ad5f089b50e10c22b67de5f7a7b548fed3337ee2ca7048a17b7638",
-      "change": "unchanged"
+      "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/mode.tsx",
@@ -81,43 +82,43 @@
     },
     {
       "path": "app/(gr)/_components/RunScreen.tsx",
-      "sha256": "1c208f96f8d73a5feb268a137c29847702233fd12f1dbebd4e7f482ed7bac2c0",
+      "sha256": "450c9fc3bfb324c930996206e5c7f825912ed611504da40b6ddeaef59f8fd94b",
       "upstream_sha256": "e994a4f008b826b08a66bd2879be520c4d4284f889e50cbf4037a549a152bbe3",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Settings.tsx",
-      "sha256": "d5446398bde6d346a93ed9f94a3856254e3bbcafea65402a83b968a797b5a0b1",
+      "sha256": "b1c1461e8a5a356ec1b51eb21dd5585d64ba2107ba9ed4ce7097a3cd6f24fc22",
       "upstream_sha256": "a126f4cc8e5c8284b416970ef72f1c21151192770d4c2199333f3ea3ae94e7c3",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Sheet.tsx",
-      "sha256": "860ffc41c0b3cd61e5805e0da01f9fb28c54a4f6dd89a2088608a295411fc125",
+      "sha256": "a6b263392e45510c54d81f2f006e5fcef370c783b97a1d523c269f707efe55fc",
       "upstream_sha256": "330ac0fba395bbe7e2b23a5c7ba7a9663f06bd7d445dea4ea4b203da3b7cf0d2",
       "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Sources.tsx",
-      "sha256": "940fc206466e96b358cfbb479c3ffd41500be97df45f5b36605d07dca971cce1",
+      "sha256": "f6fad6fc7df96cbca32e2af4ee16e95a1e3dd18e7abfb4dce080e174b269dc83",
       "upstream_sha256": "940fc206466e96b358cfbb479c3ffd41500be97df45f5b36605d07dca971cce1",
-      "change": "unchanged"
+      "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/Stages.tsx",
-      "sha256": "f3d7b824291f07d7cd89d7fce55e600c528935deaa4a9e4123ad607be133e8ce",
+      "sha256": "b7477a8098d553bac3c8cf688bba27b48fbcfecb15e546508243a28959b972ee",
       "upstream_sha256": "f3d7b824291f07d7cd89d7fce55e600c528935deaa4a9e4123ad607be133e8ce",
-      "change": "unchanged"
+      "change": "adapted"
     },
     {
       "path": "app/(gr)/_components/TaskEvidence.tsx",
-      "sha256": "46f3cfcc51d2e35281e8bf5b84616897b029623b775e88d8ce54637bc9f8eb3e",
+      "sha256": "609ce71f91f7b0c58ff16f0c4c54a109b36a6a893b76caa961bb572e80c17fe9",
       "upstream_sha256": null,
       "change": "added"
     },
     {
       "path": "app/(gr)/_components/ui.tsx",
-      "sha256": "41cddaf12665cc9be533bc5e7d0ec88711414b1254f8f89fd16429630db05208",
+      "sha256": "b683d283e87da5d76526a46f9e65f864d1da749835282404606ef83af6e3fcbf",
       "upstream_sha256": "517100bbd5cbb312d1ecab7873f65da854d5ef39f57f0acc40b26db26cd6fb7b",
       "change": "adapted"
     },
@@ -129,13 +130,13 @@
     },
     {
       "path": "app/(gr)/archive/page.tsx",
-      "sha256": "4b2b54929ca7c3177732f2374c438485e3df19b60051c93425817db4da08bb4e",
+      "sha256": "beae69021d36827b7b69beff7e39406ef7ddcd9f2bd7b0e368ec534399c5661e",
       "upstream_sha256": "4b2b54929ca7c3177732f2374c438485e3df19b60051c93425817db4da08bb4e",
-      "change": "unchanged"
+      "change": "adapted"
     },
     {
       "path": "app/(gr)/clarification/[id]/DraftScreen.tsx",
-      "sha256": "7b218b1ba7505a7904676e7aa9d9ccec4cbd4b7ed5b654434842ce720a466a3b",
+      "sha256": "e99e64ba6ee5cb57ad093b1515e0bcaa840e79d7707af348fe5da20d625a1168",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -249,7 +250,7 @@
     },
     {
       "path": "app/(gr)/research/[id]/ResearchScreen.tsx",
-      "sha256": "a4d9cc226b55e168625a2368cca1fefad6c75221b0d37bce13df061609b5bc3e",
+      "sha256": "6ae65800a24fa6a56861d236f662b1d2664b13cae2a5c66d66c3bdf5804ecbdc",
       "upstream_sha256": "ad24f91eab4aa07afcf76853949c38bb486d5a9c91640b19f994eb36052c5f17",
       "change": "adapted"
     },
@@ -267,7 +268,7 @@
     },
     {
       "path": "app/layout.tsx",
-      "sha256": "680eb2a7cb7521fd8e66ee98682783a1cc8ff6935265ba226cab6342aa09677a",
+      "sha256": "cce73a43991b387dc3a37bc4ecab1f8c5bd7f1f383264a6232c58b749cf19c3c",
       "upstream_sha256": "ce39869e7f7b196f306f4ad9d2a20a7d5a42094ab6f45151be0701cf20b40a5c",
       "change": "adapted"
     },
@@ -291,7 +292,7 @@
     },
     {
       "path": "lib/research/brief.ts",
-      "sha256": "0fafc9edcac78b2b02b3ab3afc647612b3a23d03d71b82c6467850876fba6439",
+      "sha256": "a1a71e54a6d8e0b8e4b040fc58e3bcf27fd88677da9c637f74360d4ad8ea8d91",
       "upstream_sha256": "94a9e750c86d6cdacb5505104b8d32deeb54b050a8e9092c28ddd0071b39e2d2",
       "change": "adapted"
     },
@@ -308,6 +309,12 @@
       "change": "unchanged"
     },
     {
+      "path": "lib/research/labels.ts",
+      "sha256": "4de338a22d849919e1f47817e3a492974d83c28a3c894c3733c52f120976a5f3",
+      "upstream_sha256": null,
+      "change": "added"
+    },
+    {
       "path": "lib/research/live.ts",
       "sha256": "dff3c2c0b8811f7db4795b8f80c468e1948c55ab932c50671aa651925e35cb16",
       "upstream_sha256": "dff3c2c0b8811f7db4795b8f80c468e1948c55ab932c50671aa651925e35cb16",
@@ -315,7 +322,7 @@
     },
     {
       "path": "lib/research/local.ts",
-      "sha256": "9a722320fb11ea0830f8d858b2b3234be9b5c106a91e181176fea940c80b5fc9",
+      "sha256": "78d5bb2d9035f851ebef5f4909cd55664fb5765ecb205d84de10a1467b96640b",
       "upstream_sha256": null,
       "change": "added"
     },
@@ -327,15 +334,15 @@
     },
     {
       "path": "lib/research/reports.ts",
-      "sha256": "f970545d8010812ead3691bcbfafd0e3e718aa64aabed5b23ecc5b50c9c8b535",
+      "sha256": "e0fc2df2f42eecaca08654ec250b5a17349dbdf496b37f51a6d4aaca033a625b",
       "upstream_sha256": "e1d1f0abb77de29fe13a022b891449659d4bcd4114d62de4d5a8390376350fda",
       "change": "adapted"
     },
     {
       "path": "lib/research/run.ts",
-      "sha256": "4da86115b4c5d658c4d6e0f39158115ffe01f2b77cd29c96e9ece08e4766d574",
+      "sha256": "ecd5e13bf7c6af6a5afd8af02cb06d5e544163f1909b3a9f9b016c5d577798b1",
       "upstream_sha256": "4da86115b4c5d658c4d6e0f39158115ffe01f2b77cd29c96e9ece08e4766d574",
-      "change": "unchanged"
+      "change": "adapted"
     },
     {
       "path": "next.config.mjs",
@@ -705,7 +712,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "393b7fee0c057bd734c7e12d901455828221e3264139fc6919dd7a8b42eef8c6",
+      "sha256": "356b17ef0ddc286a643d7d2d475b3ec21982d4dd2502e32faa6738d6a9daefcf",
       "upstream_sha256": "1cb3170a5fa822500178a6d4bdab5d726e1efbefd87a455542e973935499a7c9",
       "change": "adapted"
     },

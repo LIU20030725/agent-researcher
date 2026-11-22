@@ -1,5 +1,5 @@
 'use client';
-async function disabledChat(..._args:any[]):Promise<Response>{throw new Error('Chat and automatic web search are disabled. Use the explicit report or assessment recovery controls.');}
+async function disabledChat(..._args:any[]):Promise<Response>{throw new Error("已禁用对话和自动网页搜索，请使用明确的报告或条件评估恢复操作。");}
 
 import { useEffect, useRef, useState } from 'react';
 import type { RunState } from '@/lib/research/run';
@@ -61,7 +61,7 @@ export function useChat(report: string, initial: ChatMessage[] = []) {
 
 export type Chat = ReturnType<typeof useChat>;
 
-const SUGGESTED = ['What could stop the rally?', 'How much of the revenue comes from data centers?', 'What would change this conclusion?'];
+const SUGGESTED = ['哪些因素可能使上涨停止？', '数据中心贡献了多少收入？', '哪些因素会改变这一结论？'];
 
 function Thinking() {
   const [s, setS] = useState(0);
@@ -71,7 +71,7 @@ function Thinking() {
   }, []);
   return (
     <p className="font-code text-[11px] uppercase tracking-[0.12em] text-ink-3">
-      Reading the report{s > 2 ? ` · ${s}s` : ''}
+      正在阅读报告{s > 2 ? ` · ${s}s` : ''}
       <span className="gr-caret" aria-hidden="true" />
     </p>
   );
@@ -85,9 +85,9 @@ function Answer({ message, run, chat }: { message: ChatMessage; run: RunState; c
   if (message.error)
     return (
       <div role="alert">
-        <p className="text-[14px] leading-snug text-rubric">Could not get an answer. {message.content}</p>
+        <p className="text-[14px] leading-snug text-rubric">未能获取回答。 {message.content}</p>
         <button type="button" onClick={() => chat.retry(message.id)} className="mt-2 text-[13px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">
-          Try again
+          重试
         </button>
       </div>
     );
@@ -98,7 +98,7 @@ function Answer({ message, run, chat }: { message: ChatMessage; run: RunState; c
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-code text-[10.5px] uppercase tracking-[0.1em] text-ink-3">
         <span>
           {message.seconds !== undefined && `${Math.max(1, Math.round(message.seconds))}s`}
-          {message.usedWeb && ' · searched the web'}
+          {message.usedWeb && " · 已搜索网页"}
         </span>
         <button
           type="button"
@@ -106,7 +106,7 @@ function Answer({ message, run, chat }: { message: ChatMessage; run: RunState; c
           onClick={() => chat.togglePin(message.id)}
           className={`transition-colors hover:text-ink ${message.pinned ? 'text-rubric' : ''}`}
         >
-          {message.pinned ? 'In the report' : 'Add to report'}
+          {message.pinned ? "已加入报告" : "加入报告"}
         </button>
         <button
           type="button"
@@ -116,7 +116,7 @@ function Answer({ message, run, chat }: { message: ChatMessage; run: RunState; c
           }}
           className="transition-colors hover:text-ink"
         >
-          {copied ? 'Copied' : 'Copy'}
+          {copied ? "已复制" : "复制"}
         </button>
       </div>
     </div>
@@ -140,7 +140,7 @@ export function ChatThread({ run, chat }: { run: RunState; chat: Chat }) {
   if (!ready)
     return (
       <p className="py-4 text-[13.5px] leading-snug text-ink-3">
-        Chat opens when the report is written. Ask about anything in it, and answers cite the same sources.
+        本集成未启用对话，请使用报告恢复或条件评估操作。
       </p>
     );
 
@@ -148,7 +148,7 @@ export function ChatThread({ run, chat }: { run: RunState; chat: Chat }) {
     <div className="py-4" aria-live="polite">
       {chat.messages.length === 0 ? (
         <>
-          <p className="text-[13.5px] leading-snug text-ink-2">Ask about this report. Answers cite its sources, and you can add the good ones to the report.</p>
+          <p className="text-[13.5px] leading-snug text-ink-2">本集成未启用对话，不会自动搜索或调用模型。</p>
           <ul className="mt-4 border-t border-rule-soft">
             {SUGGESTED.map((q) => (
               <li key={q} className="border-b border-rule-soft">
@@ -200,7 +200,7 @@ export function ChatComposer({ run, chat }: { run: RunState; chat: Chat }) {
       className="border-t border-ink pt-3"
     >
       <label className="block">
-        <span className="sr-only">Ask about this report</span>
+        <span className="sr-only">关于报告的提问</span>
         <textarea
           rows={2}
           value={draft}
@@ -212,14 +212,14 @@ export function ChatComposer({ run, chat }: { run: RunState; chat: Chat }) {
               send();
             }
           }}
-          placeholder="Chat is disabled; use explicit report recovery controls."
+          placeholder="对话已禁用，请使用明确的报告恢复操作。"
           className="gr-input w-full resize-none bg-paper-hi px-3 py-2.5 font-display text-[15px] leading-snug outline-none shadow-[inset_0_0_0_1px_rgba(29,25,21,0.26)] focus:shadow-[inset_0_0_0_1px_#1A1612] disabled:opacity-50"
         />
       </label>
       <div className="mt-2 flex items-center justify-between">
-        <span className="font-code text-[10.5px] text-ink-3">Chat disabled in this integration</span>
+        <span className="font-code text-[10.5px] text-ink-3">本集成已禁用对话</span>
         <button type="submit" className="gr-btn h-8 px-3.5 text-[13px]" disabled={true}>
-          Ask
+          提问
         </button>
       </div>
     </form>

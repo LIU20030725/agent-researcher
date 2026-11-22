@@ -1,4 +1,5 @@
 'use client';
+import {uiLabel,uiDate} from '@/lib/research/labels';
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -73,9 +74,9 @@ function Plate({ images, sources, onOpen }: { images: string[]; sources: Source[
   if (!shown.length) return null;
 
   return (
-    <figure className="gr-in mt-10" aria-label="Figures from the sources">
+    <figure className="gr-in mt-10" aria-label="来源中的图表">
       <div className="flex items-baseline justify-between border-b border-ink pb-2.5">
-        <p className="gr-meta">Figures from the sources</p>
+        <p className="gr-meta">来源中的图表</p>
         <p className="font-code text-[11px] tabular-nums text-ink-3">{usable.length}</p>
       </div>
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:grid-rows-2">
@@ -88,7 +89,7 @@ function Plate({ images, sources, onOpen }: { images: string[]; sources: Source[
               <button
                 type="button"
                 onClick={() => onOpen(index)}
-                aria-label={last ? `Open figure ${index + 1}, ${more} more` : `Open figure ${index + 1}`}
+                aria-label={last ? `打开第 ${index + 1} 张图，另有 ${more} 张` : `打开第 ${index + 1} 张图`}
                 className={`group relative block w-full overflow-hidden bg-paper-deep outline-offset-2 ${i === 0 ? 'aspect-[16/10] sm:aspect-auto sm:h-full' : 'aspect-[4/3]'}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,7 +105,7 @@ function Plate({ images, sources, onOpen }: { images: string[]; sources: Source[
                 <span className="absolute bottom-0 left-0 inline-flex max-w-full items-center gap-1.5 bg-paper-hi/95 py-1 pl-1 pr-2 font-code text-[10px] uppercase tracking-[0.1em] text-ink-2">
                   {from && <Favicon domain={from.domain} />}
                   <span className="truncate">
-                    Fig. {index + 1}
+                    图 {index + 1}
                     {from && <span className="normal-case tracking-normal"> · {from.domain}</span>}
                   </span>
                 </span>
@@ -170,12 +171,12 @@ export function useReportHtml(run: RunState) {
 }
 
 const questionWord: Record<Question['status'], string> = {
-  queued: 'queued',
-  searching: 'searching',
-  reading: 'reading',
-  done: 'done',
-  empty: 'nothing found',
-  stopped: 'stopped',
+  queued: '排队中',
+  searching: '搜索中',
+  reading: '读取中',
+  done: '已完成',
+  empty: "暂无结果",
+  stopped: '已停止',
 };
 
 function Plan({ run }: { run: RunState }) {
@@ -210,7 +211,7 @@ function Feed({ run, live }: { run: RunState; live: boolean }) {
   return (
     <section className="mt-9" aria-labelledby="feed-h">
       <Eye>
-        <span id="feed-h">Now</span>
+        <span id="feed-h">当前活动</span>
       </Eye>
       <p role="status" className="sr-only">
         {latest.text} {latest.quote}
@@ -224,7 +225,7 @@ function Feed({ run, live }: { run: RunState; live: boolean }) {
               className="gr-in grid grid-cols-[38px_minmax(0,1fr)] gap-3 border-b border-rule-soft py-2.5 transition-opacity duration-700"
               style={{ opacity: Math.max(0.32, 1 - i * 0.15) }}
             >
-              <span className="pt-[3px] font-code text-[10.5px] tabular-nums text-ink-3">{clock(a.t)}</span>
+              <span className="pt-[3px] font-code text-[10.5px] tabular-nums text-ink-3">{a.t>0?clock(a.t):'—'}</span>
               <div className="min-w-0">
                 <p className="flex min-w-0 items-center gap-2 text-[14.5px] leading-snug">
                   <i
@@ -237,7 +238,7 @@ function Feed({ run, live }: { run: RunState; live: boolean }) {
                   {a.quote && <span className="min-w-0 truncate font-display text-[15.5px] text-ink-2">“{a.quote}”</span>}
                 </p>
                 {batch.length > 0 && (
-                  <ul className="mt-2 flex flex-wrap gap-1.5 pl-[15px]" aria-label="Pages being read">
+                  <ul className="mt-2 flex flex-wrap gap-1.5 pl-[15px]" aria-label="正在读取的页面">
                     {batch.slice(0, 4).map((s, j) => (
                       <li
                         key={s.n}
@@ -280,8 +281,8 @@ const Waiting = ({ children }: { children: React.ReactNode }) => (
 
 function failureHint(error: string) {
   if (/api_key|OPENAI_API_KEY|credentials/i.test(error))
-    return 'The backend has no OpenAI API key. Add OPENAI_API_KEY to the backend .env file, restart it, and try again.';
-  return 'The backend stopped before the report was written. Your question and settings are kept, so you can try again.';
+    return "后端未配置模型密钥。请先检查模型配置；此界面不会自动配置或调用模型。";
+  return "后端在报告完成前停止。问题和设置已保留，可检查原因后重试。";
 }
 
 function Stopped({ run, onRestart }: { run: RunState; onRestart?: () => void }) {
@@ -289,17 +290,17 @@ function Stopped({ run, onRestart }: { run: RunState; onRestart?: () => void }) 
   const links = useLinks();
   return (
     <div className="mt-8 bg-paper px-6 py-5 shadow-[inset_0_0_0_1px_rgba(29,25,21,0.26)]" role="status">
-      <Eye>Stopped{at ? ` at ${at}` : ''}</Eye>
+      <Eye>已停止{at ? ` · ${at}` : ''}</Eye>
       <p className="mt-4 max-w-[34em] text-[16px] leading-relaxed text-ink">
-        This task is not a completed model report. See the recorded task status and gaps.
-        {run.report && ' The draft so far is kept below, with its sources in the margin.'}
+        此任务不是已完成的模型报告，请查看记录的任务状态和缺口。
+        {run.report && "已有草稿保留在下方，来源显示在侧栏。"}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-4">
         <button type="button" className="gr-btn" onClick={onRestart}>
-          Start again
+          重新开始
         </button>
         <Link href={links.home} className="text-[14px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">
-          New research
+          新建研究
         </Link>
       </div>
     </div>
@@ -310,9 +311,9 @@ function Review({ review, onReply }: { review: PlanReview; onReply?: (notes: str
   const [notes, setNotes] = useState('');
   return (
     <section className="gr-in mt-10 bg-paper px-6 py-6 shadow-[inset_0_0_0_1px_#1A1612]" aria-labelledby="review-h">
-      <Eye>Your turn</Eye>
+      <Eye>等待你的确认</Eye>
       <h2 id="review-h" className="mt-4 max-w-[26em] font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.01em]">
-        The editor planned {review.sections.length} sections. Change anything before the researchers start?
+        已规划 {review.sections.length} 个章节。开始研究前是否需要调整？
       </h2>
       <ol className="mt-5 border-t border-rule-soft">
         {review.sections.map((s, i) => (
@@ -323,21 +324,21 @@ function Review({ review, onReply }: { review: PlanReview; onReply?: (notes: str
         ))}
       </ol>
       <label className="mt-5 block">
-        <span className="sr-only">Notes for the editor</span>
+        <span className="sr-only">编辑说明</span>
         <textarea
           rows={3}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Add, drop or change a section. Leave empty if the plan works."
+          placeholder="可新增、删除或调整章节。无需修改时留空。"
           className="gr-input w-full resize-y bg-paper-hi px-4 py-3 text-[15px] leading-relaxed outline-none shadow-[inset_0_0_0_1px_rgba(29,25,21,0.26)] focus:shadow-[inset_0_0_0_1px_#1A1612]"
         />
       </label>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" className="gr-btn" onClick={() => onReply?.(null)}>
-          Start with this plan
+          按此计划开始
         </button>
         <button type="button" className="gr-btn-line h-11" disabled={!notes.trim()} onClick={() => onReply?.(notes.trim())}>
-          Send notes
+          提交说明
         </button>
       </div>
     </section>
@@ -353,10 +354,10 @@ function Byline({ run }: { run: RunState }) {
         <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1.5 font-code text-[12px] text-ink-3 hover:text-ink">
           <FaviconStack domains={domainsBySources(run.sources)} max={5} />
           <span className="underline decoration-rule underline-offset-4">
-            {run.sources.length} sources, {run.questions.length} questions
+            {run.sources.length} 条来源， {run.questions.length} 个问题
           </span>
           <span className="tabular-nums">
-            {run.words.toLocaleString('en-US')} words · {readingMinutes(run.words)} min read
+            {run.words.toLocaleString('en-US')} 字词 · {readingMinutes(run.words)} 分钟阅读
           </span>
         </summary>
         <Plan run={run} />
@@ -366,10 +367,10 @@ function Byline({ run }: { run: RunState }) {
           <i className="h-[7px] w-[7px] animate-[gr-blink_1.2s_steps(2,jump-none)_infinite] bg-rubric" aria-hidden="true" />
           <span className="truncate">
             {now.action === 'writing'
-              ? `Writing “${now.title}”`
+              ? `正在撰写“${now.title}”`
               : now.titles.length > 1
-                ? `Researching ${now.titles.length} sections at once`
-                : `Researching “${now.titles[0]}”`}
+                ? `正在研究 ${now.titles.length} 个章节`
+                : `正在研究“${now.titles[0]}”`}
           </span>
         </p>
       )}
@@ -402,8 +403,8 @@ function CiteCard({ source, at }: { source: Source; at: CardAt }) {
         </div>
       </div>
       <p className="mt-2.5 border-t border-rule-soft pt-2 font-code text-[10.5px] uppercase tracking-[0.1em] text-ink-3">
-        Source {source.n}
-        {source.citations > 1 && ` · cited ${source.citations} times`}
+        来源 {source.n}
+        {source.citations > 1 && ` · 引用 ${source.citations} 次`}
       </p>
     </div>
   );
@@ -463,11 +464,19 @@ export default function Sheet({
   };
 
   return (
-    <article ref={sheet} className="gr-sheet px-6 pb-16 pt-8 sm:px-[72px] sm:pb-20 sm:pt-12" aria-label="Research report">
+    <article ref={sheet} className="gr-sheet px-6 pb-16 pt-8 sm:px-[72px] sm:pb-20 sm:pt-12" aria-label="研究报告">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <p className="gr-meta">Research report · {reportLabel}</p>
+        <p className="gr-meta">研究报告 · {reportLabel}</p>
         <p className="gr-meta">{date}</p>
       </header>
+
+      {(run.status === 'collected' || run.status === 'partial') && (
+        <p role="status" className="mt-6 border-y border-rule py-3 text-sm text-ink-2">
+          {run.status === 'collected'
+            ? "来源收集已完成，尚未记录已完成的模型综合报告。"
+            : "已有部分结果。使用前请查看记录的缺口和证据。"}
+        </p>
+      )}
 
       {hasReport ? (
         <>
@@ -499,15 +508,15 @@ export default function Sheet({
 
           {run.status === 'failed' ? (
             <div className="mt-10 bg-paper px-6 py-5 shadow-[inset_0_0_0_1px_#B8381C]" role="alert">
-              <Eye>Stopped at {run.stages.find((s) => s.status === 'failed')?.label ?? 'start'}</Eye>
+              <Eye>停止于 {run.stages.find((s) => s.status === 'failed')?.label ?? 'start'}</Eye>
               <p className="mt-4 max-w-[34em] text-[16px] leading-relaxed text-ink">{failureHint(run.error ?? '')}</p>
               <p className="mt-3 break-words font-code text-[11.5px] leading-relaxed text-ink-3">{run.error}</p>
               <div className="mt-5 flex flex-wrap items-center gap-4">
                 <button type="button" className="gr-btn" onClick={onRestart}>
-                  Try again
+                  重试
                 </button>
                 <a href="https://docs.gptr.dev/docs/gpt-researcher/gptr/config" className="text-[14px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">
-                  Backend configuration
+                  后端配置
                 </a>
               </div>
             </div>
@@ -517,25 +526,25 @@ export default function Sheet({
             <>
               {run.status === 'stopped' && <Stopped run={run} onRestart={onRestart} />}
               <Feed run={run} live={live} />
-              <section className="mt-10" aria-label="The plan">
-                <Eye>{run.subqueries.length ? `The plan, ${run.subqueries.length} questions` : 'The plan'}</Eye>
+              <section className="mt-10" aria-label="研究计划">
+                <Eye>{run.subqueries.length ? `研究计划，共 ${run.subqueries.length} 个问题` : "研究计划"}</Eye>
                 {run.subqueries.length ? (
                   <Plan run={run} />
                 ) : (
-                  run.status !== 'stopped' && <Waiting>No research plan has been recorded yet</Waiting>
+                  run.status !== 'stopped' && <Waiting>尚未记录研究计划</Waiting>
                 )}
               </section>
               {run.status === 'drafting' && (
-                <section className="mt-12" aria-label="Drafting">
-                  <Eye>Drafting</Eye>
+                <section className="mt-12" aria-label="起草中">
+                  <Eye>起草中</Eye>
                   <Waiting>
-                    The writer is reading {run.sources.length} sources and {run.pagesScraped} pages. The first paragraph takes a moment
+                    正在读取 {run.sources.length} 条来源和 {run.pagesScraped} 个页面，首段生成需要一些时间
                   </Waiting>
                   <div className="mt-5 flex flex-wrap items-center gap-3">
                     <FaviconStack domains={run.sources.map((s) => s.domain)} max={9} size="md" />
                     <span className="font-code text-[11px] text-ink-3">
-                      {new Set(run.sources.map((s) => s.domain)).size} sites
-                      {run.images.length > 0 && ` · ${run.images.length} figures`}
+                      {new Set(run.sources.map((s) => s.domain)).size} 个网站
+                      {run.images.length > 0 && ` · ${run.images.length} 张图`}
                     </span>
                   </div>
                   <div className="mt-8 space-y-3" aria-hidden="true">

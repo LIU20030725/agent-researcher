@@ -1,3 +1,4 @@
+import {uiLabel} from './labels';
 import { reportLabel, type BriefValue } from './brief';
 import { parseEvent, type ResearchEvent } from './events';
 import { reduceRun, type RunState, type Source } from './run';
@@ -68,9 +69,9 @@ export function summarize(report: StoredReport): ReportRow {
     id: report.id,
     title: reportTitle(run),
     question: report.question ?? '',
-    type: (report as any).status || reportLabel(report.brief?.report_type),
-    date: report.timestamp ? when.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Unknown date',
-    month: report.timestamp ? when.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : 'Unknown date',
+    type: (report as any).status ? uiLabel((report as any).status) : reportLabel(report.brief?.report_type),
+    date: report.timestamp ? when.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }) : '日期未知',
+    month: report.timestamp ? when.toLocaleDateString('zh-CN', { month: 'long', year: 'numeric' }) : '日期未知',
     timestamp: when.getTime(),
     sources: run.sources.length,
     words: run.words,
@@ -80,7 +81,7 @@ export function summarize(report: StoredReport): ReportRow {
 }
 
 const json = async <T>(res: Response): Promise<T> => {
-  if (!res.ok) throw new Error(`The backend answered with ${res.status}.`);
+  if (!res.ok) throw new Error(`后端返回错误：${res.status}。`);
   return (await res.json()) as T;
 };
 

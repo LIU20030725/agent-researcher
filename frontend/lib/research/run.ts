@@ -51,7 +51,7 @@ export interface LogLine {
   text: string;
 }
 
-export type RunStatus = 'idle' | 'researching' | 'review' | 'drafting' | 'writing' | 'done' | 'stopped' | 'failed';
+export type RunStatus = 'idle' | 'researching' | 'review' | 'drafting' | 'writing' | 'done' | 'collected' | 'partial' | 'stopped' | 'failed';
 
 /** The multi agent editor pauses after planning and asks for notes on its outline. */
 export interface PlanReview {

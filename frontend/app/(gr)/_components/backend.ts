@@ -37,8 +37,8 @@ async function check(host = state.host) {
 
 /** Saves the address the same way the current app reads it, so both UIs follow it. */
 function setHost(_url:string) {void check('');}
-async function upload(_file:File):Promise<void>{throw new Error('Uploads are not enabled. Select explicit authorized local paths in Research settings.');}
-async function remove(_name:string):Promise<void>{throw new Error('Local file deletion is not supported.');}
+async function upload(_file:File):Promise<void>{throw new Error("未启用上传。请在研究设置中填写已授权的本地路径。");}
+async function remove(_name:string):Promise<void>{throw new Error("不支持删除本地文件。");}
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);

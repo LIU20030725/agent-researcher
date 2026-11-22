@@ -1,16 +1,19 @@
 import type { Question, RunState, Stage } from '@/lib/research/run';
+import {uiLabel,uiDate} from '@/lib/research/labels';
 import { FaviconStack } from './Favicon';
 import { clock } from './ui';
 
 export const statusWord: Record<RunState['status'], string> = {
-  idle: 'Ready',
-  researching: 'Researching',
-  review: 'Waiting for you',
-  drafting: 'Drafting',
-  writing: 'Writing',
-  done: 'Done',
-  stopped: 'Stopped',
-  failed: 'Failed',
+  idle: "就绪",
+  researching: "研究中",
+  review: "等待确认",
+  drafting: "起草中",
+  writing: "撰写中",
+  done: "完成",
+  collected: "来源已收集",
+  partial: "部分结果",
+  stopped: "已停止",
+  failed: "失败",
 };
 
 export const stageTime = (stage: Stage, now: number) => {
@@ -53,7 +56,7 @@ export function StageList({ run }: { run: RunState }) {
     <div>
       <div className="flex items-baseline justify-between">
         <p className="gr-meta">{statusWord[run.status]}</p>
-        <p className="font-code text-[30px] font-medium tabular-nums tracking-[-0.02em]">{clock(run.elapsed)}</p>
+        <p className="font-code text-[30px] font-medium tabular-nums tracking-[-0.02em]">{run.elapsed>0?clock(run.elapsed):'未记录'}</p>
       </div>
       <ol className="mt-5 border-t border-ink">
         {run.stages.map((stage) => (
@@ -86,7 +89,7 @@ export function StageStrip({ run }: { run: RunState }) {
   const active = run.stages.filter((s) => s.status === 'active');
   const detail = [...active].reverse().find((s) => s.detail && s.detail !== statusWord[run.status])?.detail;
   const line = failed
-    ? `${statusWord[run.status]} at ${failed.label}`
+    ? `${statusWord[run.status]} · ${failed.label}`
     : [statusWord[run.status], detail ?? active.at(-1)?.label].filter(Boolean).join(' · ');
   return (
     <span className="flex items-center gap-4">
@@ -109,7 +112,7 @@ export function StageStrip({ run }: { run: RunState }) {
         </span>
         <span className="mt-2 block truncate font-code text-[10.5px] uppercase tracking-[0.12em] text-ink-2">{line}</span>
       </span>
-      <span className="font-code text-[20px] font-medium tabular-nums">{clock(run.elapsed)}</span>
+      <span className="font-code text-[20px] font-medium tabular-nums">{run.elapsed>0?clock(run.elapsed):'未记录'}</span>
     </span>
   );
 }

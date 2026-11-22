@@ -47,13 +47,13 @@ export const TONE_VALUES = [
 export const MCP_STRATEGY_VALUES = ['fast', 'deep'];
 
 const REPORT_LABELS: Record<string, string> = {
-  research_report: 'Summary',
-  detailed_report: 'Detailed',
-  deep: 'Deep',
-  resource_report: 'Resource',
+  research_report: '摘要',
+  detailed_report: '详细报告',
+  deep: '深入研究',
+  resource_report: '资料报告',
 };
 
-export const reportLabel = (reportType?: string) => (reportType && REPORT_LABELS[reportType]) || 'Summary';
+export const reportLabel = (reportType?: string) => (reportType && REPORT_LABELS[reportType]) || '摘要';
 
 const oneOf = (value: unknown, allowed: string[], fallback: string) => (typeof value === 'string' && allowed.includes(value) ? value : fallback);
 

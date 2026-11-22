@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>中文 UI 迁移 043</title><style>body{background:#eee7d8;color:#1a1612;font:16px/1.7 serif;max-width:960px;margin:40px auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}</style><h1>原版 UI 中文化与展示修复</h1><p>源码与类型检查完成，等待停止正在运行的 Next 后重建。未改主库、未调用模型或来源、未产生额外费用。</p><pre>{
+  &quot;batch&quot;: &quot;043&quot;,
+  &quot;status&quot;: &quot;Chinese source ready; typecheck passed; awaiting leader stop/build&quot;,
+  &quot;changes&quot;: [
+    &quot;真实产品首页、设置、归档、任务、澄清、证据、无障碍标签中文化&quot;,
+    &quot;只映射显示标签，不改协议枚举、用户内容或来源内容&quot;,
+    &quot;保留 root 未提交的 collected/partial 状态区分及归档缺失统计隐藏修正&quot;,
+    &quot;后端连接状态不再显示空值；未知耗时显示未记录；仅展示记录的阶段&quot;,
+    &quot;条件表使用同版本 assessment_run.result.assessments 的模型建议，保留原始排除信息&quot;,
+    &quot;历史版本切换重置来源筛选，不使用当前版本数据回填&quot;
+  ],
+  &quot;typecheck&quot;: &quot;npm run typecheck --prefix frontend: exit 0&quot;,
+  &quot;build&quot;: &quot;not run while production Next is serving; requires leader stop first&quot;,
+  &quot;browser&quot;: &quot;not run; independent browser check encountered approval rejection, no workaround attempted&quot;,
+  &quot;fees&quot;: 0,
+  &quot;source_model_calls&quot;: 0,
+  &quot;main_database_changes&quot;: 0,
+  &quot;style&quot;: &quot;原版 CSS、布局和字体依赖保持不变；中文使用现有字体回退&quot;,
+  &quot;limits&quot;: [
+    &quot;本轮中文界面尚未生产构建和浏览器复验&quot;,
+    &quot;原始接口诊断和折叠技术 JSON 保留协议原文&quot;,
+    &quot;此前 5 组作者英文 UI 检查不能代替本轮中文验收&quot;
+  ]
+}</pre></html>

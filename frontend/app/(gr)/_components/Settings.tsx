@@ -1,4 +1,5 @@
 'use client';
+import {uiLabel,uiDate} from '@/lib/research/labels';
 import {EnhancedSettings} from './Enhanced';
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -11,13 +12,13 @@ import { closeSettings, openSettings, useBrief, useSettingsTab, type SettingsTab
 const MCP_DOCS = 'https://docs.gptr.dev/docs/gpt-researcher/retrievers/mcp-configs';
 
 const TABS: { id: SettingsTab; label: string }[] = [
-  { id: 'research', label: 'Research' },
-  { id: 'mcp', label: 'MCP servers' },
-  { id: 'documents', label: 'Documents' },
-  { id: 'backend', label: 'Backend' },
+  { id: 'research', label: "开始研究" },
+  { id: 'mcp', label: "MCP 工具服务" },
+  { id: 'documents', label: "本地文档" },
+  { id: 'backend', label: "后端" },
 ];
 
-const STATUS_WORD: Record<BackendStatus, string> = { online: 'Online', offline: 'Offline', checking: 'Checking' };
+const STATUS_WORD: Record<BackendStatus, string> = { online: "已连接", offline: "未连接", checking: "检查中" };
 
 const plain = (label: string) => label.replace(/^(a|an|the) /, '').replace(/^./, (c) => c.toUpperCase());
 
@@ -39,11 +40,11 @@ export function SettingsButton() {
       onClick={() => openSettings(offline ? 'backend' : 'research')}
       aria-haspopup="dialog"
       aria-expanded={tab !== null}
-      aria-label={offline ? 'Settings, backend offline' : 'Settings'}
+      aria-label={offline ? "设置，后端未连接" : "设置"}
       className="relative inline-flex h-[38px] items-center gap-2 px-[11px] text-[13.5px] font-medium text-ink-2 transition-colors hover:text-ink"
     >
       <GearIcon />
-      <span className="hidden sm:inline">Settings</span>
+      <span className="hidden sm:inline">设置</span>
       {offline && <i className="absolute right-1 top-1.5 h-[7px] w-[7px] bg-rubric" aria-hidden="true" />}
     </button>
   );
@@ -105,16 +106,16 @@ function ResearchPanel({ brief, onChange }: { brief: BriefValue; onChange: (brie
   return (
     <>
       <p className="mb-6 text-[14px] leading-snug text-ink-2">
-        Defaults for new research. The sentence on the home page changes the same settings, for a quick change before you start.
+        新研究的默认设置，也可在首页的选项句中快速修改。
       </p>
-      <Section title="Report">
-        <Radios name="report_type" label="Report" options={REPORT_TYPES} value={brief.report_type} onChange={(report_type) => onChange({ ...brief, report_type })} />
+      <Section title="报告">
+        <Radios name="report_type" label="报告" options={REPORT_TYPES} value={brief.report_type} onChange={(report_type) => onChange({ ...brief, report_type })} />
       </Section>
-      <Section title="Sources">
-        <Radios name="report_source" label="Sources" options={SOURCES} value={brief.report_source} onChange={(report_source) => onChange({ ...brief, report_source })} columns={3} />
+      <Section title="来源">
+        <Radios name="report_source" label="来源" options={SOURCES} value={brief.report_source} onChange={(report_source) => onChange({ ...brief, report_source })} columns={3} />
       </Section>
-      <Section title="Tone" hint={tone?.hint}>
-        <div role="radiogroup" aria-label="Tone" className="mt-4 flex flex-wrap gap-1.5">
+      <Section title="语气" hint={tone?.hint}>
+        <div role="radiogroup" aria-label="语气" className="mt-4 flex flex-wrap gap-1.5">
           {TONES.map((t) => (
             <label
               key={t.value}
@@ -127,7 +128,7 @@ function ResearchPanel({ brief, onChange }: { brief: BriefValue; onChange: (brie
           ))}
         </div>
       </Section>
-      <Section title="Sites" hint={brief.report_source === 'local' ? 'Only applies when research reads the web.' : 'Only read these sites. Leave it empty to read any site.'}>
+      <Section title="网站范围" hint={brief.report_source === 'local' ? "仅在读取网页时适用。" : "仅读取这些网站，留空则不限制网站。"}>
         <SitesEditor value={brief.domains} onChange={(domains) => onChange({ ...brief, domains })} />
       </Section>
     </>
@@ -275,7 +276,7 @@ function DocumentsPanel({ brief, onChange }: { brief: BriefValue; onChange: (bri
       aside={
         <>
           <button type="button" className="gr-btn-line flex-none" onClick={() => picker.current?.click()} disabled={uploading > 0}>
-            {uploading ? 'Uploading' : '+ Add files'}
+            {uploading ? "上传中" : "选择本地文件路径"}
           </button>
           <input
             ref={picker}
@@ -310,7 +311,7 @@ function DocumentsPanel({ brief, onChange }: { brief: BriefValue; onChange: (bri
         </p>
       )}
       {docs.length ? (
-        <ul className="mt-4 border-t border-rule-soft" aria-label="Documents">
+        <ul className="mt-4 border-t border-rule-soft" aria-label="本地文档">
           {docs.map((name) => (
             <li key={name} className="flex min-h-[48px] items-center justify-between gap-4 border-b border-rule-soft py-2">
               <span className="min-w-0 truncate text-[14px] font-medium">{name}</span>
@@ -318,7 +319,7 @@ function DocumentsPanel({ brief, onChange }: { brief: BriefValue; onChange: (bri
                 <span className="flex flex-none items-center gap-3 text-[13px]">
                   <span className="text-ink-3">Remove from the backend?</span>
                   <button type="button" className="font-medium text-rubric hover:underline" onClick={() => void remove(name)}>
-                    Remove
+                    移除
                   </button>
                   <button type="button" className="font-medium text-ink-2 hover:text-ink" onClick={() => setConfirming(null)}>
                     Keep
@@ -326,7 +327,7 @@ function DocumentsPanel({ brief, onChange }: { brief: BriefValue; onChange: (bri
                 </span>
               ) : (
                 <button type="button" aria-label={`Remove ${name}`} className="flex-none text-[13px] font-medium text-ink-3 hover:text-rubric" onClick={() => setConfirming(name)}>
-                  Remove
+                  移除
                 </button>
               )}
             </li>
@@ -427,7 +428,7 @@ function Dialog({ tab }: { tab: SettingsTab }) {
 
   const hints: Record<SettingsTab, string> = {
     research: reportLabel(brief.report_type),
-    mcp: !brief.mcp_enabled ? 'Off' : mcp.state === 'invalid' ? 'Fix' : String(mcp.servers.length),
+    mcp: !brief.mcp_enabled ? "关闭" : mcp.state === 'invalid' ? "需修正" : String(mcp.servers.length),
     documents: backend.status === 'online' ? String(backend.documents.length) : '–',
     backend: STATUS_WORD[backend.status],
   };
@@ -451,16 +452,16 @@ function Dialog({ tab }: { tab: SettingsTab }) {
       >
         <header className="flex flex-none items-center justify-between border-b border-rule-soft px-5 py-3.5 sm:px-7">
           <h2 id={titleId} className="font-display text-[23px] font-semibold tracking-[-0.02em]">
-            Settings
+            设置
           </h2>
-          <button type="button" onClick={closeSettings} aria-label="Close settings" className="grid h-9 w-9 place-items-center text-[20px] text-ink-2 hover:text-rubric">
+          <button type="button" onClick={closeSettings} aria-label="关闭设置" className="grid h-9 w-9 place-items-center text-[20px] text-ink-2 hover:text-rubric">
             ×
           </button>
         </header>
         <div className="flex min-h-0 flex-1 flex-col sm:grid sm:grid-cols-[200px_minmax(0,1fr)]">
           <div
             role="tablist"
-            aria-label="Settings sections"
+            aria-label="设置分类"
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown' || e.key === 'ArrowRight') move(1);
               else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') move(-1);
@@ -482,7 +483,7 @@ function Dialog({ tab }: { tab: SettingsTab }) {
                 className="flex flex-none items-baseline justify-between gap-3 whitespace-nowrap border-b-2 border-transparent px-3 py-3 text-left text-[14px] font-medium text-ink-2 transition-colors hover:text-ink aria-selected:border-rubric aria-selected:text-ink sm:border-b-0 sm:border-l-2 sm:px-5 sm:py-2.5 sm:aria-selected:bg-paper"
               >
                 {t.label}
-                <span className={`font-code text-[10.5px] tabular-nums ${t.id === 'mcp' && hints.mcp === 'Fix' ? 'text-rubric' : t.id === 'backend' && backend.status === 'offline' ? 'text-rubric' : 'text-ink-3'}`}>
+                <span className={`font-code text-[10.5px] tabular-nums ${t.id === 'mcp' && hints.mcp === "需修正" ? 'text-rubric' : t.id === 'backend' && backend.status === 'offline' ? 'text-rubric' : 'text-ink-3'}`}>
                   {hints[t.id]}
                 </span>
               </button>
@@ -490,15 +491,15 @@ function Dialog({ tab }: { tab: SettingsTab }) {
           </div>
           <div id="settings-panel" role="tabpanel" aria-labelledby={`settings-tab-${tab}`} className="gr-scroll min-h-0 flex-1 overflow-auto px-5 py-6 sm:px-8 sm:py-7">
             {tab === 'research' && <><ResearchPanel brief={brief} onChange={setBrief} /><div className="mt-8"><EnhancedSettings brief={brief} onChange={setBrief}/></div></>}
-            {tab === 'mcp' && <p>External MCP research and automatic tool selection are disabled in this bounded integration. The local research API is used directly.</p>}
-            {tab === 'documents' && <><p className="mb-5">Select explicit local paths in Research settings. Upload, deletion, folder scanning and remote OCR are disabled.</p><EnhancedSettings brief={brief} onChange={setBrief}/></>}
-            {tab === 'backend' && <><h3 className="font-display text-xl">Local research backend</h3><p className="mt-4">Status: {backend.status}. The same-origin preview proxy uses an explicitly selected loopback backend. It defaults to read-only; no model or source is called on page load.</p><button className="gr-btn-line mt-4" onClick={()=>backend.check()}>Check connection</button></>}
+            {tab === 'mcp' && <p>此集成已禁用外部 MCP 研究与自动工具选择，直接使用本地研究接口。</p>}
+            {tab === 'documents' && <><p className="mb-5">请在研究设置中填写明确的本地路径。上传、删除、文件夹扫描和远程 OCR 均已禁用。</p><EnhancedSettings brief={brief} onChange={setBrief}/></>}
+            {tab === 'backend' && <><h3 className="font-display text-xl">本地研究后端</h3><p className="mt-4">状态： {uiLabel(backend.status)}。同源代理连接明确指定的本地后端。默认只读，打开页面不会调用模型或来源。</p><button className="gr-btn-line mt-4" onClick={()=>backend.check()}>检查连接</button></>}
           </div>
         </div>
         <footer className="flex flex-none items-center justify-between gap-4 border-t border-rule-soft px-5 py-3 sm:px-7">
-          <p className="text-[12.5px] leading-snug text-ink-3">Saved in this browser as you go. New research uses these settings.</p>
+          <p className="text-[12.5px] leading-snug text-ink-3">修改会自动保存在此浏览器中，供新研究使用。</p>
           <button type="button" className="gr-btn flex-none" onClick={closeSettings}>
-            Done
+            完成
           </button>
         </footer>
       </div>

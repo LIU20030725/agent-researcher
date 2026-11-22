@@ -1,4 +1,5 @@
 'use client';
+import {uiLabel,uiDate} from '@/lib/research/labels';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -46,11 +47,11 @@ function GitHubStar() {
       href={REPO}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Star GPT Researcher on GitHub, ${stars} stars`}
+      aria-label={`在 GitHub 收藏 GPT Researcher，原版参考星标数 ${stars}`}
       className="inline-flex h-[38px] items-center gap-2.5 px-[11px] text-[13.5px] font-medium shadow-[inset_0_0_0_1px_rgba(29,25,21,0.26)] transition-shadow hover:shadow-[inset_0_0_0_1px_#1A1612] sm:pl-3 sm:pr-[5px]"
     >
       <GitHubIcon />
-      <span className="hidden sm:inline">Star</span>
+      <span className="hidden sm:inline">收藏</span>
       <b className="hidden h-7 items-center bg-paper-deep px-2.5 font-code text-[12px] font-medium tabular-nums sm:inline-flex">{stars}</b>
     </a>
   );
@@ -59,12 +60,12 @@ function GitHubStar() {
 /** Which Python backend this browser talks to; the address is changed in Settings. */
 export function Connection() {
   const backend = useBackend();
-  const label = backend.status === 'online' ? bare(backend.host) : backend.status;
+  const label = uiLabel(backend.status);
   return (
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={`Backend: ${label}`}
+      aria-label={`后端：${label}`}
       onClick={() => openSettings('backend')}
       className={`inline-flex h-8 items-center gap-2.5 font-code text-[11px] tracking-[0.06em] transition-colors ${
         backend.status === 'offline' ? 'text-rubric' : 'text-ink-3 hover:text-ink'
@@ -74,7 +75,7 @@ export function Connection() {
         className={`h-2 w-2 ${backend.status === 'online' ? 'bg-ink' : backend.status === 'offline' ? 'bg-rubric' : 'animate-[gr-blink_1s_steps(2,jump-none)_infinite] bg-ink-3'}`}
         aria-hidden="true"
       />
-      <span>Backend</span>
+      <span>后端</span>
       <span className="underline decoration-rule underline-offset-4">{label}</span>
     </button>
   );
@@ -84,9 +85,9 @@ export function TopBar() {
   const current = usePathname();
   const links = useLinks();
   const navItems = [
-    { href: links.home, label: 'New research', short: 'New' },
-    { href: links.archive, label: 'Archive', short: 'Archive' },
-    { href: 'https://docs.gptr.dev', label: 'Docs', short: 'Docs' },
+    { href: links.home, label: "新建研究", short: "新建" },
+    { href: links.archive, label: "归档", short: "归档" },
+    { href: 'https://docs.gptr.dev', label: "文档", short: "文档" },
   ];
   return (
     <header className="sticky top-0 z-40 grid h-16 grid-cols-[1fr_auto] items-center border-b border-rule-soft bg-paper/90 px-5 backdrop-blur md:grid-cols-[1fr_auto_1fr] md:px-8">
@@ -94,7 +95,7 @@ export function TopBar() {
         <span className="gr-mark text-[26px]" aria-hidden="true" />
         GPT Researcher
       </Link>
-      <nav className="hidden gap-8 text-[14px] font-medium text-ink-2 md:flex" aria-label="Main">
+      <nav className="hidden gap-8 text-[14px] font-medium text-ink-2 md:flex" aria-label="主导航">
         {navItems.map((item) => (
           <Link
             key={item.href}
@@ -107,7 +108,7 @@ export function TopBar() {
         ))}
       </nav>
       <div className="flex items-center gap-5 justify-self-end">
-        <nav className="flex gap-5 text-[14px] font-medium text-ink-2 md:hidden" aria-label="Main">
+        <nav className="flex gap-5 text-[14px] font-medium text-ink-2 md:hidden" aria-label="主导航">
           {navItems.slice(0, 2).map((item) => (
             <Link
               key={item.href}

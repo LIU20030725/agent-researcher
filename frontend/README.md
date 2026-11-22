@@ -1,10 +1,12 @@
 # Local Next.js research UI
 
-This is the pinned upstream `(gr)` paper interface adapted to the local research service. It preserves original English interface text, paper CSS, component layout, and locally installed Gelasio, Instrument Sans and JetBrains Mono families.
+This is the pinned upstream `(gr)` paper interface adapted to the local research service. It preserves Chinese interface text (user-requested localization; protocol values and user/source prose unchanged), paper CSS, component layout, and locally installed Gelasio, Instrument Sans and JetBrains Mono families.
 
 ## Run
 
 From the repository root, use `npm run build --prefix frontend`, then `npm run start --prefix frontend`. Open http://127.0.0.1:3100.
+
+For this installed project's existing local service on port 8765, run `powershell -File scripts/start-next-ui.ps1` from the repository root. This explicitly enables local task writes, keeps model generation off by default, and starts the new UI on port 3100. The existing Python service must already be running. Stop this foreground UI with Ctrl+C.
 
 The server-side proxy defaults to `http://127.0.0.1:8767` and rejects writes. Before starting Next, set `RESEARCH_UI_BACKEND` to the explicitly selected loopback backend. Set `RESEARCH_UI_ALLOW_WRITES=1` only for an authorized backend. Starting Next does not start Python, change a database, or upgrade the existing 8765 service. An unavailable backend is reported explicitly. No key is placed in browser configuration.
 
@@ -23,3 +25,7 @@ Uploads, arbitrary MCP connections, Azure document operations, PDF/DOCX generati
 Run `npm run typecheck --prefix frontend`. Once an authorized preview is running, `node scripts/check_nextjs_ui.cjs` exercises the real built UI with intercepted API fixtures and writes screenshots plus `work/next-browser-checks.json`. These checks do not establish real persistence, paid-source availability or model quality.
 
 See `UPSTREAM-NOTICE.md`, `UPSTREAM-LICENSE`, `PREPARATION.json` and `MIGRATION-MANIFEST.json` for the fixed source, attribution, local adaptations and hashes. `.next`, `out`, dependency folders and TypeScript caches are excluded from version control.
+
+## 中文界面与修复
+
+真实产品路由已中文化；协议枚举、原始接口诊断、用户需求和来源内容保持原值。未记录耗时显示“未记录”，只展示已记录的来源/模型阶段。条件表使用所选版本的模型建议并保留字面排除信息；切换版本重置来源筛选。此轮仅完成类型检查，需停服后重建并由独立测试验证。

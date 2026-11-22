@@ -40,34 +40,34 @@ export default function Lightbox({ images, index, onIndex, onClose }: { images: 
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`Figure ${index + 1} of ${count}`}
+      aria-label={`第 ${index + 1} 张图，共 ${count} 张`}
       className="fixed inset-0 z-[80] flex flex-col bg-paper/95 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <p className="gr-meta">
-          Figure {index + 1} of {count}
+          图 {index + 1} / {count}
           {host(src) && <span className="normal-case tracking-normal"> · {host(src)}</span>}
         </p>
         <button ref={closeButton} type="button" onClick={onClose} className="gr-btn-line">
-          Close
+          关闭
         </button>
       </div>
       <div className="flex min-h-0 flex-1 items-center justify-center px-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={src} src={src} alt={`Figure ${index + 1} from the sources`} className="gr-in max-h-full max-w-[min(1100px,100%)] object-contain shadow-[0_40px_80px_-50px_rgba(29,25,21,0.6)]" />
+        <img key={src} src={src} alt={`来源中的第 ${index + 1} 张图`} className="gr-in max-h-full max-w-[min(1100px,100%)] object-contain shadow-[0_40px_80px_-50px_rgba(29,25,21,0.6)]" />
       </div>
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <a href={src} target="_blank" rel="noopener noreferrer" className="text-[13.5px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">
-          Open original
+          打开原图
         </a>
         {count > 1 && (
           <div className="flex gap-2">
-            <button type="button" onClick={() => go(-1)} className="gr-btn-line" aria-label="Previous figure">
-              Previous
+            <button type="button" onClick={() => go(-1)} className="gr-btn-line" aria-label="上一张图">
+              上一张
             </button>
-            <button type="button" onClick={() => go(1)} className="gr-btn-line" aria-label="Next figure">
-              Next
+            <button type="button" onClick={() => go(1)} className="gr-btn-line" aria-label="下一张图">
+              下一张
             </button>
           </div>
         )}
