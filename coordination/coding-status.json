@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "role": "coding",
-  "updated_at": "2026-11-22T15:57:06.488736+08:00",
-  "phase": "Main service unchanged; read-only deployment preflight031 saved; additional_source_urls awaiting independent reproduction contract",
-  "latest_commit": "1a1fafa",
-  "latest_report": "reports/coding-030.html",
+  "updated_at": "2026-11-22T16:07:33.957480+08:00",
+  "phase": "Incremental explicit URL ingestion frozen for independent testing; main service unchanged",
+  "latest_commit": "60b96c1",
+  "latest_report": "reports/coding-032.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -872,7 +872,8 @@
       "bac4620",
       "1a1fafa"
     ],
-    "main_restart": false
+    "main_restart": false,
+    "newer_runtime_changes": "60b96c1 is a separate un-deployed freeze; do not deploy working tree as earlier1a1fafa"
   },
   "next_source_batch": {
     "youtube": "implemented 5cc203d plus compatibility bac4620, independent testing pending",
@@ -928,8 +929,22 @@
     "automatic_approval_rejection": "Report-generation command containing illustrative backup/start code rejected as blocked by policy; no specific reason, no operation performed or retried."
   },
   "next_development": {
-    "scope": "additional_source_urls incremental ingestion",
-    "status": "await independent minimum reproduction; architecture read first",
+    "scope": "additional_source_urls",
+    "status": "implemented, frozen, independent verification pending",
     "host_search_auto_calls": false
+  },
+  "incremental_url_ingestion": {
+    "commit": "60b96c1",
+    "report": "reports/coding-032.html",
+    "contract": "reports/leader-incremental-url-contract-059.html",
+    "independent_repro": "reports/testing-059.html",
+    "author_contract_groups": 10,
+    "api_groups": 2,
+    "ui_groups": 2,
+    "legacy_selected_unconfirmed": "explicit re-submission enters queue, prior budget retained; no hidden reread",
+    "real_source_calls": 0,
+    "real_model_calls": 0,
+    "deployed": false,
+    "independent_acceptance": "pending"
   }
 }
