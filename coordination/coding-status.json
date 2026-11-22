@@ -4,7 +4,7 @@
   "updated_at": "2026-11-22T16:17:19.707327+08:00",
   "phase": "Separate freezes: YouTube safe diagnostics2887a78; historical body/hash dedupca63646; independent tests pending; no deployment",
   "latest_commit": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
-  "latest_report": "reports/coding-039.html",
+  "latest_report": "reports/coding-040.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -1047,5 +1047,16 @@
     "main_restart": false,
     "deployed": false,
     "MCP_service_verification": false
+  },
+  "bounded_entry_audit": {
+    "report": "reports/coding-040.html",
+    "evidence": "reports/coding-040.json",
+    "scope": "read-only C02/C03/C05/C06/C07/C08 public entry and worker/source branch mapping",
+    "new_required_code_defects": [],
+    "new_tests": 0,
+    "network_calls": 0,
+    "service_starts": 0,
+    "product_changes": 0,
+    "conclusion": "No newly identified autonomous mandatory fix. Remaining meaningful release validation requires configured real model/source/host/fee evidence, user UI acceptance, or removal of existing deployment/stdio execution hold. Specific limited evidence gaps are documented, not promoted into optional feature work."
   }
 }
