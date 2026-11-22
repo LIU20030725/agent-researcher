@@ -1,0 +1,264 @@
+<!doctype html><meta charset="utf-8"><h1>080 官方YouTube日期独立定向回归</h1><p>复现：.venv/Scripts/python.exe tests/testing_youtube_date_080.py（临时库保留，重复运行需独立新目录）。预期：日期精确传递、预算先保留、失败不重试。实际见逐案结果。不是live来源验证。</p><pre>{
+  &quot;freeze&quot;: &quot;ed73681&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;same_leap&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedAfter&quot;: &quot;2024-02-29T00:00:00Z&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-02-29T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;no_dates&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;start_only&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedAfter&quot;: &quot;2023-12-31T00:00:00Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;end_only&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-04-30T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;extremes&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedAfter&quot;: &quot;0001-01-01T00:00:00Z&quot;,
+              &quot;publishedBefore&quot;: &quot;9999-12-31T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;zero&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [],
+        &quot;error&quot;: &quot;SourceError:quota_exhausted&quot;,
+        &quot;reserved&quot;: 0
+      }
+    },
+    {
+      &quot;name&quot;: &quot;one_no_detail&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-02-29T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: &quot;SourceError:quota_exhausted&quot;,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;two_detail&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-02-29T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          },
+          {
+            &quot;operation&quot;: &quot;videos&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet,contentDetails&quot;,
+              &quot;id&quot;: &quot;abcdefghijk&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 2
+          }
+        ],
+        &quot;error&quot;: null,
+        &quot;reserved&quot;: 2
+      }
+    },
+    {
+      &quot;name&quot;: &quot;rate&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-02-29T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: &quot;SourceError:quota_exhausted&quot;,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;quota_remote&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-02-29T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: &quot;SourceError:quota_exhausted&quot;,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;timeout&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [
+          {
+            &quot;operation&quot;: &quot;search&quot;,
+            &quot;params&quot;: {
+              &quot;part&quot;: &quot;snippet&quot;,
+              &quot;type&quot;: &quot;video&quot;,
+              &quot;q&quot;: &quot;offline080&quot;,
+              &quot;maxResults&quot;: &quot;1&quot;,
+              &quot;order&quot;: &quot;relevance&quot;,
+              &quot;publishedBefore&quot;: &quot;2024-02-29T23:59:59.999999Z&quot;
+            },
+            &quot;reserved_before_dispatch&quot;: 1
+          }
+        ],
+        &quot;error&quot;: &quot;SourceError:network_error&quot;,
+        &quot;reserved&quot;: 1
+      }
+    },
+    {
+      &quot;name&quot;: &quot;quota_local&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: {
+        &quot;requests&quot;: [],
+        &quot;error&quot;: &quot;SourceError:quota_exhausted&quot;,
+        &quot;reserved&quot;: 0
+      }
+    },
+    {
+      &quot;name&quot;: &quot;invalid_before_dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;evidence&quot;: &quot;4 ResearchBrief rejections and 2 adapter zero-dispatch rejections; no ASGI endpoint claim&quot;
+    }
+  ],
+  &quot;external_attempts&quot;: [],
+  &quot;scope&quot;: &quot;Real frozen ResearchBrief/service.specialized/invoke/YouTube HTTP construction and temporary SQLite; MockTransport only. No ASGI/server/browser/model/live source; API endpoint error mapping not tested. Inclusive bounds asserted as implemented; not live provider recall proof.&quot;,
+  &quot;hashes&quot;: {
+    &quot;service.py&quot;: &quot;b1c1c44dcdf7036930cf53ba1bda8e1350f13e6216b64fc817cbb800ab6c9d10&quot;,
+    &quot;youtube.py&quot;: &quot;e27852cf436c247271a54fdfb5fdcb095827c9b99b380592e3e9506ab2768bfd&quot;,
+    &quot;models.py&quot;: &quot;5f34889b133100d4778a395c2b68a569be61e696f17515666d66019057877d45&quot;
+  }
+}</pre>

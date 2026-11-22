@@ -1,0 +1,264 @@
+{
+  "freeze": "ed73681",
+  "checks": [
+    {
+      "name": "same_leap",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedAfter": "2024-02-29T00:00:00Z",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": null,
+        "reserved": 1
+      }
+    },
+    {
+      "name": "no_dates",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": null,
+        "reserved": 1
+      }
+    },
+    {
+      "name": "start_only",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedAfter": "2023-12-31T00:00:00Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": null,
+        "reserved": 1
+      }
+    },
+    {
+      "name": "end_only",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-04-30T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": null,
+        "reserved": 1
+      }
+    },
+    {
+      "name": "extremes",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedAfter": "0001-01-01T00:00:00Z",
+              "publishedBefore": "9999-12-31T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": null,
+        "reserved": 1
+      }
+    },
+    {
+      "name": "zero",
+      "status": "pass",
+      "evidence": {
+        "requests": [],
+        "error": "SourceError:quota_exhausted",
+        "reserved": 0
+      }
+    },
+    {
+      "name": "one_no_detail",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": "SourceError:quota_exhausted",
+        "reserved": 1
+      }
+    },
+    {
+      "name": "two_detail",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          },
+          {
+            "operation": "videos",
+            "params": {
+              "part": "snippet,contentDetails",
+              "id": "abcdefghijk"
+            },
+            "reserved_before_dispatch": 2
+          }
+        ],
+        "error": null,
+        "reserved": 2
+      }
+    },
+    {
+      "name": "rate",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": "SourceError:quota_exhausted",
+        "reserved": 1
+      }
+    },
+    {
+      "name": "quota_remote",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": "SourceError:quota_exhausted",
+        "reserved": 1
+      }
+    },
+    {
+      "name": "timeout",
+      "status": "pass",
+      "evidence": {
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "offline080",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            },
+            "reserved_before_dispatch": 1
+          }
+        ],
+        "error": "SourceError:network_error",
+        "reserved": 1
+      }
+    },
+    {
+      "name": "quota_local",
+      "status": "pass",
+      "evidence": {
+        "requests": [],
+        "error": "SourceError:quota_exhausted",
+        "reserved": 0
+      }
+    },
+    {
+      "name": "invalid_before_dispatch",
+      "status": "pass",
+      "evidence": "4 ResearchBrief rejections and 2 adapter zero-dispatch rejections; no ASGI endpoint claim"
+    }
+  ],
+  "external_attempts": [],
+  "scope": "Real frozen ResearchBrief/service.specialized/invoke/YouTube HTTP construction and temporary SQLite; MockTransport only. No ASGI/server/browser/model/live source; API endpoint error mapping not tested. Inclusive bounds asserted as implemented; not live provider recall proof.",
+  "hashes": {
+    "service.py": "b1c1c44dcdf7036930cf53ba1bda8e1350f13e6216b64fc817cbb800ab6c9d10",
+    "youtube.py": "e27852cf436c247271a54fdfb5fdcb095827c9b99b380592e3e9506ab2768bfd",
+    "models.py": "5f34889b133100d4778a395c2b68a569be61e696f17515666d66019057877d45"
+  }
+}
