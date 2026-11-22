@@ -1,0 +1,7 @@
+{"stage": "parent_start", "deadline_seconds": 9, "max_bytes": 2000000}
+{"stage": "child_started", "time": 1795332325.7322958}
+{"stage": "imports_complete", "time": 1795332326.6002975}
+{"stage": "request_start", "time": 1795332328.7567961, "url": "https://patents.google.com/patent/US12438891B1/en", "proxy": "http://127.0.0.1:4780", "authentication": false, "mock": false}
+{"stage": "headers", "time": 1795332329.9412973, "http_status": 200, "content_type": "text/html", "location": null}
+{"stage": "response_limit", "time": 1795332330.9512959, "limit": 2000000}
+{"stage": "parent_complete", "time": 1795332331.0712953, "status": "completed", "elapsed_seconds": 5.48399999999674, "child_reaped": true}

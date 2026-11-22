@@ -1,0 +1,309 @@
+{
+  "status": "live_search_verified_detail_response_too_large",
+  "proxy": "http://127.0.0.1:4780",
+  "listener_precheck": {
+    "method": "Get-NetTCPConnection -LocalPort 4780 -State Listen",
+    "address": "::",
+    "port": 4780,
+    "state": "Listen"
+  },
+  "search": {
+    "http_status": 200,
+    "elapsed_seconds": 2.9679999999934807,
+    "child_reaped": true,
+    "requests": 1,
+    "url": "https://patents.google.com/xhr/query",
+    "params": {
+      "url": "q=machine+learning&num=5"
+    },
+    "bytes": 69088,
+    "returned_count": 10,
+    "requested_num": 5,
+    "read_depth": "search_metadata_and_snippet",
+    "results": [
+      {
+        "publication_number": "US12438891B1",
+        "url": "https://patents.google.com/patent/US12438891B1/en",
+        "title": "Anomaly detection based on ensemble machine learning model",
+        "snippet": "accessing the entity profile to read the plurality of features scores for the entity; processing the plurality of feature scores for the entity, accessed from the entity profile, by using a plurality of machine-learning models; generating a plurality of intermediate anomaly scores for the entity, …",
+        "priority_date": "2015-08-31",
+        "publication_date": "2025-10-07",
+        "inventor": "Sudhakar Muddu",
+        "assignee": "Splunk Inc.",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "US12518214B2",
+        "url": "https://patents.google.com/patent/US12518214B2/en",
+        "title": "Distributed machine learning systems including generation of synthetic data",
+        "snippet": "wherein the machine learning model instructions comprise at least one of supervised machine learning instructions, unsupervised machine learning instructions, or machine learning clustering instructions. 15 . The system of claim 1 , wherein the machine learning model instructions comprise at least …",
+        "priority_date": "2016-07-18",
+        "publication_date": "2026-01-06",
+        "inventor": "Christopher W. Szeto",
+        "assignee": "Nantomics, Llc",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "JP7607720B2",
+        "url": "https://patents.google.com/patent/JP7607720B2/en",
+        "title": "Cyber threat defense system that uses machine learning models to protect email …",
+        "snippet": "one or more first machine learning models trained on normal behavior of email and user activity associated with the email system; a cyber-threat module having one or more second machine learning models trained on cyber-threats in the email system, the cyber-threat module being configured to …",
+        "priority_date": "2018-02-20",
+        "publication_date": "2024-12-27",
+        "inventor": "ダン マシュー",
+        "assignee": "ダークトレース リミテッド",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "US11620879B2",
+        "url": "https://patents.google.com/patent/US11620879B2/en",
+        "title": "Machine learning methods and systems for tracking shoppers and interactions …",
+        "snippet": "wherein each camera source is coupled to trained machine learning model for inferring that the movement of the shopper has interacted with the item to classify the take as having occurred. 8. The method of claim 1 , wherein each camera source is coupled to trained machine learning model for …",
+        "priority_date": "2015-07-25",
+        "publication_date": "2023-04-04",
+        "inventor": "Gary M. Zalewski",
+        "assignee": "Gary M. Zalewski",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "US11768636B2",
+        "url": "https://patents.google.com/patent/US11768636B2/en",
+        "title": "Generating a transformed dataset for use by a machine learning model in an …",
+        "snippet": "storing, within one or more storage systems, a transformed dataset generated by applying one or more transformations to a dataset that are identified based on one or more expected input formats of data received as input data by one or more machine learning models to be executed on one or more …",
+        "priority_date": "2017-10-19",
+        "publication_date": "2023-09-26",
+        "inventor": "Brian Gold",
+        "assignee": "Pure Storage, Inc.",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "US12373428B2",
+        "url": "https://patents.google.com/patent/US12373428B2/en",
+        "title": "Machine learning models in an artificial intelligence infrastructure",
+        "snippet": "storing, within the one or more storage systems, the hash value. 4. The method of claim 1 further comprising: identifying differences between the current version of the machine learning model and the previous versions of the machine learning model. 5. The method of claim 1 further comprising:",
+        "priority_date": "2017-10-19",
+        "publication_date": "2025-07-29",
+        "inventor": "Brian Gold",
+        "assignee": "Pure Storage, Inc.",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "AU2025202355B2",
+        "url": "https://patents.google.com/patent/AU2025202355B2/en",
+        "title": "Generating ground truth for machine learning from time series elements",
+        "snippet": "GENERATING GROUND TRUTH FOR MACHINE LEARNING FROM TIME SERIES ELEMENTS Sensor data, including a group of time series elements, is received. A training data set is determined, including by determining for at least a selected time series element in the group of time series elements a corresponding …",
+        "priority_date": "2019-02-01",
+        "publication_date": "2026-05-21",
+        "inventor": "Matthew BAUCH",
+        "assignee": "Tesla, Inc.",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "US12229642B2",
+        "url": "https://patents.google.com/patent/US12229642B2/en",
+        "title": "Efficient duplicate detection for machine learning data sets",
+        "snippet": "obtain, via one or more programmatic interfaces at a service of a cloud computing environment, a request to tune one or more hyper-parameters of a machine learning model which performs one or more machine learning tasks, wherein tuning the one or more hyper-parameters of the machine learning model …",
+        "priority_date": "2014-06-30",
+        "publication_date": "2025-02-18",
+        "inventor": "Leo Parker Dirac",
+        "assignee": "Amazon Technologies, Inc.",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "AU2024278534B2",
+        "url": "https://patents.google.com/patent/AU2024278534B2/en",
+        "title": "…  objects configured to implement dynamic outlier bias reduction in machine …",
+        "snippet": "COMPUTER-BASED SYSTEMS, COMPUTING COMPONENTS AND COMPUTING OBJECTS CONFIGURED TO IMPLEMENT DYNAMIC OUTLIER BIAS REDUCTION IN MACHINE LEARNING MODELS Systems and methods include processors for receiving training data for a user activity; receiving bias criteria; determining a set of model parameters …",
+        "priority_date": "2019-09-18",
+        "publication_date": "2026-07-09",
+        "inventor": "Richard B. Jones",
+        "assignee": "The Hartford Steam Boiler Inspection And Insurance Company",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      },
+      {
+        "publication_number": "US12547647B2",
+        "url": "https://patents.google.com/patent/US12547647B2/en",
+        "title": "Unsupervised machine learning system to automate functions on a graph structure",
+        "snippet": "train, for a first entity type, a first artificial neural network for machine learning executing on one or more first computing devices, wherein the first artificial neural network comprises a plurality of nodes, and wherein the plurality of nodes is configured based on a first portion of the data …",
+        "priority_date": "2018-06-12",
+        "publication_date": "2026-02-10",
+        "inventor": "Ronnie J. Morris",
+        "assignee": "Bank Of America Corporation",
+        "read_depth": "search_metadata_and_snippet",
+        "available": {
+          "title": true,
+          "snippet": true,
+          "abstract": false,
+          "claims": false
+        },
+        "unknown": [
+          "full abstract not established by snippet",
+          "claims not retrieved",
+          "legal status not evaluated"
+        ]
+      }
+    ]
+  },
+  "detail": {
+    "http_status": 200,
+    "elapsed_seconds": 5.48399999999674,
+    "child_reaped": true,
+    "requests": 1,
+    "url": "https://patents.google.com/patent/US12438891B1/en",
+    "status": "response_limit",
+    "read_depth": "none_body_not_retained",
+    "title": null,
+    "abstract": null,
+    "claims": [],
+    "claims_status": "not_obtained",
+    "response_headers_received": true,
+    "body_retained": false,
+    "limit_bytes": 2000000,
+    "buffer_limit_note": "Stop when next 65536-byte decoded chunk would exceed cap. Buffered body never exceeds 2000000; network/decoder may already deliver up to one extra chunk. This is not a proven exact wire-byte <=2MB cap. No retry to repair evidence."
+  },
+  "constraints": {
+    "public_get_invocations": 2,
+    "paid_requests": 0,
+    "model_requests": 0,
+    "credentials_used": false,
+    "cookies_used": false,
+    "follow_redirects": false,
+    "automatic_retries": 0,
+    "request_parent_deadline_seconds": 9,
+    "httpx_timeout_seconds": 7.5,
+    "environment_proxy_inference": false,
+    "proxy_explicit_existing_only": true,
+    "application_changes": false,
+    "old_reports_preserved": true
+  },
+  "prior": {
+    "report_001": "patent-public-audit-001.html",
+    "report_002": "patent-public-audit-002.html",
+    "interpretation": "Prior direct trust_env=False timeout was network-path-specific, not proof of public no-key endpoint impossibility."
+  },
+  "reuse": {
+    "project": "patent-client-agents",
+    "pin": "b06f8077baa541f8205a28b729744d86e8b9f776",
+    "locally_audited_files": [
+      "patent-public-audit-client.py.txt",
+      "patent-public-audit-api.py.txt",
+      "patent-public-audit-upstream-LICENSE.txt"
+    ],
+    "candidate_parts": "_build_query_url / _parse_search_results and parsers/metadata.py / claims.py; no whole-client import or retry/cache stack executed",
+    "parser_live_status": "search JSON structure actually parsed by bounded local probe; upstream detail parsers not executed due body cap"
+  },
+  "limitations": [
+    "One query and one patent only; no reliability/coverage/service quota guarantee",
+    "num=5 returned ten results: adapter must cap locally rather than assume server limit",
+    "Detail HTTP200 is not abstract/claims verification",
+    "Do not infer patent legal validity, infringement or freedom-to-operate",
+    "A future bounded streaming extractor can retain early metadata under cap; it requires separate implementation/validation, not additional requests in this audit"
+  ],
+  "file_hashes": {
+    "patent-public-audit-003-probe.py": "ba30ca3f6a455019cadf1e5e91b505b2736a652e59dfe0010929cb6adb4a0d98",
+    "patent-public-audit-003-search.jsonl": "8df9c4bf9303196f7f159dcc3e18104b38dba16f7e67695a3d5013cce6441636",
+    "patent-public-audit-003-detail.jsonl": "565ab72b5735ac53c68716e70decc38ef82efebdbce41190d711e02837b7a68a",
+    "patent-public-audit-003-search-body.txt": "35b58597c1e57eddfb9e51edda154dce041dbc34754981eda8d7cf5ee955878d",
+    "patent-public-audit-003-fixture.jsonl": "a1094338aafa92cf0036ebc4d6d18083bcd5a33a5c7f5d4174922c5d2574ce99",
+    "patent-public-audit-003-hang.jsonl": "dcb95c392626a9cebb109e513b2a74af68def79d43af168253509e258cf36e4d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "live_search_verified_detail_response_too_large",
+  "owner": "patent_adapter",
+  "released": true,
+  "report": "reports/patent-public-audit-003.html",
+  "evidence": "reports/patent-public-audit-003-evidence.json",
+  "requires_key": false,
+  "live_search_verified": true,
+  "live_detail_verified": false,
+  "detail_http_status": 200,
+  "search_result_count": 10,
+  "search_read_depth": "metadata/snippet",
+  "detail_read_depth": "none_body_not_retained",
+  "live_get_invocations": 2,
+  "fees": 0,
+  "application_changes": false,
+  "proxy": "http://127.0.0.1:4780",
+  "response_cap_limitation": "buffer <=2MB; streamed chunk overshoot possible, documented",
+  "prior_reports_preserved": true
+}

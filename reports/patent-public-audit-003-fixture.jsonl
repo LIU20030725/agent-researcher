@@ -1,0 +1,8 @@
+{"stage": "parent_start", "deadline_seconds": 9, "max_bytes": 2000000}
+{"stage": "child_started", "time": 1795332296.2187948}
+{"stage": "imports_complete", "time": 1795332296.6042933}
+{"stage": "request_start", "time": 1795332296.6182947, "url": "https://patents.google.com/xhr/query", "proxy": null, "authentication": false, "mock": true}
+{"stage": "headers", "time": 1795332296.621297, "http_status": 200, "content_type": "application/json", "location": null}
+{"stage": "body_complete", "time": 1795332296.6227963, "bytes": 26, "sha256": "27bffc080276549fffd607b8f71440c6569e49dad1527dfbde736440afe6de64"}
+{"stage": "parsed", "time": 1795332296.6252987, "results": [], "count": 0, "read_depth": "empty_search"}
+{"stage": "parent_complete", "time": 1795332296.706795, "status": "completed", "elapsed_seconds": 0.5939999999973224, "child_reaped": true}
