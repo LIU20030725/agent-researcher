@@ -724,7 +724,7 @@
     },
     {
       "path": "tsconfig.json",
-      "sha256": "b34bd56d12ad2d3cbe0b42c1a24bd6428e338662fd823c2cbc6b2a44d4fdfca0",
+      "sha256": "2a9ddb39f6e8e86a863619f5fb5d2520f50a2e2768da21f2d3de071fe84d9b0a",
       "upstream_sha256": "b34bd56d12ad2d3cbe0b42c1a24bd6428e338662fd823c2cbc6b2a44d4fdfca0",
       "change": "unchanged"
     },

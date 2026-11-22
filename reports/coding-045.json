@@ -43,8 +43,15 @@
     "实际旧构建 GET health 200；两次安全无效{} POST均403，没有创建草稿或任务"
   ],
   "dist_dir": "RESEARCH_UI_DIST_DIR仅允许.next或.next-verify；新增.next-verify忽略规则；start-next-ui.ps1 -VerifiedBuild选择验证构建并检查BUILD_ID；默认.next不变。",
-  "state": "源码待root在.next-verify构建。未build当前.next，未启动/停止服务。新实现尚未部署或真实浏览器复验。",
+  "state": "验证目录生产构建通过，生成的 tsconfig include 已审查保留；待用户切换新构建。不重建、不启动服务。",
   "fees": 0,
   "model_source_calls": 0,
-  "main_database_writes": 0
+  "main_database_writes": 0,
+  "verification_build": {
+    "status": "leader .next-verify build exit0",
+    "log": "reports/leader-chinese-ui-074-build.log",
+    "config_review": "Next 自动追加 .next-verify/types/**/*.ts 到 include；其他差异仅 JSON 排版。保留 .next 和 .next-verify 的类型目录，编译选项未改变。",
+    "build_id": "JLsapLouUMc2fQfMKwg-O",
+    "runtime": "旧 .next 服务仍未覆盖；127.0.0.1同源修复尚未部署；不声称新构建运行验收通过。"
+  }
 }
