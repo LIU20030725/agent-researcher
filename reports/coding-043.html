@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>中文 UI 迁移 043</title><style>body{background:#eee7d8;color:#1a1612;font:16px/1.7 serif;max-width:960px;margin:40px auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}</style><h1>原版 UI 中文化与展示修复</h1><p>源码与类型检查完成，等待停止正在运行的 Next 后重建。未改主库、未调用模型或来源、未产生额外费用。</p><pre>{
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>中文 UI 冻结检查 043</title><style>body{background:#eee7d8;color:#1a1612;font:16px/1.7 serif;max-width:960px;margin:40px auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1e7;padding:24px}</style><h1>中文 UI：构建通过，预览重启受阻</h1><p>保持 1219b93 源码冻结，仅更新检查记录。未使用替代命令或端口启动前端。</p><pre>{
   &quot;batch&quot;: &quot;043&quot;,
-  &quot;status&quot;: &quot;Chinese source ready; typecheck passed; awaiting leader stop/build&quot;,
+  &quot;status&quot;: &quot;1219b93 production build passed; restart blocked by automatic approval; source frozen&quot;,
   &quot;changes&quot;: [
     &quot;真实产品首页、设置、归档、任务、澄清、证据、无障碍标签中文化&quot;,
     &quot;只映射显示标签，不改协议枚举、用户内容或来源内容&quot;,
@@ -10,21 +10,42 @@
     &quot;历史版本切换重置来源筛选，不使用当前版本数据回填&quot;
   ],
   &quot;typecheck&quot;: &quot;npm run typecheck --prefix frontend: exit 0&quot;,
-  &quot;build&quot;: &quot;not run while production Next is serving; requires leader stop first&quot;,
-  &quot;browser&quot;: &quot;not run; independent browser check encountered approval rejection, no workaround attempted&quot;,
+  &quot;build&quot;: &quot;Leader reports production build for 1219b93 exited 0; author did not rerun build&quot;,
+  &quot;browser&quot;: &quot;Chinese runtime verification not executed. Leader restart command (backend8765, writes1, npm run start) rejected: blocked by policy. No alternate command, port or frontend startup attempted.&quot;,
   &quot;fees&quot;: 0,
   &quot;source_model_calls&quot;: 0,
   &quot;main_database_changes&quot;: 0,
   &quot;style&quot;: &quot;原版 CSS、布局和字体依赖保持不变；中文使用现有字体回退&quot;,
   &quot;limits&quot;: [
-    &quot;本轮中文界面尚未生产构建和浏览器复验&quot;,
+    &quot;中文生产构建已通过；中文浏览器渲染与交互尚未复验，当前预览未恢复&quot;,
     &quot;原始接口诊断和折叠技术 JSON 保留协议原文&quot;,
     &quot;此前 5 组作者英文 UI 检查不能代替本轮中文验收&quot;
-  ]
-}</pre><h2>标签与模型建议有效性补充</h2><pre>{
-  &quot;labels&quot;: &quot;覆盖 page_text/search_snippet、全部适配器读取深度、字幕、专利族与常见失败状态；unknown 显示未知&quot;,
-  &quot;assessment_gate&quot;: &quot;completed/partial + valid/partial + 同版本（若提供 revision_id）+ 单元格校验标记 + 同文档证据；失败/旧版本/缺失证据不覆盖原未知判断&quot;,
-  &quot;source_preservation&quot;: &quot;原字面排除原因、原始记录及用户条件文本保持不变&quot;,
-  &quot;check&quot;: &quot;node scripts/check_next_presentation.cjs: 3 groups passed; npm typecheck exit0&quot;,
-  &quot;browser_build&quot;: &quot;未执行浏览器或生产构建，等待统一停服构建&quot;
+  ],
+  &quot;followup&quot;: {
+    &quot;labels&quot;: &quot;覆盖 page_text/search_snippet、全部适配器读取深度、字幕、专利族与常见失败状态；unknown 显示未知&quot;,
+    &quot;assessment_gate&quot;: &quot;completed/partial + valid/partial + 同版本（若提供 revision_id）+ 单元格校验标记 + 同文档证据；失败/旧版本/缺失证据不覆盖原未知判断&quot;,
+    &quot;source_preservation&quot;: &quot;原字面排除原因、原始记录及用户条件文本保持不变&quot;,
+    &quot;check&quot;: &quot;node scripts/check_next_presentation.cjs: 3 groups passed; npm typecheck exit0&quot;,
+    &quot;browser_build&quot;: &quot;生产构建由 leader 完成 exit0；预览重启被自动审批拒绝&quot;
+  },
+  &quot;static_review&quot;: {
+    &quot;source_commit&quot;: &quot;1219b93&quot;,
+    &quot;source_edits&quot;: 0,
+    &quot;logic_check&quot;: &quot;node scripts/check_next_presentation.cjs: 3 groups passed again&quot;,
+    &quot;findings&quot;: [
+      {
+        &quot;scope&quot;: &quot;inactive legacy settings panels&quot;,
+        &quot;result&quot;: &quot;Settings.tsx 的未挂载旧 DocumentsPanel/BackendPanel 内仍有 Remove/Backend address 等英文；真实设置分支不挂载这些旧组件。没有将其冒充已删除。&quot;
+      },
+      {
+        &quot;scope&quot;: &quot;archive filter&quot;,
+        &quot;result&quot;: &quot;归档过滤仍按旧报告类型常量生成，而真实行 type 是任务状态；因此真实归档类型筛选通常不出现。列表、检索不受此静态差异影响，但不能宣称完整类型筛选验收。保持冻结，本轮只记录。&quot;
+      },
+      {
+        &quot;scope&quot;: &quot;unknown future protocol labels&quot;,
+        &quot;result&quot;: &quot;已知 unknown 显示未知；未映射的新协议值仍原样显示，便于诊断，不保证未来扩展值自动中文化。&quot;
+      }
+    ],
+    &quot;limits&quot;: &quot;静态扫描与纯逻辑检查不能替代键盘、窄屏、下载或真实中文交互验收。未读取主库，未调用模型或来源。&quot;
+  }
 }</pre></html>
