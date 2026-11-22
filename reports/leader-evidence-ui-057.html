@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>057 正文证据 UI 复验</title><style>body{max-width:1000px;margin:40px auto;font:17px/1.7 system-ui;background:#111827;color:#e5e7eb}a{color:#67e8f9}img{max-width:100%}td,th{padding:12px;border:1px solid #475569}table{border-collapse:collapse}</style>
+<h1>正文证据在原版 UI 中可展开查看</h1><p>结论：本次界面范围通过。冻结应用 48185c8；沿用固定上游静态 UI。重放 root056 已保存的真实公开 README，未重新采集、未调用模型。不是研究质量或产品整体验收。</p>
+<table><tr><th>预期</th><th>实际</th></tr><tr><td>正文中段事实可查看，不限开头 1200 字符</td><td>展开原始证据后，安装要求 Install Python 3.12 or later. 可见。</td></tr><tr><td>能够核对原文位置</td><td>对应窗口 description 字符 [5400,6600)，行 82–117，证据 ID c6d69f590a106729516934e7。</td></tr><tr><td>明确覆盖范围和事实核验区别</td><td>页面显示 19251/19251 字符、18 条窗口，并明确不代表模型全文阅读或事实核验。</td></tr><tr><td>隔离、零新增采集及模型调用</td><td>新临时任务库、来源预算 0、模型关闭；服务正常退出，服务端外连尝试记录为空。此记录不替代浏览器网络拦截验证。</td></tr></table>
+<h2>复验步骤与证据</h2><p>隔离查看器加载保存任务 → CUA 打开任务页 → 展开“窗口覆盖与未引用区间”和“原始证据” → 定位正文窗口 → 翻页查看安装要求。未提交新任务或修改业务记录。</p>
+<p><a href="leader-evidence-ui-057.json">冻结任务及运行记录</a> · <a href="leader-evidence-ui-057-ax.txt">完整界面文本</a> · <a href="leader-evidence-ui-057.jpg">位置截图</a></p>
+<img src="leader-evidence-ui-057-installation.jpg" alt="原版 UI 显示安装正文摘录">
+<h2>剩余范围</h2><p>正文覆盖 P2 的独立算法测试与最终验收由测试、验收角色裁定。本页面只证明保存内容的显示，不证明模型引用正确、检索召回率、用户视觉认可或优于原版 GPT Researcher。模型网关仍缺已授权密钥配置与模型 ID；三组真实比较尚未完成。</p></html>
