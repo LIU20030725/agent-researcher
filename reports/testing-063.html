@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><h1>063 异常历史显式再读修复：4组通过</h1><p>固定ca63646；复现 python tests/testing_url_dedup_063.py。正常正文去重、未读metadata可读、缺正文或hash历史可显式再读，旧消耗保留。仅关闭testing062所测边界。</p><pre>{
+  &quot;iteration&quot;: 62,
+  &quot;freeze&quot;: &quot;ca63646&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;successful real page_text and30000char excerpt deduplicate zero new HTTP report unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;legacy unread and metadata remain explicitly readable&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;abnormal historical page_text with no body must not be classified successful&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;abnormal historical page_text missing response hash must not claim verified success&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;no_body&quot;: {
+      &quot;new_requests&quot;: 1,
+      &quot;ignored&quot;: [],
+      &quot;calls_reserved&quot;: 2
+    },
+    &quot;no_hash&quot;: {
+      &quot;new_requests&quot;: 1,
+      &quot;ignored&quot;: [],
+      &quot;calls_reserved&quot;: 2
+    }
+  },
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;limits&quot;: [
+    &quot;Targeted regression only. Real Web parsing for valid page_text/excerpt. Malformed history deliberately seeded in isolated Store; not asserted reachable via normal public API.&quot;,
+    &quot;No live/model/main service. No unrelated sources or UI rerun;062 warning result remains separately scoped.&quot;
+  ],
+  &quot;hashes&quot;: {
+    &quot;app.py&quot;: &quot;ee5a67356b816cc78bcdec611efd626355c895339c4672f04c0f9c4f06a92056&quot;,
+    &quot;arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+    &quot;assessment.py&quot;: &quot;d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9&quot;,
+    &quot;bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+    &quot;bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+    &quot;clarification.py&quot;: &quot;99ee9e2ffdb222a1a291c4955e243e0cec3638ebc997039c59dab48c7e62aa42&quot;,
+    &quot;deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+    &quot;detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+    &quot;domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+    &quot;evidence.py&quot;: &quot;4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477&quot;,
+    &quot;evidence_windows.py&quot;: &quot;d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c&quot;,
+    &quot;gptr.py&quot;: &quot;2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f&quot;,
+    &quot;gptr_worker.py&quot;: &quot;f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52&quot;,
+    &quot;instance_identity.py&quot;: &quot;dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64&quot;,
+    &quot;launcher.py&quot;: &quot;00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228&quot;,
+    &quot;local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+    &quot;mcp_server.py&quot;: &quot;4287c660dec27bda4219c6d6d7e76b291ff457bd2f4fb8bb2524de63a99e73b7&quot;,
+    &quot;models.py&quot;: &quot;c09e2664d646c2192ba792ba7f9d8a6d21127f0cf9e39105e143103935e16d05&quot;,
+    &quot;ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+    &quot;patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+    &quot;patents_public.py&quot;: &quot;ee3f7ab683041dc860599cb098b8bca26187fe7d18730726a3d8aafffe467fbe&quot;,
+    &quot;service.py&quot;: &quot;ba36e34da190631e0189c2602a540561a157301272d4896379f773875ad9359d&quot;,
+    &quot;source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+    &quot;source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;storage.py&quot;: &quot;fded8cd8116640a4fc4271286e33d2dd39a3c72b8838f76e8432c5a1927feb28&quot;,
+    &quot;tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+    &quot;web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+    &quot;x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+    &quot;youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+    &quot;youtube_public.py&quot;: &quot;e34e57d63b67946d5268ce7ceefa204ae73d7e1b2a39192efdbdbfb99e0f45c0&quot;,
+    &quot;__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;
+  },
+  &quot;status&quot;: &quot;4 targeted groups passed; testing062 malformed history boundary closed&quot;,
+  &quot;scope&quot;: &quot;Missing body/hash simulated legacy records now explicitly re-read with one new reservation; original historical source reservation retained. Valid real page_text/text_excerpt duplicate consumes no new requests. No unrelated full-suite rerun.&quot;
+}</pre>
