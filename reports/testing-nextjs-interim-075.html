@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>075 Chinese UI interim verification</title><style>body{font:15px system-ui;max-width:1150px;margin:30px auto;line-height:1.5}td,th{border:1px solid #bbb;padding:10px}table{border-collapse:collapse}pre{white-space:pre-wrap}</style><h1>1219b93 中文UI：中间检查，未完整验收</h1><p>纯函数/源码检查9通过、2失败；此前隔离后端6组通过。浏览器未执行，不能宣称U01–U16全通过。</p><table><tr><th>组</th><th>实际执行与未覆盖</th><th>结论</th></tr><tr><td>U01</td><td>未执行浏览器。Leader报告1219b93 production build通过，不计独立构建/视觉通过。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U02</td><td>P03纯函数验证需求字段、来源和用户原文保留；表单交互未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U03</td><td>P04 mock fetch能力门槛通过；真实控件、全部来源选择交互未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U04</td><td>072零预算及073模拟请求预算通过；P01状态映射通过；撰写阶段状态仍失败。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U05</td><td>072真实隔离ASGI创建/读取草稿通过，浏览器保存/恢复未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U06</td><td>条件编辑/回答/假设控件仅源码审查，本轮未完整执行协议矩阵或浏览器操作。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U07</td><td>072版本/hash冲突和重复确认固定task通过；浏览器未保存编辑门槛未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U08</td><td>073模拟工作线程运行/取消/未知状态通过；P01展示状态映射通过；真实UI轮询未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U09</td><td>072/073历史保留通过；P07筛选重置接线源码检查通过，React effect浏览器行为未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U10</td><td>P02有效评估覆盖、错版本/错证据/无引用回退及不可变通过；UI072-P2-01纯函数层关闭，浏览器待验。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U11</td><td>P05 Markdown来源声明排除title/snippet及fence通过；已知费用枚举中文化失败，候选计数UI未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U12</td><td>073零预算队列和显式新预算仅读取新URL通过；UI追加按钮未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U13</td><td>073模拟报告恢复/新预算/取消通过且无来源再读；评估恢复完整UI路径未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U14</td><td>072实际隔离JSON导出及P05 Markdown函数通过；浏览器下载文件未执行。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U15</td><td>未执行浏览器XSS、被动外发、键盘、聚焦或窄屏测试；不能以源码/纯函数代替通过。</td><td>浏览器未执行；不标整组通过</td></tr><tr><td>U16</td><td>P11实际代理处理函数+mock backend同源/开关/地址/重定向检查通过；真实Next POST未执行。归档P06映射通过，筛选修复待新冻结。</td><td>浏览器未执行；不标整组通过</td></tr></table><h2>缺陷、阻塞与环境清理</h2><pre>{
+  &quot;freeze&quot;: &quot;1219b93&quot;,
+  &quot;status&quot;: &quot;interim_only_browser_blocked_not_full_acceptance&quot;,
+  &quot;pure_checks&quot;: {
+    &quot;passed&quot;: 9,
+    &quot;failed&quot;: 2,
+    &quot;report&quot;: &quot;reports/testing-075-pure.json&quot;
+  },
+  &quot;prior_backend_checks&quot;: {
+    &quot;072&quot;: 3,
+    &quot;073&quot;: 3,
+    &quot;scope&quot;: &quot;Separate fa0be38 backend snapshot; not counted as Chinese browser pass&quot;
+  },
+  &quot;findings&quot;: [
+    {
+      &quot;id&quot;: &quot;UI075-P2-01&quot;,
+      &quot;file&quot;: &quot;frontend/lib/research/local.ts&quot;,
+      &quot;line&quot;: 15,
+      &quot;repro&quot;: {
+        &quot;status&quot;: &quot;running&quot;,
+        &quot;model_run&quot;: {
+          &quot;status&quot;: &quot;running&quot;
+        },
+        &quot;source_runs&quot;: []
+      },
+      &quot;expected&quot;: &quot;taskRun.status=writing and write stage active&quot;,
+      &quot;actual&quot;: &quot;taskRun.status=writing but write stage waiting&quot;,
+      &quot;evidence&quot;: &quot;DEFECT075B executed pure function failure&quot;,
+      &quot;severity&quot;: &quot;P2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;UI075-P2-02&quot;,
+      &quot;file&quot;: &quot;frontend/lib/research/labels.ts&quot;,
+      &quot;line&quot;: 10,
+      &quot;repro&quot;: [
+        &quot;uiLabel(verified_no_incremental)&quot;,
+        &quot;uiLabel(incurs_fee)&quot;
+      ],
+      &quot;expected&quot;: &quot;Chinese labels retain declared/not-billing-verification meaning&quot;,
+      &quot;actual&quot;: &quot;raw known English protocol enums returned and used in HostProvenance&quot;,
+      &quot;evidence&quot;: &quot;DEFECT075C executed pure function failure&quot;,
+      &quot;severity&quot;: &quot;P2&quot;
+    }
+  ],
+  &quot;archive_filter&quot;: &quot;Coding reported production task-status rows vs report-type filter mismatch; new fix/freeze pending; not yet independently verified.&quot;,
+  &quot;blocked_actions&quot;: {
+    &quot;local_browser_harness&quot;: &quot;072 PowerShell writes and launches Node/Playwright/Edge rejected blocked by policy; not retried&quot;,
+    &quot;frontend_start&quot;: &quot;Leader reported 1219b93 build success but 3100 start with backend8765/writes1 rejected blocked by policy; 3101 never executed. No alternate tool/port startup attempted.&quot;,
+    &quot;reason&quot;: &quot;No specific reason supplied by automatic approval review&quot;
+  },
+  &quot;test_backend&quot;: {
+    &quot;port&quot;: 8773,
+    &quot;session&quot;: 53572,
+    &quot;pid&quot;: 20280,
+    &quot;stopped_by&quot;: &quot;Ctrl-C sent to own exec session; process absent and no listening entry&quot;,
+    &quot;fixtures_preserved&quot;: true,
+    &quot;post_stop_http_probe&quot;: &quot;ConnectTimeout, not claimed HTTP refusal; OS process/listener checks establish stopped&quot;
+  },
+  &quot;harness_correction&quot;: &quot;Initial TypeScript transpile lacked fileName, parsing generic TS as TSX. Failed before checks; corrected fileName and reran pure checks. No app edits.&quot;,
+  &quot;limits&quot;: [
+    &quot;No browser actions or screenshots executed for this batch.&quot;,
+    &quot;No new frontend build/server, no main DB write, no real source/model call.&quot;,
+    &quot;Pure proxy POST is in-process with mocked fetch, not live Next/backend integration.&quot;,
+    &quot;Chinese layout/complete localization/security and interactions remain pending approved frontend startup.&quot;
+  ]
+}</pre>

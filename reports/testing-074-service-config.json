@@ -7,7 +7,7 @@
   "backend_freeze": "fa0be38",
   "models": "disabled",
   "source_transport": "synthetic example.com text only",
-  "served": true,
+  "served": false,
   "fixture_ids": {
     "assessment_overlay_task": "1da70dbd3ff94c9188d584b47d551764",
     "after_sources_resume": "00745a1f21874be08b2dea7493629845",
@@ -22,5 +22,7 @@
   "model_write_guard_status": 422,
   "main_database_access": false,
   "main_backend_changed": false,
-  "next3101_started_by_testing": false
+  "next3101_started_by_testing": false,
+  "stopped": true,
+  "stop_reason": "Leader requested shutdown pending approved frontend path"
 }

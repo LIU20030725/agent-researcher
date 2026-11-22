@@ -1,0 +1,63 @@
+{
+  "freeze": "1219b93",
+  "checks": [
+    {
+      "name": "P01 current state mapping collected partial model-done active cancelled",
+      "status": "pass"
+    },
+    {
+      "name": "P02 validated condition overlay binds revision condition evidence and remains immutable",
+      "status": "pass",
+      "actual": "UI072-P2-01 pure function fixed; browser not run"
+    },
+    {
+      "name": "P03 brief preserves source selection budget and user language",
+      "status": "pass"
+    },
+    {
+      "name": "P04 mocked capability gates and no actual fetch",
+      "status": "pass"
+    },
+    {
+      "name": "P05 Markdown provenance fence and snippet title exclusion",
+      "status": "pass"
+    },
+    {
+      "name": "P06 archive mapping Chinese status missing date and no invented displayed counts",
+      "status": "pass",
+      "actual": "Row mapping executed; production count guards source-reviewed, no browser count assertion"
+    },
+    {
+      "name": "P07 revision filter reset is wired in component source",
+      "status": "pass",
+      "actual": "UI072-P2-02 source fix present; effect execution not browser verified"
+    },
+    {
+      "name": "DEFECT075A whitespace word count for visible report metrics",
+      "status": "pass"
+    },
+    {
+      "name": "DEFECT075B current running model write stage must be active",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: 'waiting' == 'active'"
+    },
+    {
+      "name": "DEFECT075C known fee enums must use Chinese interface labels",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: 'verified_no_incremental' != 'verified_no_incremental'"
+    },
+    {
+      "name": "P11 actual proxy function same-origin POST gate and allowed body forwarding with mocked backend",
+      "status": "pass",
+      "actual": "Route handler executed directly; backend fetch mocked, not a real network POST"
+    }
+  ],
+  "scope": "Frozen TypeScript modules transpiled in memory; mocked fetch and source inspection only. No Next build, frontend server, browser or external network.",
+  "fetches": [
+    "/api/local/api/sources",
+    "/api/local/api/sources",
+    "/api/local/api/sources",
+    "/api/local/api/research",
+    "http://127.0.0.1:8773/api/research"
+  ]
+}

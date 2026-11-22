@@ -99,8 +99,17 @@
     "url": "http://127.0.0.1:8773",
     "session_id": 53572,
     "pid": 20280,
-    "ready": true,
+    "ready": false,
     "chinese_UI_freeze": "awaiting",
-    "model": "off; saved synthetic model fixtures available"
+    "model": "off; saved synthetic model fixtures available",
+    "stopped": true
+  },
+  "nextjs_interim_075": {
+    "report": "reports/testing-nextjs-interim-075.html",
+    "freeze": "1219b93",
+    "pure_pass": 9,
+    "pure_fail": 2,
+    "browser": "not executed",
+    "archive_fix": "awaiting new freeze"
   }
 }
