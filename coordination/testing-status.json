@@ -111,5 +111,16 @@
     "pure_fail": 2,
     "browser": "not executed",
     "archive_fix": "awaiting new freeze"
+  },
+  "nextjs_retest_076": {
+    "freeze": "00458de408b679e5c1518f9ab1e145d02bb65935",
+    "report": "reports/testing-nextjs-retest-076.html",
+    "passed": 14,
+    "failed": 0,
+    "scope": "pure functions and source wiring only",
+    "browser": "not executed; U01-U16 browser gates remain pending",
+    "075_failures": "closed in pure scope",
+    "archive_status_filter": "passed in pure/source scope",
+    "services_started": false
   }
 }
