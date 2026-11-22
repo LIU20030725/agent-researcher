@@ -1,0 +1,3 @@
+Browser tab: 29840385, Title: "GPT Researcher", URL: "http://127.0.0.1:3100/".
+There has been no change in the accessibility tree.
+The focused UI element is 0 AXWebArea GPT Researcher, URL: 127.0.0.1:3100/

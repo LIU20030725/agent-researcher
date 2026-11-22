@@ -7,7 +7,7 @@
   "backend_freeze": "fa0be38",
   "models": "disabled",
   "source_transport": "synthetic example.com text only",
-  "served": false,
+  "served": true,
   "fixture_ids": {
     "assessment_overlay_task": "1da70dbd3ff94c9188d584b47d551764",
     "after_sources_resume": "00745a1f21874be08b2dea7493629845",
@@ -15,14 +15,14 @@
     "ready_draft": "5d0e513238df4b4db0943e88a26d7b60",
     "questions_draft": "1c6dbfaed5c645ccb9eec077f664d3a9"
   },
-  "session_id": 53572,
-  "pid": 20280,
+  "session_id": 41454,
+  "pid": 28840,
   "health_status": 200,
   "ready_draft_status": 200,
   "model_write_guard_status": 422,
   "main_database_access": false,
   "main_backend_changed": false,
   "next3101_started_by_testing": false,
-  "stopped": true,
+  "stopped": false,
   "stop_reason": "Leader requested shutdown pending approved frontend path"
 }

@@ -1,0 +1,76 @@
+{
+  "batch": "077",
+  "status": "real_CUA_blocked_by_product_403",
+  "entry": "http://127.0.0.1:3100/",
+  "browser": "existing controlled Edge; independent tab29840385",
+  "test_prefix": "中文UI零预算验收077",
+  "executed": [
+    {
+      "step": "Open real Chinese page and Settings",
+      "actual": "Chinese home and enhanced fields rendered; original paper visual present",
+      "status": "pass"
+    },
+    {
+      "step": "Check safe configuration before save",
+      "actual": {
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 0,
+        "generate_report": false,
+        "local_files": [],
+        "source_urls": []
+      },
+      "status": "pass"
+    },
+    {
+      "step": "Edit purpose/language/hard conditions/exclusions/outline and original request",
+      "actual": "Fields accepted Chinese text; model/source settings unchanged",
+      "status": "pass"
+    },
+    {
+      "step": "Save clarification draft from actual app origin",
+      "expected": "201/create draft then navigate to draft page, no research dispatch",
+      "actual": "Visible HTTP403 Same origin required; remains on home page",
+      "status": "fail",
+      "severity": "P1"
+    }
+  ],
+  "finding": {
+    "id": "UI077-P1-01",
+    "file": "frontend/app/api/local/[...path]/route.ts",
+    "line": 6,
+    "observed": "Same-origin browser POST from actual127.0.0.1:3100 page rejected",
+    "inference": "Proxy compares Origin directly with req.nextUrl.origin; deployed Next internal host/origin normalization may differ. Exact internal request headers not captured, so root cause remains inferred.",
+    "reproduction": [
+      "Open http://127.0.0.1:3100 in controlled browser",
+      "Only web, calls0, generate_reportfalse, no local paths",
+      "Set query and raw request to 中文UI零预算验收077：必须离线，排除收费",
+      "Click 保存澄清草稿; visible HTTP403 Same origin required"
+    ],
+    "scope": "Core write entry fails; other write actions were not attempted to avoid repetitive failures or modifying existing tasks.",
+    "prior_test_gap": "075/076 constructed NextRequest URL and Origin both localhost; passed pure guard but did not cover deployed Next origin normalization."
+  },
+  "evidence": {
+    "screenshot": "reports/testing-077-save-403.jpg",
+    "accessibility": "reports/testing-077-save-403.txt",
+    "screenshot_sha256": "a28a4e18b44a819fb5ac601da9e78cceb9971bdd39a2e2ba06086cb0ccaaa758",
+    "observed_build_id": "8OXz0hlpvISuFPGWgSumB"
+  },
+  "additional_observation": "Settings tone options visibly retain Objective/Formal/etc English labels although explanatory help is Chinese; not the blocking save failure.",
+  "not_executed": [
+    "Successful draft save/version update/confirm launch",
+    "Task cancellation/history revisions/additional URL queue and exports",
+    "Real source/model/paid operations",
+    "3101 startup or rejected Node/Playwright script"
+  ],
+  "bounds": {
+    "existing_tasks_modified": false,
+    "successful_new_task_or_draft_id": null,
+    "source_model_dispatch": false,
+    "server_started_in_this_UI_test": false,
+    "write_attempts": 1
+  },
+  "environment_note": "Only test form/default settings were entered in browser local preferences; no backend task materialized. Existing8773 fixture service unchanged in this browser batch.",
+  "approval_note": "This is product HTTP403, not automatic tool approval rejection. Controlled CUA actions executed. Prior Node and3101 startup rejection boundaries unchanged."
+}

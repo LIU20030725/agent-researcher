@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><title>077 actual CUA write blocker</title><style>body{font:16px system-ui;max-width:1100px;margin:30px auto}pre{white-space:pre-wrap}</style><h1>P1：实际中文UI保存草稿被同源检查拒绝</h1><p>真实受控CUA已执行；仅网页、0来源预算、模型关闭，无本地文件。点击保存返回403，后续工作流未执行。并非审批工具拒绝。</p><img style="max-width:100%" src="testing-077-save-403.jpg"><pre>{
+  &quot;batch&quot;: &quot;077&quot;,
+  &quot;status&quot;: &quot;real_CUA_blocked_by_product_403&quot;,
+  &quot;entry&quot;: &quot;http://127.0.0.1:3100/&quot;,
+  &quot;browser&quot;: &quot;existing controlled Edge; independent tab29840385&quot;,
+  &quot;test_prefix&quot;: &quot;中文UI零预算验收077&quot;,
+  &quot;executed&quot;: [
+    {
+      &quot;step&quot;: &quot;Open real Chinese page and Settings&quot;,
+      &quot;actual&quot;: &quot;Chinese home and enhanced fields rendered; original paper visual present&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;step&quot;: &quot;Check safe configuration before save&quot;,
+      &quot;actual&quot;: {
+        &quot;sources&quot;: [
+          &quot;web&quot;
+        ],
+        &quot;max_source_calls&quot;: 0,
+        &quot;generate_report&quot;: false,
+        &quot;local_files&quot;: [],
+        &quot;source_urls&quot;: []
+      },
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;step&quot;: &quot;Edit purpose/language/hard conditions/exclusions/outline and original request&quot;,
+      &quot;actual&quot;: &quot;Fields accepted Chinese text; model/source settings unchanged&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;step&quot;: &quot;Save clarification draft from actual app origin&quot;,
+      &quot;expected&quot;: &quot;201/create draft then navigate to draft page, no research dispatch&quot;,
+      &quot;actual&quot;: &quot;Visible HTTP403 Same origin required; remains on home page&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;severity&quot;: &quot;P1&quot;
+    }
+  ],
+  &quot;finding&quot;: {
+    &quot;id&quot;: &quot;UI077-P1-01&quot;,
+    &quot;file&quot;: &quot;frontend/app/api/local/[...path]/route.ts&quot;,
+    &quot;line&quot;: 6,
+    &quot;observed&quot;: &quot;Same-origin browser POST from actual127.0.0.1:3100 page rejected&quot;,
+    &quot;inference&quot;: &quot;Proxy compares Origin directly with req.nextUrl.origin; deployed Next internal host/origin normalization may differ. Exact internal request headers not captured, so root cause remains inferred.&quot;,
+    &quot;reproduction&quot;: [
+      &quot;Open http://127.0.0.1:3100 in controlled browser&quot;,
+      &quot;Only web, calls0, generate_reportfalse, no local paths&quot;,
+      &quot;Set query and raw request to 中文UI零预算验收077：必须离线，排除收费&quot;,
+      &quot;Click 保存澄清草稿; visible HTTP403 Same origin required&quot;
+    ],
+    &quot;scope&quot;: &quot;Core write entry fails; other write actions were not attempted to avoid repetitive failures or modifying existing tasks.&quot;,
+    &quot;prior_test_gap&quot;: &quot;075/076 constructed NextRequest URL and Origin both localhost; passed pure guard but did not cover deployed Next origin normalization.&quot;
+  },
+  &quot;evidence&quot;: {
+    &quot;screenshot&quot;: &quot;reports/testing-077-save-403.jpg&quot;,
+    &quot;accessibility&quot;: &quot;reports/testing-077-save-403.txt&quot;,
+    &quot;screenshot_sha256&quot;: &quot;a28a4e18b44a819fb5ac601da9e78cceb9971bdd39a2e2ba06086cb0ccaaa758&quot;,
+    &quot;observed_build_id&quot;: &quot;8OXz0hlpvISuFPGWgSumB&quot;
+  },
+  &quot;additional_observation&quot;: &quot;Settings tone options visibly retain Objective/Formal/etc English labels although explanatory help is Chinese; not the blocking save failure.&quot;,
+  &quot;not_executed&quot;: [
+    &quot;Successful draft save/version update/confirm launch&quot;,
+    &quot;Task cancellation/history revisions/additional URL queue and exports&quot;,
+    &quot;Real source/model/paid operations&quot;,
+    &quot;3101 startup or rejected Node/Playwright script&quot;
+  ],
+  &quot;bounds&quot;: {
+    &quot;existing_tasks_modified&quot;: false,
+    &quot;successful_new_task_or_draft_id&quot;: null,
+    &quot;source_model_dispatch&quot;: false,
+    &quot;server_started_in_this_UI_test&quot;: false,
+    &quot;write_attempts&quot;: 1
+  },
+  &quot;environment_note&quot;: &quot;Only test form/default settings were entered in browser local preferences; no backend task materialized. Existing8773 fixture service unchanged in this browser batch.&quot;,
+  &quot;approval_note&quot;: &quot;This is product HTTP403, not automatic tool approval rejection. Controlled CUA actions executed. Prior Node and3101 startup rejection boundaries unchanged.&quot;
+}</pre>

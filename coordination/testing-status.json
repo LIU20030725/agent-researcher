@@ -97,12 +97,12 @@
     "report": "reports/testing-074-service.html",
     "config": "reports/testing-074-service-config.json",
     "url": "http://127.0.0.1:8773",
-    "session_id": 53572,
-    "pid": 20280,
-    "ready": false,
+    "session_id": 41454,
+    "pid": 28840,
+    "ready": true,
     "chinese_UI_freeze": "awaiting",
     "model": "off; saved synthetic model fixtures available",
-    "stopped": true
+    "stopped": false
   },
   "nextjs_interim_075": {
     "report": "reports/testing-nextjs-interim-075.html",
@@ -122,5 +122,13 @@
     "075_failures": "closed in pure scope",
     "archive_status_filter": "passed in pure/source scope",
     "services_started": false
+  },
+  "nextjs_cua_077": {
+    "report": "reports/testing-nextjs-cua-077.html",
+    "status": "blocked by product HTTP403 on save",
+    "severity": "P1",
+    "finding": "UI077-P1-01",
+    "new_task_or_draft": null,
+    "real_source_model_calls": 0
   }
 }
