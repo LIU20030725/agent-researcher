@@ -3,8 +3,8 @@
   "role": "coding",
   "updated_at": "2026-11-22T16:17:19.707327+08:00",
   "phase": "Separate freezes: YouTube safe diagnostics2887a78; historical body/hash dedupca63646; independent tests pending; no deployment",
-  "latest_commit": "f4dbcbb5ea4798617867931ea5fd853365c4ae7e",
-  "latest_report": "reports/coding-037.html",
+  "latest_commit": "2053ad7",
+  "latest_report": "reports/coding-038.html",
   "latest_snapshot": {
     "health": {
       "status": "ok",
@@ -1003,5 +1003,18 @@
       ".venv/Scripts/python.exe scripts/check_host_discovery_api.py",
       "node scripts/check_host_discovery_ui.cjs"
     ]
+  },
+  "host_discovery_readable_ui": {
+    "commit": "2053ad7",
+    "report": "reports/coding-038.html",
+    "scope": "original research.js and existing CSS only; no backend protocol changes",
+    "checks": "2 dedicated browser scenarios + 4 UI regression groups; syntax/whitespace pass",
+    "counts": "distinct selected URLs; repeated candidates/read attempts not double counted; ordinary additional URLs separate",
+    "history": "selected snapshot only; failed historical read not replaced with current success",
+    "real_host_acceptance": "not claimed",
+    "main_restart": false,
+    "deployed": false,
+    "real_source_model_host_calls": 0,
+    "independent_acceptance": "pending"
   }
 }
