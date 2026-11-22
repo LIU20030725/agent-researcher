@@ -1,0 +1,27 @@
+{
+  "freeze": "ed73681",
+  "test_commit": "1c729a6",
+  "independent_groups": 13,
+  "verdict": "official YouTube date bridge offline subgate passed; not live/API/UI/deployment acceptance",
+  "source_hashes_verified": {
+    "service.py": "b1c1c44dcdf7036930cf53ba1bda8e1350f13e6216b64fc817cbb800ab6c9d10",
+    "youtube.py": "e27852cf436c247271a54fdfb5fdcb095827c9b99b380592e3e9506ab2768bfd",
+    "models.py": "5f34889b133100d4778a395c2b68a569be61e696f17515666d66019057877d45"
+  },
+  "evidence_sha256": {
+    "reports/testing-youtube-date-080.json": "f07c3312fdbb946e09dae90b66a8a16ea5179e6e21fe242ae831627bbdc7cd26",
+    "reports/testing-youtube-date-080.html": "3e969c982789ea0c53790f70c7467df95bb01b4b6b4a9ded888d724ed3f7a2d5",
+    "tests/testing_youtube_date_080.py": "44f445b029b6f163092f1aa32aafea6e9192aeb36e6e59b8d36049ca92d52b86"
+  },
+  "findings": [
+    "限定通过：ed73681官方YouTube需求日期到搜索HTTP参数链路，经独立080共13组通过；核对实际断言、三份冻结源码hash与1c729a6报告/测试文件，未重跑。作者046七项与独立080分开，不合并成20项。",
+    "日期覆盖：同日闰日、无日期、仅起日/止日、年末/月末及0001至9999；实际ResearchBrief→specialized→invoke→YouTube请求构造→MockTransport捕获publishedAfter/Before，首日00:00:00Z、末日23:59:59.999999Z。无日期不传对应参数，详情请求不携带搜索日期；极端日期仅证明本地可构造，不证明真实平台支持。",
+    "预算与失败：0预算零HTTP；1预算有搜索结果也不fetch；2预算一次search一次detail。transport回调实际读临时SQLite，断言dispatch前calls_reserved、running SourceRun及对应quota bucket已保存。合成429/403/ReadTimeout各一次请求、预留保留、retries0；本地quota耗尽零请求/零新增预留。失败断言要求有异常及请求/账本边界，没有对每种异常精确status映射做断言，更没有ASGI/API错误码验收。",
+    "非法输入：4种ResearchBrief日期错误直接ValidationError，2种适配器错误直接ValueError且MockTransport零请求。不是实际HTTP API入口422/错误响应映射证明。测试直接调用specialized，不执行完整任务worker/UI/主服务。",
+    "边界：日期端点按当前实现和作者记录的文档契约核对；本轮不联网核实官方文档/实际API。无真实来源、模型、凭据或召回/时间过滤效果验证；没有新增分页、来源或界面功能。empty响应是夹具，不是真实空搜索样本。",
+    "结论仅关闭官方日期传递代码子项。新增后端未部署；用户3100旧构建继续保留，Next验证产物/同源问题与本批分离。主服务、UI、来源整体和39矩阵不升级，真实模型比较仍0。本轮无新具体缺陷需扩展或重跑。"
+  ],
+  "source_calls_this_review": 0,
+  "model_calls_this_review": 0,
+  "service_actions": 0
+}
