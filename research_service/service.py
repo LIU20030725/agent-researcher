@@ -17,7 +17,7 @@ from .gptr import synthesize, model_config, read_ledger, read_report_checkpoint,
 from .assessment import unknown_assessments, AssessmentInputError
 from .x import X, BACKEND_VERSION as X_VERSION
 from pathlib import Path
-from .youtube import YouTube
+from .youtube import YouTube, brief_date_filters
 from .youtube_public import YouTubePublic, safe_diagnostics as safe_youtube_diagnostics, BACKEND_VERSION as YOUTUBE_PUBLIC_VERSION
 from .patents import Patents
 from .patents_public import PublicPatents, BACKEND_VERSION as PATENTS_PUBLIC_VERSION
@@ -312,7 +312,7 @@ class ResearchService:
             period = datetime.now(ZoneInfo('America/Los_Angeles')).date().isoformat()
             async def call(operation, identifier=None):
                 bucket, limit = ('youtube:search_queries', 100) if operation == 'search' else ('youtube:general', 10000)
-                return await self.invoke(task, operation, lambda: self.youtube.search(query, task['brief']['max_results']) if operation == 'search' else self.youtube.fetch(identifier, query),
+                return await self.invoke(task, operation, lambda: self.youtube.search(query, task['brief']['max_results'], **brief_date_filters(task['brief'])) if operation == 'search' else self.youtube.fetch(identifier, query),
                                          platform=source, query=query, quota=dict(bucket=bucket, period=period, limit=limit))
         elif source == 'patents' and task['brief'].get('patents_backend', 'serpapi') == 'public':
             try:

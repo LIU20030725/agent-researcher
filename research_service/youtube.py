@@ -8,7 +8,7 @@ import html
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from urllib.parse import urlsplit
 
 import httpx
@@ -52,6 +52,26 @@ def _timestamp(value):
         return datetime.fromisoformat(value.replace('Z', '+00:00')).astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
     except ValueError:
         return None
+
+
+def brief_date_filters(brief):
+    """Inclusive calendar dates -> inclusive UTC API bounds, at Python microsecond precision.
+
+    search.list documents both bounds as inclusive. Keep the existing result
+    date filter as defense in depth; do not follow pages or alter ordering.
+    """
+    filters = {}
+    for field, parameter, clock in (
+        ('date_from', 'published_after', 'T00:00:00Z'),
+        ('date_to', 'published_before', 'T23:59:59.999999Z'),
+    ):
+        value = brief.get(field)
+        if value is not None:
+            day = date.fromisoformat(value)
+            if day.isoformat() != value:
+                raise ValueError('Research dates must use YYYY-MM-DD')
+            filters[parameter] = day.isoformat() + clock
+    return filters
 
 
 def _text(value):

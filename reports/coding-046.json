@@ -1,0 +1,231 @@
+{
+  "batch": "046",
+  "issue": "官方 YouTube 任务服务未将需求卡日期传给已支持日期的适配器",
+  "scope": [
+    "research_service/youtube.py: 新增纯日期转换 helper",
+    "research_service/service.py: 仅官方 YouTube search 调用传递日期参数",
+    "scripts/check_youtube_dates.py: 独立临时 SQLite + 实际适配器 + MockTransport + socket/DNS 禁止"
+  ],
+  "contract": {
+    "input": "ResearchBrief date_from/date_to: YYYY-MM-DD，首尾日期包含；日期排序和格式仍由现有模型校验",
+    "lower": "起始日 T00:00:00Z",
+    "upper": "截止日 T23:59:59.999999Z，符合当前 Python 时间戳微秒精度；不加一天，因此最大日期不溢出",
+    "documentation": "https://developers.google.com/youtube/data/reference/rest/v3/search/list",
+    "documentation_basis": "官方 publishedAfter 和 publishedBefore 均包含端点；仅阅读公开参数文档，没有调用 YouTube 数据 API",
+    "no_dates": "不新增任何日期参数；查询、limit、默认 relevance 排序不变",
+    "details_and_public": "详情调用、公开 YouTube 路线及其他来源保持不变",
+    "post_filter": "现有 date_disposition 继续保留，边界外排除、缺失日期未知"
+  },
+  "before": {
+    "records": [
+      {
+        "dates": {
+          "date_from": "2024-02-29",
+          "date_to": "2024-02-29"
+        },
+        "expected": {
+          "publishedAfter": "2024-02-29T00:00:00Z",
+          "publishedBefore": "2024-02-29T23:59:59.999999Z"
+        },
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance"
+            }
+          }
+        ],
+        "reserved": 1,
+        "error": null
+      }
+    ],
+    "network_attempts": [],
+    "real_source_model_calls": 0
+  },
+  "after": {
+    "records": [
+      {
+        "dates": {
+          "date_from": "2024-02-29",
+          "date_to": "2024-02-29"
+        },
+        "expected": {
+          "publishedAfter": "2024-02-29T00:00:00Z",
+          "publishedBefore": "2024-02-29T23:59:59.999999Z"
+        },
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedAfter": "2024-02-29T00:00:00Z",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            }
+          }
+        ],
+        "reserved": 1,
+        "error": null
+      },
+      {
+        "dates": {},
+        "expected": {},
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance"
+            }
+          }
+        ],
+        "reserved": 1,
+        "error": null
+      },
+      {
+        "dates": {
+          "date_from": "2024-01-01"
+        },
+        "expected": {
+          "publishedAfter": "2024-01-01T00:00:00Z"
+        },
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedAfter": "2024-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "reserved": 1,
+        "error": null
+      },
+      {
+        "dates": {
+          "date_to": "2024-12-31"
+        },
+        "expected": {
+          "publishedBefore": "2024-12-31T23:59:59.999999Z"
+        },
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-12-31T23:59:59.999999Z"
+            }
+          }
+        ],
+        "reserved": 1,
+        "error": null
+      },
+      {
+        "dates": {
+          "date_from": "0001-01-01",
+          "date_to": "9999-12-31"
+        },
+        "expected": {
+          "publishedAfter": "0001-01-01T00:00:00Z",
+          "publishedBefore": "9999-12-31T23:59:59.999999Z"
+        },
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedAfter": "0001-01-01T00:00:00Z",
+              "publishedBefore": "9999-12-31T23:59:59.999999Z"
+            }
+          }
+        ],
+        "reserved": 1,
+        "error": null
+      },
+      {
+        "dates": {
+          "date_to": "2024-02-29"
+        },
+        "expected": {},
+        "requests": [],
+        "reserved": 0,
+        "error": "quota_exhausted"
+      },
+      {
+        "dates": {
+          "date_to": "2024-02-29"
+        },
+        "expected": {
+          "publishedBefore": "2024-02-29T23:59:59.999999Z"
+        },
+        "requests": [
+          {
+            "operation": "search",
+            "params": {
+              "part": "snippet",
+              "type": "video",
+              "q": "fixture",
+              "maxResults": "1",
+              "order": "relevance",
+              "publishedBefore": "2024-02-29T23:59:59.999999Z"
+            }
+          },
+          {
+            "operation": "videos",
+            "params": {
+              "part": "snippet,contentDetails",
+              "id": "abcdefghijk"
+            }
+          }
+        ],
+        "reserved": 2,
+        "error": null
+      }
+    ],
+    "network_attempts": [],
+    "real_source_model_calls": 0
+  },
+  "validation": {
+    "scenario_count": 7,
+    "checks": [
+      "真实服务 specialized -> invoke -> 官方适配器 -> MockTransport 请求参数检查",
+      "搜索和详情每次派发前持久预留；总次数不增加",
+      "无日期兼容、单边范围、同一天闰日、最小/最大日期",
+      "零预算零请求；详情无搜索日期参数",
+      "同日首尾仍有效，次日午夜排除，缺日期为未知"
+    ],
+    "external_network_attempts": 0,
+    "real_source_calls": 0,
+    "real_model_calls": 0,
+    "credentials_read": false,
+    "temporary_database_only": true
+  },
+  "limits": [
+    "没有部署或重启任何服务；运行中的后端仍是旧源码加载状态",
+    "前端源码和 .next/.next-verify 冻结产物未改动",
+    "公开参数文档不能替代真实 API 凭据下的相关性和时间结果验收",
+    "本轮只修复官方 YouTube 日期传递，没有新增分页、来源或界面功能"
+  ]
+}
