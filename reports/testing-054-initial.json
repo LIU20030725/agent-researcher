@@ -1,0 +1,47 @@
+{
+  "iteration": 54,
+  "snapshot_commit": "48185c8",
+  "checks": [
+    {
+      "name": "saved local README and root056 web exact later paragraphs actual prompt validator",
+      "status": "fail",
+      "severity": "P2",
+      "error": "",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_evidence_windows_054.py\", line 17, in check\n    try:fn();checks.append(dict(name=name,status='pass'))\n        ^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_evidence_windows_054.py\", line 36, in representatives\n    p=a.build_assessment_messages(B,[d],refs);assert needle in p[1]['content']\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "name": "1200 boundaries unicode CRLF page claim tails repeated quote IDs and forged claim rejection",
+      "status": "pass"
+    },
+    {
+      "name": "240 task cap 96KB selection same prompt validator universe idempotence omitted ID rejected",
+      "status": "pass"
+    },
+    {
+      "name": "actual isolated Store historical revision prefix compatibility deterministic materialization",
+      "status": "pass"
+    },
+    {
+      "name": "existing300 evidence and180KB prompt guards",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "model_selection": {
+      "stored": 240,
+      "selected": 77,
+      "omitted": 163,
+      "second_selection_identical": true,
+      "prompt_bytes": 94348,
+      "model_evidence_bytes": 95007
+    },
+    "history": "Actual isolated Store save/get retains old revision JSON exactly; old prefix quote/ID remains; no production DB accessed."
+  },
+  "network_attempts": [],
+  "model_calls": 0,
+  "limits": [
+    "Offline structural provenance only; no semantic entailment or live/model acceptance.",
+    "UI display verification separately recorded.",
+    "Ordinary GPTR already had full source text before this change; test does not claim prefix-only previous model input."
+  ]
+}

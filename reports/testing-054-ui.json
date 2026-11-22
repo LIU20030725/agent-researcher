@@ -1,0 +1,121 @@
+{
+  "commit": "48185c8",
+  "js_sha256": "292ce0bde7491cfa6ee5b0b0630f107a2861276db2a1c837ef5fde63ca13adb4",
+  "checks": [
+    {
+      "name": "actual frozen UI displays bounded coverage and exact omitted ranges",
+      "status": "pass"
+    },
+    {
+      "name": "historical missing coverage displays unrecorded without inventing current coverage",
+      "status": "pass"
+    },
+    {
+      "name": "read-only renderer no POST or script exceptions",
+      "status": "pass"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/dddddddddddddddddddddddddddddddd"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    },
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/bootstrap.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/css/fontawesome.min.css"
+    },
+    {
+      "method": "GET",
+      "url": "/site/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.js"
+    },
+    {
+      "method": "GET",
+      "url": "/site/static/gptr-logo.png"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "/extension/research.css"
+    },
+    {
+      "method": "GET",
+      "url": "/api/sources"
+    },
+    {
+      "method": "GET",
+      "url": "/api/research/dddddddddddddddddddddddddddddddd"
+    },
+    {
+      "method": "GET",
+      "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+    }
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "limits": [
+    "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model."
+  ]
+}

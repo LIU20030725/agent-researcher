@@ -1,0 +1,260 @@
+<!doctype html><meta charset="utf-8"><h1>054 正文窗口独立复测：8组通过</h1><p>固定48185c8；复现：python tests/testing_evidence_windows_054.py，然后 node tests/testing_evidence_ui_054.cjs。README第102行/偏移6120及第299行进入实际精确引文；240候选裁剪77，证据95007字节，提示94348字节。相同ID宇宙、二次选择、遗漏拒绝、历史Store及UI缺口通过。无模型、live或主服务访问。初次JSON转义断言错误保留并已修正。</p><img style="max-width:800px" src="testing-054-ui-gap.png"><pre>{
+  &quot;iteration&quot;: 54,
+  &quot;snapshot_commit&quot;: &quot;48185c8&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;saved local README and root056 web exact later paragraphs actual prompt validator&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;1200 boundaries unicode CRLF page claim tails repeated quote IDs and forged claim rejection&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;240 task cap 96KB selection same prompt validator universe idempotence omitted ID rejected&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual isolated Store historical revision prefix compatibility deterministic materialization&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;existing300 evidence and180KB prompt guards&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;observations&quot;: {
+    &quot;representative_probes&quot;: [
+      {
+        &quot;document_id&quot;: &quot;local-readme&quot;,
+        &quot;needle&quot;: &quot;Install Python 3.12 or later.&quot;,
+        &quot;offset&quot;: 6120,
+        &quot;line&quot;: 102,
+        &quot;locator&quot;: {
+          &quot;line_start&quot;: 82,
+          &quot;line_end&quot;: 117,
+          &quot;field&quot;: &quot;segments[0].text&quot;,
+          &quot;start&quot;: 5400,
+          &quot;end&quot;: 6600
+        }
+      },
+      {
+        &quot;document_id&quot;: &quot;local-readme&quot;,
+        &quot;needle&quot;: &quot;ies for AI assistants\n- Higher quality information with&quot;,
+        &quot;offset&quot;: 14438,
+        &quot;line&quot;: 299,
+        &quot;locator&quot;: {
+          &quot;line_start&quot;: 289,
+          &quot;line_end&quot;: 310,
+          &quot;field&quot;: &quot;segments[0].text&quot;,
+          &quot;start&quot;: 14040,
+          &quot;end&quot;: 15240
+        }
+      },
+      {
+        &quot;document_id&quot;: &quot;web:c82b067e7c1ce548cb9dc9757cf03d33cfcdb1db5713263ebfae46e6202e9af0&quot;,
+        &quot;needle&quot;: &quot;Install Python 3.12 or later.&quot;,
+        &quot;offset&quot;: 6120,
+        &quot;line&quot;: 102,
+        &quot;locator&quot;: {
+          &quot;field&quot;: &quot;description&quot;,
+          &quot;start&quot;: 5400,
+          &quot;end&quot;: 6600,
+          &quot;line_start&quot;: 82,
+          &quot;line_end&quot;: 117
+        }
+      },
+      {
+        &quot;document_id&quot;: &quot;web:c82b067e7c1ce548cb9dc9757cf03d33cfcdb1db5713263ebfae46e6202e9af0&quot;,
+        &quot;needle&quot;: &quot;ies for AI assistants\n- Higher quality information with&quot;,
+        &quot;offset&quot;: 14438,
+        &quot;line&quot;: 299,
+        &quot;locator&quot;: {
+          &quot;field&quot;: &quot;description&quot;,
+          &quot;start&quot;: 14040,
+          &quot;end&quot;: 15240,
+          &quot;line_start&quot;: 289,
+          &quot;line_end&quot;: 310
+        }
+      }
+    ],
+    &quot;fixture_hashes&quot;: {
+      &quot;local&quot;: &quot;56d6ed0327b47e8e0986ff08af8db3e1b46ab2edbb83ad2427c67888e8ef9fac&quot;,
+      &quot;root056&quot;: &quot;5e01ba901b42fa83bfadb0683e9ec1d4b98397ea4e0e014ad1123917cb2d04ac&quot;
+    },
+    &quot;model_selection&quot;: {
+      &quot;stored&quot;: 240,
+      &quot;selected&quot;: 77,
+      &quot;omitted&quot;: 163,
+      &quot;second_selection_identical&quot;: true,
+      &quot;prompt_bytes&quot;: 94348,
+      &quot;model_evidence_bytes&quot;: 95007
+    },
+    &quot;history&quot;: &quot;Actual isolated Store save/get retains old revision JSON exactly; old prefix quote/ID remains; no production DB accessed.&quot;
+  },
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;limits&quot;: [
+    &quot;Offline structural provenance only; no semantic entailment or live/model acceptance.&quot;,
+    &quot;UI display verification separately recorded.&quot;,
+    &quot;Ordinary GPTR already had full source text before this change; test does not claim prefix-only previous model input.&quot;,
+    &quot;No ordinary GPTR worker/model execution; safe_source_payload full-text preservation checked. UI uses controlled GET fixtures, not production service. Snapshot from fixed git archive; no dynamic working-tree code.&quot;
+  ],
+  &quot;ui&quot;: {
+    &quot;commit&quot;: &quot;48185c8&quot;,
+    &quot;js_sha256&quot;: &quot;292ce0bde7491cfa6ee5b0b0630f107a2861276db2a1c837ef5fde63ca13adb4&quot;,
+    &quot;checks&quot;: [
+      {
+        &quot;name&quot;: &quot;actual frozen UI displays bounded coverage and exact omitted ranges&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;name&quot;: &quot;historical missing coverage displays unrecorded without inventing current coverage&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      },
+      {
+        &quot;name&quot;: &quot;read-only renderer no POST or script exceptions&quot;,
+        &quot;status&quot;: &quot;pass&quot;
+      }
+    ],
+    &quot;requests&quot;: [
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/styles.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/extension/research.js&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/extension/research.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/research/dddddddddddddddddddddddddddddddd&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/css/bootstrap.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/css/fontawesome.min.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/styles.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/extension/research.js&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/static/gptr-logo.png&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/webfonts/fa-solid-900.woff2&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/extension/research.css&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/sources&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/api/research/dddddddddddddddddddddddddddddddd&quot;
+      },
+      {
+        &quot;method&quot;: &quot;GET&quot;,
+        &quot;url&quot;: &quot;/site/vendor/webfonts/fa-solid-900.ttf&quot;
+      }
+    ],
+    &quot;errors&quot;: [],
+    &quot;external_blocked&quot;: [],
+    &quot;limits&quot;: [
+      &quot;Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model.&quot;
+    ]
+  },
+  &quot;hashes&quot;: {
+    &quot;research_service\\app.py&quot;: &quot;d830c0b1e6b32ea6f8998dada05e5ee8202961c22d4be20246d9ceb6af5889b5&quot;,
+    &quot;research_service\\arxiv.py&quot;: &quot;5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec&quot;,
+    &quot;research_service\\assessment.py&quot;: &quot;d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9&quot;,
+    &quot;research_service\\bilibili.py&quot;: &quot;9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf&quot;,
+    &quot;research_service\\bilibili_raw.py&quot;: &quot;47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798&quot;,
+    &quot;research_service\\clarification.py&quot;: &quot;17bfe610a0b7d417976d2b01439244cde5e32b3deabfd2895f94db1cdf9d90d6&quot;,
+    &quot;research_service\\deep.py&quot;: &quot;20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9&quot;,
+    &quot;research_service\\detailed.py&quot;: &quot;f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf&quot;,
+    &quot;research_service\\domains.py&quot;: &quot;bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b&quot;,
+    &quot;research_service\\evidence.py&quot;: &quot;4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477&quot;,
+    &quot;research_service\\evidence_windows.py&quot;: &quot;d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c&quot;,
+    &quot;research_service\\gptr.py&quot;: &quot;2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f&quot;,
+    &quot;research_service\\gptr_worker.py&quot;: &quot;f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52&quot;,
+    &quot;research_service\\instance_identity.py&quot;: &quot;dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64&quot;,
+    &quot;research_service\\launcher.py&quot;: &quot;00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228&quot;,
+    &quot;research_service\\local.py&quot;: &quot;78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316&quot;,
+    &quot;research_service\\mcp_server.py&quot;: &quot;9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66&quot;,
+    &quot;research_service\\models.py&quot;: &quot;27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129&quot;,
+    &quot;research_service\\ownership.py&quot;: &quot;8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964&quot;,
+    &quot;research_service\\patents.py&quot;: &quot;58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb&quot;,
+    &quot;research_service\\service.py&quot;: &quot;a031fad1a7b7e65fe4041baa6e70a7d93779963eb245c357954b996a69b7bd6c&quot;,
+    &quot;research_service\\source_associations.py&quot;: &quot;7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6&quot;,
+    &quot;research_service\\source_selection.py&quot;: &quot;e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7&quot;,
+    &quot;research_service\\storage.py&quot;: &quot;ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303&quot;,
+    &quot;research_service\\tavily.py&quot;: &quot;d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5&quot;,
+    &quot;research_service\\web.py&quot;: &quot;7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a&quot;,
+    &quot;research_service\\x.py&quot;: &quot;d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35&quot;,
+    &quot;research_service\\youtube.py&quot;: &quot;767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8&quot;,
+    &quot;research_service\\youtube_public.py&quot;: &quot;b3f3dfb6dafc54913e3b62440699c74c2215db9b5bac932e5632a56c727591dc&quot;,
+    &quot;research_service\\__init__.py&quot;: &quot;b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8&quot;,
+    &quot;research_service\\static\\research.css&quot;: &quot;cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45&quot;,
+    &quot;research_service\\static\\research.js&quot;: &quot;375557053aee4b86916858235d7a16d40347e9301516f7c5270263db889fd41e&quot;
+  },
+  &quot;initial_harness_failure&quot;: &quot;Preserved testing-054-initial.json/html. Later paragraph contains newline; initial assertion compared unescaped needle to encoded JSON. Corrected to parse JSON and inspect actual quote; product unchanged.&quot;,
+  &quot;status&quot;: &quot;8 grouped independent offline checks passed&quot;
+}</pre>

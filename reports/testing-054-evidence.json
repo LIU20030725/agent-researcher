@@ -1,0 +1,260 @@
+{
+  "iteration": 54,
+  "snapshot_commit": "48185c8",
+  "checks": [
+    {
+      "name": "saved local README and root056 web exact later paragraphs actual prompt validator",
+      "status": "pass"
+    },
+    {
+      "name": "1200 boundaries unicode CRLF page claim tails repeated quote IDs and forged claim rejection",
+      "status": "pass"
+    },
+    {
+      "name": "240 task cap 96KB selection same prompt validator universe idempotence omitted ID rejected",
+      "status": "pass"
+    },
+    {
+      "name": "actual isolated Store historical revision prefix compatibility deterministic materialization",
+      "status": "pass"
+    },
+    {
+      "name": "existing300 evidence and180KB prompt guards",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "representative_probes": [
+      {
+        "document_id": "local-readme",
+        "needle": "Install Python 3.12 or later.",
+        "offset": 6120,
+        "line": 102,
+        "locator": {
+          "line_start": 82,
+          "line_end": 117,
+          "field": "segments[0].text",
+          "start": 5400,
+          "end": 6600
+        }
+      },
+      {
+        "document_id": "local-readme",
+        "needle": "ies for AI assistants\n- Higher quality information with",
+        "offset": 14438,
+        "line": 299,
+        "locator": {
+          "line_start": 289,
+          "line_end": 310,
+          "field": "segments[0].text",
+          "start": 14040,
+          "end": 15240
+        }
+      },
+      {
+        "document_id": "web:c82b067e7c1ce548cb9dc9757cf03d33cfcdb1db5713263ebfae46e6202e9af0",
+        "needle": "Install Python 3.12 or later.",
+        "offset": 6120,
+        "line": 102,
+        "locator": {
+          "field": "description",
+          "start": 5400,
+          "end": 6600,
+          "line_start": 82,
+          "line_end": 117
+        }
+      },
+      {
+        "document_id": "web:c82b067e7c1ce548cb9dc9757cf03d33cfcdb1db5713263ebfae46e6202e9af0",
+        "needle": "ies for AI assistants\n- Higher quality information with",
+        "offset": 14438,
+        "line": 299,
+        "locator": {
+          "field": "description",
+          "start": 14040,
+          "end": 15240,
+          "line_start": 289,
+          "line_end": 310
+        }
+      }
+    ],
+    "fixture_hashes": {
+      "local": "56d6ed0327b47e8e0986ff08af8db3e1b46ab2edbb83ad2427c67888e8ef9fac",
+      "root056": "5e01ba901b42fa83bfadb0683e9ec1d4b98397ea4e0e014ad1123917cb2d04ac"
+    },
+    "model_selection": {
+      "stored": 240,
+      "selected": 77,
+      "omitted": 163,
+      "second_selection_identical": true,
+      "prompt_bytes": 94348,
+      "model_evidence_bytes": 95007
+    },
+    "history": "Actual isolated Store save/get retains old revision JSON exactly; old prefix quote/ID remains; no production DB accessed."
+  },
+  "network_attempts": [],
+  "model_calls": 0,
+  "limits": [
+    "Offline structural provenance only; no semantic entailment or live/model acceptance.",
+    "UI display verification separately recorded.",
+    "Ordinary GPTR already had full source text before this change; test does not claim prefix-only previous model input.",
+    "No ordinary GPTR worker/model execution; safe_source_payload full-text preservation checked. UI uses controlled GET fixtures, not production service. Snapshot from fixed git archive; no dynamic working-tree code."
+  ],
+  "ui": {
+    "commit": "48185c8",
+    "js_sha256": "292ce0bde7491cfa6ee5b0b0630f107a2861276db2a1c837ef5fde63ca13adb4",
+    "checks": [
+      {
+        "name": "actual frozen UI displays bounded coverage and exact omitted ranges",
+        "status": "pass"
+      },
+      {
+        "name": "historical missing coverage displays unrecorded without inventing current coverage",
+        "status": "pass"
+      },
+      {
+        "name": "read-only renderer no POST or script exceptions",
+        "status": "pass"
+      }
+    ],
+    "requests": [
+      {
+        "method": "GET",
+        "url": "/"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/css/bootstrap.min.css"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/css/fontawesome.min.css"
+      },
+      {
+        "method": "GET",
+        "url": "/site/styles.css"
+      },
+      {
+        "method": "GET",
+        "url": "/extension/research.js"
+      },
+      {
+        "method": "GET",
+        "url": "/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "url": "/site/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+      },
+      {
+        "method": "GET",
+        "url": "/extension/research.css"
+      },
+      {
+        "method": "GET",
+        "url": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "url": "/api/research/dddddddddddddddddddddddddddddddd"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+      },
+      {
+        "method": "GET",
+        "url": "/"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/css/bootstrap.min.css"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/css/fontawesome.min.css"
+      },
+      {
+        "method": "GET",
+        "url": "/site/styles.css"
+      },
+      {
+        "method": "GET",
+        "url": "/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "url": "/extension/research.js"
+      },
+      {
+        "method": "GET",
+        "url": "/site/static/gptr-logo.png"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/webfonts/fa-solid-900.woff2"
+      },
+      {
+        "method": "GET",
+        "url": "/extension/research.css"
+      },
+      {
+        "method": "GET",
+        "url": "/api/sources"
+      },
+      {
+        "method": "GET",
+        "url": "/api/research/dddddddddddddddddddddddddddddddd"
+      },
+      {
+        "method": "GET",
+        "url": "/site/vendor/webfonts/fa-solid-900.ttf"
+      }
+    ],
+    "errors": [],
+    "external_blocked": [],
+    "limits": [
+      "Frozen extension executed on actual upstream HTML with upstream scripts removed and controlled GET API fixture. No live service or model."
+    ]
+  },
+  "hashes": {
+    "research_service\\app.py": "d830c0b1e6b32ea6f8998dada05e5ee8202961c22d4be20246d9ceb6af5889b5",
+    "research_service\\arxiv.py": "5ba6d556f560c8545bcc03e6aa159c1cbb8641bf0ea0ba0ba57d305a9b35b4ec",
+    "research_service\\assessment.py": "d4b881110a380b5269844194d9870e291f620e2cbb6eba45c939e268da56d9f9",
+    "research_service\\bilibili.py": "9ce606659cc50b64f2c3b5efbdb2891c298114e3f1fc71d67e8ff3803b4deeaf",
+    "research_service\\bilibili_raw.py": "47550d69f6b708df13b8d9d9f5a08ce437e6bc0e4383abdcc2ba322e5732f798",
+    "research_service\\clarification.py": "17bfe610a0b7d417976d2b01439244cde5e32b3deabfd2895f94db1cdf9d90d6",
+    "research_service\\deep.py": "20da5022da6b446e184d11c32c4b704220ca0c02e073fc74b6a65a3a623ce7d9",
+    "research_service\\detailed.py": "f76137a45f38a4047c7cedd4609caaee025d423267463044ea114839340b1eaf",
+    "research_service\\domains.py": "bfd319f021d339a7d39b5a6bc0db7d1c95611521e791659b366ae0adb03d3f9b",
+    "research_service\\evidence.py": "4dc8c50017cfc7cd66a67b620b1e0e0853a26e672c878a3e706974282f4b6477",
+    "research_service\\evidence_windows.py": "d175db5ca714e31a7b28c2274aad32c5d6636c3d3eba24541c34981f5a0c296c",
+    "research_service\\gptr.py": "2c8113f3f55d284cc00b835f6ef4b01f533d6dea388971a28ad31f0c8a795b5f",
+    "research_service\\gptr_worker.py": "f796b8abc20e30e35037fb365807b1844a7f924fc84217ec160e0096c5eaef52",
+    "research_service\\instance_identity.py": "dea86e08d052da72dec6f3ad0c302affd29e866865a39fa61ed4260deda8ca64",
+    "research_service\\launcher.py": "00d007b9272393c0f9ffbdc3387f046d43c9b81ff1c461b8b6ad8f7eeebcf228",
+    "research_service\\local.py": "78ca7d904e797652e8564e1b3be75ea4cc388c63f12f9a96d9a6ae33c1945316",
+    "research_service\\mcp_server.py": "9e58178646b712a67d0ad6d84934fed1c5ad59507f18648876bbf07d37a4ad66",
+    "research_service\\models.py": "27f253608b16bf1d751b474ff034284e3108f41aada07ef67d4a69d447995129",
+    "research_service\\ownership.py": "8bba46806a6fa008a03950cb949e198e08cb20daeda64e9f8838743cb87af964",
+    "research_service\\patents.py": "58eded760c383b0eb35d26fe48580b4546b0344e648f9cb548d65df7a7b9f8fb",
+    "research_service\\service.py": "a031fad1a7b7e65fe4041baa6e70a7d93779963eb245c357954b996a69b7bd6c",
+    "research_service\\source_associations.py": "7dd0365f4d79a39f5e0185f05691f75ee49e4d8a86bfe472986b4b54a54de2c6",
+    "research_service\\source_selection.py": "e7cdd8f10585b3d74036ed96379ec3d08357119756168fb51ad9d2f5fd36cda7",
+    "research_service\\storage.py": "ca58e5f5febf24aa22a1553317121a8ac610da642ceb7ae38eef0e7804412303",
+    "research_service\\tavily.py": "d8f987de9a5fd8aa6efde743e0c044f45ebb00beaa3046e5d213e5cb447f4ab5",
+    "research_service\\web.py": "7546b804ee06d7e15a867ba9e537d869dbb9d96b12b43cfc61b787290785673a",
+    "research_service\\x.py": "d793b5fe961bad84ae9fe320e45f2aa323cc828881618623f4770e459f7d1d35",
+    "research_service\\youtube.py": "767ecb35219a9397fb00db7d3023a140d2fde0d45b2ba62574a82a6ebbadeab8",
+    "research_service\\youtube_public.py": "b3f3dfb6dafc54913e3b62440699c74c2215db9b5bac932e5632a56c727591dc",
+    "research_service\\__init__.py": "b069e6b11d9400e8fa8f81e60933df007cce43e791638ed80b800ebe2b2e80a8",
+    "research_service\\static\\research.css": "cdae3378daac238e9cd08dd5e73c751fd219fa345f1ff33ae0c3709cd131bb45",
+    "research_service\\static\\research.js": "375557053aee4b86916858235d7a16d40347e9301516f7c5270263db889fd41e"
+  },
+  "initial_harness_failure": "Preserved testing-054-initial.json/html. Later paragraph contains newline; initial assertion compared unescaped needle to encoded JSON. Corrected to parse JSON and inspect actual quote; product unchanged.",
+  "status": "8 grouped independent offline checks passed"
+}
