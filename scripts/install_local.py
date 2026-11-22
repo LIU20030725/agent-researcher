@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 
+from dependency_provenance import pins, source_files, verify_versions, sha
+
 PIN = 'ddd4db36208d9c8e49f3b2436efda97baecb5433'
 PROBE = r'''
 import sys, json, socket, importlib.util, importlib.metadata as m
@@ -39,10 +41,10 @@ class InstallError(ValueError):
     pass
 
 
-def run(command, *, cwd, input=None):
+def run(command, *, cwd, input=None, timeout=60):
     env={k:v for k,v in os.environ.items() if k.upper() in ('PATH','SYSTEMROOT','WINDIR','TEMP','TMP','SYSTEMDRIVE')}
     try:
-        result=subprocess.run(command,cwd=cwd,env=env,input=input,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60)
+        result=subprocess.run(command,cwd=cwd,env=env,input=input,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=timeout)
     except (OSError, subprocess.TimeoutExpired):
         raise InstallError('Could not run required local tool: '+str(command[0])) from None
     if result.returncode:
@@ -85,6 +87,10 @@ def validate_checkout(checkout, python=None):
             name,version=match.groups()
             if name in requirements and requirements[name]!=version: raise InstallError('Conflicting dependency pins: '+name)
             requirements[name]=version
+    try:
+        requirements = pins(checkout)
+    except ValueError as exc:
+        raise InstallError(str(exc)) from None
     requirements.update({'gpt-researcher':'0.17.0','codex-research-service':'0.1.0'})
     info=json.loads(run([str(python),'-I','-c',PROBE],cwd=checkout,input=json.dumps(requirements)))
     if info['python'][:2]<[3,12]: raise InstallError('Python 3.12 or newer is required.')
@@ -97,7 +103,17 @@ def validate_checkout(checkout, python=None):
         if not found or Path(found).resolve()!=expected.resolve():
             raise InstallError(module+' resolves outside the selected checkout. Install the selected checkout editable into its venv; no package was changed.')
     if not info['saved_retriever_entrypoint']: raise InstallError('Saved-evidence retriever entry point is missing; reinstall the selected project editable.')
-    return {'checkout':str(checkout),'python':str(python),'upstream_commit':PIN,'python_version':info['python'],'dependencies_checked':len(requirements)}
+    receipt_path=python.parent.parent/'research-build-record.json'
+    if not receipt_path.is_file(): raise InstallError('Missing verified rebuild receipt; explicitly run scripts/rebuild_local.py into a new venv. Installer downloads nothing.')
+    receipt=json.loads(receipt_path.read_text(encoding='utf-8-sig'))
+    if receipt.get('schema_version')!=1 or receipt.get('upstream_commit')!=PIN or Path(receipt.get('checkout','')).resolve()!=checkout or Path(receipt.get('venv','')).resolve()!=python.parent.parent:
+        raise InstallError('Build receipt identity mismatch.')
+    if receipt.get('source_files')!=source_files(checkout):raise InstallError('Source/lock/build files changed since verified rebuild; rebuild explicitly.')
+    snapshot=json.loads(run([str(python),'-I',str(checkout/'scripts/dependency_provenance.py')],cwd=checkout,timeout=600))
+    try: verify_versions(snapshot,requirements)
+    except ValueError as exc: raise InstallError(str(exc)) from None
+    if snapshot!=receipt.get('environment'):raise InstallError('Installed dependency files changed since verified rebuild.')
+    return {'build_record':receipt,'build_record_sha256':sha(receipt_path),'checkout':str(checkout),'python':str(python),'upstream_commit':PIN,'python_version':info['python'],'dependencies_checked':len(requirements)}
 
 
 def content_for(check):

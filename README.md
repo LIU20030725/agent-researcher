@@ -19,9 +19,9 @@
 全新环境需要检出官方仓库到 `upstream/` 并固定 `ddd4db36208d9c8e49f3b2436efda97baecb5433`，不能静默切换到 main。依赖复现命令：
 
 ```powershell
-uv venv --python 3.12 .venv
-uv pip install --python .venv/Scripts/python.exe -r requirements.gptr.lock.txt
-uv pip install --python .venv/Scripts/python.exe --no-deps -e ./upstream -e .
+# 已有 Windows CPython 3.12 与 uv 0.11.21；目标 venv 必须不存在
+python scripts/rebuild_local.py --checkout . --venv work/verified-venv --python C:/工具/Python312/python.exe
+python scripts/install_local.py --checkout . --python work/verified-venv/Scripts/python.exe --check-only
 ```
 
 只运行基础服务可使用 `requirements.lock.txt`，但这不代表完整 GPTR 依赖已就绪。模型 worker 使用固定 GPTR planner/writer 和已保存证据检索器；不开放原生在线搜索、图片生成、付费 ASR 或未知检索器回退。
@@ -249,3 +249,14 @@ URL按既有规范去重（域名／默认端口／片段归一，路径与query
 宿主调用数和插件读取预算分别记录；底层供应商 HTTP 次数未知时为 null，费用声明不是服务端账单认证，费用未知时技能不得自动搜索。插件对选中 URL 逐条预留预算并保存候选 ID、读取状态、文档及证据关联；片段只作发现元数据，不进入正文证据或模型输入。JSON 保留完整有界记录，Markdown 附不含片段的来源链摘要，原界面以折叠详情展示。旧后端缺少能力标记时界面拒绝提交该模式。
 
 草稿修改保留来源链并更新版本/hash；历史及旧签名字段集合保持兼容。当前不支持在修订或恢复中提交新的宿主发现记录，会明确拒绝；普通 `additional_source_urls` 仍可使用并保留旧来源链，新 URL 不会被冒认为原宿主发现结果。
+
+
+### 本地构建材料与严格安装校验
+
+`requirements.lock.txt` / `requirements.gptr.lock.txt` 保留原精确版本格式；`requirements.build.lock.txt` 固定 setuptools 84.2.1 和 poetry-core 2.5.0。独立 `requirements.artifacts.lock.txt` 与 `requirements.build.artifacts.lock.txt` 保存缓存包索引给出的分发 SHA256，不把展开缓存或安装后文件摘要冒充原始 wheel/sdist 字节摘要。重建命令实际使用 `--require-hashes`，先安装固定构建工具，再以 `--no-build-isolation --no-deps` 安装依赖和两份 editable 源码；不修改锁定上游。
+
+重建脚本始终离线，只使用已有 uv 缓存或显式 `--wheelhouse`；缓存缺失会失败，没有联网回退、解释器下载或全局安装。保留失败的新环境供检查，重试须选择新目录。产物仍依赖保留指定 checkout 和 venv，不是独立可搬迁发行包；验证范围为本机 Windows CPython 3.12，不承诺跨 OS 或位级可重现。
+
+新环境的 `research-build-record.json` 记录项目/上游 commit、锁/源码/UI/构建脚本文件哈希、工具版本和安装后分发文件摘要。安装器核对全部精确版本、文件摘要及 editable 来源后，才生成现有五文件 marketplace；原四个生成文件哈希继续保留，记录新增构建材料关联。依赖改变、缺 hash、源码改变或无构建记录均拒绝，安装器自身仍不下载、不安装、不启动服务。记录是本地完整性证据，不是签名认证。
+
+项目自己的许可证仍未指定；上游 LICENSE Apache 文本与包元数据 MIT 的冲突原样记录，不在此作法律判断。外部 Bili CLI / X helper 为条件依赖，其独立环境和传递依赖未统一锁定，不包含在这次重建闭环中。
