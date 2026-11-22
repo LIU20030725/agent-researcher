@@ -1,0 +1,67 @@
+{
+  "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+  "checks": [
+    {
+      "name": "B01 real wrong upstream HEAD and tracked edit refused before venv/build",
+      "status": "fail",
+      "error": "CalledProcessError(128, ['git', '-C', 'H:\\\\codex\\\\skill插件安装\\\\research-codex\\\\tests\\\\clarification-069-materials\\\\source\\\\upstream', 'rev-parse', 'HEAD^'])"
+    },
+    {
+      "name": "B02 independent build hash lock omissions extras and drift rejected",
+      "status": "pass",
+      "actual": {
+        "pins": 200,
+        "negative_cases": [
+          {
+            "case": "missing_build_hash",
+            "refusal": "Missing/malformed build distribution hash"
+          },
+          {
+            "case": "missing_build_entry",
+            "refusal": "Missing/malformed build distribution hash"
+          },
+          {
+            "case": "extra_build_entry",
+            "refusal": "Missing/malformed build distribution hash"
+          },
+          {
+            "case": "build_version_drift",
+            "refusal": "Missing/malformed build distribution hash"
+          },
+          {
+            "case": "missing_runtime_hash",
+            "refusal": "Missing or malformed distribution hash"
+          }
+        ],
+        "runtime_lock_unchanged_for_build_cases": true
+      }
+    },
+    {
+      "name": "B03 actual offline hash enforcement and both editable builds with exact backends",
+      "status": "pass",
+      "actual": {
+        "invalid_actual_hash_refused": "Using Python 3.12.11 environment at: tests\\clarification-069-materials\\backend-env\nResolved 1 package in 24ms\n  × Failed to download `setuptools==84.2.1`\n  ╰─▶ Hash mismatch for `setuptools==84.2.1`\n\n      Expected:\n        sha256:0000000000000000000000000000000000000000000000000000000000000000\n\n      Computed:\n        sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2\n",
+        "backend_versions_before_editables": {
+          "poetry-core": "2.5.0",
+          "setuptools": "84.2.1"
+        },
+        "editable_build_output": "Using Python 3.12.11 environment at: tests\\clarification-069-materials\\backend-env\nResolved 2 packages in 21ms\n   Building codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials/source\n   Building gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials/source/upstream\n      Built gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials/source/upstream\n      Built codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials/source\nPrepared 2 packages in 2.17s\nInstalled 2 packages in 37ms\n + codex-research-service==0.1.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials/source)\n + gpt-researcher==0.17.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials/source/upstream)\n",
+        "scope": "Only two backends and two editable distributions; runtime suite not reinstalled"
+      }
+    },
+    {
+      "name": "B04 real isolated installed-file alteration and missing file detection",
+      "status": "fail",
+      "error": "AssertionError()"
+    },
+    {
+      "name": "B05 real final environment rehash frozen source linkage marketplace idempotence",
+      "status": "fail",
+      "error": "AssertionError('pyproject.toml')"
+    }
+  ],
+  "observations": {
+    "fixture": "Files from frozen git archive in synthetic local Git root; actual pinned upstream local shared clone. Not a receipt for original project commit.",
+    "backend_python": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-069-materials\\backend-env\\Scripts\\python.exe"
+  }
+}

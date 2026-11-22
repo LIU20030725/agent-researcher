@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><title>Independent build 069</title><style>body{font:16px system-ui;max-width:1200px;margin:32px auto}td{vertical-align:top;padding:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse}td,th{border:1px solid #aaa}</style><h1>7daf83c 独立构建/安装检查 069</h1><p>5 组通过；离线、本地 checkout 限定范围。非整版发布验收。</p><table><tr><th>检查</th><th>预期</th><th>实际证据</th><th>严重性</th></tr><tr><td>B01 real wrong upstream HEAD and tracked edit refused before venv/build</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;wrong_HEAD&quot;: &quot;ine 16, in main\n    validate_source_checkout(root)\n  File \&quot;H:\\codex\\skill�����װ\\research-codex\\tests\\clarification-069-snapshot\\dependency_provenance.py\&quot;, line 12, in validate_source_checkout\n    if subprocess.check_output([&#x27;git&#x27;,&#x27;-C&#x27;,str(upstream),&#x27;rev-parse&#x27;,&#x27;HEAD&#x27;],text=True,encoding=&#x27;utf-8&#x27;).strip()!=PIN:raise ValueError(&#x27;Wrong upstream HEAD; no build permitted&#x27;)\n                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Wrong upstream HEAD; no build permitted\n&quot;,
+  &quot;actual_tracked_file_edit&quot;: &quot;codex\\skill�����װ\\research-codex\\tests\\clarification-069-snapshot\\dependency_provenance.py\&quot;, line 13, in validate_source_checkout\n    if subprocess.check_output([&#x27;git&#x27;,&#x27;-C&#x27;,str(upstream),&#x27;status&#x27;,&#x27;--porcelain&#x27;,&#x27;--untracked-files=no&#x27;],text=True,encoding=&#x27;utf-8&#x27;).strip():raise ValueError(&#x27;Modified tracked upstream; no build permitted&#x27;)\n                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Modified tracked upstream; no build permitted\n&quot;,
+  &quot;venvs_not_created&quot;: [
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-069-materials-r2\\wrong-head-env&quot;,
+    &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-069-materials-r2\\dirty-upstream-env&quot;
+  ]
+}</pre></td><td>none after harness corrections</td></tr><tr><td>B02 independent build hash lock omissions extras and drift rejected</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;pins&quot;: 200,
+  &quot;negative_cases&quot;: [
+    {
+      &quot;case&quot;: &quot;missing_build_hash&quot;,
+      &quot;refusal&quot;: &quot;Missing/malformed build distribution hash&quot;
+    },
+    {
+      &quot;case&quot;: &quot;missing_build_entry&quot;,
+      &quot;refusal&quot;: &quot;Build hash lock mismatch&quot;
+    },
+    {
+      &quot;case&quot;: &quot;extra_build_entry&quot;,
+      &quot;refusal&quot;: &quot;Build hash lock mismatch&quot;
+    },
+    {
+      &quot;case&quot;: &quot;build_version_drift&quot;,
+      &quot;refusal&quot;: &quot;Build hash lock mismatch&quot;
+    },
+    {
+      &quot;case&quot;: &quot;missing_runtime_hash&quot;,
+      &quot;refusal&quot;: &quot;Missing or malformed distribution hash&quot;
+    }
+  ],
+  &quot;runtime_lock_unchanged_for_build_cases&quot;: true
+}</pre></td><td>none after harness corrections</td></tr><tr><td>B03 actual offline hash enforcement and both editable builds with exact backends</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;invalid_actual_hash_refused&quot;: &quot;Using Python 3.12.11 environment at: tests\\clarification-069-materials-r2\\backend-env\nResolved 1 package in 3ms\n  × Failed to download `setuptools==84.2.1`\n  ╰─▶ Hash mismatch for `setuptools==84.2.1`\n\n      Expected:\n        sha256:0000000000000000000000000000000000000000000000000000000000000000\n\n      Computed:\n        sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2\n&quot;,
+  &quot;backend_versions_before_editables&quot;: {
+    &quot;poetry-core&quot;: &quot;2.5.0&quot;,
+    &quot;setuptools&quot;: &quot;84.2.1&quot;
+  },
+  &quot;editable_build_output&quot;: &quot;Using Python 3.12.11 environment at: tests\\clarification-069-materials-r2\\backend-env\nResolved 2 packages in 10ms\n   Building codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source\n   Building gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source/upstream\n      Built gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source/upstream\n      Built codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source\nPrepared 2 packages in 1.98s\nInstalled 2 packages in 27ms\n + codex-research-service==0.1.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source)\n + gpt-researcher==0.17.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source/upstream)\n&quot;,
+  &quot;scope&quot;: &quot;Only two backends and two editable distributions; runtime suite not reinstalled&quot;
+}</pre></td><td>none after harness corrections</td></tr><tr><td>B05 real final environment rehash frozen source linkage marketplace idempotence</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;full_real_environment_rehashed&quot;: true,
+  &quot;dependencies&quot;: 202,
+  &quot;source_files&quot;: 972,
+  &quot;receipt_commit&quot;: &quot;7daf83cf38b6ec2fada2061936d5d141c98392ee&quot;,
+  &quot;receipt_dirty&quot;: false,
+  &quot;source_matches_frozen_git_with_checkout_line_endings&quot;: true,
+  &quot;marketplace_files&quot;: {
+    &quot;local-install-record.json&quot;: &quot;1afb2425ecb5862692d7320942db137ed0e8c8ac5cd274f96458360041ee9c86&quot;,
+    &quot;.agents/plugins/marketplace.json&quot;: &quot;853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f&quot;,
+    &quot;plugins/codex-research-local/.mcp.json&quot;: &quot;de41b4b43474ad21eef5057cf9dfc0274db273e532394d65ffe230ed116ae7b1&quot;,
+    &quot;plugins/codex-research-local/.codex-plugin/plugin.json&quot;: &quot;9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222&quot;,
+    &quot;plugins/codex-research-local/skills/research/SKILL.md&quot;: &quot;3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe&quot;
+  },
+  &quot;second_prepare&quot;: &quot;unchanged&quot;,
+  &quot;tampered_output&quot;: &quot;rejected, no overwrite&quot;,
+  &quot;license&quot;: {
+    &quot;project&quot;: &quot;unspecified&quot;,
+    &quot;upstream&quot;: &quot;LICENSE Apache text conflicts with MIT package metadata; not resolved&quot;
+  },
+  &quot;materials&quot;: &quot;Artifact hashes are approved registry hashes from offline cached index metadata; uv --require-hashes governs cache/install. environment file hashes describe installed bytes, not original wheel/sdist bytes.&quot;,
+  &quot;reuse&quot;: &quot;Author-created final environment independently revalidated; not claimed independent full runtime rebuild&quot;
+}</pre></td><td>none after harness corrections</td></tr><tr><td>B04 real isolated installed-file alteration and missing file detection</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;real_file_tamper_detected&quot;: true,
+  &quot;real_missing_file_inventory_changed&quot;: true,
+  &quot;installer_missing_file_refusal&quot;: &quot;separately executed in testing070 N03&quot;,
+  &quot;restored&quot;: true,
+  &quot;distribution_versions&quot;: {
+    &quot;codex-research-service&quot;: &quot;0.1.0&quot;,
+    &quot;gpt-researcher&quot;: &quot;0.17.0&quot;,
+    &quot;poetry-core&quot;: &quot;2.5.0&quot;,
+    &quot;setuptools&quot;: &quot;84.2.1&quot;
+  },
+  &quot;original_tree&quot;: &quot;b9384821f7692f772f2630cb709d39eb829a5240b6fe2fa4879e4dc7607d7b67&quot;,
+  &quot;tampered_tree&quot;: &quot;fc97493611052507420bf6f127da0b681255760d800e2eb1e70afff306bf6daa&quot;
+}</pre></td><td>none after harness corrections</td></tr></table><h2>复现、边界及首轮保留</h2><pre>{
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe tests/testing_build_069.py&quot;,
+    &quot;.venv/Scripts/python.exe tests/testing_build_negatives_070.py&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Windows retained local checkout + editable venv + marketplace only; no relocatable package or cross-OS/bitwise reproducibility claim.&quot;,
+    &quot;Full 202-distribution author-created frozen environment independently rehashed and origin/version checked; full runtime reinstall was deliberately not repeated.&quot;,
+    &quot;New independent offline environment installs only setuptools84.2.1, poetry-core2.5.0 and two editable distributions. 070 uses synthetic receipt and narrowed expected package set; actual files and actual inventory/probe remain real.&quot;,
+    &quot;Approved registry artifact hashes in lock differ from installed-file/tree hashes. Invalid actual artifact hash rejected by uv offline cache; no independent raw wheel/sdist acquisition or index-authenticity verification.&quot;,
+    &quot;Receipt project_commit/dirty are recorded local claims. Source hashes checked against frozen Git with checkout line-ending normalization and actual byte receipt; not signed/authenticated provenance.&quot;,
+    &quot;Project license unspecified; upstream Apache LICENSE versus MIT metadata conflict remains recorded, not resolved. Bili/X helper environments excluded.&quot;,
+    &quot;No service/MCP/stdio/model/source request, global account/config write, main DB access or deployment. uv offline/no-config/no interpreter download used; no network packet-capture claim.&quot;,
+    &quot;No automatic approval rejection occurred in this batch. Earlier new-stdio rejection remains untouched.&quot;
+  ],
+  &quot;harness_corrections&quot;: [
+    &quot;Initial upstream fixture incorrectly assumed shallow checkout had HEAD^; replaced with actual empty commit in isolated upstream clone.&quot;,
+    &quot;First mutation helper doubled Windows CRLF, so extra/drift cases hit malformed parsing; corrected universal newlines and verified specific Build hash lock mismatch.&quot;,
+    &quot;Initial frozen Git blob SHA versus checkout SHA assertion ignored CRLF conversion; now Git hash-object checks frozen content and raw sha checks receipt bytes separately.&quot;,
+    &quot;Inventory missing-file test initially required immediate exception, but metadata omits missing file; updated assertion checks changed digest and separately actual installer rejects receipt mismatch (070 N03). Initial results preserved.&quot;
+  ],
+  &quot;source_sha256&quot;: {
+    &quot;dependency_provenance.py&quot;: &quot;b7bd3084093b798c39bbfbec2a710d7e6481aa3618e26efee92b8f9c68a4b509&quot;,
+    &quot;install_local.py&quot;: &quot;84af2b83207acf240e975da28c20169ee50ab7dd740796c04d3960c76a1bd445&quot;,
+    &quot;rebuild_local.py&quot;: &quot;2b9d3b98aca9e1355d6faadaf73e7c2154c06737601c4e4c232d4e3c505d6166&quot;
+  }
+}</pre>

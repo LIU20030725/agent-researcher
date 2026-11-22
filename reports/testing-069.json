@@ -1,0 +1,136 @@
+{
+  "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+  "checks": [
+    {
+      "name": "B01 real wrong upstream HEAD and tracked edit refused before venv/build",
+      "status": "pass",
+      "actual": {
+        "wrong_HEAD": "ine 16, in main\n    validate_source_checkout(root)\n  File \"H:\\codex\\skill�����װ\\research-codex\\tests\\clarification-069-snapshot\\dependency_provenance.py\", line 12, in validate_source_checkout\n    if subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True,encoding='utf-8').strip()!=PIN:raise ValueError('Wrong upstream HEAD; no build permitted')\n                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Wrong upstream HEAD; no build permitted\n",
+        "actual_tracked_file_edit": "codex\\skill�����װ\\research-codex\\tests\\clarification-069-snapshot\\dependency_provenance.py\", line 13, in validate_source_checkout\n    if subprocess.check_output(['git','-C',str(upstream),'status','--porcelain','--untracked-files=no'],text=True,encoding='utf-8').strip():raise ValueError('Modified tracked upstream; no build permitted')\n                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Modified tracked upstream; no build permitted\n",
+        "venvs_not_created": [
+          "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-069-materials-r2\\wrong-head-env",
+          "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-069-materials-r2\\dirty-upstream-env"
+        ]
+      }
+    },
+    {
+      "name": "B02 independent build hash lock omissions extras and drift rejected",
+      "status": "pass",
+      "actual": {
+        "pins": 200,
+        "negative_cases": [
+          {
+            "case": "missing_build_hash",
+            "refusal": "Missing/malformed build distribution hash"
+          },
+          {
+            "case": "missing_build_entry",
+            "refusal": "Build hash lock mismatch"
+          },
+          {
+            "case": "extra_build_entry",
+            "refusal": "Build hash lock mismatch"
+          },
+          {
+            "case": "build_version_drift",
+            "refusal": "Build hash lock mismatch"
+          },
+          {
+            "case": "missing_runtime_hash",
+            "refusal": "Missing or malformed distribution hash"
+          }
+        ],
+        "runtime_lock_unchanged_for_build_cases": true
+      }
+    },
+    {
+      "name": "B03 actual offline hash enforcement and both editable builds with exact backends",
+      "status": "pass",
+      "actual": {
+        "invalid_actual_hash_refused": "Using Python 3.12.11 environment at: tests\\clarification-069-materials-r2\\backend-env\nResolved 1 package in 3ms\n  × Failed to download `setuptools==84.2.1`\n  ╰─▶ Hash mismatch for `setuptools==84.2.1`\n\n      Expected:\n        sha256:0000000000000000000000000000000000000000000000000000000000000000\n\n      Computed:\n        sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2\n",
+        "backend_versions_before_editables": {
+          "poetry-core": "2.5.0",
+          "setuptools": "84.2.1"
+        },
+        "editable_build_output": "Using Python 3.12.11 environment at: tests\\clarification-069-materials-r2\\backend-env\nResolved 2 packages in 10ms\n   Building codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source\n   Building gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source/upstream\n      Built gpt-researcher @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source/upstream\n      Built codex-research-service @ file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source\nPrepared 2 packages in 1.98s\nInstalled 2 packages in 27ms\n + codex-research-service==0.1.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source)\n + gpt-researcher==0.17.0 (from file:///H:/codex/skill%E6%8F%92%E4%BB%B6%E5%AE%89%E8%A3%85/research-codex/tests/clarification-069-materials-r2/source/upstream)\n",
+        "scope": "Only two backends and two editable distributions; runtime suite not reinstalled"
+      }
+    },
+    {
+      "name": "B05 real final environment rehash frozen source linkage marketplace idempotence",
+      "status": "pass",
+      "actual": {
+        "full_real_environment_rehashed": true,
+        "dependencies": 202,
+        "source_files": 972,
+        "receipt_commit": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+        "receipt_dirty": false,
+        "source_matches_frozen_git_with_checkout_line_endings": true,
+        "marketplace_files": {
+          "local-install-record.json": "1afb2425ecb5862692d7320942db137ed0e8c8ac5cd274f96458360041ee9c86",
+          ".agents/plugins/marketplace.json": "853f2c2db791730d58ba9977560cb10841905832e4cb866619652b969c2f4e2f",
+          "plugins/codex-research-local/.mcp.json": "de41b4b43474ad21eef5057cf9dfc0274db273e532394d65ffe230ed116ae7b1",
+          "plugins/codex-research-local/.codex-plugin/plugin.json": "9d68af47f93bfbe5d1cda066146997fb0e27e5a4ecabb7ca7a6a0187e8d7f222",
+          "plugins/codex-research-local/skills/research/SKILL.md": "3a7f5e22f4a6e4e45287504869ae0d57a5f66b3d1de3b8c1317a56f4eb742abe"
+        },
+        "second_prepare": "unchanged",
+        "tampered_output": "rejected, no overwrite",
+        "license": {
+          "project": "unspecified",
+          "upstream": "LICENSE Apache text conflicts with MIT package metadata; not resolved"
+        },
+        "materials": "Artifact hashes are approved registry hashes from offline cached index metadata; uv --require-hashes governs cache/install. environment file hashes describe installed bytes, not original wheel/sdist bytes.",
+        "reuse": "Author-created final environment independently revalidated; not claimed independent full runtime rebuild"
+      }
+    },
+    {
+      "name": "B04 real isolated installed-file alteration and missing file detection",
+      "status": "pass",
+      "actual": {
+        "real_file_tamper_detected": true,
+        "real_missing_file_inventory_changed": true,
+        "installer_missing_file_refusal": "separately executed in testing070 N03",
+        "restored": true,
+        "distribution_versions": {
+          "codex-research-service": "0.1.0",
+          "gpt-researcher": "0.17.0",
+          "poetry-core": "2.5.0",
+          "setuptools": "84.2.1"
+        },
+        "original_tree": "b9384821f7692f772f2630cb709d39eb829a5240b6fe2fa4879e4dc7607d7b67",
+        "tampered_tree": "fc97493611052507420bf6f127da0b681255760d800e2eb1e70afff306bf6daa"
+      }
+    }
+  ],
+  "observations": {
+    "fixture": "Files from frozen git archive in synthetic local Git root; actual pinned upstream local shared clone. Not a receipt for original project commit.",
+    "backend_python": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-069-materials-r2\\backend-env\\Scripts\\python.exe",
+    "validated_author_environment": "H:\\codex\\skill插件安装\\research-codex\\work\\coding-rebuild-039-final\\Scripts\\python.exe",
+    "validated_receipt_sha256": "2c51e639be3c9782796d53f38e46489909cf5ff167cd94c9e346f8df93ec01b3"
+  },
+  "limits": [
+    "Windows retained local checkout + editable venv + marketplace only; no relocatable package or cross-OS/bitwise reproducibility claim.",
+    "Full 202-distribution author-created frozen environment independently rehashed and origin/version checked; full runtime reinstall was deliberately not repeated.",
+    "New independent offline environment installs only setuptools84.2.1, poetry-core2.5.0 and two editable distributions. 070 uses synthetic receipt and narrowed expected package set; actual files and actual inventory/probe remain real.",
+    "Approved registry artifact hashes in lock differ from installed-file/tree hashes. Invalid actual artifact hash rejected by uv offline cache; no independent raw wheel/sdist acquisition or index-authenticity verification.",
+    "Receipt project_commit/dirty are recorded local claims. Source hashes checked against frozen Git with checkout line-ending normalization and actual byte receipt; not signed/authenticated provenance.",
+    "Project license unspecified; upstream Apache LICENSE versus MIT metadata conflict remains recorded, not resolved. Bili/X helper environments excluded.",
+    "No service/MCP/stdio/model/source request, global account/config write, main DB access or deployment. uv offline/no-config/no interpreter download used; no network packet-capture claim.",
+    "No automatic approval rejection occurred in this batch. Earlier new-stdio rejection remains untouched."
+  ],
+  "reproduce": [
+    ".venv/Scripts/python.exe tests/testing_build_069.py",
+    ".venv/Scripts/python.exe tests/testing_build_negatives_070.py"
+  ],
+  "source_sha256": {
+    "dependency_provenance.py": "b7bd3084093b798c39bbfbec2a710d7e6481aa3618e26efee92b8f9c68a4b509",
+    "install_local.py": "84af2b83207acf240e975da28c20169ee50ab7dd740796c04d3960c76a1bd445",
+    "rebuild_local.py": "2b9d3b98aca9e1355d6faadaf73e7c2154c06737601c4e4c232d4e3c505d6166"
+  },
+  "harness_corrections": [
+    "Initial upstream fixture incorrectly assumed shallow checkout had HEAD^; replaced with actual empty commit in isolated upstream clone.",
+    "First mutation helper doubled Windows CRLF, so extra/drift cases hit malformed parsing; corrected universal newlines and verified specific Build hash lock mismatch.",
+    "Initial frozen Git blob SHA versus checkout SHA assertion ignored CRLF conversion; now Git hash-object checks frozen content and raw sha checks receipt bytes separately.",
+    "Inventory missing-file test initially required immediate exception, but metadata omits missing file; updated assertion checks changed digest and separately actual installer rejects receipt mismatch (070 N03). Initial results preserved."
+  ]
+}

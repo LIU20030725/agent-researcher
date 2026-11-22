@@ -1,0 +1,30 @@
+{
+  "freeze": "7daf83cf38b6ec2fada2061936d5d141c98392ee",
+  "groups_passed": 8,
+  "product_defects": [],
+  "reports": [
+    "reports/testing-069.html",
+    "reports/testing-070.html"
+  ],
+  "independent_full_runtime_reinstall": false,
+  "author_final_environment_independently_rehashed": true,
+  "independent_new_backend_build": true,
+  "actual_file_tamper_negatives": true,
+  "scoped_negative_receipt": "synthetic 4-distribution receipt; only expected package set patched",
+  "limits": [
+    "Windows retained local checkout + editable venv + marketplace only; no relocatable package or cross-OS/bitwise reproducibility claim.",
+    "Full 202-distribution author-created frozen environment independently rehashed and origin/version checked; full runtime reinstall was deliberately not repeated.",
+    "New independent offline environment installs only setuptools84.2.1, poetry-core2.5.0 and two editable distributions. 070 uses synthetic receipt and narrowed expected package set; actual files and actual inventory/probe remain real.",
+    "Approved registry artifact hashes in lock differ from installed-file/tree hashes. Invalid actual artifact hash rejected by uv offline cache; no independent raw wheel/sdist acquisition or index-authenticity verification.",
+    "Receipt project_commit/dirty are recorded local claims. Source hashes checked against frozen Git with checkout line-ending normalization and actual byte receipt; not signed/authenticated provenance.",
+    "Project license unspecified; upstream Apache LICENSE versus MIT metadata conflict remains recorded, not resolved. Bili/X helper environments excluded.",
+    "No service/MCP/stdio/model/source request, global account/config write, main DB access or deployment. uv offline/no-config/no interpreter download used; no network packet-capture claim.",
+    "No automatic approval rejection occurred in this batch. Earlier new-stdio rejection remains untouched."
+  ],
+  "harness_corrections": [
+    "Initial upstream fixture incorrectly assumed shallow checkout had HEAD^; replaced with actual empty commit in isolated upstream clone.",
+    "First mutation helper doubled Windows CRLF, so extra/drift cases hit malformed parsing; corrected universal newlines and verified specific Build hash lock mismatch.",
+    "Initial frozen Git blob SHA versus checkout SHA assertion ignored CRLF conversion; now Git hash-object checks frozen content and raw sha checks receipt bytes separately.",
+    "Inventory missing-file test initially required immediate exception, but metadata omits missing file; updated assertion checks changed digest and separately actual installer rejects receipt mismatch (070 N03). Initial results preserved."
+  ]
+}

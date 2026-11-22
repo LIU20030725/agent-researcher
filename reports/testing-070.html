@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>Independent build 070</title><style>body{font:16px system-ui;max-width:1200px;margin:32px auto}td{vertical-align:top;padding:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse}td,th{border:1px solid #aaa}</style><h1>7daf83c 独立构建/安装检查 070</h1><p>3 组通过；离线、本地 checkout 限定范围。非整版发布验收。</p><table><tr><th>检查</th><th>预期</th><th>实际证据</th><th>严重性</th></tr><tr><td>N01 missing receipt rejected; actual four-distribution fixture passes scoped validation</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;missing_refusal&quot;: &quot;Missing verified rebuild receipt; explicitly run scripts/rebuild_local.py into a new venv. Installer downloads nothing.&quot;,
+  &quot;scoped_positive_validation&quot;: true
+}</pre></td><td>none after harness corrections</td></tr><tr><td>N02 actual source and build-lock bytes altered; installer refuses receipt mismatch</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>[
+  {
+    &quot;file&quot;: &quot;research_service/static/research.js&quot;,
+    &quot;refusal&quot;: &quot;Source/lock/build files changed since verified rebuild; rebuild explicitly.&quot;
+  },
+  {
+    &quot;file&quot;: &quot;requirements.build.artifacts.lock.txt&quot;,
+    &quot;refusal&quot;: &quot;Source/lock/build files changed since verified rebuild; rebuild explicitly.&quot;
+  }
+]</pre></td><td>none after harness corrections</td></tr><tr><td>N03 real installed-file tamper and absence rejected by installer; restoration passes</td><td>Expected: isolated assertions, exact hash/version/linkage and explicit refusals.</td><td>pass<pre>{
+  &quot;actual_byte_edit&quot;: &quot;Installed dependency files changed since verified rebuild.&quot;,
+  &quot;actual_file_missing&quot;: &quot;Installed dependency files changed since verified rebuild.&quot;,
+  &quot;restored_and_revalidated&quot;: true,
+  &quot;missing_inventory_behavior&quot;: &quot;Python metadata enumeration omits missing file; inventory succeeds with changed digest, installer compares receipt and rejects&quot;,
+  &quot;initial_hash&quot;: &quot;b9384821f7692f772f2630cb709d39eb829a5240b6fe2fa4879e4dc7607d7b67&quot;,
+  &quot;changed_hash&quot;: &quot;785c1de11ad1db2767723b7970c489a3ddd1a6da6d89a055d858ba472710f704&quot;,
+  &quot;missing_hash&quot;: &quot;839661440e7b97f6ccee434a6966216478adfbd8f3ad98be1b6a5d8e460523f7&quot;
+}</pre></td><td>none after harness corrections</td></tr></table><h2>复现、边界及首轮保留</h2><pre>{
+  &quot;reproduce&quot;: [
+    &quot;.venv/Scripts/python.exe tests/testing_build_069.py&quot;,
+    &quot;.venv/Scripts/python.exe tests/testing_build_negatives_070.py&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Windows retained local checkout + editable venv + marketplace only; no relocatable package or cross-OS/bitwise reproducibility claim.&quot;,
+    &quot;Full 202-distribution author-created frozen environment independently rehashed and origin/version checked; full runtime reinstall was deliberately not repeated.&quot;,
+    &quot;New independent offline environment installs only setuptools84.2.1, poetry-core2.5.0 and two editable distributions. 070 uses synthetic receipt and narrowed expected package set; actual files and actual inventory/probe remain real.&quot;,
+    &quot;Approved registry artifact hashes in lock differ from installed-file/tree hashes. Invalid actual artifact hash rejected by uv offline cache; no independent raw wheel/sdist acquisition or index-authenticity verification.&quot;,
+    &quot;Receipt project_commit/dirty are recorded local claims. Source hashes checked against frozen Git with checkout line-ending normalization and actual byte receipt; not signed/authenticated provenance.&quot;,
+    &quot;Project license unspecified; upstream Apache LICENSE versus MIT metadata conflict remains recorded, not resolved. Bili/X helper environments excluded.&quot;,
+    &quot;No service/MCP/stdio/model/source request, global account/config write, main DB access or deployment. uv offline/no-config/no interpreter download used; no network packet-capture claim.&quot;,
+    &quot;No automatic approval rejection occurred in this batch. Earlier new-stdio rejection remains untouched.&quot;
+  ],
+  &quot;harness_corrections&quot;: [],
+  &quot;source_sha256&quot;: {
+    &quot;dependency_provenance.py&quot;: &quot;b7bd3084093b798c39bbfbec2a710d7e6481aa3618e26efee92b8f9c68a4b509&quot;,
+    &quot;install_local.py&quot;: &quot;84af2b83207acf240e975da28c20169ee50ab7dd740796c04d3960c76a1bd445&quot;,
+    &quot;rebuild_local.py&quot;: &quot;2b9d3b98aca9e1355d6faadaf73e7c2154c06737601c4e4c232d4e3c505d6166&quot;
+  }
+}</pre>
