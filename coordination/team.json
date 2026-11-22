@@ -4,7 +4,7 @@
   "testing": "01a1fec1-6b29-7b03-be33-9eca4cea0667",
   "acceptance": "01a1fec1-752f-70c1-b267-58ba271cfeea",
   "hostId": "local",
-  "status": "active",
+  "status": "blocked",
   "phase": "Awaiting external prerequisites for real research and full acceptance",
   "current_scope": "coding040 bounded entry review found no new required code defect; acceptance095 local build subgate and096 saved-field relevance review completed. No active role work remains. Need exact model/config/budget, real source/host evidence, visual confirmation and resolution of prior deployment/stdio holds. Do not repeat green tests or invent optional scope.",
   "latest_real_scenario": "reports/leader-source-coverage-065.html",
@@ -29,8 +29,8 @@
   "deployment": "coding031 read-only readiness:23 tasks none active;3 selected hashes unchanged; no backup/restart. Automatic review rejected report-generation command containing illustrative deployment code; specific reason absent. No split retry.",
   "youtube_diagnostic": "98a49e8 one diagnostic GET200, raw hash preserved; frozen offline parse17; original060 failure cause unknown, not service repair",
   "blocked_audit": {
-    "basis": "First terminal role review establishing no further identified safe autonomous repair; goal remains active pending threshold",
+    "basis": "Third consecutive impasse verified: all role threads idle and evidence unchanged. Missing explicit model/config/budget and unresolved deployment/stdio holds prevent required real acceptance; full objective retained.",
     "evidence": "reports/coding-040.html",
-    "consecutive_impasse_turns": 1
+    "consecutive_impasse_turns": 3
   }
 }
