@@ -1,14 +1,14 @@
 {
   "role": "acceptance",
-  "iteration": 95,
-  "updated_at": "2026-11-22T17:23:33.821759+08:00",
+  "iteration": 96,
+  "updated_at": "2026-11-22T17:26:18.150991+08:00",
   "status": "UI8_scoped_and_actual8tasks16calls_verified_not_full_sources",
   "overall_verdict": "NOT_ACCEPTED_CORE_MISSING",
   "requirements": 39,
   "passed": 0,
   "live_benchmark_runs": 0,
   "planned_primary_runs": 18,
-  "report": "reports/acceptance-095-local-build-final.html",
+  "report": "reports/acceptance-096-saved-source-relevance.html",
   "matrix": "reports/acceptance-matrix.json",
   "benchmark": "reports/acceptance-benchmark.json",
   "blockers": [
@@ -178,5 +178,30 @@
     "scope": "local installation integrity only",
     "C04": "partial",
     "F15": "partial"
+  },
+  "saved_source_relevance_096": {
+    "report": "reports/acceptance-096-saved-source-relevance.html",
+    "evidence_commit": "97623f9",
+    "source_sha256": "4bc423764222624430d7644e909d5fa3fb9aa30d4bb07f3ab081d06f344f4719",
+    "fields_matched": 8,
+    "judgment_counts": {
+      "标题相关": 4,
+      "摘要相关": 1,
+      "具体条件未确认": 3
+    },
+    "not_run": 2,
+    "verdict": "saved-field relevance judgments supported within scope; no new concrete defect",
+    "findings": [
+      "97623f9三份报告/脚本与当前文件一致；065源文件原始SHA256匹配，8个document_id及查询、平台、标题、URL、read_depth、日期逐项匹配；两项not_run与原skipped完全一致。未执行生成脚本或访问来源。",
+      "独立阅读保存字段支持4条仅标题相关、1条摘要相关、3条具体条件未确认。机器人专利摘要描述计算机控制的机器人末端手指与物体操作，足以支持主题相关；claims为空仅说明本记录无可用claims，不能判断原专利不存在权利要求。",
+      "电池US10886558B2：摘要与7条claims围绕电芯堆叠及压力调节部件；没有建立固态电池条件。压力部件的持液/储液结构也不能用来反向证明电芯是液态体系；保持条件未确认，不断言整篇不相关。",
+      "热泵US11573557B2：仅snippet描述工业加热过程的数据采集与自组织采集成员，abstract为空、claims为空；不能建立热泵技术关联。详情too_large、后两题not_run，与空搜索结果不同。",
+      "超声SJvS0aQUuks：标题只有3D Reconstruction，作者UQx Bioimg101x Biomedical Imaging提供生物医学背景，仍不确定超声模态。其他四个视频仅标题对应主题：不能支持效率倍数、产业判断、检测效果或实际视频内容结论，五个视频日期均未知。",
+      "未发现新的具体字段或判断缺陷。fields_reviewed列含abstract/claims表示检查这些字段及其缺失状态，不表示成功取得热泵摘要或机器人claims。8条是每次已执行查询的首条保存样本，不是召回率/准确率统计，不是视频已观看、完整论文阅读、专利法律意见或模型质量验收。",
+      "后续仍需已授权且可达的核心来源/必要免费账号与明确非token费用依据，完成两项未执行专利查询及相关性、空/分页/时间/失败覆盖；真实三组研究与语义条件判断依赖明确模型配置和预算。该范围内没有新增离线代码修复或重复绿色测试要求，条件字幕/helper及可选来源不扩展为新首发任务。"
+    ],
+    "new_source_calls": 0,
+    "new_model_calls": 0,
+    "real_benchmark_runs": 0
   }
 }
