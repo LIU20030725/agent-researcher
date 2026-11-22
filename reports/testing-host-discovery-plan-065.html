@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>065 宿主发现来源链独立验收计划</title><style>body{font:16px/1.7 system-ui;max-width:1300px;margin:32px auto;padding:20px;color:#203344}table{border-collapse:collapse;width:100%}th,td{padding:10px;border:1px solid #ccd5df;vertical-align:top}aside{padding:18px;background:#fff2cf}pre{white-space:pre-wrap}</style><h1>065 宿主发现来源链：独立验收计划</h1><aside>仅计划，18组均未执行；尚无冻结提交。没有修改应用、重复运行旧版、真实搜索、来源或模型调用。收到明确冻结后再执行。</aside><p>依据 leader-host-discovery-contract-063 与 architecture-host-discovery-001；后者含旧版追加URL限制及建议schema，不视为当前实现事实。现有additional_source_urls能力必须保留。无receipt时可诚实host_attested，不能把声明升级为真实性或免费认证。</p><h2>用例与证据</h2><table><tr><th>ID</th><th>范围</th><th>输入/动作</th><th>预期契约</th><th>独立证据</th></tr><tr><td>HD01</td><td>strict schema</td><td>Inject unknown keys separately at brief, discovery, run, candidate, accounting and receipt/usage levels, including headers/token/cookies and free=true.</td><td>Reject unsupported fields before task/source dispatch; no silently dropped association or privileged effect. Test actual frozen field names; do not assume proposed names are implemented.</td><td>API status/body, schema path, DB before/after and outbound spy counts.</td></tr><tr><td>HD02</td><td>bounds and identities</td><td>Below/at/above each frozen run/candidate/snippet/text/list limit; duplicate run IDs, duplicate candidate IDs within/across runs, invalid types including bool counts.</td><td>Explicit rejection on overflow/ambiguous identity; no silent truncation that changes selected set. Architecture suggested limits are proposals until freeze; record actual bounds.</td><td>Boundary matrix and exact retained identifiers; schema plus API checks.</td></tr><tr><td>HD03</td><td>selected URLs</td><td>Empty selected set, selected A versus whitelist B, missing/extra URLs, invalid scheme/local address, out-of-domain URL, different query/path/fragment forms.</td><td>Validate selection/execution consistency using documented URL canonicalization; reject mismatch before any read; public URL/domain policy preserved.</td><td>API rejection, unchanged DB/ledger; positive normalized example and distinct-query control.</td></tr><tr><td>HD04</td><td>many candidates one URL</td><td>Two different candidates/runs select identical URL; one unselected candidate also points to same URL.</td><td>Do not lose provenance during URL dedup. Preserve every relevant selected-candidate relation to single authorized read; unselected candidate never implies independently fetched/supporting evidence.</td><td>Candidate-to-request/document/evidence map, request count, source revision.</td></tr><tr><td>HD05</td><td>trust and fees</td><td>Missing optional call reference, fake call reference/hash, receipt_available or verified-no-fee-like enum declarations, unknown fee basis.</td><td>Optional unavailable receipt remains explicitly host-attested if frozen contract permits; client receipt/hash/free declarations never become independently authenticated or billing verified. No host search/billing/auth calls. Do not reject host-attested solely because architecture example mentions receipts.</td><td>Stored trust labels, UI/export wording, network/helper/model spies; known fields vs unknown free=true distinction.</td></tr><tr><td>HD06</td><td>successful read</td><td>Synthetic selected A/B and unselected C; title/snippet contain unique HOST_SNIPPET_ONLY tokens, fetched bodies contain BODY_ONLY tokens.</td><td>Fetch selected URLs only, never DDG/Tavily; one persisted reservation per actual mocked HTTP; returned body and requested/final URL associate to candidates.</td><td>Real API/service/Web parser with MockTransport; independent SQLite read inside HTTP handler.</td></tr><tr><td>HD07</td><td>failed and partial read</td><td>A succeeds, B503/timeout, C denied type/redirect; content retained in host snippets for failed candidates.</td><td>Failed/unread state and candidate identity remain visible; no synthetic body document/evidence from snippets; earlier success retained. No fallback/retry/redirect fanout beyond authorized accounting.</td><td>Per-candidate outcomes, source_runs, raw/body/evidence absence for failed IDs, reopened Store.</td></tr><tr><td>HD08</td><td>zero and short budget</td><td>At least two selected URLs; plugin budget0 then budget1; host declared tool calls2/provider requestsnull.</td><td>0 HTTP at zero budget; at most1 with budget1; remaining selected candidates visible as unread. Host ledger remains separate, provider null never coerced to0, plugin reservations never copied to host tool count.</td><td>Exact candidate coverage, host/plugin accounting before/after, persisted request count.</td></tr><tr><td>HD09</td><td>cancellation and recovery</td><td>Cancel during first/second streamed read after reservation; completed and unstarted candidates present.</td><td>Keep prior successful association and unknown in-flight outcome; no refund, no implicit host search or replay on GET/reopen. Explicit supported recovery only under new authorization; unsupported host-record updates rejected honestly.</td><td>Actual cancellation, saved run/candidate state, restart/read-only counts; describe any simulated crash separately.</td></tr><tr><td>HD10</td><td>snippet not body evidence</td><td>Malicious snippet claims condition supported and embeds body-like text; actual fetched text unrelated; failed fetch has only host metadata.</td><td>No snippet-only text in materialized body quotes or condition-support evidence; provenance may be displayed as untrusted metadata but never presented as fetched body or verified fact. No real model required.</td><td>Actual materialize, safe source payload/assessment prompt and validator; candidate text vs source-field exact slices.</td></tr><tr><td>HD11</td><td>new signed plan</td><td>Create new ready draft containing plan; save immutable v1; update candidate URL/selected flag/snippet/query/tool/receipt/accounting with valid linked whitelist.</td><td>Discovery plan participates in signed material: change yields new version/hash; old confirmation rejected with zero dispatch; current confirmation launches fixed task once.</td><td>Actual draft API, raw immutable rows, old/new start responses and worker/request count.</td></tr><tr><td>HD12</td><td>legacy signatures</td><td>Generate ready and prepared drafts using archived pre-provenance schemas, including latest compatible pre-batch and earlier retained fixtures.</td><td>New defaults do not rewrite historical field set/hash; read/confirm/prepare recovery preserve signed content and immutable bytes. No automatic source dispatch on startup.</td><td>Separate seed interpreter using old archive; real new Store/service/lifespan, exact byte comparisons.</td></tr><tr><td>HD13</td><td>unsupported incremental host records</td><td>Send host discovery changes via Revision/Resume, with and without additional_source_urls; send discovery with assessment-only resume.</td><td>First-batch unsupported incremental provenance fails explicitly before persistence/dispatch. No loss of old source chain, no silent conversion to ordinary append. Assessment-only never triggers fetch.</td><td>Actual API and MCP error transport; all task/outbox/source rows and calls unchanged.</td></tr><tr><td>HD14</td><td>ordinary append compatibility</td><td>On plain task append B after successful A; also append B to a provenance task if supported without adding new discovery records; duplicate A, zero budget/pending recovery.</td><td>Ordinary additional URLs remain functional, fetched once within new budget; old source chain/history preserved. New B without host evidence is not falsely attributed to prior candidates.</td><td>Targeted existing060/063 boundary reuse, only related regression; actual ledger/document lineage.</td></tr><tr><td>HD15</td><td>API MCP consistency</td><td>Create/read/export via API and actual MCP subprocess stdio using valid/invalid discovery plans.</td><td>Strict nested validation and complete provenance survives both interfaces; declarations do not authenticate receipts; reads are read-only.</td><td>Frozen MCP schema, raw request/response, same task ID/DB record, no host-installed plugin claim.</td></tr><tr><td>HD16</td><td>original UI</td><td>Render success/failed/unread candidate mix in original pinned UI; inspect title/snippet/tool/reference containing HTML, script tags, quotes, unsafe URLs.</td><td>Foldable discovery view preserves query/tool/time/selection/outcome and separate accounting; metadata labeled untrusted, failed/unread never called body read. Escape text; allow safe navigation only; no automatic remote image/script/iframe fetch.</td><td>Actual browser DOM/AX/screenshot; blocked external URLs and probe hits recorded; original assets frozen.</td></tr><tr><td>HD17</td><td>JSON Markdown export</td><td>Current and historical export of successful/failed/unread tasks; fake receipt, null provider count, markup/title/link injection, multiline candidate fields.</td><td>Exports preserve meaningful provenance/state/accounting consistently without manufacturing success/authentication. Markdown safely represents untrusted text/links; no raw credential/header extras. Historical exports retain original revision association.</td><td>JSON/Markdown diffs, exact old bytes where promised, GET emits no fetch/model/host calls.</td></tr><tr><td>HD18</td><td>persistence and immutability</td><td>Reopen isolated Store and load current/history twice after run and after failure; mutate only test caller copy.</td><td>Persisted plan/candidate associations/outcomes stable; reads/caller copies do not rewrite signed history or trigger replay; unrelated old tasks untouched.</td><td>Reopened rows, hashes, before/after snapshots and request spy logs.</td></tr></table><h2>执行与结论边界</h2><p>固定归档、隔离库、受控HTTP、外网/模型阻断。真实API/MCP/原UI和导出，逐请求核对持久化预算。旧hash兼容与新hash失效分别验证；snippet只作发现元数据。失败、未读、取消与两本账必须能追溯。离线通过不等于宿主真实搜索、费用已认证、普通关键词搜索恢复或研究质量通过。</p><pre>{
+  &quot;role&quot;: &quot;testing&quot;,
+  &quot;state&quot;: &quot;prepared_not_executed&quot;,
+  &quot;freeze&quot;: null,
+  &quot;awaiting&quot;: &quot;Explicit coding freeze and handoff commit; no tests against dynamic tree&quot;,
+  &quot;contracts&quot;: [
+    {
+      &quot;path&quot;: &quot;reports/leader-host-discovery-contract-063.html&quot;,
+      &quot;sha256&quot;: &quot;022de129b47039f4f63880fa6404857420ca35a121ba1c8c93eeded08c77b55b&quot;
+    },
+    {
+      &quot;path&quot;: &quot;reports/architecture-host-discovery-001.html&quot;,
+      &quot;sha256&quot;: &quot;aad8a7c965bb93193fe56495160d37c01e070b559d3b586c406cb678a130ff92&quot;
+    }
+  ],
+  &quot;precedence&quot;: &quot;Leader063 contract is current acceptance boundary. Architecture001 is proposal/background; its statement that additional_source_urls is absent is historical and must not override implemented increment functionality.&quot;,
+  &quot;scope&quot;: &quot;Independent offline provenance/schema/signature/API/MCP/original UI/export validation only. No host search invocation, real external source/model, billing check, deployment or production DB.&quot;,
+  &quot;cases&quot;: [
+    {
+      &quot;id&quot;: &quot;HD01&quot;,
+      &quot;area&quot;: &quot;strict schema&quot;,
+      &quot;setup&quot;: &quot;Inject unknown keys separately at brief, discovery, run, candidate, accounting and receipt/usage levels, including headers/token/cookies and free=true.&quot;,
+      &quot;expected&quot;: &quot;Reject unsupported fields before task/source dispatch; no silently dropped association or privileged effect. Test actual frozen field names; do not assume proposed names are implemented.&quot;,
+      &quot;evidence&quot;: &quot;API status/body, schema path, DB before/after and outbound spy counts.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD02&quot;,
+      &quot;area&quot;: &quot;bounds and identities&quot;,
+      &quot;setup&quot;: &quot;Below/at/above each frozen run/candidate/snippet/text/list limit; duplicate run IDs, duplicate candidate IDs within/across runs, invalid types including bool counts.&quot;,
+      &quot;expected&quot;: &quot;Explicit rejection on overflow/ambiguous identity; no silent truncation that changes selected set. Architecture suggested limits are proposals until freeze; record actual bounds.&quot;,
+      &quot;evidence&quot;: &quot;Boundary matrix and exact retained identifiers; schema plus API checks.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD03&quot;,
+      &quot;area&quot;: &quot;selected URLs&quot;,
+      &quot;setup&quot;: &quot;Empty selected set, selected A versus whitelist B, missing/extra URLs, invalid scheme/local address, out-of-domain URL, different query/path/fragment forms.&quot;,
+      &quot;expected&quot;: &quot;Validate selection/execution consistency using documented URL canonicalization; reject mismatch before any read; public URL/domain policy preserved.&quot;,
+      &quot;evidence&quot;: &quot;API rejection, unchanged DB/ledger; positive normalized example and distinct-query control.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD04&quot;,
+      &quot;area&quot;: &quot;many candidates one URL&quot;,
+      &quot;setup&quot;: &quot;Two different candidates/runs select identical URL; one unselected candidate also points to same URL.&quot;,
+      &quot;expected&quot;: &quot;Do not lose provenance during URL dedup. Preserve every relevant selected-candidate relation to single authorized read; unselected candidate never implies independently fetched/supporting evidence.&quot;,
+      &quot;evidence&quot;: &quot;Candidate-to-request/document/evidence map, request count, source revision.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD05&quot;,
+      &quot;area&quot;: &quot;trust and fees&quot;,
+      &quot;setup&quot;: &quot;Missing optional call reference, fake call reference/hash, receipt_available or verified-no-fee-like enum declarations, unknown fee basis.&quot;,
+      &quot;expected&quot;: &quot;Optional unavailable receipt remains explicitly host-attested if frozen contract permits; client receipt/hash/free declarations never become independently authenticated or billing verified. No host search/billing/auth calls. Do not reject host-attested solely because architecture example mentions receipts.&quot;,
+      &quot;evidence&quot;: &quot;Stored trust labels, UI/export wording, network/helper/model spies; known fields vs unknown free=true distinction.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD06&quot;,
+      &quot;area&quot;: &quot;successful read&quot;,
+      &quot;setup&quot;: &quot;Synthetic selected A/B and unselected C; title/snippet contain unique HOST_SNIPPET_ONLY tokens, fetched bodies contain BODY_ONLY tokens.&quot;,
+      &quot;expected&quot;: &quot;Fetch selected URLs only, never DDG/Tavily; one persisted reservation per actual mocked HTTP; returned body and requested/final URL associate to candidates.&quot;,
+      &quot;evidence&quot;: &quot;Real API/service/Web parser with MockTransport; independent SQLite read inside HTTP handler.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD07&quot;,
+      &quot;area&quot;: &quot;failed and partial read&quot;,
+      &quot;setup&quot;: &quot;A succeeds, B503/timeout, C denied type/redirect; content retained in host snippets for failed candidates.&quot;,
+      &quot;expected&quot;: &quot;Failed/unread state and candidate identity remain visible; no synthetic body document/evidence from snippets; earlier success retained. No fallback/retry/redirect fanout beyond authorized accounting.&quot;,
+      &quot;evidence&quot;: &quot;Per-candidate outcomes, source_runs, raw/body/evidence absence for failed IDs, reopened Store.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD08&quot;,
+      &quot;area&quot;: &quot;zero and short budget&quot;,
+      &quot;setup&quot;: &quot;At least two selected URLs; plugin budget0 then budget1; host declared tool calls2/provider requestsnull.&quot;,
+      &quot;expected&quot;: &quot;0 HTTP at zero budget; at most1 with budget1; remaining selected candidates visible as unread. Host ledger remains separate, provider null never coerced to0, plugin reservations never copied to host tool count.&quot;,
+      &quot;evidence&quot;: &quot;Exact candidate coverage, host/plugin accounting before/after, persisted request count.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD09&quot;,
+      &quot;area&quot;: &quot;cancellation and recovery&quot;,
+      &quot;setup&quot;: &quot;Cancel during first/second streamed read after reservation; completed and unstarted candidates present.&quot;,
+      &quot;expected&quot;: &quot;Keep prior successful association and unknown in-flight outcome; no refund, no implicit host search or replay on GET/reopen. Explicit supported recovery only under new authorization; unsupported host-record updates rejected honestly.&quot;,
+      &quot;evidence&quot;: &quot;Actual cancellation, saved run/candidate state, restart/read-only counts; describe any simulated crash separately.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD10&quot;,
+      &quot;area&quot;: &quot;snippet not body evidence&quot;,
+      &quot;setup&quot;: &quot;Malicious snippet claims condition supported and embeds body-like text; actual fetched text unrelated; failed fetch has only host metadata.&quot;,
+      &quot;expected&quot;: &quot;No snippet-only text in materialized body quotes or condition-support evidence; provenance may be displayed as untrusted metadata but never presented as fetched body or verified fact. No real model required.&quot;,
+      &quot;evidence&quot;: &quot;Actual materialize, safe source payload/assessment prompt and validator; candidate text vs source-field exact slices.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD11&quot;,
+      &quot;area&quot;: &quot;new signed plan&quot;,
+      &quot;setup&quot;: &quot;Create new ready draft containing plan; save immutable v1; update candidate URL/selected flag/snippet/query/tool/receipt/accounting with valid linked whitelist.&quot;,
+      &quot;expected&quot;: &quot;Discovery plan participates in signed material: change yields new version/hash; old confirmation rejected with zero dispatch; current confirmation launches fixed task once.&quot;,
+      &quot;evidence&quot;: &quot;Actual draft API, raw immutable rows, old/new start responses and worker/request count.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD12&quot;,
+      &quot;area&quot;: &quot;legacy signatures&quot;,
+      &quot;setup&quot;: &quot;Generate ready and prepared drafts using archived pre-provenance schemas, including latest compatible pre-batch and earlier retained fixtures.&quot;,
+      &quot;expected&quot;: &quot;New defaults do not rewrite historical field set/hash; read/confirm/prepare recovery preserve signed content and immutable bytes. No automatic source dispatch on startup.&quot;,
+      &quot;evidence&quot;: &quot;Separate seed interpreter using old archive; real new Store/service/lifespan, exact byte comparisons.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD13&quot;,
+      &quot;area&quot;: &quot;unsupported incremental host records&quot;,
+      &quot;setup&quot;: &quot;Send host discovery changes via Revision/Resume, with and without additional_source_urls; send discovery with assessment-only resume.&quot;,
+      &quot;expected&quot;: &quot;First-batch unsupported incremental provenance fails explicitly before persistence/dispatch. No loss of old source chain, no silent conversion to ordinary append. Assessment-only never triggers fetch.&quot;,
+      &quot;evidence&quot;: &quot;Actual API and MCP error transport; all task/outbox/source rows and calls unchanged.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD14&quot;,
+      &quot;area&quot;: &quot;ordinary append compatibility&quot;,
+      &quot;setup&quot;: &quot;On plain task append B after successful A; also append B to a provenance task if supported without adding new discovery records; duplicate A, zero budget/pending recovery.&quot;,
+      &quot;expected&quot;: &quot;Ordinary additional URLs remain functional, fetched once within new budget; old source chain/history preserved. New B without host evidence is not falsely attributed to prior candidates.&quot;,
+      &quot;evidence&quot;: &quot;Targeted existing060/063 boundary reuse, only related regression; actual ledger/document lineage.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD15&quot;,
+      &quot;area&quot;: &quot;API MCP consistency&quot;,
+      &quot;setup&quot;: &quot;Create/read/export via API and actual MCP subprocess stdio using valid/invalid discovery plans.&quot;,
+      &quot;expected&quot;: &quot;Strict nested validation and complete provenance survives both interfaces; declarations do not authenticate receipts; reads are read-only.&quot;,
+      &quot;evidence&quot;: &quot;Frozen MCP schema, raw request/response, same task ID/DB record, no host-installed plugin claim.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD16&quot;,
+      &quot;area&quot;: &quot;original UI&quot;,
+      &quot;setup&quot;: &quot;Render success/failed/unread candidate mix in original pinned UI; inspect title/snippet/tool/reference containing HTML, script tags, quotes, unsafe URLs.&quot;,
+      &quot;expected&quot;: &quot;Foldable discovery view preserves query/tool/time/selection/outcome and separate accounting; metadata labeled untrusted, failed/unread never called body read. Escape text; allow safe navigation only; no automatic remote image/script/iframe fetch.&quot;,
+      &quot;evidence&quot;: &quot;Actual browser DOM/AX/screenshot; blocked external URLs and probe hits recorded; original assets frozen.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD17&quot;,
+      &quot;area&quot;: &quot;JSON Markdown export&quot;,
+      &quot;setup&quot;: &quot;Current and historical export of successful/failed/unread tasks; fake receipt, null provider count, markup/title/link injection, multiline candidate fields.&quot;,
+      &quot;expected&quot;: &quot;Exports preserve meaningful provenance/state/accounting consistently without manufacturing success/authentication. Markdown safely represents untrusted text/links; no raw credential/header extras. Historical exports retain original revision association.&quot;,
+      &quot;evidence&quot;: &quot;JSON/Markdown diffs, exact old bytes where promised, GET emits no fetch/model/host calls.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;HD18&quot;,
+      &quot;area&quot;: &quot;persistence and immutability&quot;,
+      &quot;setup&quot;: &quot;Reopen isolated Store and load current/history twice after run and after failure; mutate only test caller copy.&quot;,
+      &quot;expected&quot;: &quot;Persisted plan/candidate associations/outcomes stable; reads/caller copies do not rewrite signed history or trigger replay; unrelated old tasks untouched.&quot;,
+      &quot;evidence&quot;: &quot;Reopened rows, hashes, before/after snapshots and request spy logs.&quot;,
+      &quot;status&quot;: &quot;not_executed&quot;
+    }
+  ],
+  &quot;execution&quot;: [
+    &quot;Archive explicit implementation and pinned upstream frontend/parser; record hashes. Preserve author checks separately, never count them as independent evidence.&quot;,
+    &quot;Use unique isolated SQLite and random loopback port; deny external sockets/DNS, spy all host-search/helper/model paths. MockTransport only for intended public fetch seam.&quot;,
+    &quot;Separate old-schema seed processes, actual service workers/ledger and MCP stdio. Inject synthetic claims/receipts/candidate tokens, never real credentials.&quot;,
+    &quot;Record expected/actual, failure severity, exact candidate/request association, counts and reproducible scripts in separate executed HTML/JSON. Preserve first failures and distinguish harness errors.&quot;
+  ],
+  &quot;gates&quot;: [
+    &quot;All required contract checks pass or explicit scoped failures remain open; plan itself is not evidence of execution.&quot;,
+    &quot;Fixture provenance is not proof of actual host tool invocation, free billing, source availability, full research quality or independent general web search repair.&quot;,
+    &quot;Real host discovery -&gt; actual fetched body requires a later separately authorized sample and actual tool/fee evidence.&quot;
+  ],
+  &quot;budget_accounting&quot;: &quot;Observed synthetic host tool calls are declarations; unknown underlying provider requests remains null. Plugin persistent reservations count mock HTTP dispatch independently, including failures/unknown.&quot;,
+  &quot;reporting&quot;: &quot;Separate functionality, offline execution, real execution, and semantic quality. No task/receipt/hash/status may be promoted to independently verified truth.&quot;
+}</pre></html>
