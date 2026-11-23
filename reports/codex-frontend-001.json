@@ -6,8 +6,8 @@
     "exit_code": 0
   },
   "files": {
-    "frontend/app/(gr)/_components/Codex.tsx": "c35e1907c7235b1f029b85ab59070477faf11460b1d32b923a750d711fbee8a1",
-    "frontend/lib/research/codex.ts": "0335b4a7711065053cc35dcaac2ff592661dad828906213be66c6d6c6d9a4ee6",
+    "frontend/app/(gr)/_components/Codex.tsx": "0135e35ea5458bc0e63ed3c840b256c43d91853582c7a6b2ebd9eb994dfefe64",
+    "frontend/lib/research/codex.ts": "5619f3984656454c903be9f3e9eab335dda3b59b0c1453d037134046f95a4a49",
     "frontend/app/(gr)/_components/Settings.tsx": "74ae247fe3b987427d3d9d6d0558238d364348688667cec4aa1fcc513d3f256b",
     "frontend/app/(gr)/_components/preferences.ts": "0fd11d856a62f82778eb55dc1b5a0e51bd34c9286b80c91a774cc72d9a90f19e",
     "frontend/app/(gr)/research/[id]/ResearchScreen.tsx": "b23a470388800d1438e7e79d63852dfb0ae39118f5304ac622ed57df3ecbce51",
@@ -30,5 +30,6 @@
     "Independent frontend DOM tests",
     "Build and browser validation",
     "Real Codex synthesis acceptance"
-  ]
+  ],
+  "implementation_commit": "c0b885b"
 }
