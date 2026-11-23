@@ -1,0 +1,38 @@
+{
+  "freeze": "e91c5a4",
+  "checks": [
+    {
+      "name": "Real menu 0 arrows wrapping Home End Escape and selected focus",
+      "status": "pass"
+    },
+    {
+      "name": "Real menu 1 arrows wrapping Home End Escape and selected focus",
+      "status": "pass"
+    },
+    {
+      "name": "Real menu 2 arrows wrapping Home End Escape and selected focus",
+      "status": "pass"
+    },
+    {
+      "name": "Selection click updates value and returns to trigger",
+      "status": "pass"
+    },
+    {
+      "name": "Tab event not trapped; native-like external focus closes without focus theft",
+      "status": "pass"
+    },
+    {
+      "name": "Shift Tab event not trapped; backward external blur closes",
+      "status": "pass"
+    },
+    {
+      "name": "Navigation bubbles once but Escape consumed and internal focus keeps panel",
+      "status": "pass"
+    },
+    {
+      "name": "CSS and option classes unchanged by fix",
+      "status": "pass"
+    }
+  ],
+  "scope": "Actual frozen Brief/usePopover mounted in JSDOM React DOM; dispatched DOM key events. Tab browser default emulated by explicit external focus; Enter/Space trusted native click and actual layout/CSS rendering NOT verified. No browser/server/network. No date edits."
+}
