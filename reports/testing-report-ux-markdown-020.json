@@ -1,0 +1,48 @@
+{
+  "scope": "Actual remark/DOMPurify HTML output and heading helper in Node/jsdom; not browser events/layout",
+  "checks": [
+    {
+      "name": "Generated citation survives real Markdown sanitizer with interaction attributes",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: citation class lost",
+      "stack": "AssertionError [ERR_ASSERTION]: citation class lost\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:8:342\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:35)\n    at async main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:8:1)"
+    },
+    {
+      "name": "Real sanitizer still removes active HTML and unsafe protocols",
+      "status": "pass"
+    },
+    {
+      "name": "Malicious citation labels remain text after actual conversion",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n",
+      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:350\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:35)\n    at async main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:1)"
+    },
+    {
+      "name": "Fenced citations remain code after conversion",
+      "status": "pass"
+    },
+    {
+      "name": "Chinese and repeated headings have stable unique usable anchors",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: 'undefined' == 'function'",
+      "stack": "AssertionError [ERR_ASSERTION]: 'undefined' == 'function'\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:12:148\n    at check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:41)\n    at main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:12:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    }
+  ],
+  "passed": 2,
+  "failed": 3,
+  "source_hashes": {
+    "frontend/helpers/markdownHelper.ts": "cbbc2bd57530f62b56baa7e432fea2dbb07824c9535ff151d763b5731c17ba8b",
+    "frontend/lib/research/citations.ts": "d6c14fc94bec83a015bac85ceb7dbcd05f952c6f5ddc378ca8204ca20f5fbaf6",
+    "frontend/app/(gr)/_components/Sheet.tsx": "501dcec09d23b434abbbb3b4dbf8f5273ab499144641e6107643b23c8a7cc9a9"
+  },
+  "outputs": {
+    "citation_html": "<h2>核心结论</h2>\n<p>内容<a href=\"https://example.com/one\" aria-label=\"来源 1: 来源一\" target=\"_blank\" rel=\"noopener noreferrer\">1</a></p>\n",
+    "attack_html": "<a target=\"_blank\" rel=\"noopener noreferrer\">unsafe</a><a target=\"_blank\" rel=\"noopener noreferrer\">local</a><p>文本</p>\n"
+  },
+  "real_source_calls": 0,
+  "model_calls": 0,
+  "limits": [
+    "No deployed browser hover/click or navigation test",
+    "Node DOMPurify runtime exercised; browser DOM implementation still needs root CUA"
+  ]
+}
