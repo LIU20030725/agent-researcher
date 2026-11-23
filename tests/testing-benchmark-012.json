@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "status": "not_run",
+  "winner": null,
+  "scope": "Single topic pilot; no general superiority claim",
+  "cutoff": "2026-11-23T23:59:59+08:00",
+  "timezone": "Asia/Shanghai",
+  "recent_window": [
+    "2026-10-25",
+    "2026-11-23"
+  ],
+  "prompt": "请用中文调研“机器人灵巧手行业的发展情况”，资料截止日期统一为 2026-11-23，时区 Asia/Shanghai。以中国市场为主，并比较国际代表产品。写一份约 1800–2500 中文字的决策报告，说明：行业商业化阶段与主要需求；产业链；至少 6 家代表企业及可核实产品差异；腱绳、连杆、直驱等技术路线的取舍；触觉与控制/数据瓶颈；量产、订单、产能、实际交付和工业落地的区别；近期变化；机会、风险、证据冲突与未知。对关键参数和商业化数字提供可定位来源，区分企业自述、独立报道与推断，不给无法核实的市占率排名。\n\n请尽可能覆盖官网/公告、独立行业报道、研究论文、视频平台、专利，以及 X 等社交信息；在资源覆盖表中分别说明实际搜索、实际读取、访问失败和未执行。视频仅有标题/封面/简介时不得声称看过内容；专利仅有摘要时不得声称核对权利要求。图片只在来源可追溯且确实取得时使用，标明图片来源、用途和未进行视觉分析的限制；没有可靠图片时明确说明，不生成装饰图。图表只能使用可追溯、口径可比的数值。不要为了达到平台或图片数量而加入无关资料。不得使用额外收费的搜索、数据、图片或代理服务。结尾给出最影响当前判断的三项证据缺口和下一步验证建议。",
+  "prompt_sha256": "e16793127f54077320c09569e29357e42d5f437db195fd114d134e52de223e0a",
+  "budget": {
+    "frozen": false,
+    "seconds": 1200,
+    "observable_tokens": 60000,
+    "source_http_requests": 40,
+    "unique_documents": 30,
+    "incremental_non_token_cost": 0,
+    "currency": "CNY"
+  },
+  "randomization_seed": null,
+  "execution_order": null,
+  "shared_evidence_manifest": null,
+  "tracks": {
+    "E": {
+      "description": "真实端到端生态比较",
+      "arms": {
+        "A": {
+          "name": "原版 GPT Researcher",
+          "status": "not_run",
+          "configuration_lock": null,
+          "blind_id": null,
+          "collection_started_at": null,
+          "collection_finished_at": null,
+          "report_artifact": null,
+          "report_sha256": null,
+          "metrics": {
+            "citation_support": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "factual_errors": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "key_dimension_coverage": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "task_completion": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "decision_value": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "research_blindspots": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "freshness": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "platform_reading_depth": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "image_traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "ux_control": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "elapsed_seconds": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "cached_input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "output_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "source_http_requests": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "incremental_non_token_cost": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            }
+          },
+          "sources": [],
+          "images": [],
+          "claims": [],
+          "interventions": [],
+          "limits": []
+        },
+        "B": {
+          "name": "Codex 原生生态",
+          "status": "not_run",
+          "configuration_lock": null,
+          "blind_id": null,
+          "collection_started_at": null,
+          "collection_finished_at": null,
+          "report_artifact": null,
+          "report_sha256": null,
+          "metrics": {
+            "citation_support": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "factual_errors": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "key_dimension_coverage": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "task_completion": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "decision_value": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "research_blindspots": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "freshness": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "platform_reading_depth": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "image_traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "ux_control": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "elapsed_seconds": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "cached_input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "output_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "source_http_requests": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "incremental_non_token_cost": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            }
+          },
+          "sources": [],
+          "images": [],
+          "claims": [],
+          "interventions": [],
+          "limits": []
+        },
+        "C": {
+          "name": "增强版",
+          "status": "not_run",
+          "configuration_lock": null,
+          "blind_id": null,
+          "collection_started_at": null,
+          "collection_finished_at": null,
+          "report_artifact": null,
+          "report_sha256": null,
+          "metrics": {
+            "citation_support": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "factual_errors": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "key_dimension_coverage": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "task_completion": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "decision_value": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "research_blindspots": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "freshness": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "platform_reading_depth": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "image_traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "ux_control": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "elapsed_seconds": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "cached_input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "output_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "source_http_requests": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "incremental_non_token_cost": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            }
+          },
+          "sources": [],
+          "images": [],
+          "claims": [],
+          "interventions": [],
+          "limits": []
+        }
+      }
+    },
+    "S": {
+      "description": "同证据合成对照，单独执行和解释",
+      "arms": {
+        "A": {
+          "name": "原版 GPT Researcher",
+          "status": "not_run",
+          "configuration_lock": null,
+          "blind_id": null,
+          "collection_started_at": null,
+          "collection_finished_at": null,
+          "report_artifact": null,
+          "report_sha256": null,
+          "metrics": {
+            "citation_support": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "factual_errors": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "key_dimension_coverage": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "task_completion": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "decision_value": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "research_blindspots": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "freshness": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "platform_reading_depth": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "image_traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "ux_control": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "elapsed_seconds": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "cached_input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "output_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "source_http_requests": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "incremental_non_token_cost": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            }
+          },
+          "sources": [],
+          "images": [],
+          "claims": [],
+          "interventions": [],
+          "limits": []
+        },
+        "B": {
+          "name": "Codex 原生生态",
+          "status": "not_run",
+          "configuration_lock": null,
+          "blind_id": null,
+          "collection_started_at": null,
+          "collection_finished_at": null,
+          "report_artifact": null,
+          "report_sha256": null,
+          "metrics": {
+            "citation_support": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "factual_errors": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "key_dimension_coverage": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "task_completion": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "decision_value": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "research_blindspots": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "freshness": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "platform_reading_depth": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "image_traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "ux_control": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "elapsed_seconds": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "cached_input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "output_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "source_http_requests": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "incremental_non_token_cost": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            }
+          },
+          "sources": [],
+          "images": [],
+          "claims": [],
+          "interventions": [],
+          "limits": []
+        },
+        "C": {
+          "name": "增强版",
+          "status": "not_run",
+          "configuration_lock": null,
+          "blind_id": null,
+          "collection_started_at": null,
+          "collection_finished_at": null,
+          "report_artifact": null,
+          "report_sha256": null,
+          "metrics": {
+            "citation_support": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "factual_errors": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "key_dimension_coverage": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "task_completion": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "decision_value": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "research_blindspots": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "freshness": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "platform_reading_depth": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "image_traceability": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "ux_control": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "elapsed_seconds": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "cached_input_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "output_tokens": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "source_http_requests": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            },
+            "incremental_non_token_cost": {
+              "status": "not_run",
+              "value": null,
+              "denominator": null,
+              "reason": "尚未运行或评分"
+            }
+          },
+          "sources": [],
+          "images": [],
+          "claims": [],
+          "interventions": [],
+          "limits": []
+        }
+      }
+    }
+  },
+  "claim_schema": {
+    "claim_id": "string",
+    "text": "atomic claim",
+    "criticality": "core|decision|minor",
+    "source_url": "string|null",
+    "locator": "string|null",
+    "source_excerpt": "string|null",
+    "verdict": "supported|partially_supported|unsupported|contradicted|unknown",
+    "reviewer": "blind reviewer id",
+    "rationale": "string"
+  },
+  "image_schema": {
+    "source_url": "string",
+    "document_url": "string",
+    "content_sha256": "string|null",
+    "actually_acquired": "boolean",
+    "visually_analyzed": "boolean",
+    "relevance": "string",
+    "display_basis": "string|unknown"
+  }
+}

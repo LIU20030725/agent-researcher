@@ -1,0 +1,92 @@
+{
+  "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "upstream_dirty": false,
+  "python": "3.12.11",
+  "dependencies": {
+    "gpt-researcher": {
+      "installed": true,
+      "version": "0.17.0"
+    },
+    "langchain": {
+      "installed": true,
+      "version": "1.5.2"
+    },
+    "langchain-core": {
+      "installed": true,
+      "version": "1.8.4"
+    },
+    "langchain-openai": {
+      "installed": true,
+      "version": "1.8.5"
+    },
+    "langchain-community": {
+      "installed": true,
+      "version": "0.4.2"
+    },
+    "langgraph": {
+      "installed": true,
+      "version": "1.2.24"
+    },
+    "openai": {
+      "installed": true,
+      "version": "3.57.0"
+    },
+    "ddgs": {
+      "installed": false,
+      "version": null
+    },
+    "tavily-python": {
+      "installed": false,
+      "version": null
+    },
+    "python-dotenv": {
+      "installed": true,
+      "version": "1.2.4"
+    },
+    "beautifulsoup4": {
+      "installed": true,
+      "version": "4.15.0"
+    },
+    "lxml": {
+      "installed": true,
+      "version": "6.1.3"
+    }
+  },
+  "environment_key_presence": {
+    "OPENAI_API_KEY": false,
+    "RESEARCH_GATEWAY_API_KEY": false,
+    "TAVILY_API_KEY": false,
+    "ANTHROPIC_API_KEY": false,
+    "GOOGLE_API_KEY": false
+  },
+  "config_files": {
+    ".env": false,
+    ".env.local": false,
+    "upstream\\.env": false,
+    "work\\model-config.local.json": true
+  },
+  "gateway_config": {
+    "model_nonplaceholder": false,
+    "referenced_key_environment_present": false,
+    "endpoint_configured": true
+  },
+  "upstream_import": {
+    "success": true,
+    "module": "gpt_researcher.agent"
+  },
+  "external_network_attempts": [],
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "defaults": {
+    "retriever": "tavily",
+    "model_auth": "API provider; existing Codex ChatGPT sign-in is not a GPTR API key",
+    "image_generation_enabled": false
+  },
+  "execution_status": "not_run",
+  "limits": [
+    "Import success does not prove provider model access or free search availability",
+    "Current process environment absence does not prove keys absent from user secret stores",
+    "No account balance, billing or network API was inspected",
+    "No dependencies installed or upstream code modified"
+  ]
+}
