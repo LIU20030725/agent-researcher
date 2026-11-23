@@ -1,0 +1,42 @@
+{
+  "base": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-082-cua-b6c5ae7b",
+  "snapshot": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-082-cua-b6c5ae7b\\snapshot",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-082-cua-b6c5ae7b\\isolated.sqlite",
+  "host": "127.0.0.1",
+  "port": 8773,
+  "backend_freeze": "ed73681",
+  "models": "disabled; saved model results synthetic only",
+  "source_transport": "synthetic example.com text only",
+  "served": false,
+  "fixture_notes": {
+    "slow": "Create web-only selected URL https://example.com/slow with budget1/modeloff for synthetic20s run/cancel",
+    "failure": "Set purpose containing [SIMULATE_503]; mock503 before mutation, remove marker to save",
+    "models": "Report/assessment resume intentionally rejected; saved synthetic results only"
+  },
+  "fixture_ids": {
+    "assessment_overlay_task": "6728fb959ca54030b2e3585a23c27ee4",
+    "after_sources_resume": "dab38e1507a44240b472379da2da94c5",
+    "cancelled_model": "09632279c5ee44498d43557b23fdb7cd",
+    "ready_draft": "0fd11976665842cd91e0e7e1f1ab4a4c",
+    "questions_draft": "4862e249d4734a9b975f3b4263d5debe"
+  },
+  "prepared_only": false,
+  "limitations": [
+    "Saved073 fixtures are synthetic; imported historical task_id links not normalized, so cross-task history should not be accepted yet.",
+    "Questions+assumption, synthetic slow/cancel and mock503 prepared; dynamic model/report resume remains prohibited.",
+    "No server health or CUA validation performed; preparation success is not runtime acceptance."
+  ],
+  "leader_runtime_update": {
+    "reported_by": "leader",
+    "fixture_started": true,
+    "pid": 34272,
+    "fixture_stopped": true,
+    "frontend_fixture_switch": "automatic approval blocked by policy; no specific reason supplied",
+    "retry_or_workaround": false,
+    "fixture_browser_operations": false,
+    "main_frontend_restored": "3100 JLsap -> 8765; session51210",
+    "independently_reverified": false
+  },
+  "stopped": true,
+  "acceptance_scope": "Preparation independently completed; runtime startup/shutdown leader-reported only. Dynamic UI NOT tested."
+}

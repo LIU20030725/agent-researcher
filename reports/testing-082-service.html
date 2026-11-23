@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><h1>082 隔离CUA后端准备</h1><p>复用074，冻结ed73681；只执行prepare-only，未监听端口。临时独立SQLite、清除凭据环境、外连socket/DNS拒绝；模型入口拒绝。来源只提供example.com合成文本。</p><pre>{
+  &quot;base&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-082-cua-b6c5ae7b&quot;,
+  &quot;snapshot&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-082-cua-b6c5ae7b\\snapshot&quot;,
+  &quot;database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-082-cua-b6c5ae7b\\isolated.sqlite&quot;,
+  &quot;host&quot;: &quot;127.0.0.1&quot;,
+  &quot;port&quot;: 8773,
+  &quot;backend_freeze&quot;: &quot;ed73681&quot;,
+  &quot;models&quot;: &quot;disabled; saved model results synthetic only&quot;,
+  &quot;source_transport&quot;: &quot;synthetic example.com text only&quot;,
+  &quot;served&quot;: false,
+  &quot;fixture_notes&quot;: {
+    &quot;slow&quot;: &quot;Create web-only selected URL https://example.com/slow with budget1/modeloff for synthetic20s run/cancel&quot;,
+    &quot;failure&quot;: &quot;Set purpose containing [SIMULATE_503]; mock503 before mutation, remove marker to save&quot;,
+    &quot;models&quot;: &quot;Report/assessment resume intentionally rejected; saved synthetic results only&quot;
+  },
+  &quot;fixture_ids&quot;: {
+    &quot;assessment_overlay_task&quot;: &quot;6728fb959ca54030b2e3585a23c27ee4&quot;,
+    &quot;after_sources_resume&quot;: &quot;dab38e1507a44240b472379da2da94c5&quot;,
+    &quot;cancelled_model&quot;: &quot;09632279c5ee44498d43557b23fdb7cd&quot;,
+    &quot;ready_draft&quot;: &quot;0fd11976665842cd91e0e7e1f1ab4a4c&quot;,
+    &quot;questions_draft&quot;: &quot;4862e249d4734a9b975f3b4263d5debe&quot;
+  },
+  &quot;prepared_only&quot;: true,
+  &quot;limitations&quot;: [
+    &quot;Saved073 fixtures are synthetic; imported historical task_id links not normalized, so cross-task history should not be accepted yet.&quot;,
+    &quot;Questions+assumption, synthetic slow/cancel and mock503 prepared; dynamic model/report resume remains prohibited.&quot;,
+    &quot;No server health or CUA validation performed; preparation success is not runtime acceptance.&quot;
+  ]
+}</pre><h2>归档补充：leader运行记录</h2><p>Leader报告隔离服务PID34272曾启动，随后已停止。3100切换至8773的环境启动被自动审批blocked by policy拒绝，未提供具体原因；未更换端口或命令绕过。主3100已恢复JLsap→8765，session51210。未发生fixture浏览器操作，动态UI未验。本测试角色未独立重复运行验证。</p><pre>{
+  &quot;reported_by&quot;: &quot;leader&quot;,
+  &quot;fixture_started&quot;: true,
+  &quot;pid&quot;: 34272,
+  &quot;fixture_stopped&quot;: true,
+  &quot;frontend_fixture_switch&quot;: &quot;automatic approval blocked by policy; no specific reason supplied&quot;,
+  &quot;retry_or_workaround&quot;: false,
+  &quot;fixture_browser_operations&quot;: false,
+  &quot;main_frontend_restored&quot;: &quot;3100 JLsap -&gt; 8765; session51210&quot;,
+  &quot;independently_reverified&quot;: false
+}</pre>

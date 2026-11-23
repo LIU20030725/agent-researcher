@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-11-23T04:06:53.431632+00:00",
+  "scope": "Read-only GET for exact authorized draft (current and versions1-3) and exact task; no writes, replay, product export, other task reads, source/model calls, browser or service start. Ledger absence does not independently prove network traffic; no 422 replay or global task uniqueness query.",
+  "draft_id": "2fc6edfc2b1a4c688fa132bc32029b15",
+  "task_id": "1f160761ca3f4cbfa559051c8f876e79",
+  "checks": [
+    {
+      "name": "consumed v3 maps exact materialized task",
+      "status": "pass"
+    },
+    {
+      "name": "v2 purpose changed and persisted into v3",
+      "status": "pass"
+    },
+    {
+      "name": "v3 added condition retains prior history",
+      "status": "pass"
+    },
+    {
+      "name": "distinct saved version hashes",
+      "status": "pass"
+    },
+    {
+      "name": "condition add has direct UI audit",
+      "status": "pass"
+    },
+    {
+      "name": "current task v3 and historical v1 v2 isolated exclusions",
+      "status": "pass"
+    },
+    {
+      "name": "all saved views safe settings",
+      "status": "pass"
+    },
+    {
+      "name": "current source reservations and provider requests zero",
+      "status": "pass"
+    },
+    {
+      "name": "model run records absent or null; no model ledger entries",
+      "status": "pass"
+    },
+    {
+      "name": "queue exactly pending URL without attempts",
+      "status": "pass"
+    },
+    {
+      "name": "no documents or evidence collected",
+      "status": "pass"
+    }
+  ],
+  "draft_versions": [
+    {
+      "version": 1,
+      "brief_hash": "bffd504dd1a669e0c7cecdc8b47bb4973db2eac2507d4fbefb2f410d9336a377",
+      "purpose": "中文UI零预算验收079：仅验证界面",
+      "hard_conditions": [
+        "必须离线"
+      ]
+    },
+    {
+      "version": 2,
+      "brief_hash": "df0313a2be2b0e972f674a78ca8a50b9079d758c04a8ff5a66cf17bb12d92267",
+      "purpose": "中文UI零预算验收079：修复版保存与历史复验",
+      "hard_conditions": [
+        "必须离线"
+      ]
+    },
+    {
+      "version": 3,
+      "brief_hash": "14b99f47bbe1fd8b69c147122652b18168a8d9418284792b8cd7cabaf24f4e96",
+      "purpose": "中文UI零预算验收079：修复版保存与历史复验",
+      "hard_conditions": [
+        "必须离线",
+        "所有缺失证据必须标为未知"
+      ]
+    }
+  ],
+  "current_task": {
+    "revision_id": 3,
+    "status": "partial",
+    "calls_reserved": 0,
+    "source_runs": [
+      {
+        "platform": "web",
+        "status": "quota_exhausted",
+        "result_count": 0,
+        "provider_requests": 0,
+        "error": "Task call limit reached; no request sent."
+      }
+    ],
+    "model_run_present": false,
+    "assessment_run_present": false,
+    "url_ingestion": [
+      {
+        "url": "https://example.com/zero-budget-ui-test",
+        "status": "pending",
+        "origin": "additional_url",
+        "prior_read_status": "unconfirmed",
+        "added_revision": 3,
+        "attempts": [],
+        "discovery_result_ids": []
+      }
+    ]
+  },
+  "historical_metadata": [
+    {
+      "revision_id": 1,
+      "status_present": false,
+      "calls_reserved_present": false
+    },
+    {
+      "revision_id": 2,
+      "status_present": false,
+      "calls_reserved_present": false
+    }
+  ],
+  "limits": [
+    "Historical status/calls_reserved absent; cannot infer stopped or historical numeric reservations from absent fields.",
+    "UI historical stopped label and English system copy reported by root; not independently browser retested.",
+    "Fixed task association verified, not global uniqueness/idempotency replay."
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html><meta charset="utf-8"><h1>081 精确验收记录只读复核</h1><p>预期：草稿版本与任务历史正确持久化，零调用，URL仅排队。实际：逐项结果如下。复现：python tests/testing_readonly_ui_081.py；仅GET指定ID，不重放变更。历史缺字段不得推断为已停止。</p><pre>{
+  &quot;checked_at&quot;: &quot;2026-11-23T04:06:53.431632+00:00&quot;,
+  &quot;scope&quot;: &quot;Read-only GET for exact authorized draft (current and versions1-3) and exact task; no writes, replay, product export, other task reads, source/model calls, browser or service start. Ledger absence does not independently prove network traffic; no 422 replay or global task uniqueness query.&quot;,
+  &quot;draft_id&quot;: &quot;2fc6edfc2b1a4c688fa132bc32029b15&quot;,
+  &quot;task_id&quot;: &quot;1f160761ca3f4cbfa559051c8f876e79&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;consumed v3 maps exact materialized task&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;v2 purpose changed and persisted into v3&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;v3 added condition retains prior history&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;distinct saved version hashes&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;condition add has direct UI audit&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;current task v3 and historical v1 v2 isolated exclusions&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;all saved views safe settings&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;current source reservations and provider requests zero&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;model run records absent or null; no model ledger entries&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;queue exactly pending URL without attempts&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;no documents or evidence collected&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;draft_versions&quot;: [
+    {
+      &quot;version&quot;: 1,
+      &quot;brief_hash&quot;: &quot;bffd504dd1a669e0c7cecdc8b47bb4973db2eac2507d4fbefb2f410d9336a377&quot;,
+      &quot;purpose&quot;: &quot;中文UI零预算验收079：仅验证界面&quot;,
+      &quot;hard_conditions&quot;: [
+        &quot;必须离线&quot;
+      ]
+    },
+    {
+      &quot;version&quot;: 2,
+      &quot;brief_hash&quot;: &quot;df0313a2be2b0e972f674a78ca8a50b9079d758c04a8ff5a66cf17bb12d92267&quot;,
+      &quot;purpose&quot;: &quot;中文UI零预算验收079：修复版保存与历史复验&quot;,
+      &quot;hard_conditions&quot;: [
+        &quot;必须离线&quot;
+      ]
+    },
+    {
+      &quot;version&quot;: 3,
+      &quot;brief_hash&quot;: &quot;14b99f47bbe1fd8b69c147122652b18168a8d9418284792b8cd7cabaf24f4e96&quot;,
+      &quot;purpose&quot;: &quot;中文UI零预算验收079：修复版保存与历史复验&quot;,
+      &quot;hard_conditions&quot;: [
+        &quot;必须离线&quot;,
+        &quot;所有缺失证据必须标为未知&quot;
+      ]
+    }
+  ],
+  &quot;current_task&quot;: {
+    &quot;revision_id&quot;: 3,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 0,
+    &quot;source_runs&quot;: [
+      {
+        &quot;platform&quot;: &quot;web&quot;,
+        &quot;status&quot;: &quot;quota_exhausted&quot;,
+        &quot;result_count&quot;: 0,
+        &quot;provider_requests&quot;: 0,
+        &quot;error&quot;: &quot;Task call limit reached; no request sent.&quot;
+      }
+    ],
+    &quot;model_run_present&quot;: false,
+    &quot;assessment_run_present&quot;: false,
+    &quot;url_ingestion&quot;: [
+      {
+        &quot;url&quot;: &quot;https://example.com/zero-budget-ui-test&quot;,
+        &quot;status&quot;: &quot;pending&quot;,
+        &quot;origin&quot;: &quot;additional_url&quot;,
+        &quot;prior_read_status&quot;: &quot;unconfirmed&quot;,
+        &quot;added_revision&quot;: 3,
+        &quot;attempts&quot;: [],
+        &quot;discovery_result_ids&quot;: []
+      }
+    ]
+  },
+  &quot;historical_metadata&quot;: [
+    {
+      &quot;revision_id&quot;: 1,
+      &quot;status_present&quot;: false,
+      &quot;calls_reserved_present&quot;: false
+    },
+    {
+      &quot;revision_id&quot;: 2,
+      &quot;status_present&quot;: false,
+      &quot;calls_reserved_present&quot;: false
+    }
+  ],
+  &quot;limits&quot;: [
+    &quot;Historical status/calls_reserved absent; cannot infer stopped or historical numeric reservations from absent fields.&quot;,
+    &quot;UI historical stopped label and English system copy reported by root; not independently browser retested.&quot;,
+    &quot;Fixed task association verified, not global uniqueness/idempotency replay.&quot;
+  ]
+}</pre>
