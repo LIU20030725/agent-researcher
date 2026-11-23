@@ -1,0 +1,22 @@
+{
+  "artifact": "reports\\agent-preview-prototype-029.html",
+  "sha256": "ca1046db7465687614180cc3f2c16509887930f2cc66e395f1f34c4e41067861",
+  "scope": "Standalone right-side read-only visual prototype; simulated data",
+  "static_checks": {
+    "unique_ids": true,
+    "external_src_href": 0,
+    "inline_js_syntax": "passed Node vm.Script",
+    "network_api_calls": 0,
+    "chat_forms": 0,
+    "reduced_motion": true,
+    "stage_controls": 5,
+    "autoplay_seconds": 30,
+    "autoplay_end": "stop at report",
+    "390px_rules": "single-column sources, wrapping controls, min-width0, responsive padding"
+  },
+  "limits": [
+    "Static checks only, not a browser layout pass",
+    "No services/model/source/network requests",
+    "Not connected to production application"
+  ]
+}
