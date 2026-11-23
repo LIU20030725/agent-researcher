@@ -1,0 +1,80 @@
+{
+  "scope": "轻量价值验证；只读导出；不自动评分，不预设新增来源有价值",
+  "created_at": "2026-11-23T12:07:45.955395+00:00",
+  "status": "awaiting_task",
+  "orchestration": {
+    "owner": "本次 Codex 人工编排，不是插件已自动规划",
+    "queries": {
+      "bilibili": "灵巧手 工业 应用",
+      "patents": "dexterous hand tactile sensing"
+    },
+    "source_budget": 8,
+    "max_results_per_source": 2
+  },
+  "static_audit": {
+    "bilibili": {
+      "paths": [
+        "research_service/bilibili_raw.py:normalize",
+        "research_service/bilibili.py:normalize",
+        "research_service/service.py:worker"
+      ],
+      "capability": "搜索元数据；详情标题、作者、发布时间、时长、简介；raw可带封面URL。subtitle_status=not_requested，不下载字幕或视频。",
+      "read_depth": "raw详情有简介为description，否则metadata；CLI详情标description但仍须检查实际简介非空。",
+      "interpretation_limit": "简介/标题是发布者描述，不是观看画面，不证明工业连续运行、节拍或客户验收。封面URL不证明图片已下载。",
+      "calls_for_two": "raw准备1+搜索1+详情2=最多4次；CLI子命令下HTTP数量不能仅由命令数推断。"
+    },
+    "patents_public": {
+      "paths": [
+        "research_service/patents_public.py:parse_search",
+        "research_service/patents_public.py:parse_detail",
+        "research_service/patents.py:normalize_patent"
+      ],
+      "capability": "搜索可得publication、title、snippet、日期、申请人；详情可解析摘要及带CLM编号的顶层权利要求。字段缺失保留；编号/数量歧义会丢弃claims并标ambiguous_not_accepted。",
+      "read_depth": "有claims→claims；否则abstract/snippet/metadata。实际任务字段为准，不预设本次可取到。",
+      "interpretation_limit": "取得权利要求文字不等于法律分析、有效性、保护范围或侵权判断；专利设计不能证明量产、商业落地或性能验证。",
+      "calls_for_two": "搜索1+详情2=最多3次；每操作有界GET，无重试/重定向/付费回退。"
+    },
+    "storage": {
+      "paths": [
+        "research_service/service.py:specialized",
+        "research_service/evidence.py:materialize",
+        "research_service/evidence_windows.py"
+      ],
+      "fields": "documents保存来源/阅读深度/描述/claims；materialize保存title/description/content/逐claim窗口的quote、locator、content_hash、evidence_coverage。",
+      "limit": "窗口有每文档/任务上限；保存文字不等于模型已读或事实已验证。fact_verified=false，硬条件初始unknown。"
+    }
+  },
+  "baseline": {
+    "path": "H:\\codex\\skill插件安装\\research-codex\\work\\benchmark-20261123\\native\\report.md",
+    "sha256": "5f100c02409a9c5f6e6f28fc70c58a7daa4996869953a16afe664af590c2aabf",
+    "anchors": [
+      {
+        "line": 70,
+        "text": "| 专利 | 已搜索并读取腱驱专利CN111923068B页面、摘要和法律状态；**未逐项核对权利要求，不据此判断侵权或技术独占性**。 |"
+      },
+      {
+        "line": 71,
+        "text": "| 视频 | 搜索到宇树发布视频及行业访谈，仅取得标题、简介和时间轴，**未声称观看视频内容**。 |"
+      },
+      {
+        "line": 79,
+        "text": "2. **工业可靠性**：由第三方按统一负载测试百万次循环、故障间隔、维护工时和触觉漂移。  "
+      },
+      {
+        "line": 80,
+        "text": "3. **任务经济性**：选择汽车装配、3C插接等三个工位，连续运行至少30天，对比夹爪/人工的成功率、节拍与总拥有成本。"
+      }
+    ]
+  },
+  "review_questions": [
+    "新增结果是否包含基线没有的、可定位且相关的事实？",
+    "能否改变原报告判断或具体下一步验证，而非只增加链接？",
+    "标题/简介/权利要求各自能支持到哪一步？",
+    "新增结果不相关或为空时，是否应接受本次无增益？"
+  ],
+  "quality_score": null,
+  "verified_incremental_value": null,
+  "model_calls_by_exporter": 0,
+  "external_source_calls_by_exporter": 0,
+  "main_database_writes": 0
+}
