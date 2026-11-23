@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-23",
+  "scope": "Visible research coverage and accurate Codex supplied/cited presentation",
+  "typecheck_exit": 0,
+  "source_calls": 0,
+  "model_calls": 0,
+  "service_start": false,
+  "browser_verified": false,
+  "files": {
+    "frontend/lib/research/coverage.ts": "d76c99dec24938c74d27754621673bca42918e46fd9a456d293448bab29171b8",
+    "frontend/app/(gr)/_components/ResearchCoverage.tsx": "848b46612c5d878ebb7b5e19a78b333b15530474a57c05888b33d02c4b814227",
+    "frontend/app/(gr)/research/[id]/ResearchScreen.tsx": "a8934a9ee669099ed60df889d8827cae1ff64ac262eb7257dd2922a5c94dad53",
+    "frontend/app/(gr)/_components/TaskEvidence.tsx": "676b78f6e592991ead9616082790f2bbd50a21b6d7862d64618949ac15ef3104",
+    "frontend/lib/research/local.ts": "1779a4a728cecc499e618d09d837ba9646d1dbbb8c052ac3f88ebb85433eb5df"
+  },
+  "limits": [
+    "Source records can include earlier revisions; UI explicitly states retained scope",
+    "Missing operation/provider_requests not inferred",
+    "No verified image ingestion schema; no images fetched or rendered",
+    "Non-Codex report citation counts remain unknown",
+    "Codex citation mapping requires success and matching revision with unambiguous evidence->document links"
+  ],
+  "remaining": [
+    "Independent offline checks",
+    "Root build and browser validation"
+  ]
+}
