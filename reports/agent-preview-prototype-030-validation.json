@@ -1,0 +1,21 @@
+{
+  "file": "reports\\agent-preview-prototype-030.html",
+  "sha256": "11825ae1ecb90ff3df6cd1f8f7d97fa1507fe0f47e1abb6d562849c282709bd1",
+  "status": "prototype_ready_for_review",
+  "static_checks": {
+    "script_syntax": "Node vm.Script passed",
+    "unique_ids": true,
+    "auto_external_resources": 0,
+    "network_api_calls": 0,
+    "reference_links": 4,
+    "default": "completed attempt, selected first snapshot",
+    "snapshots": "recursive Object.freeze; new replay creates another attempt",
+    "run_selected_separate": true,
+    "reduced_motion": "replay starts paused when preferred"
+  },
+  "limits": [
+    "Independent mock DOM test pending",
+    "No browser visual validation claimed",
+    "No application/server/source/model activity"
+  ]
+}
