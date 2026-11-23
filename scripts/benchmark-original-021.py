@@ -149,7 +149,20 @@ def artifact_report():
   data['diagnostic']=json.loads((FIRST/'gateway-probe.json').read_text(encoding='utf8'))
   data['intervention']='Explicit second round: corrected httpx2 gate, added provider pre-reservation and disabled thinking to fit 4096 output ceiling; first attempt retained, no best-of selection'
   data['thinking_config_reference']='https://api-docs.deepseek.com/guides/thinking_mode/'
- for suffix,body in [('json',json.dumps(data,ensure_ascii=False,indent=2)),('html','<!doctype html><meta charset="utf-8"><h1>原版 GPT Researcher 单次真实基线</h1><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>')]:
+ report=(OUT/'report.md').read_text(encoding='utf8') if (OUT/'report.md').exists() else ''
+ sources=json.loads((OUT/'sources.json').read_text(encoding='utf8')) if (OUT/'sources.json').exists() else []
+ data['research_outcome']='no_sources_not_report' if report and not sources and report.startswith('I could not gather any source material') else data['run']['status']
+ data['source_document_count']=len(sources)
+ calls=data['run'].get('provider_calls',[])
+ data['recorded_usage']={k:sum((c.get('usage') or {}).get(k,0) for c in calls) for k in ['input_tokens','output_tokens','total_tokens']}
+ data['recorded_usage']['complete_for_this_round']=bool(calls) and all(c.get('usage') for c in calls)
+ data['actual_model_http_requests_this_round']=len(data['run'].get('model_http',[])) if ROUND2 else None
+ data['report_artifact_is_research_report']=data['research_outcome']=='completed' and bool(sources)
+ page='<!doctype html><meta charset="utf-8"><title>原版 GPT Researcher 真实基线</title><style>body{max-width:1050px;margin:40px auto;padding:20px;background:#f1eddf;color:#302e29;font:17px/1.7 Georgia,serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}.notice{border-left:4px solid #a64e32;padding:16px;background:#faf7ef}</style><h1>原版 GPT Researcher：本次实际结果</h1>'
+ page+='<p class="notice">结果：'+html.escape(data['research_outcome'])+'。本次不能形成三份成功研究报告的质量排名；失败不能作为原版普遍能力差的证据。</p>'
+ page+='<p>原版固定提交 '+PIN+'。免费原生 Duckduckgo 检索器，ddgs 9.16.1；实际底层包含多搜索引擎，HTTP 请求次数未知。模型 '+MODEL+'；不同模型与预算，仅属产品观察。</p>'
+ page+='<h2>原样输出</h2><pre>'+html.escape(report or '未生成输出')+'</pre><h2>运行、成本与证据</h2><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>'
+ for suffix,body in [('json',json.dumps(data,ensure_ascii=False,indent=2)),('html',page)]:
   (ROOT/f'reports/benchmark-original-021.{suffix}').write_text(body,encoding='utf8')
  print(json.dumps({'probe':data['probe']['status'],'run':data['run']['status'],'model_calls':len(data['run'].get('model_http',[]))}))
 if __name__=='__main__':
@@ -164,3 +177,4 @@ if __name__=='__main__':
   if (OUT/'ledger.json').exists():raise SystemExit('run already recorded; refusing repeat')
   if json.loads((FIRST/'probe.json').read_text(encoding='utf8'))['status']!='reachable':raise SystemExit('free retriever probe failed')
   supervise('run',720);artifact_report()
+ if mode=='--summarize':artifact_report()
