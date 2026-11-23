@@ -1,0 +1,37 @@
+{
+  "scope": "Narrow actual validators and TypeScript helper plus static wiring/prompt checks; not browser or semantic search-quality proof",
+  "checks": [
+    {
+      "name": "arxiv_initial_and_supplement_term_limit",
+      "status": "pass"
+    },
+    {
+      "name": "patents_initial_and_supplement_term_limit",
+      "status": "pass"
+    },
+    {
+      "name": "planning_review_prompt_route_guidance_static_only",
+      "status": "pass"
+    },
+    {
+      "name": "terminal_active_unknown_exact_query_status_and_wiring",
+      "status": "pass"
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "network_attempts": [],
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "source_hashes": {
+    "research_service/codex_research.py": "d67ea2312707e90fa63843230519437554d017895b1309e7c5a8e3e7133dc8ce",
+    "frontend/lib/research/queryStatus.ts": "0b7a2401c37aa2a5e963555e2ae1990f4e7f17dbbd728f24939a8f752ab57b96",
+    "frontend/lib/research/local.ts": "1828817677402ac2fa2a809dc995d4e25d28fb7fa8d58c2c92593f114426e128"
+  },
+  "limits": [
+    "2–4 terms is guidance; enforced bound is maximum four, not minimum two.",
+    "Route separation is model instruction, not semantic validation.",
+    "No claim of successful live report or browser status rendering.",
+    "026 live failure remains unchanged."
+  ]
+}
