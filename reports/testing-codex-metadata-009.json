@@ -15,9 +15,14 @@
       "name": "cancel",
       "status": "pass",
       "detail": "old report and associated metadata retained"
+    },
+    {
+      "name": "metadata_failure",
+      "status": "pass",
+      "detail": "old report and associated metadata retained"
     }
   ],
-  "passed": 3,
+  "passed": 4,
   "failed": 0,
   "source_hash": "70c6327391289a2e3a494e0ca7cda519d05bdf2706966b12090647f2f11bf836",
   "real_model_calls": 0,

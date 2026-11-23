@@ -27,6 +27,8 @@ async def run(store,mode):
    eid=payload['evidence'][0]['evidence_id'];return {'report':'新报告 ['+eid+']','evidence_ids':[eid]}
  await b.start_report(s,t['task_id'],'mock',1,1,Fake)
  if mode=='cancel':await entered.wait();await ResearchService.cancel(s,t['task_id'])
+ elif mode=='metadata_failure':
+  with patch.object(b,'filter_payload',side_effect=ValueError('synthetic metadata failure')):await s.workers[t['task_id']]
  else:await s.workers[t['task_id']]
  n=store.get(t['task_id']);prior=n['revisions'][0]
  for key,value in old.items():assert prior[key]==value,(key,'history changed')
@@ -43,7 +45,7 @@ async def run(store,mode):
  return 'prior revision untouched; success metadata reset only' if mode=='success' else 'old report and associated metadata retained'
 with tempfile.TemporaryDirectory(prefix='codex-lineage-') as tmp,deny_external_network(network),patch.object(b,'ISOLATED_THREAD_CONFIG',{}):
  store=Store(str(Path(tmp)/'isolated.sqlite'))
- for mode in ['success','failure','cancel']:
+ for mode in ['success','failure','cancel','metadata_failure']:
   try:detail=asyncio.run(run(store,mode));checks.append({'name':mode,'status':'pass','detail':detail})
   except Exception as e:checks.append({'name':mode,'status':'fail','error':repr(e),'traceback':traceback.format_exc()})
  store.db.close()
