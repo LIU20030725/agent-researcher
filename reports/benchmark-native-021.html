@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8"><h1>Codex 原生真实调研</h1><p>已完成单次运行，未独立评分；总可观测 token 超过拟议目标，不能声称等预算。链接来自最终正文，不冒充工具验证来源。</p><pre>{
+  &quot;status&quot;: &quot;completed&quot;,
+  &quot;model_requested&quot;: &quot;gpt-5.6-sol&quot;,
+  &quot;model_effective&quot;: null,
+  &quot;version&quot;: &quot;codex-cli 0.153.4&quot;,
+  &quot;started_at&quot;: &quot;2026-11-23T10:15:46.415959+00:00&quot;,
+  &quot;watchdog_seconds&quot;: 720,
+  &quot;target_observable_tokens&quot;: 60000,
+  &quot;token_hard_limit&quot;: false,
+  &quot;underlying_source_http_requests&quot;: null,
+  &quot;source_http_reason&quot;: &quot;Native search backend request counts not observable&quot;,
+  &quot;authentication&quot;: &quot;existing ChatGPT login; forced_chatgpt; no copied credentials&quot;,
+  &quot;paid_services_allowed&quot;: false,
+  &quot;incremental_non_token_cost&quot;: null,
+  &quot;non_token_cost_note&quot;: &quot;No paid-service integration enabled; account billing not inspected&quot;,
+  &quot;prompt_sha256&quot;: &quot;e16793127f54077320c09569e29357e42d5f437db195fd114d134e52de223e0a&quot;,
+  &quot;prompt_matches_manifest&quot;: true,
+  &quot;configuration&quot;: [
+    &quot;model_provider=\&quot;openai\&quot;&quot;,
+    &quot;forced_login_method=\&quot;chatgpt\&quot;&quot;,
+    &quot;web_search=\&quot;live\&quot;&quot;,
+    &quot;project_doc_max_bytes=0&quot;,
+    &quot;skills.include_instructions=false&quot;,
+    &quot;features.plugins=false&quot;,
+    &quot;features.apps=false&quot;,
+    &quot;features.hooks=false&quot;,
+    &quot;features.plugin_hooks=false&quot;
+  ],
+  &quot;fresh_cwd&quot;: true,
+  &quot;project_history_provided&quot;: false,
+  &quot;api_fallback_allowed&quot;: false,
+  &quot;comparison&quot;: &quot;Approximate-budget product observation; model differs from original GPTR arm&quot;,
+  &quot;exit_code&quot;: 0,
+  &quot;elapsed_seconds&quot;: 134.875,
+  &quot;finished_at&quot;: &quot;2026-11-23T10:18:01.291182+00:00&quot;,
+  &quot;event_count&quot;: 21,
+  &quot;event_parse_errors&quot;: 0,
+  &quot;usage_events&quot;: [
+    {
+      &quot;type&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Reconnecting... 2/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))&quot;
+    },
+    {
+      &quot;type&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Reconnecting... 3/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))&quot;
+    },
+    {
+      &quot;type&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Reconnecting... 4/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))&quot;
+    },
+    {
+      &quot;type&quot;: &quot;error&quot;,
+      &quot;message&quot;: &quot;Reconnecting... 5/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))&quot;
+    },
+    {
+      &quot;type&quot;: &quot;turn.completed&quot;,
+      &quot;usage&quot;: {
+        &quot;input_tokens&quot;: 190149,
+        &quot;cached_input_tokens&quot;: 137856,
+        &quot;cache_write_input_tokens&quot;: 0,
+        &quot;output_tokens&quot;: 3783,
+        &quot;reasoning_output_tokens&quot;: 325
+      }
+    }
+  ],
+  &quot;item_types&quot;: {
+    &quot;error&quot;: 1,
+    &quot;agent_message&quot;: 3,
+    &quot;web_search&quot;: 5
+  },
+  &quot;report_exists&quot;: true,
+  &quot;artifacts&quot;: {
+    &quot;work\\benchmark-20261123\\native\\events.jsonl&quot;: &quot;47edca543b078fd87e12b10348507d4ef581e8d38d7eb8ec59721034342e62cf&quot;,
+    &quot;work\\benchmark-20261123\\native\\exec-help.txt&quot;: &quot;94753a6510fae65c1fbb3919c4220b56d5848b8095bacb336eba08ed0a3c36e8&quot;,
+    &quot;work\\benchmark-20261123\\native\\prompt.txt&quot;: &quot;6afe1cd78a6a862cb1e3e3f990946e17263f601fd4d2d513bef7b89ab9d09b27&quot;,
+    &quot;work\\benchmark-20261123\\native\\report-readable.md&quot;: &quot;c038411dd7771164899938e2330c4322ef74f3e60ecacd679fc993b50ae3c576&quot;,
+    &quot;work\\benchmark-20261123\\native\\report.md&quot;: &quot;5f100c02409a9c5f6e6f28fc70c58a7daa4996869953a16afe664af590c2aabf&quot;,
+    &quot;work\\benchmark-20261123\\native\\source-index.json&quot;: &quot;057359d07511cc19cd5217f463b35fb931a7c1db234f8892fe12e8fcb350c44c&quot;,
+    &quot;work\\benchmark-20261123\\native\\stderr.txt&quot;: &quot;dbe3bad22ba8cde33933e52bb08ada5d6c394a258307a16b2f8755d2a90fac14&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;No independent citation truth scoring yet&quot;,
+    &quot;Model requested recorded; effective model remains unknown unless protocol declares it&quot;,
+    &quot;Observable token target not hard cap; source HTTP and billing unknown&quot;,
+    &quot;One pilot; no superiority claim; native arm not enhanced API adapter&quot;
+  ],
+  &quot;observable_usage&quot;: {
+    &quot;input_tokens&quot;: 190149,
+    &quot;cached_input_tokens&quot;: 137856,
+    &quot;cache_write_input_tokens&quot;: 0,
+    &quot;output_tokens&quot;: 3783,
+    &quot;reasoning_output_tokens&quot;: 325
+  },
+  &quot;observable_input_plus_output_tokens&quot;: 193932,
+  &quot;uncached_input_plus_output_tokens&quot;: 56076,
+  &quot;target_exceeded_including_cached&quot;: true,
+  &quot;source_index_summary&quot;: {
+    &quot;status&quot;: &quot;report_extracted&quot;,
+    &quot;unresolved_citation_ids&quot;: [],
+    &quot;mapping_policy&quot;: &quot;Only explicit event reference-ID/URL pairs support generated footnotes; no guessing or additional calls&quot;,
+    &quot;event_source_count&quot;: 0,
+    &quot;explicit_report_link_count&quot;: 12
+  },
+  &quot;transport_notes&quot;: &quot;Initial websocket connection refusal/retries; same CLI run recovered and completed native web research; no second benchmark run.&quot;
+}</pre>

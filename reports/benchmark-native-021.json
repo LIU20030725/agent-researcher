@@ -1,0 +1,105 @@
+{
+  "status": "completed",
+  "model_requested": "gpt-5.6-sol",
+  "model_effective": null,
+  "version": "codex-cli 0.153.4",
+  "started_at": "2026-11-23T10:15:46.415959+00:00",
+  "watchdog_seconds": 720,
+  "target_observable_tokens": 60000,
+  "token_hard_limit": false,
+  "underlying_source_http_requests": null,
+  "source_http_reason": "Native search backend request counts not observable",
+  "authentication": "existing ChatGPT login; forced_chatgpt; no copied credentials",
+  "paid_services_allowed": false,
+  "incremental_non_token_cost": null,
+  "non_token_cost_note": "No paid-service integration enabled; account billing not inspected",
+  "prompt_sha256": "e16793127f54077320c09569e29357e42d5f437db195fd114d134e52de223e0a",
+  "prompt_matches_manifest": true,
+  "configuration": [
+    "model_provider=\"openai\"",
+    "forced_login_method=\"chatgpt\"",
+    "web_search=\"live\"",
+    "project_doc_max_bytes=0",
+    "skills.include_instructions=false",
+    "features.plugins=false",
+    "features.apps=false",
+    "features.hooks=false",
+    "features.plugin_hooks=false"
+  ],
+  "fresh_cwd": true,
+  "project_history_provided": false,
+  "api_fallback_allowed": false,
+  "comparison": "Approximate-budget product observation; model differs from original GPTR arm",
+  "exit_code": 0,
+  "elapsed_seconds": 134.875,
+  "finished_at": "2026-11-23T10:18:01.291182+00:00",
+  "event_count": 21,
+  "event_parse_errors": 0,
+  "usage_events": [
+    {
+      "type": "error",
+      "message": "Reconnecting... 2/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 3/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 4/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))"
+    },
+    {
+      "type": "error",
+      "message": "Reconnecting... 5/5 (stream disconnected before completion: 由于目标计算机积极拒绝，无法连接。 (os error 10061))"
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "input_tokens": 190149,
+        "cached_input_tokens": 137856,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3783,
+        "reasoning_output_tokens": 325
+      }
+    }
+  ],
+  "item_types": {
+    "error": 1,
+    "agent_message": 3,
+    "web_search": 5
+  },
+  "report_exists": true,
+  "artifacts": {
+    "work\\benchmark-20261123\\native\\events.jsonl": "47edca543b078fd87e12b10348507d4ef581e8d38d7eb8ec59721034342e62cf",
+    "work\\benchmark-20261123\\native\\exec-help.txt": "94753a6510fae65c1fbb3919c4220b56d5848b8095bacb336eba08ed0a3c36e8",
+    "work\\benchmark-20261123\\native\\prompt.txt": "6afe1cd78a6a862cb1e3e3f990946e17263f601fd4d2d513bef7b89ab9d09b27",
+    "work\\benchmark-20261123\\native\\report-readable.md": "c038411dd7771164899938e2330c4322ef74f3e60ecacd679fc993b50ae3c576",
+    "work\\benchmark-20261123\\native\\report.md": "5f100c02409a9c5f6e6f28fc70c58a7daa4996869953a16afe664af590c2aabf",
+    "work\\benchmark-20261123\\native\\source-index.json": "057359d07511cc19cd5217f463b35fb931a7c1db234f8892fe12e8fcb350c44c",
+    "work\\benchmark-20261123\\native\\stderr.txt": "dbe3bad22ba8cde33933e52bb08ada5d6c394a258307a16b2f8755d2a90fac14"
+  },
+  "limits": [
+    "No independent citation truth scoring yet",
+    "Model requested recorded; effective model remains unknown unless protocol declares it",
+    "Observable token target not hard cap; source HTTP and billing unknown",
+    "One pilot; no superiority claim; native arm not enhanced API adapter"
+  ],
+  "observable_usage": {
+    "input_tokens": 190149,
+    "cached_input_tokens": 137856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3783,
+    "reasoning_output_tokens": 325
+  },
+  "observable_input_plus_output_tokens": 193932,
+  "uncached_input_plus_output_tokens": 56076,
+  "target_exceeded_including_cached": true,
+  "source_index_summary": {
+    "status": "report_extracted",
+    "unresolved_citation_ids": [],
+    "mapping_policy": "Only explicit event reference-ID/URL pairs support generated footnotes; no guessing or additional calls",
+    "event_source_count": 0,
+    "explicit_report_link_count": 12
+  },
+  "transport_notes": "Initial websocket connection refusal/retries; same CLI run recovered and completed native web research; no second benchmark run."
+}
