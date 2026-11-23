@@ -59,7 +59,7 @@ export const markdownToHtml = async (markdown: Compatible | string, numberFor?: 
     htmlString = htmlString.replace(/href="(?!https?:\/\/|#)[^"]*"/gi,'');
     // Restore only our fixed interaction attributes after sanitization, and only
     // against the caller's real source map. Never allow arbitrary class/data HTML.
-    if (numberFor) htmlString = htmlString.replace(/<a\b([^>]*)>(\d+)<\/a>/g, (anchor, attrs: string, visible: string) => {
+    if (numberFor) htmlString = htmlString.replace(/<a\b((?:"[^"]*"|'[^']*'|[^'">])*)>(\d+)<\/a>/g, (anchor, attrs: string, visible: string) => {
       const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
       const marker = attrs.match(/\btitle="research-citation:(\d+)"/)?.[1];
       const aria = attrs.match(/\baria-label="([^"]*)"/)?.[1];
