@@ -6,8 +6,8 @@
     "exit_code": 0
   },
   "files": {
-    "frontend/app/(gr)/_components/Codex.tsx": "0135e35ea5458bc0e63ed3c840b256c43d91853582c7a6b2ebd9eb994dfefe64",
-    "frontend/lib/research/codex.ts": "5619f3984656454c903be9f3e9eab335dda3b59b0c1453d037134046f95a4a49",
+    "frontend/app/(gr)/_components/Codex.tsx": "1f655a113692554d6d45284cd69b8f772de4a9e38509029ec54980d854e8f656",
+    "frontend/lib/research/codex.ts": "d9ad666adf8414effd58ffbd1cceba6981e2de5b839d67ef82e3d0a00087e387",
     "frontend/app/(gr)/_components/Settings.tsx": "74ae247fe3b987427d3d9d6d0558238d364348688667cec4aa1fcc513d3f256b",
     "frontend/app/(gr)/_components/preferences.ts": "0fd11d856a62f82778eb55dc1b5a0e51bd34c9286b80c91a774cc72d9a90f19e",
     "frontend/app/(gr)/research/[id]/ResearchScreen.tsx": "b23a470388800d1438e7e79d63852dfb0ae39118f5304ac622ed57df3ecbce51",
@@ -37,5 +37,12 @@
     "task_id": "de55d12f392a420fb051b436e914c516",
     "issue": "Retained fixed collection template displays English after supplemental sources",
     "status": "open; not independently reproduced or changed in Codex frontend batch"
+  },
+  "error_code_followup": {
+    "scope": "Exact Codex error-code presentation only",
+    "typecheck_exit": 0,
+    "pure_checks_passed": 7,
+    "calls": 0,
+    "browser_verified": false
   }
 }

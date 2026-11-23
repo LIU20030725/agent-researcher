@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
-import {codexReady, codexReportRequest, codexRunText, codexStatusText, readCodexStatus, type CodexStatus} from '@/lib/research/codex';
+import {codexErrorText, codexReady, codexReportRequest, codexRunText, codexStatusText, readCodexStatus, type CodexStatus} from '@/lib/research/codex';
 import {type Task} from '@/lib/research/local';
 import {toIssue, type UiIssue} from '@/lib/research/systemPresentation';
 import {ErrorNotice} from './SystemNotice';
@@ -56,7 +56,7 @@ function ConnectionInfo({status, checking, error, check}: ReturnType<typeof useC
       <button type="button" className="gr-btn-line" disabled={checking} onClick={() => void check()}>检查 Codex 连接</button>
     </div>
     <ErrorNotice issue={error || null}/>
-    {status?.error != null && <ErrorNotice issue={{message:'Codex 连接检查未完成，请查看诊断。', detail:status.error}}/>}
+    {status?.error != null && <ErrorNotice issue={{message:codexErrorText(status.error) || 'Codex 连接检查未完成，请查看诊断。', detail:status.error}}/>}
     {status && (!status.authenticated || status.auth_mode !== 'chatgpt') && <p className="mt-3 text-[13px] text-ink-3">请在这台电脑的终端运行 <code>codex login</code>，选择 ChatGPT 登录后再检查连接。此页面不收集密码或密钥。</p>}
   </>;
 }
@@ -88,7 +88,7 @@ export function CodexReport({task, blocked, historical, busy, onStart, onCancel}
     {run && <div className="mb-3 text-sm">
       <p role="status">{codexRunText(run.status)}{run.model ? ` · ${run.model}` : ''}</p>
       <p className="mt-1 text-xs text-ink-3">本次已预留回合：{run.turns_reserved ?? '未记录'} / 1。模型引用校验不等于事实核实。</p>
-      {run.error != null && <ErrorNotice issue={{message:'Codex 未能完成报告。没有自动切换付费 API；请检查登录、额度或原始诊断。', detail:run.error}}/>}
+      {run.error != null && <ErrorNotice issue={{message:codexErrorText(run.error) || 'Codex 未能完成报告。没有自动切换付费 API；请检查登录、额度或原始诊断。', detail:run.error}}/>}
       {running && !historical && <button type="button" className="gr-btn-line mt-3" disabled={busy} onClick={onCancel}>取消 Codex 生成</button>}
     </div>}
     <button type="button" aria-expanded={opened} className="text-left font-display text-lg" onClick={() => setOpened(!opened)}>{opened ? '▾' : '▸'} 使用本机 Codex 生成中文摘要</button>

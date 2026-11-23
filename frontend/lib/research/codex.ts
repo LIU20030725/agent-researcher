@@ -19,11 +19,31 @@ export function codexReady(status?: CodexStatus): boolean {
 
 export function codexStatusText(status?: CodexStatus): string {
   if (!status) return '尚未检查';
+  const problem = codexErrorText(status.error ?? status.report_disabled_reason);
+  if (problem) return problem;
   if (!status.available) return '本机 Codex 不可用';
   if (!status.authenticated) return '需要在本机登录 Codex';
   if (status.auth_mode !== 'chatgpt') return '当前登录方式不可用，请使用 ChatGPT 登录';
   if (!status.models.length) return '已登录，暂未取得可用模型';
   return '已连接本机 Codex（ChatGPT 登录）';
+}
+
+/** Translate only exact protocol codes; retain arbitrary diagnostics separately. */
+export function codexErrorText(error: unknown): string | undefined {
+  if (typeof error !== 'string') return undefined;
+  return ({
+    codex_quota_exhausted: 'Codex 额度不足，本次已停止。请检查账号用量，额度恢复后再明确重试；不会自动切换付费 API。',
+    codex_timeout: 'Codex 执行超时，本次已停止。请检查本机连接后再明确重试；不会自动重试或切换付费 API。',
+    codex_version_unverified: '本机 Codex 版本尚未验证，报告生成已禁用。请完成版本兼容性验证后再检查连接。',
+    tool_isolation_not_verified: 'Codex 工具隔离尚未验证，报告生成已禁用。请完成隔离验证后再检查连接。',
+    codex_tools_not_isolated: 'Codex 工具隔离未通过，本次已停止。请修复隔离配置后再检查连接。',
+    codex_config_unverified: 'Codex 配置尚未验证，报告生成已禁用。请完成配置验证后再检查连接。',
+    chatgpt_login_required: '请在本机 Codex 使用 ChatGPT 登录后再检查连接；不会改用 API 密钥计费。',
+    codex_not_installed: '未找到本机 Codex。请安装 Codex 并完成 ChatGPT 登录后再检查连接。',
+    codex_model_unavailable: '所选 Codex 模型当前不可用。请重新检查连接并选择账号可用的模型。',
+    codex_connection_failed: '无法连接本机 Codex。请检查本机 Codex 是否可运行，再检查连接。',
+    codex_disconnected: '本机 Codex 连接中断，本次未完成。请检查连接后再明确重试。',
+  } as Record<string, string>)[error];
 }
 
 export const codexRunText = (status?: string) => ({
