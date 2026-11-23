@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf-8><h1>报告体验独立回归计划</h1><p>状态：等待实现冻结；没有通过结论。仅离线，不代表浏览器。</p><pre>{
+  &quot;status&quot;: &quot;planned&quot;,
+  &quot;scope&quot;: &quot;Offline helpers, React component/static rendering and mock event handlers. No browser/layout acceptance.&quot;,
+  &quot;reference&quot;: &quot;reports/leader-report-ux-010.html&quot;,
+  &quot;scenarios&quot;: [
+    {
+      &quot;id&quot;: &quot;R01&quot;,
+      &quot;fixture&quot;: &quot;partial task, successful report, source gap&quot;,
+      &quot;expected&quot;: &quot;task remains partial; report readable; table of contents/copy/export eligibility not tied to completed&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R02&quot;,
+      &quot;fixture&quot;: &quot;empty, whitespace and running task reports&quot;,
+      &quot;expected&quot;: &quot;no invented readable report; explicit state without silent scheduling&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R03&quot;,
+      &quot;fixture&quot;: &quot;two evidence IDs same source, distinct source, unknown and duplicate/ambiguous IDs&quot;,
+      &quot;expected&quot;: &quot;exact deterministic document mapping; unknown retained/disclosed; no fabricated source or inferred text match&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R04&quot;,
+      &quot;fixture&quot;: &quot;historical snapshot with different source map and preserved-image revision&quot;,
+      &quot;expected&quot;: &quot;snapshot-local citations; stale/current IDs never borrowed; preserved report origin validated&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R05&quot;,
+      &quot;fixture&quot;: &quot;Chinese, English/mixed content, existing and absent Markdown H1&quot;,
+      &quot;expected&quot;: &quot;documented Chinese count; one useful report H1 without destructive content editing; no invented durations/question counts&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R06&quot;,
+      &quot;fixture&quot;: &quot;web, video and patent document records&quot;,
+      &quot;expected&quot;: &quot;type-specific subtitle/patent metadata; web omits unrelated fields&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R07&quot;,
+      &quot;fixture&quot;: &quot;no hard conditions, no assessments; audit metadata present&quot;,
+      &quot;expected&quot;: &quot;empty condition table hidden; raw audit collapsed by default; evidence remains inspectable&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R08&quot;,
+      &quot;fixture&quot;: &quot;cached image, candidate-only image, historical task&quot;,
+      &quot;expected&quot;: &quot;cached local URL display; management collapsed; no automatic fetch or mutation; historical readonly&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R09&quot;,
+      &quot;fixture&quot;: &quot;source/model operations configured/unconfigured, zero/nonzero budgets, active/historical&quot;,
+      &quot;expected&quot;: &quot;explicit existing dispatch payloads and ceilings; disabled/busy/readonly gates preserved; no paid fallback/new scheduler&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R10&quot;,
+      &quot;fixture&quot;: &quot;report without chat/review callbacks&quot;,
+      &quot;expected&quot;: &quot;chat is visibly unavailable and disabled, not a fake enabled affordance&quot;
+    },
+    {
+      &quot;id&quot;: &quot;R11&quot;,
+      &quot;fixture&quot;: &quot;report with host discovery raw JSON and cited sources&quot;,
+      &quot;expected&quot;: &quot;copy/default Markdown exports contain readable report+source references; raw JSON separate; no audit blob appended&quot;
+    }
+  ],
+  &quot;not_covered&quot;: [
+    &quot;Actual clipboard/download permission&quot;,
+    &quot;390px geometry and keyboard flow&quot;,
+    &quot;Browser effects/network observations&quot;,
+    &quot;Live model/source report quality&quot;
+  ]
+}</pre>

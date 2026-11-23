@@ -1,0 +1,19 @@
+{
+  "status": "planned",
+  "scope": "Offline helpers, React component/static rendering and mock event handlers. No browser/layout acceptance.",
+  "reference": "reports/leader-report-ux-010.html",
+  "scenarios": [
+    {"id":"R01","fixture":"partial task, successful report, source gap","expected":"task remains partial; report readable; table of contents/copy/export eligibility not tied to completed"},
+    {"id":"R02","fixture":"empty, whitespace and running task reports","expected":"no invented readable report; explicit state without silent scheduling"},
+    {"id":"R03","fixture":"two evidence IDs same source, distinct source, unknown and duplicate/ambiguous IDs","expected":"exact deterministic document mapping; unknown retained/disclosed; no fabricated source or inferred text match"},
+    {"id":"R04","fixture":"historical snapshot with different source map and preserved-image revision","expected":"snapshot-local citations; stale/current IDs never borrowed; preserved report origin validated"},
+    {"id":"R05","fixture":"Chinese, English/mixed content, existing and absent Markdown H1","expected":"documented Chinese count; one useful report H1 without destructive content editing; no invented durations/question counts"},
+    {"id":"R06","fixture":"web, video and patent document records","expected":"type-specific subtitle/patent metadata; web omits unrelated fields"},
+    {"id":"R07","fixture":"no hard conditions, no assessments; audit metadata present","expected":"empty condition table hidden; raw audit collapsed by default; evidence remains inspectable"},
+    {"id":"R08","fixture":"cached image, candidate-only image, historical task","expected":"cached local URL display; management collapsed; no automatic fetch or mutation; historical readonly"},
+    {"id":"R09","fixture":"source/model operations configured/unconfigured, zero/nonzero budgets, active/historical","expected":"explicit existing dispatch payloads and ceilings; disabled/busy/readonly gates preserved; no paid fallback/new scheduler"},
+    {"id":"R10","fixture":"report without chat/review callbacks","expected":"chat is visibly unavailable and disabled, not a fake enabled affordance"},
+    {"id":"R11","fixture":"report with host discovery raw JSON and cited sources","expected":"copy/default Markdown exports contain readable report+source references; raw JSON separate; no audit blob appended"}
+  ],
+  "not_covered": ["Actual clipboard/download permission", "390px geometry and keyboard flow", "Browser effects/network observations", "Live model/source report quality"]
+}
