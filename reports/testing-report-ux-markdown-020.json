@@ -11,9 +11,7 @@
     },
     {
       "name": "Malicious citation labels remain text after actual conversion",
-      "status": "fail",
-      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n",
-      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:401\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:35)\n    at async main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:1)"
+      "status": "pass"
     },
     {
       "name": "No trusted source mapping or wrong URL/number cannot restore citation controls",
@@ -28,10 +26,10 @@
       "status": "pass"
     }
   ],
-  "passed": 5,
-  "failed": 1,
+  "passed": 6,
+  "failed": 0,
   "source_hashes": {
-    "frontend/helpers/markdownHelper.ts": "21160a97bfc0ad2be39d4314380916ec36358b663c3df1ae87b95d89878eeddb",
+    "frontend/helpers/markdownHelper.ts": "b43c791072132151df7a97d95d6144e1edf635d08029c4db66dbf3df33e00f65",
     "frontend/lib/research/citations.ts": "28900ae1083eca6c4002c0ce938c77543700c94cc514de80c8e1549ef7b94638",
     "frontend/app/(gr)/_components/Sheet.tsx": "ce7dd66797f6848f4d3943293dd18b4ecc11d30efcaf0b364631d7c5133f8872"
   },
