@@ -31,5 +31,11 @@
     "Build and browser validation",
     "Real Codex synthesis acceptance"
   ],
-  "implementation_commit": "c0b885b"
+  "implementation_commit": "c0b885b",
+  "unrelated_open_issue": {
+    "source": "root reported actual V3/V4 browser evidence",
+    "task_id": "de55d12f392a420fb051b436e914c516",
+    "issue": "Retained fixed collection template displays English after supplemental sources",
+    "status": "open; not independently reproduced or changed in Codex frontend batch"
+  }
 }
