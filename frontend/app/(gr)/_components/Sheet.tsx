@@ -179,6 +179,11 @@ export function useReportHtml(run: RunState) {
 }
 
 const questionWord: Record<Question['status'], string> = {
+  executed: '已执行',
+  failed: '执行失败',
+  skipped: '预算不足，跳过',
+  not_run: '未执行',
+  unknown: '结果未记录',
   queued: '排队中',
   searching: '搜索中',
   reading: '读取中',

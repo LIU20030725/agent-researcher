@@ -1,3 +1,4 @@
+import {plannedQueryStatus} from './queryStatus';
 import {reportView} from './reportView';
 import {codexEvidenceCoverage} from './coverage';
 import {apiIssue,reportPresentation,systemMessage} from './systemPresentation';
@@ -14,7 +15,7 @@ export function taskRun(task:Task):RunState{
  r.status=busy?(writing?'writing':'researching'):full?'done':task.status==='completed'?'collected':task.status==='partial'?'partial':task.status==='failed'?'failed':['cancelled','canceled','stopped'].includes(task.status)?'stopped':'unknown';
  const view=reportView(task);r.report=view.markdown;r.exportMarkdown=view.exportMarkdown;r.words=view.words;r.sections=(r.report.match(/^## /gm)||[]).length;
  r.error=task.status==='failed'?(task.gaps||[]).map((g:string)=>systemMessage(g)||'存在系统诊断，请查看缺口中的原始记录。').join('；'):undefined;
- r.subqueries=task.codex_research?.plan?.queries?.map((q:Task)=>q.question||q.query)||task.brief?.outline||[];r.questions=r.subqueries.map(text=>({text,status:'queued'}));
+ r.subqueries=task.codex_research?.plan?.queries?.map((q:Task)=>q.question||q.query)||task.brief?.outline||[];r.questions=task.codex_research?.plan?.queries?.map((q:Task)=>({text:q.question||q.query,status:plannedQueryStatus(q,task.codex_research,task.status)}))||r.subqueries.map(text=>({text,status:'queued'}));
  r.sources=view.sources as RunState['sources'];r.pagesScraped=(task.documents||[]).length;
  r.activity=(task.source_runs||[]).map((s:Task)=>({t:0,kind:'read',text:`${uiLabel(s.platform)} · ${uiLabel(s.operation||'configuration')} · ${uiLabel(s.status)}`}));r.log=r.activity.map(a=>({t:0,key:'source',text:a.text}));
  r.stages=r.stages.filter(s=>(s.id==='read'&&((task.source_runs||[]).length>0||r.pagesScraped>0))||(s.id==='write'&&!!(task.model_run||task.codex_run))).map(s=>({...s,label:uiLabel(s.id),status:s.id==='read'&&(task.source_runs||[]).some((x:Task)=>x.status==='running')?'active':s.id==='write'&&writing?'active':s.id==='write'&&full?'done':'waiting',detail:'仅显示后端已记录的阶段状态。'}));r.elapsed=0;r.files={};return r;

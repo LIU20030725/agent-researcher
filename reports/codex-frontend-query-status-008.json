@@ -1,0 +1,28 @@
+{
+  "scope": "Terminal Codex planned-query status correction",
+  "root_observation": "leader-codex-research-026-ax.txt terminal task showed queued plan questions",
+  "mapping": "platform/query exact execution mapping, never terminal queued/searching; completed means executed not verified results",
+  "validation": {
+    "typecheck_exit": 0,
+    "author_assertions": 12,
+    "build_exit": 0,
+    "build_session": 92776,
+    "dist_dir": ".next-codex027",
+    "build_id": "4ftUTKI-5xfAGgBxyuyYK"
+  },
+  "files": {
+    "frontend/lib/research/queryStatus.ts": "0b7a2401c37aa2a5e963555e2ae1990f4e7f17dbbd728f24939a8f752ab57b96",
+    "frontend/lib/research/local.ts": "1828817677402ac2fa2a809dc995d4e25d28fb7fa8d58c2c92593f114426e128",
+    "frontend/lib/research/run.ts": "c5ad9ca29dcf6f0f0bf5693bb1e7f21db7fa310ec3de56c6838ae27c108d58ae",
+    "frontend/app/(gr)/_components/Sheet.tsx": "97166c62f1d37e4a7269a38af7ace897eb86eb31a91b47588f8473aefbd7289c",
+    "frontend/app/(gr)/_components/Stages.tsx": "06a4096107e5ba56b51b908519aef40314a6513a806ab7d2edb6c4718d51db06",
+    "frontend/next.config.mjs": "c6efe6dd6e378639fcbe108b16c5871ff0aa751d1af2c3d210ff4d9f285e4a76",
+    "frontend/tsconfig.json": "00f019d3151298fa2d57151158dda25dbb66ad1f0746253aef38b7209d8ef924",
+    "frontend/.gitignore": "cd3e0bb1edae942a3173674b1f5753ac0d01c24ea652fb765cdb733776434f48"
+  },
+  "limits": [
+    "No service restart, no database/source/model calls",
+    "Running .next-verify left untouched",
+    "Browser retest pending root"
+  ]
+}

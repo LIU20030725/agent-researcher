@@ -23,6 +23,11 @@ export const stageTime = (stage: Stage, now: number) => {
 };
 
 export const questionMark: Record<Question['status'], string> = {
+  executed: 'bg-ink',
+  failed: 'shadow-[inset_0_0_0_1px_#B8381C]',
+  skipped: 'bg-rule-soft',
+  not_run: 'bg-rule-soft',
+  unknown: 'shadow-[inset_0_0_0_1px_#5F574B]',
   queued: 'bg-rule-soft',
   searching: 'bg-rubric animate-[gr-blink_1.2s_steps(2,jump-none)_infinite]',
   reading: 'bg-rubric',

@@ -27,7 +27,7 @@ export interface Source {
   citations: number;
 }
 
-export type QuestionStatus = 'queued' | 'searching' | 'reading' | 'done' | 'empty' | 'stopped';
+export type QuestionStatus = 'queued' | 'searching' | 'reading' | 'done' | 'empty' | 'stopped' | 'executed' | 'failed' | 'skipped' | 'not_run' | 'unknown';
 
 export interface Question {
   text: string;
