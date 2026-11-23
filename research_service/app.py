@@ -15,6 +15,10 @@ from .service import ResearchService
 from .ownership import ServiceOwnership
 from .instance_identity import effective_database, instance_identity
 from .codex_bridge import connection_status, start_report, CodexError
+from .source_images import start_image, cache_dir
+from .bilibili import SourceError
+from fastapi.responses import FileResponse
+import re
 from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +129,35 @@ class CodexReportRequest(BaseModel):
     model: str = Field(min_length=1,max_length=150)
     expected_revision: int = Field(ge=1)
     max_turns: int = Field(ge=1,le=1)
+
+
+class SourceImageRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    asset_id:str=Field(pattern=r'^[a-f0-9]{64}$')
+    expected_revision:int=Field(ge=1)
+    additional_source_calls:int=Field(ge=1,le=1)
+
+
+@app.post('/api/research/{task_id}/images',status_code=202)
+async def fetch_source_image(task_id:TaskId,body:SourceImageRequest):
+    try:
+        return start_image(service,task_id,body.asset_id,body.expected_revision,body.additional_source_calls)
+    except SourceError as exc:
+        raise HTTPException(409,exc.message) from None
+
+
+@app.get('/api/research/{task_id}/images/{asset_id}')
+async def source_image(task_id:TaskId,asset_id:str):
+    if not re.fullmatch(r'[a-f0-9]{64}',asset_id):
+        raise HTTPException(404,'Image not found')
+    task=store.get(task_id)
+    asset=next((a for a in task.get('source_images',[]) if a.get('asset_id')==asset_id and a.get('status')=='cached'),None)
+    if not asset or not re.fullmatch(r'[a-f0-9]{64}',asset.get('sha256','')):
+        raise HTTPException(404,'Image not cached')
+    path=cache_dir(store)/(asset['sha256']+'.png')
+    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=asset['sha256']:
+        raise HTTPException(404,'Image cache unavailable')
+    return FileResponse(path,media_type='image/png',headers={'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=3600'})
 
 
 @app.post('/api/research/{task_id}/codex-report', status_code=202)
