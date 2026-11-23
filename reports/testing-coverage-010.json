@@ -1,0 +1,86 @@
+{
+  "scope": "Pure coverage/accounting helpers and actual React static render; not browser or live service",
+  "checks": [
+    {
+      "name": "All resource pools visible; unselected never marked searched",
+      "status": "pass",
+      "detail": "seven pools with separate selection/execution state"
+    },
+    {
+      "name": "Successful URL fetch is not platform search",
+      "status": "pass",
+      "detail": "fetch success and search absence remain distinct"
+    },
+    {
+      "name": "Search failure survives successful direct fetch",
+      "status": "pass",
+      "detail": "saved document does not erase failed search operation"
+    },
+    {
+      "name": "Zero provider requests is not dispatched; unknown stays unknown",
+      "status": "pass",
+      "detail": "explicit zero vs missing request accounting"
+    },
+    {
+      "name": "Historical missing fields display unknown not zero",
+      "status": "pass",
+      "detail": "historical field absence remains disclosed"
+    },
+    {
+      "name": "Local load success with zero external requests remains performed",
+      "status": "pass",
+      "detail": "local reading distinct from HTTP calls"
+    },
+    {
+      "name": "CLI operation count does not invent HTTP count",
+      "status": "pass",
+      "detail": "command activity and underlying requests separated"
+    },
+    {
+      "name": "Metadata and body read depths remain distinct",
+      "status": "pass",
+      "detail": "read depth label retained, no visual/media inference"
+    },
+    {
+      "name": "Codex supplied documents are not cited documents or complete reading",
+      "status": "pass",
+      "detail": "source-list cited flag uses validated citation mapping"
+    },
+    {
+      "name": "Wrong revision failed run and missing citation records stay unknown",
+      "status": "pass",
+      "detail": "no old report citation promotion"
+    },
+    {
+      "name": "Unknown ambiguous and not-supplied citations cannot mark source cited",
+      "status": "pass",
+      "detail": "invalid links yield unknown rather than zero or a fabricated cited document"
+    },
+    {
+      "name": "No product images fabricated from thumbnail URLs or text documents",
+      "status": "pass",
+      "detail": "zero image elements in panel; explicit unsupported image-evidence statement"
+    },
+    {
+      "name": "Duplicate IDs counted once and future resource pools retained",
+      "status": "pass",
+      "detail": "document and citation dedup without deleting unknown resource choices"
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "source_hashes": {
+    "frontend/lib/research/coverage.ts": "d76c99dec24938c74d27754621673bca42918e46fd9a456d293448bab29171b8",
+    "frontend/app/(gr)/_components/ResearchCoverage.tsx": "848b46612c5d878ebb7b5e19a78b333b15530474a57c05888b33d02c4b814227",
+    "frontend/lib/research/local.ts": "1779a4a728cecc499e618d09d837ba9646d1dbbb8c052ac3f88ebb85433eb5df",
+    "frontend/app/(gr)/_components/TaskEvidence.tsx": "676b78f6e592991ead9616082790f2bbd50a21b6d7862d64618949ac15ef3104"
+  },
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "limitations": [
+    "No live account/platform availability proof",
+    "No browser screenshots/responsive interaction acceptance",
+    "Stored sources may come from earlier rounds as panel explicitly explains",
+    "Image absence is current pipeline limitation, not an implemented image-search feature"
+  ]
+}

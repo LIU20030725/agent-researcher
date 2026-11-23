@@ -1,0 +1,8 @@
+{
+  "selected_web_no_dispatch": {"brief":{"sources":["web"]},"source_runs":[{"platform":"web","status":"quota_exhausted","provider_requests":0,"result_count":0}],"documents":[],"evidence":[]},
+  "fetch_only": {"brief":{"sources":["web"]},"source_runs":[{"platform":"web","operation":"fetch","status":"success","provider_requests":1,"result_count":1}],"documents":[{"document_id":"d1","platform":"web","title":"正文","url":"https://example.com/1","read_depth":"page_text"}],"evidence":[{"evidence_id":"e1","document_id":"d1","quote":"合成正文"}],"codex_run":{"status":"success","supplied_evidence_ids":["e1"],"evidence_ids":[]}},
+  "search_failed_fetch_success": {"brief":{"sources":["web"]},"source_runs":[{"platform":"web","operation":"search","status":"network_error","provider_requests":1,"result_count":0},{"platform":"web","operation":"fetch","status":"success","provider_requests":1,"result_count":1}],"documents":[{"document_id":"d1","platform":"web","read_depth":"page_text"}],"evidence":[]},
+  "historical_missing": {"brief":{},"documents":[{"document_id":"d1","platform":"web","read_depth":"metadata"}]},
+  "local_success": {"brief":{"sources":["local"]},"source_runs":[{"platform":"local","operation":"load","status":"success","provider_requests":0,"bytes_read":80,"result_count":1}],"documents":[{"document_id":"l1","platform":"local","read_depth":"full_text","url":"local://fixture"}],"evidence":[]},
+  "cli_unknown_http": {"brief":{"sources":["bilibili"]},"source_runs":[{"platform":"bilibili","operation":"search","status":"success","provider_requests":null,"command_operation_count":1,"result_count":1}],"documents":[{"document_id":"b1","platform":"bilibili","read_depth":"metadata","thumbnail_url":"https://example.com/thumb.jpg"}],"evidence":[]}
+}
