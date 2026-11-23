@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Codex 本机连接验证</title><style>body{max-width:900px;margin:40px auto;font:17px/1.8 serif;background:#eee8d8}</style>
+<h1>本机 Codex 元数据与隔离线程检查</h1><p>2026-11-23。本报告不代表真实模型报告通过。早期 PATH 原生程序实际为桌面版 0.171.0-alpha.13，而 PowerShell shim 是 npm 0.153.4；已发现并修复这一解析差异。最终固定 npm 原生 0.153.4，并在每次启动时核对 --version。</p>
+<p>首次真实启动发现 reserved built-in provider override 错误，已删除 model_providers.openai.base_url。桌面程序曾返回10个模型。最终 npm 原生进程 initialize/account/read/config/read/model/list 成功：ChatGPT 身份，openai 内置提供商，6个模型，包括 gpt-5.6-sol；产品 runtime gate核对12项禁用特征及web_search disabled，返回report_enabled:true。未读取、输出或复制认证令牌。</p>
+<p>最终固定0.153.4的实际 thread/start 使用 environments=[]、selectedCapabilityRoots=[]、dynamicTools=[]、allowProviderModelFallback=false，read-only sandbox、never approvals，逐个禁用有效 MCP 配置。返回 gpt-5.6-sol/openai，readOnly/networkAccess:false。该线程 MCP 状态列出9个配置条目，实际工具数量0。未执行 turn/start，模型推理0次。</p>
+<p>依据本机生成的 experimental JSON schema，空 environments 禁止执行环境；对应 rust-v0.153.4 原始工具源码仅在 has_environment 时注册 shell/apply_patch。测试不是仅靠提示词限制。产品必须核对运行版本及有效配置，配置不符时停止。</p>
+<p>独立测试、报告真实执行、UI最终验证仍分开；旧项目任务及服务未因本检查改变。这里只新建临时 ephemeral 元数据线程并随进程退出清理。</p>
