@@ -1,0 +1,152 @@
+"""Single bounded upstream baseline. No changes to upstream or project service."""
+import asyncio, contextlib, ctypes, hashlib, html, importlib.metadata, json, os, subprocess, sys, time
+from pathlib import Path
+from datetime import datetime, timezone
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'work/benchmark-20261123/original'
+MODEL = 'deepseek-v4.1-flash-1017'
+PIN = 'ddd4db36208d9c8e49f3b2436efda97baecb5433'
+CONFIG = dict(RETRIEVER='duckduckgo', FAST_LLM='openai:'+MODEL, SMART_LLM='openai:'+MODEL,
+ STRATEGIC_LLM='openai:'+MODEL, CONTEXT_FILTER='keyword', IMAGE_GENERATION_ENABLED=False,
+ MCP_STRATEGY='disabled', MCP_SERVERS=[], LANGUAGE='chinese', REPORT_SOURCE='web', SCRAPER='bs',
+ MAX_SCRAPER_WORKERS=1, MAX_ITERATIONS=2, MAX_SEARCH_RESULTS_PER_QUERY=3, TOTAL_WORDS=2000,
+ FAST_TOKEN_LIMIT=4096, SMART_TOKEN_LIMIT=4096, STRATEGIC_TOKEN_LIMIT=4096,
+ LLM_KWARGS={'max_retries':0,'timeout':90,'max_tokens':4096}, VERBOSE=False)
+def now(): return datetime.now(timezone.utc).isoformat()
+def write(name, value):
+ OUT.mkdir(parents=True, exist_ok=True)
+ (OUT/name).write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str), encoding='utf8')
+class StopRun(BaseException): pass
+def clean_env():
+ allowed={'PATH','SYSTEMROOT','WINDIR','TEMP','TMP','USERPROFILE','APPDATA','LOCALAPPDATA','COMSPEC',
+          'HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY'}
+ keep={k:v for k,v in os.environ.items() if k.upper() in allowed}
+ os.environ.clear(); os.environ.update(keep)
+ os.environ.update(PYTHON_DOTENV_DISABLED='1', LANGCHAIN_TRACING_V2='false', LLM_TIMEOUT='90')
+def decrypt_key():
+ # Windows ConvertFrom-SecureString default DPAPI format, decrypted only in child memory.
+ raw=bytes.fromhex((ROOT/'work/model-gateway-key.dpapi').read_text(encoding='utf-8-sig').strip())
+ class Blob(ctypes.Structure): _fields_=[('length',ctypes.c_uint32),('data',ctypes.POINTER(ctypes.c_byte))]
+ buf=ctypes.create_string_buffer(raw); source=Blob(len(raw),ctypes.cast(buf,ctypes.POINTER(ctypes.c_byte))); target=Blob()
+ if not ctypes.windll.crypt32.CryptUnprotectData(ctypes.byref(source),None,None,None,None,0,ctypes.byref(target)):
+  raise StopRun('credential_decryption_failed')
+ try: return ctypes.string_at(target.data,target.length).decode('utf-16-le')
+ finally: ctypes.windll.kernel32.LocalFree(target.data)
+def verify():
+ actual=subprocess.check_output(['git','-C',str(ROOT/'upstream'),'rev-parse','HEAD'],text=True).strip()
+ if actual!=PIN: raise StopRun('upstream_pin_mismatch')
+ if subprocess.check_output(['git','-C',str(ROOT/'upstream'),'status','--porcelain'],text=True).strip():
+  raise StopRun('upstream_not_clean')
+ if importlib.metadata.version('ddgs')!='9.16.1': raise StopRun('ddgs_version_mismatch')
+def probe():
+ verify(); clean_env(); sys.path.insert(0,str(ROOT/'upstream'))
+ from gpt_researcher.retrievers.duckduckgo.duckduckgo import Duckduckgo
+ result={'started_at':now(),'retriever':'original Duckduckgo','ddgs_version':'9.16.1','query':'机器人 灵巧手 行业 2026','underlying_http_calls':None,'model_calls':0}
+ with (OUT/'probe.log').open('w',encoding='utf8') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):
+  try:
+   rows=Duckduckgo(result['query']).search(max_results=3)
+   result.update(status='reachable' if rows else 'empty_or_failed',results=rows)
+  except BaseException as exc: result.update(status='failed',error_type=type(exc).__name__)
+ result['finished_at']=now(); write('probe.json',result)
+ return result['status']=='reachable'
+async def research():
+ verify(); clean_env(); sys.path.insert(0,str(ROOT/'upstream'))
+ conf=json.loads((ROOT/'work/model-config.local.json').read_text(encoding='utf-8-sig'))
+ if conf['base_url']!='https://token.x2robot.com:13033/v1' or conf['model']!=MODEL: raise StopRun('gateway_config_mismatch')
+ key=decrypt_key(); os.environ.update(OPENAI_API_KEY=key,OPENAI_BASE_URL=conf['base_url'])
+ from gpt_researcher import GPTResearcher
+ from gpt_researcher.config.config import Config
+ import gpt_researcher.actions.retriever as retrieval
+ from gpt_researcher.llm_provider.generic.base import GenericLLMProvider
+ import httpx
+ ledger={'started_at':now(),'status':'running','model_http':[],'provider_calls':[], 'input_bytes':0,'searches':[],
+         'source_http_requests':None,'source_http_reason':'DDGS and scraper internal HTTP not fully instrumented',
+         'incremental_non_token_cost':0,'model_usage_tokens':None,'gateway_price_unknown':True}
+ write('config.json',CONFIG); cfg=Config(str(OUT/'config.json'))
+ def no_fallback(*a,**kw): raise StopRun('paid_retriever_fallback_blocked')
+ retrieval.get_default_retriever=no_fallback
+ classes=retrieval.get_retrievers({},cfg)
+ if len(classes)!=1 or classes[0].__name__!='Duckduckgo': raise StopRun('retriever_not_duckduckgo')
+ original_search=classes[0].search
+ def search(self,*a,**kw):
+  row={'query':self.query,'started_at':now(),'status':'running'};ledger['searches'].append(row);write('ledger.json',ledger)
+  try:
+   results=original_search(self,*a,**kw); row.update(status='returned',results=results);return results
+  finally: row['finished_at']=now();write('ledger.json',ledger)
+ classes[0].search=search
+ original_send=httpx.AsyncClient.send
+ async def send(client,request,*a,**kw):
+  if request.url.host=='token.x2robot.com':
+   if request.url.path!='/v1/chat/completions': raise StopRun('unexpected_model_endpoint')
+   body=json.loads(request.content); size=len(json.dumps(body.get('messages',[]),ensure_ascii=False).encode())
+   if body.get('model')!=MODEL or not 0<int(body.get('max_completion_tokens',body.get('max_tokens',0)))<=4096: raise StopRun('model_output_gate')
+   if len(ledger['model_http'])>=8 or ledger['input_bytes']+size>120000: raise StopRun('model_budget_exhausted')
+   row={'ordinal':len(ledger['model_http'])+1,'started_at':now(),'input_bytes':size,'status':'reserved'}
+   ledger['model_http'].append(row);ledger['input_bytes']+=size;write('ledger.json',ledger)
+   try:
+    response=await original_send(client,request,*a,**kw);row.update(http_status=response.status_code,status='response_headers')
+    if response.status_code>=400: raise StopRun('model_http_failure')
+    return response
+   except Exception as exc: row['error_type']=type(exc).__name__;raise StopRun('model_transport_failure') from None
+   finally: write('ledger.json',ledger)
+  return await original_send(client,request,*a,**kw)
+ httpx.AsyncClient.send=send
+ original_response=GenericLLMProvider.get_chat_response
+ async def response(provider,messages,stream,websocket=None,**kw):
+  row={'started_at':now(),'status':'started'};ledger['provider_calls'].append(row);write('ledger.json',ledger)
+  try:
+   value=await original_response(provider,messages,stream,websocket,**kw)
+   if not value: raise StopRun('empty_model_response')
+   row.update(status='success',usage=provider.last_usage_metadata);return value
+  except Exception as exc: row.update(status='failed',error_type=type(exc).__name__);raise StopRun('provider_failure_no_retry') from None
+  finally: row['finished_at']=now();write('ledger.json',ledger)
+ GenericLLMProvider.get_chat_response=response
+ prompt=json.loads((ROOT/'tests/testing-benchmark-012.json').read_text(encoding='utf8'))['prompt']
+ (OUT/'prompt.txt').write_text(prompt,encoding='utf8')
+ agent=None
+ class Redactor:
+  def __init__(self,f):self.f=f
+  def write(self,s):return self.f.write(s.replace(key,'[REDACTED]'))
+  def flush(self):self.f.flush()
+ with (OUT/'run.log').open('w',encoding='utf8') as log,contextlib.redirect_stdout(Redactor(log)),contextlib.redirect_stderr(Redactor(log)):
+  try:
+   agent=GPTResearcher(query=prompt,report_type='research_report',config_path=str(OUT/'config.json'),verbose=False)
+   await agent.conduct_research()
+   write('sources-after-research.json',agent.get_research_sources())
+   report=await agent.write_report()
+   (OUT/'report.md').write_text(report,encoding='utf8')
+   ledger['status']='completed' if report.strip() else 'empty_report'
+  except BaseException as exc:
+   ledger.update(status='stopped',error_type=type(exc).__name__,stop_reason=str(exc) if isinstance(exc,StopRun) else 'upstream_failure')
+  finally:
+   if agent:
+    write('sources.json',agent.get_research_sources());write('source-urls.json',agent.get_source_urls());write('context.json',agent.get_research_context())
+   ledger['finished_at']=now();write('ledger.json',ledger)
+def supervise(mode,seconds):
+ child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--child-'+mode],cwd=OUT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ try:return child.wait(timeout=seconds)
+ except subprocess.TimeoutExpired:
+  subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],capture_output=True);child.wait(timeout=10)
+  write(mode+'-timeout.json',{'status':'supervisor_timeout','seconds':seconds,'at':now()});return 124
+def artifact_report():
+ data={'upstream_commit':PIN,'config':CONFIG,'ddgs_version':'9.16.1','limits':{'model_requests':8,'per_request_output':4096,'total_input_bytes':120000,'seconds':720},
+       'comparability':'approximate-budget product observation, not equal-budget causal evaluation','artifact_directory':str(OUT),
+       'probe':json.loads((OUT/'probe.json').read_text(encoding='utf8')) if (OUT/'probe.json').exists() else {'status':'not_completed'},
+       'run':json.loads((OUT/'ledger.json').read_text(encoding='utf8')) if (OUT/'ledger.json').exists() else {'status':'not_run'},
+       'artifacts':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.iterdir() if p.is_file()},
+       'limitations':['Native source HTTP and retries unknown; model HTTP budget separately enforced','Different model from Codex; no winner inferred','Images in upstream metadata do not prove actual downloaded pixels or visual analysis']}
+ for suffix,body in [('json',json.dumps(data,ensure_ascii=False,indent=2)),('html','<!doctype html><meta charset="utf-8"><h1>原版 GPT Researcher 单次真实基线</h1><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>')]:
+  (ROOT/f'reports/benchmark-original-021.{suffix}').write_text(body,encoding='utf8')
+ print(json.dumps({'probe':data['probe']['status'],'run':data['run']['status'],'model_calls':len(data['run'].get('model_http',[]))}))
+if __name__=='__main__':
+ OUT.mkdir(parents=True,exist_ok=True)
+ mode=sys.argv[1]
+ if mode=='--child-probe':sys.exit(0 if probe() else 2)
+ if mode=='--child-run':asyncio.run(research())
+ if mode=='--probe':
+  if (OUT/'probe.json').exists():raise SystemExit('probe already recorded; refusing repeat')
+  supervise('probe',90);artifact_report()
+ if mode=='--run':
+  if (OUT/'ledger.json').exists():raise SystemExit('run already recorded; refusing repeat')
+  if json.loads((OUT/'probe.json').read_text(encoding='utf8'))['status']!='reachable':raise SystemExit('free retriever probe failed')
+  supervise('run',720);artifact_report()
