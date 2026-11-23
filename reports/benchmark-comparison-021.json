@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "title": "机器人灵巧手行业：三路真实调研对比",
+  "cutoff": "2026-11-23T23:59:59+08:00",
+  "prompt": "请用中文调研“机器人灵巧手行业的发展情况”，资料截止日期统一为 2026-11-23，时区 Asia/Shanghai。以中国市场为主，并比较国际代表产品。写一份约 1800–2500 中文字的决策报告，说明：行业商业化阶段与主要需求；产业链；至少 6 家代表企业及可核实产品差异；腱绳、连杆、直驱等技术路线的取舍；触觉与控制/数据瓶颈；量产、订单、产能、实际交付和工业落地的区别；近期变化；机会、风险、证据冲突与未知。对关键参数和商业化数字提供可定位来源，区分企业自述、独立报道与推断，不给无法核实的市占率排名。\n\n请尽可能覆盖官网/公告、独立行业报道、研究论文、视频平台、专利，以及 X 等社交信息；在资源覆盖表中分别说明实际搜索、实际读取、访问失败和未执行。视频仅有标题/封面/简介时不得声称看过内容；专利仅有摘要时不得声称核对权利要求。图片只在来源可追溯且确实取得时使用，标明图片来源、用途和未进行视觉分析的限制；没有可靠图片时明确说明，不生成装饰图。图表只能使用可追溯、口径可比的数值。不要为了达到平台或图片数量而加入无关资料。不得使用额外收费的搜索、数据、图片或代理服务。结尾给出最影响当前判断的三项证据缺口和下一步验证建议。",
+  "review": {
+    "status": "pending",
+    "headline": "增强版本轮未形成报告，另两路仍待产物",
+    "findings": [
+      "增强版原样提交统一完整任务后取得0份文档，未运行模型综合；保留失败结果，不用旧报告替代。"
+    ]
+  },
+  "runs": [
+    {
+      "id": "enhanced",
+      "name": "增强版",
+      "status": "failed_no_evidence",
+      "report": null,
+      "report_path": null,
+      "report_sha256": null,
+      "summary": "本次统一完整任务未采集到文档，未生成模型报告。固定采集模板不计为决策报告。",
+      "configuration": {
+        "model": "未启动：无可综合证据",
+        "collection": "用户页面完整统一prompt；公开网页、arXiv、B站、YouTube、专利",
+        "interventions": "未手工改检索词、未追加链接、未补搜替换本轮结果"
+      },
+      "budget": {
+        "calls_reserved": 5,
+        "documents": 0,
+        "evidence": 0,
+        "source_request_attempts": "5条预留；不等于5次请求实际到达平台",
+        "model_run": null,
+        "codex_run": null,
+        "incremental_non_token_cost": null
+      },
+      "sources": [],
+      "assessment": {
+        "task_completion": {
+          "status": "reviewed",
+          "value": "未交付报告",
+          "reason": "任务partial；documents/evidence均0；Codex生成被无证据门控阻止（页面观察归root）。",
+          "evidence": "task-redacted.json；task 49cee14a7afc4ec1a2b412fb73c79ca0"
+        },
+        "coverage": {
+          "status": "reviewed",
+          "value": "0份已存文档",
+          "reason": "有搜索或准备操作记录，均未形成已存文档；不是平台没有资料。"
+        },
+        "traceability": {
+          "status": "reviewed",
+          "value": "运行失败可追溯；报告引用不适用",
+          "reason": "保存了平台级运行日志，没有决策报告可核验引用。"
+        }
+      },
+      "limits": [
+        "5次预留包含准备操作与前置校验失败；不能推断实际HTTP成功5次。",
+        "X未列入本轮选择，不能称已搜索。",
+        "原始固定模板在task artifact保留，但不计为模型报告。",
+        "无报告时不将事实质量、决策价值、时效性计零分；任务交付明确失败。"
+      ],
+      "task_artifact": "task-redacted.json",
+      "task_artifact_sha256": "8be15a81ca58b8fdc4efa29844f7a6ce0f2ca8610d9a016a1efb874b0486a62f",
+      "query_analysis": {
+        "query_length": 519,
+        "source_queries": {},
+        "finding": "card直接保留完整query；service在source_queries缺失时原样回退brief.query；未见此路径先规划短检索词。",
+        "locations": [
+          "frontend/lib/research/local.ts:10",
+          "research_service/service.py:288",
+          "research_service/service.py:406",
+          "research_service/service.py:478",
+          "research_service/service.py:493",
+          "research_service/arxiv.py:30",
+          "research_service/youtube_public.py:208"
+        ],
+        "confirmed": "arXiv terms校验失败；YouTube超过500字符校验阈值。",
+        "not_proven": "网页/B站仅笼统失败不可归因全部是长度；专利Malformed cluster不能单凭日志确认根因。"
+      }
+    },
+    {
+      "id": "upstream",
+      "name": "原版 GPT Researcher",
+      "status": "pending",
+      "report": null,
+      "report_path": null,
+      "report_sha256": null,
+      "configuration": {
+        "model": null,
+        "collection": null,
+        "interventions": null
+      },
+      "budget": {
+        "elapsed_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "source_request_attempts": null,
+        "incremental_non_token_cost": null
+      },
+      "sources": [],
+      "assessment": {},
+      "limits": []
+    },
+    {
+      "id": "native",
+      "name": "Codex 原生",
+      "status": "pending",
+      "report": null,
+      "report_path": null,
+      "report_sha256": null,
+      "configuration": {
+        "model": null,
+        "collection": null,
+        "interventions": null
+      },
+      "budget": {
+        "elapsed_seconds": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "source_request_attempts": null,
+        "incremental_non_token_cost": null
+      },
+      "sources": [],
+      "assessment": {},
+      "limits": []
+    }
+  ]
+}
