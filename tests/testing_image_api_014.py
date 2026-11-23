@@ -22,6 +22,15 @@ with tempfile.TemporaryDirectory(prefix='image-api-') as tmp,patch.dict(os.envir
      for delta in [{'asset_id':'../x'},{'additional_source_calls':0},{'additional_source_calls':2},{'additional_source_calls':True},{'expected_revision':'1'},{'extra_url':'https://example.com'}]:
       r=await c.post(endpoint,json={**payload,**delta});assert r.status_code==422,r.text
      r=await c.post(endpoint,json=payload,headers={'Origin':'https://evil.invalid'});assert r.status_code==403
+   async def discovery_schema():
+    good={'document_id':'web:legacy','expected_revision':1,'additional_source_calls':1}
+    with patch.object(a,'start_discovery',side_effect=AssertionError('must not dispatch')):
+     for delta in [{'additional_source_calls':0},{'additional_source_calls':2},{'additional_source_calls':True},{'expected_revision':'1'},{'url':'https://example.com'}]:
+      r=await c.post(endpoint+'/discover',json={**good,**delta});assert r.status_code==422,r.text
+     r=await c.post(endpoint+'/discover',json=good,headers={'Origin':'https://evil.invalid'});assert r.status_code==403
+    with patch.object(a,'start_discovery',return_value={'marker':'fake_discover'}) as dispatch:
+     r=await c.post(endpoint+'/discover',json=good);assert r.status_code==202 and r.json()['marker']=='fake_discover'
+     assert dispatch.call_args.args[1:]==(task['task_id'],'web:legacy',1,1)
    async def cached():
     r=await c.get(endpoint+'/'+asset);assert r.status_code==200 and r.content==body and r.headers['content-type']=='image/png' and r.headers['x-content-type-options']=='nosniff'
    async def isolation():
@@ -33,7 +42,7 @@ with tempfile.TemporaryDirectory(prefix='image-api-') as tmp,patch.dict(os.envir
     r=await c.get(endpoint+'/'+'c'*64);assert r.status_code==404,'Valid hash does not exempt oversized cache'
     path.write_bytes(b'changed');r=await c.get(endpoint+'/'+asset);assert r.status_code==404
     path.unlink();r=await c.get(endpoint+'/'+asset);assert r.status_code==404
-   for name,fn in [('strict_request_and_origin',schema),('cached_read_headers',cached),('task_asset_isolation',isolation),('corrupt_missing_cache_refused',corrupt)]:await check(name,fn)
+   for name,fn in [('strict_request_and_origin',schema),('discover_schema_origin_wiring',discovery_schema),('cached_read_headers',cached),('task_asset_isolation',isolation),('corrupt_missing_cache_refused',corrupt)]:await check(name,fn)
  asyncio.run(run());a.store.db.close()
 result=dict(scope='Offline ASGI cache reads/schema, temporary SQLite, synthetic bytes; no real images/browser',checks=checks,passed=sum(x['status']=='pass' for x in checks),failed=sum(x['status']=='fail' for x in checks),network_attempts=network,model_calls=0,source_calls=0,source_hashes={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ['research_service/app.py','research_service/source_images.py']},limits=['Not browser or live image retrieval','Synthetic cache bytes check delivery/hash, raster decode separately tested in013'])
 for ext,value in [('json',json.dumps(result,ensure_ascii=False,indent=2)),('html','<!doctype html><meta charset="utf-8"><h1>Image API checks</h1><pre>'+html.escape(json.dumps(result,ensure_ascii=False,indent=2))+'</pre>')]:

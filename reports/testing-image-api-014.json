@@ -6,6 +6,10 @@
       "status": "pass"
     },
     {
+      "name": "discover_schema_origin_wiring",
+      "status": "pass"
+    },
+    {
       "name": "cached_read_headers",
       "status": "pass"
     },
@@ -18,14 +22,14 @@
       "status": "pass"
     }
   ],
-  "passed": 4,
+  "passed": 5,
   "failed": 0,
   "network_attempts": [],
   "model_calls": 0,
   "source_calls": 0,
   "source_hashes": {
-    "research_service/app.py": "5afc5386b09c0c56f7af84282c3b21e4bfee5a48adadf40a6dbba870d878a958",
-    "research_service/source_images.py": "2f7608ce4bb92283bf306d1c8e7e26bc386f2002566f2ca8fc64415119ffddb0"
+    "research_service/app.py": "a7d282932c147ddaa38feec6f0291e3feb5ff74ef27c15a96094f5b895a6c5e1",
+    "research_service/source_images.py": "3dcfe98137a4c6f02e06a40277023f1a070046d0faa551fd1033cb9d89247595"
   },
   "limits": [
     "Not browser or live image retrieval",

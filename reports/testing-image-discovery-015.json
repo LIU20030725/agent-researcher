@@ -1,0 +1,46 @@
+{
+  "scope": "Candidate rediscovery actual HTML parser/worker and temp SQLite, mocked single GET",
+  "checks": [
+    {
+      "name": "success",
+      "status": "pass"
+    },
+    {
+      "name": "stale",
+      "status": "pass"
+    },
+    {
+      "name": "zero_budget",
+      "status": "pass"
+    },
+    {
+      "name": "nonweb",
+      "status": "pass"
+    },
+    {
+      "name": "http_error",
+      "status": "pass"
+    },
+    {
+      "name": "queued_cancel",
+      "status": "pass"
+    },
+    {
+      "name": "running_cancel",
+      "status": "pass"
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "network_attempts": [],
+  "real_source_calls": 0,
+  "model_calls": 0,
+  "source_hashes": {
+    "research_service/source_images.py": "3dcfe98137a4c6f02e06a40277023f1a070046d0faa551fd1033cb9d89247595",
+    "research_service/service.py": "71f365ca21c561c9638163a3b8ace05984678cbace9067ea3bc9dcdbf01abd36",
+    "research_service/web.py": "3e725dad347adede7b7e66ee507972e238d61e04c50a006178683f1815f85213"
+  },
+  "limits": [
+    "No browser or live webpage; discovery route ASGI not covered here"
+  ]
+}
