@@ -28,7 +28,7 @@ export default function ResearchCoverage({task, supported = []}: {task: Task; su
     <p className="mt-2 text-[13px] leading-relaxed text-ink-3">按当前查看版本的已存记录展示，可能包含此前轮次保留的资料。网页链接读取不等于在每个平台内搜索；未选择、未执行或未取得结果，都不代表该平台没有相关内容。</p>
     {task.codex_run && <p className="mt-2 text-sm">此处 Codex 生成功能只汇总已保存证据，不会重新搜索下列平台。</p>}
     {(!coverage.selectionRecorded || !coverage.runsRecorded || !coverage.documentsRecorded) && <p className="mt-2 text-sm text-ink-3">此版本部分字段未记录：{[!coverage.selectionRecorded && '平台选择', !coverage.runsRecorded && '执行记录', !coverage.documentsRecorded && '文档列表'].filter(Boolean).join('、')}。缺失字段不按零次执行或零条结果处理。</p>}
-    <div className="mt-4 grid gap-3 lg:grid-cols-2">
+    <div className="mt-4 grid gap-3 md:grid-cols-2">
       {coverage.rows.map(row => <article key={row.platform} className="min-w-0 border border-rule-soft bg-paper px-4 py-3 text-[13px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="font-medium">{row.platform === 'unknown' ? '来源未标注' : uiLabel(row.platform)}</h3><span className="text-ink-2">{row.status}</span></div>
         <p className="mt-1 text-xs text-ink-3">平台选择：{row.selected === null ? '未记录' : row.selected ? '已选择' : '未选择'}；已存文档记录：{coverage.documentsRecorded ? row.documents : '未记录'}；报告引用文档：{row.citedDocuments ?? '无法可靠统计'}</p>
