@@ -1,3 +1,4 @@
+export const nonCode=(text:string,fn:(part:string)=>string)=>text.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g).map((part,i)=>i%2?part:fn(part)).join('');
 const LINK = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
 const CITE_GROUP =
   /\s*\(\s*(\[[^\]]+\]\(https?:\/\/[^\s)]+\)(?:\s*[;,]\s*\[[^\]]+\]\(https?:\/\/[^\s)]+\))*)\s*\)/g;
@@ -26,7 +27,7 @@ export function citedUrls(markdown: string): string[] {
 /** How often each source is cited inline, keyed by `sourceKey`. Links in the reference list do not count. */
 export function citationCounts(markdown: string): Map<string, number> {
   const counts = new Map<string, number>();
-  for (const [, group] of Array.from(markdown.matchAll(CITE_GROUP))) {
+  for (const [, group] of Array.from(markdown.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)/g).filter((_,i)=>i%2===0).join('\n').matchAll(CITE_GROUP))) {
     for (const [, , url] of Array.from(group.matchAll(LINK))) {
       const key = sourceKey(url);
       counts.set(key, (counts.get(key) ?? 0) + 1);
@@ -40,7 +41,7 @@ export function citationCounts(markdown: string): Map<string, number> {
  * into numbered marks that point at the run's source list.
  */
 export function numberCitations(markdown: string, numberFor: (url: string) => number | undefined): string {
-  return markdown.replace(CITE_GROUP, (_, group: string) => {
+  return nonCode(markdown,part=>part.replace(CITE_GROUP, (_, group: string) => {
     const marks = Array.from(group.matchAll(LINK)).map(([, label, url]) => {
       const n = numberFor(url);
       const escape=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
@@ -48,5 +49,5 @@ export function numberCitations(markdown: string, numberFor: (url: string) => nu
       return `<a class="cite" href="${escape(url)}" data-cite="${n ?? ''}" data-label="${safeLabel}" aria-label="来源 ${n ?? ''}: ${safeLabel}">${n ?? '•'}</a>`;
     });
     return `<sup class="cites">${marks.join('')}</sup>`;
-  });
+  }));
 }
