@@ -181,6 +181,11 @@ def artifact_report():
  page+='<p class="notice">结果：'+html.escape(data['research_outcome'])+'。本次不能形成三份成功研究报告的质量排名；失败不能作为原版普遍能力差的证据。</p>'
  page+='<p>原版固定提交 '+PIN+'。免费原生 Duckduckgo 检索器，ddgs 9.16.1；实际底层包含多搜索引擎，HTTP 请求次数未知。模型 '+MODEL+'；不同模型与预算，仅属产品观察。</p>'
  page+='<h2>原样输出</h2><pre>'+html.escape(report or '未生成输出')+'</pre><h2>运行、成本与证据</h2><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>'
+ if SHARED:
+  page=page.replace('原版 GPT Researcher：本次实际结果','原版 GPT Researcher：S 辅助写作样本')
+  page=page.replace('本次不能形成三份成功研究报告的质量排名；失败不能作为原版普遍能力差的证据。','本次是人工提供既存四份正文后的原生写作结果；没有运行搜索，不代表原版端到端检索成功，也不是三路严格同证据对照。')
+  page=page.replace('免费原生 Duckduckgo 检索器，ddgs 9.16.1；实际底层包含多搜索引擎，HTTP 请求次数未知。','只使用保存的四份 document 正文与来源元数据；未输入增强版报告、模型证据结论或图片。原生 write_report(ext_context) 入口，零新增检索。')
+  (ROOT/'reports/benchmark-original-shared-022.md').write_text(report,encoding='utf8')
  for suffix,body in [('json',json.dumps(data,ensure_ascii=False,indent=2)),('html',page)]:
   (ROOT/f'reports/benchmark-original-{"shared-022" if SHARED else "021"}.{suffix}').write_text(body,encoding='utf8')
  print(json.dumps({'probe':data['probe']['status'],'run':data['run']['status'],'model_calls':len(data['run'].get('model_http',[]))}))

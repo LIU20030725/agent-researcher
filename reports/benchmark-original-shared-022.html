@@ -1,0 +1,270 @@
+<!doctype html><meta charset="utf-8"><title>原版 GPT Researcher 真实基线</title><style>body{max-width:1050px;margin:40px auto;padding:20px;background:#f1eddf;color:#302e29;font:17px/1.7 Georgia,serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}.notice{border-left:4px solid #a64e32;padding:16px;background:#faf7ef}</style><h1>原版 GPT Researcher：S 辅助写作样本</h1><p class="notice">结果：completed。本次是人工提供既存四份正文后的原生写作结果；没有运行搜索，不代表原版端到端检索成功，也不是三路严格同证据对照。</p><p>原版固定提交 ddd4db36208d9c8e49f3b2436efda97baecb5433。只使用保存的四份 document 正文与来源元数据；未输入增强版报告、模型证据结论或图片。原生 write_report(ext_context) 入口，零新增检索。模型 deepseek-v4.1-flash-1017；不同模型与预算，仅属产品观察。</p><h2>原样输出</h2><pre># 机器人灵巧手行业发展情况调研报告
+
+## 摘要
+
+灵巧手作为人形机器人价值量最高的单一组件，正从&quot;边缘配件&quot;跃升为衡量机器人能否真正&quot;干活&quot;的核心标尺。2025年至2026年，中国灵巧手赛道融资规模从168.77亿元跃升至半年突破250亿元，出货量从数千台级迈向数万台级，同时价格下行与技术路线分化并行。本报告基于企业官方产品资料、行业媒体报道等公开信息，从市场格局、技术路线、产品参数、应用场景与产业趋势五个维度，对灵巧手行业发展情况进行系统梳理与分析。
+
+## 一、行业定位：从配件到&quot;最后一厘米&quot;
+
+灵巧手在机器人产业中的战略地位正在被重新定义。据行业媒体统计，灵巧手通常占人形机器人整机成本的17%至18%，是价值量最高的单一组件（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。这一成本占比决定了灵巧手不仅是技术难点，更是产业链价值分配的关键节点。
+
+临界点市场总监韩晓璇提出了一个颇具启发性的判断：&quot;灵巧手的市场，可能是一个比人形机器人还要大的市场。&quot;其逻辑在于：一方面，每台人形机器人除在用的两只手外，还需配备备用件，形成增量需求；另一方面，灵巧手作为高频使用的末端执行器存在持续替换需求——当前触觉传感器胶皮约在10万次抓握后便会损坏，电机发热问题也限制整机寿命至两三年（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。此外，灵巧手的客户远不止人形机器人厂商，还可适配协作机械臂、仿生机械臂、工业机械臂等多种平台，覆盖工业、商业、科研等多个领域。
+
+这一判断得到了资本市场的印证。据IT桔子不完全统计，2025年国内灵巧手赛道融资总额为168.77亿元；2026年上半年这一数字突破250亿元，半年融资规模较去年全年高出近50%（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。临界点5个月完成4轮融资，投后估值突破10亿美元，成为赛道最快独角兽；灵心巧手、曦诺未来、强脑科技等也相继跻身独角兽行列。
+
+## 二、市场格局：出货量跃升与价格下行并行
+
+### 2.1 出货量进入规模化放量阶段
+
+从多家企业的销售数据看，灵巧手正从小批量试产迈向规模化放量。傲意科技董事副总裁张琦透露，去年公司灵巧手订单量为大几千台，2026年预计达到数万台，上半年已突破万台量级（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。临界点自2026年1月成立至报道时，全产品矩阵灵巧手加夹爪累计销量已超过2万台，其中来自非智元的外部订单占比超过40%，国内用户包括头部具身智能公司、知名人形机器人企业，海外则以具身智能公司、海外科研机构为主（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。
+
+韩晓璇预计，2027年灵巧手订单将迎来爆发式增长：&quot;今年一些客户可能只是&#x27;试水&#x27;，明年的灵巧手订单可能会大幅往上翻，不是两三倍，而是指数级别。&quot;（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）
+
+### 2.2 价格下探与成本优化
+
+在出货量攀升的同时，价格下行趋势已经显现。张琦认为，增速背后是整个行业的扩容，随着量的提升，供应链成本进一步下滑，灵巧手产品未来价格将逐步下探（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。临界点创始人兼CTO熊坤预计，随着上游供应链持续成熟、市场规模扩大带来规模效应，以及人形整机降价形成的倒逼机制，灵巧手成本每年有望实现20%至30%的降幅（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。
+
+供应链端的降本努力同样值得关注。太力科技不直接从事灵巧手研发生产，而是立足核心材料平台为灵巧手客户提供定制化高性能解决方案，聚焦腱绳环节降本，通过规模化量产、工艺与品质稳定、核心纳米粒子自研、原材料自主可控等方式提升成本竞争力（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。量增驱动价跌、价跌刺激量增的正向循环一旦形成，灵巧手产业将从&quot;小而美&quot;的细分赛道加速成长为&quot;大而强&quot;的新兴产业。
+
+## 三、技术路线：腱绳、连杆、直驱三足鼎立
+
+### 3.1 三大主流路线并存
+
+当前灵巧手技术路线尚未统一，腱绳、连杆、直驱三大方案各有拥趸，短期内不会有某种路线&quot;一统天下&quot;（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。灵心巧手明确提出其Linker Hand系列实现腱绳、连杆、直驱三大主流技术路线全覆盖（[灵心巧手官网，2026](https://www.linkerbot.cn/)），这一布局本身即反映了行业技术路线的多元性格局。
+
+熊坤对绳驱路线的分析颇具代表性：绳驱优势在于仿生性，像人一样通过肌腱形式控制每一个指节运动，手部尺寸重量也可做到与人手一样，但技术挑战更大，腱绳还需解决蠕变问题（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。近期1X Technologies发布的新一代灵巧手通过25个自由度的肌腱驱动，被外界称为当前&quot;最强灵巧手&quot;（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。
+
+连杆路线则以刚性结构见长。傲意科技选择&quot;电机+连杆&quot;传动方案，其判断依据是工业场景更看重设备耐用性、高负载能力和重复定位精确性，相比腱绳传动，刚性连杆结构更稳固，能更好满足7×24小时稳定运行要求（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。直驱路线则以全关节独立控制为特征，灵心巧手的O20、O30等型号即采用直驱设计。
+
+### 3.2 主要厂商产品参数对比
+
+以下表格汇总了四家代表性厂商的核心产品参数，以便横向比较不同技术路线的性能表现。
+
+| 厂商/型号 | 自由度 | 传动方式 | 重量 | 最大负载 | 重复定位精度 | 五指最大抓握力 | 控制接口 |
+|---|---|---|---|---|---|---|---|
+| 傲意 ROH-A002 | 11关节/6主动 | 未明确（电机+连杆方案） | 580±5g | 提重30kg | ±1mm | 未披露 | UART/RS485/CAN |
+| 灵心巧手 O6 | 6主动+5被动 | 连杆 | 360g | 50kg | &lt;±0.20mm | 70N | CAN/CAN FD/RS485/ECAT |
+| 灵心巧手 L20 | 16主动+5被动 | 连杆 | ≈1200g | 20kg | ±0.20mm | 100N | CAN/RS485 |
+| 灵心巧手 O30 | 20全主动 | 直驱 | 730g | 30kg | ±0.20mm | 70N | CAN/CAN FD |
+| 灵心巧手 L30 Pro | 17主动+4被动 | 腱绳 | ≈1200g | 15kg | ±0.2mm | 39N | CAN FD |
+| Shadow Dexterous Hand | 20驱动+4欠驱动（24关节） | 腱绳 | 4.3kg | 未披露 | 未披露 | 未披露 | EtherCAT |
+
+数据来源：傲意科技官网（[OYMotion，2026](https://www.oymotion.com/product61/189)）、灵心巧手官网（[灵心巧手，2026](https://www.linkerbot.cn/)）、Shadow Robot官网（[Shadow Robot，2026](https://shadowrobot.com/dexterous-hand-series/)）。
+
+从表中可见，国产厂商在轻量化与负载能力上表现突出。灵心巧手O6以360g自重实现50kg最大负载，重复定位精度优于±0.20mm，体现了连杆路线在推重比上的优势（[灵心巧手，2026](https://www.linkerbot.cn/)）。而Shadow Dexterous Hand作为国际标杆产品，以20个直流电机驱动、24个关节、超过100个传感器（运行频率达1kHz）著称，重量达4.3kg，定位为研究与开发工具（[Shadow Robot，2026](https://shadowrobot.com/dexterous-hand-series/)）。两者在重量上的显著差异，反映了不同市场定位下的设计取舍：国产产品偏向工业化量产与成本控制，Shadow则偏向科研级精度与传感丰富度。
+
+### 3.3 传感与智能化配置
+
+传感能力是灵巧手&quot;灵巧&quot;的另一半。Shadow Dexterous Hand标配Shadow Tactile Fingertip（STF），最多可装配5个，并配备1个惯性测量单元（IMU）与40个腱绳负载传感器，控制回路速率达1kHz（EtherCAT协议）（[Shadow Robot，2026](https://shadowrobot.com/dexterous-hand-series/)）。灵心巧手多款产品将触觉传感器列为选配，O20则内置指尖传感器以达成位置与力矩的精准闭环控制（[灵心巧手，2026](https://www.linkerbot.cn/)）。傲意ROH-A002强调内置PID电机控制算法，实现±1mm定位精度，并支持SDK/ROS/ROS2/URDF（[OYMotion，2026](https://www.oymotion.com/product61/189)）。
+
+## 四、应用场景：从科研走向工业与商业
+
+灵巧手的应用边界正在快速扩展。傲意科技将典型应用列为人形机器人、机器人末端执行器、巡检机器人、智能仿生义肢、教育科研装备等（[OYMotion，2026](https://www.oymotion.com/product61/189)）。灵心巧手则针对不同型号做了更细分的场景定位：O6面向人形机器人、物流搬运、工业装配、异形抓取；L6定位工业型，强调精密装配与异形物体抓取；L20 Lite面向精密装配到轻型工业操作；O20适配灵巧操作开发、高精度安装、特种作业、高危环境作业；L30 Pro与O30则面向科研与前沿探索（[灵心巧手，2026](https://www.linkerbot.cn/)）。
+
+值得注意的是，灵巧手企业正在向产业链上下游延伸。灵心巧手同时推出了Linker Arm P7商用机械臂（7自由度、工作半径608mm、额定负载3kg、重复定位精度±0.043mm）、Linker Humanoid人形机器人（全身34+自由度、双臂2×7DOF、臂末端负载2kg）、Linker MCG动捕手套、Linker FFG力反馈手套以及Linker TA遥操臂等配套产品（[灵心巧手，2026](https://www.linkerbot.cn/)）。这种&quot;手+臂+本体+遥操作&quot;的全栈布局，反映出头部企业正试图构建从硬件到数据、从训练到部署的闭环生态。
+
+Shadow Robot则强调其产品作为研究与开发工具的定位，完全集成ROS，可作为AI与机器学习的测试硬件，并配合Shadow Glove与遥操作系统实现远程或危险环境下的直观控制（[Shadow Robot，2026](https://shadowrobot.com/dexterous-hand-series/)）。其Lite系列通过减少手指数量实现35%的功耗节省，特别适合移动操作项目或降低机械臂负载需求（[Shadow Robot，2026](https://shadowrobot.com/dexterous-hand-series/)）。
+
+## 五、产业趋势研判
+
+### 5.1 数据与技能库成为新竞争维度
+
+灵巧手硬件趋于成熟后，竞争焦点正转向数据与技能。灵心巧手提出&quot;灵巧硬件为数据之源，云端智脑为训练之核&quot;的理念，并构建LinkerSkillStore灵巧操作技能库与灵心造物大模型（[灵心巧手，2026](https://www.linkerbot.cn/)）。这一方向与行业对&quot;机器人能否真正干活&quot;的追问高度契合——硬件提供操作能力，数据与模型决定操作智能。
+
+### 5.2 成本下降驱动渗透率提升
+
+熊坤预计的每年20%至30%成本降幅，若得以实现，将显著加速灵巧手在工业与商业场景的渗透（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。结合出货量从数千台到数万台的跃升，以及2027年&quot;指数级别&quot;增长的预期，灵巧手产业正处于规模化拐点前夜。
+
+### 5.3 技术路线将长期分化
+
+综合多位业内人士观点，腱绳、连杆、直驱三种路线各有优劣，短期内不会收敛（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。这一判断对本报告的分析具有支撑意义：不同应用场景对负载、精度、仿生性、寿命的权重不同，决定了多路线并存的合理性。工业场景偏好连杆的刚性与耐用，科研场景偏好腱绳的仿生性与直驱的独立性，这种需求分化本身就是技术路线多元化的土壤。
+
+## 六、结论与观点
+
+基于上述信息，本报告形成以下判断：
+
+**第一，灵巧手已从人形机器人的附属配件升级为独立的战略性赛道。** 其市场空间可能超过人形机器人本体市场，这一判断有成本占比（17%至18%）、备用件需求、替换需求与多平台适配四重逻辑支撑（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)）。
+
+**第二，中国厂商在轻量化与推重比上已形成相对优势，但在传感丰富度与科研级精度上仍有追赶空间。** 灵心巧手O6以360g实现50kg负载、O30以730g实现30kg负载（[灵心巧手，2026](https://www.linkerbot.cn/)），相较Shadow Dexterous Hand的4.3kg自重（[Shadow Robot，2026](https://shadowrobot.com/dexterous-hand-series/)），在工业适用性上更具竞争力；但Shadow的100+传感器与1kHz控制回路，仍是科研场景的标杆。
+
+**第三，行业当前的核心矛盾不是&quot;能不能造出手&quot;，而是&quot;手能不能稳定干活且用得起&quot;。** 触觉胶皮10万次抓握即损坏、电机发热限制寿命至两三年（[上海证券报，2026](https://stcn.com/article/detail/4068353.html)），这些可靠性问题与每年20%至30%的降本预期，共同构成了产业化的关键变量。谁能率先在寿命与成本之间取得平衡，谁就可能在规模化竞争中占据主动。
+
+**第四，技术路线的多元化是阶段性特征而非过渡状态。** 腱绳、连杆、直驱将依据场景需求长期共存，企业全路线布局（如灵心巧手）与单路线深耕（如傲意的连杆方案）都是合理策略，最终由场景验证而非技术偏好决定胜负。
+
+## 参考文献
+
+灵心巧手. (2026). 灵心巧手官网产品与技术参数. [https://www.linkerbot.cn/](https://www.linkerbot.cn/)
+
+上海证券报. (2026, August 11). 估值和出货齐涨 为何产业集体押注灵巧手？证券时报. [https://stcn.com/article/detail/4068353.html](https://stcn.com/article/detail/4068353.html)
+
+OYMotion. (2026). 机器人灵巧手ROH-A002技术指标. 傲意科技官网. [https://www.oymotion.com/product61/189](https://www.oymotion.com/product61/189)
+
+Shadow Robot. (2026). Shadow Dexterous Hand Series - Research and Development Tool. [https://shadowrobot.com/dexterous-hand-series/](https://shadowrobot.com/dexterous-hand-series/)</pre><h2>运行、成本与证据</h2><pre>{
+  &quot;upstream_commit&quot;: &quot;ddd4db36208d9c8e49f3b2436efda97baecb5433&quot;,
+  &quot;config&quot;: {
+    &quot;RETRIEVER&quot;: &quot;duckduckgo&quot;,
+    &quot;FAST_LLM&quot;: &quot;openai:deepseek-v4.1-flash-1017&quot;,
+    &quot;SMART_LLM&quot;: &quot;openai:deepseek-v4.1-flash-1017&quot;,
+    &quot;STRATEGIC_LLM&quot;: &quot;openai:deepseek-v4.1-flash-1017&quot;,
+    &quot;CONTEXT_FILTER&quot;: &quot;keyword&quot;,
+    &quot;IMAGE_GENERATION_ENABLED&quot;: false,
+    &quot;MCP_STRATEGY&quot;: &quot;disabled&quot;,
+    &quot;MCP_SERVERS&quot;: [],
+    &quot;LANGUAGE&quot;: &quot;chinese&quot;,
+    &quot;REPORT_SOURCE&quot;: &quot;web&quot;,
+    &quot;SCRAPER&quot;: &quot;bs&quot;,
+    &quot;MAX_SCRAPER_WORKERS&quot;: 1,
+    &quot;MAX_ITERATIONS&quot;: 2,
+    &quot;MAX_SEARCH_RESULTS_PER_QUERY&quot;: 3,
+    &quot;TOTAL_WORDS&quot;: 2000,
+    &quot;FAST_TOKEN_LIMIT&quot;: 4096,
+    &quot;SMART_TOKEN_LIMIT&quot;: 4096,
+    &quot;STRATEGIC_TOKEN_LIMIT&quot;: 4096,
+    &quot;LLM_KWARGS&quot;: {
+      &quot;max_retries&quot;: 0,
+      &quot;timeout&quot;: 90,
+      &quot;max_tokens&quot;: 4096,
+      &quot;extra_body&quot;: {
+        &quot;thinking&quot;: {
+          &quot;type&quot;: &quot;disabled&quot;
+        }
+      }
+    },
+    &quot;VERBOSE&quot;: false
+  },
+  &quot;ddgs_version&quot;: &quot;9.16.1&quot;,
+  &quot;limits&quot;: {
+    &quot;model_requests&quot;: 3,
+    &quot;per_request_output&quot;: 4096,
+    &quot;total_input_bytes&quot;: 120000,
+    &quot;seconds&quot;: 720
+  },
+  &quot;comparability&quot;: &quot;S auxiliary writing sample with manually supplied four saved documents; not E end-to-end and not a fresh same-evidence three-way experiment&quot;,
+  &quot;artifact_directory&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\work\\benchmark-20261123\\original\\shared-evidence&quot;,
+  &quot;probe&quot;: {
+    &quot;started_at&quot;: &quot;2026-11-23T10:16:44.208397+00:00&quot;,
+    &quot;retriever&quot;: &quot;original Duckduckgo&quot;,
+    &quot;ddgs_version&quot;: &quot;9.16.1&quot;,
+    &quot;query&quot;: &quot;机器人 灵巧手 行业 2026&quot;,
+    &quot;underlying_http_calls&quot;: null,
+    &quot;model_calls&quot;: 0,
+    &quot;status&quot;: &quot;reachable&quot;,
+    &quot;results&quot;: [
+      {
+        &quot;href&quot;: &quot;https://www.qianzhan.com/analyst/detail/220/260429-ecbc14e6.html&quot;,
+        &quot;body&quot;: &quot;Apr 29, 2026 · 多家权威机构共识显示，2024至2030年灵巧手市场销量复合增长率将达90%，行业正处于从十亿级向百亿级跨越的爆发式增长阶段。 资本市场高度活跃，2022年来中国部署灵巧&quot;,
+        &quot;title&quot;: &quot;预见2026：《2026年中国机器人灵巧手行业全景图谱》（附市场现状和发...&quot;
+      },
+      {
+        &quot;href&quot;: &quot;https://finance.sina.com.cn/wm/2026-07-26/doc-inikawyp0615091.shtml&quot;,
+        &quot;body&quot;: &quot;Jul 26, 2026 · 在补足人形机器人下半身的移动能力后，行业开始关注上半身的操作能力，而灵巧手被认为是机器人实现通用、精细操作的关键，高壁垒和高价值量 ...&quot;,
+        &quot;title&quot;: &quot;GGII:2026年H1中国灵巧手行业调研报告_新浪财经_新浪网&quot;
+      },
+      {
+        &quot;href&quot;: &quot;https://www.qianzhan.com/analyst/detail/220/260602-eda94676.html&quot;,
+        &quot;body&quot;: &quot;Jun 4, 2026 · 中国机器人灵巧手行业形成一超多强格局，先导智能以近18%市场份额遥遥领先，赢合科技和璞泰来紧随其后。 行业集中度稳步提升但整体仍较分散，近五成市场由中小企业占据。&quot;,
+        &quot;title&quot;: &quot;【行业深度】洞察2026：中国机器人灵巧手行业竞争格局（附细分领域企...&quot;
+      }
+    ],
+    &quot;finished_at&quot;: &quot;2026-11-23T10:16:58.124479+00:00&quot;
+  },
+  &quot;run&quot;: {
+    &quot;started_at&quot;: &quot;2026-11-23T10:23:06.489132+00:00&quot;,
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;model_http&quot;: [
+      {
+        &quot;ordinal&quot;: 1,
+        &quot;started_at&quot;: &quot;2026-11-23T10:23:06.843133+00:00&quot;,
+        &quot;input_bytes&quot;: 37139,
+        &quot;status&quot;: &quot;response_headers&quot;,
+        &quot;http_status&quot;: 200
+      }
+    ],
+    &quot;provider_calls&quot;: [
+      {
+        &quot;started_at&quot;: &quot;2026-11-23T10:23:06.768635+00:00&quot;,
+        &quot;status&quot;: &quot;success&quot;,
+        &quot;input_bytes&quot;: 37139,
+        &quot;usage&quot;: {
+          &quot;input_tokens&quot;: 9387,
+          &quot;output_tokens&quot;: 3639,
+          &quot;total_tokens&quot;: 13026,
+          &quot;input_token_details&quot;: {
+            &quot;cache_read&quot;: 0
+          },
+          &quot;output_token_details&quot;: {}
+        },
+        &quot;finish_reason&quot;: &quot;stop&quot;,
+        &quot;finished_at&quot;: &quot;2026-11-23T10:23:27.546789+00:00&quot;
+      }
+    ],
+    &quot;input_bytes&quot;: 37139,
+    &quot;provider_input_bytes&quot;: 37139,
+    &quot;searches&quot;: [],
+    &quot;source_http_requests&quot;: 0,
+    &quot;source_http_reason&quot;: &quot;Only native write_report(ext_context) called; conduct_research and retriever not called; gateway-only HTTP transport gate&quot;,
+    &quot;incremental_non_token_cost&quot;: 0,
+    &quot;model_usage_tokens&quot;: null,
+    &quot;gateway_price_unknown&quot;: true,
+    &quot;finished_at&quot;: &quot;2026-11-23T10:23:27.549291+00:00&quot;
+  },
+  &quot;artifacts&quot;: {
+    &quot;config.json&quot;: &quot;0f3e60322e34bac36201694a17ca2f36da51f767c902a9986e4d6e5bbcedd73a&quot;,
+    &quot;context.json&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+    &quot;input-documents.json&quot;: &quot;4412fe114c01a6afdd0f330f673ed25bf9aa89783c9ac75a291da0dd4467c7f1&quot;,
+    &quot;input-manifest.json&quot;: &quot;04c837293235ea0a341ac8321ab580b049e26d6c9c60edc7beaabc4da3af04c4&quot;,
+    &quot;ledger.json&quot;: &quot;b9cc20c8f7476727323271223d6566d9fffeeb950a01a8c04ce1c1aaaf34fe63&quot;,
+    &quot;prompt.txt&quot;: &quot;c6df281cd5d06ee7024fe47f722510f17cf1ebd8d2db53ed3e434f4d3ef3983a&quot;,
+    &quot;report.md&quot;: &quot;f4459bfde7f5e22197f0dc9c6777c898b634a3e44286671cbe52167623814ce3&quot;,
+    &quot;run.log&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;source-urls.json&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;,
+    &quot;sources.json&quot;: &quot;4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;Native source HTTP and retries unknown; model HTTP budget separately enforced&quot;,
+    &quot;Different model from Codex; no winner inferred&quot;,
+    &quot;Images in upstream metadata do not prove actual downloaded pixels or visual analysis&quot;
+  ],
+  &quot;research_outcome&quot;: &quot;completed&quot;,
+  &quot;source_document_count&quot;: 4,
+  &quot;recorded_usage&quot;: {
+    &quot;input_tokens&quot;: 9387,
+    &quot;output_tokens&quot;: 3639,
+    &quot;total_tokens&quot;: 13026,
+    &quot;complete_for_this_round&quot;: true
+  },
+  &quot;actual_model_http_requests_this_round&quot;: 1,
+  &quot;report_artifact_is_research_report&quot;: true,
+  &quot;input_manifest&quot;: {
+    &quot;task_id&quot;: &quot;de55d12f392a420fb051b436e914c516&quot;,
+    &quot;revision_id&quot;: 8,
+    &quot;scope&quot;: &quot;documents raw saved body only; no generated report/evidence conclusions/images&quot;,
+    &quot;captured_at&quot;: &quot;2026-11-23T10:22:55.022511+00:00&quot;,
+    &quot;documents&quot;: [
+      {
+        &quot;document_id&quot;: &quot;web:6b5926314fba016ceee3854f1f0c7f281bfbad7260915b5e51dfefbee62a88a1&quot;,
+        &quot;url&quot;: &quot;https://www.oymotion.com/product61/189&quot;,
+        &quot;content_bytes&quot;: 3314,
+        &quot;content_sha256&quot;: &quot;2e926de4532aee8973c195944e140fc300a935d40ff219148fb1dda56d95c0d7&quot;
+      },
+      {
+        &quot;document_id&quot;: &quot;web:b382e0f7c34d578b7b22451093f035a43fa827a664dee3ca3690c12c8ca3d474&quot;,
+        &quot;url&quot;: &quot;https://www.linkerbot.cn/&quot;,
+        &quot;content_bytes&quot;: 13799,
+        &quot;content_sha256&quot;: &quot;005fa0d90136be537264e97a8213b7bf62496409715406790d4bf606a1251b32&quot;
+      },
+      {
+        &quot;document_id&quot;: &quot;web:2a8f1bd60f758318a4e57b648756e84525fd22d66fb66ee747ef0e4a5c9335d7&quot;,
+        &quot;url&quot;: &quot;https://shadowrobot.com/dexterous-hand-series/&quot;,
+        &quot;content_bytes&quot;: 5667,
+        &quot;content_sha256&quot;: &quot;68c6d5d8533342b7de37de05bfe3438a2d2fda6b7f1b94c09570e274ff6a51f7&quot;
+      },
+      {
+        &quot;document_id&quot;: &quot;web:28f5db029c96ba8349ff13ad841bde131c1795b3e9a865ccf2509b52ea7cccc7&quot;,
+        &quot;url&quot;: &quot;https://stcn.com/article/detail/4068353.html&quot;,
+        &quot;content_bytes&quot;: 8041,
+        &quot;content_sha256&quot;: &quot;170d4b6b22f3fd5d0eefdc99f12bc259a5a655b06d9d933f09c44716e639cb02&quot;
+      }
+    ]
+  }
+}</pre>
