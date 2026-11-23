@@ -1,0 +1,22 @@
+{
+  "scope": "Settings source capability presentation only",
+  "findings": [
+    "EnhancedSettings fetches its own capabilities; no missing prop",
+    "Empty initial state and silent fetch failure previously both rendered unknown",
+    "Status previously ignored selected backend"
+  ],
+  "changes": [
+    "Explicit loading/failure states with metadata-only retry",
+    "Reuse sourceRoute for selected-backend status",
+    "Keep already-selected public option enabled while preserving unsupported new-option guard; validateCapabilities submission guard unchanged"
+  ],
+  "validation": {
+    "command": "npm --prefix frontend run typecheck",
+    "exit_code": 0
+  },
+  "limits": [
+    "No runtime request-failure cause asserted",
+    "No browser or source/model calls, no services changed"
+  ],
+  "sha256": "9c3fd621e4b476ddc7cf66002645a7767bb5f4ab326a58605b2c2ff770f90ffa"
+}
