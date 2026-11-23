@@ -17,11 +17,19 @@ const slug = (html: string) =>
     .replace(/<[^>]+>/g, '')
     .replace(/&[^;]+;/g, '')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '');
 
-const withHeadingIds = (html: string) =>
-  html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level: string, inner: string) => `<h${level} id="${slug(inner)}">${inner}</h${level}>`);
+export const withHeadingIds = (html: string) => {
+  const used = new Set<string>();
+  return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level: string, inner: string) => {
+    const base = slug(inner) === 's-' ? 's-section' : slug(inner);
+    let id = base, suffix = 2;
+    while (used.has(id)) id = `${base}-${suffix++}`;
+    used.add(id);
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+};
 
 const hostOf = (url: string) => {
   try {
@@ -142,7 +150,7 @@ export function useCitedHtml(markdown: string, sources: RunState['sources'], str
   useEffect(() => {
     let alive = true;
     const cited = numberCitations(streaming ? settled(markdown) : markdown, (url) => numbers.get(sourceKey(url)));
-    markdownToHtml(cited).then((out) => {
+    markdownToHtml(cited, (url) => numbers.get(sourceKey(url))).then((out) => {
       if (alive) setHtml(withHeadingIds(out));
     });
     return () => {

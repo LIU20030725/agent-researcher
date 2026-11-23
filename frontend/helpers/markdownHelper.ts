@@ -37,7 +37,7 @@ export const fixListItemParagraphIssue = (htmlContent: string): string => {
  * @param markdown - The markdown content to convert
  * @returns Promise with the HTML content
  */
-export const markdownToHtml = async (markdown: Compatible | string): Promise<string> => {
+export const markdownToHtml = async (markdown: Compatible | string, numberFor?: (url: string) => number | undefined): Promise<string> => {
   try {
     const result = await remark()
       .use(remarkGfm) // Add GitHub Flavored Markdown support (tables, strikethrough, etc.)
@@ -56,7 +56,28 @@ export const markdownToHtml = async (markdown: Compatible | string): Promise<str
     // dangerouslySetInnerHTML, so it must be sanitized before being returned.
     htmlString = DOMPurify.sanitize(htmlString, {ALLOWED_TAGS:['h1','h2','h3','h4','h5','h6','p','br','hr','pre','code','em','strong','blockquote','ul','ol','li','a','table','thead','tbody','tr','th','td','del'],ALLOWED_ATTR:['href','title','target','rel','colspan','rowspan'],ALLOW_DATA_ATTR:false});
 
-    return htmlString.replace(/href="(?!https?:\/\/|#)[^"]*"/gi,'');
+    htmlString = htmlString.replace(/href="(?!https?:\/\/|#)[^"]*"/gi,'');
+    // Restore only our fixed interaction attributes after sanitization, and only
+    // against the caller's real source map. Never allow arbitrary class/data HTML.
+    if (numberFor) htmlString = htmlString.replace(/<a\b([^>]*)>(\d+)<\/a>/g, (anchor, attrs: string, visible: string) => {
+      const href = attrs.match(/\bhref="([^"]*)"/)?.[1];
+      const marker = attrs.match(/\btitle="research-citation:(\d+)"/)?.[1];
+      const aria = attrs.match(/\baria-label="([^"]*)"/)?.[1];
+      const n = Number(visible);
+      if (!href || marker !== visible || !Number.isSafeInteger(n) || n < 1) return anchor;
+      const decoded = href.replace(/&(?:amp|quot|lt|gt|apos|#39|#\d+|#x[\da-f]+);/gi, (entity: string) => {
+        const named: Record<string,string> = {'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&apos;':"'",'&#39;':"'"};
+        if (named[entity.toLowerCase()]) return named[entity.toLowerCase()];
+        const code = entity.toLowerCase().startsWith('&#x') ? parseInt(entity.slice(3,-1),16) : parseInt(entity.slice(2,-1),10);
+        return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '';
+      });
+      if (!/^https?:\/\//i.test(decoded) || numberFor(decoded) !== n) return anchor;
+      // Values below remain encoded by DOMPurify; only the known prefix is removed.
+      const prefix = `来源 ${n}: `;
+      const label = aria?.startsWith(prefix) ? aria.slice(prefix.length) : `来源 ${n}`;
+      return `<sup class="cites"><a class="cite" href="${href}" data-cite="${n}" data-label="${label}" aria-label="来源 ${n}: ${label}">${n}</a></sup>`;
+    });
+    return htmlString;
   } catch (error) {
     console.error('Error converting Markdown to HTML:', error);
     return ''; // Handle error gracefully, return empty string or default content

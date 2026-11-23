@@ -46,7 +46,7 @@ export function numberCitations(markdown: string, numberFor: (url: string) => nu
       const n = numberFor(url);
       const escape=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
       const safeLabel = escape(label);
-      return `<a class="cite" href="${escape(url)}" data-cite="${n ?? ''}" data-label="${safeLabel}" aria-label="来源 ${n ?? ''}: ${safeLabel}">${n ?? '•'}</a>`;
+      return `<a class="cite" href="${escape(url)}" title="research-citation:${n ?? ''}" data-cite="${n ?? ''}" data-label="${safeLabel}" aria-label="来源 ${n ?? ''}: ${safeLabel}">${n ?? '•'}</a>`;
     });
     return `<sup class="cites">${marks.join('')}</sup>`;
   }));
