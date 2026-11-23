@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><h1>Independent source image checks</h1><pre>{
+  &quot;scope&quot;: &quot;Offline actual image worker and temporary SQLite plus raster; no browser or real image/source/model&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;candidates_no_dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;bounded_raster_formats&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;success&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;stale&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;budget&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;redirect&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;timeout&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;cancel_queued&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;cancel_running&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;passed&quot;: 9,
+  &quot;failed&quot;: 0,
+  &quot;network_attempts&quot;: [],
+  &quot;source_calls&quot;: 0,
+  &quot;model_calls&quot;: 0,
+  &quot;source_hashes&quot;: {
+    &quot;research_service/source_images.py&quot;: &quot;1b0f671d6f519e5de65575e04aef6767557114fc218a34f42beb15c539514fc9&quot;,
+    &quot;research_service/service.py&quot;: &quot;49f267ccef844b1ccd9e9f8ff010d384d02ec0844a79adb8218adb13ea812dbc&quot;,
+    &quot;research_service/app.py&quot;: &quot;17a763cae05a6625b848881b8314e46f719ec6943fd22e949a8114da3a99c645&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;ASGI cache route and browser not yet tested&quot;,
+    &quot;Fake transport does not verify live server MIME, availability or license&quot;
+  ]
+}</pre>

@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><h1>Image API checks</h1><pre>{
+  &quot;scope&quot;: &quot;Offline ASGI cache reads/schema, temporary SQLite, synthetic bytes; no real images/browser&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;strict_request_and_origin&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;cached_read_headers&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;task_asset_isolation&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;corrupt_missing_cache_refused&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;passed&quot;: 4,
+  &quot;failed&quot;: 0,
+  &quot;network_attempts&quot;: [],
+  &quot;model_calls&quot;: 0,
+  &quot;source_calls&quot;: 0,
+  &quot;source_hashes&quot;: {
+    &quot;research_service/app.py&quot;: &quot;17a763cae05a6625b848881b8314e46f719ec6943fd22e949a8114da3a99c645&quot;,
+    &quot;research_service/source_images.py&quot;: &quot;9525c983bbd06f804e406a8fbcacd52f2378d5930940faec68aef333953128d8&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Not browser or live image retrieval&quot;,
+    &quot;Synthetic cache bytes check delivery/hash, raster decode separately tested in013&quot;
+  ]
+}</pre>
