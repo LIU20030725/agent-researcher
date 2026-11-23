@@ -6,7 +6,6 @@ import io
 import os
 from pathlib import Path
 from urllib.parse import urljoin
-from PIL import Image
 from .web import Web, validate_url, MAX_BYTES
 from .bilibili import SourceError
 from .storage import now
@@ -36,6 +35,10 @@ def candidates(soup, page_url, document_id):
 
 
 def raster(body, content_type):
+    try:
+        from PIL import Image
+    except ImportError:
+        raise SourceError('unconfigured','Pillow raster decoder is not installed.') from None
     expected = {'image/png':'PNG','image/jpeg':'JPEG','image/webp':'WEBP'}.get(content_type.split(';')[0].strip().lower())
     if not expected or len(body)>MAX_BYTES:
         raise SourceError('unsupported_image','Only bounded PNG/JPEG/WebP images are supported.')
