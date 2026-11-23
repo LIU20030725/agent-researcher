@@ -1,13 +1,31 @@
 {
-  "freeze": "61287c0",
+  "freeze": "fdd80d1",
   "scope": "Markdown citation sanitization and Chinese report heading anchors",
   "issues": [
-    {"severity":"P1","expected":"Numbered report references open stored evidence","observed_by":"root browser CUA","actual":"Sanitizer removed cite class and data attributes; external URL opened","fix":"Keep restrictive sanitizer; restore fixed interaction markup only after trusted source URL/number verification","status":"code fixed; independent pipeline and deployed browser verification pending"},
-    {"severity":"P1","expected":"Each Chinese TOC entry targets its own heading","observed_by":"root browser CUA","actual":"All Chinese headings collapsed to s-","fix":"Unicode letter/number slugs with deterministic uniqueness suffix and nonempty fallback","status":"code fixed; independent pipeline and deployed browser verification pending"}
+    {
+      "severity": "P1",
+      "expected": "Numbered report references open stored evidence",
+      "observed_by": "root browser CUA",
+      "actual": "Sanitizer removed cite class and data attributes; external URL opened",
+      "fix": "Keep restrictive sanitizer; restore fixed interaction markup only after trusted source URL/number verification",
+      "status": "code fixed and independent pipeline passed; deployed browser verification pending"
+    },
+    {
+      "severity": "P1",
+      "expected": "Each Chinese TOC entry targets its own heading",
+      "observed_by": "root browser CUA",
+      "actual": "All Chinese headings collapsed to s-",
+      "fix": "Unicode letter/number slugs with deterministic uniqueness suffix and nonempty fallback",
+      "status": "code fixed and independent pipeline passed; deployed browser verification pending"
+    }
   ],
   "reproduce": "Render numberCitations output via actual markdownToHtml with the same trusted numberFor mapping; inspect cite attributes. Render repeated Chinese H2/H3 through exported withHeadingIds; inspect unique IDs and TOC targets.",
-  "validation": "Installed TypeScript tsc --noEmit --project frontend/tsconfig.json exit 0",
+  "validation": "Installed TypeScript typecheck exit 0; independent actual Markdown pipeline 020 passed 6/6, report commit aec5e50. Browser acceptance pending.",
   "real_source_calls": 0,
   "model_calls": 0,
-  "limits": ["No services or database mutations by this agent", "No deployed browser success claimed", "Does not establish research quality or benchmark advantage"]
+  "limits": [
+    "No services or database mutations by this agent",
+    "No deployed browser success claimed",
+    "Does not establish research quality or benchmark advantage"
+  ]
 }
