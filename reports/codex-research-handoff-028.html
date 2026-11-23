@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>Codex research handoff 028</title><h1>代码已完成离线回归，真实报告尚未闭合</h1><p>首次真实运行使用2个模型回合、4次来源请求，没有有效证据，未生成报告。第二次复验尚未提交；026失败记录保持不变。</p><p>后端已由主线程重启到新版本。旧前端已停止，新前端启动被自动审批策略拒绝，当前需要用户手动执行原命令。</p><pre>Set-Location -LiteralPath &#x27;H:\codex\skill插件安装\research-codex\frontend&#x27;
+$env:RESEARCH_UI_DIST_DIR=&#x27;.next-codex027&#x27;
+$env:RESEARCH_UI_BACKEND=&#x27;http://127.0.0.1:8765&#x27;
+$env:RESEARCH_UI_ALLOW_WRITES=&#x27;1&#x27;
+npm run start</pre><p>此命令启用对8765后端的写入操作，不是只读预览；启动本身不会提交研究。启动后打开 http://127.0.0.1:3100 ，由主线程继续验证。</p><ul><li><a href="testing-codex-research-024.html">testing-codex-research-024.html</a></li><li><a href="testing-codex-research-ui-025.html">testing-codex-research-ui-025.html</a></li><li><a href="testing-codex-research-live-026.html">testing-codex-research-live-026.html</a></li><li><a href="testing-codex-research-regression-027.html">testing-codex-research-regression-027.html</a></li></ul><pre>{
+  &quot;status&quot;: &quot;implementation_offline_checks_complete_live_report_not_closed_frontend_manual_start_required&quot;,
+  &quot;attribution&quot;: &quot;Runtime state below supplied by root; this handoff performed no network, main DB access, or service startup.&quot;,
+  &quot;implementation&quot;: {
+    &quot;backend&quot;: &quot;684d11c&quot;,
+    &quot;frontend&quot;: &quot;e1388e8&quot;,
+    &quot;regression_commit&quot;: &quot;2cbaadc&quot;
+  },
+  &quot;runtime&quot;: {
+    &quot;backend_port&quot;: 8765,
+    &quot;backend_pid&quot;: 12584,
+    &quot;backend_session&quot;: 85607,
+    &quot;frontend_previous_pid_stopped&quot;: 40496,
+    &quot;frontend_port&quot;: 3100,
+    &quot;frontend_running&quot;: false,
+    &quot;frontend_dist&quot;: &quot;.next-codex027&quot;
+  },
+  &quot;approval_block&quot;: &quot;Automatic policy rejected the original npm run start frontend startup. Root requested user manual execution; no alternative port or wrapper was used.&quot;,
+  &quot;validation&quot;: {
+    &quot;offline_integration&quot;: &quot;20/20&quot;,
+    &quot;offline_ui&quot;: &quot;5/5&quot;,
+    &quot;narrow_regression&quot;: &quot;4/4 groups&quot;,
+    &quot;live_first_run&quot;: &quot;failed: saved_evidence_required; no report&quot;,
+    &quot;live_second_run&quot;: &quot;not_submitted&quot;,
+    &quot;live_model_turns_total&quot;: 2,
+    &quot;live_source_requests_total&quot;: 4,
+    &quot;token_usage&quot;: &quot;unknown&quot;
+  },
+  &quot;command_shell&quot;: &quot;PowerShell&quot;,
+  &quot;manual_command&quot;: &quot;Set-Location -LiteralPath &#x27;H:\\codex\\skill插件安装\\research-codex\\frontend&#x27;\n$env:RESEARCH_UI_DIST_DIR=&#x27;.next-codex027&#x27;\n$env:RESEARCH_UI_BACKEND=&#x27;http://127.0.0.1:8765&#x27;\n$env:RESEARCH_UI_ALLOW_WRITES=&#x27;1&#x27;\nnpm run start&quot;,
+  &quot;manual_command_scope&quot;: &quot;Starts the built frontend on 127.0.0.1:3100 and enables explicitly requested actions against backend 8765. It is not read-only preview. Starting alone does not submit research.&quot;,
+  &quot;next_step&quot;: &quot;User starts original command, root verifies page and submits one separately recorded same-topic live retest. Do not overwrite the first failure or claim successful reports before evidence.&quot;,
+  &quot;reports&quot;: [
+    &quot;testing-codex-research-024.html&quot;,
+    &quot;testing-codex-research-ui-025.html&quot;,
+    &quot;testing-codex-research-live-026.html&quot;,
+    &quot;testing-codex-research-regression-027.html&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Offline/mock tests do not establish real report quality.&quot;,
+    &quot;First live run did demonstrate planning, relevance exclusion, one supplement and bounded refusal without evidence.&quot;,
+    &quot;No extra source/model requests were made for this handoff.&quot;
+  ]
+}</pre>

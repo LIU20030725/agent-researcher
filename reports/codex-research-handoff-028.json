@@ -1,0 +1,14 @@
+{
+  "status": "implementation_offline_checks_complete_live_report_not_closed_frontend_manual_start_required",
+  "attribution": "Runtime state below supplied by root; this handoff performed no network, main DB access, or service startup.",
+  "implementation": {"backend": "684d11c", "frontend": "e1388e8", "regression_commit": "2cbaadc"},
+  "runtime": {"backend_port": 8765, "backend_pid": 12584, "backend_session": 85607, "frontend_previous_pid_stopped": 40496, "frontend_port": 3100, "frontend_running": false, "frontend_dist": ".next-codex027"},
+  "approval_block": "Automatic policy rejected the original npm run start frontend startup. Root requested user manual execution; no alternative port or wrapper was used.",
+  "validation": {"offline_integration": "20/20", "offline_ui": "5/5", "narrow_regression": "4/4 groups", "live_first_run": "failed: saved_evidence_required; no report", "live_second_run": "not_submitted", "live_model_turns_total": 2, "live_source_requests_total": 4, "token_usage": "unknown"},
+  "command_shell": "PowerShell",
+  "manual_command": "Set-Location -LiteralPath 'H:\\codex\\skill插件安装\\research-codex\\frontend'\n$env:RESEARCH_UI_DIST_DIR='.next-codex027'\n$env:RESEARCH_UI_BACKEND='http://127.0.0.1:8765'\n$env:RESEARCH_UI_ALLOW_WRITES='1'\nnpm run start",
+  "manual_command_scope": "Starts the built frontend on 127.0.0.1:3100 and enables explicitly requested actions against backend 8765. It is not read-only preview. Starting alone does not submit research.",
+  "next_step": "User starts original command, root verifies page and submits one separately recorded same-topic live retest. Do not overwrite the first failure or claim successful reports before evidence.",
+  "reports": ["testing-codex-research-024.html", "testing-codex-research-ui-025.html", "testing-codex-research-live-026.html", "testing-codex-research-regression-027.html"],
+  "limits": ["Offline/mock tests do not establish real report quality.", "First live run did demonstrate planning, relevance exclusion, one supplement and bounded refusal without evidence.", "No extra source/model requests were made for this handoff."]
+}
