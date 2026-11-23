@@ -1,0 +1,124 @@
+[
+  {
+    "task_id": "fixture",
+    "revision_id": 1,
+    "status": "partial",
+    "brief": {
+      "query": "Keep query Sources / Gaps 用户原文",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [
+        "Keep Hard conditions (unverified)"
+      ],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "official",
+      "patents_backend": "serpapi",
+      "local_files": [],
+      "source_urls": [],
+      "discovery_mode": null,
+      "host_discovery": null,
+      "sources": [
+        "web"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "documents": [],
+    "evidence": [],
+    "gaps": [
+      "web: Task call limit reached; no request sent."
+    ],
+    "source_runs": [],
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    },
+    "report": "# Keep query Sources / Gaps 用户原文\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Keep Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent."
+  },
+  {
+    "task_id": "fixture",
+    "revision_id": 1,
+    "status": "partial",
+    "brief": {
+      "query": "Keep query Sources / Gaps 用户原文",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [
+        "Keep Hard conditions (unverified)"
+      ],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "official",
+      "patents_backend": "serpapi",
+      "local_files": [],
+      "source_urls": [],
+      "discovery_mode": null,
+      "host_discovery": null,
+      "sources": [
+        "web"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "documents": [
+      {
+        "document_id": "d1",
+        "platform": "web",
+        "title": "Original source title Sources Gaps",
+        "url": "https://example.invalid/original",
+        "description": "Original source description",
+        "read_depth": "page_text",
+        "published_at": null
+      }
+    ],
+    "evidence": [],
+    "gaps": [
+      "web: Task call limit reached; no request sent."
+    ],
+    "source_runs": [],
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [
+        "d1"
+      ],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true
+    },
+    "report": "# Keep query Sources / Gaps 用户原文\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- Keep Hard conditions (unverified)\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n- Original source title Sources Gaps — https://example.invalid/original (page_text) — 当前过滤后候选；相关性与硬条件未核实\n\n## Gaps\n- web: Task call limit reached; no request sent."
+  }
+]

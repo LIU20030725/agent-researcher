@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>系统中文提示与历史状态修复 048</title><style>body{font:16px/1.7 system-ui;max-width:960px;margin:40px auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eee7d8;padding:24px}</style><h1>存量固定模板与历史状态展示修复</h1><pre>{
+  &quot;batch&quot;: &quot;048&quot;,
+  &quot;scope&quot;: &quot;仅展示层：旧固定采集模板中文映射、系统诊断中文主提示、历史未知状态和重试禁用；无数据库迁移&quot;,
+  &quot;legacy_report_proof&quot;: [
+    &quot;brief.generate_report 必须严格为 false，且没有 model_run&quot;,
+    &quot;按所选版本的需求、文档、已保存排除信息和缺口重建旧模板，必须与原报告逐字相同&quot;,
+    &quot;当前版本保留旧报告时，仅接受 report 完全相同且能重建匹配的历史记录；历史页面不借用其他版本数据&quot;,
+    &quot;仅重写模板固定标题/说明与已确认系统消息，需求/条件/来源标题和URL原样插入&quot;,
+    &quot;不匹配则保持原报告；原始报告折叠可查看，JSON及Markdown导出保持原内容&quot;
+  ],
+  &quot;system_messages&quot;: &quot;仅协议系统字段采用精确消息字典；已知预算/修订/保留报告/来源恢复422提供中文解释；未映射原始诊断保留折叠；不对任意来源或模型正文应用翻译。&quot;,
+  &quot;history&quot;: &quot;taskRun 缺失/未识别状态映射 unknown；原版阶段和浏览器标题显示状态未记录；Sheet 的重新开始/重试按钮在无回调时禁用，历史传入无重启回调。&quot;,
+  &quot;checks&quot;: {
+    &quot;typecheck&quot;: &quot;npm run typecheck --prefix frontend: exit0&quot;,
+    &quot;targeted&quot;: &quot;node scripts/check_next_system_presentation.cjs: 6 groups passed&quot;,
+    &quot;executed&quot;: &quot;真实后端纯固定模板函数生成合成fixture；TS纯函数；ErrorNotice React服务端静态渲染；无浏览器&quot;,
+    &quot;static_only&quot;: &quot;历史重启按钮禁用接线为源码断言，尚未真实CUA点击/键盘复验&quot;
+  },
+  &quot;not_done&quot;: [
+    &quot;没有构建 .next 或 .next-verify&quot;,
+    &quot;没有启动/停止服务或双控浏览器&quot;,
+    &quot;没有主库读写或迁移&quot;,
+    &quot;没有来源或模型调用&quot;
+  ],
+  &quot;next&quot;: &quot;交root构建非运行目录.next并切换同3100后，复验079存量任务V1、当前报告提示、零预算恢复422和折叠原文。&quot;
+}</pre></html>

@@ -1,4 +1,6 @@
 'use client';
+import {toIssue} from '@/lib/research/systemPresentation';
+import {ErrorNotice} from './SystemNotice';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -45,7 +47,7 @@ export default function HomeScreen({
   const [dragging, setDragging] = useState(false);
   const [note, setNote] = useState('');
   const [starting, setStarting] = useState(false);
-  const [problem, setProblem] = useState('');
+  const [problem, setProblem] = useState<any>('');
 
   const offline = backend.status === 'offline';
   const mcpBroken = false;
@@ -78,7 +80,7 @@ export default function HomeScreen({
       setStarting(false);startLock.current=false;
       return setProblem(e instanceof Error ? e.message : String(e));
     }
-    try {const existing=await api('/api/research');const tasks=Array.isArray(existing)?existing:existing.tasks||[];if(tasks.some((t:any)=>['queued','running'].includes(t.status)))throw Error("已有本地任务正在运行。请先从最近研究中打开该任务。");const b=card(question.trim(),brief);await validateCapabilities(b);const task=await api('/api/research',b);router.push('/research/'+task.task_id);}catch(e){setProblem(String(e));setStarting(false);startLock.current=false;}
+    try {const existing=await api('/api/research');const tasks=Array.isArray(existing)?existing:existing.tasks||[];if(tasks.some((t:any)=>['queued','running'].includes(t.status)))throw Error("已有本地任务正在运行。请先从最近研究中打开该任务。");const b=card(question.trim(),brief);await validateCapabilities(b);const task=await api('/api/research',b);router.push('/research/'+task.task_id);}catch(e){setProblem(toIssue(e));setStarting(false);startLock.current=false;}
   };
 
   return (
@@ -172,11 +174,7 @@ export default function HomeScreen({
               </div>
             </div>
           </div>
-          {problem && (
-            <p role="alert" className="mt-3 text-[14px] leading-snug text-rubric">
-              {problem}
-            </p>
-          )}
+          <ErrorNotice issue={problem}/>
           {offline && (
             <p role="alert" className="mt-3 text-[14px] leading-snug text-rubric">
               所选本地后端不可用，请在设置中检查连接配置。

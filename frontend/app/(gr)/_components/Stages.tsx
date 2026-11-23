@@ -4,6 +4,7 @@ import { FaviconStack } from './Favicon';
 import { clock } from './ui';
 
 export const statusWord: Record<RunState['status'], string> = {
+  unknown: '状态未记录',
   idle: "就绪",
   researching: "研究中",
   review: "等待确认",

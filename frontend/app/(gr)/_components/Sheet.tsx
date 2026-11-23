@@ -296,7 +296,7 @@ function Stopped({ run, onRestart }: { run: RunState; onRestart?: () => void }) 
         {run.report && "已有草稿保留在下方，来源显示在侧栏。"}
       </p>
       <div className="mt-5 flex flex-wrap items-center gap-4">
-        <button type="button" className="gr-btn" onClick={onRestart}>
+        <button type="button" className="gr-btn" disabled={!onRestart} onClick={onRestart}>
           重新开始
         </button>
         <Link href={links.home} className="text-[14px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">
@@ -470,6 +470,7 @@ export default function Sheet({
         <p className="gr-meta">{date}</p>
       </header>
 
+      {run.status==='unknown'&&<p role="status" className="mt-6 border-y border-rule py-3 text-sm text-ink-2">此记录未保存运行状态，不能据此判断已停止或已完成。历史快照仅供查看。</p>}
       {(run.status === 'collected' || run.status === 'partial') && (
         <p role="status" className="mt-6 border-y border-rule py-3 text-sm text-ink-2">
           {run.status === 'collected'
@@ -512,7 +513,7 @@ export default function Sheet({
               <p className="mt-4 max-w-[34em] text-[16px] leading-relaxed text-ink">{failureHint(run.error ?? '')}</p>
               <p className="mt-3 break-words font-code text-[11.5px] leading-relaxed text-ink-3">{run.error}</p>
               <div className="mt-5 flex flex-wrap items-center gap-4">
-                <button type="button" className="gr-btn" onClick={onRestart}>
+                <button type="button" className="gr-btn" disabled={!onRestart} onClick={onRestart}>
                   重试
                 </button>
                 <a href="https://docs.gptr.dev/docs/gpt-researcher/gptr/config" className="text-[14px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">

@@ -1,16 +1,17 @@
+import {apiIssue,reportPresentation,systemMessage} from './systemPresentation';
 import {uiLabel} from './labels';
 import type {BriefValue} from './brief';
 import {reduceRun, type RunState} from './run';
 export type Task=Record<string,any>;
 export const active=(t:Task)=>['queued','running'].includes(t.status);
-export async function api(path:string,data?:unknown):Promise<any>{const r=await fetch('/api/local'+path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),cache:'no-store'});const v=await r.json();if(!r.ok)throw new Error('请求未完成（HTTP '+r.status+'）。后端原始详情：'+(typeof v.detail==='string'?v.detail:JSON.stringify(v.detail||v)));return v;}
+export async function api(path:string,data?:unknown):Promise<any>{const r=await fetch('/api/local'+path,{method:data===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data),cache:'no-store'});const v=await r.json();if(!r.ok){const issue=apiIssue(r.status,v);throw Object.assign(new Error(issue.message),{detail:issue.detail})}return v;}
 export function card(query:string,brief:BriefValue){const e=brief.enhanced||{};const selected=e.sources||['web'];const sources=brief.report_source==='local'?['local']:brief.report_source==='hybrid'?[...new Set([...selected,'local'])]:selected.filter((s:string)=>s!=='local');return {...e,query,sources,report_type:brief.report_type,tone:brief.tone,query_domains:brief.domains,max_source_calls:e.max_source_calls??0,max_results:e.max_results??2,generate_report:e.generate_report??false};}
 export async function validateCapabilities(value:Task){const c=await api('/api/sources');if(value.host_discovery&&!c.web?.host_discovery)throw new Error('后端不支持宿主发现记录，未丢弃任何字段。');for(const name of ['youtube','patents'])if(value[name+'_backend']==='public'&&!c[name]?.backends?.public)throw new Error('后端未声明 '+uiLabel(name)+' 的公开来源接口。');return c;}
 export function taskRun(task:Task):RunState{
  const r=reduceRun(task.brief?.query||'研究',[]);const busy=active(task);const full=task.status==='completed'&&task.model_run?.status==='success';
- r.status=busy?(task.model_run?.status==='running'?'writing':'researching'):full?'done':task.status==='completed'?'collected':task.status==='partial'?'partial':task.status==='failed'?'failed':'stopped';
- r.report=typeof task.report==='string'?task.report:'';r.words=r.report.trim()?r.report.trim().split(/\s+/).length:0;r.sections=(r.report.match(/^## /gm)||[]).length;
- r.error=task.status==='failed'?(task.gaps||[]).join('; '):undefined;
+ r.status=busy?(task.model_run?.status==='running'?'writing':'researching'):full?'done':task.status==='completed'?'collected':task.status==='partial'?'partial':task.status==='failed'?'failed':['cancelled','canceled','stopped'].includes(task.status)?'stopped':'unknown';
+ r.report=reportPresentation(task).text;r.words=r.report.trim()?r.report.trim().split(/\s+/).length:0;r.sections=(r.report.match(/^## /gm)||[]).length;
+ r.error=task.status==='failed'?(task.gaps||[]).map((g:string)=>systemMessage(g)||'存在系统诊断，请查看缺口中的原始记录。').join('；'):undefined;
  r.subqueries=task.brief?.outline||[];r.questions=r.subqueries.map(text=>({text,status:'queued'}));
  r.sources=(task.documents||[]).filter((d:Task)=>{try{return ['http:','https:'].includes(new URL(d.url).protocol)}catch{return false}}).map((d:Task,i:number)=>({n:i+1,url:d.url,domain:new URL(d.url).hostname,path:new URL(d.url).pathname,addedAt:0,cited:false,citations:0}));r.pagesScraped=(task.documents||[]).length;
  r.activity=(task.source_runs||[]).map((s:Task)=>({t:0,kind:'read',text:`${uiLabel(s.platform)} · ${uiLabel(s.operation||'configuration')} · ${uiLabel(s.status)}`}));r.log=r.activity.map(a=>({t:0,key:'source',text:a.text}));
