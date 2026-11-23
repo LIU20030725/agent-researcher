@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-LABELS = {"failed_no_evidence":"采集无证据，未形成报告", "pending":"待完成", "not_run":"未运行", "running":"运行中", "completed":"已完成", "partial":"部分完成", "failed":"未完成", "unknown":"未知", "reviewed":"已审阅", "unreviewed":"待审阅"}
+LABELS = {"no_sources_not_report":"无来源，未形成研究报告", "failed_no_evidence":"采集无证据，未形成报告", "pending":"待完成", "not_run":"未运行", "running":"运行中", "completed":"已完成", "partial":"部分完成", "failed":"未完成", "unknown":"未知", "reviewed":"已审阅", "unreviewed":"待审阅"}
 DIMENSIONS = [("task_completion","任务完成度"),("coverage","内容与资源覆盖"),("freshness","时效性"),("traceability","可追溯性"),("decision_value","决策价值"),("images","图片与图表"),("limitations","冲突与证据缺口")]
 def esc(value):
     return html.escape(str(value if value is not None else "未记录"))
@@ -48,7 +48,7 @@ def sample_appendix(samples,base):
         digest=hashlib.sha256(report.encode("utf-8")).hexdigest()
         if sample.get("report_sha256") and digest!=sample["report_sha256"]: raise ValueError("Sample hash mismatch")
         sources=''.join('<li>'+source_link(x.get("url"),x.get("title"))+'</li>' for x in sample.get("sources",[]))
-        output.append('<article class="paper"><span class="eyebrow">附录 · 不参与本轮排名</span><h2>'+esc(sample.get("name","已有人工辅助样本"))+'</h2><p>'+esc(sample.get("scope"))+'</p><p>原始问题：'+esc(sample.get("original_query"))+'</p>'+bullets(sample.get("review_notes",[]))+'<details><summary>展开已有报告全文</summary><div class="report">'+esc(report)+'</div><small class="hash">SHA-256 '+digest+'</small></details><details><summary>原样本来源</summary><ol>'+sources+'</ol></details></article>')
+        output.append('<article class="paper"><span class="eyebrow">附录 · 不参与本轮排名</span><h2>'+esc(sample.get("name","已有人工辅助样本"))+'</h2><p>'+esc(sample.get("scope"))+'</p><p>原始问题：'+esc(sample.get("original_query"))+'</p>'+bullets(sample.get("review_notes",[]))+'<details><summary>展开已有报告全文</summary><div class="report">'+esc(report or '真实样本待归档，未计分。')+'</div><small class="hash">SHA-256 '+digest+'</small></details><details><summary>原样本来源</summary><ol>'+sources+'</ol></details></article>')
     return '<section>'+''.join(output)+'</section>' if output else ''
 
 def audit_table(audit):

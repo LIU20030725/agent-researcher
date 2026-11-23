@@ -4,14 +4,15 @@
   "cutoff": "2026-11-23T23:59:59+08:00",
   "prompt": "请用中文调研“机器人灵巧手行业的发展情况”，资料截止日期统一为 2026-11-23，时区 Asia/Shanghai。以中国市场为主，并比较国际代表产品。写一份约 1800–2500 中文字的决策报告，说明：行业商业化阶段与主要需求；产业链；至少 6 家代表企业及可核实产品差异；腱绳、连杆、直驱等技术路线的取舍；触觉与控制/数据瓶颈；量产、订单、产能、实际交付和工业落地的区别；近期变化；机会、风险、证据冲突与未知。对关键参数和商业化数字提供可定位来源，区分企业自述、独立报道与推断，不给无法核实的市占率排名。\n\n请尽可能覆盖官网/公告、独立行业报道、研究论文、视频平台、专利，以及 X 等社交信息；在资源覆盖表中分别说明实际搜索、实际读取、访问失败和未执行。视频仅有标题/封面/简介时不得声称看过内容；专利仅有摘要时不得声称核对权利要求。图片只在来源可追溯且确实取得时使用，标明图片来源、用途和未进行视觉分析的限制；没有可靠图片时明确说明，不生成装饰图。图表只能使用可追溯、口径可比的数值。不要为了达到平台或图片数量而加入无关资料。不得使用额外收费的搜索、数据、图片或代理服务。结尾给出最影响当前判断的三项证据缺口和下一步验证建议。",
   "review": {
-    "status": "pending",
-    "headline": "Codex原生已交付报告；增强版采集失败；原版仍待完成",
+    "status": "reviewed",
+    "headline": "本轮自动完成任务，Codex原生是唯一交付完整报告的一路",
     "findings": [
-      "Codex原生报告结构完整度较旧增强辅助样本更高，但root抽查已发现ROH-A002重量参数与引用官网不符。",
-      "增强版本轮完整需求直接进入平台查询，未取得证据，不能用旧辅助报告替换。",
-      "原版 GPT Researcher 仍待产物；模型与token预算不等额，不发布总体胜负。"
+      "Codex原生本轮任务交付最好，具有七企业比较、产业链、商业口径和验证建议；但抽查发现重量错误与配置口径问题，不能直接当作已核实选型依据。",
+      "增强版未取得证据；原版正式第二轮同样无来源、未成稿。两者没有报告文本可作质量排名，不代表产品普遍优劣。",
+      "模型、工具、介入和token预算不严格等额；仅是这个问题、这次配置的产品观察。",
+      "下方辅助写作样本用于比较提供既有资料后的表达，不与本轮端到端结果混算。"
     ],
-    "method": "署名文本审阅与root局部网页抽查，非盲评；正式claim清单及原版产物待归档。"
+    "method": "署名结构审阅与root局部事实抽查，非盲评；无强制百分制，不按界面或图片数量判胜。"
   },
   "runs": [
     {
@@ -83,25 +84,53 @@
     {
       "id": "upstream",
       "name": "原版 GPT Researcher",
-      "status": "pending",
+      "status": "no_sources_not_report",
       "report": null,
-      "report_path": null,
-      "report_sha256": null,
+      "summary": "正式第二轮完成检索流程，但未取得来源/上下文，未形成研究报告；不能据此给其成稿质量排名。",
       "configuration": {
-        "model": null,
-        "collection": null,
-        "interventions": null
+        "model": "deepseek-v4.1-flash-1017，经用户既有API网关；与Codex模型不同",
+        "collection": "固定原版ddd4db3；DuckDuckGo，keyword上下文筛选，原版流程",
+        "interventions": "保留第一轮空模型响应失败；显式第二轮修正调用计数并关闭thinking以适配输出上限。不是无干预单次运行。"
       },
+      "budget_note": "正式第二轮3,389 token（输入1,058 / 输出2,331），2次模型HTTP；另有首轮失败用量未知、诊断49 token，不能将3,389称为整个原版实验总成本。",
       "budget": {
-        "elapsed_seconds": null,
-        "input_tokens": null,
-        "output_tokens": null,
-        "source_request_attempts": null,
-        "incremental_non_token_cost": null
+        "round2_elapsed_seconds": 44.565,
+        "round2_usage": {
+          "input_tokens": 1058,
+          "output_tokens": 2331,
+          "total_tokens": 3389,
+          "complete_for_this_round": true
+        },
+        "round2_model_http": 2,
+        "first_attempt_usage": null,
+        "diagnostic_tokens": 49,
+        "source_http_requests": null,
+        "source_document_count": 0,
+        "non_token_cost_note": "未启用收费服务；API token账单价格未知；底层DDGS请求数未完整观测"
       },
       "sources": [],
-      "assessment": {},
-      "limits": []
+      "assessment": {
+        "task_completion": {
+          "status": "reviewed",
+          "value": "未交付研究报告",
+          "reason": "正式来源列表和上下文为空，artifact虽有report.md但明确不是研究报告。"
+        },
+        "coverage": {
+          "status": "reviewed",
+          "value": "正式来源0份",
+          "reason": "正式搜索返回空；先行短词连通性探针的3结果未纳入正式上下文，不能冒充成功采集。"
+        },
+        "traceability": {
+          "status": "reviewed",
+          "value": "失败过程有记录，成稿引用不适用",
+          "reason": "保留首轮、诊断及第二轮；无正文报告可审。"
+        }
+      },
+      "limits": [
+        "报告写作质量本轮无法排名，不据此推断原版产品普遍无效。",
+        "模型不同、两轮及诊断介入、预算不等额。",
+        "原版资料辅助写作样本另归S附录，不替代此E结果。"
+      ]
     },
     {
       "id": "native",
@@ -282,6 +311,16 @@
         "documents": 4,
         "cached_image_records": 1
       }
+    },
+    {
+      "name": "原版 GPT Researcher：同资料辅助写作样本（S）",
+      "scope": "待产物。将使用与旧增强样本相同4份已存正文和原短问题，仅调用原版write_report；不重新检索、不读取增强成稿，不替代上方E失败结果。",
+      "original_query": "调研一下机器人灵巧手行业的发展情况",
+      "report": null,
+      "sources": [],
+      "review_notes": [
+        "本附录尚待真实写作产物，不能按空报告评分。"
+      ]
     }
   ],
   "claim_audit": {
