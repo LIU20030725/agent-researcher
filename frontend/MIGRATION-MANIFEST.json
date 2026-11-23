@@ -22,7 +22,7 @@
     },
     {
       "path": "app/(gr)/_components/Brief.tsx",
-      "sha256": "9852266f6bc031eb04b9e14911d4f37e72837bc55b926ef39a006b49c3dafc31",
+      "sha256": "d8ccbb4485bf5fad096209fc9f6da068654e218c88379e95440b411be0cc6629",
       "upstream_sha256": "46885a0d504fffcb691d3671b079b545628fedb2ce27c168e561e8c9d6726c82",
       "change": "adapted"
     },

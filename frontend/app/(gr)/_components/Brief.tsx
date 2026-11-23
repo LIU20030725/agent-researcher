@@ -73,8 +73,13 @@ function Choice({
   const current = options.find((o) => o.value === value) ?? options[0];
 
   useEffect(() => {
-    if (open) root.current?.querySelector<HTMLElement>('[aria-selected="true"] button')?.focus({ preventScroll: true });
+    if (open) root.current?.querySelector<HTMLElement>('[role="option"][aria-selected="true"]')?.focus({ preventScroll: true });
   }, [open, root]);
+
+  const closeAndFocus = () => {
+    setOpen(false);
+    root.current?.querySelector<HTMLElement>('[aria-haspopup="listbox"]')?.focus({ preventScroll: true });
+  };
 
   return (
     <span ref={root} className="relative inline-block">
@@ -86,6 +91,12 @@ function Choice({
         aria-controls={id}
         aria-label={`${label}: ${current.label}`}
         onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            setOpen(true);
+          }
+        }}
       >
         {current.label}
       </button>
@@ -94,16 +105,39 @@ function Choice({
           id={id}
           role="listbox"
           aria-label={label}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              e.stopPropagation();
+              closeAndFocus();
+              return;
+            }
+            const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+            const index = items.indexOf(document.activeElement as HTMLButtonElement);
+            const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1
+              : e.key === 'ArrowDown' ? (index + 1) % items.length
+              : e.key === 'ArrowUp' ? (index - 1 + items.length) % items.length : null;
+            if (next !== null && items.length) {
+              e.preventDefault();
+              items[next].focus({ preventScroll: true });
+            }
+          }}
           data-popover
           className={`${popoverPanel} gr-scroll left-[-14px] max-h-[min(360px,60vh)] w-[min(300px,calc(100vw-24px))] overflow-auto py-2`}
         >
           {options.map((o) => (
-            <li key={o.value} role="option" aria-selected={o.value === value}>
+            <li key={o.value} role="none">
               <button
                 type="button"
+                role="option"
+                aria-selected={o.value === value}
+                tabIndex={-1}
                 onClick={() => {
                   onChange(o.value);
-                  setOpen(false);
+                  closeAndFocus();
                 }}
                 className="flex w-full items-start gap-3 px-4 py-2.5 text-left outline-none transition-colors hover:bg-paper focus-visible:bg-paper"
               >
