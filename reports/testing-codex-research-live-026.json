@@ -1,0 +1,447 @@
+{
+  "task": {
+    "task_id": "105cca66c8adf658f589396ae389e1f6",
+    "revision_id": 1,
+    "status": "partial",
+    "created_at": "2026-11-23T14:23:33.511404+00:00",
+    "updated_at": "2026-11-23T14:24:41.426345+00:00",
+    "brief": {
+      "query": "比较机器人灵巧手的视觉触觉与电阻式触觉方案，说明感知原理、集成限制和已有论文/专利证据；没有实测就保留未知。",
+      "purpose": "",
+      "preferences": [],
+      "region": "",
+      "language": "",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [],
+      "exclusions": [],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "public",
+      "patents_backend": "public",
+      "local_files": [],
+      "source_urls": [],
+      "discovery_mode": null,
+      "host_discovery": null,
+      "sources": [
+        "patents",
+        "arxiv"
+      ],
+      "max_source_calls": 4,
+      "max_results": 1
+    },
+    "source_runs": [
+      {
+        "platform": "arxiv",
+        "operation": "search",
+        "query": "robot dexterous hand vision-based tactile resistive tactile sensing integration",
+        "status": "rate_limited",
+        "started_at": "2026-11-23T14:23:50.012728+00:00",
+        "backend_version": "arxiv-atom-v1",
+        "result_count": 0,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "error": "arXiv rate limited; no retry.",
+        "finished_at": "2026-11-23T14:23:51.141188+00:00"
+      },
+      {
+        "platform": "patents",
+        "operation": "search",
+        "query": "robotic dexterous hand optical tactile resistive sensor finger integration",
+        "status": "success",
+        "started_at": "2026-11-23T14:23:51.161688+00:00",
+        "backend_version": "google-patents-public-v1",
+        "result_count": 1,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+        "finished_at": "2026-11-23T14:23:54.441674+00:00"
+      },
+      {
+        "platform": "patents",
+        "operation": "fetch",
+        "query": "robotic dexterous hand optical tactile resistive sensor finger integration",
+        "status": "success",
+        "started_at": "2026-11-23T14:23:54.456674+00:00",
+        "backend_version": "google-patents-public-v1",
+        "result_count": 1,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "request_accounting": "at_most_one_GET_per_persisted_reservation; no_retry",
+        "finished_at": "2026-11-23T14:23:58.597147+00:00"
+      },
+      {
+        "platform": "arxiv",
+        "operation": "search",
+        "query": "dexterous hand optical tactile piezoresistive sensor experiments",
+        "status": "network_error",
+        "started_at": "2026-11-23T14:24:15.991954+00:00",
+        "backend_version": "arxiv-atom-v1",
+        "result_count": 0,
+        "retries": 0,
+        "provider_requests": 1,
+        "quota_reservation": null,
+        "error": "arXiv network request failed; no retry.",
+        "finished_at": "2026-11-23T14:24:41.394348+00:00"
+      }
+    ],
+    "documents": [
+      {
+        "document_id": "patents:CN115723688B",
+        "platform": "patents",
+        "original_id": "CN115723688B",
+        "provider": "google_patents_public",
+        "backend_version": "google-patents-public-v1",
+        "url": "https://patents.google.com/patent/CN115723688B/en",
+        "title": "Operating unit for a commercial vehicle",
+        "author": [
+          "S.卡利贝",
+          "R.布切尔",
+          "U.格哈特"
+        ],
+        "inventors": [
+          "S.卡利贝",
+          "R.布切尔",
+          "U.格哈特"
+        ],
+        "assignees": [
+          "Ai Lebao Two Cos"
+        ],
+        "publication_number": "CN115723688B",
+        "language": "en",
+        "priority_date": "2021-08-30",
+        "filing_date": "2022-08-29",
+        "published_at": "2024-12-31",
+        "fetched_at": "2026-11-23T14:23:58.597147+00:00",
+        "family_id": null,
+        "abstract": "The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.",
+        "snippet": null,
+        "description": "The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.",
+        "claims": [],
+        "claim_locations": [],
+        "read_depth": "abstract",
+        "claims_status": "ambiguous_not_accepted",
+        "query": "robotic dexterous hand optical tactile resistive sensor finger integration",
+        "raw": {
+          "title": "Operating unit for a commercial vehicle",
+          "publication_number": "CN115723688B",
+          "priority_date": "2021-08-30",
+          "filing_date": "2022-08-29",
+          "publication_date": "2024-12-31",
+          "abstract": "The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.",
+          "claims": [],
+          "public_fields": {
+            "publication_number": "CN115723688B",
+            "date_texts": {
+              "priority_date": "2021-08-30",
+              "filing_date": "2022-08-29",
+              "publication_date": "2024-12-31"
+            }
+          },
+          "response_sha256": "b066381c4069dd711179108f0843ab0606bf2667e5907b18ed3b9754211f64f5",
+          "html_bytes": 151007,
+          "http_requests": 1,
+          "extraction": {
+            "claim_nodes": 0,
+            "all_div_claim_nodes": 0,
+            "claim_text_nodes": 0,
+            "declared_count": 6,
+            "issues": [
+              "claim_count_mismatch"
+            ],
+            "abstract_nodes": 1
+          },
+          "claims_text_sha256": []
+        },
+        "available": {
+          "title": true,
+          "abstract": true,
+          "snippet": false,
+          "claims": false,
+          "priority_date": true,
+          "published_at": true,
+          "inventors": true,
+          "assignees": true
+        },
+        "content_hash": "33ff1415d68a74dc199bb74148021b732104bdc5145fe6a221b9cbf13c5ca511",
+        "evidence_ids": [
+          "954dc692dcf4c5a42f16e3f2",
+          "847600577e1a9a6141e8b7b7"
+        ],
+        "evidence_coverage": {
+          "schema_version": 2,
+          "fields": [
+            {
+              "field": "title",
+              "read_chars": 39,
+              "covered_chars": 39,
+              "covered_ranges": [
+                [
+                  0,
+                  39
+                ]
+              ],
+              "omitted_ranges": []
+            },
+            {
+              "field": "description",
+              "read_chars": 664,
+              "covered_chars": 664,
+              "covered_ranges": [
+                [
+                  0,
+                  664
+                ]
+              ],
+              "omitted_ranges": []
+            }
+          ],
+          "read_chars": 703,
+          "covered_chars": 703,
+          "complete": true,
+          "stored_windows": 2,
+          "per_document_limit": 32,
+          "task_limit": 240,
+          "scope": "enumerated_source_fields_not_verified_reading_or_semantic_support"
+        },
+        "source_group_ids": [],
+        "source_independence": "unverified",
+        "patent_family_status": "unknown"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "954dc692dcf4c5a42f16e3f2",
+        "document_id": "patents:CN115723688B",
+        "quote": "Operating unit for a commercial vehicle",
+        "locator": {
+          "field": "title",
+          "start": 0,
+          "end": 39,
+          "line_start": 1,
+          "line_end": 1
+        },
+        "read_depth": "abstract",
+        "evidence_schema_version": 2,
+        "source_field_hash": "624c6ef21f4e41dd4e29fb06582c0bb275d9da3457d7232188a04a59b71383f7",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      },
+      {
+        "evidence_id": "847600577e1a9a6141e8b7b7",
+        "document_id": "patents:CN115723688B",
+        "quote": "The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.",
+        "locator": {
+          "field": "description",
+          "start": 0,
+          "end": 664,
+          "line_start": 1,
+          "line_end": 1
+        },
+        "read_depth": "abstract",
+        "evidence_schema_version": 2,
+        "source_field_hash": "e87a60e3305f9d95d2ac87b455b939c33bd857cbc704bf94765cd427832d5d16",
+        "supports": "observed_source_text_only",
+        "unknowns": [
+          "No semantic condition judgment has been verified."
+        ]
+      }
+    ],
+    "report": "",
+    "gaps": [
+      "arxiv: arXiv rate limited; no retry.",
+      "arxiv: arXiv network request failed; no retry."
+    ],
+    "revisions": [],
+    "calls_reserved": 4,
+    "request_origin": "codex_research",
+    "codex_research": {
+      "status": "failed",
+      "phase": "finished",
+      "model": "gpt-5.6-sol",
+      "max_turns": 3,
+      "turns_reserved": 2,
+      "turns": [
+        {
+          "kind": "plan",
+          "status": "success",
+          "started_at": "2026-11-23T14:23:33.691404+00:00",
+          "finished_at": "2026-11-23T14:23:49.990225+00:00"
+        },
+        {
+          "kind": "review",
+          "status": "success",
+          "started_at": "2026-11-23T14:23:58.622647+00:00",
+          "finished_at": "2026-11-23T14:24:15.967455+00:00"
+        }
+      ],
+      "plan": {
+        "objective": "比较机器人灵巧手的视觉触觉与电阻式触觉方案，核查其感知原理、集成限制及论文/专利证据；对缺乏实测的数据明确标为未知。",
+        "queries": [
+          {
+            "platform": "arxiv",
+            "question": "查找直接比较或分别验证灵巧手视觉触觉、电阻式触觉的论文证据，提取感知原理、集成限制与实测结果。",
+            "query": "robot dexterous hand vision-based tactile resistive tactile sensing integration",
+            "max_results": 1
+          },
+          {
+            "platform": "patents",
+            "question": "查找用于机器人灵巧手的视觉触觉或电阻式触觉专利，核对传感结构、工作原理和手指集成限制。",
+            "query": "robotic dexterous hand optical tactile resistive sensor finger integration",
+            "max_results": 1
+          }
+        ]
+      },
+      "review": {
+        "documents": [
+          {
+            "document_id": "patents:CN115723688B",
+            "relevance": "irrelevant",
+            "reason": "该专利涉及商用车辆操作单元，通过多个触摸传感器识别驾驶者手位并控制操作；并非机器人灵巧手，也未说明视觉触觉或电阻式触觉的感知原理、手指集成限制或两类方案的比较与实测。"
+          }
+        ],
+        "gaps": [
+          "缺少机器人灵巧手视觉触觉的感知原理、结构及实测论文/专利证据。",
+          "缺少机器人灵巧手电阻式触觉的感知原理、结构及实测论文/专利证据。",
+          "缺少两类方案在体积、布线、供电、柔顺性、耐久性、采样率、空间分辨率和标定方面的可比证据。",
+          "没有直接对比实验，无法判断两类方案在灵巧手上的实际性能优劣；相关结论应保留未知。"
+        ],
+        "supplemental_queries": [
+          {
+            "platform": "arxiv",
+            "question": "查找分别具有实测结果的灵巧手视觉触觉与电阻式触觉论文，以比较原理和集成限制。",
+            "query": "dexterous hand optical tactile piezoresistive sensor experiments",
+            "max_results": 1
+          }
+        ]
+      },
+      "supplement_review": null,
+      "executions": [
+        {
+          "platform": "arxiv",
+          "question": "查找直接比较或分别验证灵巧手视觉触觉、电阻式触觉的论文证据，提取感知原理、集成限制与实测结果。",
+          "query": "robot dexterous hand vision-based tactile resistive tactile sensing integration",
+          "max_results": 1,
+          "status": "rate_limited",
+          "calls_before": 0,
+          "error": "arXiv rate limited; no retry.",
+          "calls_after": 1
+        },
+        {
+          "platform": "patents",
+          "question": "查找用于机器人灵巧手的视觉触觉或电阻式触觉专利，核对传感结构、工作原理和手指集成限制。",
+          "query": "robotic dexterous hand optical tactile resistive sensor finger integration",
+          "max_results": 1,
+          "status": "completed",
+          "calls_before": 1,
+          "calls_after": 3
+        },
+        {
+          "platform": "arxiv",
+          "question": "查找分别具有实测结果的灵巧手视觉触觉与电阻式触觉论文，以比较原理和集成限制。",
+          "query": "dexterous hand optical tactile piezoresistive sensor experiments",
+          "max_results": 1,
+          "status": "network_error",
+          "calls_before": 3,
+          "error": "arXiv network request failed; no retry.",
+          "calls_after": 4
+        }
+      ],
+      "excluded_document_ids": [
+        "patents:CN115723688B"
+      ],
+      "unreviewed_document_ids": [],
+      "request_hash": "ca46d32913451cc5979663afa0086bc16c1139e3b34c060f382506bdb4558c18",
+      "error": "saved_evidence_required",
+      "started_at": "2026-11-23T14:23:33.511404+00:00",
+      "underlying_model_requests": null,
+      "billing": "chatgpt_subscription",
+      "orchestration": "Codex data planning/review; service-owned source adapters; not GPTR native conduct_research or Codex native web search",
+      "finished_at": "2026-11-23T14:24:41.425845+00:00"
+    },
+    "_storage_version": 26,
+    "evidence_schema_version": 2,
+    "evidence_coverage": {
+      "schema_version": 2,
+      "stored_windows": 2,
+      "task_limit": 240,
+      "complete": true,
+      "fact_verified": false
+    },
+    "assessments": [
+      {
+        "document_id": "patents:CN115723688B",
+        "disposition": "unassessed",
+        "date_status": "not_requested",
+        "literal_exclusions": [],
+        "revision_id": 1,
+        "conditions": []
+      }
+    ],
+    "source_groups": [],
+    "source_groups_revision_id": 1,
+    "source_independence": {
+      "status": "unverified",
+      "policy": "Association is not proof of common origin or independent support. Do not count grouped copies as multiple independent confirmations. Ungrouped sources are also independence-unverified."
+    }
+  },
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "a4e4b67dc9d8cc21611f82d7018185afc07d8e7b3d1b624cade9d9dedb9ce00e",
+    "instance_id": "8dadfbbce6b39ccc077c37567c94f23913dc058aa1e9f84d44e2bc4d43bea947",
+    "ui_build_hash": "0fa02ee1e23be0d0ef43e2922fcac807d9096a2ab393c722b19a3feeadf946b7",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "independent_review": {
+    "verdict": "live_research_failed_no_usable_evidence; bounded orchestration observed, complete report not validated",
+    "checks": {
+      "terminal_failure_visible": true,
+      "plan_short_platform_queries": true,
+      "actual_plan_review_only": true,
+      "model_budget_respected": true,
+      "source_budget_respected": true,
+      "supplement_executed_once": true,
+      "irrelevant_document_excluded": true,
+      "no_fabricated_report": true,
+      "health_ok": true
+    },
+    "passed": 9,
+    "failed": 0,
+    "evidence_interpretation": "The sole stored document is an abstract of Operating unit for a commercial vehicle, not robotic dexterous-hand tactile sensing; exclusion is consistent with its title and abstract. arXiv first returned rate_limited and supplement network_error.",
+    "report_citation_validation": "not_applicable_report_empty",
+    "reviewer_actions": {
+      "localhost_task_GET": 1,
+      "localhost_health_GET": 1,
+      "source_requests": 0,
+      "model_requests": 0,
+      "writes_to_application": 0
+    },
+    "limits": [
+      "Source/model counts are persisted service ledger observations, not independent network tracing.",
+      "Underlying model requests and token usage remain unknown; reserved turns are not token counts.",
+      "Root executed browser/model/source actions; reviewer did not independently click the UI.",
+      "This does not validate successful final synthesis, factual quality or general platform availability."
+    ],
+    "root_artifacts": {
+      "reports\\leader-codex-research-026-failure.png": "ef896448e6ff445cbdd0d9a332e58e198caafdfae4d5b663202ff685176b0b9c",
+      "reports\\leader-codex-research-026-failure-ax.txt": null
+    }
+  }
+}
