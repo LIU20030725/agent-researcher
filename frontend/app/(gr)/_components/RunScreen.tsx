@@ -477,6 +477,7 @@ export default function RunScreen({ enhancement, reportExtras, readDetails, run,
             <div className="ml-auto flex flex-none items-center gap-2">
               {readable ? (
                 <>
+                  {running&&onStop&&<button type="button" className="gr-btn-line" onClick={onStop}>停止研究</button>}
                   <Share path={sharePath} />
                   <Download run={run} sharePath={sharePath} />
                   {onChatChange && <button type="button" className="gr-btn-line min-[768px]:!hidden" onClick={openChat}>
