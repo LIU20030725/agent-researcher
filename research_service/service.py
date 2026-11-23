@@ -668,7 +668,7 @@ class ResearchService:
                 if asset.get('status')=='reserved':
                     asset['status']='cancelled'
             for run in task['source_runs']:
-                if run.get('operation')=='image_fetch' and run.get('status')=='reserved':
+                if run.get('operation') in ('image_fetch','image_discover') and run.get('status')=='reserved':
                     run.update(status='cancelled',finished_at=now())
             self.store.save(task)
         return task
