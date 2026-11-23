@@ -21,7 +21,7 @@ function saveModel(model: string) {
   try {localStorage.setItem(KEY, model)} catch { /* A selection can still be used locally. */ }
   window.dispatchEvent(new Event(CHANGE));
 }
-function useConnection() {
+export function useConnection() {
   const [status, setStatus] = useState<CodexStatus>();
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState<UiIssue>();
@@ -39,7 +39,7 @@ function useConnection() {
   return {status, checking, error, check};
 }
 
-function ModelChoice({status, disabled, value, onChange}: {status?: CodexStatus; disabled: boolean; value: string; onChange: (value: string) => void}) {
+export function ModelChoice({status, disabled, value, onChange}: {status?: CodexStatus; disabled: boolean; value: string; onChange: (value: string) => void}) {
   return <label className="block text-[13px] text-ink-2">
     <span>Codex 模型</span>
     <select aria-label="Codex 模型" disabled={disabled || !codexReady(status)} value={value} onChange={e => onChange(e.target.value)} className="mt-1 w-full border border-rule bg-paper-hi px-3 py-2 text-[14px] outline-none focus:border-rubric">
@@ -49,7 +49,7 @@ function ModelChoice({status, disabled, value, onChange}: {status?: CodexStatus;
   </label>;
 }
 
-function ConnectionInfo({status, checking, error, check}: ReturnType<typeof useConnection>) {
+export function ConnectionInfo({status, checking, error, check}: ReturnType<typeof useConnection>) {
   return <>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p role="status" className="text-[14px] text-ink-2">{checking ? '正在检查本机 Codex…' : codexStatusText(status)}</p>
@@ -69,11 +69,11 @@ export function CodexConnection() {
   const value = connection.status?.models.some(m => m.id === selected) ? selected : '';
   return <section>
     <h3 className="font-display text-xl">本机 Codex</h3>
-    <p className="my-4 text-[13.5px] leading-relaxed text-ink-3">使用本机 Codex 的 ChatGPT 登录，把已经采集的证据整理为中文摘要。先完成来源采集，再到报告页明确启动；本设置不会改变现有 API 模型配置。</p>
+    <p className="my-4 text-[13.5px] leading-relaxed text-ink-3">使用本机 Codex 的 ChatGPT 登录。首页可启动规划、采集、审阅和报告闭环；报告页也可单独综合已有证据。本设置不会改变 API 模型配置。</p>
     <ConnectionInfo {...connection}/>
     <div className="mt-5"><ModelChoice status={connection.status} disabled={connection.checking} value={value} onChange={model => {setDraft(model); saveModel(model)}}/></div>
-    <p className="mt-4 text-[13px] leading-relaxed text-ink-3">会占用账号的 Codex 用量额度；连接成功不代表额度充足。额度不足或调用失败即停止，不自动转用付费 API。每次生成最多启动 1 个 Codex 回合，不代表固定 token 数或金额。</p>
-    <p className="mt-3 text-[13px] text-ink-3">当前支持已有证据生成摘要；需求追问、持续对话和 Codex 搜索尚未接入。</p>
+    <p className="mt-4 text-[13px] leading-relaxed text-ink-3">会占用账号的 Codex 用量额度；连接成功不代表额度充足。额度不足或调用失败即停止，不自动转用付费 API。已有证据生成最多 1 轮；首页调研选择最多 3 或 4 轮。轮数不代表固定 token 数或金额。</p>
+    <p className="mt-3 text-[13px] text-ink-3">新调研由 Codex 规划，资料由本项目免费来源接口采集，不是 Codex 原生联网搜索。持续对话与需求追问尚未接入。</p>
   </section>;
 }
 
@@ -87,11 +87,11 @@ export function CodexReport({task, blocked, historical, busy, onStart, onCancel,
   return <section aria-label="Codex 报告" className="mt-4 border-b border-rule pb-4">
     {run && <div className="mb-3 text-sm">
       <p role="status">{codexRunText(run.status)}{run.model ? ` · ${run.model}` : ''}</p>
-      <p className="mt-1 text-xs text-ink-3">本次已预留回合：{run.turns_reserved ?? '未记录'} / 1。模型引用校验不等于事实核实。</p>
+      <p className="mt-1 text-xs text-ink-3">{task.codex_research&&run.turns_reserved==null?'此报告由完整调研流程生成，轮数见上方调研记录。':`本次已预留回合：${run.turns_reserved ?? '未记录'} / 1。`}</p>
       {run.error != null && <ErrorNotice issue={{message:codexErrorText(run.error) || 'Codex 未能完成报告。没有自动切换付费 API；请检查登录、额度或原始诊断。', detail:run.error}}/>}
       {running && !historical && <button type="button" className="gr-btn-line mt-3" disabled={busy} onClick={onCancel}>取消 Codex 生成</button>}
     </div>}
-    <button type="button" aria-expanded={opened} className="text-left font-display text-lg" onClick={() => setOpened(!opened)}>{opened ? '▾' : '▸'} 使用本机 Codex</button>
+    <button type="button" aria-expanded={opened} className="text-left font-display text-lg" onClick={() => setOpened(!opened)}>{opened ? '▾' : '▸'} {task.codex_research?'仅用已保存资料重写报告（额外最多 1 轮）':'使用本机 Codex'}</button>
     {opened && (historical ? <p className="mt-3 text-sm text-ink-3">历史版本只读。切换到当前版本后，可使用已保存证据生成新的报告。</p> : <CodexReportControls task={task} blocked={blocked} onStart={onStart}/>)}
   </section>;
 }
@@ -120,4 +120,10 @@ function CodexReportControls({task, blocked, onStart}: {task: Task; blocked: boo
       <button type="button" className="gr-btn-line" onClick={() => openSettings('codex')}>Codex 设置</button>
     </div>
   </div>;
+}
+
+export function useCodexModel(status?:CodexStatus){
+ const stored=useSyncExternalStore(subscribe,readModel,()=> '');
+ const [draft,setDraft]=useState<string|null>(null);const selected=draft??stored;
+ return {value:status?.models.some(m=>m.id===selected)?selected:'',setValue:(model:string)=>{setDraft(model);saveModel(model)}};
 }

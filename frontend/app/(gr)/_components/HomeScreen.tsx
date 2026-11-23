@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import {api,card,validateCapabilities} from '@/lib/research/local';
 import {HomeActions} from './Enhanced';
 import SourcePlan from './SourcePlan';
+import {CodexResearchStart} from './CodexResearch';
 import { checkMcp } from '@/lib/research/mcp';
 import { useBackend } from './backend';
 import Brief, { type BriefField } from './Brief';
@@ -48,6 +49,7 @@ export default function HomeScreen({
   const [dragging, setDragging] = useState(false);
   const [note, setNote] = useState('');
   const [starting, setStarting] = useState(false);
+  const [codexResearch,setCodexResearch]=useState(false);
   const [problem, setProblem] = useState<any>('');
 
   const offline = backend.status === 'offline';
@@ -83,6 +85,13 @@ export default function HomeScreen({
     }
     try {const existing=await api('/api/research');const tasks=Array.isArray(existing)?existing:existing.tasks||[];if(tasks.some((t:any)=>['queued','running'].includes(t.status)))throw Error("已有本地任务正在运行。请先从最近研究中打开该任务。");const b=card(question.trim(),brief);await validateCapabilities(b);const task=await api('/api/research',b);router.push('/research/'+task.task_id);}catch(e){setProblem(toIssue(e));setStarting(false);startLock.current=false;}
   };
+
+  async function startCodex(payload:any){
+    if(startLock.current||mock)return;
+    startLock.current=true;setStarting(true);setProblem('');
+    try{const task=await api('/api/codex/research',payload);router.push('/research/'+task.task_id)}
+    catch(e){throw e}finally{setStarting(false);startLock.current=false}
+  }
 
   return (
     <>
@@ -165,10 +174,11 @@ export default function HomeScreen({
                   e.target.value = '';
                 }}
               />
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-end gap-3">
                 <kbd className="hidden font-code text-[11px] text-ink-3 sm:inline">
                   <span className="font-body">⌘</span> Enter
                 </kbd>
+                <button type="button" className="gr-btn-line" disabled={!canStart||mock} onClick={()=>setCodexResearch(true)}>使用 Codex 调研</button>
                 <button type="submit" className="gr-btn" disabled={!canStart}>
                   {starting ? (files.length ? "上传中" : "启动中") : "开始研究"} <Arrow />
                 </button>
@@ -190,6 +200,7 @@ export default function HomeScreen({
         </form>
 
         <SourcePlan brief={brief} onChange={setBrief} disabled={starting} mock={mock}/>
+        {codexResearch&&<CodexResearchStart query={question} brief={brief} disabled={starting||offline} onStart={startCodex} onClose={()=>setCodexResearch(false)} onUseFreeRoutes={()=>setBrief({...brief,enhanced:{...brief.enhanced,generate_report:false,web_backend:'public',bilibili_backend:'raw',youtube_backend:'public',patents_backend:'public'}})}/>}
         <HomeActions query={question} brief={brief}/>
         <section className="mt-16" aria-labelledby="try-h">
           <h2 id="try-h" className="gr-meta border-b border-rule pb-3">

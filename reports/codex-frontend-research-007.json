@@ -1,0 +1,45 @@
+{
+  "scope": "Codex planned research frontend; no deployment or real dispatch",
+  "contract": {
+    "POST": "/api/codex/research",
+    "payload": [
+      "brief",
+      "model",
+      "max_turns:3|4",
+      "idempotency_key:32hex"
+    ],
+    "status_gate": "research_enabled===true and research_max_turns includes selection",
+    "poll_cancel": "existing research GET and cancel"
+  },
+  "changes": [
+    "Explicit homepage start from existing query and chosen sources with shared source-call budget",
+    "No silent selected-provider overrides; explicit public-route change button",
+    "0 budget blocked client-side, local and fixed URL path rejected",
+    "Plan/review/gaps/supplement recommendations observable, cancelled/error Chinese",
+    "Existing API and single-turn saved-evidence report retained and differentiated",
+    "Exact POST proxy allowlist; same-origin and writes guard preserved"
+  ],
+  "validation": {
+    "typecheck_exit": 0,
+    "build_exit": 0,
+    "build_session": 70549,
+    "dist_dir": ".next-verify",
+    "build_id": "9Gd9xcl-bllX2v00VVSBi"
+  },
+  "files": {
+    "frontend/app/(gr)/_components/Codex.tsx": "4c35d9a183050a33cb751a9bbf8e65e06e42bfdae54318f2501010ce3dfda9cc",
+    "frontend/app/(gr)/_components/CodexResearch.tsx": "b7bcfd402bb0cbdb7bedb906b68425d4cc84a71aafedf694ad35963ddaa06120",
+    "frontend/app/(gr)/_components/HomeScreen.tsx": "b699c76683f7a335570aa09cfe519dcfca971554f6949a966dfcb8be09eea15d",
+    "frontend/app/(gr)/research/[id]/ResearchScreen.tsx": "24b225cf77e41c08cc3b8187c708ec899324b4f154486a75ec1f641ea2eb7318",
+    "frontend/app/api/local/[...path]/route.ts": "aaed080bf2ab6ed7d4c6496eb139f9a0a345d77fb3f18b6db05193832aa6bf82",
+    "frontend/lib/research/codex.ts": "aa425465d9b9e804d2c4beb5640fe68af355cf5b14156bb015185d721175ef68",
+    "frontend/lib/research/codexResearch.ts": "f5cfbd943f9024567d3462e388817a369e91660a23184733abcdc88ebd9d94c7",
+    "frontend/lib/research/local.ts": "569210278a1ab27fbb00a066d226527850ef58a565d9e9091b0d9e9b1c8c8da0"
+  },
+  "limits": [
+    "Independent tests pending",
+    "No browser runtime pass claimed",
+    "No main service/database/source/model calls by this agent",
+    "Codex planning with free adapters is not native Codex web search; quota does not imply free unlimited tokens"
+  ]
+}

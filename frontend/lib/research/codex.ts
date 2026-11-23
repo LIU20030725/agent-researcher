@@ -8,6 +8,9 @@ export type CodexStatus = {
   models: CodexModel[];
   status: string;
   error?: unknown;
+  research_enabled?: boolean;
+  research_max_turns?: number[];
+  research_disabled_reason?: string;
   report_enabled?: boolean;
   report_disabled_reason?: string;
 };
@@ -32,6 +35,11 @@ export function codexStatusText(status?: CodexStatus): string {
 export function codexErrorText(error: unknown): string | undefined {
   if (typeof error !== 'string') return undefined;
   return ({
+    idempotency_conflict: '此任务标识对应不同的请求，请重新打开调研入口后确认。',
+    invalid_codex_plan: 'Codex 返回的检索计划不符合平台要求，本次已停止；请查看规划记录后重试。',
+    invalid_codex_review: 'Codex 返回的资料审阅结果无效，本次已停止，已有资料仍保留。',
+    source_budget_required: '来源请求预算为 0，仅保存任务，没有启动模型或来源调研。',
+    saved_evidence_required: '未取得可综合的正文证据，本次未生成报告。请检查各平台结果及预算。',
     missing_inline_citations: '报告引用校验未通过：正文缺少对应引用，原报告已保留。请修正生成结果后明确重试；不会自动重试。',
     unknown_inline_citation: '报告引用校验未通过：正文包含未知引用，原报告已保留。请核对证据后明确重试；不会自动重试。',
     invalid_citations: '报告引用校验未通过：引用信息无效，原报告已保留。请核对证据后明确重试；不会自动重试。',

@@ -9,6 +9,7 @@ import RunScreen from '../../_components/RunScreen';
 import TaskEvidence,{EvidenceRecords} from '../../_components/TaskEvidence';
 import ResearchCoverage from '../../_components/ResearchCoverage';
 import SourceImages from '../../_components/SourceImages';
+import {CodexResearchProgress} from '../../_components/CodexResearch';
 import {CodexReport} from '../../_components/Codex';
 import {Field,Technical,lines} from '../../_components/Enhanced';
 export default function ResearchScreen({id}:{id:string}){
@@ -28,7 +29,7 @@ export default function ResearchScreen({id}:{id:string}){
  {[["report",view.report?'更新报告':'生成报告'],["sources","补充资料"],["requirements","编辑要求"]].map(([key,label])=><button key={key} type="button" className="gr-btn-line" aria-expanded={panel===key} onClick={()=>setPanel(panel===key?'':key)}>{label}</button>)}
  {active(task)&&!historical&&<button className="gr-btn-line" disabled={busy} onClick={()=>mutate('cancel')}>取消任务</button>}
  </div>
- <ErrorNotice issue={error}/>
+ <ErrorNotice issue={error}/><CodexResearchProgress task={view} historical={historical} busy={busy} onCancel={()=>void mutate('cancel')}/>
 
  {historical&&<p className="my-3 text-sm text-ink-3">历史版本只读，请切换当前版本后操作。</p>}
  {panel==='report'&&<div className="my-4 border-y border-rule-soft py-4" aria-label="生成或更新报告">
