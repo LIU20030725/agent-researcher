@@ -128,6 +128,8 @@ class AppServer:
                     self.pending.append(value)
 
     async def structured(self, model, prompt, schema):
+        if not isinstance(prompt,str) or len(prompt.encode('utf8'))>140000:
+            raise CodexError('codex_input_too_large')
         if ISOLATED_THREAD_CONFIG is None:
             raise CodexError('tool_isolation_not_verified')
         effective = (await self.rpc('config/read',{'includeLayers':False})).get('config')

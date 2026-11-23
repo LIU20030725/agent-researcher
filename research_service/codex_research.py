@@ -37,6 +37,12 @@ class CodexResearchRequest(BaseModel):
     max_turns:Literal[3,4]=3
     idempotency_key:str=Field(pattern=r'^[a-f0-9]{32}$')
 
+    @model_validator(mode='after')
+    def bounded_brief(self):
+        if len(json.dumps(self.brief.model_dump(),ensure_ascii=False).encode())>16000:
+            raise ValueError('Codex research brief exceeds 16000 UTF-8 bytes.')
+        return self
+
 class Query(BaseModel):
     model_config=ConfigDict(extra='forbid',strict=True)
     platform:Platform
