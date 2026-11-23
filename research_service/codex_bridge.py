@@ -169,7 +169,7 @@ class AppServer:
                         item = params.get('item',{})
                         if item.get('type') == 'agentMessage':
                             text = item.get('text','')
-                        elif item.get('type') not in ('reasoning','plan'):
+                        elif item.get('type') not in ('userMessage','reasoning','plan'):
                             raise CodexError('unexpected_tool_activity')
                     if method == 'turn/completed' and params.get('turn',{}).get('id') == turn_id:
                         if params['turn'].get('status') != 'completed':
