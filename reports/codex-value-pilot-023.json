@@ -499,7 +499,7 @@
       "supports_baseline_claim": null
     }
   ],
-  "task_snapshot_selected_fields_sha256": "2226cd7a5d1c6a12244038f6137c5c12ba0a4c03901fbb4c1d19ae3c5362bed9",
+  "task_snapshot_selected_fields_sha256": "5db6e7b80d76048a06799a02118e106006770a6519a85e5da506d980daf185d8",
   "manual_review": {
     "author": "codex_backend read-only review; independent reviewer verdict separate",
     "finding": "本次未取得足以补足原生报告三项关键缺口的新证据；不是所有查询或平台均无价值的证明。",

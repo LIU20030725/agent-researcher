@@ -17,6 +17,7 @@ def finalize_saved():
   'https://patents.google.com/patent/CN115723688B/en':'实际为商用车辆手柄的触摸传感、手势位置与意图操作识别。仅摘要；claims存在解析歧义未接受。与灵巧手工业落地问题不匹配。'}
  old={d.get('url'):d['candidate_relation'] for d in data['documents']}
  for d in data['documents']:d['candidate_relation']=relations.get(d.get('url'),'尚未人工核对相关性。')
+ data['task_snapshot_selected_fields_sha256']=hashlib.sha256(json.dumps({'task':data['task'],'documents':data['documents'],'source_runs':data['source_runs']},sort_keys=True,ensure_ascii=False).encode()).hexdigest()
  data['manual_review']={'author':'codex_backend read-only review; independent reviewer verdict separate','finding':'本次未取得足以补足原生报告三项关键缺口的新证据；不是所有查询或平台均无价值的证明。',
   'bilibili':'prepare_search成功，但search返回无效结果列表；零视频文档，未读简介/字幕/画面。',
   'patents':'搜索与两次详情成功，但一条为机器人示教设计，一条为商用车手柄；成功下载不等于相关。',
