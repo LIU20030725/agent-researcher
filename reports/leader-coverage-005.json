@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-23",
+  "scope": "覆盖透明度已修复；图片采集仍未实现",
+  "frontend": "bf4586e / coverage64ed8cd / labels28ad5f0",
+  "build_id": "-0mYuqPg1v4UY6cnEShRG",
+  "build_exit": 0,
+  "tests": "043f986:13 offline helper/React checks. Final labels/layout typechecked; root real browser checked.",
+  "browser": "891px, two columns, no horizontal overflow; 7 pools visible. Web search1 failed, fetch5 has4 documents. Other6 pools not selected. Codex supplied21/cited14.",
+  "task_revision": 6,
+  "source_calls_reserved": 6,
+  "codex_finished_at": "2026-11-23T07:48:16.140877+00:00",
+  "new_source_calls": 0,
+  "new_model_calls": 0,
+  "remaining": [
+    "No real image acquisition/display added",
+    "This task has not searched videos, X, patents, arXiv or local documents",
+    "Coverage panel not in downloaded Markdown",
+    "Full product acceptance remains incomplete"
+  ],
+  "sha256": {
+    "leader-coverage-005.jpg": "78ef0f1e835859865fae49817f2967d1a330dc5b952963086cb7a7307781a6ae",
+    "leader-coverage-build-005.log": "9fe0ed5fb841940d771d0fca5fea891e40330872cb9a42d238039621a2d5d0d9"
+  }
+}
