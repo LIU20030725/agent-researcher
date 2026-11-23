@@ -303,9 +303,10 @@ async def start_report(service, task_id, model, expected_revision, max_turns, fa
                 if not isinstance(account,dict) or account.get('type') != 'chatgpt':
                     raise CodexError('chatgpt_login_required')
                 result = await client.synthesize(model,payload)
-            current['report']=validate_report(result,payload)
+            validated_report=validate_report(result,payload)
             selection = filter_payload(safe_source_payload(current))['source_selection']
             selection.pop('historical_report_relationship',None)
+            current['report']=validated_report
             current['source_selection'] = selection
             for stale in ('retrieval_coverage','assessment_run','model_run','stage_draft','assessment_prior_revision'):
                 current.pop(stale,None)
