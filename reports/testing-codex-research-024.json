@@ -1,0 +1,135 @@
+{
+  "scope": "Real isolated SQLite, ASGI routes, research worker, existing web adapter/parser; fake Codex structured and HTTP single-call boundaries",
+  "checks": [
+    {
+      "name": "success",
+      "status": "pass",
+      "model_turns": 3,
+      "http_attempts": 3
+    },
+    {
+      "name": "supplement3",
+      "status": "pass",
+      "model_turns": 3,
+      "http_attempts": 5
+    },
+    {
+      "name": "supplement4",
+      "status": "pass",
+      "model_turns": 4,
+      "http_attempts": 5
+    },
+    {
+      "name": "budget2",
+      "status": "pass",
+      "model_turns": 3,
+      "http_attempts": 2
+    },
+    {
+      "name": "zero",
+      "status": "pass",
+      "model_turns": 0,
+      "http_attempts": 0
+    },
+    {
+      "name": "invalid_plan",
+      "status": "pass",
+      "model_turns": 1,
+      "http_attempts": 0
+    },
+    {
+      "name": "unselected",
+      "status": "pass",
+      "model_turns": 1,
+      "http_attempts": 0
+    },
+    {
+      "name": "oversize_results",
+      "status": "pass",
+      "model_turns": 1,
+      "http_attempts": 0
+    },
+    {
+      "name": "invalid_review",
+      "status": "pass",
+      "model_turns": 2,
+      "http_attempts": 3
+    },
+    {
+      "name": "empty",
+      "status": "pass",
+      "model_turns": 2,
+      "http_attempts": 1
+    },
+    {
+      "name": "all_irrelevant",
+      "status": "pass",
+      "model_turns": 2,
+      "http_attempts": 3
+    },
+    {
+      "name": "http_error",
+      "status": "pass",
+      "model_turns": 2,
+      "http_attempts": 1
+    },
+    {
+      "name": "bili_fail",
+      "status": "pass",
+      "model_turns": 2,
+      "http_attempts": 2
+    },
+    {
+      "name": "model_timeout",
+      "status": "pass",
+      "model_turns": 1,
+      "http_attempts": 0
+    },
+    {
+      "name": "queued_cancel",
+      "status": "pass",
+      "model_turns": 0,
+      "http_attempts": 0
+    },
+    {
+      "name": "cancel_model",
+      "status": "pass",
+      "model_turns": 1,
+      "http_attempts": 0
+    },
+    {
+      "name": "cancel_http",
+      "status": "pass",
+      "model_turns": 1,
+      "http_attempts": 1
+    },
+    {
+      "name": "request_validation_no_legacy_api_dispatch",
+      "status": "pass"
+    },
+    {
+      "name": "structured_prompt_limit_before_protocol_dispatch",
+      "status": "pass"
+    },
+    {
+      "name": "legacy_saved_report_route_worker_regression",
+      "status": "pass"
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "network_attempts": [],
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "source_hashes": {
+    "research_service/codex_research.py": "8fef4d78caa87522e609c0ae532396ee3a8531173f1b1a329446a8036f1ab3f6",
+    "research_service/codex_bridge.py": "d74a31780d8d8bfe54a1f9ec8da1ea2987ccbdf739cc36f087dc5f3059942c99",
+    "research_service/app.py": "9dbe47664c07c6e1371c7dfddf15af0bad67563784b0895308603d382a330464",
+    "research_service/service.py": "5240810d81d624893c6a04ae097cff488c0fd298671213f8f8adb417e1011aa8"
+  },
+  "limits": [
+    "Not real semantic research or prompt-injection immunity",
+    "Web transport mocked; other platform preparation tested separately if present",
+    "No browser/production deployment/main DB touched"
+  ]
+}

@@ -1,0 +1,135 @@
+<!doctype html><meta charset="utf-8"><h1>Codex complete research isolated integration</h1><pre>{
+  &quot;scope&quot;: &quot;Real isolated SQLite, ASGI routes, research worker, existing web adapter/parser; fake Codex structured and HTTP single-call boundaries&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;success&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 3,
+      &quot;http_attempts&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;supplement3&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 3,
+      &quot;http_attempts&quot;: 5
+    },
+    {
+      &quot;name&quot;: &quot;supplement4&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 4,
+      &quot;http_attempts&quot;: 5
+    },
+    {
+      &quot;name&quot;: &quot;budget2&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 3,
+      &quot;http_attempts&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;zero&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 0,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;invalid_plan&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 1,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;unselected&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 1,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;oversize_results&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 1,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;invalid_review&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 2,
+      &quot;http_attempts&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;empty&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 2,
+      &quot;http_attempts&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;all_irrelevant&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 2,
+      &quot;http_attempts&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;http_error&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 2,
+      &quot;http_attempts&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;bili_fail&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 2,
+      &quot;http_attempts&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;model_timeout&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 1,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;queued_cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 0,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;cancel_model&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 1,
+      &quot;http_attempts&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;cancel_http&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_turns&quot;: 1,
+      &quot;http_attempts&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;request_validation_no_legacy_api_dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;structured_prompt_limit_before_protocol_dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;legacy_saved_report_route_worker_regression&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;passed&quot;: 20,
+  &quot;failed&quot;: 0,
+  &quot;network_attempts&quot;: [],
+  &quot;real_model_calls&quot;: 0,
+  &quot;real_source_calls&quot;: 0,
+  &quot;source_hashes&quot;: {
+    &quot;research_service/codex_research.py&quot;: &quot;8fef4d78caa87522e609c0ae532396ee3a8531173f1b1a329446a8036f1ab3f6&quot;,
+    &quot;research_service/codex_bridge.py&quot;: &quot;d74a31780d8d8bfe54a1f9ec8da1ea2987ccbdf739cc36f087dc5f3059942c99&quot;,
+    &quot;research_service/app.py&quot;: &quot;9dbe47664c07c6e1371c7dfddf15af0bad67563784b0895308603d382a330464&quot;,
+    &quot;research_service/service.py&quot;: &quot;5240810d81d624893c6a04ae097cff488c0fd298671213f8f8adb417e1011aa8&quot;
+  },
+  &quot;limits&quot;: [
+    &quot;Not real semantic research or prompt-injection immunity&quot;,
+    &quot;Web transport mocked; other platform preparation tested separately if present&quot;,
+    &quot;No browser/production deployment/main DB touched&quot;
+  ]
+}</pre>
