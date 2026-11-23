@@ -13,7 +13,9 @@ export function codexEvidenceCoverage(task: Task) {
   const run = task.codex_run;
   const result = {available:false, reason:'此版本未记录可关联的 Codex 引用统计。', suppliedEvidenceCount:null as number | null, citedEvidenceCount:null as number | null, suppliedDocumentIds:null as string[] | null, citedDocumentIds:null as string[] | null};
   if (!run) return result;
-  if (run.status !== 'success' || !Number.isInteger(task.revision_id) || run.revision_id !== task.revision_id) {
+  const reportRevision=task.report_origin_revision ?? task.revision_id;
+  const preserved=reportRevision===task.revision_id || (Number.isInteger(reportRevision)&&reportRevision<task.revision_id&&Array.isArray(task.revisions)&&task.revisions.some((r:Task)=>r.revision_id===reportRevision&&r.report===task.report&&r.codex_run?.status==='success'&&r.codex_run?.revision_id===reportRevision));
+  if (run.status !== 'success' || !Number.isInteger(reportRevision) || run.revision_id !== reportRevision || !preserved) {
     return {...result, reason:'此版本没有成功且版本一致的 Codex 引用记录；不把旧记录算入当前报告。'};
   }
   const supplied = strings(run.supplied_evidence_ids), cited = strings(run.evidence_ids);
@@ -69,7 +71,7 @@ export function researchCoverage(task: Task, supported: string[] = []) {
     else if (operations.failedSent) status = '请求失败，未保存文档';
     else if (operations.failedUnknown) status = '失败记录，是否发出未记录';
     else if (operations.localSucceeded) status = '已本地读取，未保存文档';
-    else if (operations.requests > 0) status = '已发出请求，未保存文档';
+    else if (operations.requests > 0) status = '有请求尝试，未保存文档';
     else if (operations.notSent) status = isSelected ? '选中，未发出请求' : '记录为未发出请求';
     else if (platformRuns.length) status = '有执行记录，结果未明确';
     return {platform, selected:isSelected, status, documents:uniqueDocs.length,

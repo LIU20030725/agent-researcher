@@ -2,30 +2,31 @@
 import {researchCoverage, type operationCoverage} from '@/lib/research/coverage';
 import {uiLabel} from '@/lib/research/labels';
 import type {Task} from '@/lib/research/local';
+import {sourceImages} from '@/lib/research/images';
 
 function Operations({value, empty}: {value: ReturnType<typeof operationCoverage>; empty: string}) {
   if (!value.records) return <span className="text-ink-3">{empty}</span>;
   const parts: string[] = [];
   if (value.localLoads) parts.push(`本地读取 ${value.localLoads} 条（成功 ${value.localSucceeded} 条）`);
   else {
-    parts.push(`已发出 ${value.requests} 次${value.unknownRequests ? '（仅已知数）' : ''}`);
-    if (value.notSent) parts.push(`未发出 ${value.notSent} 条`);
+    parts.push(`请求尝试记录 ${value.requests} 次${value.unknownRequests ? '（仅已知数）' : ''}`);
+    if (value.notSent) parts.push(`未派发 ${value.notSent} 条`);
   }
   if (value.failedSent) parts.push(`请求失败 ${value.failedSent} 条`);
   if (value.unknownRequests) parts.push(`${value.unknownRequests} 条请求数未知`);
-  if (value.failedUnknown) parts.push(`${value.failedUnknown} 条失败记录，是否发出未知`);
+  if (value.failedUnknown) parts.push(`${value.failedUnknown} 条失败记录，是否派发未知`);
   if (value.commandOperations) parts.push(`命令操作 ${value.commandOperations} 次（不等于 HTTP 次数）`);
   if (value.running) parts.push(`执行中 ${value.running} 条`);
   return <><span>{parts.join('；')}</span><span className="mt-1 block text-ink-3">记录状态：{value.statuses.map(uiLabel).join('、')}</span></>;
 }
 
 export default function ResearchCoverage({task, supported = []}: {task: Task; supported?: string[]}) {
-  const coverage = researchCoverage(task, supported);
+  const coverage = researchCoverage(task, supported);const images=sourceImages(task);
   const max = Math.max(1, ...coverage.rows.map(row => row.documents));
   const counts = coverage.rows.filter(row => row.documents > 0);
   return <section aria-label="本次调研覆盖" className="mt-5 border-b border-rule pb-5">
     <h2 className="font-display text-xl">本次调研覆盖</h2>
-    <p className="mt-2 text-[13px] leading-relaxed text-ink-3">按当前查看版本的已存记录展示，可能包含此前轮次保留的资料。网页链接读取不等于在每个平台内搜索；未选择、未执行或未取得结果，都不代表该平台没有相关内容。</p>
+    <p className="mt-2 text-[13px] leading-relaxed text-ink-3">请求尝试包含连接失败，不证明平台收到请求。按当前查看版本的已存记录展示，可能包含此前轮次保留的资料。网页链接读取不等于在每个平台内搜索；未选择、未执行或未取得结果，都不代表该平台没有相关内容。</p>
     {task.codex_run && <p className="mt-2 text-sm">此处 Codex 生成功能只汇总已保存证据，不会重新搜索下列平台。</p>}
     {(!coverage.selectionRecorded || !coverage.runsRecorded || !coverage.documentsRecorded) && <p className="mt-2 text-sm text-ink-3">此版本部分字段未记录：{[!coverage.selectionRecorded && '平台选择', !coverage.runsRecorded && '执行记录', !coverage.documentsRecorded && '文档列表'].filter(Boolean).join('、')}。缺失字段不按零次执行或零条结果处理。</p>}
     <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -46,7 +47,7 @@ export default function ResearchCoverage({task, supported = []}: {task: Task; su
     </figure>}
     <div className="mt-4 border-t border-rule-soft pt-3 text-sm">
       <h3 className="font-medium">图片覆盖</h3>
-      <p className="mt-1 text-ink-3">当前报告链路未提供可验证的图片证据，暂未展示产品图片。缩略图地址不等于已读取图片，网页正文读取也不代表图片已下载或分析；网站图标和资料分布图不属于产品图片。</p>
+      <p className="mt-1 text-ink-3">已缓存 {images.cached.length} 张来源图片，另有 {images.candidates.length} 条候选地址；详情见报告下方“来源图片”。缓存只证明取得并校验了图像文件，不代表完成视觉分析；候选和缩略图地址不等于已读取图片。</p>
     </div>
   </section>;
 }

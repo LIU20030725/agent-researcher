@@ -65,7 +65,7 @@ const figureSource = (src: string, sources: Source[]) => {
   }
 };
 
-function Plate({ images, sources, onOpen }: { images: string[]; sources: Source[]; onOpen: (index: number) => void }) {
+export function Plate({ images, sources, onOpen, label="来源中的图表", minWidth=120 }: { images: string[]; sources: Source[]; onOpen: (index: number) => void; label?: string; minWidth?: number }) {
   const [broken, setBroken] = useState<string[]>([]);
   const usable = images.filter((src) => !broken.includes(src));
   const shown = usable.slice(0, 3);
@@ -74,9 +74,9 @@ function Plate({ images, sources, onOpen }: { images: string[]; sources: Source[
   if (!shown.length) return null;
 
   return (
-    <figure className="gr-in mt-10" aria-label="来源中的图表">
+    <figure className="gr-in mt-10" aria-label={label}>
       <div className="flex items-baseline justify-between border-b border-ink pb-2.5">
-        <p className="gr-meta">来源中的图表</p>
+        <p className="gr-meta">{label}</p>
         <p className="font-code text-[11px] tabular-nums text-ink-3">{usable.length}</p>
       </div>
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:grid-rows-2">
@@ -99,7 +99,7 @@ function Plate({ images, sources, onOpen }: { images: string[]; sources: Source[
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   onError={() => drop(src)}
-                  onLoad={(e) => e.currentTarget.naturalWidth < 120 && drop(src)}
+                  onLoad={(e) => e.currentTarget.naturalWidth < minWidth && drop(src)}
                   className="absolute inset-0 h-full w-full object-cover mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute bottom-0 left-0 inline-flex max-w-full items-center gap-1.5 bg-paper-hi/95 py-1 pl-1 pr-2 font-code text-[10px] uppercase tracking-[0.1em] text-ink-2">

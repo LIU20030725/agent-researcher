@@ -1,5 +1,6 @@
 /** Only protocol labels are translated. Never pass user/source prose through this map. */
 const labels:Record<string,string>={
+configured:'已配置',cached:'已缓存',discovered:'已发现候选，未读取',image_fetch:'图片读取',image_discover:'图片候选发现',unsupported_image:'不支持的图片格式',invalid_image:'图片校验失败',image_read_failed:'图片读取失败',http_error:'HTTP 请求失败',
 redirect_required:'需要跳转，未继续读取',error:'错误',reserved:'已预留',
 verified_no_incremental:'声明已核实无新增费用（非账单核验）',incurs_fee:'声明会产生费用（非账单核验）',
 page_text:'网页正文',search_snippet:'搜索摘要片段',snippet:'摘要片段',text_excerpt:'截取的正文',full_text:'完整提取文本',partial_text:'部分提取文本',pdf_text_layer:'PDF 文字层',no_extractable_text:'无可提取文字',claims:'专利权利要求',post_text:'帖子正文',partial_post:'部分帖子内容',reposted_text:'转发内容','metadata/description':'元数据 / 描述',

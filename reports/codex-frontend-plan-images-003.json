@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-23",
+  "scope": "Explicit preflight source plan and provenance-bound cached source images",
+  "root_cause": "DEFAULT_BRIEF.sources=[web]; platform choices previously hidden in advanced settings, not missing backend dispatch",
+  "validation": {
+    "typecheck_exit": 0,
+    "source_calls": 0,
+    "model_calls": 0,
+    "services_started": false,
+    "browser_verified": false
+  },
+  "files": {
+    "frontend/lib/research/sourcePlan.ts": "9396179d6eb4d0ec049f92ce1417217ce938ff9f574916dca294efbdf4f2298a",
+    "frontend/lib/research/images.ts": "d0a960c262e741b2ad2c8873a6cc6ee8cdad4780e5e301b10e020193637179dd",
+    "frontend/lib/research/imageProxy.ts": "c335d0d98a9c93a3e369b27c427bea3cfd2e0a40ef92f922e03aed72a5bbd6e1",
+    "frontend/app/(gr)/_components/SourcePlan.tsx": "9f339458f4b712fa266f654e46848cf5d42d4ad3da4b28fb469ab95363029c29",
+    "frontend/app/(gr)/_components/SourceImages.tsx": "1dba41eae82777cac049c37df7764ae4eb722ef0c6ed3f6ea8e9d8ebadc983d4",
+    "frontend/app/(gr)/_components/HomeScreen.tsx": "8f502deddea10bbe758a7e5d72f0ca13988201f6c817c2f12e179c6cc3ffe8d0",
+    "frontend/app/(gr)/_components/Lightbox.tsx": "282829e17ae72f2f5a77b050acc374515565e035ee556bfe3e20f597aa790f61",
+    "frontend/app/(gr)/_components/Sheet.tsx": "87dbadbfb0dd25c97688888c954488546c1b95391ebbda42be23de60052dcbb6",
+    "frontend/app/(gr)/_components/ResearchCoverage.tsx": "49932b400822af8831aaa93e15da5f0664f820ac3c7e4195c9b4c41dbc707ef9",
+    "frontend/app/(gr)/research/[id]/ResearchScreen.tsx": "605278fc6ed2ce0d3e1077a8b27ced8407a18f430f2e57a37463271dc6446d6c",
+    "frontend/app/api/local/[...path]/route.ts": "1a940bc0a4201b707295d5333bacef9545eb3a2fad6776e4ac92f9302c332197",
+    "frontend/lib/research/coverage.ts": "dfa10ea0e4030a223d4b337d8f1077be3437d787d7b7669d0ba52c3f567a5a2f",
+    "frontend/lib/research/labels.ts": "1b07c0f3321bf1d3ebba7d81f8fde3aac0f35516ff6e3e3e587851d40641a389"
+  },
+  "boundaries": [
+    "No silent selection, budget increase or paid backend fallback",
+    "Unconfigured distinct from configured-unverified; unknown CLI usage propagates budget uncertainty",
+    "PNG same-origin cached response only, capped2MB with PNG signature; no external hotlinks",
+    "Image discovery and download separate explicit one-request actions; no visual analysis",
+    "Report-origin display needs same report and prior successful matching Codex snapshot; mutation retains actual current revision"
+  ],
+  "pending": [
+    "Independent offline tests",
+    "Root build and real browser acceptance",
+    "Real source/model comparison benchmark"
+  ]
+}

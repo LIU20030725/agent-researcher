@@ -10,7 +10,7 @@ const host = (url: string) => {
   }
 };
 
-export default function Lightbox({ images, index, onIndex, onClose }: { images: string[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+export default function Lightbox({ images, index, onIndex, onClose, cached=false }: { images: string[]; index: number; onIndex: (i: number) => void; onClose: () => void; cached?: boolean }) {
   const closeButton = useRef<HTMLButtonElement>(null);
   const count = images.length;
   const go = (step: number) => onIndex((index + step + count) % count);
@@ -59,7 +59,7 @@ export default function Lightbox({ images, index, onIndex, onClose }: { images: 
       </div>
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <a href={src} target="_blank" rel="noopener noreferrer" className="text-[13.5px] font-medium underline decoration-rule underline-offset-4 hover:decoration-rubric">
-          打开原图
+          {cached?'打开已缓存图片':'打开原图'}
         </a>
         {count > 1 && (
           <div className="flex gap-2">

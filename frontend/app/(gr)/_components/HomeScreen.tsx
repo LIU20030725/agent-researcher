@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import {api,card,validateCapabilities} from '@/lib/research/local';
 import {HomeActions} from './Enhanced';
+import SourcePlan from './SourcePlan';
 import { checkMcp } from '@/lib/research/mcp';
 import { useBackend } from './backend';
 import Brief, { type BriefField } from './Brief';
@@ -188,6 +189,7 @@ export default function HomeScreen({
           </div>
         </form>
 
+        <SourcePlan brief={brief} onChange={setBrief} disabled={starting} mock={mock}/>
         <HomeActions query={question} brief={brief}/>
         <section className="mt-16" aria-labelledby="try-h">
           <h2 id="try-h" className="gr-meta border-b border-rule pb-3">
