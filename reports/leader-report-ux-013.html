@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>报告阅读体验优化验收</title><style>body{background:#eee8d8;color:#29251f;font:16px/1.7 system-ui;max-width:1100px;margin:30px auto;padding:24px}h1,h2{font-family:Georgia,serif}img{max-width:100%;border:1px solid #cec5b6}pre{font:13px/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.pair{grid-template-columns:1fr}}</style><h1>报告阅读体验优化 · 已部署</h1><p>所有应用代码由子 Agent 编写，root 负责协调、构建和真实浏览器验收。原版纸张、颜色、字体风格保留；本批不重生成报告。</p><ul><li>正文与来源证据、运行记录分层，内部字段不再常驻正文。</li><li>更新报告、补充资料、编辑要求统一入口；预算确认与历史只读保持。</li><li>partial报告仍能用目录/复制菜单/Markdown导出菜单；状态不伪装完成。</li><li>编号引用可展开对应原文；中文目录稳定唯一并能跳转。</li><li>补齐主标题和中文统计；图片采集管理折叠。</li></ul><h2>实际最终页面</h2><img src="leader-report-ux-013-after.jpg" alt="优化后的真实报告"><h2>窄屏</h2><img style="max-width:390px" src="leader-report-ux-013-mobile.jpg" alt="390像素窄屏报告"><h2>验证与边界</h2><p>18组核心/静态组件测试与6组实际Markdown渲染流水线通过；真实页面验证引用跳转、中文目录、历史只读及窄屏。26条任务数据全部未变。复制/下载未实际触发；不宣称完整UI或三方研究质量验收。</p><h2>修复中发现的问题</h2><p>初版HTML清洗剥离引用交互属性、中文标题锚点重复均在真实页面发现。子Agent修复，补测试后重新构建与浏览器复验。代码块/未知证据ID/特殊标题边界亦补回归。失败历史保留。</p><pre>{
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;application_code_by&quot;: &quot;codex_frontend + codex_backend; independent tests codex_tests; root integration and CUA only&quot;,
+  &quot;code_freeze&quot;: &quot;fdd80d1&quot;,
+  &quot;frontend_layout&quot;: &quot;a2f8c6b&quot;,
+  &quot;build_id&quot;: &quot;L4dSve9gnD0-Js6pj6wHW&quot;,
+  &quot;build_exit&quot;: 0,
+  &quot;all_26_task_rows_unchanged&quot;: true,
+  &quot;tested_report&quot;: &quot;de55d12f392a420fb051b436e914c516&quot;,
+  &quot;revision&quot;: 8,
+  &quot;browser_checks&quot;: [
+    &quot;partial remains partial and directory/download menu available&quot;,
+    &quot;13 rendered numbered citations; clicking source1 expands saved evidence without external tab&quot;,
+    &quot;five unique Chinese directory anchors; third heading navigated to top140px&quot;,
+    &quot;historical V6 retains citations; save requirements disabled; returned V8&quot;,
+    &quot;source gathering and requirements panels readable; no action submitted&quot;,
+    &quot;390px viewport document width375, no horizontal overflow; mobile directory works&quot;,
+    &quot;H1 present; mixed Chinese character count976 replaces39 whitespace words&quot;,
+    &quot;no console errors captured&quot;
+  ],
+  &quot;independent_tests&quot;: {
+    &quot;019&quot;: &quot;18/18 pure functions/static React/wiring&quot;,
+    &quot;020&quot;: &quot;6/6 actual remark DOMPurify pipeline; final aec5e50&quot;
+  },
+  &quot;no_model_or_research_dispatch&quot;: true,
+  &quot;browser_network_note&quot;: &quot;One pre-fix citation click opened public OYMotion page; tab closed. Browser navigation is distinct from backend research ledger. No paid source or model action. Codex status metadata checked on panel open.&quot;,
+  &quot;limits&quot;: [
+    &quot;copy/download menu verified; actual clipboard/file download not exercised, prior download decline respected&quot;,
+    &quot;no new report generation, original report wording retained&quot;,
+    &quot;not full U01-U16 or three-way research-quality benchmark&quot;,
+    &quot;model provider runtime configuration not changed&quot;
+  ],
+  &quot;artifacts&quot;: {
+    &quot;leader-report-ux-013-after.jpg&quot;: &quot;331de1a54c2cb89acb5fc911cf781922413a324adaaeb8d06e02905a62b6d62b&quot;,
+    &quot;leader-report-ux-013-mobile.jpg&quot;: &quot;26fbec9ff3858ce65704114b2fe9a7e47dd0f4c2fb7e9472aa9336d55b875ec7&quot;,
+    &quot;leader-report-ux-013-ax.txt&quot;: &quot;9a1b8a4f5a23dabd01397753b9d6de1fe9a2125de9ebfb395ce570ebdf8dcb77&quot;,
+    &quot;leader-report-ux-013-build.log&quot;: &quot;860f2b6354df2675a55fa4b7ade942ac3d74294f7c77c3e1202c4bb94b8065ba&quot;
+  }
+}</pre></html>

@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-23",
+  "scope": "报告生成、阅读、来源与操作；实际当前 V8 页面+本地源码审查，非三方研究质量测评",
+  "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
+  "status": "proposal_only",
+  "application_changed": false,
+  "model_calls": 0,
+  "source_calls": 0,
+  "findings": [
+    {
+      "severity": "3 · 高",
+      "problem": "正文被审计字段挤占",
+      "evidence": "TaskEvidence 将覆盖字符数、证据窗口、JSON 与空条件表直接插入 Sheet；普通网页也显示字幕、专利族状态。",
+      "baseline": "原版 Sheet 负责正文，Sources 负责侧栏来源，引用通过 CiteCard 查看。",
+      "proposal": "正文只留结论、论证、必要图表、引用。将证据原文放到来源详情，将字符数/JSON/账本放到运行记录；字幕仅视频、专利族仅专利显示。"
+    },
+    {
+      "severity": "3 · 高",
+      "problem": "报告可读但工具消失",
+      "evidence": "taskRun 只有 task.completed 且模型成功才设 done；RunScreen 的目录、复制菜单受 done 控制。当前 V8 是 partial，浏览器未出现这些工具。",
+      "baseline": "原版完成态提供目录与操作菜单；我们的来源状态被复用成报告可用状态。",
+      "proposal": "拆分采集状态、报告状态、操作能力。只要有可读正文就可看目录/复制/导出；缺口仍保留，不把 partial 伪装成 completed。"
+    },
+    {
+      "severity": "3 · 高",
+      "problem": "证据 ID 没转成引用",
+      "evidence": "Codex 输出按节附长证据 ID；numberCitations 识别 URL 引用，二者没接通。",
+      "baseline": "原版编号引用支持悬浮来源卡和侧栏高亮。",
+      "proposal": "建立 evidence_id→document_id→来源编号映射，显示 [1][2]；点击定位原文片段。只转换真实匹配项，无法映射时明确提示。证据数与正文引用次数分别统计。"
+    },
+    {
+      "severity": "2 · 中",
+      "problem": "标题与中文字数不规范",
+      "evidence": "当前报告 article 无 H1，直接从五个 H2 开始；taskRun 用空白分词，中文长报告显示 39 字词。",
+      "baseline": "原版依赖 Markdown 标题及英文 word count；复用时未补中文与结构化报告适配。",
+      "proposal": "报告标题由主题提供，去除重复 H1；中文按字符/分词规则统计并标明字数，阅读时间注明估算。隐藏无记录的问题数/耗时。"
+    },
+    {
+      "severity": "3 · 高",
+      "problem": "生成与补充操作过于技术化",
+      "evidence": "Codex 摘要、API 恢复、条件修订、定向检索分散；检索词要求用户写 来源标识:检索词；对话输入与发送硬禁用。",
+      "baseline": "原版研究进度、报告工具、侧栏追问构成连续流程；本地 ResearchScreen 未传入原版的 onChatChange/onReview/onRestart。",
+      "proposal": "统一报告主操作：生成/更新报告；补充资料与编辑要求分开。模型选择在同一入口，确认前说明范围和预算。暂未接通的追问不要伪装可用；后续单独接入仅基于已有报告的问答。"
+    },
+    {
+      "severity": "2 · 中",
+      "problem": "图片与导出仍像调试界面",
+      "evidence": "SourceImages 在图片上下重复解释候选、缓存、视觉分析，并常驻抓图表单；顶层 JSON 与 Markdown 平级。",
+      "baseline": "原版 Plate/Lightbox 负责展示，下载菜单集中操作。",
+      "proposal": "图旁只保留图号、来源与必要说明；采集操作移入管理配图。下载默认正文+引用+图注，JSON 放运行记录；本地链接标为本机访问，未实现的 PDF 不展示。"
+    },
+    {
+      "severity": "2 · 中",
+      "problem": "大量重复声明削弱信息重点",
+      "evidence": "每个来源都强调未核实、未知；生成提示要求逐节区分厂商声明，正文亦多次重复。",
+      "baseline": "原版阅读层侧重正文，来源信息按需展开；并不意味着原版已核实所有事实。",
+      "proposal": "通用限制集中到一段调研范围；具体结论保留确有必要的厂商自述/数据缺口说明。删除工程套话，不删除有意义的不确定性。"
+    }
+  ]
+}

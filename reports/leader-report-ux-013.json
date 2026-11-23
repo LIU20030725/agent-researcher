@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-23",
+  "application_code_by": "codex_frontend + codex_backend; independent tests codex_tests; root integration and CUA only",
+  "code_freeze": "fdd80d1",
+  "frontend_layout": "a2f8c6b",
+  "build_id": "L4dSve9gnD0-Js6pj6wHW",
+  "build_exit": 0,
+  "all_26_task_rows_unchanged": true,
+  "tested_report": "de55d12f392a420fb051b436e914c516",
+  "revision": 8,
+  "browser_checks": [
+    "partial remains partial and directory/download menu available",
+    "13 rendered numbered citations; clicking source1 expands saved evidence without external tab",
+    "five unique Chinese directory anchors; third heading navigated to top140px",
+    "historical V6 retains citations; save requirements disabled; returned V8",
+    "source gathering and requirements panels readable; no action submitted",
+    "390px viewport document width375, no horizontal overflow; mobile directory works",
+    "H1 present; mixed Chinese character count976 replaces39 whitespace words",
+    "no console errors captured"
+  ],
+  "independent_tests": {
+    "019": "18/18 pure functions/static React/wiring",
+    "020": "6/6 actual remark DOMPurify pipeline; final aec5e50"
+  },
+  "no_model_or_research_dispatch": true,
+  "browser_network_note": "One pre-fix citation click opened public OYMotion page; tab closed. Browser navigation is distinct from backend research ledger. No paid source or model action. Codex status metadata checked on panel open.",
+  "limits": [
+    "copy/download menu verified; actual clipboard/file download not exercised, prior download decline respected",
+    "no new report generation, original report wording retained",
+    "not full U01-U16 or three-way research-quality benchmark",
+    "model provider runtime configuration not changed"
+  ],
+  "artifacts": {
+    "leader-report-ux-013-after.jpg": "331de1a54c2cb89acb5fc911cf781922413a324adaaeb8d06e02905a62b6d62b",
+    "leader-report-ux-013-mobile.jpg": "26fbec9ff3858ce65704114b2fe9a7e47dd0f4c2fb7e9472aa9336d55b875ec7",
+    "leader-report-ux-013-ax.txt": "9a1b8a4f5a23dabd01397753b9d6de1fe9a2125de9ebfb395ce570ebdf8dcb77",
+    "leader-report-ux-013-build.log": "860f2b6354df2675a55fa4b7ade942ac3d74294f7c77c3e1202c4bb94b8065ba"
+  }
+}
