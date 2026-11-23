@@ -1,0 +1,106 @@
+<!doctype html><meta charset="utf-8"><h1>Report UX independent core tests</h1><pre>{
+  "scope": "Pure helpers, actual React server/static render, selected static wiring checks; no browser or event-effect execution.",
+  "freezes": {
+    "core": "076e4b8",
+    "stop_control": "11577c2",
+    "frontend": "a2f8c6b"
+  },
+  "checks": [
+    {
+      "name": "Partial report remains partial and input immutable",
+      "status": "pass"
+    },
+    {
+      "name": "Precise evidence mapping and final displayed counts",
+      "status": "pass"
+    },
+    {
+      "name": "Ambiguous evidence IDs do not invent references",
+      "status": "pass"
+    },
+    {
+      "name": "Code fence inline code and ordinary brackets untouched",
+      "status": "pass"
+    },
+    {
+      "name": "Historical snapshot uses its own evidence and origin requires match",
+      "status": "pass"
+    },
+    {
+      "name": "Chinese count includes visible link text; title one H1",
+      "status": "pass"
+    },
+    {
+      "name": "Export readable sources no raw audit JSON",
+      "status": "pass"
+    },
+    {
+      "name": "Citation output escapes hostile labels and URLs",
+      "status": "pass"
+    },
+    {
+      "name": "Empty report stays empty and not fabricated",
+      "status": "pass"
+    },
+    {
+      "name": "Actual 24hex unknown IDs receive explicit unresolved label",
+      "status": "pass"
+    },
+    {
+      "name": "Fenced headings and duplicate citation links remain literal",
+      "status": "pass"
+    },
+    {
+      "name": "Preserved origin refuses current run status or revision mismatch",
+      "status": "pass"
+    },
+    {
+      "name": "Actual partial RunScreen offers contents/download without enabling chat or restart",
+      "status": "pass"
+    },
+    {
+      "name": "Readable running report retains explicit stop control",
+      "status": "pass"
+    },
+    {
+      "name": "Actual evidence component collapses audit and hides unrelated/empty fields",
+      "status": "pass"
+    },
+    {
+      "name": "Video and patent metadata displayed only for matching types",
+      "status": "pass"
+    },
+    {
+      "name": "Cached images rendered locally and image management closed/read-only",
+      "status": "pass"
+    },
+    {
+      "name": "Mutation budget/history and export wiring retained (static only)",
+      "status": "pass"
+    }
+  ],
+  "passed": 18,
+  "failed": 0,
+  "source_hashes": {
+    "frontend/lib/research/reportView.ts": "b60c4bced1e09f6ed0dc12cb298b98e8ea37b074a6e5199423727b9b3c01d408",
+    "frontend/lib/research/local.ts": "9ce043cd6b6c0b9f2a1286f51456b084fcd5fb64e3931fa7ae8fc77f349ec9ef",
+    "frontend/lib/research/citations.ts": "d6c14fc94bec83a015bac85ceb7dbcd05f952c6f5ddc378ca8204ca20f5fbaf6",
+    "frontend/app/(gr)/_components/RunScreen.tsx": "c3787c1a7dfd7a8d73bd12be5a6e42ca1dbf3aacabb620ea98fc5452ebf19e32",
+    "frontend/app/(gr)/_components/Sheet.tsx": "501dcec09d23b434abbbb3b4dbf8f5273ab499144641e6107643b23c8a7cc9a9",
+    "frontend/app/(gr)/_components/TaskEvidence.tsx": "6ba2e89551d40e922c939f6ce7c90c227d7075848a51afef35cb4b14ad178cd0",
+    "frontend/app/(gr)/_components/SourceImages.tsx": "f48371f1bba230c2c6429ed1e1570f9dff09fddc3c3bf9ad01780a75b9958aa2",
+    "frontend/app/(gr)/research/[id]/ResearchScreen.tsx": "7dd9221116ce07b25c9f495adff3ebc281bcfd45d9b2db3f0111e53194fcf7f4"
+  },
+  "real_source_calls": 0,
+  "model_calls": 0,
+  "history": [
+    "Initial expectations updated to documented adjacent-citation dedup and unresolved labels; not product failures",
+    "Actual 24hex unresolved and fenced heading/dedup counterexamples initially failed; implementation corrected in076e4b8, current tests pass"
+  ],
+  "limits": [
+    "No browser viewport, keyboard, hover/click navigation or clipboard/download permission test",
+    "useEffect Markdown HTML transformation not executed by React server rendering; H1 tested in source Markdown, not browser DOM",
+    "Budget/history action preservation checked statically; no live dispatch or interactive submission",
+    "No model/source quality comparison"
+  ]
+}</pre>
