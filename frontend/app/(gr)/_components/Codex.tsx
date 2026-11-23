@@ -77,11 +77,11 @@ export function CodexConnection() {
   </section>;
 }
 
-export function CodexReport({task, blocked, historical, busy, onStart, onCancel}: {
-  task: Task; blocked: boolean; historical: boolean; busy: boolean;
+export function CodexReport({task, blocked, historical, busy, onStart, onCancel, expanded=false}: {
+  task: Task; blocked: boolean; historical: boolean; busy: boolean; expanded?:boolean;
   onStart: (payload: Task) => Promise<void>; onCancel: () => void;
 }) {
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(expanded);
   const run = task.codex_run;
   const running = ['reserved', 'queued', 'running'].includes(run?.status);
   return <section aria-label="Codex 报告" className="mt-4 border-b border-rule pb-4">
@@ -91,7 +91,7 @@ export function CodexReport({task, blocked, historical, busy, onStart, onCancel}
       {run.error != null && <ErrorNotice issue={{message:codexErrorText(run.error) || 'Codex 未能完成报告。没有自动切换付费 API；请检查登录、额度或原始诊断。', detail:run.error}}/>}
       {running && !historical && <button type="button" className="gr-btn-line mt-3" disabled={busy} onClick={onCancel}>取消 Codex 生成</button>}
     </div>}
-    <button type="button" aria-expanded={opened} className="text-left font-display text-lg" onClick={() => setOpened(!opened)}>{opened ? '▾' : '▸'} 使用本机 Codex 生成中文摘要</button>
+    <button type="button" aria-expanded={opened} className="text-left font-display text-lg" onClick={() => setOpened(!opened)}>{opened ? '▾' : '▸'} 使用本机 Codex</button>
     {opened && (historical ? <p className="mt-3 text-sm text-ink-3">历史版本只读。切换到当前版本后，可使用已保存证据生成新的报告。</p> : <CodexReportControls task={task} blocked={blocked} onStart={onStart}/>)}
   </section>;
 }
@@ -116,7 +116,7 @@ function CodexReportControls({task, blocked, onStart}: {task: Task; blocked: boo
     {!hasEvidence && <p className="text-sm text-rubric">还没有可供综合的证据，请先采集来源。</p>}
     <ErrorNotice issue={error || null}/>
     <div className="flex flex-wrap gap-3">
-      <button type="button" className="gr-btn" disabled={blocked || connection.checking || !codexReady(connection.status) || connection.status?.report_enabled !== true || !value || !hasEvidence} onClick={() => void start()}>使用 Codex 生成摘要（最多 1 回合）</button>
+      <button type="button" className="gr-btn" disabled={blocked || connection.checking || !codexReady(connection.status) || connection.status?.report_enabled !== true || !value || !hasEvidence} onClick={() => void start()}>确认使用 Codex 生成报告（最多 1 回合）</button>
       <button type="button" className="gr-btn-line" onClick={() => openSettings('codex')}>Codex 设置</button>
     </div>
   </div>;

@@ -24,8 +24,8 @@ export default function ResearchCoverage({task, supported = []}: {task: Task; su
   const coverage = researchCoverage(task, supported);const images=sourceImages(task);
   const max = Math.max(1, ...coverage.rows.map(row => row.documents));
   const counts = coverage.rows.filter(row => row.documents > 0);
-  return <section aria-label="本次调研覆盖" className="mt-5 border-b border-rule pb-5">
-    <h2 className="font-display text-xl">本次调研覆盖</h2>
+  return <details aria-label="本次调研覆盖" className="mt-5 border-b border-rule pb-5">
+    <summary className="cursor-pointer font-display text-lg">调研范围与缺口 · {coverage.documentsRecorded ? coverage.rows.reduce((n,r)=>n+r.documents,0) : "未记录"} 份已存资料 · 查看平台执行情况</summary>
     <p className="mt-2 text-[13px] leading-relaxed text-ink-3">请求尝试包含连接失败，不证明平台收到请求。按当前查看版本的已存记录展示，可能包含此前轮次保留的资料。网页链接读取不等于在每个平台内搜索；未选择、未执行或未取得结果，都不代表该平台没有相关内容。</p>
     {task.codex_run && <p className="mt-2 text-sm">此处 Codex 生成功能只汇总已保存证据，不会重新搜索下列平台。</p>}
     {(!coverage.selectionRecorded || !coverage.runsRecorded || !coverage.documentsRecorded) && <p className="mt-2 text-sm text-ink-3">此版本部分字段未记录：{[!coverage.selectionRecorded && '平台选择', !coverage.runsRecorded && '执行记录', !coverage.documentsRecorded && '文档列表'].filter(Boolean).join('、')}。缺失字段不按零次执行或零条结果处理。</p>}
@@ -49,5 +49,5 @@ export default function ResearchCoverage({task, supported = []}: {task: Task; su
       <h3 className="font-medium">图片覆盖</h3>
       <p className="mt-1 text-ink-3">已缓存 {images.cached.length} 张来源图片，发现候选总数 {images.candidates.length} 条（包含已缓存项）；详情见报告下方“来源图片”。缓存只证明取得并校验了图像文件，不代表完成视觉分析；候选和缩略图地址不等于已读取图片。</p>
     </div>
-  </section>;
+  </details>;
 }
