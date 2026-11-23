@@ -1,7 +1,94 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>补充来源价值实验</title><style>body{background:#eee8d8;color:#28231d;font:16px/1.75 system-ui;max-width:1120px;margin:30px auto;padding:24px}article{background:#f7f2e8;padding:28px;border:1px solid #cfc6b6}h1,h2{font-family:Georgia,serif}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #ccc}aside{padding:14px;background:#e5ddcd}pre{white-space:pre-wrap;font-size:13px}</style><article><h1>B站与专利：能否补上关键证据？</h1><aside>预注册完成，等待新增任务。没有结果、没有分数、没有胜负。基线固定，不重写报告。</aside><p>最多8次来源请求；评审0模型/0网络；额外非token费用0。资料截止2026-11-23。</p><h2>三个具体缺口</h2><table><tr><th>ID</th><th>待回答的问题</th><th>最低有效证据</th><th>不算填补缺口</th></tr><tr><td>G1</td><td>明确型号/期间是否存在客户侧接收、验收或持续使用证据？</td><td>型号+客户/工位+日期+接收/验收语义；数量判断还需数量与期间</td><td>重复订单采访；厂房/包装演示；产能代替交付；专利授权代替销量</td></tr><tr><td>G2</td><td>明确型号在指定负载/循环/时间下的失效、维护或漂移数据是什么？</td><td>型号/机构+测试条件+循环/时长+结果与失败定义；自测/第三方分别标记</td><td>剪辑演示；无条件寿命数字；专利效果主张当成测试；传感器点数代替可靠性</td></tr><tr><td>G3</td><td>同一工位对比夹爪或人工，成功率/节拍/成本有什么可比较证据？</td><td>任务/物料+型号+期间+成功率分母/节拍定义+同口径基准或成本项；局部指标不冒充ROI</td><td>剪辑时长当节拍；跨任务横比；无分母成功率；售价或节省成本主张当ROI</td></tr></table><h2>判断什么才有价值</h2><p>必须新增真实可定位证据，至少缩小一个具体未知或改变有边界的判断。新增描述/专利结构线索单列，不冒充性能或商业验证。结果数量、图片、链接和换平台转载不加分。</p><p>无新增有效证据＝本次未通过；区分访问失败、只得元数据、重复、无关和证据不足。不由本次结果否定或证明整个产品。</p><h2>证据层级</h2><p>简介≠字幕≠视频画面；专利摘要≠说明书≠权利要求；专利提出的结构≠实现效果。实际取得多少就只判断多少，未知不猜测。</p><h2>冻结记录</h2><pre>{
-  &quot;registered_at&quot;: &quot;2026-11-23T12:08:42.405115+00:00&quot;,
-  &quot;baseline_sha256&quot;: &quot;5f100c02409a9c5f6e6f28fc70c58a7daa4996869953a16afe664af590c2aabf&quot;,
-  &quot;criteria_sha256&quot;: &quot;17622e8aec6dea4c7d8caa7747ddcfc72f33ac6656e07a094a97ab1fefb4d51a&quot;,
-  &quot;status&quot;: &quot;awaiting_artifacts&quot;,
-  &quot;verdict&quot;: null
-}</pre><p><a href="../coordination/value-pilot-023.md">完整判定规则</a> · <a href="testing-value-pilot-023.json">机器可读预注册</a></p></article></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>补充来源价值实验结果</title><style>body{background:#eee8d8;color:#28231d;font:16px/1.75 system-ui;max-width:1100px;margin:28px auto;padding:24px}article{background:#f7f2e8;padding:30px;border:1px solid #cfc6b6}h1,h2{font-family:Georgia,serif}aside{background:#e5ddcd;padding:16px}table{width:100%;border-collapse:collapse}td,th{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #ccc}details{margin:20px 0}pre{white-space:pre-wrap;font-size:12px}</style><article><h1>本次没有证明补充来源的报告增益</h1><aside><b>结论：本次未通过。</b> 5次来源请求，0次模型生成；没有新增客户验收、可靠性实验或同工位经济性证据。不重写原报告。</aside><h2>实际得到什么</h2><p>B站准备成功，但搜索返回无效列表，没有取得视频资料。专利搜索和两次详情成功，取得以下内容：</p><table><tr><th>资料</th><th>实际层级</th><th>内容</th><th>价值判断</th></tr><tr><td>patents:US10675767B2</td><td>claims</td><td>4条权利要求，机器人示教/跟随控制</td><td>不满足G1–G3</td></tr><tr><td>patents:CN115723688B</td><td>abstract</td><td>商用车操作手柄摘要</td><td>不满足G1–G3</td></tr></table><p>专利权利要求可读取，说明接入链路能取得真实文档内容；它不能证明这次报告变得更有用。两份文件只是新增了描述，没有填补预注册的三个关键未知。</p><h2>三个缺口均未缩小</h2><ul><li>G1：没有明确型号/期间的客户接收或验收记录。</li><li>G2：没有明确负载、循环/持续时间与失败定义的实测。</li><li>G3：没有同工位成功率、节拍及成本的可比数据。</li></ul><h2>结论的边界</h2><p>查询“灵巧手 工业 应用”和“dexterous hand tactile sensing”由Codex人工编排，比较泛，没有针对验收、可靠性或成本指标。B站失败还限制了实际覆盖。因此这是本轮查询/平台/读取层级组合的未通过，不能推出平台没有资料或整个产品没有价值。剩余3次预算未使用，本评审没有补搜或调用模型。</p><p>引用与定位8/8和captured字段切片匹配；这只是产物内部一致性，不是再次联网核实或法律判断。未知不猜测，来源数量不加分。</p><p><a href="../coordination/value-pilot-023.md">冻结的预注册标准</a> · <a href="testing-value-pilot-023.json">逐条独立判定JSON</a> · <a href="codex-value-pilot-023.html">采集记录</a></p><details><summary>来源、原文和拒绝理由</summary><pre>[
+  {
+    &quot;gap_id&quot;: [
+      &quot;G1&quot;,
+      &quot;G2&quot;,
+      &quot;G3&quot;
+    ],
+    &quot;claim&quot;: &quot;该专利权利要求1描述机器人表面传感器、参考位置触发跟随模式及运动控制。&quot;,
+    &quot;baseline_sentence&quot;: &quot;基线未包含上述具体专利描述；三个关键缺口仍是验收交付、可靠性测试、同工位经济性。&quot;,
+    &quot;source_url&quot;: &quot;https://patents.google.com/patent/US10675767B2/en&quot;,
+    &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+    &quot;evidence_id&quot;: &quot;f18265e999f4b8400adce515&quot;,
+    &quot;published_at&quot;: &quot;2020-06-09&quot;,
+    &quot;read_level&quot;: &quot;claims&quot;,
+    &quot;quote&quot;: &quot;1. A robot system, comprising: a robot having a movable part; a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor; a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the robot has a cover member configured to cover the movable part, and the sensor is positioned inside the cover member.&quot;,
+    &quot;locator&quot;: {
+      &quot;claim_index&quot;: 1,
+      &quot;field&quot;: &quot;claims[0]&quot;,
+      &quot;start&quot;: 0,
+      &quot;end&quot;: 833,
+      &quot;line_start&quot;: 1,
+      &quot;line_end&quot;: 1
+    },
+    &quot;content_sha256&quot;: &quot;357a4dfe13ecd48db0180124126a20c54e0adb6e0b1bdb9d3083f50b144888cd&quot;,
+    &quot;independence&quot;: &quot;专利文件中的描述/限定；非独立性能、商业化或法律核验&quot;,
+    &quot;novelty&quot;: &quot;novel&quot;,
+    &quot;novelty_scope&quot;: &quot;新于冻结报告文字，不意味着新技术或全网首次发现&quot;,
+    &quot;minimum_met&quot;: false,
+    &quot;before_after&quot;: &quot;无关键未知被解决，无报告结论需据此改变&quot;,
+    &quot;rejection_reason&quot;: &quot;相对基线出现了新的专利设计描述；保存内容为一般机器人示教/跟随控制，并非灵巧手客户验收、寿命实验或任务成本数据，不能缩小G1–G3。&quot;,
+    &quot;finding_level&quot;: &quot;description_only_not_useful_for_registered_gaps&quot;
+  },
+  {
+    &quot;gap_id&quot;: [
+      &quot;G1&quot;,
+      &quot;G2&quot;,
+      &quot;G3&quot;
+    ],
+    &quot;claim&quot;: &quot;该专利权利要求2将传感器限定为压敏或电容式接近传感器。&quot;,
+    &quot;baseline_sentence&quot;: &quot;基线未包含上述具体专利描述；三个关键缺口仍是验收交付、可靠性测试、同工位经济性。&quot;,
+    &quot;source_url&quot;: &quot;https://patents.google.com/patent/US10675767B2/en&quot;,
+    &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+    &quot;evidence_id&quot;: &quot;c7dcce1d66ff7e7af16e8144&quot;,
+    &quot;published_at&quot;: &quot;2020-06-09&quot;,
+    &quot;read_level&quot;: &quot;claims&quot;,
+    &quot;quote&quot;: &quot;2. The robot system as set forth in claim 1 , wherein the sensor is a pressure sensitive sensor or a capacitance-type proximity sensor.&quot;,
+    &quot;locator&quot;: {
+      &quot;claim_index&quot;: 2,
+      &quot;field&quot;: &quot;claims[1]&quot;,
+      &quot;start&quot;: 0,
+      &quot;end&quot;: 135,
+      &quot;line_start&quot;: 1,
+      &quot;line_end&quot;: 1
+    },
+    &quot;content_sha256&quot;: &quot;357a4dfe13ecd48db0180124126a20c54e0adb6e0b1bdb9d3083f50b144888cd&quot;,
+    &quot;independence&quot;: &quot;专利文件中的描述/限定；非独立性能、商业化或法律核验&quot;,
+    &quot;novelty&quot;: &quot;novel&quot;,
+    &quot;novelty_scope&quot;: &quot;新于冻结报告文字，不意味着新技术或全网首次发现&quot;,
+    &quot;minimum_met&quot;: false,
+    &quot;before_after&quot;: &quot;无关键未知被解决，无报告结论需据此改变&quot;,
+    &quot;rejection_reason&quot;: &quot;仅是设计限定，无型号测试负载、循环、漂移或失败定义；与灵巧手可靠性缺口的关系未经证实。&quot;,
+    &quot;finding_level&quot;: &quot;description_only_not_useful_for_registered_gaps&quot;
+  },
+  {
+    &quot;gap_id&quot;: [
+      &quot;G1&quot;,
+      &quot;G2&quot;,
+      &quot;G3&quot;
+    ],
+    &quot;claim&quot;: &quot;摘要描述商用车辆手柄区域通过多个触摸传感器识别手部位置及有意操作。&quot;,
+    &quot;baseline_sentence&quot;: &quot;基线未包含上述具体专利描述；三个关键缺口仍是验收交付、可靠性测试、同工位经济性。&quot;,
+    &quot;source_url&quot;: &quot;https://patents.google.com/patent/CN115723688B/en&quot;,
+    &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+    &quot;evidence_id&quot;: &quot;847600577e1a9a6141e8b7b7&quot;,
+    &quot;published_at&quot;: &quot;2024-12-31&quot;,
+    &quot;read_level&quot;: &quot;abstract&quot;,
+    &quot;quote&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+    &quot;locator&quot;: {
+      &quot;field&quot;: &quot;description&quot;,
+      &quot;start&quot;: 0,
+      &quot;end&quot;: 664,
+      &quot;line_start&quot;: 1,
+      &quot;line_end&quot;: 1
+    },
+    &quot;content_sha256&quot;: &quot;33ff1415d68a74dc199bb74148021b732104bdc5145fe6a221b9cbf13c5ca511&quot;,
+    &quot;independence&quot;: &quot;专利文件中的描述/限定；非独立性能、商业化或法律核验&quot;,
+    &quot;novelty&quot;: &quot;novel&quot;,
+    &quot;novelty_scope&quot;: &quot;新于冻结报告文字，不意味着新技术或全网首次发现&quot;,
+    &quot;minimum_met&quot;: false,
+    &quot;before_after&quot;: &quot;无关键未知被解决，无报告结论需据此改变&quot;,
+    &quot;rejection_reason&quot;: &quot;对象是商用车操作手柄，非机器人灵巧手；只有摘要、无已获取权利要求，不能支持机器人交付、工业可靠性或任务经济性。&quot;,
+    &quot;finding_level&quot;: &quot;description_only_not_useful_for_registered_gaps&quot;
+  }
+]</pre></details><p>预注册commit 93ce8bb；基线与标准hash复核一致。未改应用、主库或报告。</p></article></html>
