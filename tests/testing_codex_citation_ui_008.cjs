@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert'),crypto=require('crypto');
+const src=fs.readFileSync('frontend/lib/research/codex.ts','utf8'),ts=require(path.resolve('frontend/node_modules/typescript')),m={exports:{}};
+vm.runInThisContext('(function(require,module,exports){'+ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText+'})')(()=>({api:()=>{throw Error('network forbidden')}}),m,m.exports);
+const checks=[];for(const code of ['missing_inline_citations','unknown_inline_citation','invalid_citations','invalid_report']){try{const text=m.exports.codexErrorText(code);assert(text&&text.includes('原报告')&&text.includes('重试'));checks.push({name:code,status:'pass'})}catch(e){checks.push({name:code,status:'fail',error:String(e)})}}
+assert.equal(m.exports.codexErrorText('SOURCE ORIGINAL ENGLISH'),undefined);
+const result={scope:'Pure exact-code Chinese mapping only, not browser',checks,passed:checks.filter(c=>c.status==='pass').length,failed:checks.filter(c=>c.status==='fail').length,source_hash:crypto.createHash('sha256').update(src).digest('hex'),real_calls:0};
+fs.writeFileSync('reports/testing-codex-citation-ui-008.json',JSON.stringify(result,null,2));fs.writeFileSync('reports/testing-codex-citation-ui-008.html','<!doctype html><meta charset="utf-8"><h1>Citation errors in Chinese</h1><pre>'+JSON.stringify(result,null,2).replaceAll('<','&lt;')+'</pre>');console.log(JSON.stringify({passed:result.passed,failed:result.failed}));process.exitCode=result.failed?1:0;

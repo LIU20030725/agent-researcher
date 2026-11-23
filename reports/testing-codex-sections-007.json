@@ -1,0 +1,56 @@
+{
+  "scope": "Narrow offline regression for structured citation sections; previous 41-group baseline preserved",
+  "checks": [
+    {
+      "name": "Deterministic citations and dedup",
+      "status": "pass",
+      "detail": "structured IDs deterministically render exact brackets without model formatting"
+    },
+    {
+      "name": "Section count bounds",
+      "status": "pass",
+      "detail": "4–6 section contract enforced"
+    },
+    {
+      "name": "Strict response shapes",
+      "status": "pass",
+      "detail": "exact object/section fields and required values"
+    },
+    {
+      "name": "Reference allowlist",
+      "status": "pass",
+      "detail": "empty/unknown/mixed/nonstring refs rejected"
+    },
+    {
+      "name": "Empty and oversized content",
+      "status": "pass",
+      "detail": "empty or oversized text and invalid heading rejected"
+    },
+    {
+      "name": "Fake citation and markup rejection",
+      "status": "pass",
+      "detail": "model-invented inline citations, HTML, links and image markup rejected"
+    },
+    {
+      "name": "Untrusted source cannot define references",
+      "status": "pass",
+      "detail": "source embedded bracket/HTML text does not expand citation allowlist"
+    },
+    {
+      "name": "Structured protocol to normalized report",
+      "status": "pass",
+      "detail": "actual synthesize parses structured sections through renderer; schema enum from saved evidence; no retry"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "source_hash": "dea72545a2fd32616911895c9465040529b2e8bbc38ac2d473ac7cc26f0e5f2a",
+  "real_model_calls": 0,
+  "network_attempts": [],
+  "limits": [
+    "No semantic truth or claim-support proof",
+    "No real model retry or quota claim",
+    "No browser rendering proof",
+    "Final report still subject to existing sanitizer"
+  ]
+}
