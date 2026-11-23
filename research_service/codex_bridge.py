@@ -304,7 +304,19 @@ async def start_report(service, task_id, model, expected_revision, max_turns, fa
                     raise CodexError('chatgpt_login_required')
                 result = await client.synthesize(model,payload)
             current['report']=validate_report(result,payload)
-            current['codex_run'].update(status='success',evidence_ids=result['evidence_ids'])
+            selection = filter_payload(safe_source_payload(current))['source_selection']
+            selection.pop('historical_report_relationship',None)
+            current['source_selection'] = selection
+            for stale in ('retrieval_coverage','assessment_run','model_run','stage_draft','assessment_prior_revision'):
+                current.pop(stale,None)
+            current['assessments'] = []
+            current['assessment_run'] = {'status':'not_performed','engine':'codex',
+                'revision_id':current['revision_id'],'result':None,
+                'reason':'Report synthesis only; no structured condition assessment performed.'}
+            current['codex_run'].update(status='success',evidence_ids=result['evidence_ids'],
+                supplied_evidence_ids=[e['evidence_id'] for e in payload['evidence']],
+                evidence_accounting='supplied_and_cited_only; not proof of reading or independent verification',
+                revision_id=current['revision_id'])
             current['status']='partial' if current.get('gaps') else 'completed'
         except asyncio.CancelledError:
             current['status']='cancelled';current['codex_run']['status']='cancelled'
