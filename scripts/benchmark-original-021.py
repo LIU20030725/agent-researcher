@@ -6,7 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'work/benchmark-20261123/original'
 FIRST = OUT
 ROUND2 = '--round2' in sys.argv
+SHARED = '--shared' in sys.argv
 if ROUND2: OUT = FIRST/'round2'
+if SHARED: OUT = FIRST/'shared-evidence'
+MAX_CALLS = 3 if SHARED else 8
 MODEL = 'deepseek-v4.1-flash-1017'
 PIN = 'ddd4db36208d9c8e49f3b2436efda97baecb5433'
 CONFIG = dict(RETRIEVER='duckduckgo', FAST_LLM='openai:'+MODEL, SMART_LLM='openai:'+MODEL,
@@ -15,7 +18,7 @@ CONFIG = dict(RETRIEVER='duckduckgo', FAST_LLM='openai:'+MODEL, SMART_LLM='opena
  MAX_SCRAPER_WORKERS=1, MAX_ITERATIONS=2, MAX_SEARCH_RESULTS_PER_QUERY=3, TOTAL_WORDS=2000,
  FAST_TOKEN_LIMIT=4096, SMART_TOKEN_LIMIT=4096, STRATEGIC_TOKEN_LIMIT=4096,
  LLM_KWARGS={'max_retries':0,'timeout':90,'max_tokens':4096}, VERBOSE=False)
-if ROUND2: CONFIG['LLM_KWARGS']['extra_body']={'thinking':{'type':'disabled'}}
+if ROUND2 or SHARED: CONFIG['LLM_KWARGS']['extra_body']={'thinking':{'type':'disabled'}}
 def now(): return datetime.now(timezone.utc).isoformat()
 def write(name, value):
  OUT.mkdir(parents=True, exist_ok=True)
@@ -73,6 +76,7 @@ async def research():
  if len(classes)!=1 or classes[0].__name__!='Duckduckgo': raise StopRun('retriever_not_duckduckgo')
  original_search=classes[0].search
  def search(self,*a,**kw):
+  if SHARED:raise StopRun('shared_evidence_search_forbidden')
   row={'query':self.query,'started_at':now(),'status':'running'};ledger['searches'].append(row);write('ledger.json',ledger)
   try:
    results=original_search(self,*a,**kw); row.update(status='returned',results=results);return results
@@ -84,7 +88,7 @@ async def research():
    if request.url.path!='/v1/chat/completions': raise StopRun('unexpected_model_endpoint')
    body=json.loads(request.content); size=len(json.dumps(body.get('messages',[]),ensure_ascii=False).encode())
    if body.get('model')!=MODEL or not 0<int(body.get('max_completion_tokens',body.get('max_tokens',0)))<=4096: raise StopRun('model_output_gate')
-   if len(ledger['model_http'])>=8 or ledger['input_bytes']+size>120000: raise StopRun('model_budget_exhausted')
+   if len(ledger['model_http'])>=MAX_CALLS or ledger['input_bytes']+size>120000: raise StopRun('model_budget_exhausted')
    row={'ordinal':len(ledger['model_http'])+1,'started_at':now(),'input_bytes':size,'status':'reserved'}
    ledger['model_http'].append(row);ledger['input_bytes']+=size;write('ledger.json',ledger)
    try:
@@ -93,12 +97,13 @@ async def research():
     return response
    except Exception as exc: row['error_type']=type(exc).__name__;raise StopRun('model_transport_failure') from None
    finally: write('ledger.json',ledger)
+  if SHARED:raise StopRun('shared_evidence_external_request_forbidden')
   return await original_send(client,request,*a,**kw)
  httpx.AsyncClient.send=send
  original_response=GenericLLMProvider.get_chat_response
  async def response(provider,messages,stream,websocket=None,**kw):
   size=len(json.dumps(messages,ensure_ascii=False,default=str).encode())
-  if len(ledger['provider_calls'])>=8 or ledger['provider_input_bytes']+size>120000:raise StopRun('provider_budget_exhausted')
+  if len(ledger['provider_calls'])>=MAX_CALLS or ledger['provider_input_bytes']+size>120000:raise StopRun('provider_budget_exhausted')
   row={'started_at':now(),'status':'reserved','input_bytes':size};ledger['provider_calls'].append(row);ledger['provider_input_bytes']+=size;write('ledger.json',ledger)
   try:
    value=await original_response(provider,messages,stream,websocket,**kw)
@@ -109,6 +114,7 @@ async def research():
   finally: row['finished_at']=now();write('ledger.json',ledger)
  GenericLLMProvider.get_chat_response=response
  prompt=json.loads((ROOT/'tests/testing-benchmark-012.json').read_text(encoding='utf8'))['prompt']
+ if SHARED:prompt='调研一下机器人灵巧手行业的发展情况'
  (OUT/'prompt.txt').write_text(prompt,encoding='utf8')
  agent=None
  class Redactor:
@@ -117,10 +123,16 @@ async def research():
   def flush(self):self.f.flush()
  with (OUT/'run.log').open('w',encoding='utf8') as log,contextlib.redirect_stdout(Redactor(log)),contextlib.redirect_stderr(Redactor(log)):
   try:
-   agent=GPTResearcher(query=prompt,report_type='research_report',config_path=str(OUT/'config.json'),verbose=False)
-   await agent.conduct_research()
-   write('sources-after-research.json',agent.get_research_sources())
-   report=await agent.write_report()
+   if SHARED:
+    docs=json.loads((OUT/'input-documents.json').read_text(encoding='utf8'))
+    context=[json.dumps(d,ensure_ascii=False) for d in docs]
+    agent=GPTResearcher(query=prompt,report_type='research_report',config_path=str(OUT/'config.json'),verbose=False,source_urls=[d['url'] for d in docs])
+    report=await agent.write_report(ext_context=context)
+   else:
+    agent=GPTResearcher(query=prompt,report_type='research_report',config_path=str(OUT/'config.json'),verbose=False)
+    await agent.conduct_research()
+    write('sources-after-research.json',agent.get_research_sources())
+    report=await agent.write_report()
    (OUT/'report.md').write_text(report,encoding='utf8')
    ledger['status']='completed' if report.strip() else 'empty_report'
   except BaseException as exc:
@@ -130,13 +142,13 @@ async def research():
     write('sources.json',agent.get_research_sources());write('source-urls.json',agent.get_source_urls());write('context.json',agent.get_research_context())
    ledger['finished_at']=now();write('ledger.json',ledger)
 def supervise(mode,seconds):
- child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--child-'+mode]+(['--round2'] if ROUND2 else []),cwd=OUT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--child-'+mode]+(['--round2'] if ROUND2 else [])+(['--shared'] if SHARED else []),cwd=OUT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  try:return child.wait(timeout=seconds)
  except subprocess.TimeoutExpired:
   subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],capture_output=True);child.wait(timeout=10)
   write(mode+'-timeout.json',{'status':'supervisor_timeout','seconds':seconds,'at':now()});return 124
 def artifact_report():
- data={'upstream_commit':PIN,'config':CONFIG,'ddgs_version':'9.16.1','limits':{'model_requests':8,'per_request_output':4096,'total_input_bytes':120000,'seconds':720},
+ data={'upstream_commit':PIN,'config':CONFIG,'ddgs_version':'9.16.1','limits':{'model_requests':MAX_CALLS,'per_request_output':4096,'total_input_bytes':120000,'seconds':720},
        'comparability':'approximate-budget product observation, not equal-budget causal evaluation','artifact_directory':str(OUT),
        'probe':json.loads((FIRST/'probe.json').read_text(encoding='utf8')) if (FIRST/'probe.json').exists() else {'status':'not_completed'},
        'run':json.loads((OUT/'ledger.json').read_text(encoding='utf8')) if (OUT/'ledger.json').exists() else {'status':'not_run'},
@@ -156,14 +168,21 @@ def artifact_report():
  calls=data['run'].get('provider_calls',[])
  data['recorded_usage']={k:sum((c.get('usage') or {}).get(k,0) for c in calls) for k in ['input_tokens','output_tokens','total_tokens']}
  data['recorded_usage']['complete_for_this_round']=bool(calls) and all(c.get('usage') for c in calls)
- data['actual_model_http_requests_this_round']=len(data['run'].get('model_http',[])) if ROUND2 else None
+ data['actual_model_http_requests_this_round']=len(data['run'].get('model_http',[])) if ROUND2 or SHARED else None
  data['report_artifact_is_research_report']=data['research_outcome']=='completed' and bool(sources)
+ if SHARED:
+  data['comparability']='S auxiliary writing sample with manually supplied four saved documents; not E end-to-end and not a fresh same-evidence three-way experiment'
+  data['input_manifest']=json.loads((OUT/'input-manifest.json').read_text(encoding='utf8'))
+  data['source_document_count']=4
+  data['report_artifact_is_research_report']=data['run']['status']=='completed' and bool(report.strip())
+  data['run']['source_http_requests']=0
+  data['run']['source_http_reason']='Only native write_report(ext_context) called; conduct_research and retriever not called; gateway-only HTTP transport gate'
  page='<!doctype html><meta charset="utf-8"><title>原版 GPT Researcher 真实基线</title><style>body{max-width:1050px;margin:40px auto;padding:20px;background:#f1eddf;color:#302e29;font:17px/1.7 Georgia,serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace}.notice{border-left:4px solid #a64e32;padding:16px;background:#faf7ef}</style><h1>原版 GPT Researcher：本次实际结果</h1>'
  page+='<p class="notice">结果：'+html.escape(data['research_outcome'])+'。本次不能形成三份成功研究报告的质量排名；失败不能作为原版普遍能力差的证据。</p>'
  page+='<p>原版固定提交 '+PIN+'。免费原生 Duckduckgo 检索器，ddgs 9.16.1；实际底层包含多搜索引擎，HTTP 请求次数未知。模型 '+MODEL+'；不同模型与预算，仅属产品观察。</p>'
  page+='<h2>原样输出</h2><pre>'+html.escape(report or '未生成输出')+'</pre><h2>运行、成本与证据</h2><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>'
  for suffix,body in [('json',json.dumps(data,ensure_ascii=False,indent=2)),('html',page)]:
-  (ROOT/f'reports/benchmark-original-021.{suffix}').write_text(body,encoding='utf8')
+  (ROOT/f'reports/benchmark-original-{"shared-022" if SHARED else "021"}.{suffix}').write_text(body,encoding='utf8')
  print(json.dumps({'probe':data['probe']['status'],'run':data['run']['status'],'model_calls':len(data['run'].get('model_http',[]))}))
 if __name__=='__main__':
  OUT.mkdir(parents=True,exist_ok=True)
@@ -178,3 +197,12 @@ if __name__=='__main__':
   if json.loads((FIRST/'probe.json').read_text(encoding='utf8'))['status']!='reachable':raise SystemExit('free retriever probe failed')
   supervise('run',720);artifact_report()
  if mode=='--summarize':artifact_report()
+ if mode=='--prepare-shared':
+  if not SHARED or (OUT/'input-documents.json').exists():raise SystemExit('shared input already frozen or missing mode')
+  import httpx
+  task=httpx.get('http://127.0.0.1:8765/api/research/de55d12f392a420fb051b436e914c516',timeout=10).json()
+  if task.get('revision_id')!=8 or len(task.get('documents',[]))!=4:raise SystemExit('shared input revision mismatch')
+  fields=['document_id','url','title','content','read_depth','content_truncated','published_at','fetched_at']
+  docs=[{k:d.get(k) for k in fields} for d in task['documents']]
+  write('input-documents.json',docs)
+  write('input-manifest.json',{'task_id':task['task_id'] if 'task_id' in task else 'de55d12f392a420fb051b436e914c516','revision_id':8,'scope':'documents raw saved body only; no generated report/evidence conclusions/images','captured_at':now(),'documents':[{'document_id':d['document_id'],'url':d['url'],'content_bytes':len(d['content'].encode()),'content_sha256':hashlib.sha256(d['content'].encode()).hexdigest()} for d in docs]})
