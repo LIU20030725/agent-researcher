@@ -1,0 +1,30 @@
+{
+  "base": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee",
+  "snapshot": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\snapshot",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\isolated.sqlite",
+  "host": "127.0.0.1",
+  "port": 8773,
+  "backend_freeze": "4f1aaea",
+  "models": "deterministic fake only; no real provider",
+  "source_transport": "synthetic example.com text only",
+  "served": false,
+  "fixture_notes": {
+    "slow": "Create web-only selected URL https://example.com/slow with budget1/modeloff for synthetic20s run/cancel",
+    "failure": "Set purpose containing [SIMULATE_503]; mock503 before mutation, remove marker to save",
+    "models": "report/assessment use deterministic fake, MODEL_FAIL/ MODEL_SLOW query markers",
+    "history": "nested task_id/citation_scope normalized to cloned ID; stored content remains synthetic"
+  },
+  "fixture_ids": {
+    "assessment_overlay_task": "5d2ae582b72e4314a2f34ed7daca40f1",
+    "after_sources_resume": "41b36b6794ed4c69b21ca385874c90ed",
+    "cancelled_model": "7f67baf4bee84a34a190ba5c2fe2e55d",
+    "ready_draft": "5574f8dc16414c96bd906dce31b4702a",
+    "questions_draft": "b59241ccc6f64dafa7640daa5bf7f31a",
+    "report_resume": "6f843616e3554effa5322257aa76785e",
+    "assessment_resume": "3bfccb9e4f784cd3904b0a93d6d5d4de",
+    "model_failure": "4b97d76529e946c197b33930aadcfacc",
+    "model_cancel": "a24a9542f62942d4952ddedeb5968b22",
+    "host_provenance": "9010c6e7c26a4f14b707c72e21fddcf1",
+    "hostile_text": "331b9696d1f64b7cad29423c833b3b58"
+  }
+}

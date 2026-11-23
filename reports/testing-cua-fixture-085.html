@@ -1,0 +1,93 @@
+<!doctype html><meta charset="utf-8"><h1>085 可手动启动隔离夹具自检</h1><p>预期：真实本地协议运行，来源和模型全部确定性模拟；保留交付库初态。实际逐组如下。无服务监听或浏览器操作。</p><pre>{
+  &quot;freeze&quot;: &quot;4f1aaea&quot;,
+  &quot;fixture_config&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\config.json&quot;,
+  &quot;selfcheck_database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\selfcheck-023c4957.sqlite&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;Normalized historical task and citation identities&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;all nested task_id references bind own cloned task&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Provenance hostile text and distinct historical evidence fixtures&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;host unknown accounting and hostile text delivered as JSON; one-doc history/two-doc current differ; sanitizer requires real browser&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Questions assumptions and real optimistic version conflict&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;needs_followup -&gt; resolved+accepted -&gt; ready; stale version409&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Deterministic backend failure before mutation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;injected503 no mutation; UI input retention still needs browser&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Report-only deterministic fake resume&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: {
+        &quot;mode&quot;: &quot;report&quot;,
+        &quot;reserved_source_delta&quot;: 0,
+        &quot;fake_model_status&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Assessment-only deterministic fake preserves report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: {
+        &quot;mode&quot;: &quot;assessment&quot;,
+        &quot;reserved_source_delta&quot;: 0,
+        &quot;fake_model_status&quot;: &quot;success&quot;
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Model failure branch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;fake failure persisted, no real model&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Running model cancellation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;cancel while fake model sleeping; unknown retained&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Actual source protocol with synthetic transport only&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;synthetic source success, queued zero-budget, explicit resume, failure and cancellation&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Fixture external source and file guards&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;details&quot;: &quot;local files and non-web positive dispatch rejected&quot;
+    }
+  ],
+  &quot;unmocked_network_attempts&quot;: [],
+  &quot;fake_model_events&quot;: [
+    {
+      &quot;task_id&quot;: &quot;6f843616e3554effa5322257aa76785e&quot;,
+      &quot;revision&quot;: 2,
+      &quot;assessment_only&quot;: false,
+      &quot;synthetic&quot;: true
+    },
+    {
+      &quot;task_id&quot;: &quot;3bfccb9e4f784cd3904b0a93d6d5d4de&quot;,
+      &quot;revision&quot;: 2,
+      &quot;assessment_only&quot;: true,
+      &quot;synthetic&quot;: true
+    },
+    {
+      &quot;task_id&quot;: &quot;4b97d76529e946c197b33930aadcfacc&quot;,
+      &quot;revision&quot;: 2,
+      &quot;assessment_only&quot;: false,
+      &quot;synthetic&quot;: true
+    },
+    {
+      &quot;task_id&quot;: &quot;a24a9542f62942d4952ddedeb5968b22&quot;,
+      &quot;revision&quot;: 2,
+      &quot;assessment_only&quot;: false,
+      &quot;synthetic&quot;: true
+    }
+  ],
+  &quot;scope&quot;: &quot;Actual ASGI/service/SQLite on COPY of prepared fixture DB; deterministic source transport and model function; no server/browser/live provider. No real model/provenance truth claim.&quot;
+}</pre>

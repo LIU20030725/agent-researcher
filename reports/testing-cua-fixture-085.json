@@ -1,0 +1,93 @@
+{
+  "freeze": "4f1aaea",
+  "fixture_config": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\config.json",
+  "selfcheck_database": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\selfcheck-023c4957.sqlite",
+  "checks": [
+    {
+      "name": "Normalized historical task and citation identities",
+      "status": "pass",
+      "details": "all nested task_id references bind own cloned task"
+    },
+    {
+      "name": "Provenance hostile text and distinct historical evidence fixtures",
+      "status": "pass",
+      "details": "host unknown accounting and hostile text delivered as JSON; one-doc history/two-doc current differ; sanitizer requires real browser"
+    },
+    {
+      "name": "Questions assumptions and real optimistic version conflict",
+      "status": "pass",
+      "details": "needs_followup -> resolved+accepted -> ready; stale version409"
+    },
+    {
+      "name": "Deterministic backend failure before mutation",
+      "status": "pass",
+      "details": "injected503 no mutation; UI input retention still needs browser"
+    },
+    {
+      "name": "Report-only deterministic fake resume",
+      "status": "pass",
+      "details": {
+        "mode": "report",
+        "reserved_source_delta": 0,
+        "fake_model_status": "success"
+      }
+    },
+    {
+      "name": "Assessment-only deterministic fake preserves report",
+      "status": "pass",
+      "details": {
+        "mode": "assessment",
+        "reserved_source_delta": 0,
+        "fake_model_status": "success"
+      }
+    },
+    {
+      "name": "Model failure branch",
+      "status": "pass",
+      "details": "fake failure persisted, no real model"
+    },
+    {
+      "name": "Running model cancellation",
+      "status": "pass",
+      "details": "cancel while fake model sleeping; unknown retained"
+    },
+    {
+      "name": "Actual source protocol with synthetic transport only",
+      "status": "pass",
+      "details": "synthetic source success, queued zero-budget, explicit resume, failure and cancellation"
+    },
+    {
+      "name": "Fixture external source and file guards",
+      "status": "pass",
+      "details": "local files and non-web positive dispatch rejected"
+    }
+  ],
+  "unmocked_network_attempts": [],
+  "fake_model_events": [
+    {
+      "task_id": "6f843616e3554effa5322257aa76785e",
+      "revision": 2,
+      "assessment_only": false,
+      "synthetic": true
+    },
+    {
+      "task_id": "3bfccb9e4f784cd3904b0a93d6d5d4de",
+      "revision": 2,
+      "assessment_only": true,
+      "synthetic": true
+    },
+    {
+      "task_id": "4b97d76529e946c197b33930aadcfacc",
+      "revision": 2,
+      "assessment_only": false,
+      "synthetic": true
+    },
+    {
+      "task_id": "a24a9542f62942d4952ddedeb5968b22",
+      "revision": 2,
+      "assessment_only": false,
+      "synthetic": true
+    }
+  ],
+  "scope": "Actual ASGI/service/SQLite on COPY of prepared fixture DB; deterministic source transport and model function; no server/browser/live provider. No real model/provenance truth claim."
+}

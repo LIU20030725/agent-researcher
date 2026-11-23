@@ -1,0 +1,55 @@
+{
+  "freeze": "4f1aaea",
+  "fixture_config": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-ca89bc07\\config.json",
+  "selfcheck_database": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-ca89bc07\\selfcheck-c6b3bd6e.sqlite",
+  "checks": [
+    {
+      "name": "Normalized historical task and citation identities",
+      "status": "pass",
+      "details": "all nested task_id references bind own cloned task"
+    },
+    {
+      "name": "Questions assumptions and real optimistic version conflict",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 29, in questions\nKeyError: 'status'\n"
+    },
+    {
+      "name": "Deterministic backend failure before mutation",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 36, in failure\nKeyError: 'brief'\n"
+    },
+    {
+      "name": "Report-only deterministic fake resume",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 39, in model\n  File \"<string>\", line 6, in post\nAssertionError: (403, '{\"error\":\"Local host required\"}')\n"
+    },
+    {
+      "name": "Assessment-only deterministic fake preserves report",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 39, in model\n  File \"<string>\", line 6, in post\nAssertionError: (403, '{\"error\":\"Local host required\"}')\n"
+    },
+    {
+      "name": "Model failure branch",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 45, in modelfail\n  File \"<string>\", line 6, in post\nAssertionError: (403, '{\"error\":\"Local host required\"}')\n"
+    },
+    {
+      "name": "Running model cancellation",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 48, in modelcancel\n  File \"<string>\", line 6, in post\nAssertionError: (403, '{\"error\":\"Local host required\"}')\n"
+    },
+    {
+      "name": "Actual source protocol with synthetic transport only",
+      "status": "fail",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in check\n  File \"<string>\", line 57, in sources\n  File \"<string>\", line 6, in post\nAssertionError: (403, '{\"error\":\"Local host required\"}')\n"
+    },
+    {
+      "name": "Fixture external source and file guards",
+      "status": "pass",
+      "details": "local files and non-web positive dispatch rejected"
+    }
+  ],
+  "unmocked_network_attempts": [],
+  "fake_model_events": [],
+  "scope": "Actual ASGI/service/SQLite on COPY of prepared fixture DB; deterministic source transport and model function; no server/browser/live provider. No real model/provenance truth claim."
+}

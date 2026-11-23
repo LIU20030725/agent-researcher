@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8"><h1>085 隔离UI手动启动交接</h1><p>ASGI定向10组通过，浏览器尚未执行；不要将此报告计为U01–U16完整通过。交付库未被自检修改，自检使用独立副本。所有夹具明确模拟。</p><pre>{
+  &quot;config&quot;: {
+    &quot;base&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee&quot;,
+    &quot;snapshot&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\snapshot&quot;,
+    &quot;database&quot;: &quot;H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\isolated.sqlite&quot;,
+    &quot;host&quot;: &quot;127.0.0.1&quot;,
+    &quot;port&quot;: 8773,
+    &quot;backend_freeze&quot;: &quot;4f1aaea&quot;,
+    &quot;models&quot;: &quot;deterministic fake only; no real provider&quot;,
+    &quot;source_transport&quot;: &quot;synthetic example.com text only&quot;,
+    &quot;served&quot;: false,
+    &quot;fixture_notes&quot;: {
+      &quot;slow&quot;: &quot;Create web-only selected URL https://example.com/slow with budget1/modeloff for synthetic20s run/cancel&quot;,
+      &quot;failure&quot;: &quot;Set purpose containing [SIMULATE_503]; mock503 before mutation, remove marker to save&quot;,
+      &quot;models&quot;: &quot;report/assessment use deterministic fake, MODEL_FAIL/ MODEL_SLOW query markers&quot;,
+      &quot;history&quot;: &quot;nested task_id/citation_scope normalized to cloned ID; stored content remains synthetic&quot;
+    },
+    &quot;fixture_ids&quot;: {
+      &quot;assessment_overlay_task&quot;: &quot;5d2ae582b72e4314a2f34ed7daca40f1&quot;,
+      &quot;after_sources_resume&quot;: &quot;41b36b6794ed4c69b21ca385874c90ed&quot;,
+      &quot;cancelled_model&quot;: &quot;7f67baf4bee84a34a190ba5c2fe2e55d&quot;,
+      &quot;ready_draft&quot;: &quot;5574f8dc16414c96bd906dce31b4702a&quot;,
+      &quot;questions_draft&quot;: &quot;b59241ccc6f64dafa7640daa5bf7f31a&quot;,
+      &quot;report_resume&quot;: &quot;6f843616e3554effa5322257aa76785e&quot;,
+      &quot;assessment_resume&quot;: &quot;3bfccb9e4f784cd3904b0a93d6d5d4de&quot;,
+      &quot;model_failure&quot;: &quot;4b97d76529e946c197b33930aadcfacc&quot;,
+      &quot;model_cancel&quot;: &quot;a24a9542f62942d4952ddedeb5968b22&quot;,
+      &quot;host_provenance&quot;: &quot;9010c6e7c26a4f14b707c72e21fddcf1&quot;,
+      &quot;hostile_text&quot;: &quot;331b9696d1f64b7cad29423c833b3b58&quot;
+    }
+  },
+  &quot;asgi_groups_passed&quot;: 10,
+  &quot;external_attempts&quot;: 0,
+  &quot;browser_sequence&quot;: [
+    {
+      &quot;groups&quot;: &quot;U01 U03 U04 U15 U16&quot;,
+      &quot;steps&quot;: &quot;首页/设置：中文、七来源能力、预算/模型模式说明、键盘及390px。仅检查，真实外部功能不调用。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U02 U05 U06 U07&quot;,
+      &quot;steps&quot;: &quot;打开questions_draft；needs_followup保存、resolved与明确接受假设；编辑完整需求卡、脏状态阻止启动、历史只读。用ready_draft检查[SIMULATE_503]失败输入保留。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U07&quot;,
+      &quot;steps&quot;: &quot;两个受控标签打开同一个ready_draft；A保存新版本，B旧版本保存应409，输入保留、不自动重试。仅root控制。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U08&quot;,
+      &quot;steps&quot;: &quot;新建web selected URL https://example.com/slow、预算1、modeloff；观察运行、刷新、取消，核对合成请求日志。另用/fail观察失败。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U09 U10&quot;,
+      &quot;steps&quot;: &quot;打开after_sources_resume：当前2文档、历史1文档；来源筛选和返回当前。assessment_resume执行仅评估后查看有引用的模拟条件表与未知基线。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U11&quot;,
+      &quot;steps&quot;: &quot;打开host_provenance，检查候选、未选择、unknown provider count/费用声明；合成snippet不得作正文证据。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U12&quot;,
+      &quot;steps&quot;: &quot;新建/复用合成web任务，追加https://example.com/new-ui预算0，再显式1调用恢复；已成功URL不重读。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U13&quot;,
+      &quot;steps&quot;: &quot;分别打开report_resume、assessment_resume、model_failure、model_cancel；显式上限1，报告/评估分离，保留报告、失败及20秒内取消。全为fake。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U14&quot;,
+      &quot;steps&quot;: &quot;只检查导出按钮状态；此前下载拒绝仍有效，不触发下载，字节验证未完成。&quot;
+    },
+    {
+      &quot;groups&quot;: &quot;U15&quot;,
+      &quot;steps&quot;: &quot;打开hostile_text，确认脚本/图片未执行或加载，危险链接不可用；这部分ASGI只证明数据存在，真实DOM待验。&quot;
+    }
+  ],
+  &quot;limits&quot;: [
+    &quot;No browser or listening server started in this batch.&quot;,
+    &quot;No real source/model/fee-account validation; engine is DETERMINISTIC_TEST_FAKE and source HTML synthetic.&quot;,
+    &quot;Download permission previously declined: no byte validation or workaround.&quot;,
+    &quot;Provider-specific successful Bili/X/arxiv/patent/local payloads and Deep/Detailed stage flows not fully represented; prior pure/adapter evidence remains separate.&quot;,
+    &quot;No controlled delayed-response reordering injection; stale poll race needs separate supported isolated mechanism or remains untested.&quot;,
+    &quot;Condition rendering after fake assessment validates UI binding only, not model reasoning/factual truth.&quot;
+  ],
+  &quot;harness_corrections&quot;: [
+    &quot;Initial ASGI base host fixture rejected by real loopback guard; changed to loopback authority without changing protection. Initial report retained.&quot;,
+    &quot;First prepare_host incorrectly awaited synchronous create; corrected harness and prepared a new unique fixture directory. Failed temp directory not used.&quot;
+  ],
+  &quot;manual_backend_command&quot;: &quot;.venv/Scripts/python.exe tests/testing_cua_backend_085.py --config tests/clarification-085-cua-1c91f4ee/config.json&quot;,
+  &quot;frontend_handoff&quot;: &quot;Leader supplies exact existing3100 frontend command with RESEARCH_UI_BACKEND=http://127.0.0.1:8773 and writes=1 for user manual execution; no agent retry of denied frontend switch.&quot;
+}</pre>

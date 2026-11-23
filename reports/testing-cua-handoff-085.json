@@ -1,0 +1,90 @@
+{
+  "config": {
+    "base": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee",
+    "snapshot": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\snapshot",
+    "database": "H:\\codex\\skill插件安装\\research-codex\\tests\\clarification-085-cua-1c91f4ee\\isolated.sqlite",
+    "host": "127.0.0.1",
+    "port": 8773,
+    "backend_freeze": "4f1aaea",
+    "models": "deterministic fake only; no real provider",
+    "source_transport": "synthetic example.com text only",
+    "served": false,
+    "fixture_notes": {
+      "slow": "Create web-only selected URL https://example.com/slow with budget1/modeloff for synthetic20s run/cancel",
+      "failure": "Set purpose containing [SIMULATE_503]; mock503 before mutation, remove marker to save",
+      "models": "report/assessment use deterministic fake, MODEL_FAIL/ MODEL_SLOW query markers",
+      "history": "nested task_id/citation_scope normalized to cloned ID; stored content remains synthetic"
+    },
+    "fixture_ids": {
+      "assessment_overlay_task": "5d2ae582b72e4314a2f34ed7daca40f1",
+      "after_sources_resume": "41b36b6794ed4c69b21ca385874c90ed",
+      "cancelled_model": "7f67baf4bee84a34a190ba5c2fe2e55d",
+      "ready_draft": "5574f8dc16414c96bd906dce31b4702a",
+      "questions_draft": "b59241ccc6f64dafa7640daa5bf7f31a",
+      "report_resume": "6f843616e3554effa5322257aa76785e",
+      "assessment_resume": "3bfccb9e4f784cd3904b0a93d6d5d4de",
+      "model_failure": "4b97d76529e946c197b33930aadcfacc",
+      "model_cancel": "a24a9542f62942d4952ddedeb5968b22",
+      "host_provenance": "9010c6e7c26a4f14b707c72e21fddcf1",
+      "hostile_text": "331b9696d1f64b7cad29423c833b3b58"
+    }
+  },
+  "asgi_groups_passed": 10,
+  "external_attempts": 0,
+  "browser_sequence": [
+    {
+      "groups": "U01 U03 U04 U15 U16",
+      "steps": "首页/设置：中文、七来源能力、预算/模型模式说明、键盘及390px。仅检查，真实外部功能不调用。"
+    },
+    {
+      "groups": "U02 U05 U06 U07",
+      "steps": "打开questions_draft；needs_followup保存、resolved与明确接受假设；编辑完整需求卡、脏状态阻止启动、历史只读。用ready_draft检查[SIMULATE_503]失败输入保留。"
+    },
+    {
+      "groups": "U07",
+      "steps": "两个受控标签打开同一个ready_draft；A保存新版本，B旧版本保存应409，输入保留、不自动重试。仅root控制。"
+    },
+    {
+      "groups": "U08",
+      "steps": "新建web selected URL https://example.com/slow、预算1、modeloff；观察运行、刷新、取消，核对合成请求日志。另用/fail观察失败。"
+    },
+    {
+      "groups": "U09 U10",
+      "steps": "打开after_sources_resume：当前2文档、历史1文档；来源筛选和返回当前。assessment_resume执行仅评估后查看有引用的模拟条件表与未知基线。"
+    },
+    {
+      "groups": "U11",
+      "steps": "打开host_provenance，检查候选、未选择、unknown provider count/费用声明；合成snippet不得作正文证据。"
+    },
+    {
+      "groups": "U12",
+      "steps": "新建/复用合成web任务，追加https://example.com/new-ui预算0，再显式1调用恢复；已成功URL不重读。"
+    },
+    {
+      "groups": "U13",
+      "steps": "分别打开report_resume、assessment_resume、model_failure、model_cancel；显式上限1，报告/评估分离，保留报告、失败及20秒内取消。全为fake。"
+    },
+    {
+      "groups": "U14",
+      "steps": "只检查导出按钮状态；此前下载拒绝仍有效，不触发下载，字节验证未完成。"
+    },
+    {
+      "groups": "U15",
+      "steps": "打开hostile_text，确认脚本/图片未执行或加载，危险链接不可用；这部分ASGI只证明数据存在，真实DOM待验。"
+    }
+  ],
+  "limits": [
+    "No browser or listening server started in this batch.",
+    "No real source/model/fee-account validation; engine is DETERMINISTIC_TEST_FAKE and source HTML synthetic.",
+    "Download permission previously declined: no byte validation or workaround.",
+    "Provider-specific successful Bili/X/arxiv/patent/local payloads and Deep/Detailed stage flows not fully represented; prior pure/adapter evidence remains separate.",
+    "No controlled delayed-response reordering injection; stale poll race needs separate supported isolated mechanism or remains untested.",
+    "Condition rendering after fake assessment validates UI binding only, not model reasoning/factual truth."
+  ],
+  "harness_corrections": [
+    "Initial ASGI base host fixture rejected by real loopback guard; changed to loopback authority without changing protection. Initial report retained.",
+    "First prepare_host incorrectly awaited synchronous create; corrected harness and prepared a new unique fixture directory. Failed temp directory not used."
+  ],
+  "manual_backend_command": ".venv/Scripts/python.exe tests/testing_cua_backend_085.py --config tests/clarification-085-cua-1c91f4ee/config.json",
+  "frontend_handoff": "Leader supplies exact existing3100 frontend command with RESEARCH_UI_BACKEND=http://127.0.0.1:8773 and writes=1 for user manual execution; no agent retry of denied frontend switch."
+}
