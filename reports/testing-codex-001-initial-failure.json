@@ -1,0 +1,114 @@
+{
+  "scope": "Offline metadata bridge and fake-process transport only; report dispatch disabled",
+  "checks": [
+    {
+      "name": "Account chatgpt",
+      "status": "pass",
+      "detail": {
+        "status": "connected",
+        "methods": [
+          "account/read",
+          "model/list"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Account apiKey",
+      "status": "pass",
+      "detail": {
+        "status": "login_required",
+        "methods": [
+          "account/read"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Account None",
+      "status": "pass",
+      "detail": {
+        "status": "login_required",
+        "methods": [
+          "account/read"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Account unknown",
+      "status": "pass",
+      "detail": {
+        "status": "login_required",
+        "methods": [
+          "account/read"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Structured protocol failure",
+      "status": "pass",
+      "detail": "codex_protocol_error"
+    },
+    {
+      "name": "Malformed model list response",
+      "status": "pass",
+      "detail": "invalid model entries ignored; malformed data container structured failure; no dispatch enabled"
+    },
+    {
+      "name": "Spawn contract and credential redaction",
+      "status": "pass",
+      "detail": "fake process only; ChatGPT forced; API tokens excluded; isolated cwd removed"
+    },
+    {
+      "name": "Transport eof",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport server_request",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport invalid_json",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport scalar_json",
+      "status": "fail",
+      "error": "TypeError(\"argument of type 'int' is not iterable\")",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\", line 40, in check\n    try:detail=await fn();checks.append({'name':name,'status':'pass','detail':detail})\n               ^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\", line 79, in receive_case\n    try:await c.receive()\n        ^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\research_service\\codex_bridge.py\", line 67, in receive\n    if 'method' in value and 'id' in value:\n       ^^^^^^^^^^^^^^^^^\nTypeError: argument of type 'int' is not iterable\n"
+    },
+    {
+      "name": "Transport null_json",
+      "status": "fail",
+      "error": "TypeError(\"argument of type 'NoneType' is not iterable\")",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\", line 40, in check\n    try:detail=await fn();checks.append({'name':name,'status':'pass','detail':detail})\n               ^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\", line 79, in receive_case\n    try:await c.receive()\n        ^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\research_service\\codex_bridge.py\", line 67, in receive\n    if 'method' in value and 'id' in value:\n       ^^^^^^^^^^^^^^^^^\nTypeError: argument of type 'NoneType' is not iterable\n"
+    },
+    {
+      "name": "Failed startup cleanup",
+      "status": "pass",
+      "detail": "initialization failure terminates fake child and removes temp directory"
+    },
+    {
+      "name": "Metadata RPC cancellation cleanup",
+      "status": "pass",
+      "detail": "cancelled metadata RPC cleanup; not an inference cancellation test"
+    }
+  ],
+  "passed": 12,
+  "failed": 2,
+  "network_attempts": [],
+  "real_model_calls": 0,
+  "real_codex_processes": 0,
+  "source_hash": "4387ac1b6c579be0911740fe522cbcaca5ff632c1e3f4fcb6928fe3a10c97c08",
+  "limits": [
+    "No live auth/model availability proof",
+    "No turn/report/citation/budget/history integration acceptance",
+    "No browser acceptance",
+    "Fake process cleanup is not OS process-tree proof"
+  ]
+}

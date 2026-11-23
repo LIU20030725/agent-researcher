@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><title>Codex integration scoped acceptance</title><style>body{max-width:1000px;margin:40px auto;font:16px/1.7 sans-serif}pre{white-space:pre-wrap}</style><h1>Codex integration: 41 offline test groups passed</h1><p>Expected: existing evidence is summarized only through explicitly authorized local Codex. Actual: metadata, actual React/JSDOM, isolated SQLite, ASGI validation and synthetic protocol paths pass at the recorded freezes. Live inference remains root evidence.</p><pre>{
+  &quot;date&quot;: &quot;2026-11-23&quot;,
+  &quot;verdict&quot;: &quot;Scoped offline checks passed; not full product/live-model acceptance&quot;,
+  &quot;total_groups&quot;: 41,
+  &quot;failed&quot;: 0,
+  &quot;backend_base&quot;: &quot;f236510&quot;,
+  &quot;protocol_followup&quot;: &quot;580aa73&quot;,
+  &quot;frontend_followup&quot;: &quot;a21cf13&quot;,
+  &quot;reports&quot;: [
+    {
+      &quot;file&quot;: &quot;testing-codex-001.json&quot;,
+      &quot;passed&quot;: 16,
+      &quot;failed&quot;: 0,
+      &quot;sha256&quot;: &quot;ca3a92279930d81d31cb0d693071601ae628f2877cea4c4e049842a0449bfa88&quot;,
+      &quot;scope&quot;: &quot;Offline metadata bridge and fake-process transport only; no actual turn dispatch&quot;
+    },
+    {
+      &quot;file&quot;: &quot;testing-codex-ui-002.json&quot;,
+      &quot;passed&quot;: 8,
+      &quot;failed&quot;: 0,
+      &quot;sha256&quot;: &quot;334612cc1a23fad9063c6ca5c0f19b4543b750dac6479b9eb07767bf582e4284&quot;,
+      &quot;scope&quot;: &quot;Real React components/JSDOM with mocked metadata; not browser or live inference&quot;
+    },
+    {
+      &quot;file&quot;: &quot;testing-codex-report-003.json&quot;,
+      &quot;passed&quot;: 8,
+      &quot;failed&quot;: 0,
+      &quot;sha256&quot;: &quot;26f21cd8f42283336f0d26e45d732b419a4d4bb93b2d6b73a7427efcdc466446&quot;,
+      &quot;scope&quot;: &quot;Mock Codex inference, actual temporary SQLite and service cancellation; runtime isolation gate patched ONLY in test&quot;
+    },
+    {
+      &quot;file&quot;: &quot;testing-codex-api-004.json&quot;,
+      &quot;passed&quot;: 4,
+      &quot;failed&quot;: 0,
+      &quot;sha256&quot;: &quot;5fab5712bfcdf6c7b1ca4440b9db8ee40d0cc3bb01868cf008b5663f579c9fbd&quot;,
+      &quot;scope&quot;: &quot;In-memory ASGI, isolated actual SQLite startup, mocked status; no live services&quot;
+    },
+    {
+      &quot;file&quot;: &quot;testing-codex-protocol-005.json&quot;,
+      &quot;passed&quot;: 5,
+      &quot;failed&quot;: 0,
+      &quot;sha256&quot;: &quot;1b9b6000a2075033c605e79f7b62e7b7757d4c21a3d375280fe4575939e5c2bf&quot;,
+      &quot;scope&quot;: &quot;Actual RPC/event synthesis code with synthetic pipe objects; no spawned Codex&quot;
+    }
+  ],
+  &quot;fixed_defects&quot;: [
+    &quot;Malformed scalar/null protocol JSON now fails as structured error&quot;,
+    &quot;Immediate queued cancellation clears worker and terminal Codex status&quot;,
+    &quot;Safe payload allowlist strips local paths and extra provider/evidence fields&quot;
+  ],
+  &quot;limitations&quot;: [
+    &quot;Testing made zero real Codex/model/source calls&quot;,
+    &quot;Runtime root metadata/thread and actual UI inference are separate root evidence&quot;,
+    &quot;Fake pipe process cleanup does not prove OS process tree cleanup&quot;,
+    &quot;Mock model citation checks do not prove factual semantic support&quot;,
+    &quot;Clarification, persistent follow-up and Codex source discovery remain outside milestone&quot;,
+    &quot;Full U01-U16 and original A/B/C comparison not accepted&quot;
+  ],
+  &quot;history&quot;: [
+    &quot;testing-codex-001-initial-failure.json&quot;,
+    &quot;testing-codex-report-003-boundary-failure.json&quot;
+  ]
+}</pre>

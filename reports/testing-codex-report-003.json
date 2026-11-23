@@ -1,0 +1,57 @@
+{
+  "scope": "Mock Codex inference, actual temporary SQLite and service cancellation; runtime isolation gate patched ONLY in test",
+  "checks": [
+    {
+      "name": "Safe model payload boundary",
+      "status": "pass",
+      "detail": "model-facing allowlist strips raw/provider/host metadata and local path, retains saved quote"
+    },
+    {
+      "name": "Runtime gate fails closed without reservation",
+      "status": "pass",
+      "detail": "no metadata or inference before isolation gate"
+    },
+    {
+      "name": "Saved evidence report persistence and reservation",
+      "status": "pass",
+      "detail": "SQLite reservation precedes fake inference; filtered evidence; revision preserved; no source calls"
+    },
+    {
+      "name": "Authorization model revision and run-limit rejection",
+      "status": "pass",
+      "detail": "API auth, unavailable model, stale revision and unsupported budget: no dispatch"
+    },
+    {
+      "name": "Failed or invalid report preserves previous report",
+      "status": "pass",
+      "detail": "fake rate limit/invalid evidence IDs preserve report and reservation, single dispatch, no retry"
+    },
+    {
+      "name": "Running cancellation retains reservation and source report",
+      "status": "pass",
+      "detail": "actual service cancel helper stops fake inference worker; reserved turn remains"
+    },
+    {
+      "name": "Immediate queued cancellation releases task",
+      "status": "pass",
+      "detail": "cancel before worker first instruction persists terminal Codex state and releases worker entry"
+    },
+    {
+      "name": "Duplicate start rejected before second inference",
+      "status": "pass",
+      "detail": "second request cannot reserve new revision while active/stale"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "network_attempts": [],
+  "real_codex_calls": 0,
+  "real_source_calls": 0,
+  "source_hash": "37cef24a34fda2dabaab9dcc50b1d940a47eaa1b5c300bfe24708c6057fc9642",
+  "limits": [
+    "No installed app-server turn execution",
+    "No real model quality/citation semantics",
+    "No OS child process cancellation proof",
+    "Runtime report gate remains separate prerequisite"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Actual RPC/event synthesis code with synthetic pipe objects; no spawned Codex",
+  "checks": [
+    {
+      "name": "Synthesis protocol payload and early event ordering",
+      "status": "pass",
+      "detail": "one turn, MCP disabled, provider fallback false, output schema, buffered final event consumed"
+    },
+    {
+      "name": "Runtime config drift closes dispatch",
+      "status": "pass",
+      "detail": "all enabled tool feature flags, wrong auth/provider and web access fail before thread/turn"
+    },
+    {
+      "name": "Unexpected tools and pagination block turn",
+      "status": "pass",
+      "detail": "visible MCP tool or uninspected pagination prevents turn"
+    },
+    {
+      "name": "Unexpected activity interrupts turn",
+      "status": "pass",
+      "detail": "tool completion triggers interrupt; this is post-event handling, not prevention proof"
+    },
+    {
+      "name": "Failed turn no retry",
+      "status": "pass",
+      "detail": "failed/usage-limit/rate-limit turns classified without retry"
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "real_model_calls": 0,
+  "network_attempts": [],
+  "source_hash": "8e183047c79d98dc9621dd4ab62b9144f3d518e0a743caf404cc462cbfad3b0e",
+  "limits": [
+    "No installed runtime tool-isolation proof",
+    "No actual model output/usage test",
+    "No real OS subprocess"
+  ]
+}

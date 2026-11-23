@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><h1>Codex report isolated tests</h1><pre>{
+  &quot;scope&quot;: &quot;Mock Codex inference, actual temporary SQLite and service cancellation; runtime isolation gate patched ONLY in test&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;Safe model payload boundary&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;AssertionError(&#x27;PRIVATE_PATH_SENTINEL&#x27;)&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_report_003.py\&quot;, line 42, in check\n    try:d=await fn();checks.append({&#x27;name&#x27;:name,&#x27;status&#x27;:&#x27;pass&#x27;,&#x27;detail&#x27;:d})\n          ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_report_003.py\&quot;, line 57, in payload_boundary\n    for sentinel in [&#x27;PRIVATE_PATH_SENTINEL&#x27;,&#x27;PROVIDER_RAW_SENTINEL&#x27;,&#x27;HOST_DISCOVERY_ONLY_SENTINEL&#x27;,&#x27;EVIDENCE_RAW_SENTINEL&#x27;,&#x27;PRIVATE_LOCATOR_SENTINEL&#x27;]:assert sentinel not in text,sentinel\n                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^\nAssertionError: PRIVATE_PATH_SENTINEL\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Runtime gate fails closed without reservation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no metadata or inference before isolation gate&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Saved evidence report persistence and reservation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;SQLite reservation precedes fake inference; filtered evidence; revision preserved; no source calls&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Authorization model revision and run-limit rejection&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;API auth, unavailable model, stale revision and unsupported budget: no dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Failed or invalid report preserves previous report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;fake rate limit/invalid evidence IDs preserve report and reservation, single dispatch, no retry&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Running cancellation retains reservation and source report&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;actual service cancel helper stops fake inference worker; reserved turn remains&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Immediate queued cancellation releases task&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;cancel before worker first instruction persists terminal Codex state and releases worker entry&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Duplicate start rejected before second inference&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;second request cannot reserve new revision while active/stale&quot;
+    }
+  ],
+  &quot;passed&quot;: 7,
+  &quot;failed&quot;: 1,
+  &quot;network_attempts&quot;: [],
+  &quot;real_codex_calls&quot;: 0,
+  &quot;real_source_calls&quot;: 0,
+  &quot;source_hash&quot;: &quot;b5e3a10990bc73bb842ee1d23dccf28bb461ceb748d0d4399af7fabcb44a1524&quot;,
+  &quot;limits&quot;: [
+    &quot;No installed app-server turn execution&quot;,
+    &quot;No real model quality/citation semantics&quot;,
+    &quot;No OS child process cancellation proof&quot;,
+    &quot;Runtime report gate remains separate prerequisite&quot;
+  ]
+}</pre>

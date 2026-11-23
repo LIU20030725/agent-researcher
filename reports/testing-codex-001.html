@@ -1,0 +1,122 @@
+<!doctype html><meta charset="utf-8"><title>Codex bridge independent checks</title><h1>Codex metadata bridge: offline scoped checks</h1><pre>{
+  &quot;scope&quot;: &quot;Offline metadata bridge and fake-process transport only; no actual turn dispatch&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;Account chatgpt&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;connected&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;,
+          &quot;model/list&quot;
+        ],
+        &quot;report_enabled&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Account apiKey&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;login_required&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Account None&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;login_required&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Account unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;login_required&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Structured protocol failure&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;codex_protocol_error&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Malformed model list response&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;invalid model entries ignored; malformed data container structured failure; no dispatch enabled&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Spawn contract and credential redaction&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;fake process only; ChatGPT forced; API tokens excluded; isolated cwd removed&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport eof&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport server_request&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport invalid_json&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport scalar_json&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport null_json&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Failed startup cleanup&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;initialization failure terminates fake child and removes temp directory&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Metadata RPC cancellation cleanup&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;cancelled metadata RPC cleanup; not an inference cancellation test&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Early event buffering across RPC&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;notification arriving before RPC response is preserved for consumer&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Pinned runtime version verification&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;exact pinned binary version accepted; Desktop/near-match/unknown rejected&quot;
+    }
+  ],
+  &quot;passed&quot;: 16,
+  &quot;failed&quot;: 0,
+  &quot;network_attempts&quot;: [],
+  &quot;real_model_calls&quot;: 0,
+  &quot;real_codex_processes&quot;: 0,
+  &quot;source_hash&quot;: &quot;37cef24a34fda2dabaab9dcc50b1d940a47eaa1b5c300bfe24708c6057fc9642&quot;,
+  &quot;limits&quot;: [
+    &quot;No live auth/model availability proof&quot;,
+    &quot;No turn/report/citation/budget/history integration acceptance&quot;,
+    &quot;No browser acceptance&quot;,
+    &quot;Fake process cleanup is not OS process-tree proof&quot;
+  ]
+}</pre>

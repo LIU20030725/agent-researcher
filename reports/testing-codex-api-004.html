@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><h1>Codex API validation</h1><pre>{
+  &quot;scope&quot;: &quot;In-memory ASGI, isolated actual SQLite startup, mocked status; no live services&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;Strict bounded report request schema&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;7 invalid request shapes rejected before dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Report endpoint closed while isolation unverified&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;unverified isolation returns409 before task lookup/model call&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Cross-origin write rejection&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;existing same-origin guard retained&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Connection metadata route&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;status endpoint wiring exercised with fake metadata&quot;
+    }
+  ],
+  &quot;passed&quot;: 4,
+  &quot;failed&quot;: 0,
+  &quot;source_hashes&quot;: {
+    &quot;research_service/app.py&quot;: &quot;63576cc5c4c53bd0a46425f6c97fe5eac72648922d1acc7d58306135d25ea3a7&quot;,
+    &quot;research_service/codex_bridge.py&quot;: &quot;37cef24a34fda2dabaab9dcc50b1d940a47eaa1b5c300bfe24708c6057fc9642&quot;,
+    &quot;research_service/service.py&quot;: &quot;ce35c759f61e622148f1398c71617767774504f960be1e2a3b353acd14d794a0&quot;
+  },
+  &quot;external_network_attempts&quot;: [],
+  &quot;real_model_calls&quot;: 0
+}</pre>

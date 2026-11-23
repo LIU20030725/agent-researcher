@@ -1,0 +1,25 @@
+{
+  "scope": "Local Codex saved-evidence report integration; offline independent acceptance",
+  "external_requests_allowed": false,
+  "main_database_writes_allowed": false,
+  "cases": [
+    "ChatGPT account accepted; absent/API-key account rejected before turn dispatch",
+    "Status exposes only sanitized account capability, models and limits; no credentials",
+    "Requested model must belong to actual model/list result",
+    "Explicit bounded run reservation persisted before turn/start; no duplicate replay",
+    "Stale task/revision rejected before dispatch; prior reports retained in immutable history",
+    "Only eligible saved evidence reaches prompt; source text cannot enable tools",
+    "Report requires allowed evidence citations; unknown citations/unsafe links rejected",
+    "Tool approvals and tool execution events fail closed; no shell/MCP/web fallback",
+    "Rate limit/auth/EOF/protocol failure stop without retries or API fallback",
+    "Timeout/cancel cleans child and preserves reserved/unknown accounting",
+    "Successful generated report persisted and rendered via existing report pathway",
+    "Frontend request allowlist and Chinese local-Codex controls preserve original styling"
+  ],
+  "limits": [
+    "Mock protocol does not prove installed Codex account can perform actual inference",
+    "Pure/DOM checks do not prove browser interactions or production deployment",
+    "Protocol citation integrity is not independent semantic factual verification",
+    "Clarification and multi-turn follow-up are not first-milestone acceptance"
+  ]
+}

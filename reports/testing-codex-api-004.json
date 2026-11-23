@@ -1,0 +1,34 @@
+{
+  "scope": "In-memory ASGI, isolated actual SQLite startup, mocked status; no live services",
+  "checks": [
+    {
+      "name": "Strict bounded report request schema",
+      "status": "pass",
+      "detail": "7 invalid request shapes rejected before dispatch"
+    },
+    {
+      "name": "Report endpoint closed while isolation unverified",
+      "status": "pass",
+      "detail": "unverified isolation returns409 before task lookup/model call"
+    },
+    {
+      "name": "Cross-origin write rejection",
+      "status": "pass",
+      "detail": "existing same-origin guard retained"
+    },
+    {
+      "name": "Connection metadata route",
+      "status": "pass",
+      "detail": "status endpoint wiring exercised with fake metadata"
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "source_hashes": {
+    "research_service/app.py": "63576cc5c4c53bd0a46425f6c97fe5eac72648922d1acc7d58306135d25ea3a7",
+    "research_service/codex_bridge.py": "37cef24a34fda2dabaab9dcc50b1d940a47eaa1b5c300bfe24708c6057fc9642",
+    "research_service/service.py": "ce35c759f61e622148f1398c71617767774504f960be1e2a3b353acd14d794a0"
+  },
+  "external_network_attempts": [],
+  "real_model_calls": 0
+}

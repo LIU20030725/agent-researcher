@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Codex UI scoped tests</title><h1>Codex UI component tests</h1><pre>{
+  "scope": "Real React components/JSDOM with mocked metadata; not browser or live inference",
+  "checks": [
+    {
+      "name": "Metadata gate prevents report on connected but disabled backend",
+      "status": "pass"
+    },
+    {
+      "name": "Enabled fixture explicit action submits bounded revision-bound request",
+      "status": "pass"
+    },
+    {
+      "name": "Historical version cannot mount live model controls",
+      "status": "pass"
+    },
+    {
+      "name": "No evidence and busy task block dispatch",
+      "status": "pass"
+    },
+    {
+      "name": "API-key auth and unknown saved model rejected by UI gate",
+      "status": "pass"
+    },
+    {
+      "name": "Running cancellation wired and historical cancellation absent",
+      "status": "pass"
+    },
+    {
+      "name": "Failed run shows actionable Chinese exact error code",
+      "status": "pass"
+    },
+    {
+      "name": "No API credentials persisted; bounded request validates revision",
+      "status": "pass"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "source_hashes": {
+    "frontend/lib/research/codex.ts": "d9ad666adf8414effd58ffbd1cceba6981e2de5b839d67ef82e3d0a00087e387",
+    "frontend/app/(gr)/_components/Codex.tsx": "1f655a113692554d6d45284cd69b8f772de4a9e38509029ec54980d854e8f656"
+  },
+  "real_model_calls": 0,
+  "real_source_calls": 0,
+  "limits": [
+    "No actual app-server status or generation",
+    "No browser keyboard or rendering proof",
+    "Backend report_enabled=true exercised only as controlled fixture"
+  ]
+}</pre>

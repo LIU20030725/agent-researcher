@@ -1,0 +1,58 @@
+{
+  "scope": "Mock Codex inference, actual temporary SQLite and service cancellation; runtime isolation gate patched ONLY in test",
+  "checks": [
+    {
+      "name": "Safe model payload boundary",
+      "status": "fail",
+      "error": "AssertionError('PRIVATE_PATH_SENTINEL')",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_report_003.py\", line 42, in check\n    try:d=await fn();checks.append({'name':name,'status':'pass','detail':d})\n          ^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_report_003.py\", line 57, in payload_boundary\n    for sentinel in ['PRIVATE_PATH_SENTINEL','PROVIDER_RAW_SENTINEL','HOST_DISCOVERY_ONLY_SENTINEL','EVIDENCE_RAW_SENTINEL','PRIVATE_LOCATOR_SENTINEL']:assert sentinel not in text,sentinel\n                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^\nAssertionError: PRIVATE_PATH_SENTINEL\n"
+    },
+    {
+      "name": "Runtime gate fails closed without reservation",
+      "status": "pass",
+      "detail": "no metadata or inference before isolation gate"
+    },
+    {
+      "name": "Saved evidence report persistence and reservation",
+      "status": "pass",
+      "detail": "SQLite reservation precedes fake inference; filtered evidence; revision preserved; no source calls"
+    },
+    {
+      "name": "Authorization model revision and run-limit rejection",
+      "status": "pass",
+      "detail": "API auth, unavailable model, stale revision and unsupported budget: no dispatch"
+    },
+    {
+      "name": "Failed or invalid report preserves previous report",
+      "status": "pass",
+      "detail": "fake rate limit/invalid evidence IDs preserve report and reservation, single dispatch, no retry"
+    },
+    {
+      "name": "Running cancellation retains reservation and source report",
+      "status": "pass",
+      "detail": "actual service cancel helper stops fake inference worker; reserved turn remains"
+    },
+    {
+      "name": "Immediate queued cancellation releases task",
+      "status": "pass",
+      "detail": "cancel before worker first instruction persists terminal Codex state and releases worker entry"
+    },
+    {
+      "name": "Duplicate start rejected before second inference",
+      "status": "pass",
+      "detail": "second request cannot reserve new revision while active/stale"
+    }
+  ],
+  "passed": 7,
+  "failed": 1,
+  "network_attempts": [],
+  "real_codex_calls": 0,
+  "real_source_calls": 0,
+  "source_hash": "b5e3a10990bc73bb842ee1d23dccf28bb461ceb748d0d4399af7fabcb44a1524",
+  "limits": [
+    "No installed app-server turn execution",
+    "No real model quality/citation semantics",
+    "No OS child process cancellation proof",
+    "Runtime report gate remains separate prerequisite"
+  ]
+}

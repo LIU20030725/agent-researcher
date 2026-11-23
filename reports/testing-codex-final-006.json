@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-23",
+  "verdict": "Scoped offline checks passed; not full product/live-model acceptance",
+  "total_groups": 41,
+  "failed": 0,
+  "backend_base": "f236510",
+  "protocol_followup": "580aa73",
+  "frontend_followup": "a21cf13",
+  "reports": [
+    {
+      "file": "testing-codex-001.json",
+      "passed": 16,
+      "failed": 0,
+      "sha256": "ca3a92279930d81d31cb0d693071601ae628f2877cea4c4e049842a0449bfa88",
+      "scope": "Offline metadata bridge and fake-process transport only; no actual turn dispatch"
+    },
+    {
+      "file": "testing-codex-ui-002.json",
+      "passed": 8,
+      "failed": 0,
+      "sha256": "334612cc1a23fad9063c6ca5c0f19b4543b750dac6479b9eb07767bf582e4284",
+      "scope": "Real React components/JSDOM with mocked metadata; not browser or live inference"
+    },
+    {
+      "file": "testing-codex-report-003.json",
+      "passed": 8,
+      "failed": 0,
+      "sha256": "26f21cd8f42283336f0d26e45d732b419a4d4bb93b2d6b73a7427efcdc466446",
+      "scope": "Mock Codex inference, actual temporary SQLite and service cancellation; runtime isolation gate patched ONLY in test"
+    },
+    {
+      "file": "testing-codex-api-004.json",
+      "passed": 4,
+      "failed": 0,
+      "sha256": "5fab5712bfcdf6c7b1ca4440b9db8ee40d0cc3bb01868cf008b5663f579c9fbd",
+      "scope": "In-memory ASGI, isolated actual SQLite startup, mocked status; no live services"
+    },
+    {
+      "file": "testing-codex-protocol-005.json",
+      "passed": 5,
+      "failed": 0,
+      "sha256": "1b9b6000a2075033c605e79f7b62e7b7757d4c21a3d375280fe4575939e5c2bf",
+      "scope": "Actual RPC/event synthesis code with synthetic pipe objects; no spawned Codex"
+    }
+  ],
+  "fixed_defects": [
+    "Malformed scalar/null protocol JSON now fails as structured error",
+    "Immediate queued cancellation clears worker and terminal Codex status",
+    "Safe payload allowlist strips local paths and extra provider/evidence fields"
+  ],
+  "limitations": [
+    "Testing made zero real Codex/model/source calls",
+    "Runtime root metadata/thread and actual UI inference are separate root evidence",
+    "Fake pipe process cleanup does not prove OS process tree cleanup",
+    "Mock model citation checks do not prove factual semantic support",
+    "Clarification, persistent follow-up and Codex source discovery remain outside milestone",
+    "Full U01-U16 and original A/B/C comparison not accepted"
+  ],
+  "history": [
+    "testing-codex-001-initial-failure.json",
+    "testing-codex-report-003-boundary-failure.json"
+  ]
+}

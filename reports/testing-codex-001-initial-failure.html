@@ -1,0 +1,114 @@
+<!doctype html><meta charset="utf-8"><title>Codex bridge independent checks</title><h1>Codex metadata bridge: offline scoped checks</h1><pre>{
+  &quot;scope&quot;: &quot;Offline metadata bridge and fake-process transport only; report dispatch disabled&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;Account chatgpt&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;connected&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;,
+          &quot;model/list&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Account apiKey&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;login_required&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Account None&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;login_required&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Account unknown&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: {
+        &quot;status&quot;: &quot;login_required&quot;,
+        &quot;methods&quot;: [
+          &quot;account/read&quot;
+        ],
+        &quot;report_enabled&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;Structured protocol failure&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;codex_protocol_error&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Malformed model list response&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;invalid model entries ignored; malformed data container structured failure; no dispatch enabled&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Spawn contract and credential redaction&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;fake process only; ChatGPT forced; API tokens excluded; isolated cwd removed&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport eof&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport server_request&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport invalid_json&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;no action dispatch&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport scalar_json&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TypeError(\&quot;argument of type &#x27;int&#x27; is not iterable\&quot;)&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\&quot;, line 40, in check\n    try:detail=await fn();checks.append({&#x27;name&#x27;:name,&#x27;status&#x27;:&#x27;pass&#x27;,&#x27;detail&#x27;:detail})\n               ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\&quot;, line 79, in receive_case\n    try:await c.receive()\n        ^^^^^^^^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\research_service\\codex_bridge.py\&quot;, line 67, in receive\n    if &#x27;method&#x27; in value and &#x27;id&#x27; in value:\n       ^^^^^^^^^^^^^^^^^\nTypeError: argument of type &#x27;int&#x27; is not iterable\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Transport null_json&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;TypeError(\&quot;argument of type &#x27;NoneType&#x27; is not iterable\&quot;)&quot;,
+      &quot;traceback&quot;: &quot;Traceback (most recent call last):\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\&quot;, line 40, in check\n    try:detail=await fn();checks.append({&#x27;name&#x27;:name,&#x27;status&#x27;:&#x27;pass&#x27;,&#x27;detail&#x27;:detail})\n               ^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\tests\\testing_codex_001.py\&quot;, line 79, in receive_case\n    try:await c.receive()\n        ^^^^^^^^^^^^^^^^^\n  File \&quot;H:\\codex\\skill插件安装\\research-codex\\research_service\\codex_bridge.py\&quot;, line 67, in receive\n    if &#x27;method&#x27; in value and &#x27;id&#x27; in value:\n       ^^^^^^^^^^^^^^^^^\nTypeError: argument of type &#x27;NoneType&#x27; is not iterable\n&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Failed startup cleanup&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;initialization failure terminates fake child and removes temp directory&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Metadata RPC cancellation cleanup&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;cancelled metadata RPC cleanup; not an inference cancellation test&quot;
+    }
+  ],
+  &quot;passed&quot;: 12,
+  &quot;failed&quot;: 2,
+  &quot;network_attempts&quot;: [],
+  &quot;real_model_calls&quot;: 0,
+  &quot;real_codex_processes&quot;: 0,
+  &quot;source_hash&quot;: &quot;4387ac1b6c579be0911740fe522cbcaca5ff632c1e3f4fcb6928fe3a10c97c08&quot;,
+  &quot;limits&quot;: [
+    &quot;No live auth/model availability proof&quot;,
+    &quot;No turn/report/citation/budget/history integration acceptance&quot;,
+    &quot;No browser acceptance&quot;,
+    &quot;Fake process cleanup is not OS process-tree proof&quot;
+  ]
+}</pre>

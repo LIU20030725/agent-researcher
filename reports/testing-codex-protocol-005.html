@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><h1>Codex protocol tests</h1><pre>{
+  &quot;scope&quot;: &quot;Actual RPC/event synthesis code with synthetic pipe objects; no spawned Codex&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;Synthesis protocol payload and early event ordering&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;one turn, MCP disabled, provider fallback false, output schema, buffered final event consumed&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Runtime config drift closes dispatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;all enabled tool feature flags, wrong auth/provider and web access fail before thread/turn&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Unexpected tools and pagination block turn&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;visible MCP tool or uninspected pagination prevents turn&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Unexpected activity interrupts turn&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;tool completion triggers interrupt; this is post-event handling, not prevention proof&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Failed turn no retry&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;detail&quot;: &quot;failed/usage-limit/rate-limit turns classified without retry&quot;
+    }
+  ],
+  &quot;passed&quot;: 5,
+  &quot;failed&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;network_attempts&quot;: [],
+  &quot;source_hash&quot;: &quot;8e183047c79d98dc9621dd4ab62b9144f3d518e0a743caf404cc462cbfad3b0e&quot;,
+  &quot;limits&quot;: [
+    &quot;No installed runtime tool-isolation proof&quot;,
+    &quot;No actual model output/usage test&quot;,
+    &quot;No real OS subprocess&quot;
+  ]
+}</pre>

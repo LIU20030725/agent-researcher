@@ -1,0 +1,122 @@
+{
+  "scope": "Offline metadata bridge and fake-process transport only; no actual turn dispatch",
+  "checks": [
+    {
+      "name": "Account chatgpt",
+      "status": "pass",
+      "detail": {
+        "status": "connected",
+        "methods": [
+          "account/read",
+          "model/list"
+        ],
+        "report_enabled": true
+      }
+    },
+    {
+      "name": "Account apiKey",
+      "status": "pass",
+      "detail": {
+        "status": "login_required",
+        "methods": [
+          "account/read"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Account None",
+      "status": "pass",
+      "detail": {
+        "status": "login_required",
+        "methods": [
+          "account/read"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Account unknown",
+      "status": "pass",
+      "detail": {
+        "status": "login_required",
+        "methods": [
+          "account/read"
+        ],
+        "report_enabled": false
+      }
+    },
+    {
+      "name": "Structured protocol failure",
+      "status": "pass",
+      "detail": "codex_protocol_error"
+    },
+    {
+      "name": "Malformed model list response",
+      "status": "pass",
+      "detail": "invalid model entries ignored; malformed data container structured failure; no dispatch enabled"
+    },
+    {
+      "name": "Spawn contract and credential redaction",
+      "status": "pass",
+      "detail": "fake process only; ChatGPT forced; API tokens excluded; isolated cwd removed"
+    },
+    {
+      "name": "Transport eof",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport server_request",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport invalid_json",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport scalar_json",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Transport null_json",
+      "status": "pass",
+      "detail": "no action dispatch"
+    },
+    {
+      "name": "Failed startup cleanup",
+      "status": "pass",
+      "detail": "initialization failure terminates fake child and removes temp directory"
+    },
+    {
+      "name": "Metadata RPC cancellation cleanup",
+      "status": "pass",
+      "detail": "cancelled metadata RPC cleanup; not an inference cancellation test"
+    },
+    {
+      "name": "Early event buffering across RPC",
+      "status": "pass",
+      "detail": "notification arriving before RPC response is preserved for consumer"
+    },
+    {
+      "name": "Pinned runtime version verification",
+      "status": "pass",
+      "detail": "exact pinned binary version accepted; Desktop/near-match/unknown rejected"
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "network_attempts": [],
+  "real_model_calls": 0,
+  "real_codex_processes": 0,
+  "source_hash": "37cef24a34fda2dabaab9dcc50b1d940a47eaa1b5c300bfe24708c6057fc9642",
+  "limits": [
+    "No live auth/model availability proof",
+    "No turn/report/citation/budget/history integration acceptance",
+    "No browser acceptance",
+    "Fake process cleanup is not OS process-tree proof"
+  ]
+}
