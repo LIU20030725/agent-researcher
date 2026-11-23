@@ -20,4 +20,4 @@
     "Pillow13.0.0 installed locally; dependency declaration needs integration owner"
   ],
   "next": "Frontend gallery/proxy integration and independent read route tests, then root-controlled end-to-end verification"
-}</pre><p>本轮未放宽CSP，未生成装饰图，不将封面/图片显示宣称为视频观看或模型视觉分析。</p>
+}</pre><p>本轮未放宽CSP，未生成装饰图，不将封面/图片显示宣称为视频观看或模型视觉分析。</p><h2>953e780 显式旧网页图片发现</h2><p>已新增images/discover API及capability：用户明确允许1请求后重新读取保存的网页，仅更新图片候选和页面hash/时间，不覆盖旧正文、证据或报告。无自动下载，随后单图下载需另1请求。记录不同时间快照，不声称与旧正文同次抓取。旧报告版本关系保留，取消前派发与运行中取消均有状态记录。测试中。</p>
