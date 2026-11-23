@@ -1,0 +1,96 @@
+{
+  "status": "awaiting_artifacts",
+  "registered_at": "2026-11-23T12:08:42.405115+00:00",
+  "baseline_path": "work\\benchmark-20261123\\native\\report.md",
+  "baseline_sha256": "5f100c02409a9c5f6e6f28fc70c58a7daa4996869953a16afe664af590c2aabf",
+  "criteria_path": "coordination\\value-pilot-023.md",
+  "criteria_sha256": "17622e8aec6dea4c7d8caa7747ddcfc72f33ac6656e07a094a97ab1fefb4d51a",
+  "cutoff": "2026-11-23T23:59:59+08:00",
+  "platforms": [
+    "bilibili",
+    "patents"
+  ],
+  "source_call_ceiling": 8,
+  "model_calls_allowed": 0,
+  "additional_non_token_spend_allowed": 0,
+  "rewrite_report": false,
+  "gaps": [
+    {
+      "id": "G1",
+      "question": "明确型号/期间是否存在客户侧接收、验收或持续使用证据？",
+      "baseline_known": "已有万只交付和订单转述，终端验收与连续使用未知",
+      "minimum": "型号+客户/工位+日期+接收/验收语义；数量判断还需数量与期间",
+      "reject": [
+        "重复订单采访",
+        "厂房/包装演示",
+        "产能代替交付",
+        "专利授权代替销量"
+      ]
+    },
+    {
+      "id": "G2",
+      "question": "明确型号在指定负载/循环/时间下的失效、维护或漂移数据是什么？",
+      "baseline_known": "已描述磨损迟滞漂移风险，无同条件实测",
+      "minimum": "型号/机构+测试条件+循环/时长+结果与失败定义；自测/第三方分别标记",
+      "reject": [
+        "剪辑演示",
+        "无条件寿命数字",
+        "专利效果主张当成测试",
+        "传感器点数代替可靠性"
+      ]
+    },
+    {
+      "id": "G3",
+      "question": "同一工位对比夹爪或人工，成功率/节拍/成本有什么可比较证据？",
+      "baseline_known": "已有限定工位更有价值的推断，无可核实ROI",
+      "minimum": "任务/物料+型号+期间+成功率分母/节拍定义+同口径基准或成本项；局部指标不冒充ROI",
+      "reject": [
+        "剪辑时长当节拍",
+        "跨任务横比",
+        "无分母成功率",
+        "售价或节省成本主张当ROI"
+      ]
+    }
+  ],
+  "primary_pass_rule": "At least one novel claim meeting a preregistered gap minimum and reducing a concrete unknown or changing a bounded conclusion. Description-only leads do not pass primary standard.",
+  "no_effect_rule": "No valid novel evidence => this pilot not passed, with access/depth/relevance/duplication/insufficiency reasons separated; no general product verdict.",
+  "evidence_levels": [
+    "metadata",
+    "description",
+    "subtitle_text",
+    "video_visual",
+    "patent_abstract",
+    "patent_description",
+    "patent_claims"
+  ],
+  "novelty_values": [
+    "duplicate",
+    "novel",
+    "conflict",
+    "unknown"
+  ],
+  "review_schema": {
+    "gap_id": null,
+    "claim": null,
+    "baseline_sentence": null,
+    "source_url": null,
+    "document_id": null,
+    "evidence_id": null,
+    "published_at": null,
+    "read_level": null,
+    "quote": null,
+    "locator": null,
+    "content_sha256": null,
+    "independence": null,
+    "novelty": null,
+    "minimum_met": null,
+    "before_after": null,
+    "rejection_reason": null
+  },
+  "new_task_id": null,
+  "actual_source_calls": null,
+  "reviewed_claims": [],
+  "verdict": null,
+  "model_calls_this_review": 0,
+  "network_calls_this_review": 0
+}
