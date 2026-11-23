@@ -1,0 +1,39 @@
+{
+  "batch": "047",
+  "scope": "仅启动脚本及受控检查；前端、后端应用与构建产物未修改",
+  "changes": [
+    "启动前显示选定目录和BUILD_ID，明确此时尚未确认服务启动",
+    "3100占用时列出PID/进程名，提示核对旧前端并在原终端Ctrl+C；返回1且不执行npm",
+    "保留默认.next及-VerifiedBuild目录选择，不自动kill",
+    "npm退出非0传播原退出码；finally恢复工作目录"
+  ],
+  "validation": {
+    "syntax": "PowerShell AST parse passed",
+    "controlled_cases": [
+      {
+        "case": "occupied port",
+        "exit": 1,
+        "npm_called": false,
+        "pid_and_stop_hint": true
+      },
+      {
+        "case": "npm failure",
+        "exit": 23,
+        "real_npm": false
+      },
+      {
+        "case": "default build",
+        "exit": 0,
+        "selected": ".next",
+        "real_npm": false
+      }
+    ],
+    "harness_note": "首轮测试包装器没有传播被测脚本的LASTEXITCODE，已修正包装器；未因此修改产品退出规则。",
+    "safety": "监听发现、进程查询和npm均在子PowerShell测试中替换；未启动/停止真实服务。"
+  },
+  "pending_application_findings": {
+    "fixed_report": "service.py:630 固定采集报告模板含英文标题和说明；不是模型正文",
+    "system_messages": "service.py:191/779/613/807固定缺口/报告保留提示；models.py:98恢复校验提示",
+    "history": "历史快照没有status时taskRun默认stopped，需单独未知/历史状态并禁用历史restart；待源码定位和修复，不计本提交完成"
+  }
+}

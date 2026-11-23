@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>启动脚本诊断 047</title><style>body{font:16px/1.7 system-ui;max-width:920px;margin:40px auto}pre{white-space:pre-wrap;background:#eee7d8;padding:24px}</style><h1>启动脚本明确构建与失败退出</h1><pre>{
+  &quot;batch&quot;: &quot;047&quot;,
+  &quot;scope&quot;: &quot;仅启动脚本及受控检查；前端、后端应用与构建产物未修改&quot;,
+  &quot;changes&quot;: [
+    &quot;启动前显示选定目录和BUILD_ID，明确此时尚未确认服务启动&quot;,
+    &quot;3100占用时列出PID/进程名，提示核对旧前端并在原终端Ctrl+C；返回1且不执行npm&quot;,
+    &quot;保留默认.next及-VerifiedBuild目录选择，不自动kill&quot;,
+    &quot;npm退出非0传播原退出码；finally恢复工作目录&quot;
+  ],
+  &quot;validation&quot;: {
+    &quot;syntax&quot;: &quot;PowerShell AST parse passed&quot;,
+    &quot;controlled_cases&quot;: [
+      {
+        &quot;case&quot;: &quot;occupied port&quot;,
+        &quot;exit&quot;: 1,
+        &quot;npm_called&quot;: false,
+        &quot;pid_and_stop_hint&quot;: true
+      },
+      {
+        &quot;case&quot;: &quot;npm failure&quot;,
+        &quot;exit&quot;: 23,
+        &quot;real_npm&quot;: false
+      },
+      {
+        &quot;case&quot;: &quot;default build&quot;,
+        &quot;exit&quot;: 0,
+        &quot;selected&quot;: &quot;.next&quot;,
+        &quot;real_npm&quot;: false
+      }
+    ],
+    &quot;harness_note&quot;: &quot;首轮测试包装器没有传播被测脚本的LASTEXITCODE，已修正包装器；未因此修改产品退出规则。&quot;,
+    &quot;safety&quot;: &quot;监听发现、进程查询和npm均在子PowerShell测试中替换；未启动/停止真实服务。&quot;
+  },
+  &quot;pending_application_findings&quot;: {
+    &quot;fixed_report&quot;: &quot;service.py:630 固定采集报告模板含英文标题和说明；不是模型正文&quot;,
+    &quot;system_messages&quot;: &quot;service.py:191/779/613/807固定缺口/报告保留提示；models.py:98恢复校验提示&quot;,
+    &quot;history&quot;: &quot;历史快照没有status时taskRun默认stopped，需单独未知/历史状态并禁用历史restart；待源码定位和修复，不计本提交完成&quot;
+  }
+}</pre></html>
