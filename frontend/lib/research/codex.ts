@@ -32,6 +32,10 @@ export function codexStatusText(status?: CodexStatus): string {
 export function codexErrorText(error: unknown): string | undefined {
   if (typeof error !== 'string') return undefined;
   return ({
+    missing_inline_citations: '报告引用校验未通过：正文缺少对应引用，原报告已保留。请修正生成结果后明确重试；不会自动重试。',
+    unknown_inline_citation: '报告引用校验未通过：正文包含未知引用，原报告已保留。请核对证据后明确重试；不会自动重试。',
+    invalid_citations: '报告引用校验未通过：引用信息无效，原报告已保留。请核对证据后明确重试；不会自动重试。',
+    invalid_report: '报告引用校验未通过：生成的报告格式或内容无效，原报告已保留。请修正生成结果后明确重试；不会自动重试。',
     codex_quota_exhausted: 'Codex 额度不足，本次已停止。请检查账号用量，额度恢复后再明确重试；不会自动切换付费 API。',
     codex_timeout: 'Codex 执行超时，本次已停止。请检查本机连接后再明确重试；不会自动重试或切换付费 API。',
     codex_version_unverified: '本机 Codex 版本尚未验证，报告生成已禁用。请完成版本兼容性验证后再检查连接。',
