@@ -1,0 +1,15 @@
+{
+  "code_freeze": "7a58f61",
+  "name": "Codex planning/relevance review + service-owned free adapters + Codex report",
+  "not_implemented_claims": ["Not GPTR native conduct_research using a Codex provider", "Not native Codex web search", "No subtitle/video understanding expansion"],
+  "request": "POST /api/codex/research {brief,model,max_turns:3|4,idempotency_key:32hex}",
+  "response": "202 existing task schema plus codex_research state; existing GET/cancel APIs",
+  "stages": ["plan", "collect", "review", "optional one supplemental source batch under original source budget", "optional supplement review only when max_turns=4", "report"],
+  "default_turn_limit": 3,
+  "constraints": ["ChatGPT account only and model allowlist", "All Codex tools/environment/MCP disabled; only schema data goes to existing adapters", "All model turns durably reserved before dispatch; no retry", "Source budget shared with failed/prepare/detail calls", "Insufficient source budget truncates result count or records budget_skipped", "Zero source budget saves partial task without metadata/model/source calls", "Same idempotency key/body returns same task including after restart, different body conflicts", "No automatic replay after restart", "No local files/selected URLs/host discovery/API report generation in new route", "Explicit non-public backends rejected; existing old routes unchanged", "Brief <=16000 UTF8 bytes and structured model prompt <=140000 bytes"],
+  "relevance": "Review must identify every stored document exactly once; unknown IDs reject. Irrelevant IDs excluded from final synthesis. Three-turn supplemental material remains unreviewed and marked, not promoted to verified fact. Same document shallow search result does not overwrite deeper saved content.",
+  "report": "New route uses task requirements and 1-12 structured sections, validated source-bound citations. Existing saved-evidence path retains its compatible schema. Relevance judgment is not fact verification.",
+  "author_verification": {"passed":7,"kind":"Fake Codex/fake web + actual service invoke/web_source + temporary SQLite","command":".venv/Scripts/python.exe reports/codex-research-024-check.py","real_source_calls":0,"model_calls":0},
+  "verification_limits": ["Independent tests pending", "No real app-server turn/source research performed by this agent", "No deployment or browser acceptance", "First author check cleanup failed due unclosed temporary SQLite; closed connection and rerun exit0"],
+  "service_or_main_database_changes": false
+}

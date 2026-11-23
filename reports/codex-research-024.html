@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Codex 编排研究闭环</title><style>body{max-width:1000px;margin:40px auto;padding:20px;background:#f1eddf;color:#302e29;font:18px/1.75 Georgia,serif}section{background:#faf7ef;padding:20px;margin:20px 0}code{font:14px monospace}</style>
+<h1>Codex 规划、采集、审阅与报告</h1>
+<p>代码冻结 <code>7a58f61</code>。解决旧入口只会对已有资料写报告的问题；新入口从零资料开始，由 Codex 拆解查询、服务执行免费来源，再由 Codex 审阅并合成。</p>
+<section><h2>完整路径</h2><p>用户明确选择模型、平台、来源预算和最多 Codex 轮数后启动。默认 3 轮：计划 → 来源采集 → 相关性/缺口审阅 → 最多一批补搜 → 报告。补搜共用原预算；选择 4 轮时，补搜后多一次审阅。3 轮补搜材料标为未经额外审阅，不能当作事实验证。</p><p>名称严格限定为“Codex 规划/审阅 + 现有来源采集 + Codex 报告”，没有声称 GPT Researcher 原生 conduct_research 已切换 Codex，也没有开启 Codex 原生 web search。</p></section>
+<section><h2>安全与费用边界</h2><p>Codex 只输出受 schema 与平台白名单校验的数据，不允许 shell、浏览器、MCP 或文件工具。只有服务能调用既有免费适配器。准备、失败、搜索和详情均消耗同一个持久来源预算；不够读一个结果时记录跳过，不额外扩预算。</p><p>模型轮在调用前持久预留；3/4轮不是底层模型请求或精确 token 上限。取消会清理子进程；重启不会自动重派发。同一幂等键和请求返回原任务，改变内容冲突。零来源预算保存明确的预算不足状态，零源、零模型。</p></section>
+<section><h2>报告准确性边界</h2><p>相关性审阅必须覆盖已存文档身份，未知 ID 拒绝；排除的文档不会进入最终报告。专利设计不代表商业落地，视频简介不代表看过画面。报告按任务选择 1–12 节，不再固定为行业模板；引用由已提供的证据 ID 确定性排版。已有资料生成入口和原版模型 API 路径保留。</p></section>
+<section><h2>验证状态</h2><p>作者 7 项离线检查通过：真实临时 SQLite、服务来源预留与写入，模型和网页均为 fake；覆盖三阶段成功、持久轮预留、预算、幂等冲突、零预算及排队取消。首次脚本临时库未关闭导致清理报错，已修正并重跑 exit 0。</p><p>独立测试和真实页面验收仍待完成，本报告不宣称线上调研已通过。没有启动服务、修改主库或发出真实来源/模型请求。</p></section>
+<p>复现：<code>.venv/Scripts/python.exe reports/codex-research-024-check.py</code>。<a href="codex-research-024.json">机器可读契约</a> · <a href="codex-research-024-author.json">作者验证</a></p>
