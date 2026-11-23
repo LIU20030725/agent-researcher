@@ -14,6 +14,8 @@ from .storage import Store, StaleTaskError
 from .service import ResearchService
 from .ownership import ServiceOwnership
 from .instance_identity import effective_database, instance_identity
+from .codex_bridge import connection_status, start_report, CodexError
+from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD_HASH = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
@@ -111,6 +113,26 @@ async def start_clarification(draft_id: TaskId, start: StartDraft):
 @app.get('/health')
 async def health():
     return {'status': 'ok', 'mode': 'metadata-default-model-opt-in', 'paid_sources': False, 'build_hash': BUILD_HASH, 'instance_id': INSTANCE_ID, 'ui_build_hash': hashlib.sha256((ROOT / 'research_service/static/research.js').read_bytes()).hexdigest(), 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
+
+
+@app.get('/api/codex/status')
+async def codex_status():
+    return await connection_status()
+
+
+class CodexReportRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    model: str = Field(min_length=1,max_length=150)
+    expected_revision: int = Field(ge=1)
+    max_turns: int = Field(ge=1,le=1)
+
+
+@app.post('/api/research/{task_id}/codex-report', status_code=202)
+async def codex_report(task_id: TaskId, body: CodexReportRequest):
+    try:
+        return await start_report(service,task_id,body.model,body.expected_revision,body.max_turns)
+    except CodexError as exc:
+        raise HTTPException(409,str(exc)) from None
 
 
 @app.post('/api/research', status_code=202)

@@ -655,7 +655,13 @@ class ResearchService:
                 await worker
             except asyncio.CancelledError:
                 pass
+            if worker.done():
+                self.workers.pop(task_id,None)
         task = self.store.get(task_id)
+        if task.get('codex_run',{}).get('status') in ('reserved','running'):
+            task['codex_run'].update(status='cancelled',finished_at=now())
+            task['status']='cancelled'
+            self.store.save(task)
         if task['status'] in ('queued', 'running', 'waiting_for_input'):
             task['status'] = 'cancelled'
             self.store.save(task)
