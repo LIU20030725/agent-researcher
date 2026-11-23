@@ -1,4 +1,27 @@
-<!doctype html><meta charset="utf-8"><title>轻量价值验证：B站与专利</title><style>body{max-width:1040px;margin:40px auto;padding:20px;background:#f1eddf;color:#302e29;font:17px/1.7 Georgia,serif}article,section{padding:18px;border:1px solid #cec7b7;margin:20px 0;background:#faf7ef}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}a{color:#975431}</style><h1>B站与专利：实际增量价值检查</h1><p>本次检索词由 Codex 人工编排，不是插件自动规划成果。这里展示真实阅读深度与原文，质量与增量价值留待人工判断。</p><section><h2>bilibili</h2><pre>{
+<!doctype html><meta charset="utf-8"><title>轻量价值验证：B站与专利</title><style>body{max-width:1040px;margin:40px auto;padding:20px;background:#f1eddf;color:#302e29;font:17px/1.7 Georgia,serif}article,section{padding:18px;border:1px solid #cec7b7;margin:20px 0;background:#faf7ef}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}a{color:#975431}</style><h1>B站与专利：实际增量价值检查</h1><section><h2>本次实际结果：尚未补足三项缺口</h2><p>B站准备成功、搜索失败，没有视频材料；专利取得2篇，但主题分别是机器人示教跟随和商用车辆手柄。任务 partial，实际预留5次/上限8，模型关闭。</p><p>下载成功与阅读深度不能代替相关性。本次不宣布产品增益，也不外推平台永远无价值。</p><pre>{
+  &quot;author&quot;: &quot;codex_backend read-only review; independent reviewer verdict separate&quot;,
+  &quot;finding&quot;: &quot;本次未取得足以补足原生报告三项关键缺口的新证据；不是所有查询或平台均无价值的证明。&quot;,
+  &quot;bilibili&quot;: &quot;prepare_search成功，但search返回无效结果列表；零视频文档，未读简介/字幕/画面。&quot;,
+  &quot;patents&quot;: &quot;搜索与两次详情成功，但一条为机器人示教设计，一条为商用车手柄；成功下载不等于相关。&quot;,
+  &quot;gaps&quot;: [
+    {
+      &quot;gap&quot;: &quot;实际交付与收入&quot;,
+      &quot;status&quot;: &quot;not_supported&quot;,
+      &quot;reason&quot;: &quot;无客户验收单、收入确认或复购证据。&quot;
+    },
+    {
+      &quot;gap&quot;: &quot;工业可靠性&quot;,
+      &quot;status&quot;: &quot;not_supported&quot;,
+      &quot;reason&quot;: &quot;无统一负载循环试验、故障间隔、维护工时或触觉漂移数据。&quot;
+    },
+    {
+      &quot;gap&quot;: &quot;任务经济性&quot;,
+      &quot;status&quot;: &quot;not_supported&quot;,
+      &quot;reason&quot;: &quot;无工位连续运行成功率、节拍或总拥有成本对照。&quot;
+    }
+  ],
+  &quot;scope&quot;: &quot;5次持久来源预留/上限8，模型关闭；不追加检索，不改查询，不修改应用。&quot;
+}</pre><p><a href="value-pilot-023-page.png">实际页面截图</a> · <a href="value-pilot-023-ax.txt">页面可访问性文本</a></p></section><p>本次检索词由 Codex 人工编排，不是插件自动规划成果。这里展示真实阅读深度与原文，质量与增量价值留待人工判断。</p><section><h2>bilibili</h2><pre>{
   &quot;paths&quot;: [
     &quot;research_service/bilibili_raw.py:normalize&quot;,
     &quot;research_service/bilibili.py:normalize&quot;,
@@ -43,10 +66,338 @@
     &quot;line&quot;: 80,
     &quot;text&quot;: &quot;3. **任务经济性**：选择汽车装配、3C插接等三个工位，连续运行至少30天，对比夹爪/人工的成功率、节拍与总拥有成本。&quot;
   }
-]</pre><details><summary>完整审计数据与待评问题</summary><pre>{
+]</pre><article><h2>Robot system and robot controller</h2><p><a href="https://patents.google.com/patent/US10675767B2/en" target="_blank" rel="noopener noreferrer">原来源</a> · 实际深度：claims · 实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。</p><details open><summary>实际保存文字与证据窗口</summary><pre>{
+  &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+  &quot;platform&quot;: &quot;patents&quot;,
+  &quot;url&quot;: &quot;https://patents.google.com/patent/US10675767B2/en&quot;,
+  &quot;title&quot;: &quot;Robot system and robot controller&quot;,
+  &quot;author&quot;: [
+    &quot;Hidesato TAKAOKI&quot;
+  ],
+  &quot;published_at&quot;: &quot;2020-06-09&quot;,
+  &quot;fetched_at&quot;: &quot;2026-11-23T12:10:18.095205+00:00&quot;,
+  &quot;read_depth&quot;: &quot;claims&quot;,
+  &quot;description&quot;: &quot;A robot system and a robot controller, by which a teaching operation, etc., of a robot can be intuitively carried out by a simple operation. The robot has a sensor arranged on a surface of a movable part or the robot, and the sensor is configured to detect a three-dimensional position of an article, when the article contacts or is close to the sensor. When the article reaches a reference position, a mode change section switches a motion mode of the robot to a following mode. In the following mode, based on the direction of movement of the article from the reference position, the direction of motion of the robot is determined. Then, a motion control section controls the motion of each axis of the robot so that a portion where the article contacts moves in a direction generally the same as the direction of movement of the article.&quot;,
+  &quot;abstract&quot;: &quot;A robot system and a robot controller, by which a teaching operation, etc., of a robot can be intuitively carried out by a simple operation. The robot has a sensor arranged on a surface of a movable part or the robot, and the sensor is configured to detect a three-dimensional position of an article, when the article contacts or is close to the sensor. When the article reaches a reference position, a mode change section switches a motion mode of the robot to a following mode. In the following mode, based on the direction of movement of the article from the reference position, the direction of motion of the robot is determined. Then, a motion control section controls the motion of each axis of the robot so that a portion where the article contacts moves in a direction generally the same as the direction of movement of the article.&quot;,
+  &quot;snippet&quot;: null,
+  &quot;claims&quot;: [
+    &quot;1. A robot system, comprising: a robot having a movable part; a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor; a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the robot has a cover member configured to cover the movable part, and the sensor is positioned inside the cover member.&quot;,
+    &quot;2. The robot system as set forth in claim 1 , wherein the sensor is a pressure sensitive sensor or a capacitance-type proximity sensor.&quot;,
+    &quot;3. A robot controller of a robot, the robot comprising a movable part and a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor, the robot controller comprising: a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the motion control section is configured to control the robot so that a portion of the movable part, which is positioned at a front side relative to a site of the movable part where the sensor is arranged, is not moved in the following mode.&quot;,
+    &quot;4. The robot controller as set forth in claim 3 , further comprising a notice section configured to output a notification signal which represents that the robot is shifted into the following mode by the mode change section.&quot;
+  ],
+  &quot;claim_locations&quot;: [
+    {
+      &quot;index&quot;: 1,
+      &quot;field&quot;: &quot;claims[0]&quot;,
+      &quot;source_id&quot;: &quot;CLM-00001&quot;,
+      &quot;source_number&quot;: 1
+    },
+    {
+      &quot;index&quot;: 2,
+      &quot;field&quot;: &quot;claims[1]&quot;,
+      &quot;source_id&quot;: &quot;CLM-00002&quot;,
+      &quot;source_number&quot;: 2
+    },
+    {
+      &quot;index&quot;: 3,
+      &quot;field&quot;: &quot;claims[2]&quot;,
+      &quot;source_id&quot;: &quot;CLM-00003&quot;,
+      &quot;source_number&quot;: 3
+    },
+    {
+      &quot;index&quot;: 4,
+      &quot;field&quot;: &quot;claims[3]&quot;,
+      &quot;source_id&quot;: &quot;CLM-00004&quot;,
+      &quot;source_number&quot;: 4
+    }
+  ],
+  &quot;claims_status&quot;: &quot;retrieved&quot;,
+  &quot;available&quot;: {
+    &quot;title&quot;: true,
+    &quot;abstract&quot;: true,
+    &quot;snippet&quot;: false,
+    &quot;claims&quot;: true,
+    &quot;priority_date&quot;: true,
+    &quot;published_at&quot;: true,
+    &quot;inventors&quot;: true,
+    &quot;assignees&quot;: true
+  },
+  &quot;content_hash&quot;: &quot;357a4dfe13ecd48db0180124126a20c54e0adb6e0b1bdb9d3083f50b144888cd&quot;,
+  &quot;evidence_coverage&quot;: {
+    &quot;schema_version&quot;: 2,
+    &quot;fields&quot;: [
+      {
+        &quot;field&quot;: &quot;title&quot;,
+        &quot;read_chars&quot;: 33,
+        &quot;covered_chars&quot;: 33,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            33
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      },
+      {
+        &quot;field&quot;: &quot;description&quot;,
+        &quot;read_chars&quot;: 840,
+        &quot;covered_chars&quot;: 840,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            840
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      },
+      {
+        &quot;field&quot;: &quot;claims[0]&quot;,
+        &quot;read_chars&quot;: 833,
+        &quot;covered_chars&quot;: 833,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            833
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      },
+      {
+        &quot;field&quot;: &quot;claims[1]&quot;,
+        &quot;read_chars&quot;: 135,
+        &quot;covered_chars&quot;: 135,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            135
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      },
+      {
+        &quot;field&quot;: &quot;claims[2]&quot;,
+        &quot;read_chars&quot;: 999,
+        &quot;covered_chars&quot;: 999,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            999
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      },
+      {
+        &quot;field&quot;: &quot;claims[3]&quot;,
+        &quot;read_chars&quot;: 223,
+        &quot;covered_chars&quot;: 223,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            223
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      }
+    ],
+    &quot;read_chars&quot;: 3063,
+    &quot;covered_chars&quot;: 3063,
+    &quot;complete&quot;: true,
+    &quot;stored_windows&quot;: 6,
+    &quot;per_document_limit&quot;: 32,
+    &quot;task_limit&quot;: 240,
+    &quot;scope&quot;: &quot;enumerated_source_fields_not_verified_reading_or_semantic_support&quot;
+  },
+  &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;evidence_id&quot;: &quot;f2e87416cde748777562704c&quot;,
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;quote&quot;: &quot;Robot system and robot controller&quot;,
+      &quot;locator&quot;: {
+        &quot;field&quot;: &quot;title&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 33,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;claims&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;a66cdd207d36df43e7c8e659&quot;,
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;quote&quot;: &quot;A robot system and a robot controller, by which a teaching operation, etc., of a robot can be intuitively carried out by a simple operation. The robot has a sensor arranged on a surface of a movable part or the robot, and the sensor is configured to detect a three-dimensional position of an article, when the article contacts or is close to the sensor. When the article reaches a reference position, a mode change section switches a motion mode of the robot to a following mode. In the following mode, based on the direction of movement of the article from the reference position, the direction of motion of the robot is determined. Then, a motion control section controls the motion of each axis of the robot so that a portion where the article contacts moves in a direction generally the same as the direction of movement of the article.&quot;,
+      &quot;locator&quot;: {
+        &quot;field&quot;: &quot;description&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 840,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;claims&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;f18265e999f4b8400adce515&quot;,
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;quote&quot;: &quot;1. A robot system, comprising: a robot having a movable part; a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor; a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the robot has a cover member configured to cover the movable part, and the sensor is positioned inside the cover member.&quot;,
+      &quot;locator&quot;: {
+        &quot;claim_index&quot;: 1,
+        &quot;field&quot;: &quot;claims[0]&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 833,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;claims&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;c7dcce1d66ff7e7af16e8144&quot;,
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;quote&quot;: &quot;2. The robot system as set forth in claim 1 , wherein the sensor is a pressure sensitive sensor or a capacitance-type proximity sensor.&quot;,
+      &quot;locator&quot;: {
+        &quot;claim_index&quot;: 2,
+        &quot;field&quot;: &quot;claims[1]&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 135,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;claims&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;6f464b8e2435b9aff0b04ae3&quot;,
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;quote&quot;: &quot;3. A robot controller of a robot, the robot comprising a movable part and a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor, the robot controller comprising: a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the motion control section is configured to control the robot so that a portion of the movable part, which is positioned at a front side relative to a site of the movable part where the sensor is arranged, is not moved in the following mode.&quot;,
+      &quot;locator&quot;: {
+        &quot;claim_index&quot;: 3,
+        &quot;field&quot;: &quot;claims[2]&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 999,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;claims&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;773df6d9348b760a6723a99b&quot;,
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;quote&quot;: &quot;4. The robot controller as set forth in claim 3 , further comprising a notice section configured to output a notification signal which represents that the robot is shifted into the following mode by the mode change section.&quot;,
+      &quot;locator&quot;: {
+        &quot;claim_index&quot;: 4,
+        &quot;field&quot;: &quot;claims[3]&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 223,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;claims&quot;
+    }
+  ],
+  &quot;candidate_relation&quot;: &quot;实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。&quot;,
+  &quot;novelty_verified&quot;: false,
+  &quot;supports_baseline_claim&quot;: null
+}</pre></details></article><article><h2>Operating unit for a commercial vehicle</h2><p><a href="https://patents.google.com/patent/CN115723688B/en" target="_blank" rel="noopener noreferrer">原来源</a> · 实际深度：abstract · 实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。</p><details open><summary>实际保存文字与证据窗口</summary><pre>{
+  &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+  &quot;platform&quot;: &quot;patents&quot;,
+  &quot;url&quot;: &quot;https://patents.google.com/patent/CN115723688B/en&quot;,
+  &quot;title&quot;: &quot;Operating unit for a commercial vehicle&quot;,
+  &quot;author&quot;: [
+    &quot;S.卡利贝&quot;,
+    &quot;R.布切尔&quot;,
+    &quot;U.格哈特&quot;
+  ],
+  &quot;published_at&quot;: &quot;2024-12-31&quot;,
+  &quot;fetched_at&quot;: &quot;2026-11-23T12:10:19.975967+00:00&quot;,
+  &quot;read_depth&quot;: &quot;abstract&quot;,
+  &quot;description&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+  &quot;abstract&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+  &quot;snippet&quot;: null,
+  &quot;claims&quot;: [],
+  &quot;claim_locations&quot;: [],
+  &quot;claims_status&quot;: &quot;ambiguous_not_accepted&quot;,
+  &quot;available&quot;: {
+    &quot;title&quot;: true,
+    &quot;abstract&quot;: true,
+    &quot;snippet&quot;: false,
+    &quot;claims&quot;: false,
+    &quot;priority_date&quot;: true,
+    &quot;published_at&quot;: true,
+    &quot;inventors&quot;: true,
+    &quot;assignees&quot;: true
+  },
+  &quot;content_hash&quot;: &quot;33ff1415d68a74dc199bb74148021b732104bdc5145fe6a221b9cbf13c5ca511&quot;,
+  &quot;evidence_coverage&quot;: {
+    &quot;schema_version&quot;: 2,
+    &quot;fields&quot;: [
+      {
+        &quot;field&quot;: &quot;title&quot;,
+        &quot;read_chars&quot;: 39,
+        &quot;covered_chars&quot;: 39,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            39
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      },
+      {
+        &quot;field&quot;: &quot;description&quot;,
+        &quot;read_chars&quot;: 664,
+        &quot;covered_chars&quot;: 664,
+        &quot;covered_ranges&quot;: [
+          [
+            0,
+            664
+          ]
+        ],
+        &quot;omitted_ranges&quot;: []
+      }
+    ],
+    &quot;read_chars&quot;: 703,
+    &quot;covered_chars&quot;: 703,
+    &quot;complete&quot;: true,
+    &quot;stored_windows&quot;: 2,
+    &quot;per_document_limit&quot;: 32,
+    &quot;task_limit&quot;: 240,
+    &quot;scope&quot;: &quot;enumerated_source_fields_not_verified_reading_or_semantic_support&quot;
+  },
+  &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;evidence_id&quot;: &quot;954dc692dcf4c5a42f16e3f2&quot;,
+      &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+      &quot;quote&quot;: &quot;Operating unit for a commercial vehicle&quot;,
+      &quot;locator&quot;: {
+        &quot;field&quot;: &quot;title&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 39,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;abstract&quot;
+    },
+    {
+      &quot;evidence_id&quot;: &quot;847600577e1a9a6141e8b7b7&quot;,
+      &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+      &quot;quote&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+      &quot;locator&quot;: {
+        &quot;field&quot;: &quot;description&quot;,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 664,
+        &quot;line_start&quot;: 1,
+        &quot;line_end&quot;: 1
+      },
+      &quot;read_depth&quot;: &quot;abstract&quot;
+    }
+  ],
+  &quot;candidate_relation&quot;: &quot;实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。&quot;,
+  &quot;novelty_verified&quot;: false,
+  &quot;supports_baseline_claim&quot;: null
+}</pre></details></article><details><summary>完整审计数据与待评问题</summary><pre>{
   &quot;scope&quot;: &quot;轻量价值验证；只读导出；不自动评分，不预设新增来源有价值&quot;,
-  &quot;created_at&quot;: &quot;2026-11-23T12:07:45.955395+00:00&quot;,
-  &quot;status&quot;: &quot;awaiting_task&quot;,
+  &quot;created_at&quot;: &quot;2026-11-23T12:10:39.428452+00:00&quot;,
+  &quot;status&quot;: &quot;captured&quot;,
   &quot;orchestration&quot;: {
     &quot;owner&quot;: &quot;本次 Codex 人工编排，不是插件已自动规划&quot;,
     &quot;queries&quot;: {
@@ -121,5 +472,428 @@
   &quot;verified_incremental_value&quot;: null,
   &quot;model_calls_by_exporter&quot;: 0,
   &quot;external_source_calls_by_exporter&quot;: 0,
-  &quot;main_database_writes&quot;: 0
+  &quot;main_database_writes&quot;: 0,
+  &quot;task&quot;: {
+    &quot;task_id&quot;: &quot;f89139410d1b491782fe7d6d9086321e&quot;,
+    &quot;revision_id&quot;: 1,
+    &quot;status&quot;: &quot;partial&quot;,
+    &quot;calls_reserved&quot;: 5,
+    &quot;gaps&quot;: [
+      &quot;bilibili: Bilibili returned an invalid search result list.&quot;
+    ],
+    &quot;evidence_coverage&quot;: {
+      &quot;schema_version&quot;: 2,
+      &quot;stored_windows&quot;: 8,
+      &quot;task_limit&quot;: 240,
+      &quot;complete&quot;: true,
+      &quot;fact_verified&quot;: false
+    }
+  },
+  &quot;actual_brief&quot;: {
+    &quot;query&quot;: &quot;机器人灵巧手：工业落地与技术证据补充&quot;,
+    &quot;sources&quot;: [
+      &quot;bilibili&quot;,
+      &quot;patents&quot;
+    ],
+    &quot;source_queries&quot;: {
+      &quot;bilibili&quot;: &quot;灵巧手 工业 应用&quot;,
+      &quot;patents&quot;: &quot;dexterous hand tactile sensing&quot;
+    },
+    &quot;max_source_calls&quot;: 8,
+    &quot;max_results&quot;: 2,
+    &quot;bilibili_backend&quot;: &quot;raw&quot;,
+    &quot;patents_backend&quot;: &quot;public&quot;,
+    &quot;generate_report&quot;: false
+  },
+  &quot;source_runs&quot;: [
+    {
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;operation&quot;: &quot;prepare_search&quot;,
+      &quot;query&quot;: &quot;灵巧手 工业 应用&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;result_count&quot;: 1,
+      &quot;provider_requests&quot;: 1,
+      &quot;backend_version&quot;: &quot;bilibili-public-raw-v1&quot;,
+      &quot;started_at&quot;: &quot;2026-11-23T12:10:12.207647+00:00&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-23T12:10:12.630148+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;bilibili&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;query&quot;: &quot;灵巧手 工业 应用&quot;,
+      &quot;status&quot;: &quot;failed&quot;,
+      &quot;result_count&quot;: 0,
+      &quot;provider_requests&quot;: 1,
+      &quot;backend_version&quot;: &quot;bilibili-public-raw-v1&quot;,
+      &quot;error&quot;: &quot;Bilibili returned an invalid search result list.&quot;,
+      &quot;started_at&quot;: &quot;2026-11-23T12:10:12.647649+00:00&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-23T12:10:14.089146+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;operation&quot;: &quot;search&quot;,
+      &quot;query&quot;: &quot;dexterous hand tactile sensing&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;result_count&quot;: 2,
+      &quot;provider_requests&quot;: 1,
+      &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+      &quot;started_at&quot;: &quot;2026-11-23T12:10:14.104646+00:00&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-23T12:10:15.914130+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;dexterous hand tactile sensing&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;result_count&quot;: 1,
+      &quot;provider_requests&quot;: 1,
+      &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+      &quot;started_at&quot;: &quot;2026-11-23T12:10:15.929131+00:00&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-23T12:10:18.095705+00:00&quot;
+    },
+    {
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;operation&quot;: &quot;fetch&quot;,
+      &quot;query&quot;: &quot;dexterous hand tactile sensing&quot;,
+      &quot;status&quot;: &quot;success&quot;,
+      &quot;result_count&quot;: 1,
+      &quot;provider_requests&quot;: 1,
+      &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+      &quot;started_at&quot;: &quot;2026-11-23T12:10:18.110706+00:00&quot;,
+      &quot;finished_at&quot;: &quot;2026-11-23T12:10:19.976467+00:00&quot;
+    }
+  ],
+  &quot;documents&quot;: [
+    {
+      &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;url&quot;: &quot;https://patents.google.com/patent/US10675767B2/en&quot;,
+      &quot;title&quot;: &quot;Robot system and robot controller&quot;,
+      &quot;author&quot;: [
+        &quot;Hidesato TAKAOKI&quot;
+      ],
+      &quot;published_at&quot;: &quot;2020-06-09&quot;,
+      &quot;fetched_at&quot;: &quot;2026-11-23T12:10:18.095205+00:00&quot;,
+      &quot;read_depth&quot;: &quot;claims&quot;,
+      &quot;description&quot;: &quot;A robot system and a robot controller, by which a teaching operation, etc., of a robot can be intuitively carried out by a simple operation. The robot has a sensor arranged on a surface of a movable part or the robot, and the sensor is configured to detect a three-dimensional position of an article, when the article contacts or is close to the sensor. When the article reaches a reference position, a mode change section switches a motion mode of the robot to a following mode. In the following mode, based on the direction of movement of the article from the reference position, the direction of motion of the robot is determined. Then, a motion control section controls the motion of each axis of the robot so that a portion where the article contacts moves in a direction generally the same as the direction of movement of the article.&quot;,
+      &quot;abstract&quot;: &quot;A robot system and a robot controller, by which a teaching operation, etc., of a robot can be intuitively carried out by a simple operation. The robot has a sensor arranged on a surface of a movable part or the robot, and the sensor is configured to detect a three-dimensional position of an article, when the article contacts or is close to the sensor. When the article reaches a reference position, a mode change section switches a motion mode of the robot to a following mode. In the following mode, based on the direction of movement of the article from the reference position, the direction of motion of the robot is determined. Then, a motion control section controls the motion of each axis of the robot so that a portion where the article contacts moves in a direction generally the same as the direction of movement of the article.&quot;,
+      &quot;snippet&quot;: null,
+      &quot;claims&quot;: [
+        &quot;1. A robot system, comprising: a robot having a movable part; a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor; a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the robot has a cover member configured to cover the movable part, and the sensor is positioned inside the cover member.&quot;,
+        &quot;2. The robot system as set forth in claim 1 , wherein the sensor is a pressure sensitive sensor or a capacitance-type proximity sensor.&quot;,
+        &quot;3. A robot controller of a robot, the robot comprising a movable part and a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor, the robot controller comprising: a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the motion control section is configured to control the robot so that a portion of the movable part, which is positioned at a front side relative to a site of the movable part where the sensor is arranged, is not moved in the following mode.&quot;,
+        &quot;4. The robot controller as set forth in claim 3 , further comprising a notice section configured to output a notification signal which represents that the robot is shifted into the following mode by the mode change section.&quot;
+      ],
+      &quot;claim_locations&quot;: [
+        {
+          &quot;index&quot;: 1,
+          &quot;field&quot;: &quot;claims[0]&quot;,
+          &quot;source_id&quot;: &quot;CLM-00001&quot;,
+          &quot;source_number&quot;: 1
+        },
+        {
+          &quot;index&quot;: 2,
+          &quot;field&quot;: &quot;claims[1]&quot;,
+          &quot;source_id&quot;: &quot;CLM-00002&quot;,
+          &quot;source_number&quot;: 2
+        },
+        {
+          &quot;index&quot;: 3,
+          &quot;field&quot;: &quot;claims[2]&quot;,
+          &quot;source_id&quot;: &quot;CLM-00003&quot;,
+          &quot;source_number&quot;: 3
+        },
+        {
+          &quot;index&quot;: 4,
+          &quot;field&quot;: &quot;claims[3]&quot;,
+          &quot;source_id&quot;: &quot;CLM-00004&quot;,
+          &quot;source_number&quot;: 4
+        }
+      ],
+      &quot;claims_status&quot;: &quot;retrieved&quot;,
+      &quot;available&quot;: {
+        &quot;title&quot;: true,
+        &quot;abstract&quot;: true,
+        &quot;snippet&quot;: false,
+        &quot;claims&quot;: true,
+        &quot;priority_date&quot;: true,
+        &quot;published_at&quot;: true,
+        &quot;inventors&quot;: true,
+        &quot;assignees&quot;: true
+      },
+      &quot;content_hash&quot;: &quot;357a4dfe13ecd48db0180124126a20c54e0adb6e0b1bdb9d3083f50b144888cd&quot;,
+      &quot;evidence_coverage&quot;: {
+        &quot;schema_version&quot;: 2,
+        &quot;fields&quot;: [
+          {
+            &quot;field&quot;: &quot;title&quot;,
+            &quot;read_chars&quot;: 33,
+            &quot;covered_chars&quot;: 33,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                33
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          },
+          {
+            &quot;field&quot;: &quot;description&quot;,
+            &quot;read_chars&quot;: 840,
+            &quot;covered_chars&quot;: 840,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                840
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          },
+          {
+            &quot;field&quot;: &quot;claims[0]&quot;,
+            &quot;read_chars&quot;: 833,
+            &quot;covered_chars&quot;: 833,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                833
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          },
+          {
+            &quot;field&quot;: &quot;claims[1]&quot;,
+            &quot;read_chars&quot;: 135,
+            &quot;covered_chars&quot;: 135,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                135
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          },
+          {
+            &quot;field&quot;: &quot;claims[2]&quot;,
+            &quot;read_chars&quot;: 999,
+            &quot;covered_chars&quot;: 999,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                999
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          },
+          {
+            &quot;field&quot;: &quot;claims[3]&quot;,
+            &quot;read_chars&quot;: 223,
+            &quot;covered_chars&quot;: 223,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                223
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          }
+        ],
+        &quot;read_chars&quot;: 3063,
+        &quot;covered_chars&quot;: 3063,
+        &quot;complete&quot;: true,
+        &quot;stored_windows&quot;: 6,
+        &quot;per_document_limit&quot;: 32,
+        &quot;task_limit&quot;: 240,
+        &quot;scope&quot;: &quot;enumerated_source_fields_not_verified_reading_or_semantic_support&quot;
+      },
+      &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;f2e87416cde748777562704c&quot;,
+          &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+          &quot;quote&quot;: &quot;Robot system and robot controller&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;title&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 33,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;a66cdd207d36df43e7c8e659&quot;,
+          &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+          &quot;quote&quot;: &quot;A robot system and a robot controller, by which a teaching operation, etc., of a robot can be intuitively carried out by a simple operation. The robot has a sensor arranged on a surface of a movable part or the robot, and the sensor is configured to detect a three-dimensional position of an article, when the article contacts or is close to the sensor. When the article reaches a reference position, a mode change section switches a motion mode of the robot to a following mode. In the following mode, based on the direction of movement of the article from the reference position, the direction of motion of the robot is determined. Then, a motion control section controls the motion of each axis of the robot so that a portion where the article contacts moves in a direction generally the same as the direction of movement of the article.&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;description&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 840,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;f18265e999f4b8400adce515&quot;,
+          &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+          &quot;quote&quot;: &quot;1. A robot system, comprising: a robot having a movable part; a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor; a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the robot has a cover member configured to cover the movable part, and the sensor is positioned inside the cover member.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 1,
+            &quot;field&quot;: &quot;claims[0]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 833,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;c7dcce1d66ff7e7af16e8144&quot;,
+          &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+          &quot;quote&quot;: &quot;2. The robot system as set forth in claim 1 , wherein the sensor is a pressure sensitive sensor or a capacitance-type proximity sensor.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 2,
+            &quot;field&quot;: &quot;claims[1]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 135,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;6f464b8e2435b9aff0b04ae3&quot;,
+          &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+          &quot;quote&quot;: &quot;3. A robot controller of a robot, the robot comprising a movable part and a sensor arranged on a surface of the movable part, the sensor being configured to measure a three-dimensional position of an article when the article contacts or is close to the sensor, the robot controller comprising: a mode change section configured to shift the robot into a following mode when the article reaches a reference position where is on or close to the sensor; and a motion control section configured to, when the three-dimensional position of the article is moved from the reference position, control the robot so that the robot performs a following motion in which the movable part follows the article corresponding to a direction of movement of the article, wherein the motion control section is configured to control the robot so that a portion of the movable part, which is positioned at a front side relative to a site of the movable part where the sensor is arranged, is not moved in the following mode.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 3,
+            &quot;field&quot;: &quot;claims[2]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 999,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;773df6d9348b760a6723a99b&quot;,
+          &quot;document_id&quot;: &quot;patents:US10675767B2&quot;,
+          &quot;quote&quot;: &quot;4. The robot controller as set forth in claim 3 , further comprising a notice section configured to output a notification signal which represents that the robot is shifted into the following mode by the mode change section.&quot;,
+          &quot;locator&quot;: {
+            &quot;claim_index&quot;: 4,
+            &quot;field&quot;: &quot;claims[3]&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 223,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;claims&quot;
+        }
+      ],
+      &quot;candidate_relation&quot;: &quot;实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。&quot;,
+      &quot;novelty_verified&quot;: false,
+      &quot;supports_baseline_claim&quot;: null
+    },
+    {
+      &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+      &quot;platform&quot;: &quot;patents&quot;,
+      &quot;url&quot;: &quot;https://patents.google.com/patent/CN115723688B/en&quot;,
+      &quot;title&quot;: &quot;Operating unit for a commercial vehicle&quot;,
+      &quot;author&quot;: [
+        &quot;S.卡利贝&quot;,
+        &quot;R.布切尔&quot;,
+        &quot;U.格哈特&quot;
+      ],
+      &quot;published_at&quot;: &quot;2024-12-31&quot;,
+      &quot;fetched_at&quot;: &quot;2026-11-23T12:10:19.975967+00:00&quot;,
+      &quot;read_depth&quot;: &quot;abstract&quot;,
+      &quot;description&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+      &quot;abstract&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+      &quot;snippet&quot;: null,
+      &quot;claims&quot;: [],
+      &quot;claim_locations&quot;: [],
+      &quot;claims_status&quot;: &quot;ambiguous_not_accepted&quot;,
+      &quot;available&quot;: {
+        &quot;title&quot;: true,
+        &quot;abstract&quot;: true,
+        &quot;snippet&quot;: false,
+        &quot;claims&quot;: false,
+        &quot;priority_date&quot;: true,
+        &quot;published_at&quot;: true,
+        &quot;inventors&quot;: true,
+        &quot;assignees&quot;: true
+      },
+      &quot;content_hash&quot;: &quot;33ff1415d68a74dc199bb74148021b732104bdc5145fe6a221b9cbf13c5ca511&quot;,
+      &quot;evidence_coverage&quot;: {
+        &quot;schema_version&quot;: 2,
+        &quot;fields&quot;: [
+          {
+            &quot;field&quot;: &quot;title&quot;,
+            &quot;read_chars&quot;: 39,
+            &quot;covered_chars&quot;: 39,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                39
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          },
+          {
+            &quot;field&quot;: &quot;description&quot;,
+            &quot;read_chars&quot;: 664,
+            &quot;covered_chars&quot;: 664,
+            &quot;covered_ranges&quot;: [
+              [
+                0,
+                664
+              ]
+            ],
+            &quot;omitted_ranges&quot;: []
+          }
+        ],
+        &quot;read_chars&quot;: 703,
+        &quot;covered_chars&quot;: 703,
+        &quot;complete&quot;: true,
+        &quot;stored_windows&quot;: 2,
+        &quot;per_document_limit&quot;: 32,
+        &quot;task_limit&quot;: 240,
+        &quot;scope&quot;: &quot;enumerated_source_fields_not_verified_reading_or_semantic_support&quot;
+      },
+      &quot;backend_version&quot;: &quot;google-patents-public-v1&quot;,
+      &quot;evidence&quot;: [
+        {
+          &quot;evidence_id&quot;: &quot;954dc692dcf4c5a42f16e3f2&quot;,
+          &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+          &quot;quote&quot;: &quot;Operating unit for a commercial vehicle&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;title&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 39,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;abstract&quot;
+        },
+        {
+          &quot;evidence_id&quot;: &quot;847600577e1a9a6141e8b7b7&quot;,
+          &quot;document_id&quot;: &quot;patents:CN115723688B&quot;,
+          &quot;quote&quot;: &quot;The invention provides an operating unit for a commercial vehicle, comprising a handle region, at least one actuating unit and a control unit, wherein the handle region has a plurality of sensor units that detect a touch, wherein the control unit is configured to detect signals of the sensor units and to recognize an intentional operation on the basis of the signals, wherein the arrangement of the sensor units is configured to be able to recognize different hand positions by means of the control unit, wherein the control unit releases control signals generated by the operating unit and/or the at least one actuating unit as a function of the hand positions.&quot;,
+          &quot;locator&quot;: {
+            &quot;field&quot;: &quot;description&quot;,
+            &quot;start&quot;: 0,
+            &quot;end&quot;: 664,
+            &quot;line_start&quot;: 1,
+            &quot;line_end&quot;: 1
+          },
+          &quot;read_depth&quot;: &quot;abstract&quot;
+        }
+      ],
+      &quot;candidate_relation&quot;: &quot;实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。&quot;,
+      &quot;novelty_verified&quot;: false,
+      &quot;supports_baseline_claim&quot;: null
+    }
+  ],
+  &quot;task_snapshot_selected_fields_sha256&quot;: &quot;2226cd7a5d1c6a12244038f6137c5c12ba0a4c03901fbb4c1d19ae3c5362bed9&quot;
 }</pre></details>

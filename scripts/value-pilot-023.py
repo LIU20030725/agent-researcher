@@ -8,6 +8,29 @@ OUT=ROOT/'reports'
 def pick(obj,fields):return {k:obj[k] for k in fields if k in obj}
 def safe_link(url):
  return '<a href="'+html.escape(url,quote=True)+'" target="_blank" rel="noopener noreferrer">原来源</a>' if isinstance(url,str) and re.match(r'^https?://',url) else '无有效网页链接'
+def finalize_saved():
+ # Manual review of this frozen pilot only; no requests or automated quality score.
+ path=OUT/'codex-value-pilot-023.json';data=json.loads(path.read_text(encoding='utf8'))
+ if data.get('task',{}).get('task_id')!='f89139410d1b491782fe7d6d9086321e':raise ValueError('unexpected frozen pilot')
+ relations={
+  'https://patents.google.com/patent/US10675767B2/en':'实际为机器人表面接触/接近传感与示教跟随模式设计，4条权利要求。不是灵巧手工业现场可靠性试验，也没有订单或收入证据。',
+  'https://patents.google.com/patent/CN115723688B/en':'实际为商用车辆手柄的触摸传感、手势位置与意图操作识别。仅摘要；claims存在解析歧义未接受。与灵巧手工业落地问题不匹配。'}
+ old={d.get('url'):d['candidate_relation'] for d in data['documents']}
+ for d in data['documents']:d['candidate_relation']=relations.get(d.get('url'),'尚未人工核对相关性。')
+ data['manual_review']={'author':'codex_backend read-only review; independent reviewer verdict separate','finding':'本次未取得足以补足原生报告三项关键缺口的新证据；不是所有查询或平台均无价值的证明。',
+  'bilibili':'prepare_search成功，但search返回无效结果列表；零视频文档，未读简介/字幕/画面。',
+  'patents':'搜索与两次详情成功，但一条为机器人示教设计，一条为商用车手柄；成功下载不等于相关。',
+  'gaps':[{'gap':'实际交付与收入','status':'not_supported','reason':'无客户验收单、收入确认或复购证据。'},
+          {'gap':'工业可靠性','status':'not_supported','reason':'无统一负载循环试验、故障间隔、维护工时或触觉漂移数据。'},
+          {'gap':'任务经济性','status':'not_supported','reason':'无工位连续运行成功率、节拍或总拥有成本对照。'}],
+  'scope':'5次持久来源预留/上限8，模型关闭；不追加检索，不改查询，不修改应用。'}
+ data['root_ui_evidence']=['value-pilot-023-page.png','value-pilot-023-ax.txt']
+ page=(OUT/'codex-value-pilot-023.html').read_text(encoding='utf8')
+ for url,before in old.items():page=page.replace(html.escape(before),html.escape(relations.get(url,'尚未人工核对相关性。')))
+ summary='<section><h2>本次实际结果：尚未补足三项缺口</h2><p>B站准备成功、搜索失败，没有视频材料；专利取得2篇，但主题分别是机器人示教跟随和商用车辆手柄。任务 partial，实际预留5次/上限8，模型关闭。</p><p>下载成功与阅读深度不能代替相关性。本次不宣布产品增益，也不外推平台永远无价值。</p><pre>'+html.escape(json.dumps(data['manual_review'],ensure_ascii=False,indent=2))+'</pre><p><a href="value-pilot-023-page.png">实际页面截图</a> · <a href="value-pilot-023-ax.txt">页面可访问性文本</a></p></section>'
+ page=page.replace('<h1>B站与专利：实际增量价值检查</h1>','<h1>B站与专利：实际增量价值检查</h1>'+summary)
+ path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8');(OUT/'codex-value-pilot-023.html').write_text(page,encoding='utf8')
+ print('Frozen pilot review finalized; no network requests.')
 def export(task_id=None):
  baseline=BASE.read_text(encoding='utf8')
  data={'scope':'轻量价值验证；只读导出；不自动评分，不预设新增来源有价值','created_at':datetime.now(timezone.utc).isoformat(),
@@ -57,4 +80,6 @@ def export(task_id=None):
  (OUT/'codex-value-pilot-023.html').write_text(body,encoding='utf8')
  print(json.dumps({'status':data['status'],'documents':len(data.get('documents',[])),'quality_score':None}))
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--task-id');export(parser.parse_args().task_id)
+ parser=argparse.ArgumentParser();parser.add_argument('--task-id');parser.add_argument('--finalize-saved',action='store_true');args=parser.parse_args()
+ if args.finalize_saved:finalize_saved()
+ else:export(args.task_id)
