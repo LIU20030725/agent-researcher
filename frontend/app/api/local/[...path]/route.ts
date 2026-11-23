@@ -3,7 +3,7 @@ import {isLocalSameOrigin} from '@/lib/research/origin';
 export const dynamic='force-dynamic';
 async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const path='/'+params.path.join('/');
- if(!/^\/(health|api\/(sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
+ if(!/^\/(health|api\/(codex\/status|sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export|codex-report))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
  if(!isLocalSameOrigin(req.headers,req.method))return NextResponse.json({detail:'Same origin required'},{status:403});
  const backend=new URL(process.env.RESEARCH_UI_BACKEND||'http://127.0.0.1:8767');
  if(backend.protocol!=='http:'||!['127.0.0.1','localhost'].includes(backend.hostname)||backend.username||backend.password)return NextResponse.json({detail:'Explicit loopback backend required'},{status:503});

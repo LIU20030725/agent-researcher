@@ -1,6 +1,7 @@
 'use client';
 import {uiLabel,uiDate} from '@/lib/research/labels';
 import {EnhancedSettings} from './Enhanced';
+import {CodexConnection} from './Codex';
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { reportLabel, type BriefValue } from '@/lib/research/brief';
@@ -16,6 +17,7 @@ const TABS: { id: SettingsTab; label: string }[] = [
   { id: 'mcp', label: "MCP 工具服务" },
   { id: 'documents', label: "本地文档" },
   { id: 'backend', label: "后端" },
+  { id: 'codex', label: "本机 Codex" },
 ];
 
 const STATUS_WORD: Record<BackendStatus, string> = { online: "已连接", offline: "未连接", checking: "检查中" };
@@ -386,7 +388,7 @@ function BackendPanel() {
   );
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 function Dialog({ tab }: { tab: SettingsTab }) {
   const panel = useRef<HTMLDivElement>(null);
@@ -431,6 +433,7 @@ function Dialog({ tab }: { tab: SettingsTab }) {
     mcp: !brief.mcp_enabled ? "关闭" : mcp.state === 'invalid' ? "需修正" : String(mcp.servers.length),
     documents: backend.status === 'online' ? String(backend.documents.length) : '–',
     backend: STATUS_WORD[backend.status],
+    codex: '本地',
   };
 
   const move = (by: number) => {
@@ -494,6 +497,7 @@ function Dialog({ tab }: { tab: SettingsTab }) {
             {tab === 'mcp' && <p>此集成已禁用外部 MCP 研究与自动工具选择，直接使用本地研究接口。</p>}
             {tab === 'documents' && <><p className="mb-5">请在研究设置中填写明确的本地路径。上传、删除、文件夹扫描和远程 OCR 均已禁用。</p><EnhancedSettings brief={brief} onChange={setBrief}/></>}
             {tab === 'backend' && <><h3 className="font-display text-xl">本地研究后端</h3><p className="mt-4">状态： {uiLabel(backend.status)}。同源代理连接明确指定的本地后端。默认只读，打开页面不会调用模型或来源。</p><button className="gr-btn-line mt-4" onClick={()=>backend.check()}>检查连接</button></>}
+            {tab === 'codex' && <CodexConnection/>}
           </div>
         </div>
         <footer className="flex flex-none items-center justify-between gap-4 border-t border-rule-soft px-5 py-3 sm:px-7">

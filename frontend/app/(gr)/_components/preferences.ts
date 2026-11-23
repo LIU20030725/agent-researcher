@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_BRIEF, parseBrief, type BriefValue } from '@/lib/research/brief';
 
-export type SettingsTab = 'research' | 'mcp' | 'documents' | 'backend';
+export type SettingsTab = 'research' | 'mcp' | 'documents' | 'backend' | 'codex';
 
 const BRIEF_KEY = 'codex-research-next-brief-v1';
 
