@@ -1,0 +1,88 @@
+- banner:
+  - link "GPT Researcher":
+    - /url: /
+    - text: GPT Researcher
+  - navigation "主导航":
+    - link "新建研究":
+      - /url: /
+    - link "归档":
+      - /url: /archive
+    - link "文档":
+      - /url: https://docs.gptr.dev
+  - button "设置":
+    - generic: 设置
+  - link "在 GitHub 收藏 GPT Researcher，原版参考星标数 30,539":
+    - /url: https://github.com/assafelovic/gpt-researcher
+    - generic: 收藏
+    - generic: 30,539
+- generic: 部分结果
+- combobox "查看修订版本":
+  - option "当前版本 1" [selected]
+- button "更新报告"
+- button "补充资料"
+- button "编辑要求"
+- main:
+  - button "显示目录":
+  - button "本次运行 152 字（中英混合）":
+    - text: 本次运行
+    - generic: 152 字（中英混合）
+  - button "分享":
+    - text: 分享
+    - status
+  - button "下载":
+    - text: 下载
+  - article "研究报告":
+    - paragraph: 研究报告 · 摘要
+    - paragraph: 2026/11/23
+    - status: 已有部分结果。使用前请查看记录的缺口和证据。
+    - paragraph: Q 机器人灵巧手：工业落地与技术证据补充
+    - generic "2 条来源， 0 个问题 152 字（中英混合） · 约 1 分钟阅读":
+      - generic: p
+      - generic: 2 条来源， 0 个问题
+      - generic: 152 字（中英混合） · 约 1 分钟阅读
+    - heading "机器人灵巧手：工业落地与技术证据补充" [level=1]
+    - paragraph: 系统生成的来源采集记录，未进行模型综合；各来源标注实际读取层级。
+    - heading "硬性条件（未经核实）" [level=2]
+    - heading "来源" [level=2]
+    - paragraph: 文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。
+    - list:
+      - text: Robot system and robot controller —
+      - link "https://patents.google.com/patent/US10675767B2/en":
+        - /url: https://patents.google.com/patent/US10675767B2/en
+      - text: (专利权利要求) — 当前过滤后候选；相关性与硬条件未核实
+      - text: Operating unit for a commercial vehicle —
+      - link "https://patents.google.com/patent/CN115723688B/en":
+        - /url: https://patents.google.com/patent/CN115723688B/en
+      - text: (摘要) — 当前过滤后候选；相关性与硬条件未核实
+    - heading "缺口" [level=2]
+    - list:
+      - listitem: 存在系统诊断，详见下方原始报告。
+    - region "来源图片":
+      - heading "来源图片" [level=2]
+      - generic "管理配图 · 0 张已缓存"
+  - group "本次调研覆盖":
+    - generic "调研范围与缺口 · 2 份已存资料 · 查看平台执行情况"
+  - generic "来源与证据原文 · 2 份资料"
+  - option "全部来源" [selected]
+  - option "专利"
+  - generic "运行记录与原始数据"
+- complementary:
+  - tablist "来源与对话":
+    - tab "来源" [selected]
+  - paragraph: 2 条来源 · 1 个网站
+  - tabpanel "来源":
+    - region "来源":
+      - list:
+        - link "1 Robot system and robot controller /patent/US10675767B2/en":
+          - /url: https://patents.google.com/patent/US10675767B2/en
+          - generic: "1"
+          - generic: p
+          - generic: Robot system and robot controller
+          - generic: /patent/US10675767B2/en
+        - link "2 Operating unit for a commercial vehicle /patent/CN115723688B/en":
+          - /url: https://patents.google.com/patent/CN115723688B/en
+          - generic: "2"
+          - generic: p
+          - generic: Operating unit for a commercial vehicle
+          - generic: /patent/CN115723688B/en
+- alert
