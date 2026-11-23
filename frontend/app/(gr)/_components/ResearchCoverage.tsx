@@ -47,7 +47,7 @@ export default function ResearchCoverage({task, supported = []}: {task: Task; su
     </figure>}
     <div className="mt-4 border-t border-rule-soft pt-3 text-sm">
       <h3 className="font-medium">图片覆盖</h3>
-      <p className="mt-1 text-ink-3">已缓存 {images.cached.length} 张来源图片，另有 {images.candidates.length} 条候选地址；详情见报告下方“来源图片”。缓存只证明取得并校验了图像文件，不代表完成视觉分析；候选和缩略图地址不等于已读取图片。</p>
+      <p className="mt-1 text-ink-3">已缓存 {images.cached.length} 张来源图片，发现候选总数 {images.candidates.length} 条（包含已缓存项）；详情见报告下方“来源图片”。缓存只证明取得并校验了图像文件，不代表完成视觉分析；候选和缩略图地址不等于已读取图片。</p>
     </div>
   </section>;
 }

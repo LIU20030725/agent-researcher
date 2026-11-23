@@ -10,7 +10,7 @@ export default function SourceImages({task,blocked,historical,onAction,enabled,d
  const images=sourceImages(task);const [documentId,setDocumentId]=useState('');const webDocs=(task.documents||[]).filter((d:Task)=>d.platform==='web'&&typeof d.document_id==='string');const [index,setIndex]=useState<number|null>(null);
  return <section aria-label="来源图片" className="mt-6 border-t border-rule pt-4">
  <h2 className="font-display text-xl">来源图片</h2>
- <p className="mt-2 text-sm text-ink-3">已缓存 {images.cached.length} 张，候选 {images.candidates.length} 条。候选地址尚未读取；只有明确点击读取才增加 1 次来源请求。缓存图片仅用于展示，未进行视觉分析，也不是自动核实的产品图。</p>
+ <p className="mt-2 text-sm text-ink-3">已缓存 {images.cached.length} 张，未缓存候选 {images.candidates.filter((a:Task)=>!images.cached.some((c:Task)=>c.asset_id===a.asset_id)).length} 条。未缓存候选只有地址，没有可展示的缓存图片；只有明确点击读取才增加 1 次来源请求。缓存图片仅用于展示，未进行视觉分析，也不是自动核实的产品图。</p>
  {!!images.cached.length&&<><Plate label="来源图片" minWidth={0} images={images.cached.map((a:Task)=>a.cache_url)} sources={[]} onOpen={setIndex}/><ul className="my-3 space-y-3 text-sm">{images.cached.map((a:Task,i:number)=><li key={a.asset_id}>图 {i+1} · {a.caption||'来源未提供标题'}<br/><a href={a.source_url} target="_blank" rel="noopener noreferrer" className="underline decoration-rule underline-offset-4">{a.source_title}</a><span className="block text-xs text-ink-3">网页图片 · {a.width}×{a.height} · 已缓存，未进行视觉分析</span></li>)}</ul></>}
  {index!==null&&images.cached[index]&&<Lightbox images={images.cached.map((a:Task)=>a.cache_url)} index={index} onIndex={setIndex} onClose={()=>setIndex(null)} cached/>}
  {!images.candidates.length&&<p className="my-3 text-sm">此版本未保存图片候选。旧任务需明确重新读取来源页面以发现候选，打开报告不会自动抓图。</p>}

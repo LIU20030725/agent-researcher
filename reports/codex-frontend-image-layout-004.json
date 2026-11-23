@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-23",
+  "issue": "Single cached figure collapsed in root live browser observation",
+  "root_evidence": "V8 Shadow cached image 1660x895,906482 bytes, ~388px report column at891px viewport; single image collapsed to8px",
+  "cause": "sm:grid-rows-2 with first image sm:h-full and absolute child lacked intrinsic row height",
+  "change": "One/two images use explicit16:10 aspect and no spanning rows; >=3 images retain original layout; candidate vs cached count copy clarified",
+  "typecheck_exit": 0,
+  "browser_retested": false,
+  "source_or_model_calls": 0,
+  "service_start": false,
+  "files": {
+    "frontend/app/(gr)/_components/Sheet.tsx": "4305ab6c65d7e7694522daf96780a6bb1a6159f439389cf389ae77fd69350453",
+    "frontend/app/(gr)/_components/SourceImages.tsx": "1cbe23831ca50277e7b0999ca9cc68be060c797816997d9f09fc114e7f2a6dae",
+    "frontend/app/(gr)/_components/ResearchCoverage.tsx": "8bae09585377318500a61a24e20dbe6c699d6d40aab61d2a5725a351cc1cf93e"
+  }
+}

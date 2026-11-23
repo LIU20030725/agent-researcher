@@ -79,18 +79,18 @@ export function Plate({ images, sources, onOpen, label="来源中的图表", min
         <p className="gr-meta">{label}</p>
         <p className="font-code text-[11px] tabular-nums text-ink-3">{usable.length}</p>
       </div>
-      <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:grid-rows-2">
+      <ul className={`mt-3 grid gap-2 ${shown.length >= 3 ? 'grid-cols-2 sm:grid-cols-3 sm:grid-rows-2' : shown.length === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
         {shown.map((src, i) => {
           const index = images.indexOf(src);
           const from = figureSource(src, sources);
           const last = more > 0 && i === shown.length - 1;
           return (
-            <li key={src} className={i === 0 ? 'col-span-2 sm:row-span-2' : ''}>
+            <li key={src} className={i === 0 && shown.length >= 3 ? 'col-span-2 sm:row-span-2' : ''}>
               <button
                 type="button"
                 onClick={() => onOpen(index)}
                 aria-label={last ? `打开第 ${index + 1} 张图，另有 ${more} 张` : `打开第 ${index + 1} 张图`}
-                className={`group relative block w-full overflow-hidden bg-paper-deep outline-offset-2 ${i === 0 ? 'aspect-[16/10] sm:aspect-auto sm:h-full' : 'aspect-[4/3]'}`}
+                className={`group relative block w-full overflow-hidden bg-paper-deep outline-offset-2 ${shown.length < 3 ? 'aspect-[16/10]' : i === 0 ? 'aspect-[16/10] sm:aspect-auto sm:h-full' : 'aspect-[4/3]'}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
