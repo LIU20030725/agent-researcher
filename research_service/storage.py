@@ -110,6 +110,10 @@ class Store:
                         changed = True
                 if task['status'] in ('queued', 'running'):
                     task['status'] = 'waiting_for_input'
+                    if task.get('codex_research',{}).get('status') in ('queued','running'):
+                        task['codex_research'].update(status='unknown',phase='finished',error='service_restarted_no_replay')
+                        for turn in task['codex_research'].get('turns',[]):
+                            if turn.get('status')=='reserved':turn['status']='unknown'
                     if task.get('clarification'):
                         state = task['clarification'].get('dispatch_state')
                         task['clarification']['dispatch_state'] = 'recovered_unstarted' if state == 'unclaimed' else 'recovered_unknown'

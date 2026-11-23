@@ -15,6 +15,7 @@ from .service import ResearchService
 from .ownership import ServiceOwnership
 from .instance_identity import effective_database, instance_identity
 from .codex_bridge import connection_status, start_report, CodexError
+from .codex_research import CodexResearchRequest, start_research
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -179,6 +180,14 @@ async def source_image(task_id:TaskId,asset_id:str):
 async def codex_report(task_id: TaskId, body: CodexReportRequest):
     try:
         return await start_report(service,task_id,body.model,body.expected_revision,body.max_turns)
+    except CodexError as exc:
+        raise HTTPException(409,str(exc)) from None
+
+
+@app.post('/api/codex/research', status_code=202)
+async def codex_research(body: CodexResearchRequest):
+    try:
+        return await start_research(service,body)
     except CodexError as exc:
         raise HTTPException(409,str(exc)) from None
 

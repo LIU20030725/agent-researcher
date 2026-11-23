@@ -658,6 +658,10 @@ class ResearchService:
             if worker.done():
                 self.workers.pop(task_id,None)
         task = self.store.get(task_id)
+        if task.get('codex_research',{}).get('status') in ('queued','running'):
+            task['codex_research'].update(status='cancelled',phase='finished',finished_at=now())
+            task['status']='cancelled'
+            self.store.save(task)
         if task.get('codex_run',{}).get('status') in ('reserved','running'):
             task['codex_run'].update(status='cancelled',finished_at=now())
             task['status']='cancelled'

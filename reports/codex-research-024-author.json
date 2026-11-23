@@ -1,0 +1,14 @@
+{
+  "author_checks": [
+    "3-stage fake full chain",
+    "durable turn reservation",
+    "source budget2of3",
+    "same idempotency no replay",
+    "conflict rejected",
+    "zero budget zero dispatch",
+    "queued cancel no dispatch"
+  ],
+  "passed": 7,
+  "real_source_calls": 0,
+  "model_calls": 0
+}
