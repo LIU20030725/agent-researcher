@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><h1>专利与 arXiv 查询排查</h1><p>无新增真实来源或模型请求。没有证据支持本地缓存或解析层错误；已修复过长全AND规划。</p><pre>{
+  &quot;code_freeze&quot;: &quot;684d11c&quot;,
+  &quot;real_external_requests&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;mock_requests&quot;: [
+    {
+      &quot;path&quot;: &quot;/xhr/query&quot;,
+      &quot;query&quot;: &quot;optical tactile sensor&quot;,
+      &quot;num&quot;: &quot;1&quot;
+    },
+    {
+      &quot;path&quot;: &quot;/xhr/query&quot;,
+      &quot;query&quot;: &quot;piezoresistive tactile sensor&quot;,
+      &quot;num&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;finding&quot;: &quot;No demonstrated local cache/query-drop/parser-layer bug: actual search encodes q/num inside url and parses results.cluster.result. Two distinct injected responses remain distinct.&quot;,
+  &quot;limit&quot;: &quot;Mock only validates request construction/response parsing; cannot prove remote query interpretation, proxy cache correctness or relevance. Live search response body was replaced by fetched document; matching titles alone cannot diagnose remote caching.&quot;,
+  &quot;arxiv&quot;: {
+    &quot;expanded_query&quot;: &quot;all:\&quot;optical\&quot; AND all:\&quot;tactile\&quot; AND all:\&quot;sensor\&quot;&quot;,
+    &quot;network_configuration&quot;: &quot;httpx AsyncClient currently uses default trust_env; existing HTTP_PROXY/HTTPS_PROXY/ALL_PROXY can apply. start-free-research.ps1 PublicProxy only sets YouTube and patent proxy variables; it does not configure arxiv. No new proxy or live probe performed.&quot;,
+    &quot;observed_root_run&quot;: &quot;First arxiv operation429, supplemental network_error. These do not establish query as cause of network errors.&quot;
+  },
+  &quot;fix&quot;: &quot;Codex plan and review query validation caps arxiv/patents at4 terms; prompts recommend2–4 and a single comparison route per query. Historical source adapter supports existing syntax unchanged.&quot;,
+  &quot;recommendation&quot;: &quot;Use corrected short single-route plan for separately identified authorized retry; retain failed run. If arxiv remains unreachable, disclose unavailable; existing proxy must be explicitly selected before separate verification.&quot;
+}</pre>

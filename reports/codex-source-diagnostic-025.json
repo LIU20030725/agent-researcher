@@ -1,0 +1,26 @@
+{
+  "code_freeze": "684d11c",
+  "real_external_requests": 0,
+  "real_model_calls": 0,
+  "mock_requests": [
+    {
+      "path": "/xhr/query",
+      "query": "optical tactile sensor",
+      "num": "1"
+    },
+    {
+      "path": "/xhr/query",
+      "query": "piezoresistive tactile sensor",
+      "num": "1"
+    }
+  ],
+  "finding": "No demonstrated local cache/query-drop/parser-layer bug: actual search encodes q/num inside url and parses results.cluster.result. Two distinct injected responses remain distinct.",
+  "limit": "Mock only validates request construction/response parsing; cannot prove remote query interpretation, proxy cache correctness or relevance. Live search response body was replaced by fetched document; matching titles alone cannot diagnose remote caching.",
+  "arxiv": {
+    "expanded_query": "all:\"optical\" AND all:\"tactile\" AND all:\"sensor\"",
+    "network_configuration": "httpx AsyncClient currently uses default trust_env; existing HTTP_PROXY/HTTPS_PROXY/ALL_PROXY can apply. start-free-research.ps1 PublicProxy only sets YouTube and patent proxy variables; it does not configure arxiv. No new proxy or live probe performed.",
+    "observed_root_run": "First arxiv operation429, supplemental network_error. These do not establish query as cause of network errors."
+  },
+  "fix": "Codex plan and review query validation caps arxiv/patents at4 terms; prompts recommend2–4 and a single comparison route per query. Historical source adapter supports existing syntax unchanged.",
+  "recommendation": "Use corrected short single-route plan for separately identified authorized retry; retain failed run. If arxiv remains unreachable, disclose unavailable; existing proxy must be explicitly selected before separate verification."
+}
