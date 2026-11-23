@@ -1,0 +1,266 @@
+- banner:
+  - link "GPT Researcher":
+    - /url: /
+    - text: GPT Researcher
+  - navigation "主导航":
+    - link "新建研究":
+      - /url: /
+    - link "归档":
+      - /url: /archive
+    - link "文档":
+      - /url: https://docs.gptr.dev
+  - button "设置":
+    - generic: 设置
+  - link "在 GitHub 收藏 GPT Researcher，原版参考星标数 30,539":
+    - /url: https://github.com/assafelovic/gpt-researcher
+    - generic: 收藏
+    - generic: 30,539
+- generic: 任务 26bf067d84ec4a469951e6fd4f788202 · 部分结果
+- combobox "查看修订版本":
+  - option "当前版本1" [selected]
+- button "刷新"
+- button "取消任务" [disabled]
+- button "导出完整 JSON"
+- button "导出当前 Markdown"
+- paragraph: 已预留来源调用： 9 / 10。预留包含失败或结果未知的调用，不代表服务商账户余额。
+- paragraph: 存在系统记录，请展开查看原始诊断。
+- generic "原始系统记录"
+- region "本次调研覆盖":
+  - heading "本次调研覆盖" [level=2]
+  - paragraph: 请求尝试包含连接失败，不证明平台收到请求。按当前查看版本的已存记录展示，可能包含此前轮次保留的资料。网页链接读取不等于在每个平台内搜索；未选择、未执行或未取得结果，都不代表该平台没有相关内容。
+  - article:
+    - heading "网页" [level=3]
+    - generic: 请求失败，未保存文档
+    - paragraph: 平台选择：已选择；已存文档记录：0；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition:
+      - text: 请求尝试记录 1 次；请求失败 1 条
+      - generic: 记录状态：网络错误
+    - term: 读取：
+    - definition: 未记录读取
+    - paragraph: 读取层级：未记录。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - article:
+    - heading "哔哩哔哩" [level=3]
+    - generic: 有已存结果
+    - paragraph: 平台选择：已选择；已存文档记录：1；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - term: 读取：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - term: 其他记录：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - paragraph: 读取层级：描述。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - article:
+    - heading "YouTube" [level=3]
+    - generic: 有已存结果
+    - paragraph: 平台选择：已选择；已存文档记录：1；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - term: 读取：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - paragraph: 读取层级：元数据。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - article:
+    - heading "X" [level=3]
+    - generic: 未选择
+    - paragraph: 平台选择：未选择；已存文档记录：0；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition: 未记录平台搜索
+    - term: 读取：
+    - definition: 未记录读取
+    - paragraph: 读取层级：未记录。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - article:
+    - heading "专利" [level=3]
+    - generic: 有已存结果
+    - paragraph: 平台选择：已选择；已存文档记录：1；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - term: 读取：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - paragraph: 读取层级：摘要。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - article:
+    - heading "arXiv 论文" [level=3]
+    - generic: 有已存结果
+    - paragraph: 平台选择：已选择；已存文档记录：1；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition:
+      - text: 请求尝试记录 1 次
+      - generic: 记录状态：成功
+    - term: 读取：
+    - definition: 未记录读取
+    - paragraph: 读取层级：摘要。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - article:
+    - heading "本地文档" [level=3]
+    - generic: 未选择
+    - paragraph: 平台选择：未选择；已存文档记录：0；报告引用文档：无法可靠统计
+    - term: 搜索：
+    - definition: 未记录平台搜索
+    - term: 读取：
+    - definition: 未记录读取
+    - paragraph: 读取层级：未记录。仅元数据、简介或摘要不等于已阅读正文、视频或图片。
+  - figure "已存资料分布":
+    - generic: 本次已存资料分布，不代表平台内容不存在。
+    - generic: 哔哩哔哩
+    - generic: "1"
+    - generic: YouTube
+    - generic: "1"
+    - generic: 专利
+    - generic: "1"
+    - generic: arXiv 论文
+    - generic: "1"
+  - heading "图片覆盖" [level=3]
+  - paragraph: 已缓存 0 张来源图片，发现候选总数 0 条（包含已缓存项）；详情见报告下方“来源图片”。缓存只证明取得并校验了图像文件，不代表完成视觉分析；候选和缩略图地址不等于已读取图片。
+- region "Codex 报告":
+  - button "▸ 使用本机 Codex 生成中文摘要"
+- generic "修订、追加来源或恢复"
+- main:
+  - button "部分结果 未记录":
+    - generic: 部分结果
+    - generic: 未记录
+  - article "研究报告":
+    - paragraph: 研究报告 · 摘要
+    - paragraph: 2026/11/23
+    - status: 已有部分结果。使用前请查看记录的缺口和证据。
+    - paragraph: Q 机器人灵巧手行业发展：多平台来源接入验证
+    - generic "4 条来源， 0 个问题 56 字词 · 1 分钟阅读":
+      - generic: a
+      - generic: w
+      - generic: w
+      - generic: p
+      - generic: 4 条来源， 0 个问题
+      - generic: 56 字词 · 1 分钟阅读
+    - heading "机器人灵巧手行业发展：多平台来源接入验证" [level=1]
+    - paragraph: 系统生成的来源采集记录，未进行模型综合；各来源标注实际读取层级。
+    - heading "硬性条件（未经核实）" [level=2]
+    - heading "来源" [level=2]
+    - paragraph: 文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。
+    - list:
+      - text: Learning Dexterous In-Hand Manipulation —
+      - link "https://arxiv.org/abs/1808.00177v5":
+        - /url: https://arxiv.org/abs/1808.00177v5
+      - text: (摘要) — 当前过滤后候选；相关性与硬条件未核实
+      - text: 一个视频入门灵巧手机械结构 —
+      - link "https://www.bilibili.com/video/BV1EfwNzKEZ4":
+        - /url: https://www.bilibili.com/video/BV1EfwNzKEZ4
+      - text: (描述) — 当前过滤后候选；相关性与硬条件未核实
+      - text: Unitree Release | Unitree Dex5 Dexterous Hand - Mastering the World with Agility —
+      - link "https://www.youtube.com/watch?v=0rwYOa7pJCs":
+        - /url: https://www.youtube.com/watch?v=0rwYOa7pJCs
+      - text: (元数据) — 当前过滤后候选；相关性与硬条件未核实
+      - text: Robotic gripper —
+      - link "https://patents.google.com/patent/WO2022189456A1/en":
+        - /url: https://patents.google.com/patent/WO2022189456A1/en
+      - text: (摘要) — 当前过滤后候选；相关性与硬条件未核实
+    - heading "缺口" [level=2]
+    - list:
+      - listitem: 存在系统诊断，详见下方原始报告。
+    - paragraph: 以上为固定采集模板的中文显示，未进行模型综合；原始报告和导出内容保持原样。
+    - generic "原始固定模板报告（未改写）"
+    - region "来源图片":
+      - heading "来源图片" [level=2]
+      - paragraph: 已缓存 0 张，未缓存候选 0 条。未缓存候选只有地址，没有可展示的缓存图片；只有明确点击读取才增加 1 次来源请求。缓存图片仅用于展示，未进行视觉分析，也不是自动核实的产品图。
+      - paragraph: 此版本未保存图片候选。旧任务需明确重新读取来源页面以发现候选，打开报告不会自动抓图。
+      - list
+    - heading "证据与覆盖范围" [level=2]
+    - paragraph: 已存证据不证明完整阅读或独立交叉验证。模型评估只是建议，不代表事实核实。
+    - text: 筛选来源
+    - combobox "筛选来源":
+      - option "全部来源" [selected]
+      - option "arXiv 论文"
+      - option "哔哩哔哩"
+      - option "YouTube"
+      - option "专利"
+    - article:
+      - link "Learning Dexterous In-Hand Manipulation":
+        - /url: https://arxiv.org/abs/1808.00177v5
+      - paragraph: arXiv 论文 · 摘要 · 2018/8/1 · 字幕状态： 未知
+      - paragraph: 来源分组： 未记录；独立性未经核实。专利族状态： 未知.
+      - paragraph: 已覆盖 852 / 852 个已枚举字符； 2 个证据窗口。 这些字段已覆盖。
+      - generic "证据引文与定位"
+      - generic "覆盖范围与来源详情"
+    - article:
+      - link "一个视频入门灵巧手机械结构":
+        - /url: https://www.bilibili.com/video/BV1EfwNzKEZ4
+      - paragraph: 哔哩哔哩 · 描述 · 2026/3/15 · 字幕状态： 未请求 · 时长 1452 秒（可能包含全部分段）
+      - paragraph: 来源分组： 未记录；独立性未经核实。专利族状态： 未知.
+      - paragraph: 已覆盖 171 / 171 个已枚举字符； 2 个证据窗口。 这些字段已覆盖。
+      - generic "证据引文与定位"
+      - generic "覆盖范围与来源详情"
+    - article:
+      - link "Unitree Release | Unitree Dex5 Dexterous Hand - Mastering the World with Agility":
+        - /url: https://www.youtube.com/watch?v=0rwYOa7pJCs
+      - paragraph: YouTube · 元数据 · 日期未记录 · 字幕状态： 未请求
+      - paragraph: 来源分组： 未记录；独立性未经核实。专利族状态： 未知.
+      - paragraph: 已覆盖 80 / 80 个已枚举字符； 1 个证据窗口。 这些字段已覆盖。
+      - generic "证据引文与定位"
+      - generic "覆盖范围与来源详情"
+    - article:
+      - link "Robotic gripper":
+        - /url: https://patents.google.com/patent/WO2022189456A1/en
+      - paragraph: 专利 · 摘要 · 2022/9/15 · 字幕状态： 未知
+      - paragraph: 来源分组： 未记录；独立性未经核实。专利族状态： 未知.
+      - paragraph: 已覆盖 491 / 491 个已枚举字符； 2 个证据窗口。 这些字段已覆盖。
+      - generic "证据引文与定位"
+      - generic "覆盖范围与来源详情"
+    - heading "模型证据选择" [level=3]
+    - paragraph: 此版本未记录模型证据选择情况。
+    - heading "条件评估" [level=3]
+    - paragraph: 模型建议不是已核实事实。字面排除与语义评估相互独立，缺少证据时保留未知状态。
+    - table:
+      - rowgroup:
+        - row "文档 / 条件 状态 原因 / 排除情况 证据 ID":
+          - columnheader "文档 / 条件"
+          - columnheader "状态"
+          - columnheader "原因 / 排除情况"
+          - columnheader "证据 ID"
+      - rowgroup
+    - generic "模型条件建议（非已核实事实）"
+    - generic "条件评估详情"
+    - generic "模型选中、遗漏与从未选中的证据"
+    - generic "来源分组与独立性"
+- complementary:
+  - tablist "来源与对话":
+    - tab "来源" [selected]
+    - tab "对话"
+  - paragraph: 4 条来源
+  - tabpanel "来源":
+    - region "来源":
+      - list:
+        - link "1 arxiv.org /abs/1808.00177v5":
+          - /url: https://arxiv.org/abs/1808.00177v5
+          - generic: "1"
+          - generic: a
+          - generic: arxiv.org
+          - generic: /abs/1808.00177v5
+        - link "2 www.bilibili.com /video/BV1EfwNzKEZ4":
+          - /url: https://www.bilibili.com/video/BV1EfwNzKEZ4
+          - generic: "2"
+          - generic: w
+          - generic: www.bilibili.com
+          - generic: /video/BV1EfwNzKEZ4
+        - link "3 www.youtube.com /watch":
+          - /url: https://www.youtube.com/watch?v=0rwYOa7pJCs
+          - generic: "3"
+          - generic: w
+          - generic: www.youtube.com
+          - generic: /watch
+        - link "4 patents.google.com /patent/WO2022189456A1/en":
+          - /url: https://patents.google.com/patent/WO2022189456A1/en
+          - generic: "4"
+          - generic: p
+          - generic: patents.google.com
+          - generic: /patent/WO2022189456A1/en
+- alert

@@ -1,0 +1,72 @@
+{
+  "date": "2026-11-23",
+  "build_id": "8zmj18AjOzqmj-ViWFOmu",
+  "frontend_commit": "0cdc640",
+  "backend_commit": "953e780",
+  "build_exit": 0,
+  "main_task": "de55d12f392a420fb051b436e914c516",
+  "revision": 8,
+  "report_unchanged": true,
+  "evidence_unchanged": true,
+  "other_original_rows_unchanged": 24,
+  "other_original_rows_total": 24,
+  "main_calls_reserved": 8,
+  "image_ui": {
+    "natural_width": 1660,
+    "natural_height": 895,
+    "button_width": 392,
+    "button_height": 245,
+    "lightbox_open_close": true,
+    "visual_analysis": false
+  },
+  "settings_selected_routes": "actual browser selected public options enabled; status unverified; test query overrides cleared",
+  "smoke": {
+    "task_id": "26bf067d84ec4a469951e6fd4f788202",
+    "status": "partial",
+    "calls_reserved": 9,
+    "model_run": null,
+    "documents": [
+      {
+        "source": null,
+        "title": "Learning Dexterous In-Hand Manipulation",
+        "url": "https://arxiv.org/abs/1808.00177v5",
+        "content_level": null
+      },
+      {
+        "source": null,
+        "title": "一个视频入门灵巧手机械结构",
+        "url": "https://www.bilibili.com/video/BV1EfwNzKEZ4",
+        "content_level": null
+      },
+      {
+        "source": null,
+        "title": "Unitree Release | Unitree Dex5 Dexterous Hand - Mastering the World with Agility",
+        "url": "https://www.youtube.com/watch?v=0rwYOa7pJCs",
+        "content_level": null
+      },
+      {
+        "source": null,
+        "title": "Robotic gripper",
+        "url": "https://patents.google.com/patent/WO2022189456A1/en",
+        "content_level": null
+      }
+    ]
+  },
+  "formal_comparison": "not_run; gateway requires API key; unauthenticated GET /v1/models returned 401, no generation",
+  "limits": [
+    "metadata/description/abstract are not full video or patent reading",
+    "web search network error; X unconfigured",
+    "not a full U01-U16 acceptance or superiority claim"
+  ],
+  "verification": {
+    "backend_offline_groups": 21,
+    "frontend_offline_groups": 10,
+    "latest_frontend": "typecheck and build passed; focused root browser verification"
+  },
+  "cost": "No paid search, subscription or newly purchased proxy; 2 image source requests + 9 source smoke attempts; no new model generation in this repair batch",
+  "artifacts": {
+    "leader-images-008.jpg": "ac06846ba7061e42f1b365001ef766ed15e1311fef2657df4ce1d2cc278b0682",
+    "leader-images-build-008.log": "76b1305e8ecd82b6ba47e4fb41dde0d36603b7624906ddbfe719308abe3d8df6",
+    "leader-multisource-008-ax.txt": "a96ae52f5104c06f028e567eaef12e453a69fedf34ae7dc864a663d2cef2c171"
+  }
+}
