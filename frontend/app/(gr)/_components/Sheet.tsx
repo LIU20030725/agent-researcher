@@ -357,7 +357,7 @@ function Byline({ run }: { run: RunState }) {
             {run.sources.length} 条来源， {run.questions.length} 个问题
           </span>
           <span className="tabular-nums">
-            {run.words.toLocaleString('en-US')} 字词 · {readingMinutes(run.words)} 分钟阅读
+            {run.words.toLocaleString('en-US')} 字（中英混合） · 约 {readingMinutes(run.words)} 分钟阅读
           </span>
         </summary>
         <Plan run={run} />
@@ -395,13 +395,14 @@ function CiteCard({ source, at }: { source: Source; at: CardAt }) {
       <div className="flex items-start gap-3">
         <Favicon domain={source.domain} size="md" />
         <div className="min-w-0">
-          <p className="truncate text-[14px] font-semibold leading-snug">{at.label || source.domain}</p>
+          <p className="truncate text-[14px] font-semibold leading-snug">{source.title || at.label || source.domain}</p>
           <p className="truncate font-code text-[10.5px] leading-relaxed text-ink-3">
             {source.domain}
             {source.path}
           </p>
         </div>
       </div>
+      {source.quotes?.slice(0,2).map((quote,i)=><blockquote key={i} className="mt-2 line-clamp-4 border-l border-rule pl-2 text-xs">{quote}</blockquote>)}
       <p className="mt-2.5 border-t border-rule-soft pt-2 font-code text-[10.5px] uppercase tracking-[0.1em] text-ink-3">
         来源 {source.n}
         {source.citations > 1 && ` · 引用 ${source.citations} 次`}
@@ -489,6 +490,7 @@ export default function Sheet({
           <div
             ref={prose}
             className="mt-8"
+            onClick={e=>{const cite=(e.target as HTMLElement).closest<HTMLElement>('.cite');if(!cite)return;const source=run.sources.find(s=>s.n===Number(cite.dataset.cite));const target=source?.documentId?document.getElementById('document-'+source.documentId):null;if(!target)return;e.preventDefault();let parent:HTMLElement|null=target;while(parent){if(parent instanceof HTMLDetailsElement)parent.open=true;parent=parent.parentElement;}target.querySelectorAll('details').forEach(d=>d.open=true);target.scrollIntoView({behavior:'smooth',block:'start'});}}
             onMouseOver={onOver}
             onMouseLeave={() => {
               onHighlight(undefined);

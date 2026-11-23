@@ -51,7 +51,7 @@ function Receipt({ run }: { run: RunState }) {
       <div className="grid grid-cols-2 gap-3 border-b border-rule-soft pb-4">
         <p>
           <span className="block font-code text-[26px] font-medium leading-none tabular-nums tracking-[-0.03em]">{run.words.toLocaleString('en-US')}</span>
-          <span className="mt-2 block font-code text-[10.5px] uppercase tracking-[0.14em] text-ink-3">字词数</span>
+          <span className="mt-2 block font-code text-[10.5px] uppercase tracking-[0.14em] text-ink-3">字数（汉字＋英文词）</span>
         </p>
         <p>
           <span className="block font-code text-[26px] font-medium leading-none tabular-nums tracking-[-0.03em]">{run.elapsed > 0 ? clock(run.elapsed) : '–'}</span>
@@ -186,7 +186,7 @@ function ThisRun({ run }: { run: RunState }) {
       <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} className="gr-btn-line gap-2.5">
         本次运行
         <span className="hidden font-code normal-case tracking-normal text-ink-3 sm:inline">
-          {run.words.toLocaleString('en-US')} 字词{run.elapsed > 0 && ` · ${clock(run.elapsed)}`}
+          {run.words.toLocaleString('en-US')} 字（中英混合）{run.elapsed > 0 && ` · ${clock(run.elapsed)}`}
         </span>
         <Chevron open={open} />
       </button>
@@ -211,7 +211,7 @@ function Download({ run, sharePath }: { run: RunState; sharePath: string }) {
   const [copied, setCopied] = useState<'report' | 'link'>();
   const id = useId();
   const copy = async (what: 'report' | 'link') => {
-    if (await copyText(what === 'report' ? run.report : `${window.location.origin}${sharePath}`)) setCopied(what);
+    if (await copyText(what === 'report' ? (run.exportMarkdown||run.report) : `${window.location.origin}${sharePath}`)) setCopied(what);
     window.setTimeout(() => setCopied(undefined), 1600);
   };
   const files = FILES.filter((f) => run.files[f.key]);
@@ -230,11 +230,12 @@ function Download({ run, sharePath }: { run: RunState; sharePath: string }) {
             </a>
           ))}
           {files.length > 0 && <div className="my-1.5 h-px bg-rule-soft" />}
+          <button type="button" role="menuitem" className={item} onClick={()=>{const url=URL.createObjectURL(new Blob([run.exportMarkdown||run.report],{type:"text/markdown;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="研究报告.md";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}}>导出正文 Markdown</button>
           <button type="button" role="menuitem" className={item} onClick={() => void copy('report')}>
             {copied === 'report' ? "已复制" : "复制 Markdown"}
           </button>
           <button type="button" role="menuitem" className={`${item} sm:hidden`} onClick={() => void copy('link')}>
-            {copied === 'link' ? "链接已复制" : "复制链接"}
+            {copied === 'link' ? "链接已复制" : "复制本机链接"}
           </button>
           <span role="status" className="sr-only">
             {copied === 'report' ? "报告已复制" : copied === 'link' ? "链接已复制" : ''}
@@ -301,6 +302,7 @@ function Margin({
   tab,
   onTab,
   chat,
+  chatEnabled,
   highlight,
   onHighlight,
 }: {
@@ -308,13 +310,14 @@ function Margin({
   tab: Tab;
   onTab: (tab: Tab) => void;
   chat: Chat;
+  chatEnabled: boolean;
   highlight?: number;
   onHighlight: (n?: number) => void;
 }) {
   const asked = chat.messages.filter((m) => m.role === 'user').length;
   const tabs: { id: Tab; label: string }[] = [
     { id: 'sources', label: "来源" },
-    { id: 'chat', label: asked ? `对话 ${asked}` : "对话" },
+    ...(chatEnabled ? [{ id: 'chat' as Tab, label: asked ? `对话 ${asked}` : "对话" }] : []),
   ];
 
   return (
@@ -331,7 +334,7 @@ function Margin({
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => onTab(t.id)}
             onKeyDown={(e) => {
-              if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+              if (!chatEnabled || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
               const next = tab === 'sources' ? 'chat' : 'sources';
               onTab(next);
               document.getElementById(`tab-${next}`)?.focus();
@@ -384,6 +387,8 @@ function Drawer({ title, onClose, children }: { title: string; onClose: () => vo
 
 export interface RunScreenProps {
   enhancement?: React.ReactNode;
+  reportExtras?: React.ReactNode;
+  readDetails?: React.ReactNode;
   run: RunState;
   /** The report type, as the header names it. */
   label: string;
@@ -399,7 +404,7 @@ export interface RunScreenProps {
   initialFigure?: number;
 }
 
-export default function RunScreen({ enhancement, run, label, date, sharePath, chatInitial = [], onChatChange, onStop, onRestart, onReview, initialTab, initialFigure }: RunScreenProps) {
+export default function RunScreen({ enhancement, reportExtras, readDetails, run, label, date, sharePath, chatInitial = [], onChatChange, onStop, onRestart, onReview, initialTab, initialFigure }: RunScreenProps) {
   const [highlight, setHighlight] = useState<number>();
   const [tab, setTab] = useState<Tab>(initialTab ?? (chatInitial.length ? 'chat' : 'sources'));
   const [figure, setFigure] = useState(initialFigure);
@@ -407,13 +412,14 @@ export default function RunScreen({ enhancement, run, label, date, sharePath, ch
   const { html, headings } = useReportHtml(run);
   useTabTitle(run);
   const done = run.status === 'done';
+  const readable = Boolean(run.report.trim());
   const running = ['researching', 'review', 'drafting', 'writing'].includes(run.status);
   const addenda = chat.messages.filter((m) => m.pinned).length;
 
   const wide = useWide();
   const [pinned, setPinned] = useState(false);
   const [drawer, setDrawer] = useState(false);
-  const contentsOpen = done && (wide ? pinned : drawer);
+  const contentsOpen = readable && (wide ? pinned : drawer);
   /** The margin arrives with the first written paragraph, when citations start pointing at it. */
   const showMargin = done || Boolean(run.report);
 
@@ -430,7 +436,7 @@ export default function RunScreen({ enhancement, run, label, date, sharePath, ch
   };
 
   const contents = <Contents headings={headings} addenda={addenda} onNavigate={() => setDrawer(false)} />;
-  const pinnedContents = done && pinned;
+  const pinnedContents = readable && pinned;
 
   return (
     <>
@@ -450,7 +456,7 @@ export default function RunScreen({ enhancement, run, label, date, sharePath, ch
 
         <main className={`min-w-0 ${pinnedContents ? '' : 'min-[768px]:mx-auto min-[768px]:w-full min-[768px]:max-w-[920px]'}`}>
           <div className="sticky top-16 z-30 -mx-1 flex min-h-[60px] items-center gap-2 bg-paper/90 px-1 py-2.5 backdrop-blur-sm">
-            {done ? (
+            {readable ? (
               <>
                 <button
                   type="button"
@@ -469,13 +475,13 @@ export default function RunScreen({ enhancement, run, label, date, sharePath, ch
               <Progress run={run} />
             )}
             <div className="ml-auto flex flex-none items-center gap-2">
-              {done ? (
+              {readable ? (
                 <>
                   <Share path={sharePath} />
                   <Download run={run} sharePath={sharePath} />
-                  <button type="button" className="gr-btn-line min-[768px]:!hidden" onClick={openChat}>
+                  {onChatChange && <button type="button" className="gr-btn-line min-[768px]:!hidden" onClick={openChat}>
                     对话
-                  </button>
+                  </button>}
                 </>
               ) : (
                 running &&
@@ -498,19 +504,20 @@ export default function RunScreen({ enhancement, run, label, date, sharePath, ch
             onRestart={onRestart}
             onReview={onReview}
           >
-            {enhancement}{done && <Addenda run={run} chat={chat} />}
+            {reportExtras}{enhancement}{done && <Addenda run={run} chat={chat} />}
           </Sheet>
+          {readDetails}
         </main>
 
         {showMargin && (
           <aside className="min-w-0 min-[768px]:overflow-x-clip min-[768px]:pt-[60px]">
             <div className="gr-in h-full min-[768px]:w-[252px] min-[1200px]:w-[268px]">
-              <Margin run={run} tab={tab} onTab={setTab} chat={chat} highlight={highlight} onHighlight={setHighlight} />
+              <Margin chatEnabled={Boolean(onChatChange)} run={run} tab={tab} onTab={setTab} chat={chat} highlight={highlight} onHighlight={setHighlight} />
             </div>
           </aside>
         )}
       </div>
-      {done && drawer && !wide && (
+      {readable && drawer && !wide && (
         <Drawer title="目录" onClose={() => setDrawer(false)}>
           {contents}
         </Drawer>

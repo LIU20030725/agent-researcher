@@ -43,8 +43,9 @@ export function numberCitations(markdown: string, numberFor: (url: string) => nu
   return markdown.replace(CITE_GROUP, (_, group: string) => {
     const marks = Array.from(group.matchAll(LINK)).map(([, label, url]) => {
       const n = numberFor(url);
-      const safeLabel = label.replace(/"/g, '&quot;');
-      return `<a class="cite" href="${url}" data-cite="${n ?? ''}" data-label="${safeLabel}" aria-label="Source ${n ?? ''}: ${safeLabel}">${n ?? '•'}</a>`;
+      const escape=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
+      const safeLabel = escape(label);
+      return `<a class="cite" href="${escape(url)}" data-cite="${n ?? ''}" data-label="${safeLabel}" aria-label="来源 ${n ?? ''}: ${safeLabel}">${n ?? '•'}</a>`;
     });
     return `<sup class="cites">${marks.join('')}</sup>`;
   });

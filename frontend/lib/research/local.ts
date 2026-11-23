@@ -1,3 +1,4 @@
+import {reportView} from './reportView';
 import {codexEvidenceCoverage} from './coverage';
 import {apiIssue,reportPresentation,systemMessage} from './systemPresentation';
 import {uiLabel} from './labels';
@@ -11,11 +12,10 @@ export async function validateCapabilities(value:Task){const c=await api('/api/s
 export function taskRun(task:Task):RunState{
  const r=reduceRun(task.brief?.query||'研究',[]);const busy=active(task);const full=task.status==='completed'&&(task.model_run?.status==='success'||['success','completed'].includes(task.codex_run?.status));const writing=task.model_run?.status==='running'||task.codex_run?.status==='running';
  r.status=busy?(writing?'writing':'researching'):full?'done':task.status==='completed'?'collected':task.status==='partial'?'partial':task.status==='failed'?'failed':['cancelled','canceled','stopped'].includes(task.status)?'stopped':'unknown';
- r.report=reportPresentation(task).text;r.words=r.report.trim()?r.report.trim().split(/\s+/).length:0;r.sections=(r.report.match(/^## /gm)||[]).length;
+ const view=reportView(task);r.report=view.markdown;r.exportMarkdown=view.exportMarkdown;r.words=view.words;r.sections=(r.report.match(/^## /gm)||[]).length;
  r.error=task.status==='failed'?(task.gaps||[]).map((g:string)=>systemMessage(g)||'存在系统诊断，请查看缺口中的原始记录。').join('；'):undefined;
  r.subqueries=task.brief?.outline||[];r.questions=r.subqueries.map(text=>({text,status:'queued'}));
- const citedDocuments=codexEvidenceCoverage(task).citedDocumentIds;
- r.sources=(task.documents||[]).filter((d:Task)=>{try{return ['http:','https:'].includes(new URL(d.url).protocol)}catch{return false}}).map((d:Task,i:number)=>({n:i+1,url:d.url,domain:new URL(d.url).hostname,path:new URL(d.url).pathname,addedAt:0,cited:citedDocuments?.includes(d.document_id)??false,citations:citedDocuments?.includes(d.document_id)?(task.codex_run?.evidence_ids||[]).filter((id:string)=>(task.evidence||[]).some((e:Task)=>e.evidence_id===id&&e.document_id===d.document_id)).length:0}));r.pagesScraped=(task.documents||[]).length;
+ r.sources=view.sources as RunState['sources'];r.pagesScraped=(task.documents||[]).length;
  r.activity=(task.source_runs||[]).map((s:Task)=>({t:0,kind:'read',text:`${uiLabel(s.platform)} · ${uiLabel(s.operation||'configuration')} · ${uiLabel(s.status)}`}));r.log=r.activity.map(a=>({t:0,key:'source',text:a.text}));
  r.stages=r.stages.filter(s=>(s.id==='read'&&((task.source_runs||[]).length>0||r.pagesScraped>0))||(s.id==='write'&&!!(task.model_run||task.codex_run))).map(s=>({...s,label:uiLabel(s.id),status:s.id==='read'&&(task.source_runs||[]).some((x:Task)=>x.status==='running')?'active':s.id==='write'&&writing?'active':s.id==='write'&&full?'done':'waiting',detail:'仅显示后端已记录的阶段状态。'}));r.elapsed=0;r.files={};return r;
 }

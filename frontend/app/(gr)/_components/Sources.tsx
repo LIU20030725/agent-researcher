@@ -35,7 +35,7 @@ export default function Sources({ run, highlight, onHighlight }: { run: RunState
                   <span className={`pt-[3px] font-code text-[11px] tabular-nums ${s.cited ? 'text-rubric' : 'text-ink-3'}`}>{s.n}</span>
                   <Favicon domain={s.domain} className={`mt-px ${dim ? 'opacity-55 grayscale' : ''}`} />
                   <span className={`min-w-0 ${dim ? 'opacity-55' : ''}`}>
-                    <span className="block truncate text-[13.5px] font-semibold leading-snug">{s.domain}</span>
+                    <span className="block truncate text-[13.5px] font-semibold leading-snug">{s.title||s.domain}</span>
                     <span className="block truncate font-code text-[10.5px] leading-relaxed text-ink-3">{s.path || '/'}</span>
                   </span>
                   {s.citations > 0 ? (
@@ -46,6 +46,7 @@ export default function Sources({ run, highlight, onHighlight }: { run: RunState
                     <span />
                   )}
                 </a>
+                {!!s.quotes?.length&&<details className="pb-3 pl-8 text-xs"><summary className="cursor-pointer">引用原文（{s.quotes.length}段）</summary>{s.quotes.map((q,i)=><blockquote key={i} className="mt-2 whitespace-pre-wrap border-l border-rule pl-2">{q}</blockquote>)}</details>}
               </li>
             );
           })}

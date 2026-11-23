@@ -14,6 +14,9 @@ export interface Stage {
 }
 
 export interface Source {
+  title?: string;
+  documentId?: string;
+  quotes?: string[];
   n: number;
   url: string;
   domain: string;
@@ -60,6 +63,7 @@ export interface PlanReview {
 }
 
 export interface RunState {
+  exportMarkdown?: string;
   query: string;
   status: RunStatus;
   elapsed: number;
