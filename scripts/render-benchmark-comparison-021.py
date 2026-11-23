@@ -45,10 +45,10 @@ def sample_appendix(samples,base):
     for sample in samples:
         report=sample.get("report") or ""
         if sample.get("report_path"): report=(base/sample["report_path"]).resolve().read_text(encoding="utf-8-sig")
-        digest=hashlib.sha256(report.encode("utf-8")).hexdigest()
+        digest=hashlib.sha256(report.encode("utf-8")).hexdigest() if report else None
         if sample.get("report_sha256") and digest!=sample["report_sha256"]: raise ValueError("Sample hash mismatch")
         sources=''.join('<li>'+source_link(x.get("url"),x.get("title"))+'</li>' for x in sample.get("sources",[]))
-        output.append('<article class="paper"><span class="eyebrow">附录 · 不参与本轮排名</span><h2>'+esc(sample.get("name","已有人工辅助样本"))+'</h2><p>'+esc(sample.get("scope"))+'</p><p>原始问题：'+esc(sample.get("original_query"))+'</p>'+bullets(sample.get("review_notes",[]))+'<details><summary>展开已有报告全文</summary><div class="report">'+esc(report or '真实样本待归档，未计分。')+'</div><small class="hash">SHA-256 '+digest+'</small></details><details><summary>原样本来源</summary><ol>'+sources+'</ol></details></article>')
+        output.append('<article class="paper"><span class="eyebrow">附录 · 不参与本轮排名</span><h2>'+esc(sample.get("name","已有人工辅助样本"))+'</h2><p>'+esc(sample.get("scope"))+'</p><p>原始问题：'+esc(sample.get("original_query"))+'</p>'+bullets(sample.get("review_notes",[]))+'<details><summary>展开已有报告全文</summary><div class="report">'+esc(report or '真实样本待归档，未计分。')+'</div>'+('<small class="hash">SHA-256 '+digest+'</small>' if digest else '')+'</details><details><summary>原样本来源</summary><ol>'+sources+'</ol></details></article>')
     return '<section>'+''.join(output)+'</section>' if output else ''
 
 def audit_table(audit):
