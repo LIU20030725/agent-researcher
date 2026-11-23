@@ -1,0 +1,166 @@
+{
+  "revision_id": 3,
+  "brief": {
+    "query": "中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史",
+    "purpose": "中文UI零预算验收079：修复版保存与历史复验",
+    "preferences": [],
+    "region": "",
+    "language": "中文",
+    "date_from": null,
+    "date_to": null,
+    "hard_conditions": [
+      "必须离线",
+      "所有缺失证据必须标为未知"
+    ],
+    "exclusions": [
+      "排除收费",
+      "排除没有来源的结论"
+    ],
+    "outline": [],
+    "source_queries": {},
+    "generate_report": false,
+    "report_type": "research_report",
+    "detailed_max_subtopics": 1,
+    "deep_depth": 2,
+    "deep_breadth": 1,
+    "deep_concurrency": 1,
+    "tone": "Objective",
+    "query_domains": [],
+    "bilibili_backend": "raw",
+    "web_backend": "public",
+    "youtube_backend": "official",
+    "patents_backend": "serpapi",
+    "local_files": [],
+    "source_urls": [],
+    "discovery_mode": null,
+    "host_discovery": null,
+    "sources": [
+      "web"
+    ],
+    "max_source_calls": 0,
+    "max_results": 2
+  },
+  "report": "# 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须离线\n- 所有缺失证据必须标为未知\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+  "documents": [],
+  "source_selection": {
+    "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+    "eligible_document_ids": [],
+    "excluded": [],
+    "excluded_document_ids": [],
+    "exclusion_is_not_retriever_omission": true,
+    "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+  },
+  "gaps": [
+    "web: Task call limit reached; no request sent.",
+    "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+    "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+  ],
+  "status": "partial",
+  "revisions": [
+    {
+      "revision_id": 1,
+      "brief": {
+        "query": "中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史",
+        "purpose": "中文UI零预算验收079：修复版保存与历史复验",
+        "preferences": [],
+        "region": "",
+        "language": "中文",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "必须离线",
+          "所有缺失证据必须标为未知"
+        ],
+        "exclusions": [
+          "排除收费"
+        ],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 0,
+        "max_results": 2
+      },
+      "report": "# 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须离线\n- 所有缺失证据必须标为未知\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.",
+      "documents": [],
+      "model_run": null,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    },
+    {
+      "revision_id": 2,
+      "brief": {
+        "query": "中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史",
+        "purpose": "中文UI零预算验收079：修复版保存与历史复验",
+        "preferences": [],
+        "region": "",
+        "language": "中文",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "必须离线",
+          "所有缺失证据必须标为未知"
+        ],
+        "exclusions": [
+          "排除收费",
+          "排除没有来源的结论"
+        ],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 0,
+        "max_results": 2
+      },
+      "report": "# 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- 必须离线\n- 所有缺失证据必须标为未知\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+      "documents": [],
+      "model_run": null,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      }
+    }
+  ]
+}

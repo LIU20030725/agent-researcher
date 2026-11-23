@@ -9,3 +9,12 @@ const issue=p.apiIssue(422,{detail:[{msg:'Value error, Source resume requires ex
 const React=require(path.join(modules,'react')),server=require(path.join(modules,'react-dom/server')),components=load(path.join(root,'app/(gr)/_components/SystemNotice.tsx'));const rendered=server.renderToStaticMarkup(React.createElement(components.ErrorNotice,{issue}));assert(rendered.includes('<details'));assert(rendered.includes('原始诊断'));assert(rendered.includes('Source resume requires'));
 const sheet=fs.readFileSync(path.join(root,'app/(gr)/_components/Sheet.tsx'),'utf8');assert.equal((sheet.match(/disabled=\{!onRestart\} onClick=\{onRestart\}/g)||[]).length,2);
 console.log('6 system-presentation groups passed: exact legacy template, user/model content preservation, retained/historical isolation, unknown state, Chinese diagnostics, collapsed raw error and disabled restart wiring.');
+
+const actual=JSON.parse(fs.readFileSync('reports/coding-049-authorized-task.json','utf8').replace(/^\uFEFF/,''));
+assert(!p.reportPresentation(actual).systemGenerated);
+assert(p.reportPresentation(actual,actual.revisions).systemGenerated);
+for(const snapshot of actual.revisions){assert(!Object.hasOwn(snapshot,'gaps'));assert(p.reportPresentation(snapshot).systemGenerated);assert.equal(local.taskRun(snapshot).status,'unknown');
+ const unknown={...snapshot,report:snapshot.report+'\n- Arbitrary user or model text'};assert(!p.reportPresentation(unknown).systemGenerated);
+ const tampered={...snapshot,report:snapshot.report.replace('## Sources','## Other')};assert(!p.reportPresentation(tampered).systemGenerated);
+}
+console.log('Actual authorized task V1/V2/V3 passed; missing snapshot gaps recovered only from known diagnostics; unknown suffix and changed template rejected.');

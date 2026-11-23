@@ -24,6 +24,18 @@ export function toIssue(error:unknown):UiIssue{
  return {message:'操作未完成，请查看原始诊断。',detail:error};
 }
 function fixedReport(task:any,zh:boolean):string|null{
+ // Legacy snapshots omit gaps. Recover only a closed catalog of system diagnostics;
+ // the complete reconstructed report must still match byte-for-byte below.
+ if(task.gaps===undefined){
+  const report:string=typeof task.report==='string'?task.report:'';
+  const marker='\n\n## Gaps';
+  const at=report.lastIndexOf(marker);
+  if(at<0)return null;
+  const tail=report.slice(at+marker.length);
+  const rows=tail===''?[]:tail.startsWith('\n')?tail.slice(1).split('\n'):null;
+  if(!rows||rows.some(row=>!row.startsWith('- ')||!systemMessage(row.slice(2))))return null;
+  task={...task,gaps:rows.map(row=>row.slice(2))};
+ }
  if(task.brief?.generate_report!==false||task.model_run||!Array.isArray(task.documents)||!Array.isArray(task.brief.hard_conditions)||!Array.isArray(task.gaps))return null;
  if(task.documents.length&&!Array.isArray(task.source_selection?.excluded))return null;
  const lines=['# '+task.brief.query,'',zh?'系统生成的来源采集记录，未进行模型综合；各来源标注实际读取层级。':'Collected source records; no model synthesis. Reading depth is listed per source.','',zh?'## 硬性条件（未经核实）':'## Hard conditions (unverified)',...task.brief.hard_conditions.map((x:string)=>'- '+x),'',zh?'## 来源':'## Sources','文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。'];
