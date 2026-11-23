@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>报告阅读适配012</title><h1>报告阅读适配012</h1><pre>{
+  "freeze": "11577c2",
+  "scope": "report reading adapter and original UI controls only",
+  "changes": [
+    "partial report keeps actual task state but readable body unlocks TOC/copy/Markdown export; active cancellation remains",
+    "evidence->document->safe URL numbered references; actual displayed occurrences counted, adjacent same-source marks deduplicated",
+    "origin snapshot requires same report plus matching successful current and historic Codex revision; uncertain mapping does not invent references",
+    "unknown24hex/long identifiers show unresolved reference; local/nonweb source remains explicitly unresolved rather than invented web URL",
+    "original CiteCard shows title/quotes; click opens real document evidence details; sidebar exact quote excerpts",
+    "missing H1 supplied; duplicate H1 normalized; code spans/fences protected",
+    "Chinese Han characters plus English words counted; duration estimated",
+    "body export includes references and saved image captions, no audit JSON; no fake PDF",
+    "local disconnected chat entry hidden; layout slots separate report figures from audit details"
+  ],
+  "validation": "Local frontend/node_modules/typescript/bin/tsc --noEmit passes; independent tests in progress. No browser/service/source/model/mainDB actions. Initial incorrect npx tsc from root fetched npm cache tsc2.0.4 and failed; not used for verification, project deps unchanged.",
+  "limits": [
+    "No proof of research quality or benchmark advantage",
+    "Local file citations are labelled unresolved, raw ID retained in original task data",
+    "Source-level click opens original source evidence; not claiming each citation independently fact checked"
+  ]
+}</pre>
