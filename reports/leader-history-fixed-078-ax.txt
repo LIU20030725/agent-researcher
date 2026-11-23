@@ -1,0 +1,79 @@
+- banner:
+  - link "GPT Researcher":
+    - /url: /
+    - text: GPT Researcher
+  - navigation "主导航":
+    - link "新建":
+      - /url: /
+    - link "归档":
+      - /url: /archive
+  - button "设置":
+  - link "在 GitHub 收藏 GPT Researcher，原版参考星标数 30,539":
+    - /url: https://github.com/assafelovic/gpt-researcher
+- generic: 任务 1f160761ca3f4cbfa559051c8f876e79 · 历史快照
+- combobox "查看修订版本":
+  - option "当前版本3"
+  - option "V1 · 只读" [selected]
+  - option "V2 · 只读"
+- button "刷新"
+- button "取消任务" [disabled]
+- button "导出完整 JSON"
+- button "导出当前 Markdown"
+- paragraph: 已预留来源调用： 未记录 / 0。预留包含失败或结果未知的调用，不代表服务商账户余额。 只读快照，编辑内容仍保留在当前版本。
+- generic "修订、追加来源或恢复"
+- main:
+  - button "状态未记录 未记录":
+    - generic: 状态未记录
+    - generic: 未记录
+  - article "研究报告":
+    - paragraph: 研究报告 · 摘要
+    - paragraph
+    - status: 此记录未保存运行状态，不能据此判断已停止或已完成。历史快照仅供查看。
+    - paragraph: Q 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史
+    - generic "0 条来源， 0 个问题 16 字词 · 1 分钟阅读":
+      - generic: 0 条来源， 0 个问题
+      - generic: 16 字词 · 1 分钟阅读
+    - heading "中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史" [level=1]
+    - paragraph: 系统生成的来源采集记录，未进行模型综合；各来源标注实际读取层级。
+    - heading "硬性条件（未经核实）" [level=2]
+    - list:
+      - listitem: 必须离线
+      - listitem: 所有缺失证据必须标为未知
+    - heading "来源" [level=2]
+    - paragraph: 文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。
+    - heading "缺口" [level=2]
+    - list:
+      - listitem: 网页：任务来源调用预算已用尽，未发送请求。
+    - paragraph: 以上为固定采集模板的中文显示，未进行模型综合；原始报告和导出内容保持原样。
+    - generic "原始固定模板报告（未改写）"
+    - heading "证据与覆盖范围" [level=2]
+    - paragraph: 已存证据不证明完整阅读或独立交叉验证。模型评估只是建议，不代表事实核实。
+    - text: 筛选来源
+    - combobox "筛选来源":
+      - option "全部来源" [selected]
+    - paragraph: 此版本未记录文档。
+    - heading "模型证据选择" [level=3]
+    - paragraph: 此版本未记录模型证据选择情况。
+    - heading "条件评估" [level=3]
+    - paragraph: 模型建议不是已核实事实。字面排除与语义评估相互独立，缺少证据时保留未知状态。
+    - table:
+      - rowgroup:
+        - row "文档 / 条件 状态 原因 / 排除情况 证据 ID":
+          - columnheader "文档 / 条件"
+          - columnheader "状态"
+          - columnheader "原因 / 排除情况"
+          - columnheader "证据 ID"
+      - rowgroup
+    - paragraph: 未记录条件评估，状态未知。
+    - generic "模型条件建议（非已核实事实）"
+    - generic "条件评估详情"
+    - generic "模型选中、遗漏与从未选中的证据"
+    - generic "来源分组与独立性"
+- complementary:
+  - tablist "来源与对话":
+    - tab "来源" [selected]
+    - tab "对话"
+  - tabpanel "来源":
+    - region "来源":
+      - paragraph: 发现的来源会显示在这里。
+- alert

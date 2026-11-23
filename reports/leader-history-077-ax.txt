@@ -1,0 +1,19 @@
+Browser tab: 5, Title: "已停止 · 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史", URL: "http://127.0.0.1:3100/research/1f160761ca3f4cbfa559051c8f876e79".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 138-152
++			186 heading 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史, Value: 1
++				187 text 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史
++			188 text Collected source records; no model synthesis. Reading depth is listed per source.
++			189 heading Hard conditions (unverified), Value: 2, ID: s-hard-conditions-unverified
++				190 text Hard conditions (unverified)
++			191 content list
++				192 text 必须离线
++				193 text 所有缺失证据必须标为未知
++			194 heading Sources, Value: 2, ID: s-sources
++				195 text Sources
++			196 text 文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。
++			197 heading Gaps, Value: 2, ID: s-gaps
++				198 text Gaps
++			199 content list
++				200 text web: Task call limit reached; no request sent.
+The focused UI element is 1 AXWebArea 已停止 · 中文UI零预算验收079：必须离线，排除收费，只验证草稿与历史, URL: 127.0.0.1:3100/research/1f160761ca3f4cbfa559051c8f876e79
