@@ -6,7 +6,8 @@ export const readableWords=(text:string)=>{const plain=text.replace(/\[([^\]]*)\
 const safeUrl=(value:unknown)=>{try{const u=new URL(String(value));return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:undefined}catch{return undefined}};
 export function reportView(task:Task){
  let markdown:string=reportPresentation(task).text;const origin=task.report_origin_revision??task.revision_id;
- const snapshot=origin===task.revision_id?task:(task.revisions||[]).find((r:Task)=>r.revision_id===origin&&r.report===task.report&&r.codex_run?.status==='success'&&r.codex_run?.revision_id===origin);
+ const lineageValid=!task.codex_run||(task.codex_run.status==='success'&&task.codex_run.revision_id===origin);
+ const snapshot=!lineageValid?undefined:origin===task.revision_id?task:(task.revisions||[]).find((r:Task)=>r.revision_id===origin&&r.report===task.report&&r.codex_run?.status==='success'&&r.codex_run?.revision_id===origin);
  const docs:Task[]=Array.isArray(snapshot?.documents)?snapshot.documents:(Array.isArray(task.documents)?task.documents:[]);const refs=new Map<string,Task>();const ambiguous=new Set<string>();
  for(const e of snapshot?.evidence||[]){if(refs.has(e.evidence_id))ambiguous.add(e.evidence_id);refs.set(e.evidence_id,e);}
  const sources:Task[]=[];const byUrl=new Map<string,Task>();
