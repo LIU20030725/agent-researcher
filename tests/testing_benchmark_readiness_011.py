@@ -19,7 +19,7 @@ observations['config_files']={str(p.relative_to(ROOT)):p.is_file() for p in [ROO
 cfg=ROOT/'work/model-config.local.json'
 if cfg.is_file():
  data=json.loads(cfg.read_text(encoding='utf-8-sig'));envname=data.get('api_key_env');model=data.get('model')
- observations['gateway_config']={'model_nonplaceholder':bool(isinstance(model,str) and model and not model.startswith('REPLACE_')),'referenced_key_environment_present':bool(isinstance(envname,str) and os.environ.get(envname)),'endpoint_configured':bool(data.get('base_url'))}
+ observations['gateway_config']={'confirmed_model':'deepseek-v4.1-flash-1017','model_matches_confirmed':model=='deepseek-v4.1-flash-1017','auth_status':'pending_key_or_explicit_noauth_confirmation','model_nonplaceholder':bool(isinstance(model,str) and model and not model.startswith('REPLACE_')),'referenced_key_environment_present':bool(isinstance(envname,str) and os.environ.get(envname)),'endpoint_configured':bool(data.get('base_url'))}
 # Import original package from exact checkout under isolated temporary cwd; no inference or help CLI.
 prior=Path.cwd()
 with tempfile.TemporaryDirectory(prefix='gptr-import-readiness-') as tmp,deny_external_network(network):

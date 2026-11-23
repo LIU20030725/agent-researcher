@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8"><h1>Original baseline dry-run draft</h1><pre>{
+  &quot;execution_status&quot;: &quot;not_run&quot;,
+  &quot;scope&quot;: &quot;Original Config/retriever factory and three completion-role mock calls; not full research execution&quot;,
+  &quot;config_draft&quot;: {
+    &quot;RETRIEVER&quot;: &quot;duckduckgo&quot;,
+    &quot;FAST_LLM&quot;: &quot;openai:deepseek-v4.1-flash-1017&quot;,
+    &quot;SMART_LLM&quot;: &quot;openai:deepseek-v4.1-flash-1017&quot;,
+    &quot;STRATEGIC_LLM&quot;: &quot;openai:deepseek-v4.1-flash-1017&quot;,
+    &quot;CONTEXT_FILTER&quot;: &quot;keyword&quot;,
+    &quot;IMAGE_GENERATION_ENABLED&quot;: false,
+    &quot;MCP_STRATEGY&quot;: &quot;disabled&quot;,
+    &quot;MCP_SERVERS&quot;: [],
+    &quot;LANGUAGE&quot;: &quot;chinese&quot;,
+    &quot;REPORT_SOURCE&quot;: &quot;web&quot;,
+    &quot;SCRAPER&quot;: &quot;bs&quot;,
+    &quot;MAX_SCRAPER_WORKERS&quot;: 1,
+    &quot;MAX_ITERATIONS&quot;: 2,
+    &quot;MAX_SEARCH_RESULTS_PER_QUERY&quot;: 3,
+    &quot;TOTAL_WORDS&quot;: 2000,
+    &quot;FAST_TOKEN_LIMIT&quot;: 6000,
+    &quot;SMART_TOKEN_LIMIT&quot;: 8000,
+    &quot;STRATEGIC_TOKEN_LIMIT&quot;: 6000,
+    &quot;LLM_KWARGS&quot;: {
+      &quot;max_retries&quot;: 0,
+      &quot;timeout&quot;: 45
+    }
+  },
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;three_roles_same_model_no_external_filter&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;explicit_original_duckduckgo_without_tavily_fallback&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;actual_completion_factory_three_role_gateway_wiring_mocked&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;passed&quot;: 3,
+  &quot;failed&quot;: 0,
+  &quot;mock_provider_calls&quot;: [
+    {
+      &quot;provider&quot;: &quot;openai&quot;,
+      &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+      &quot;base_url_matches&quot;: true,
+      &quot;max_retries&quot;: 0
+    },
+    {
+      &quot;provider&quot;: &quot;openai&quot;,
+      &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+      &quot;base_url_matches&quot;: true,
+      &quot;max_retries&quot;: 0
+    },
+    {
+      &quot;provider&quot;: &quot;openai&quot;,
+      &quot;model&quot;: &quot;deepseek-v4.1-flash-1017&quot;,
+      &quot;base_url_matches&quot;: true,
+      &quot;max_retries&quot;: 0
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;real_source_calls&quot;: 0,
+  &quot;real_model_calls&quot;: 0,
+  &quot;blockers&quot;: [
+    &quot;Gateway authentication pending user key path or explicit no-auth confirmation&quot;,
+    &quot;ddgs dependency absent; no install performed&quot;,
+    &quot;Free retriever live reachability unverified&quot;,
+    &quot;Original application may retry LLM up to10 times; SDK max_retries0 alone is insufficient; total-call/token external enforcement not implemented&quot;,
+    &quot;DDGS hidden underlying request count unknown; cannot claim strict equal HTTP budget&quot;
+  ],
+  &quot;limits&quot;: [
+    &quot;Mock factory verifies configured role entrances only, not every complete research branch&quot;,
+    &quot;Models differ across arms: product-level comparison, not enhancement causal effect&quot;,
+    &quot;Draft values must be frozen with other arms; no automatic paid fallback or image generation&quot;,
+    &quot;This script has no live execution option&quot;
+  ]
+}</pre>

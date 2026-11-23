@@ -61,4 +61,16 @@ UX/可控性单独量表：进度、取消、失败可见、来源定位、预�
 
 `tests/testing-benchmark-012.json` 为冻结输入/评分空表；所有路径 `not_run`。`tests/testing_benchmark_validate_012.py` 只校验字段和防止未运行结果被计分，不执行任何研究。报告模板 `reports/testing-benchmark-comparison-012.html` 显示三路未运行、可比性和逐条断言入口；真实执行后由 root 填 artifact paths、hash、时间、版本与日志，评分者按断言行填核查结果。
 
-本地可执行性检查见 `reports/testing-benchmark-readiness-011.json`：原版 checkout 干净、可禁网 import，核心依赖已有；DDGS/Tavily Python 包未安装。当前进程未见相关 API key，网关模型为占位值。只证明当前可见配置不足，不证明用户其他密钥存储没有配置。未经实际运行不得宣布原版能力差或我方获胜。
+本地可执行性检查见 `reports/testing-benchmark-readiness-011.json`：原版 checkout 干净、可禁网 import，核心依赖已有；DDGS/Tavily Python 包未安装。用户已明确网关模型 `deepseek-v4.1-flash-1017`，公开网关 `https://token.x2robot.com:13033`；现有配置使用 `/v1`，模型已非占位值。当前进程未见引用的 API key，待用户确认认证方式或密钥文件位置，不输出密钥内容。只证明当前可见配置不足，不证明用户其他密钥存储没有配置。未经实际运行不得宣布原版能力差或我方获胜。
+
+## 原版免费检索器与有限运行草案（017）
+
+优先使用原版原生 `duckduckgo` 检索器；其 `ddgs` 依赖尚未安装，当前不宣称可达。它返回检索摘要，原版仍需抓正文；不接入增强版的网页适配器。备用为原生 `searx`，但只有已经验证可用、允许 JSON 的免费实例才考虑，不临时购买代理或部署付费服务。arXiv 可以补充论文，不能单独充当行业调研的完整网页资源池。免费公共端点也可能限流/不可达，失败如实保留。
+
+原版配置与 retriever factory 存在非法名字回退 Tavily 的行为。因此必须显式固定 `RETRIEVER=duckduckgo`，清理影响配置的遗留环境项，实例化前断言实际 retriever 类仅为 Duckduckgo；错误即停止，不依赖删除 Tavily key 作为防回退措施。FAST/SMART/STRATEGIC 全设 `openai:deepseek-v4.1-flash-1017`，keyword 上下文过滤、关闭图片生成与 MCP，保留原版提示词/研究流程。此配置与 Codex 实际模型不同，只能解释产品整体差异。
+
+`tests/testing_original_baseline_draft_017.py` 是可执行的**离线准备脚本**，没有 live 选项：用项目 `.venv/Scripts/python.exe` 运行，验证实际原版配置、检索器选择和三种模型角色的工厂接线，输出 017 HTML/JSON。它没有安装依赖、改 upstream、调用源或模型。mock 工厂验证并不等于全流程所有分支均通过。
+
+真实执行顺序草案：冻结 JSON/预算/版本 → 确认认证与免费检索可达 → 在独立工作目录、新输出目录和干净子进程中加载原版 → 原生 `conduct_research()` → `write_report()` → 保存报告、来源、时间、逐请求与 token 账本及原始 artifact hash。父进程最长 1200 秒并监督结束；不把异步 timeout 当作已终止所有线程/HTTP。不得复用主库、已生成增强报告或增强检索器。
+
+**尚未实现的执行硬门控**：原版 completion 工具失败或空响应最多重试 10 次；`LLM_KWARGS.max_retries=0` 只限制 SDK，不能关闭应用层重试。真实执行前需要外部总调用/token 预留与拒绝门控或可验证的等价方案，失败即停止且不改付费搜索。DDGS 内部请求数未观测时记 unknown，只能称近似预算产品观察。目前脚本故意不包含可误触发的研究入口。可控性不足、凭据未确认或检索未就绪时继续 `not_run`，不填零分。

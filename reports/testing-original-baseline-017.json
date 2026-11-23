@@ -1,0 +1,80 @@
+{
+  "execution_status": "not_run",
+  "scope": "Original Config/retriever factory and three completion-role mock calls; not full research execution",
+  "config_draft": {
+    "RETRIEVER": "duckduckgo",
+    "FAST_LLM": "openai:deepseek-v4.1-flash-1017",
+    "SMART_LLM": "openai:deepseek-v4.1-flash-1017",
+    "STRATEGIC_LLM": "openai:deepseek-v4.1-flash-1017",
+    "CONTEXT_FILTER": "keyword",
+    "IMAGE_GENERATION_ENABLED": false,
+    "MCP_STRATEGY": "disabled",
+    "MCP_SERVERS": [],
+    "LANGUAGE": "chinese",
+    "REPORT_SOURCE": "web",
+    "SCRAPER": "bs",
+    "MAX_SCRAPER_WORKERS": 1,
+    "MAX_ITERATIONS": 2,
+    "MAX_SEARCH_RESULTS_PER_QUERY": 3,
+    "TOTAL_WORDS": 2000,
+    "FAST_TOKEN_LIMIT": 6000,
+    "SMART_TOKEN_LIMIT": 8000,
+    "STRATEGIC_TOKEN_LIMIT": 6000,
+    "LLM_KWARGS": {
+      "max_retries": 0,
+      "timeout": 45
+    }
+  },
+  "checks": [
+    {
+      "name": "three_roles_same_model_no_external_filter",
+      "status": "pass"
+    },
+    {
+      "name": "explicit_original_duckduckgo_without_tavily_fallback",
+      "status": "pass"
+    },
+    {
+      "name": "actual_completion_factory_three_role_gateway_wiring_mocked",
+      "status": "pass"
+    }
+  ],
+  "passed": 3,
+  "failed": 0,
+  "mock_provider_calls": [
+    {
+      "provider": "openai",
+      "model": "deepseek-v4.1-flash-1017",
+      "base_url_matches": true,
+      "max_retries": 0
+    },
+    {
+      "provider": "openai",
+      "model": "deepseek-v4.1-flash-1017",
+      "base_url_matches": true,
+      "max_retries": 0
+    },
+    {
+      "provider": "openai",
+      "model": "deepseek-v4.1-flash-1017",
+      "base_url_matches": true,
+      "max_retries": 0
+    }
+  ],
+  "network_attempts": [],
+  "real_source_calls": 0,
+  "real_model_calls": 0,
+  "blockers": [
+    "Gateway authentication pending user key path or explicit no-auth confirmation",
+    "ddgs dependency absent; no install performed",
+    "Free retriever live reachability unverified",
+    "Original application may retry LLM up to10 times; SDK max_retries0 alone is insufficient; total-call/token external enforcement not implemented",
+    "DDGS hidden underlying request count unknown; cannot claim strict equal HTTP budget"
+  ],
+  "limits": [
+    "Mock factory verifies configured role entrances only, not every complete research branch",
+    "Models differ across arms: product-level comparison, not enhancement causal effect",
+    "Draft values must be frozen with other arms; no automatic paid fallback or image generation",
+    "This script has no live execution option"
+  ]
+}
