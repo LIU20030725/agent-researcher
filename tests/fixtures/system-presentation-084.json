@@ -1,0 +1,169 @@
+{
+  "current": {
+    "brief": {
+      "query": "SYNTHETIC_QUERY",
+      "purpose": "SYNTHETIC_PURPOSE",
+      "preferences": [],
+      "region": "",
+      "language": "中文",
+      "date_from": null,
+      "date_to": null,
+      "hard_conditions": [
+        "SYNTHETIC_CONDITION_0",
+        "SYNTHETIC_CONDITION_1"
+      ],
+      "exclusions": [
+        "SYNTHETIC_EXCLUSION_0",
+        "SYNTHETIC_EXCLUSION_1"
+      ],
+      "outline": [],
+      "source_queries": {},
+      "generate_report": false,
+      "report_type": "research_report",
+      "detailed_max_subtopics": 1,
+      "deep_depth": 2,
+      "deep_breadth": 1,
+      "deep_concurrency": 1,
+      "tone": "Objective",
+      "query_domains": [],
+      "bilibili_backend": "raw",
+      "web_backend": "public",
+      "youtube_backend": "official",
+      "patents_backend": "serpapi",
+      "local_files": [],
+      "source_urls": [],
+      "discovery_mode": null,
+      "host_discovery": null,
+      "sources": [
+        "web"
+      ],
+      "max_source_calls": 0,
+      "max_results": 2
+    },
+    "report": "# SYNTHETIC_QUERY\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- SYNTHETIC_CONDITION_0\n- SYNTHETIC_CONDITION_1\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+    "documents": [],
+    "gaps": [
+      "web: Task call limit reached; no request sent.",
+      "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+      "Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested."
+    ],
+    "source_selection": {
+      "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+      "eligible_document_ids": [],
+      "excluded": [],
+      "excluded_document_ids": [],
+      "exclusion_is_not_retriever_omission": true,
+      "historical_report_relationship": "Original report retained unchanged; not regenerated for additional URLs/current filters."
+    },
+    "status": "partial",
+    "calls_reserved": 0,
+    "revision_id": 3
+  },
+  "history": [
+    {
+      "brief": {
+        "query": "SYNTHETIC_QUERY",
+        "purpose": "SYNTHETIC_PURPOSE",
+        "preferences": [],
+        "region": "",
+        "language": "中文",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "SYNTHETIC_CONDITION_0",
+          "SYNTHETIC_CONDITION_1"
+        ],
+        "exclusions": [
+          "SYNTHETIC_EXCLUSION_0"
+        ],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 0,
+        "max_results": 2
+      },
+      "report": "# SYNTHETIC_QUERY\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- SYNTHETIC_CONDITION_0\n- SYNTHETIC_CONDITION_1\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.",
+      "documents": [],
+      "model_run": null,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      },
+      "revision_id": 1
+    },
+    {
+      "brief": {
+        "query": "SYNTHETIC_QUERY",
+        "purpose": "SYNTHETIC_PURPOSE",
+        "preferences": [],
+        "region": "",
+        "language": "中文",
+        "date_from": null,
+        "date_to": null,
+        "hard_conditions": [
+          "SYNTHETIC_CONDITION_0",
+          "SYNTHETIC_CONDITION_1"
+        ],
+        "exclusions": [
+          "SYNTHETIC_EXCLUSION_0",
+          "SYNTHETIC_EXCLUSION_1"
+        ],
+        "outline": [],
+        "source_queries": {},
+        "generate_report": false,
+        "report_type": "research_report",
+        "detailed_max_subtopics": 1,
+        "deep_depth": 2,
+        "deep_breadth": 1,
+        "deep_concurrency": 1,
+        "tone": "Objective",
+        "query_domains": [],
+        "bilibili_backend": "raw",
+        "web_backend": "public",
+        "youtube_backend": "official",
+        "patents_backend": "serpapi",
+        "local_files": [],
+        "source_urls": [],
+        "discovery_mode": null,
+        "host_discovery": null,
+        "sources": [
+          "web"
+        ],
+        "max_source_calls": 0,
+        "max_results": 2
+      },
+      "report": "# SYNTHETIC_QUERY\n\nCollected source records; no model synthesis. Reading depth is listed per source.\n\n## Hard conditions (unverified)\n- SYNTHETIC_CONDITION_0\n- SYNTHETIC_CONDITION_1\n\n## Sources\n文字排除仅匹配标题/简介，不代表语义理解；日期未知不自动排除。\n\n## Gaps\n- web: Task call limit reached; no request sent.\n- Revision reuses saved documents; semantic condition assessment remains unverified. Supplemental search runs only when explicitly requested.",
+      "documents": [],
+      "model_run": null,
+      "source_selection": {
+        "policy": "current brief literal title/description + publication date + web domain; unknown dates remain eligible; cached assessments ignored",
+        "eligible_document_ids": [],
+        "excluded": [],
+        "excluded_document_ids": [],
+        "exclusion_is_not_retriever_omission": true
+      },
+      "revision_id": 2
+    }
+  ]
+}

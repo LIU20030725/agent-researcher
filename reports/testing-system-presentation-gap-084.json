@@ -1,0 +1,32 @@
+{
+  "state": "regression fixture prepared; awaiting next freeze; not executed",
+  "scope": "One read-only GET of explicitly authorized exact task. No other tasks, writes, service or browser. User text replaced; absent fields retained.",
+  "views": [
+    {
+      "revision": 3,
+      "missing": [
+        "model_run"
+      ],
+      "same_report_as_current": true
+    },
+    {
+      "revision": 1,
+      "missing": [
+        "gaps",
+        "status",
+        "calls_reserved"
+      ],
+      "same_report_as_current": false
+    },
+    {
+      "revision": 2,
+      "missing": [
+        "gaps",
+        "status",
+        "calls_reserved"
+      ],
+      "same_report_as_current": true
+    }
+  ],
+  "open_issue": "Real fixed-template report still English per leader CUA; 083 pure pass does not close it."
+}
