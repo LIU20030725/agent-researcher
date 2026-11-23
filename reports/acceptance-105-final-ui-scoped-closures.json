@@ -1,0 +1,38 @@
+{
+  "freeze": "4f1aaea",
+  "build": "BgABwwQ528fTTbZ2lCXwy",
+  "independent_commit": "cbecbb9",
+  "independent_checks": 11,
+  "verdict": "two display defects and observed same-origin-save path scoped closed; full UI incomplete",
+  "closed_scope": [
+    "fixed collection template/gap Chinese display including missing-gaps history",
+    "missing historical status remains unknown; no restart",
+    "observed 127 same-origin draft save/confirm path"
+  ],
+  "evidence_sha256": {
+    "reports/testing-system-presentation-084.json": "e7193004071a43c483c5550b378ee5f8fd39887f0ccdf33971a4201323899c35",
+    "reports/testing-system-presentation-084.html": "13fab1c7754f1fe99026a30bdc2c4fe35948d6723ec4423a256a16f7f758643f",
+    "tests/testing_system_presentation_084.cjs": "3a0ada76cabfa1eb032d3cc8f7ce7a983b7f3ae293f848922d7013132e25bb3d",
+    "tests/fixtures/system-presentation-084.json": "dc45c4e068a3d6f545209669194fa8399025812cc82b6ae87c14c35cb6504444",
+    "reports/leader-chinese-ui-078.html": "70c7123dab0115ad6efa0d60bb752515d351be754fcb49d93bda7077a0afa8d3",
+    "reports/leader-chinese-ui-078.json": "2074b76baa5ad0365a4ae6c20d548e877add0f4af9d73d4259857a98adc5bc3d",
+    "reports/leader-chinese-ui-078-build.log": "0aa65403c32cdd199bf031bf0dd5fa84cb48391a50921adeb6daeaf9ff59abc2",
+    "reports/leader-home-fixed-078.jpg": "836eb54d0b92d156c00f60c2daa072fa690a0bc70d1e4b74c3ac2bb7dc0e0fd4",
+    "reports/leader-report-fixed-078.jpg": "d37ea57316166cbcd871dfbc38d8f4b82aaa7d8b9c4b88a5189b24fa306face5",
+    "reports/leader-report-mobile-fixed-078.jpg": "c9220354d66aaabcf134487d9195d55bcb58cf585a996eb41914434df8a69069",
+    "reports/leader-history-fixed-078-ax.txt": "337fa2cb7cb29ff73d55bef021dacedaee6d2ce545ccbf2d69615c67401358e4",
+    "reports/leader-error-fixed-078-ax.txt": "3cf63ef685374f5a4ad7749ffad80ed499f688001288711b7299efe1c6f21093"
+  },
+  "notes": [
+    "限定验收结论：关闭已测固定系统模板/gap英文显示与历史缺status误标停止两项显示缺陷；127同源保存403的既有复现路径亦已有真实保存/确认成功证据。不是完整U01–U16或真实研究质量通过。",
+    "最终源码4f1aaea、构建BgABwwQ528fTTbZ2lCXwy；root记录生产build exit0、实际3100构建匹配/同源health200、session66307，8773已停。本人未启动/重建/访问服务；构建和运行测量归因root，保存文件hash归档。",
+    "独立084正式cbecbb9共11组pass：精确模板识别/原对象不可变、模型或改动正文不替换、同报告历史匹配、精确诊断与原422保留、unknown区别停止、历史/导出/重启接线、折叠文本转义及实际sanitizer。实际任务脱敏fixture保留V1/V2缺gaps/status/calls_reserved，旧083漏覆盖历史不删除；084追加缺gaps、未知后缀/改动正文拒绝及不可借用他版本三类回归。无浏览器/下载/网络证明扩大。",
+    "本人已查看最终重抓首页：显示新建选中、中文提问框/收起澄清与示例问题，确为首页而非导航过渡旧报告。桌面V3完整截图显示中文固定报告、硬条件、来源、缺口、保留报告提示及原始报告折叠；移动报告显示同版中文状态/预算。官方纸张色、细线、红色点缀和字体层级延续；不作逐像素一致或精确字体鉴定。",
+    "历史V1 AX明确状态未记录、历史预算未记录、不得判断停止或完成，取消禁用；重启按钮count0按root CUA。中文422解释与原始诊断折叠存在；原始英文模板展开和数据库/导出未改写分别由root观察与独立纯函数/接线支持，下载字节尚未取得。原始用户/来源/模型文本不自动翻译。",
+    "同源路径关闭依据是root077实际127保存草稿v2/v3、明确确认指定任务及081十一项只读持久化核对，最终078保持实际同源health200；不声称最终freeze再次重放所有写入、全局唯一性、全部跨源攻击或全部API已验。未新增源/模型，零预算账本不是全网络抓包或永久免费保证。",
+    "仍未完成：在途取消、澄清阻塞/假设、多证据条件表、模型恢复等受控动态UI分支；082前端切隔离后端因自动审批blocked by policy拒绝，未绕过。U14下载与精确字体CDP先前被拒，未重试；真实来源/模型和三组效果对照未执行。完整U01–U16及39矩阵不提升。"
+  ],
+  "source_calls_this_review": 0,
+  "model_calls_this_review": 0,
+  "service_actions": 0
+}
