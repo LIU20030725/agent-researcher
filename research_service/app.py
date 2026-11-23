@@ -15,7 +15,7 @@ from .service import ResearchService
 from .ownership import ServiceOwnership
 from .instance_identity import effective_database, instance_identity
 from .codex_bridge import connection_status, start_report, CodexError
-from .source_images import start_image, cache_dir
+from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
 import re
@@ -138,6 +138,21 @@ class SourceImageRequest(BaseModel):
     additional_source_calls:int=Field(ge=1,le=1)
 
 
+class ImageDiscoveryRequest(BaseModel):
+    model_config=ConfigDict(extra='forbid',strict=True)
+    document_id:str=Field(min_length=1,max_length=512)
+    expected_revision:int=Field(ge=1)
+    additional_source_calls:int=Field(ge=1,le=1)
+
+
+@app.post('/api/research/{task_id}/images/discover',status_code=202)
+async def discover_source_images(task_id:TaskId,body:ImageDiscoveryRequest):
+    try:
+        return start_discovery(service,task_id,body.document_id,body.expected_revision,body.additional_source_calls)
+    except SourceError as exc:
+        raise HTTPException(409,exc.message) from None
+
+
 @app.post('/api/research/{task_id}/images',status_code=202)
 async def fetch_source_image(task_id:TaskId,body:SourceImageRequest):
     try:
@@ -219,7 +234,7 @@ async def export_results(task_id: TaskId, format: str = 'json'):
 async def get_source_status():
     import shutil
     signer = os.environ.get('BILIBILI_RAW_PYTHON')
-    return {'bilibili': {'status': 'unverified' if signer and Path(signer).is_file() else 'unconfigured', 'backend_version': 'bilibili-public-raw-v1', 'default_backend': 'raw', 'capabilities': ['prepare_search', 'search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False,
+    return {'source_images': {'version':1,'discover':True,'fetch':True}, 'bilibili': {'status': 'unverified' if signer and Path(signer).is_file() else 'unconfigured', 'backend_version': 'bilibili-public-raw-v1', 'default_backend': 'raw', 'capabilities': ['prepare_search', 'search', 'fetch'], 'read_depth': 'metadata/description', 'paid': False,
                          'legacy_cli': {'available': bool(shutil.which('bili')), 'request_accounting': 'command operations only; internal HTTP count unknown'},
                          'note': 'Raw search requires explicit pinned signer; no automatic legacy fallback. Detail and search have separate validation evidence.'},
             'arxiv': {'status': 'unverified', 'backend_version': 'arxiv-atom-v1', 'capabilities': ['search', 'fetch'], 'read_depth': 'abstract', 'paid': False},

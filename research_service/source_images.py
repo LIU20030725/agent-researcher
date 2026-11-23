@@ -5,6 +5,7 @@ import hashlib
 import io
 import os
 import uuid
+import re
 from pathlib import Path
 from urllib.parse import urljoin
 from .web import Web, validate_url, MAX_BYTES
@@ -14,9 +15,14 @@ from .storage import now
 
 def candidates(soup, page_url, document_id):
     result, seen = [], set()
-    for node in soup.select('figure img, main img, article img, meta[property="og:image"]')[:30]:
-        raw = node.get('content') if node.name == 'meta' else node.get('src')
+    nodes=soup.select('figure img, main img, article img, meta[property="og:image"]') or soup.select('img[src],img[data-src]')
+    for node in nodes[:30]:
+        raw = node.get('content') if node.name == 'meta' else (node.get('data-src') or node.get('src'))
         if not isinstance(raw,str) or len(raw)>2000:
+            continue
+        if re.search(r'(?:logo|icon|avatar|tracker|spacer)',raw+' '+str(node.get('alt','')),re.I):
+            continue
+        if any(str(node.get(dim,'')).isdigit() and int(node[dim])<32 for dim in ('width','height')):
             continue
         try:
             url = validate_url(urljoin(page_url,raw))
@@ -60,6 +66,43 @@ def raster(body, content_type):
 
 def cache_dir(store):
     return Path(store.path).parent / (Path(store.path).name+'.images')
+
+
+def start_discovery(service,task_id,document_id,expected_revision,budget):
+    task=service.store.get(task_id)
+    if budget!=1 or task['revision_id']!=expected_revision or task['status'] in ('queued','running','waiting_for_input') or task_id in service.workers:
+        raise SourceError('conflict','Task changed or active; explicit one-request budget required.')
+    doc=next((d for d in task['documents'] if d['document_id']==document_id and d.get('platform')=='web'),None)
+    if not doc:
+        raise SourceError('not_found','Saved web document required.')
+    url=validate_url(doc['url'])
+    prior=copy.deepcopy(task);prior.pop('revisions',None)
+    task.setdefault('revisions',[]).append(prior)
+    task['report_origin_revision']=task.get('report_origin_revision',task.get('codex_run',{}).get('revision_id',task['revision_id']))
+    task['revision_id']+=1;task['brief']['max_source_calls']+=1;task['calls_reserved']+=1
+    task['source_runs'].append({'platform':'web','operation':'image_discover','status':'reserved','provider_requests':0,
+        'requested_url':url,'document_id':document_id,'source_revision':task['revision_id'],'started_at':now(),'retries':0})
+    task['status']='queued';service.store.save(task)
+    async def worker():
+        current=service.store.get(task_id);run=current['source_runs'][-1]
+        try:
+            current['status']='running';run.update(status='running',provider_requests=1);service.store.save(current)
+            client=Web(network_backend=service.web.network_backend)
+            result=await client.fetch(url,current['brief']['query'])
+            saved=next(d for d in current['documents'] if d['document_id']==document_id)
+            saved['image_candidates']=[{**c,'document_id':document_id,'source_revision':current['revision_id']} for c in result.get('image_candidates',[])]
+            saved['image_discovery']={'fetched_at':result['fetched_at'],'response_sha256':result['raw']['response_sha256'],
+                'source_revision':current['revision_id'],'not_same_snapshot':True,'visual_analysis':False}
+            run.update(status='success',result_count=len(saved['image_candidates']),response_sha256=result['raw']['response_sha256'])
+            current['status']='partial'
+        except asyncio.CancelledError:
+            current['status']='cancelled';run['status']='unknown'
+        except Exception as exc:
+            current['status']='partial';run.update(status=exc.status if isinstance(exc,SourceError) else 'image_discovery_failed',result_count=0)
+        finally:
+            run['finished_at']=now();service.store.save(current);service.workers.pop(task_id,None)
+    service.workers[task_id]=asyncio.create_task(worker())
+    return task
 
 
 def start_image(service,task_id,asset_id,expected_revision,budget):
