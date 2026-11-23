@@ -1,0 +1,39 @@
+{
+  "freeze": "3250d12",
+  "scope": "Frozen functions executed from git blobs; source wiring inspected; markdown sanitizer executed with installed dependencies. No browser/server/build/network/source/model. No live visual or download-byte claim.",
+  "checks": [
+    {
+      "name": "Exact legacy template translates display without mutating original",
+      "status": "pass"
+    },
+    {
+      "name": "Model prose and altered legacy report preserved exactly",
+      "status": "pass"
+    },
+    {
+      "name": "Retained report uses matching historic candidate only",
+      "status": "pass"
+    },
+    {
+      "name": "Exact diagnostics only and raw422 preserved",
+      "status": "pass"
+    },
+    {
+      "name": "Unknown is distinct from cancellation and active states",
+      "status": "pass"
+    },
+    {
+      "name": "Historical wiring raw exports and restart gates source inspection",
+      "status": "pass"
+    },
+    {
+      "name": "Raw diagnostics render as escaped text in closed details",
+      "status": "pass"
+    },
+    {
+      "name": "Actual sanitizer removes dangerous markup and preserves safe text",
+      "status": "fail",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(out.includes('SAFE_USER_TEXT'))\n"
+    }
+  ]
+}
