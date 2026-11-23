@@ -28,6 +28,9 @@ with tempfile.TemporaryDirectory(prefix='image-api-') as tmp,patch.dict(os.envir
     r=await c.get('/api/research/'+other['task_id']+'/images/'+asset);assert r.status_code==404
     r=await c.get(endpoint+'/'+'b'*64);assert r.status_code==404
    async def corrupt():
+    large=b'x'*2_000_001;large_hash=hashlib.sha256(large).hexdigest();large_path=directory/(large_hash+'.png');large_path.write_bytes(large)
+    current=a.store.get(task['task_id']);current['source_images'].append({'asset_id':'c'*64,'status':'cached','sha256':large_hash});a.store.save(current)
+    r=await c.get(endpoint+'/'+'c'*64);assert r.status_code==404,'Valid hash does not exempt oversized cache'
     path.write_bytes(b'changed');r=await c.get(endpoint+'/'+asset);assert r.status_code==404
     path.unlink();r=await c.get(endpoint+'/'+asset);assert r.status_code==404
    for name,fn in [('strict_request_and_origin',schema),('cached_read_headers',cached),('task_asset_isolation',isolation),('corrupt_missing_cache_refused',corrupt)]:await check(name,fn)
