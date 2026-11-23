@@ -172,6 +172,9 @@ class AppServer:
                             raise CodexError('unexpected_tool_activity')
                     if method == 'turn/completed' and params.get('turn',{}).get('id') == turn_id:
                         if params['turn'].get('status') != 'completed':
+                            info = (params['turn'].get('error') or {}).get('codexErrorInfo')
+                            if info in ('usageLimitExceeded','rateLimitExceeded'):
+                                raise CodexError('codex_quota_exhausted')
                             raise CodexError('codex_turn_failed')
                         return json.loads(text)
         except BaseException:
@@ -216,7 +219,8 @@ def evidence_payload(task):
     refs = selected.get('evidence',[])
     if not refs:
         raise CodexError('saved_evidence_required')
-    payload = {'query':selected['brief']['query'],'hard_conditions':selected['brief'].get('hard_conditions',[]),
+    payload = {'query':selected['brief']['query'],
+               'requirements':{k:selected['brief'].get(k) for k in ('purpose','outline','preferences','region','language','date_from','date_to','hard_conditions','exclusions')},
                'evidence':refs,'documents':[{k:d.get(k) for k in ('document_id','title','url','read_depth')}
                                            for d in selected['documents']]}
     if len(json.dumps(payload,ensure_ascii=False)) > 100000:
@@ -275,6 +279,8 @@ async def start_report(service, task_id, model, expected_revision, max_turns, fa
             current['status']='partial' if current.get('gaps') else 'completed'
         except asyncio.CancelledError:
             current['status']='cancelled';current['codex_run']['status']='cancelled'
+        except asyncio.TimeoutError:
+            current['status']='partial';current['codex_run'].update(status='failed',error='codex_timeout')
         except Exception as exc:
             current['status']='partial';current['codex_run'].update(status='failed',error=str(exc) if isinstance(exc,CodexError) else 'codex_generation_failed')
         finally:
