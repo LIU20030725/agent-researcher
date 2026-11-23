@@ -8,6 +8,7 @@ import copy
 import re
 from pathlib import Path
 from .source_selection import filter_payload
+from .gptr import safe_source_payload
 from .storage import now
 
 # Set only when runtime capability isolation is verified against the pinned CLI.
@@ -215,7 +216,7 @@ async def connection_status(factory=AppServer):
 
 
 def evidence_payload(task):
-    selected = filter_payload(task)
+    selected = filter_payload(safe_source_payload(task))
     refs = selected.get('evidence',[])
     if not refs:
         raise CodexError('saved_evidence_required')
