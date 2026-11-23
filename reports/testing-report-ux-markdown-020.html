@@ -3,9 +3,7 @@
   "checks": [
     {
       "name": "Generated citation survives real Markdown sanitizer with interaction attributes",
-      "status": "fail",
-      "error": "AssertionError [ERR_ASSERTION]: citation class lost",
-      "stack": "AssertionError [ERR_ASSERTION]: citation class lost\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:8:342\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:35)\n    at async main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:8:1)"
+      "status": "pass"
     },
     {
       "name": "Real sanitizer still removes active HTML and unsafe protocols",
@@ -15,7 +13,11 @@
       "name": "Malicious citation labels remain text after actual conversion",
       "status": "fail",
       "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n",
-      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:350\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:35)\n    at async main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:1)"
+      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(a)\n\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:401\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:35)\n    at async main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:10:1)"
+    },
+    {
+      "name": "No trusted source mapping or wrong URL/number cannot restore citation controls",
+      "status": "pass"
     },
     {
       "name": "Fenced citations remain code after conversion",
@@ -23,21 +25,20 @@
     },
     {
       "name": "Chinese and repeated headings have stable unique usable anchors",
-      "status": "fail",
-      "error": "AssertionError [ERR_ASSERTION]: 'undefined' == 'function'",
-      "stack": "AssertionError [ERR_ASSERTION]: 'undefined' == 'function'\n    at H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:12:148\n    at check (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:6:41)\n    at main (H:\\codex\\skill插件安装\\research-codex\\tests\\testing_report_ux_markdown_020.cjs:12:7)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      "status": "pass"
     }
   ],
-  "passed": 2,
-  "failed": 3,
+  "passed": 5,
+  "failed": 1,
   "source_hashes": {
-    "frontend/helpers/markdownHelper.ts": "cbbc2bd57530f62b56baa7e432fea2dbb07824c9535ff151d763b5731c17ba8b",
-    "frontend/lib/research/citations.ts": "d6c14fc94bec83a015bac85ceb7dbcd05f952c6f5ddc378ca8204ca20f5fbaf6",
-    "frontend/app/(gr)/_components/Sheet.tsx": "501dcec09d23b434abbbb3b4dbf8f5273ab499144641e6107643b23c8a7cc9a9"
+    "frontend/helpers/markdownHelper.ts": "21160a97bfc0ad2be39d4314380916ec36358b663c3df1ae87b95d89878eeddb",
+    "frontend/lib/research/citations.ts": "28900ae1083eca6c4002c0ce938c77543700c94cc514de80c8e1549ef7b94638",
+    "frontend/app/(gr)/_components/Sheet.tsx": "ce7dd66797f6848f4d3943293dd18b4ecc11d30efcaf0b364631d7c5133f8872"
   },
   "outputs": {
-    "citation_html": "&lt;h2>核心结论&lt;/h2>\n&lt;p>内容&lt;a href=\"https://example.com/one\" aria-label=\"来源 1: 来源一\" target=\"_blank\" rel=\"noopener noreferrer\">1&lt;/a>&lt;/p>\n",
-    "attack_html": "&lt;a target=\"_blank\" rel=\"noopener noreferrer\">unsafe&lt;/a>&lt;a target=\"_blank\" rel=\"noopener noreferrer\">local&lt;/a>&lt;p>文本&lt;/p>\n"
+    "citation_html": "&lt;h2>核心结论&lt;/h2>\n&lt;p>内容&lt;sup class=\"cites\">&lt;a class=\"cite\" href=\"https://example.com/one\" data-cite=\"1\" data-label=\"来源一\" aria-label=\"来源 1: 来源一\">1&lt;/a>&lt;/sup>&lt;/p>\n",
+    "attack_html": "&lt;a target=\"_blank\" rel=\"noopener noreferrer\">unsafe&lt;/a>&lt;a target=\"_blank\" rel=\"noopener noreferrer\">local&lt;/a>&lt;p>文本&lt;/p>\n",
+    "headings_html": "&lt;h2 id=\"s-核心结论\">核心结论&lt;/h2>\n&lt;p>正文&lt;/p>\n&lt;h2 id=\"s-厂商对比\">厂商对比&lt;/h2>\n&lt;p>正文&lt;/p>\n&lt;h2 id=\"s-核心结论-2\">核心结论&lt;/h2>\n&lt;p>正文&lt;/p>\n&lt;h3 id=\"s-核心结论-3\">核心结论&lt;/h3>\n&lt;p>正文&lt;/p>\n&lt;h2 id=\"s-section\">!!!&lt;/h2>\n&lt;p>正文&lt;/p>\n"
   },
   "real_source_calls": 0,
   "model_calls": 0,
