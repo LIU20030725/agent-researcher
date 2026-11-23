@@ -1,0 +1,35 @@
+{
+  "scope": "read-only source and local API audit; no dispatch/model/service changes",
+  "task_id": "de55d12f392a420fb051b436e914c516",
+  "observed_revision": 6,
+  "observed_sources": [
+    "web"
+  ],
+  "documents": 4,
+  "stored_image_assets": 0,
+  "video_patent_requests": 0,
+  "source_findings": {
+    "web": "web.py:385 fetch extracts title/text only, stores response hash not HTML/image; cannot recover prior page figures without new fetch",
+    "bilibili": "bilibili_raw.py:96-115 normalizes pic to thumbnail_url on hdslb allowlist; URL metadata only, no image bytes, subtitle_status not_requested; old bilibili.py stores raw but no normalized thumbnail",
+    "youtube": "youtube.py:90-111 and youtube_public.py:69,114-122,242-245 normalize thumbnail_url; no video frames/transcript read proof",
+    "patents": "patents.py normalize_patent and patents_public.py parse_detail persist metadata/abstract/claims, no figure schema or image fetch"
+  },
+  "pipeline_findings": [
+    "Store.save serializes complete task documents so normalized thumbnail URL is retained when present",
+    "gptr.safe_source_payload excludes thumbnail/image fields from model input",
+    "evidence.py/materialize and evidence_windows are text-window evidence, not visual locators",
+    "codex_bridge disables view_image/image_generation and output sections do not accept image objects",
+    "frontend/lib/research/local.ts taskRun starts reduceRun with no events and never fills images",
+    "frontend original run.ts images event support, RunScreen Lightbox and Favicon ScrapedImage exist but local adapter is not wired",
+    "TaskEvidence.tsx current source cards do not render thumbnail_url"
+  ],
+  "minimal_plan": [
+    "Add source asset records bound to document_id/revision with kind=video_thumbnail|page_figure|patent_drawing, canonical source_url,caption/alt provenance, status=discovered|fetched|failed; never label metadata thumbnail as watched video",
+    "Capture bounded public img/figure/og:image candidate metadata in existing web response before cleaning soup; no new requests during parsing; legacy task requires explicit source reread to obtain figures",
+    "Fetch selected raster assets with explicit budget and per-request reservation, public URL/DNS validation at every redirect, bounded MIME/bytes/pixels/time, hash local cache; avoid SVG/HTML, tracking images and arbitrary browser hotlink",
+    "Serve cached assets same-origin through validated asset IDs; source caption/link/read-depth visible; wire local.ts and existing original gallery/Lightbox rather than invent UI",
+    "Data charts only from saved structured numeric claims with evidence_id, units, dates and metric definitions; label chart as computed visualization, never fabricate missing data or mix orders/capacity/shipments",
+    "Keep images out of model evidence until explicit visual read path, model capability and cost controlled; rendering a picture alone is not visual analysis"
+  ],
+  "remaining": "No application changes. No claim image feature implemented or platforms searched."
+}
