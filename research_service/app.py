@@ -155,7 +155,7 @@ async def source_image(task_id:TaskId,asset_id:str):
     if not asset or not re.fullmatch(r'[a-f0-9]{64}',asset.get('sha256','')):
         raise HTTPException(404,'Image not cached')
     path=cache_dir(store)/(asset['sha256']+'.png')
-    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=asset['sha256']:
+    if not path.is_file() or path.stat().st_size>2_000_000 or hashlib.sha256(path.read_bytes()).hexdigest()!=asset['sha256']:
         raise HTTPException(404,'Image cache unavailable')
     return FileResponse(path,media_type='image/png',headers={'X-Content-Type-Options':'nosniff','Cache-Control':'private, max-age=3600'})
 

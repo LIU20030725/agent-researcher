@@ -4,6 +4,7 @@ import copy
 import hashlib
 import io
 import os
+import uuid
 from pathlib import Path
 from urllib.parse import urljoin
 from .web import Web, validate_url, MAX_BYTES
@@ -95,7 +96,7 @@ def start_image(service,task_id,asset_id,expected_revision,budget):
                 raise SourceError('redirect_required' if 300<=status<400 else 'http_error','Image response not accepted; no redirect/retry.')
             clean,width,height=raster(body,headers.get('content-type',''))
             digest=hashlib.sha256(clean).hexdigest();directory=cache_dir(service.store);directory.mkdir(parents=True,exist_ok=True)
-            target=directory/(digest+'.png');temp=directory/(digest+'.tmp')
+            target=directory/(digest+'.png');temp=directory/(digest+'.'+uuid.uuid4().hex+'.tmp')
             temp.write_bytes(clean);os.replace(temp,target)
             entry.update(status='cached',sha256=digest,width=width,height=height,mime_type='image/png',bytes=len(clean))
             record.update(status='success',result_count=1)
