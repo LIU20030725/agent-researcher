@@ -4,6 +4,9 @@ from pathlib import Path
 from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'work/benchmark-20261123/original'
+FIRST = OUT
+ROUND2 = '--round2' in sys.argv
+if ROUND2: OUT = FIRST/'round2'
 MODEL = 'deepseek-v4.1-flash-1017'
 PIN = 'ddd4db36208d9c8e49f3b2436efda97baecb5433'
 CONFIG = dict(RETRIEVER='duckduckgo', FAST_LLM='openai:'+MODEL, SMART_LLM='openai:'+MODEL,
@@ -12,6 +15,7 @@ CONFIG = dict(RETRIEVER='duckduckgo', FAST_LLM='openai:'+MODEL, SMART_LLM='opena
  MAX_SCRAPER_WORKERS=1, MAX_ITERATIONS=2, MAX_SEARCH_RESULTS_PER_QUERY=3, TOTAL_WORDS=2000,
  FAST_TOKEN_LIMIT=4096, SMART_TOKEN_LIMIT=4096, STRATEGIC_TOKEN_LIMIT=4096,
  LLM_KWARGS={'max_retries':0,'timeout':90,'max_tokens':4096}, VERBOSE=False)
+if ROUND2: CONFIG['LLM_KWARGS']['extra_body']={'thinking':{'type':'disabled'}}
 def now(): return datetime.now(timezone.utc).isoformat()
 def write(name, value):
  OUT.mkdir(parents=True, exist_ok=True)
@@ -58,8 +62,8 @@ async def research():
  from gpt_researcher.config.config import Config
  import gpt_researcher.actions.retriever as retrieval
  from gpt_researcher.llm_provider.generic.base import GenericLLMProvider
- import httpx
- ledger={'started_at':now(),'status':'running','model_http':[],'provider_calls':[], 'input_bytes':0,'searches':[],
+ from langchain_openai._compat import httpx
+ ledger={'started_at':now(),'status':'running','model_http':[],'provider_calls':[], 'input_bytes':0,'provider_input_bytes':0,'searches':[],
          'source_http_requests':None,'source_http_reason':'DDGS and scraper internal HTTP not fully instrumented',
          'incremental_non_token_cost':0,'model_usage_tokens':None,'gateway_price_unknown':True}
  write('config.json',CONFIG); cfg=Config(str(OUT/'config.json'))
@@ -93,9 +97,12 @@ async def research():
  httpx.AsyncClient.send=send
  original_response=GenericLLMProvider.get_chat_response
  async def response(provider,messages,stream,websocket=None,**kw):
-  row={'started_at':now(),'status':'started'};ledger['provider_calls'].append(row);write('ledger.json',ledger)
+  size=len(json.dumps(messages,ensure_ascii=False,default=str).encode())
+  if len(ledger['provider_calls'])>=8 or ledger['provider_input_bytes']+size>120000:raise StopRun('provider_budget_exhausted')
+  row={'started_at':now(),'status':'reserved','input_bytes':size};ledger['provider_calls'].append(row);ledger['provider_input_bytes']+=size;write('ledger.json',ledger)
   try:
    value=await original_response(provider,messages,stream,websocket,**kw)
+   row.update(usage=provider.last_usage_metadata,finish_reason=provider.last_response_metadata.get('finish_reason'))
    if not value: raise StopRun('empty_model_response')
    row.update(status='success',usage=provider.last_usage_metadata);return value
   except Exception as exc: row.update(status='failed',error_type=type(exc).__name__);raise StopRun('provider_failure_no_retry') from None
@@ -123,7 +130,7 @@ async def research():
     write('sources.json',agent.get_research_sources());write('source-urls.json',agent.get_source_urls());write('context.json',agent.get_research_context())
    ledger['finished_at']=now();write('ledger.json',ledger)
 def supervise(mode,seconds):
- child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--child-'+mode],cwd=OUT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+ child=subprocess.Popen([sys.executable,str(Path(__file__).resolve()),'--child-'+mode]+(['--round2'] if ROUND2 else []),cwd=OUT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  try:return child.wait(timeout=seconds)
  except subprocess.TimeoutExpired:
   subprocess.run(['taskkill','/PID',str(child.pid),'/T','/F'],capture_output=True);child.wait(timeout=10)
@@ -131,10 +138,17 @@ def supervise(mode,seconds):
 def artifact_report():
  data={'upstream_commit':PIN,'config':CONFIG,'ddgs_version':'9.16.1','limits':{'model_requests':8,'per_request_output':4096,'total_input_bytes':120000,'seconds':720},
        'comparability':'approximate-budget product observation, not equal-budget causal evaluation','artifact_directory':str(OUT),
-       'probe':json.loads((OUT/'probe.json').read_text(encoding='utf8')) if (OUT/'probe.json').exists() else {'status':'not_completed'},
+       'probe':json.loads((FIRST/'probe.json').read_text(encoding='utf8')) if (FIRST/'probe.json').exists() else {'status':'not_completed'},
        'run':json.loads((OUT/'ledger.json').read_text(encoding='utf8')) if (OUT/'ledger.json').exists() else {'status':'not_run'},
        'artifacts':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.iterdir() if p.is_file()},
        'limitations':['Native source HTTP and retries unknown; model HTTP budget separately enforced','Different model from Codex; no winner inferred','Images in upstream metadata do not prove actual downloaded pixels or visual analysis']}
+ if ROUND2:
+  data['first_attempt']=json.loads((FIRST/'ledger.json').read_text(encoding='utf8'))
+  data['first_attempt']['actual_model_http_count']=None
+  data['first_attempt']['model_http_correction']='httpx2 actual SDK transport bypassed httpx hook; provider calls=1; exact usage/count unknown, not zero'
+  data['diagnostic']=json.loads((FIRST/'gateway-probe.json').read_text(encoding='utf8'))
+  data['intervention']='Explicit second round: corrected httpx2 gate, added provider pre-reservation and disabled thinking to fit 4096 output ceiling; first attempt retained, no best-of selection'
+  data['thinking_config_reference']='https://api-docs.deepseek.com/guides/thinking_mode/'
  for suffix,body in [('json',json.dumps(data,ensure_ascii=False,indent=2)),('html','<!doctype html><meta charset="utf-8"><h1>原版 GPT Researcher 单次真实基线</h1><pre>'+html.escape(json.dumps(data,ensure_ascii=False,indent=2))+'</pre>')]:
   (ROOT/f'reports/benchmark-original-021.{suffix}').write_text(body,encoding='utf8')
  print(json.dumps({'probe':data['probe']['status'],'run':data['run']['status'],'model_calls':len(data['run'].get('model_http',[]))}))
@@ -148,5 +162,5 @@ if __name__=='__main__':
   supervise('probe',90);artifact_report()
  if mode=='--run':
   if (OUT/'ledger.json').exists():raise SystemExit('run already recorded; refusing repeat')
-  if json.loads((OUT/'probe.json').read_text(encoding='utf8'))['status']!='reachable':raise SystemExit('free retriever probe failed')
+  if json.loads((FIRST/'probe.json').read_text(encoding='utf8'))['status']!='reachable':raise SystemExit('free retriever probe failed')
   supervise('run',720);artifact_report()
