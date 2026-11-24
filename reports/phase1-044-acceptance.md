@@ -58,3 +58,7 @@
 本机假模型进程树取消发现残留孙进程，代码b5605af增加私有非继承Job句柄清理；测试正在归档正常退出/取消/绑定失败范围，不宣称当前在途008已部署该修复或远端请求停止计费。第一阶段需求矩阵见phase1-044-final-gates.md。
 
 取消修复正式复验：46f5453 的 testing-phase1-model-tree-cancel.json 三项checks均pass，分别实际派发后取消、正常transport退出、绑定失败零派发；剩余PID与fixture清理列表均空，源码含owned_job哈希。仅真实本机假模型进程树证据，不推断远端取消计费或008旧部署已修复。
+
+008已完成：task f8180ce55c4e427085b3463e4f6c27e9，独立MCP观察exit0、stdio_cleanup_complete=true；107模型调用、125来源操作、45来源（19摘要/17网页正文/9节选），3315字符，1451.3秒。5b3fa36语义审查在此样本确认HySenSe、TPU耐久条件、数字引用与摘要范围，保留机构书目页措辞/维护建议证据边界。不是完整UI/桌面激活通过，不推定优于原生Codex。
+
+新取消版本完成真实Codex仅握手验证（leader-native-phase1-codex-job-handshake.json），无model turn/search，Job绑定/进程退出/句柄关闭/临时目录清理通过。全9个隔离任务终态后才重启8774，现PID36440/session45602，health build_hash=5094f9e7737ab149320332ef95e459d2785e9cf9f46951c49b204198fa3423c5；重启后008报告与调用计数原样可读。health upstream_commit仍为旧基线标记，不替代实际上游补丁提交证明。

@@ -35,3 +35,5 @@
 最新：8774 PID24964/session32032，原隔离DB+8192隔离API配置；007b真实MCP prepare/start/get task049fe20b3daa4e5ebb5fc08526f8beb4已completed，观察器74407 exit0/SDK cleanup true，30model/16sourceops/22abstractsources，21682字符。旧007-P1经audit2b4a36d在该样本限定关闭；残余P2源摘要完整性表述交core/tests继续，尚未启动deep008。当前无活跃研究任务。当前桌面工具未激活；CUA能读插件入口但按钮动作未打开页面，未更改设置，已结束此CUA部分。用户手动启动前端问题再次更新为最终build WPB3Yp-a0xkhqKL-I5xfg，尚未收到Ready回复。
 
 2026-11-25 当前运行更新：隔离后端8774 PID33788/session76556，native_worker SHA256 fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b。008深入研究 task f8180ce55c4e427085b3463e4f6c27e9，独立MCP观察session46175，真实GET确认running；不重派发。3100无监听，桌面MCP激活与浏览器验收仍待；007b旧报告不覆盖。audit负责008终态语义，tests负责第一阶段必要验收证据矩阵，均不得新调用模型/来源。
+
+最新隔离8774 PID36440/session45602，008已完成并只读语义核对。旧PID33788任务全终态后停止。新部署含b5605af取消修复；前端3100/桌面插件仍未激活。

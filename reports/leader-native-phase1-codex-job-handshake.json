@@ -1,0 +1,23 @@
+{
+  "scope": "Real installed Codex NativeCodex handshake and owned Job cleanup only; no model turn or search",
+  "status": "passed",
+  "model_turns_requested": 0,
+  "searches_requested": 0,
+  "source_hashes": {
+    "native_codex.py": "245f663c0913ec90ddf68449bea97c2f4e16f76ef38bce0123c665739e1ac70d",
+    "owned_job.py": "b48ac0f648c7f8ee98763a5a9a7f9c213c525ce756e1048ccfa95fd7c08eaee2",
+    "codex_bridge.py": "d74a31780d8d8bfe54a1f9ec8da1ea2987ccbdf739cc36f087dc5f3059942c99"
+  },
+  "handshake_completed": true,
+  "process_pid": 37256,
+  "job_attached": true,
+  "rpc_methods": [
+    "initialize",
+    "config/read",
+    "account/read"
+  ],
+  "process_returncode": 0,
+  "process_exited": true,
+  "job_closed": true,
+  "temporary_directory_removed": true
+}
