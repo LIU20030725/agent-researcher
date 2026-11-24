@@ -1,0 +1,40 @@
+{
+  "scope": "actual observer helper with MockTransport; no actual HTTP/service calls",
+  "checks": [
+    {
+      "name": "recover_get",
+      "status": "pass",
+      "requests": 2,
+      "methods": [
+        "GET",
+        "GET"
+      ],
+      "sleep_schedule": [
+        1
+      ]
+    },
+    {
+      "name": "all_fail",
+      "status": "pass",
+      "requests": 4,
+      "methods": [
+        "GET",
+        "GET",
+        "GET",
+        "GET"
+      ],
+      "sleep_schedule": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "name": "wrong_resume",
+      "status": "pass",
+      "requests": 0
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "7698bbbc83ce1f7a3fe1df32eed2bbd7b33d2fec03f974c39af50c52a0d0f64d"
+}

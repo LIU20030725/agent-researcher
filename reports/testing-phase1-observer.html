@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><h1>Observer recovery verification</h1><p>Run .venv/Scripts/python tests/testing_phase1_observer.py. Mock HTTP only; GET retries must not start another research task. Original launch intent/hash/key retained. Four observation failures do not mark research failed.</p><pre>{
+  &quot;scope&quot;: &quot;actual observer helper with MockTransport; no actual HTTP/service calls&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;recover_get&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;requests&quot;: 2,
+      &quot;methods&quot;: [
+        &quot;GET&quot;,
+        &quot;GET&quot;
+      ],
+      &quot;sleep_schedule&quot;: [
+        1
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;all_fail&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;requests&quot;: 4,
+      &quot;methods&quot;: [
+        &quot;GET&quot;,
+        &quot;GET&quot;,
+        &quot;GET&quot;,
+        &quot;GET&quot;
+      ],
+      &quot;sleep_schedule&quot;: [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;wrong_resume&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;requests&quot;: 0
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;7698bbbc83ce1f7a3fe1df32eed2bbd7b33d2fec03f974c39af50c52a0d0f64d&quot;
+}</pre>

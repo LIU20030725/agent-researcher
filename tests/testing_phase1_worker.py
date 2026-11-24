@@ -20,6 +20,9 @@ class Client:
         ctx['prompts'].append(prompt)
         if search:
             ctx['searches'].append(prompt)
+            if ctx['mode']=='diverse_retry':
+                urls=['https://a.example/blocked','https://a.example/good','https://b.example/blocked','https://c.example/good','https://c.example/good']
+                return {'sources':[{'url':u,'title':'Fixture tactile','snippet':'fixture'} for u in urls]}
             url='https://example.org/source-'+str(len(ctx['searches']))
             return {'sources':[{'url':url,'title':'Fixture tactile evidence','snippet':'Tactile fixture metadata only'}]}
         if prompt.startswith('Convert this research question'):
@@ -30,7 +33,7 @@ class Client:
             return json.dumps(['tactile sensor fixture alpha','tactile sensor fixture beta'])
         if 'Write a research report in ' in prompt:
             ctx['write_prompt']=prompt
-            url=ctx['read_urls'][0]
+            url=ctx['successful_urls'][0]
             text='# Overview\nFixture tactile evidence. [Source]('+url+')\n\n## Comparison\nFixture comparison.'
             if ctx['mode']=='unknown_citation':text+='\n[Invented](https://invented.example/not-read)'
             if ctx['mode']=='missing_citation':text='# Overview\nFixture without citations.'
@@ -39,9 +42,15 @@ class Client:
         raise AssertionError('unhandled fixture model prompt: '+prompt[:250])
 
 class Web:
+    def __init__(self):self.request_records=[]
     async def fetch(self,url,query):
         ctx['read_urls'].append(url)
         if ctx['mode']=='read_fail':raise ValueError('fixture inaccessible')
+        if ctx['mode']=='diverse_retry' and url.endswith('blocked'):
+            from research_service.bilibili import SourceError
+            self.request_records=[{'http_status':403,'failure_phase':'response','exception_type':'HTTPStatusError'}]
+            raise SourceError('blocked','HTTP 403 fixture denied')
+        ctx['successful_urls'].append(url)
         content='Tactile sensor fixture evidence '+query+' supports a comparison of sensor materials.'
         if ctx['mode']=='large_context':content=(content+'\n')*80
         return {'url':url,'title':'Fixture tactile source','platform':'web','read_depth':'full_text','content':content,'published_at':'2026-01-01'}
@@ -50,10 +59,11 @@ class Arxiv:
     async def request(self,params):
         ctx['arxiv'].append(params)
         url='https://arxiv.org/abs/2601.00001';ctx['read_urls'].append(url)
+        ctx['successful_urls'].append(url)
         return [{'url':url,'title':'Tactile research','platform':'arxiv','read_depth':'abstract','description':'Tactile sensor fixture abstract compares sensor materials.'}]
 
 async def case(mode):
-    ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],arxiv=[],unhandled=[],events=[])
+    ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],successful_urls=[],arxiv=[],unhandled=[],events=[])
     plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
     def event(name,**fields):ctx['events'].append({'event':name,**fields})
     try:
@@ -75,16 +85,27 @@ async def case(mode):
     assert ('upstream\\gpt_researcher\\agent.py','conduct_research') in traced
     assert any('skills\\researcher.py' in p and n=='conduct_research' for p,n in traced)
     assert any('skills\\writer.py' in p for p,n in traced)
-    assert ctx['read_urls'][0] in ctx['write_prompt']
+    assert ctx['successful_urls'][0] in ctx['write_prompt']
     assert 'China' in ctx['write_prompt'] and 'open hardware' in ctx['write_prompt'] and 'medical' in ctx['write_prompt'] and '2025-01-01' in ctx['write_prompt']
     if mode=='read_fail':
         assert all(s['read_depth']=='search_excerpt' for s in result['sources'])
         assert all('unverified_excerpt' in s['provenance'] for s in result['sources'])
         assert 'Content scope: search_excerpt' in ctx['write_prompt']
     if mode=='arxiv_only':assert ctx['arxiv'] and all(s['read_depth']=='abstract' for s in result['sources'])
+    assert all('Confirmed research requirements:' not in p and '"hard_conditions"' not in p for p in ctx['searches'])
+    if mode=='diverse_retry':
+        assert ctx['read_urls']==['https://a.example/blocked','https://b.example/blocked','https://c.example/good','https://a.example/good'],ctx['read_urls']
+        assert len(result['sources'])==2
+        failures=[e for e in ctx['events'] if e['event']=='source_read_failed']
+        assert len(failures)==2 and all(e['http_status']==403 and e['error_code']=='blocked' and e['failure_phase']=='response' for e in failures)
+        assert any(e['event']=='source_read_cache_hit' and not e['success'] for e in ctx['events'])
+    if mode=='arxiv_only':
+        translations=[p for p in ctx['prompts'] if p.startswith('Convert this research question')]
+        assert translations and all('with OR rather than requiring a paper to mention both' in p for p in translations)
+        assert all('"hard_conditions"' not in p for p in translations)
 
 async def main():
-    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context'):
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry'):
         try:
             await asyncio.wait_for(case(mode),20)
             checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})

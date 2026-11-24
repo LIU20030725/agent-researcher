@@ -42,6 +42,13 @@
       "model_calls": 6,
       "searches": 3,
       "reads": 3
+    },
+    {
+      "name": "diverse_retry",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 4
     }
   ],
   "network_attempts": [],
@@ -75,7 +82,7 @@
       "write_report"
     ]
   ],
-  "source_sha256": "aa3e6412067f5d20f71da81d62f3ae5734ab4d1e2059db6c6eda55d8c39c48b6",
+  "source_sha256": "5fc871d6e6d1606fb8034bb3d3fbcdbc3e17b294c44944ebd6da0be7b396c8ee",
   "upstream_hashes": {
     "agent.py": "4f6de53f1ae2d2c697d4b79dc33d55483ffe1ed52d211ce356cb6b1c7ac406f6",
     "skills/researcher.py": "621403e282885726e55a31688877d0a9f883509eaec688eec5cf30091c5475fc",
