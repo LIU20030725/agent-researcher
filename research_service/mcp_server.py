@@ -44,15 +44,15 @@ def native_id(value):
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
-def prepare_native_research(query: str, outline: list[str], sources: list[Literal['web', 'arxiv']], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = []):
+def prepare_native_research(query: str, outline: list[str], sources: list[Literal['web', 'arxiv']], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = [], report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'):
     """Save the outline formed in this conversation for user confirmation; does not dispatch models or searches."""
-    return request('/api/native/plans', dict(query=query, outline=outline, sources=sources, purpose=purpose, language=language, max_results=max_results, region=region, date_from=date_from, date_to=date_to, hard_conditions=hard_conditions, exclusions=exclusions))
+    return request('/api/native/plans', dict(query=query, outline=outline, sources=sources, purpose=purpose, language=language, max_results=max_results, region=region, date_from=date_from, date_to=date_to, hard_conditions=hard_conditions, exclusions=exclusions, report_type=report_type))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
-def start_native_research(plan_id: str, expected_hash: str, model: str, idempotency_key: str, confirmed: bool):
+def start_native_research(plan_id: str, expected_hash: str, model: str, idempotency_key: str, confirmed: bool, provider: Literal['codex', 'api'] = 'codex'):
     """Start only the user-confirmed saved plan with native GPT Researcher and existing ChatGPT authorization."""
-    return request('/api/native/plans/' + native_id(plan_id) + '/start', dict(expected_hash=expected_hash, model=model, idempotency_key=idempotency_key, confirmed=confirmed))
+    return request('/api/native/plans/' + native_id(plan_id) + '/start', dict(expected_hash=expected_hash, model=model, idempotency_key=idempotency_key, confirmed=confirmed, provider=provider))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))

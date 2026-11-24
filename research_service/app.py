@@ -60,6 +60,12 @@ async def native_create_plan(plan: NativePlan):
     return native.create_plan(plan)
 
 
+@app.get('/api/native/api-status')
+async def native_api_status():
+    from .native_api import api_status
+    return api_status()
+
+
 @app.get('/api/native/plans/{plan_id}')
 async def native_get_plan(plan_id: TaskId):
     return native.get_plan(plan_id)

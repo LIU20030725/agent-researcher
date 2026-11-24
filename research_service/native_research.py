@@ -25,7 +25,7 @@ class NativePlan(BaseModel):
     exclusions: list[str] = Field(default_factory=list, max_length=20)
     outline: list[str] = Field(min_length=1, max_length=20)
     sources: list[Literal['web', 'arxiv']] = Field(min_length=1, max_length=2)
-    report_type: Literal['research_report'] = 'research_report'
+    report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'
     language: Literal['chinese', 'english'] = 'chinese'
     max_results: int = Field(default=3, ge=1, le=5)
 
@@ -51,6 +51,7 @@ class NativeStart(BaseModel):
     expected_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
     idempotency_key: str = Field(pattern=r'^[a-f0-9]{32}$')
     model: str = Field(min_length=1, max_length=150)
+    provider: Literal['codex', 'api'] = 'codex'
     confirmed: Literal[True]
 
 
@@ -110,7 +111,15 @@ class NativeResearch:
         plan = self.get_plan(plan_id)
         if request.expected_hash != plan['plan_hash']:
             raise NativeConflict('Plan changed; confirm the saved version.')
-        fingerprint = plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model})
+        config_snapshot = None
+        if request.provider == 'api':
+            from .native_api import api_configuration
+            config, _ = api_configuration()
+            if config['model'] != request.model:
+                raise NativeConflict('Selected model differs from the configured API model.')
+            config_snapshot = {key: config[key] for key in ('base_url', 'model', 'max_output_tokens')}
+        fingerprint = plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model,
+                                 'provider': request.provider, 'api_config': config_snapshot})
         with self.store.lock:
             row = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (request.idempotency_key,)).fetchone()
             if row:
@@ -119,8 +128,9 @@ class NativeResearch:
                     raise NativeConflict('Idempotency key belongs to another confirmed launch.')
                 return prior
             task = {'task_id': uuid.uuid4().hex, 'plan_id': plan_id, 'plan_hash': plan['plan_hash'],
-                'plan': plan['plan'], 'model': request.model, 'engine': 'gpt_researcher_native_codex',
-                'billing': 'existing_codex_chatgpt_authorization', 'launch_fingerprint': fingerprint,
+                'plan': plan['plan'], 'model': request.model, 'provider': request.provider,
+                'api_config': config_snapshot, 'engine': 'gpt_researcher_native_' + request.provider,
+                'billing': 'existing_codex_chatgpt_authorization' if request.provider == 'codex' else 'configured_model_api_tokens', 'launch_fingerprint': fingerprint,
                 'status': 'queued', 'created_at': now(), 'updated_at': now(), 'events': [], 'sources': [],
                 'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None}
             self.store.db.execute('INSERT INTO native_tasks VALUES (?,?,?)', (task['task_id'], request.idempotency_key, json.dumps(task, ensure_ascii=False)))
@@ -136,13 +146,21 @@ class NativeResearch:
             task = self.event(task_id, 'started')
             task['status'] = 'running'
             self.save(task)
+            worker_request = {'plan': task['plan'], 'model': task['model'], 'provider': task.get('provider', 'codex')}
+            if worker_request['provider'] == 'api':
+                from .native_api import api_configuration
+                config, secret = api_configuration()
+                if {key: config[key] for key in ('base_url', 'model', 'max_output_tokens')} != task['api_config']:
+                    raise ValueError('api_configuration_changed')
+                worker_request.update(api_config=config, api_secret=secret)
             env = {k: v for k, v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY', 'ACCESS_TOKEN', 'AUTH_TOKEN', 'OPENAI_BASE_URL'))}
             env['PYTHONIOENCODING'] = 'utf-8'
             env['RESEARCH_NATIVE_CANCEL_FILE'] = str(cancel_file)
             process = await self.spawn(sys.executable, '-m', 'research_service.native_worker',
                 cwd=str(Path(__file__).resolve().parents[1]), env=env, stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000)
-            process.stdin.write((json.dumps({'plan': task['plan'], 'model': task['model']}, ensure_ascii=False) + '\n').encode())
+            process.stdin.write((json.dumps(worker_request, ensure_ascii=False) + '\n').encode())
+            worker_request.pop('api_secret', None)
             await process.stdin.drain()
             process.stdin.close()
             completed = False

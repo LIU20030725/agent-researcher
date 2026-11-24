@@ -23,7 +23,10 @@ async def main(args):
     if output.parent.resolve() != (ROOT / 'reports').resolve() or output.suffix != '.json':
         raise ValueError('Output must be a JSON filename inside reports/')
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / 'research_service').glob('native_*.py')}
-    result = {'mode': args.mode, 'model': args.model, 'source_hashes': hashes, 'events': [], 'status': 'started'}
+    provider = getattr(args, 'provider', 'codex')
+    report_type = getattr(args, 'report_type', 'research_report')
+    result = {'mode': args.mode, 'model': args.model, 'provider': provider, 'report_type': report_type,
+              'source_hashes': hashes, 'events': [], 'status': 'started'}
     if args.task_id:
         resume_path = ROOT / 'reports' / args.resume_from if args.resume_from else output
         if resume_path.parent.resolve() != (ROOT / 'reports').resolve() or resume_path.suffix != '.json':
@@ -41,6 +44,8 @@ async def main(args):
         output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         output.with_suffix('.html').write_text('<!doctype html><meta charset="utf-8"><title>Native phase 1 verification</title><h1>Native phase 1 verification</h1><pre>' + html.escape(json.dumps(result, ensure_ascii=False, indent=2)) + '</pre>', encoding='utf-8')
     if args.mode == 'transport':
+        if provider != 'codex':
+            raise ValueError('Native web search transport verification is Codex-only; use service mode for API.')
         from research_service.native_codex import NativeCodex
         def event(name, **fields):
             result['events'].append({'event': name, **fields})
@@ -67,13 +72,14 @@ async def main(args):
             if output.exists():
                 raise ValueError('Output already exists; use its task_id with --task-id, never duplicate a launch.')
             plan_response = await client.post('/api/native/plans', json={'query': args.query, 'purpose': '第一阶段真实闭环验证，简短回答且保留出处',
-                'outline': ['核心结论', '方案与依据', '局限与来源'], 'sources': args.sources.split(','), 'max_results': 2})
+                'outline': ['核心结论', '方案与依据', '局限与来源'], 'sources': args.sources.split(','), 'max_results': 2,
+                'report_type': report_type})
             plan_response.raise_for_status()
             plan = plan_response.json()
             result.update(plan_id=plan['plan_id'], plan_hash=plan['plan_hash'], idempotency_key=uuid.uuid4().hex)
             persist()  # preserve intent before dispatch, including uncertain response
             start = await client.post('/api/native/plans/' + plan['plan_id'] + '/start', json={'expected_hash': plan['plan_hash'],
-                'idempotency_key': result['idempotency_key'], 'model': args.model, 'confirmed': True})
+                'idempotency_key': result['idempotency_key'], 'model': args.model, 'confirmed': True, 'provider': provider})
             start.raise_for_status()
             task_id = start.json()['task_id']
         result['task_id'] = task_id
@@ -111,6 +117,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--live', action='store_true')
 parser.add_argument('--mode', choices=['transport', 'service'], default='service')
 parser.add_argument('--model')
+parser.add_argument('--provider', choices=['codex', 'api'], default='codex')
+parser.add_argument('--report-type', choices=['research_report', 'detailed_report', 'deep'], default='research_report')
 parser.add_argument('--service-url', default='http://127.0.0.1:8774')
 parser.add_argument('--query', default='What are the main tactile sensing approaches for robotic hands?')
 parser.add_argument('--sources', default='web,arxiv')
