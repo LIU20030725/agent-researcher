@@ -11,7 +11,6 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-import threading
 from unittest.mock import patch
 
 from .native_codex import NativeCodex
@@ -193,21 +192,24 @@ async def main():
         output.flush()
     with redirect_stdout(sys.stderr):
         execution = asyncio.create_task(execute(request, event))
-        loop = asyncio.get_running_loop()
-        def watch_cancel():
-            line = sys.stdin.readline()
-            if line:
-                try:
-                    if json.loads(line).get('cancel') is True:
-                        loop.call_soon_threadsafe(execution.cancel)
-                except (ValueError, RuntimeError):
-                    pass
-        threading.Thread(target=watch_cancel, daemon=True).start()
+        async def watch_cancel():
+            # A blocked stdin reader can deadlock NumPy's Windows import.
+            # The service owns this per-worker private path; no browser input.
+            filename = os.environ.get('RESEARCH_NATIVE_CANCEL_FILE')
+            while filename and not execution.done():
+                if Path(filename).exists():
+                    execution.cancel()
+                    return
+                await asyncio.sleep(0.2)
+        watcher = asyncio.create_task(watch_cancel())
         try:
             await execution
         except BaseException as exc:
             event('failed', error=str(exc) if isinstance(exc, ValueError) else type(exc).__name__)
             raise SystemExit(1)
+        finally:
+            watcher.cancel()
+            await asyncio.gather(watcher, return_exceptions=True)
 
 
 if __name__ == '__main__':

@@ -12,7 +12,8 @@
 <tr><td>worker 尚未开始时取消留下 queued</td><td>P1</td><td>cancel 捕获 pre-start CancelledError，保存 cancelled 并清理注册表。独立测试使用临时 SQLite。</td></tr>
 <tr><td>上游 API 费用估算触发 tokenizer 下载</td><td>P1</td><td>标准 native run 禁用 API 美元估价 callback，保留 Codex 实际用量事件，未知用量/费用为 null，不显示虚构 0。真实 GPTR 离线生命周期测试禁止 socket/DNS。</td></tr>
 <tr><td>模型搜索摘要被当作已读正文</td><td>P1</td><td>只从原生 webSearch.results 取候选 URL/标题/摘要，实际 HTTP 读取失败仅存候选事件，不进报告证据。至少真实来源内容才可写报告。</td></tr>
-<tr><td>Windows worker 取消可能遗留 app-server</td><td>P1</td><td>stdin 协作取消，等待 worker 退出并清理持有 transport，超时仅终止跟踪 worker PID 的进程树。真实进程树退出需主 Agent 验证。</td></tr></table>
+<tr><td>Windows worker 取消可能遗留 app-server</td><td>P1</td><td>服务创建每 worker 私有临时目录，用取消标记与异步轮询协作，等待 worker 清理持有 transport；超时仅终止跟踪 worker PID 的进程树。真实进程树退出需主 Agent 验证。</td></tr>
+<tr><td>阻塞 stdin 取消线程导致 NumPy 导入卡住</td><td>P1</td><td>真实首轮任务零模型/来源调用卡在启动；作者 faulthandler 与独立 process 测试均复现，关闭 stdin 后立刻恢复。已移除阻塞读取线程，启动请求后关闭 stdin，取消改私有文件。保留初次失败报告，后续真实闭环另验。</td></tr></table>
 <h2>复现与验收入口</h2><p>离线测试由独立测试 Agent 维护：<a href="testing-phase1-worker.html">原生生命周期</a>、<a href="testing-phase1-coordinator.html">持久协调</a>、<a href="testing-phase1-transport.html">transport</a>、<a href="testing-phase1-api.html">ASGI/MCP</a>。各报告记录实际源码 hash 和测试范围，不将 fixture 当作真实来源证明。</p>
 <pre>.venv/Scripts/python.exe scripts/verify-native-phase1.py
 # 上面默认零调用；真实运行仅由主 Agent 协调

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Literal
@@ -129,17 +130,21 @@ class NativeResearch:
 
     async def run(self, task_id):
         process = None
+        cancellation = tempfile.TemporaryDirectory(prefix='research-native-cancel-')
+        cancel_file = Path(cancellation.name) / 'cancel'
         try:
             task = self.event(task_id, 'started')
             task['status'] = 'running'
             self.save(task)
             env = {k: v for k, v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY', 'ACCESS_TOKEN', 'AUTH_TOKEN', 'OPENAI_BASE_URL'))}
             env['PYTHONIOENCODING'] = 'utf-8'
+            env['RESEARCH_NATIVE_CANCEL_FILE'] = str(cancel_file)
             process = await self.spawn(sys.executable, '-m', 'research_service.native_worker',
                 cwd=str(Path(__file__).resolve().parents[1]), env=env, stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000)
             process.stdin.write((json.dumps({'plan': task['plan'], 'model': task['model']}, ensure_ascii=False) + '\n').encode())
             await process.stdin.drain()
+            process.stdin.close()
             completed = False
             while True:
                 line = await process.stdout.readline()
@@ -175,8 +180,7 @@ class NativeResearch:
         except asyncio.CancelledError:
             if process and process.returncode is None:
                 try:
-                    process.stdin.write(b'{"cancel":true}\n')
-                    await process.stdin.drain()
+                    cancel_file.touch()
                     await asyncio.wait_for(process.wait(), 15)
                 except Exception:
                     pass
@@ -198,6 +202,7 @@ class NativeResearch:
                     process.terminate()
                 await process.wait()
             self.workers.pop(task_id, None)
+            cancellation.cleanup()
 
     async def cancel(self, task_id):
         self.get(task_id)
