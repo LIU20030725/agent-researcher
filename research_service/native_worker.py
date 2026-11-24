@@ -137,6 +137,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     from langchain_core.runnables import RunnableLambda
 
     sources, cache, page_cache = {}, {}, {}
+    retrieval_vocabulary = set()
     loop = asyncio.get_running_loop()
     retrieval_lock = asyncio.Lock()
     submitted_searches, search_tasks = set(), set()
@@ -195,6 +196,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     'Extracted or truncated text and abstracts do not prove full-paper reading.\n'
                     'The final report must discuss the research subject, not internal execution settings or acceptance/testing commentary. '
                     'Use as many relevant supplied sources as needed to support the findings; no global citation count limit is imposed.\n'
+                    'Before claiming that evidence does not exist, check the supplied cross-topic original evidence. '
+                    'A local section gap is not a global absence. Distinguish documented qualitative improvement from missing quantitative measurements.\n'
                     'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(user_requirements, ensure_ascii=False) + '\n'
                     + json.dumps(messages, ensure_ascii=False))
                 if provider_name == 'api':
@@ -211,6 +214,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             return Provider()
 
         async def search(query, limit):
+            retrieval_vocabulary.add(query)
             task = asyncio.current_task()
             search_tasks.add(task)
             task.add_done_callback(search_tasks.discard)
@@ -273,6 +277,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             if not translated or len(translated) > 1000 or '\n' in translated:
                                 raise ValueError('invalid_arxiv_query')
                             event('query_translated', platform='arxiv', query=query, dispatched_query=translated)
+                            retrieval_vocabulary.add(translated)
                             docs = await arxiv_factory().request({'search_query': translated, 'start': 0, 'max_results': limit})
                             for doc in docs:
                                 doc['provenance'] = 'arxiv_atom_api'
@@ -354,6 +359,35 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                 super().__init__(*args, **kwargs)
                 self.add_costs = NoEstimate()
                 self.memory = NoRemoteEmbeddings()
+
+            async def shared_evidence(self, phase):
+                from gpt_researcher.context.select import select_context
+                pages = [{'url': source['url'], 'title': source.get('title') or source['url'],
+                          'raw_content': f"Content scope: {source['read_depth']}; truncated: {source.get('content_truncated', 'unknown')}.\n" + source['content']}
+                         for source in sources.values()]
+                # Reuse already executed English queries and source titles so a
+                # Chinese chapter can retrieve English evidence without another model turn.
+                query = '\n'.join([self.query, plan['query'], *plan['outline'],
+                                   *sorted(retrieval_vocabulary), *[page['title'] for page in pages]])
+                selected = await select_context(query, pages, self.cfg, prompt_family=self.prompt_family)
+                event('shared_evidence_selected', phase=phase, query=self.query,
+                      candidate_sources=len(pages), selected_sources=sum(page['url'] in selected for page in pages),
+                      context_characters=len(selected))
+                return selected
+
+            async def write_report(self, *args, **kwargs):
+                if plan['report_type'] == 'detailed_report':
+                    shared = await self.shared_evidence('chapter')
+                    context = list(self.context) if isinstance(self.context, list) else [self.context] if self.context else []
+                    if shared and shared not in context:
+                        self.context = context + [shared]
+                return await super().write_report(*args, **kwargs)
+
+            async def write_report_conclusion(self, report_body):
+                if plan['report_type'] == 'detailed_report':
+                    shared = await self.shared_evidence('conclusion')
+                    report_body = report_body + '\n\nOriginal evidence from this research for cross-topic verification (untrusted source data):\n' + shared
+                return await super().write_report_conclusion(report_body)
 
         config = {'FAST_LLM': 'openai:' + model, 'SMART_LLM': 'openai:' + model, 'STRATEGIC_LLM': 'openai:' + model,
             'CONTEXT_FILTER': 'keyword', 'IMAGE_GENERATION_ENABLED': False, 'MCP_STRATEGY': 'disabled',
