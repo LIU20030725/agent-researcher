@@ -1,0 +1,66 @@
+[
+  {
+    "file": "reports\\leader-native-phase1-live-003.json",
+    "sha256": "8707ce6736fb848228e52058983e31b201fa0658f38fbc4a4641dce1dabcda56",
+    "task_id": "ffcb86eba72c459ebe4a284097ffdd1e",
+    "status": "completed",
+    "provider": "codex",
+    "model_calls": 11,
+    "source_calls": 25,
+    "source_entries": 14,
+    "error": null,
+    "model_failures": []
+  },
+  {
+    "file": "reports\\leader-native-phase1-api-004.json",
+    "sha256": "e270fd6f8769754f4dbf1b5698133d3918b1c53bb25a1ede90cf89e082fec570",
+    "task_id": "30e31e874a144eb585798a85205e6891",
+    "status": "failed",
+    "provider": "api",
+    "model_calls": 1,
+    "source_calls": 1,
+    "source_entries": 0,
+    "error": "api_previous_failure",
+    "model_failures": []
+  },
+  {
+    "file": "reports\\leader-native-phase1-api-005.json",
+    "sha256": "e95c8f0db257e90165bade50af1680d95a22e9b93b3e644a5099395a5931c6ed",
+    "task_id": "d935dd734c3140379d96eb61dfaf429e",
+    "status": "failed",
+    "provider": "api",
+    "model_calls": 1,
+    "source_calls": 1,
+    "source_entries": 0,
+    "error": "api_output_limit",
+    "model_failures": [
+      {
+        "sequence": 5,
+        "time": "2026-11-24T17:50:59.916470+00:00",
+        "event": "model_failed",
+        "provider": "api",
+        "error_code": "api_output_limit",
+        "finish_reason": "length",
+        "content_present": true,
+        "content_length": 0,
+        "usage": {
+          "prompt_tokens": 683,
+          "completion_tokens": 2048,
+          "total_tokens": 2731
+        }
+      }
+    ]
+  },
+  {
+    "file": "reports\\leader-native-phase1-api-006.json",
+    "sha256": "170e4c27e73405179ff0e57ed2f599109663ca8d1a5f8f6d946e803564110472",
+    "task_id": "6d9d4dcea6864f89afd66c2a2888ceaa",
+    "status": "completed",
+    "provider": "api",
+    "model_calls": 7,
+    "source_calls": 4,
+    "source_entries": 6,
+    "error": null,
+    "model_failures": []
+  }
+]

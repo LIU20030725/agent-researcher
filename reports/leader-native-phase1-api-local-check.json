@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-24T17:46:01.492106+00:00",
+  "scope": "local configuration validation and DPAPI credential availability only",
+  "configuration_valid": true,
+  "credential_available": true,
+  "model": "deepseek-v4.1-flash-1017",
+  "base_url": "https://token.x2robot.com:13033/v1",
+  "network_calls": 0,
+  "model_calls": 0,
+  "source_sha256": "c3c973f8a42cef1586ca0c903228ad73858351a7c10d9a26c0d514d1dbf1fc94",
+  "limits": "Does not verify gateway availability, model authorization, response quality or runtime billing. Secret was not printed or persisted."
+}

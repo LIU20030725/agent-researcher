@@ -1,0 +1,223 @@
+{
+  "scope": "Independent MCP stdio client; not Codex Desktop tool activation",
+  "service_url": "http://127.0.0.1:8774",
+  "database": "H:\\codex\\skill插件安装\\research-codex\\state\\phase1-044-isolated.sqlite3",
+  "operations": [
+    "initialize",
+    "list_tools",
+    "get_native_research"
+  ],
+  "mutating_tools_called": [],
+  "requested_task_id": "6d9d4dcea6864f89afd66c2a2888ceaa",
+  "status": "passed",
+  "desktop_tools_activated": "not_tested",
+  "launcher_sha256": "c4bc68cb859e3a40e376275a73f9e5624f2c0e79fba1ae3092ad5f69ff5f268b",
+  "mcp_server_sha256": "c7668023c53c2a7de7d175ff75735dc4aa07e013070c482c7b957de03af5d2ae",
+  "protocol_version": "2025-03-26",
+  "server_name": "codex-research-local",
+  "tool_count": 17,
+  "native_tools_visible": {
+    "prepare_native_research": true,
+    "start_native_research": true,
+    "get_native_research": true,
+    "cancel_native_research": true
+  },
+  "native_tool_schemas": {
+    "prepare_native_research": {
+      "properties": {
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "outline": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outline",
+          "type": "array"
+        },
+        "sources": {
+          "items": {
+            "enum": [
+              "web",
+              "arxiv"
+            ],
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "language": {
+          "default": "chinese",
+          "enum": [
+            "chinese",
+            "english"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "max_results": {
+          "default": 3,
+          "title": "Max Results",
+          "type": "integer"
+        },
+        "region": {
+          "default": "",
+          "title": "Region",
+          "type": "string"
+        },
+        "date_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date From"
+        },
+        "date_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date To"
+        },
+        "hard_conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Hard Conditions",
+          "type": "array"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "report_type": {
+          "default": "research_report",
+          "enum": [
+            "research_report",
+            "detailed_report",
+            "deep"
+          ],
+          "title": "Report Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "outline",
+        "sources"
+      ],
+      "title": "prepare_native_researchArguments",
+      "type": "object"
+    },
+    "start_native_research": {
+      "properties": {
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "expected_hash": {
+          "title": "Expected Hash",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "confirmed": {
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "provider": {
+          "default": "codex",
+          "enum": [
+            "codex",
+            "api"
+          ],
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id",
+        "expected_hash",
+        "model",
+        "idempotency_key",
+        "confirmed"
+      ],
+      "title": "start_native_researchArguments",
+      "type": "object"
+    },
+    "get_native_research": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "title": "get_native_researchArguments",
+      "type": "object"
+    },
+    "cancel_native_research": {
+      "properties": {
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id"
+      ],
+      "title": "cancel_native_researchArguments",
+      "type": "object"
+    }
+  },
+  "task": {
+    "task_id": "6d9d4dcea6864f89afd66c2a2888ceaa",
+    "status": "completed",
+    "provider": "api",
+    "source_count": 6,
+    "source_platforms": [
+      "arxiv"
+    ],
+    "source_read_depths": [
+      "abstract"
+    ],
+    "report_characters": 1335,
+    "event_count": 63
+  },
+  "stdio_processes": [
+    {
+      "pid": 28768,
+      "returncode": 1
+    }
+  ],
+  "stdio_cleanup_complete": true
+}

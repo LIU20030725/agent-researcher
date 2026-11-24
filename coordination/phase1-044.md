@@ -27,3 +27,7 @@
 - core 当前优先修复 challenge 被误记正文、arxiv去重、读取截断元数据，tests 离线回归，audit 补简洁平台/读取状态显示；随后补 API统一路径，先确认契约再接UI。
 - 不更改003历史，真实调用只由root协调，避免重复模型消耗。
 - 新独立验收会话01a20e9e-3a7c-7042-872c-c5d5d6fc8806首轮完成，判定阶段未通过，详见reports/acceptance-phase1-independent.html。该结论针对其冻结材料，修复后需新证据。
+
+当前运行替换：旧隔离session45022已在任务全terminal后停止；新8774 PID21572/session77308健康hash匹配（e083642后端）。API004 task30e31e874a144eb585798a85205e6891已failed，无活跃研究。core补API首错诊断，tests补必要分支，audit前端5296a26 build就绪未启动。
+
+最新运行（前述PID仅历史）：隔离8774 PID32052/session34623，使用原隔离DB及work/phase1-model-config.local.json（单次8192，原配置2048未变）；API006已completed。worker当前c8586b3b35176cd5dbec9c38247b4ffc38938efbbb6cf3e13db9483f385ca559，health加载同冻结。MCP只读实际probe已通过native4列举及006回读、SDK子进程清理；不等同桌面插件激活。Codex详细007 task2ec7c20d8ba34286a06dacd10d273bef正在执行，观察器session53152，勿重复启动。前端最新build WPB3Yp-a0xkhqKL-I5xfg，3100未启动；启动说明reports/phase1-start-and-activate-005.html。

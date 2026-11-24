@@ -1,0 +1,18 @@
+{
+  "port": 8774,
+  "pid": 21572,
+  "db": "state/phase1-044-isolated.sqlite3",
+  "health": {
+    "status": "ok",
+    "mode": "metadata-default-model-opt-in",
+    "paid_sources": false,
+    "build_hash": "e12ca16f55a380ef0d48a5387abf21fc3ae0df43612141c5b2851b09464567fe",
+    "instance_id": "ba329cd03796949f22f7bdfac63aae0aa0ac912760a2c6c42a78bab557b913c9",
+    "ui_build_hash": "0fa02ee1e23be0d0ef43e2922fcac807d9096a2ab393c722b19a3feeadf946b7",
+    "upstream_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433"
+  },
+  "build_match": true,
+  "frontend_build_id": "Qh3FaBnEcfSGdWWkwL-pU",
+  "frontend_running": false,
+  "upstream_note": "health upstream_commit is old base constant; patched upstream must be checked separately"
+}

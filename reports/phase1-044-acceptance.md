@@ -32,3 +32,15 @@
 - 8d503bb：原生GPTR调用链受控transport的worker11项通过，含同论文跨渠道归并、正文代表升级及反向不降级。PDF为fixture，不证明新增真实PDF读取能力。
 - 8d503bb意外包含core预暂存的15行内容升级源码；代码由core编写、tests独立测试，保留提交历史并禁止后续共享index整批提交。
 - 以上不覆盖真实模型措辞、浏览器、活跃宿主MCP工具列表或API新路径，仍需最终验收。
+
+## API 首次真实验证 004
+
+隔离服务已切至 PID21572/session77308，8774同一隔离库；health build_hash匹配当前Python源码，主8765未操作。API task `30e31e874a144eb585798a85205e6891` 已failed：1次实际模型启动，返回用量prompt683/completion2048/total2731，没有取得来源或报告。最终错误api_previous_failure掩盖原始错误，不能推断为密钥/网关/输出上限某一种原因。已派core补安全原始错误诊断，不自动重试、不自动更改输出配置。原始证据leader-native-phase1-api-004.json/HTML，观察器34650 exit0代表记录完成，不代表研究成功。
+
+离线补充55b7528共worker16/APIprovider10/coordinator3通过；前端5296a26组件24/typecheck/build成功，BUILD_ID Qh3FaBnEcfSGdWWkwL-pU，尚未启动或浏览器验证。原始Codex003与新API004分别归因，不互相替代。
+
+## API 005/006 真实证据
+
+005 task d935dd734c3140379d96eb61dfaf429e失败，受控诊断证实finish_reason=length、正文长度0、输出用量2048。006使用隔离配置work/phase1-model-config.local.json将单次上限设8192（原配置未改），task6d9d4dcea6864f89afd66c2a2888ceaa已完成，7模型调用、4来源操作、6个去重论文摘要。root逐条核对报告使用的2005.09068与2504.14739摘要，原理/形状/定制局限有支持，未虚称已读全文。
+
+报告仍将每次查询max_results=2误当整体引用上限并输出内部参数；a9e2b12已移除模型需求视图中的该执行参数，实际检索cap不变，等待针对性回归/新模式真实验证。006只证明API标准+arxiv这一路；不证明API公开网页、详细/深入真实效果或桌面MCP已激活。运行hash索引见leader-native-phase1-run-index.json。
