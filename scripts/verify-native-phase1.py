@@ -71,6 +71,15 @@ async def main(args):
         else:
             if output.exists():
                 raise ValueError('Output already exists; use its task_id with --task-id, never duplicate a launch.')
+            if provider == 'api':
+                configuration = await client.get('/api/native/api-status')
+                configuration.raise_for_status()
+                config = configuration.json()
+                if not config.get('credential_present') or config.get('model') != args.model:
+                    raise ValueError('API configuration unavailable or model mismatch; no research launched.')
+                snapshot = {key: config[key] for key in ('base_url', 'model', 'max_output_tokens')}
+                result['api_config'] = snapshot
+                result['api_config_hash'] = hashlib.sha256(json.dumps(snapshot, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
             plan_response = await client.post('/api/native/plans', json={'query': args.query, 'purpose': '第一阶段真实闭环验证，简短回答且保留出处',
                 'outline': ['核心结论', '方案与依据', '局限与来源'], 'sources': args.sources.split(','), 'max_results': 2,
                 'report_type': report_type})

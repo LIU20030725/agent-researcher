@@ -21,6 +21,7 @@ def api_status():
         if address.scheme != 'https' or not address.hostname or address.username or address.password or address.query or address.fragment:
             raise ValueError()
         return {'provider': 'api', 'model': data['model'], 'base_url': data['base_url'],
+                'max_output_tokens': data['max_output_tokens'],
                 'credential_present': bool(os.environ.get(data['api_key_env'])) or (ROOT / 'work/model-gateway-key.dpapi').is_file(),
                 'verified': False, 'search_backend': 'duckduckgo_html_and_arxiv'}
     except Exception:
