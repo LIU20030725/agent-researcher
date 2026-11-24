@@ -1,0 +1,27 @@
+{
+  "scope": "offline actual NativeCodex protocol methods; fake RPC/events; no live search/model",
+  "checks": [
+    {
+      "name": "ordinary",
+      "status": "pass"
+    },
+    {
+      "name": "native_search",
+      "status": "pass"
+    },
+    {
+      "name": "no_search_event",
+      "status": "pass"
+    },
+    {
+      "name": "unexpected_tool",
+      "status": "pass"
+    },
+    {
+      "name": "concurrent_failure_latch",
+      "status": "pass"
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "3d05b4c3f87da03e854ce8c4806970e73c1f89e6d6cd852c0ea0423f43958e84"
+}

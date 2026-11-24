@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><h1>Coordinator offline verification</h1><p>Run .venv/Scripts/python tests/testing_phase1_coordinator.py. Isolated SQLite, fake process, zero live model/source calls. Failures remain open until application fix and rerun.</p><pre>{
+  &quot;scope&quot;: &quot;actual coordinator/SQLite; fake child output; not GPTR lifecycle or ASGI acceptance&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;snapshot&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;wrong_hash&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;idempotency&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;env&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;recover&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;cancel_queued&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;error&quot;: &quot;CancelledError: &quot;
+    },
+    {
+      &quot;name&quot;: &quot;cancel_running&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;3c30bb4ade9d972948eb9add94a711821d49bb53af534efaaf5d464ebbe50a33&quot;
+}</pre>

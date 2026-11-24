@@ -1,0 +1,55 @@
+{
+  "scope": "actual ASGI and SQLite; held execution, no GPTR or process; no browser origin/proxy acceptance",
+  "checks": [
+    {
+      "name": "invalid_date",
+      "status": "pass"
+    },
+    {
+      "name": "reversed",
+      "status": "pass"
+    },
+    {
+      "name": "unsupported_source",
+      "status": "pass"
+    },
+    {
+      "name": "unsupported_mode",
+      "status": "pass"
+    },
+    {
+      "name": "unknown_field",
+      "status": "pass"
+    },
+    {
+      "name": "cross_origin_rejected",
+      "status": "pass"
+    },
+    {
+      "name": "not_confirmed",
+      "status": "pass"
+    },
+    {
+      "name": "stale_hash",
+      "status": "pass"
+    },
+    {
+      "name": "fixed_plan_idempotency",
+      "status": "pass"
+    },
+    {
+      "name": "cancel_route",
+      "status": "pass"
+    },
+    {
+      "name": "missing_task",
+      "status": "pass"
+    }
+  ],
+  "network_attempts": [],
+  "dispatches": 1,
+  "hashes": {
+    "research_service/app.py": "32a2968f0fe2d542dcedd592769e093b88f3a5b7ac0dc32837c9afb5ca948fd6",
+    "research_service/native_research.py": "36667b7a021571f3997067ecb2258aa7a50fce01957ee2e91cf38c005141a2d9"
+  }
+}

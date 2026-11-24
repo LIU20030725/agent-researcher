@@ -1,0 +1,72 @@
+<!doctype html><meta charset="utf-8"><h1>Real GPTR offline lifecycle</h1><p>Run .venv/Scripts/python tests/testing_phase1_worker.py. Mock model outputs and source responses; actual upstream agent/conductor/writer execution recorded. No live semantics or UI acceptance.</p><pre>{
+  &quot;scope&quot;: &quot;real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;web_dynamic&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 6,
+      &quot;searches&quot;: 3,
+      &quot;reads&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;arxiv_only&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 6,
+      &quot;searches&quot;: 0,
+      &quot;reads&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;read_fail&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 5,
+      &quot;searches&quot;: 3,
+      &quot;reads&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;unknown_citation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 6,
+      &quot;searches&quot;: 3,
+      &quot;reads&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;missing_citation&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 6,
+      &quot;searches&quot;: 3,
+      &quot;reads&quot;: 3
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;native_method_trace&quot;: [
+    [
+      &quot;upstream\\gpt_researcher\\actions\\report_generation.py&quot;,
+      &quot;generate_report&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\agent.py&quot;,
+      &quot;conduct_research&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\agent.py&quot;,
+      &quot;write_report&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\skills\\researcher.py&quot;,
+      &quot;_search_relevant_source_urls&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\skills\\researcher.py&quot;,
+      &quot;conduct_research&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\skills\\researcher.py&quot;,
+      &quot;plan_research&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\skills\\writer.py&quot;,
+      &quot;write_report&quot;
+    ]
+  ],
+  &quot;source_sha256&quot;: &quot;0c539db465b1933fa2fb184f46104a2504cb6508246a52c1f9d8fe569a85a46f&quot;
+}</pre>

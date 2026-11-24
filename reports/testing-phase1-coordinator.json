@@ -1,0 +1,35 @@
+{
+  "scope": "actual coordinator/SQLite; fake child output; not GPTR lifecycle or ASGI acceptance",
+  "checks": [
+    {
+      "name": "snapshot",
+      "status": "pass"
+    },
+    {
+      "name": "wrong_hash",
+      "status": "pass"
+    },
+    {
+      "name": "idempotency",
+      "status": "pass"
+    },
+    {
+      "name": "env",
+      "status": "pass"
+    },
+    {
+      "name": "recover",
+      "status": "pass"
+    },
+    {
+      "name": "cancel_queued",
+      "status": "pass"
+    },
+    {
+      "name": "cancel_running",
+      "status": "pass"
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "57cb21dc998b0bc9b069d27e7e403ed0f0f989bf4b94c27481e1ab3911d24df6"
+}

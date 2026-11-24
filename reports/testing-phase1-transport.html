@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Phase1 transport</title><h1>Offline transport verification</h1><p>Run .venv/Scripts/python tests/testing_phase1_transport.py. Actual transport methods, mocked RPC and events. No account, process, source or model calls; not end-to-end acceptance.</p><pre>{
+  &quot;scope&quot;: &quot;offline actual NativeCodex protocol methods; fake RPC/events; no live search/model&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;ordinary&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;native_search&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;no_search_event&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;unexpected_tool&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;concurrent_failure_latch&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;3d05b4c3f87da03e854ce8c4806970e73c1f89e6d6cd852c0ea0423f43958e84&quot;
+}</pre>

@@ -1,0 +1,100 @@
+"""Real upstream GPTResearcher lifecycle, fake external Codex/Web/arXiv boundaries."""
+import asyncio,hashlib,html,json,os,sys,traceback
+from pathlib import Path
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'upstream'))
+from offline_transport_guard import deny_external_network
+from research_service.native_worker import execute
+checks=[];network=[];ctx={};traced=set()
+
+def profile(frame,event,arg):
+    if event=='call' and 'gpt_researcher' in frame.f_code.co_filename:
+        if frame.f_code.co_name in ('conduct_research','write_report','generate_report','plan_research','_search_relevant_source_urls'):
+            traced.add((str(Path(frame.f_code.co_filename).relative_to(ROOT)),frame.f_code.co_name))
+
+class Client:
+    def __init__(self,event):self.event=event;self.failed=False
+    async def __aenter__(self):return self
+    async def __aexit__(self,*args):pass
+    async def complete(self,model,prompt,search=False):
+        ctx['prompts'].append(prompt)
+        if search:
+            ctx['searches'].append(prompt)
+            url='https://example.org/source-'+str(len(ctx['searches']))
+            return {'sources':[{'url':url,'title':'Fixture tactile evidence','snippet':'Tactile fixture metadata only'}]}
+        if prompt.startswith('Convert this research question'):
+            return 'all:tactile AND all:sensor'
+        if '"server"' in prompt or '\\"server\\"' in prompt or 'agent_role_prompt' in prompt:
+            return json.dumps({'server':'Research Agent','agent_role_prompt':'Research tactile sensors from supplied evidence.'})
+        if 'search queries' in prompt.lower() or 'search_queries' in prompt.lower():
+            return json.dumps(['tactile sensor fixture alpha','tactile sensor fixture beta'])
+        if 'Write a research report in ' in prompt:
+            ctx['write_prompt']=prompt
+            url=ctx['read_urls'][0]
+            text='# Overview\nFixture tactile evidence. [Source]('+url+')\n\n## Comparison\nFixture comparison.'
+            if ctx['mode']=='unknown_citation':text+='\n[Invented](https://invented.example/not-read)'
+            if ctx['mode']=='missing_citation':text='# Overview\nFixture without citations.'
+            return text
+        ctx['unhandled'].append(prompt[:250])
+        raise AssertionError('unhandled fixture model prompt: '+prompt[:250])
+
+class Web:
+    async def fetch(self,url,query):
+        ctx['read_urls'].append(url)
+        if ctx['mode']=='read_fail':raise ValueError('fixture inaccessible')
+        return {'url':url,'title':'Fixture tactile source','platform':'web','read_depth':'full_text','content':'Tactile sensor fixture evidence '+query+' supports a comparison of sensor materials.','published_at':'2026-01-01'}
+
+class Arxiv:
+    async def request(self,params):
+        ctx['arxiv'].append(params)
+        url='https://arxiv.org/abs/2601.00001';ctx['read_urls'].append(url)
+        return [{'url':url,'title':'Tactile research','platform':'arxiv','read_depth':'abstract','description':'Tactile sensor fixture abstract compares sensor materials.'}]
+
+async def case(mode):
+    ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],arxiv=[],unhandled=[],events=[])
+    plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
+    def event(name,**fields):ctx['events'].append({'event':name,**fields})
+    try:
+        result=await execute({'plan':plan,'model':'fixture-model'},event,client_factory=Client,web_factory=Web,arxiv_factory=Arxiv)
+    except ValueError as e:
+        if mode=='unknown_citation':assert str(e)=='report_unknown_source_citations';return
+        if mode=='missing_citation':assert str(e)=='report_missing_source_citations';return
+        if mode=='read_fail':
+            assert str(e)=='research_no_usable_sources'
+            assert any(e['event']=='source_candidate' for e in ctx['events'])
+            assert not any(e['event'] in ('source','report') for e in ctx['events'])
+            return
+        raise
+    assert mode!='unknown_citation','unknown source accepted'
+    names=[e['event'] for e in ctx['events']]
+    assert names.index('gptr_conduct_started')<names.index('gptr_conduct_completed')<names.index('gptr_write_started')<names.index('report')
+    assert result['sources'] and result['report']
+    assert any('alpha' in p for p in ctx['searches']) if mode!='arxiv_only' else not ctx['searches']
+    assert ('upstream\\gpt_researcher\\agent.py','conduct_research') in traced
+    assert any('skills\\researcher.py' in p and n=='conduct_research' for p,n in traced)
+    assert any('skills\\writer.py' in p for p,n in traced)
+    assert ctx['read_urls'][0] in ctx['write_prompt']
+    assert 'China' in ctx['write_prompt'] and 'open hardware' in ctx['write_prompt'] and 'medical' in ctx['write_prompt'] and '2025-01-01' in ctx['write_prompt']
+    if mode=='read_fail':
+        assert all(s['read_depth']=='search_excerpt' for s in result['sources'])
+        assert all('unverified_excerpt' in s['provenance'] for s in result['sources'])
+        assert 'Content scope: search_excerpt' in ctx['write_prompt']
+    if mode=='arxiv_only':assert ctx['arxiv'] and all(s['read_depth']=='abstract' for s in result['sources'])
+
+async def main():
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation'):
+        try:
+            await asyncio.wait_for(case(mode),20)
+            checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})
+        except BaseException as e:
+            checks.append({'name':mode,'status':'fail','error':str(e),'unhandled':ctx.get('unhandled',[]),'traceback':traceback.format_exc()[-6000:]})
+
+with deny_external_network(network),patch('asyncio.create_subprocess_exec',side_effect=AssertionError('process prohibited')):
+    sys.setprofile(profile)
+    try:asyncio.run(main())
+    finally:sys.setprofile(None)
+result={'scope':'real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI','checks':checks,'network_attempts':network,'native_method_trace':sorted(traced),'source_sha256':hashlib.sha256((ROOT/'research_service/native_worker.py').read_bytes()).hexdigest()}
+out=ROOT/'reports/testing-phase1-worker'
+out.with_suffix('.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+out.with_suffix('.html').write_text('<!doctype html><meta charset="utf-8"><h1>Real GPTR offline lifecycle</h1><p>Run .venv/Scripts/python tests/testing_phase1_worker.py. Mock model outputs and source responses; actual upstream agent/conductor/writer execution recorded. No live semantics or UI acceptance.</p><pre>'+html.escape(json.dumps(result,ensure_ascii=False,indent=2))+'</pre>',encoding='utf-8')
+print(json.dumps(result,ensure_ascii=False));sys.exit(int(bool(network) or any(c['status']=='fail' for c in checks)))

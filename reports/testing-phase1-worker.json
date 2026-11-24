@@ -1,0 +1,72 @@
+{
+  "scope": "real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI",
+  "checks": [
+    {
+      "name": "web_dynamic",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 3
+    },
+    {
+      "name": "arxiv_only",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 0,
+      "reads": 3
+    },
+    {
+      "name": "read_fail",
+      "status": "pass",
+      "model_calls": 5,
+      "searches": 3,
+      "reads": 3
+    },
+    {
+      "name": "unknown_citation",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 3
+    },
+    {
+      "name": "missing_citation",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 3
+    }
+  ],
+  "network_attempts": [],
+  "native_method_trace": [
+    [
+      "upstream\\gpt_researcher\\actions\\report_generation.py",
+      "generate_report"
+    ],
+    [
+      "upstream\\gpt_researcher\\agent.py",
+      "conduct_research"
+    ],
+    [
+      "upstream\\gpt_researcher\\agent.py",
+      "write_report"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\researcher.py",
+      "_search_relevant_source_urls"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\researcher.py",
+      "conduct_research"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\researcher.py",
+      "plan_research"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\writer.py",
+      "write_report"
+    ]
+  ],
+  "source_sha256": "0c539db465b1933fa2fb184f46104a2504cb6508246a52c1f9d8fe569a85a46f"
+}

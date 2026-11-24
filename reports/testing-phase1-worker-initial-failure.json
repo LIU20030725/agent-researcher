@@ -1,0 +1,98 @@
+{
+  "scope": "real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI",
+  "checks": [
+    {
+      "name": "web_dynamic",
+      "status": "fail",
+      "error": "TEST external network prohibited",
+      "unhandled": [],
+      "traceback": "ns.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 779, in urlopen\n    self._prepare_proxy(conn)\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 1074, in _prepare_proxy\n    conn.connect()\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 827, in connect\n    self.sock = sock = self._new_conn()\n                       ^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\util\\connection.py\", line 60, in create_connection\n    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\offline_transport_guard.py\", line 8, in deny\n    def deny(*a,**kw):attempts.append({'type':'unmocked_socket_or_dns'});raise RuntimeError('TEST external network prohibited')\n                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: TEST external network prohibited\n"
+    },
+    {
+      "name": "arxiv_only",
+      "status": "fail",
+      "error": "TEST external network prohibited",
+      "unhandled": [],
+      "traceback": "ns.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 779, in urlopen\n    self._prepare_proxy(conn)\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 1074, in _prepare_proxy\n    conn.connect()\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 827, in connect\n    self.sock = sock = self._new_conn()\n                       ^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\util\\connection.py\", line 60, in create_connection\n    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\offline_transport_guard.py\", line 8, in deny\n    def deny(*a,**kw):attempts.append({'type':'unmocked_socket_or_dns'});raise RuntimeError('TEST external network prohibited')\n                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: TEST external network prohibited\n"
+    },
+    {
+      "name": "read_fail",
+      "status": "fail",
+      "error": "TEST external network prohibited",
+      "unhandled": [],
+      "traceback": "ns.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 779, in urlopen\n    self._prepare_proxy(conn)\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 1074, in _prepare_proxy\n    conn.connect()\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 827, in connect\n    self.sock = sock = self._new_conn()\n                       ^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\util\\connection.py\", line 60, in create_connection\n    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\offline_transport_guard.py\", line 8, in deny\n    def deny(*a,**kw):attempts.append({'type':'unmocked_socket_or_dns'});raise RuntimeError('TEST external network prohibited')\n                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: TEST external network prohibited\n"
+    },
+    {
+      "name": "unknown_citation",
+      "status": "fail",
+      "error": "TEST external network prohibited",
+      "unhandled": [],
+      "traceback": "ns.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\requests\\adapters.py\", line 696, in send\n    resp = conn.urlopen(\n           ^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 779, in urlopen\n    self._prepare_proxy(conn)\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connectionpool.py\", line 1074, in _prepare_proxy\n    conn.connect()\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 827, in connect\n    self.sock = sock = self._new_conn()\n                       ^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\connection.py\", line 239, in _new_conn\n    sock = connection.create_connection(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\.venv\\Lib\\site-packages\\urllib3\\util\\connection.py\", line 60, in create_connection\n    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\offline_transport_guard.py\", line 8, in deny\n    def deny(*a,**kw):attempts.append({'type':'unmocked_socket_or_dns'});raise RuntimeError('TEST external network prohibited')\n                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: TEST external network prohibited\n"
+    }
+  ],
+  "network_attempts": [
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    },
+    {
+      "type": "unmocked_socket_or_dns"
+    }
+  ],
+  "native_method_trace": [
+    [
+      "upstream\\gpt_researcher\\agent.py",
+      "conduct_research"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\researcher.py",
+      "conduct_research"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\researcher.py",
+      "plan_research"
+    ]
+  ],
+  "source_sha256": "69c96db67acad11a9c857071c5389dabd6d8fafe77e78d75917b2d050e44f25f"
+}
