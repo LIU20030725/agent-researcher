@@ -1,0 +1,53 @@
+{
+  "scope": "read-only local saved report and source.content semantic review; no external verification or calls",
+  "result": "partial_support_with_actionable_findings",
+  "inputs": {
+    "leader-native-phase1-codex-detailed-007.json": {
+      "sha256": "631dce7941cc1fa4c78bdba3ed5a0a1bcdeb5d2e3759bc5329203085b26d7ee2",
+      "task_id": "2ec7c20d8ba34286a06dacd10d273bef",
+      "report_characters": 18263,
+      "saved_sources": 16,
+      "read_depths": [
+        "abstract"
+      ]
+    },
+    "leader-native-phase1-api-006.json": {
+      "sha256": "170e4c27e73405179ff0e57ed2f599109663ca8d1a5f8f6d946e803564110472",
+      "task_id": "6d9d4dcea6864f89afd66c2a2888ceaa",
+      "report_characters": 1335,
+      "saved_sources": 6,
+      "read_depths": [
+        "abstract"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "007-P1",
+      "severity": "P1",
+      "issue": "cross-section global absence claim contradicts stored HySenSe abstract and own introduction",
+      "source_url": "https://arxiv.org/abs/2211.04571",
+      "action": "distinguish qualitative reported improvement from missing process details and quantitative lifetime metrics; reconcile conclusion with all saved positive evidence"
+    },
+    {
+      "id": "006-P2",
+      "severity": "P2",
+      "issue": "max_results=2 described as global reason for only two references despite six stored sources",
+      "action": "remove internal per-query parameter from report and describe cited subset honestly"
+    }
+  ],
+  "supported": [
+    "007 principle and specific Svelte structure",
+    "007 optical optimization and Taxim claims",
+    "007 GelLink and force estimation/simulation directions",
+    "sampled numeric attribution",
+    "006 two main citations"
+  ],
+  "limits": [
+    "not full factual verification",
+    "no original-page or full-paper checks",
+    "no request-context diagnosis",
+    "not new-chat end-to-end acceptance",
+    "headings handled separately"
+  ]
+}
