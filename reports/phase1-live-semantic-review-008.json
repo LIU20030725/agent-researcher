@@ -1,0 +1,38 @@
+{
+  "scope": "read-only local semantic review; no external verification",
+  "input": "reports\\leader-native-phase1-mcp-deep-008.json",
+  "sha256": "da93eda8956302fa1b8252ff448e75678987ca58a4dc8e4d76c6761c724a9a33",
+  "task_id": "f8180ce55c4e427085b3463e4f6c27e9",
+  "status": "completed",
+  "model_calls": 107,
+  "source_calls": 125,
+  "report_characters": 3315,
+  "sources": 45,
+  "source_hashes": {
+    "native_api.py": "5d8c4e5ef16e822d2275864e6b0ed71b55a46d7bb93494173e8167840f664912",
+    "native_codex.py": "8c3f153b06c7429309db1ea7d9fdee8e7755fea677c9df198a9ec266166f1ace",
+    "native_research.py": "193763bd508493be080fdff3f410ec4d43e2c886f08c10c6965989bd0a606a1b",
+    "native_worker.py": "fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b"
+  },
+  "result": "targeted_semantic_checks_pass_with_minor_wording_limits",
+  "checks": {
+    "hysense_qualitative": true,
+    "durability_load_and_frequency": true,
+    "sample_counts_and_censored_endpoints": true,
+    "cross_source_numeric_boundaries": true,
+    "source_scope_and_truncation": true,
+    "no_unsupported_author_names_observed": true,
+    "no_internal_fields_observed": true
+  },
+  "minor_limits": [
+    "institutional bibliography page is not conference official page",
+    "maintenance downtime reduction is engineering direction without measured economic comparison"
+  ],
+  "not_covered": [
+    "external source authenticity",
+    "UI",
+    "current Desktop MCP activation",
+    "new cancellation code b5605af",
+    "whole-project acceptance"
+  ]
+}
