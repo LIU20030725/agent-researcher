@@ -1,0 +1,21 @@
+# 基线 044 第一阶段执行协调
+
+用户授权：先实现 GPT Researcher 接入 Codex 的真实调研闭环，代码交子 Agent，root 协调验收；完成后新开会话测试，阶段验收后再推进。无新增付费服务。统一基线 reports/development-baseline-044.md 优先于旧 AGENTS 历史里程碑。
+
+本批临时 ownership：phase1_core 负责 research_service/ 和必要依赖声明；phase1_tests 负责 tests/ 与 reports/testing-phase1-*；phase1_audit 只读协议审计及 reports/phase1-audit-*。root 协调、审查、真实调用和隔离环境验收。未经协调不得改其他 agent 文件。
+
+当前初查：主服务 8765 PID 12584；3100 无监听。保留主服务和主 SQLite，不以旧服务执行新代码。工作区大量历史未跟踪报告及两份既有修改不清理、不批量提交。
+
+发现：codex_research.py 为固定 3/4 回合，自研流程；gptr_worker.py 仅 SavedEvidenceRetriever。两者不能作为原生动态 GPTR 闭环已实现证据。需保留旧任务语义，通过清晰的新路径集成。
+
+第一阶段必要证据：固定确认方案→原生 conduct_research/write_report 生命周期→动态查询→真实来源内容→Codex 模型分析/写作→持久化出处报告及实际进度；原生搜索桥接单独判定；不接受 mock/保存池/自研循环替代。独立 API 能力保留，不自动调用网关计费。真实 Codex 调用由 root 使用既有授权协调，其他 agent 先离线。
+
+用户明确要求功能完成后新开测试会话，当前开发期测试不替代该独立阶段。未达到标准不进入后续平台扩展。
+
+当前核对：.venv Python 3.12.11，gpt-researcher 0.17.0，langchain-core 1.8.4。audit 无 turn 检查 CLI 0.153.4、ChatGPT 授权可用，返回模型列表（不记录凭据）。root 单次 arXiv 免费 API 探测 all:tactile AND all:sensor、max_results=1 返回一条题录/description；仅来源可用性，不是全文或研究闭环证明。
+
+扩展 ownership：phase1_core 可修改 upstream/gpt_researcher/utils/llm.py 的 Provider 重试配置，保持旧路径默认行为，native Provider 设置一次以避免隐藏重派发。依旧不允许自行真实模型调用。
+
+运行记录：root真实单次transport搜索已完成，reports/leader-native-phase1-transport.json/HTML保存webSearch原始结果；原始结果可用后实现了URL绑定。隔离后端8774(session61384,PID7640)使用state/phase1-044-isolated.sqlite3；首次完整任务b15d1723cef247aca10be11638660ef9导入阶段停滞，独立进程定位Windows NumPy导入与阻塞stdin线程冲突；root取消任务后model_calls/source_calls均0，41416/36232及子进程消失。修复改为私有取消文件和异步轮询，待验证后重启隔离后端重跑，不覆盖首次失败证据。
+
+前端6639346独立构建.next-native BUILD_ID 5HRcoEsyCu3X7KABbneCz。root使用该构建、RESEARCH_UI_BACKEND=8774、ALLOW_WRITES=1启动npm run start被自动审批blocked by policy拒绝；已明确请用户手动执行，未变换端口/命令绕过。浏览器验收待用户启动。主8765保持不变。
