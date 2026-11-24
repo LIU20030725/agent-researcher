@@ -36,10 +36,10 @@ def transport(items):
     return client, calls
 
 
-def done(text, search=False, extra=None):
+def done(text, search=False, extra=None, raw_results=None):
     rows = []
     if search:
-        rows.append({'method': 'item/completed', 'params': {'threadId': 't', 'item': {'type': 'webSearch', 'action': {'type': 'search', 'query': 'fixture'}}}})
+        rows.append({'method': 'item/completed', 'params': {'threadId': 't', 'item': {'type': 'webSearch', 'action': {'type': 'search', 'query': 'fixture'}, 'results':raw_results}}})
     if extra:
         rows.append({'method': 'item/completed', 'params': {'threadId': 't', 'item': {'type': extra}}})
     rows.extend([
@@ -61,8 +61,9 @@ async def ordinary():
 
 async def native_search():
     data = {'sources': [{'url': 'https://example.org/a', 'title': 'fixture', 'snippet': 'preview'}]}
-    c, calls = transport(done(data, search=True))
-    assert await c.complete('fixture-model', 'fixture', search=True) == data
+    c, calls = transport(done(data, search=True,raw_results=[{'type':'text_result',**data['sources'][0]}]))
+    result=await c.complete('fixture-model', 'fixture', search=True)
+    assert result['sources'] == data['sources'] and result['provenance']=='codex_native_web_search_results'
     assert next(p for m,p in calls if m=='thread/start')['config']['web_search'] == 'live'
 
 
@@ -94,6 +95,22 @@ async def unexpected_tool():
     assert c.failed
 
 
+async def fabricated_search_url():
+    model={'sources':[{'url':'https://invented.example/fake','title':'invented','snippet':'invented'},{'url':'https://example.org/actual','title':'MODEL_CHANGED','snippet':'MODEL_CHANGED'}]}
+    raw=[{'type':'text_result','url':'https://example.org/actual','title':'Actual tool title','snippet':'Actual tool snippet'}]
+    c,calls=transport(done(model,search=True,raw_results=raw))
+    result=await c.complete('fixture-model','fixture',search=True)
+    assert result['sources']==[{k:raw[0][k] for k in ('url','title','snippet')}]
+
+
+async def missing_native_results():
+    c,calls=transport(done({'sources':[{'url':'https://example.org/a','title':'x','snippet':'x'}]},search=True))
+    try:await c.complete('fixture-model','fixture',search=True)
+    except CodexError as e:assert str(e)=='native_search_results_unavailable'
+    else:raise AssertionError('model-only source accepted')
+    assert c.failed
+
+
 async def concurrent_failure_latch():
     c = NativeCodex()
     entered, release = asyncio.Event(), asyncio.Event()
@@ -117,7 +134,7 @@ async def concurrent_failure_latch():
 
 
 async def main():
-    for fn in (ordinary, native_search, no_search_event, unexpected_tool, concurrent_failure_latch):
+    for fn in (ordinary, native_search, no_search_event, unexpected_tool, concurrent_failure_latch, fabricated_search_url, missing_native_results):
         try:
             await fn()
             checks.append({'name': fn.__name__, 'status':'pass'})

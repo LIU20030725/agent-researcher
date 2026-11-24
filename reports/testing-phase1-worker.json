@@ -35,6 +35,13 @@
       "model_calls": 6,
       "searches": 3,
       "reads": 3
+    },
+    {
+      "name": "large_context",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 3
     }
   ],
   "network_attempts": [],
@@ -68,5 +75,12 @@
       "write_report"
     ]
   ],
-  "source_sha256": "0c539db465b1933fa2fb184f46104a2504cb6508246a52c1f9d8fe569a85a46f"
+  "source_sha256": "aa3e6412067f5d20f71da81d62f3ae5734ab4d1e2059db6c6eda55d8c39c48b6",
+  "upstream_hashes": {
+    "agent.py": "4f6de53f1ae2d2c697d4b79dc33d55483ffe1ed52d211ce356cb6b1c7ac406f6",
+    "skills/researcher.py": "621403e282885726e55a31688877d0a9f883509eaec688eec5cf30091c5475fc",
+    "skills/writer.py": "f5305408532073f2d298b696ff7cef688bd6787ff56c7554df42ce8db0172346",
+    "utils/llm.py": "e9cdbd1a021ae42b10d6ff6c2636641c57f88ef7e3e55850680347872248ce60",
+    "utils/costs.py": "ee96265967ec9ed02f26729b8e7254114de852b213918047e80f379cd9d031f9"
+  }
 }

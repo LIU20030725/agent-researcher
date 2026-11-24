@@ -42,7 +42,9 @@ class Web:
     async def fetch(self,url,query):
         ctx['read_urls'].append(url)
         if ctx['mode']=='read_fail':raise ValueError('fixture inaccessible')
-        return {'url':url,'title':'Fixture tactile source','platform':'web','read_depth':'full_text','content':'Tactile sensor fixture evidence '+query+' supports a comparison of sensor materials.','published_at':'2026-01-01'}
+        content='Tactile sensor fixture evidence '+query+' supports a comparison of sensor materials.'
+        if ctx['mode']=='large_context':content=(content+'\n')*80
+        return {'url':url,'title':'Fixture tactile source','platform':'web','read_depth':'full_text','content':content,'published_at':'2026-01-01'}
 
 class Arxiv:
     async def request(self,params):
@@ -82,7 +84,7 @@ async def case(mode):
     if mode=='arxiv_only':assert ctx['arxiv'] and all(s['read_depth']=='abstract' for s in result['sources'])
 
 async def main():
-    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation'):
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context'):
         try:
             await asyncio.wait_for(case(mode),20)
             checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})
@@ -93,7 +95,7 @@ with deny_external_network(network),patch('asyncio.create_subprocess_exec',side_
     sys.setprofile(profile)
     try:asyncio.run(main())
     finally:sys.setprofile(None)
-result={'scope':'real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI','checks':checks,'network_attempts':network,'native_method_trace':sorted(traced),'source_sha256':hashlib.sha256((ROOT/'research_service/native_worker.py').read_bytes()).hexdigest()}
+result={'scope':'real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI','checks':checks,'network_attempts':network,'native_method_trace':sorted(traced),'source_sha256':hashlib.sha256((ROOT/'research_service/native_worker.py').read_bytes()).hexdigest(), 'upstream_hashes':{p:hashlib.sha256((ROOT/'upstream/gpt_researcher'/p).read_bytes()).hexdigest() for p in ('agent.py','skills/researcher.py','skills/writer.py','utils/llm.py','utils/costs.py')}}
 out=ROOT/'reports/testing-phase1-worker'
 out.with_suffix('.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
 out.with_suffix('.html').write_text('<!doctype html><meta charset="utf-8"><h1>Real GPTR offline lifecycle</h1><p>Run .venv/Scripts/python tests/testing_phase1_worker.py. Mock model outputs and source responses; actual upstream agent/conductor/writer execution recorded. No live semantics or UI acceptance.</p><pre>'+html.escape(json.dumps(result,ensure_ascii=False,indent=2))+'</pre>',encoding='utf-8')
