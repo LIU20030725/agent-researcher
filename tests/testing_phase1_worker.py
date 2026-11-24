@@ -20,6 +20,8 @@ class Client:
         ctx['prompts'].append(prompt)
         if search:
             ctx['searches'].append(prompt)
+            if ctx['mode']=='cross_channel':
+                return {'sources':[{'url':'https://arxiv.org/abs/2601.00001v2','title':'Paper','snippet':'metadata'}]}
             if ctx['mode']=='diverse_retry':
                 urls=['https://a.example/blocked','https://a.example/good','https://b.example/blocked','https://c.example/good','https://c.example/good']
                 return {'sources':[{'url':u,'title':'Fixture tactile','snippet':'fixture'} for u in urls]}
@@ -33,7 +35,7 @@ class Client:
             return json.dumps(['tactile sensor fixture alpha','tactile sensor fixture beta'])
         if 'Write a research report in ' in prompt:
             ctx['write_prompt']=prompt
-            url=ctx['successful_urls'][0]
+            url='https://arxiv.org/abs/2601.00001' if ctx['mode']=='cross_channel' else ctx['successful_urls'][0]
             text='# Overview\nFixture tactile evidence. [Source]('+url+')\n\n## Comparison\nFixture comparison.'
             if ctx['mode']=='unknown_citation':text+='\n[Invented](https://invented.example/not-read)'
             if ctx['mode']=='missing_citation':text='# Overview\nFixture without citations.'
@@ -53,6 +55,8 @@ class Web:
         ctx['successful_urls'].append(url)
         content='Tactile sensor fixture evidence '+query+' supports a comparison of sensor materials.'
         if ctx['mode']=='large_context':content=(content+'\n')*80
+        if ctx['mode']=='truncated_context':
+            return {'url':url,'title':'Excerpt','platform':'web','read_depth':'text_excerpt','content':content,'content_truncated':True,'extracted_characters':30001,'retained_characters':30000}
         return {'url':url,'title':'Fixture tactile source','platform':'web','read_depth':'full_text','content':content,'published_at':'2026-01-01'}
 
 class Arxiv:
@@ -64,7 +68,7 @@ class Arxiv:
 
 async def case(mode):
     ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],successful_urls=[],arxiv=[],unhandled=[],events=[])
-    plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
+    plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['web','arxiv'] if mode=='cross_channel' else ['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
     def event(name,**fields):ctx['events'].append({'event':name,**fields})
     try:
         result=await execute({'plan':plan,'model':'fixture-model'},event,client_factory=Client,web_factory=Web,arxiv_factory=Arxiv)
@@ -85,7 +89,19 @@ async def case(mode):
     assert ('upstream\\gpt_researcher\\agent.py','conduct_research') in traced
     assert any('skills\\researcher.py' in p and n=='conduct_research' for p,n in traced)
     assert any('skills\\writer.py' in p for p,n in traced)
-    assert ctx['successful_urls'][0] in ctx['write_prompt']
+    assert ('https://arxiv.org/abs/2601.00001' if mode=='cross_channel' else ctx['successful_urls'][0]) in ctx['write_prompt']
+    assert 'not model memory' in ctx['write_prompt'] and 'Label any inference explicitly' in ctx['write_prompt']
+    if mode=='truncated_context':
+        assert all(s['content_truncated'] is True and s['extracted_characters']==30001 and s['retained_characters']==30000 for s in result['sources'])
+        assert 'Text truncated: True' in ctx['write_prompt'] and 'not proof of complete paper reading' in ctx['write_prompt']
+    if mode=='cross_channel':
+        assert len(result['sources'])==1,result['sources']
+        source=result['sources'][0]
+        assert source['url']=='https://arxiv.org/abs/2601.00001'
+        assert set(source['aliases'])=={'https://arxiv.org/abs/2601.00001v2','https://arxiv.org/abs/2601.00001'}
+        assert {o['platform'] for o in source['observations']}=={'web','arxiv'}
+        assert {o['read_depth'] for o in source['observations']}=={'full_text','abstract'}
+        assert {e['platform'] for e in ctx['events'] if e['event']=='search_completed'}=={'web','arxiv'}
     assert 'China' in ctx['write_prompt'] and 'open hardware' in ctx['write_prompt'] and 'medical' in ctx['write_prompt'] and '2025-01-01' in ctx['write_prompt']
     if mode=='read_fail':
         assert all(s['read_depth']=='search_excerpt' for s in result['sources'])
@@ -105,7 +121,7 @@ async def case(mode):
         assert all('"hard_conditions"' not in p for p in translations)
 
 async def main():
-    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry'):
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context'):
         try:
             await asyncio.wait_for(case(mode),20)
             checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})

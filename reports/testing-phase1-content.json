@@ -1,0 +1,51 @@
+{
+  "scope": "actual Web.fetch and upstream text parser; mocked _get Page; zero network/model",
+  "checks": [
+    {
+      "name": "observed_recaptcha",
+      "status": "pass",
+      "outcome": "access_denied"
+    },
+    {
+      "name": "short_abstract",
+      "status": "pass",
+      "outcome": "page_text",
+      "content_length": 73,
+      "content_truncated": false
+    },
+    {
+      "name": "captcha_research_article",
+      "status": "pass",
+      "outcome": "page_text",
+      "content_length": 209,
+      "content_truncated": false
+    },
+    {
+      "name": "plain_short",
+      "status": "pass",
+      "outcome": "page_text",
+      "content_length": 47,
+      "content_truncated": false
+    },
+    {
+      "name": "exact_text_limit",
+      "status": "pass",
+      "outcome": "page_text",
+      "content_length": 30000,
+      "content_truncated": false
+    },
+    {
+      "name": "over_text_limit",
+      "status": "pass",
+      "outcome": "text_excerpt",
+      "content_length": 30000,
+      "content_truncated": true
+    },
+    {
+      "name": "paper_identity_boundaries",
+      "status": "pass"
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "50ba4154663f95edcd7b92d97215f121febe8a244c4bb818ea0160654d8ec056"
+}

@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><h1>Challenge content boundary regression</h1><p>Run .venv/Scripts/python tests/testing_phase1_content.py. Actual parser and Web.fetch, mocked HTTP page only. Reject observed browser challenge without imposing a minimum length or banning articles discussing CAPTCHA.</p><pre>{
+  &quot;scope&quot;: &quot;actual Web.fetch and upstream text parser; mocked _get Page; zero network/model&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;observed_recaptcha&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;outcome&quot;: &quot;access_denied&quot;
+    },
+    {
+      &quot;name&quot;: &quot;short_abstract&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;outcome&quot;: &quot;page_text&quot;,
+      &quot;content_length&quot;: 73,
+      &quot;content_truncated&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;captcha_research_article&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;outcome&quot;: &quot;page_text&quot;,
+      &quot;content_length&quot;: 209,
+      &quot;content_truncated&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;plain_short&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;outcome&quot;: &quot;page_text&quot;,
+      &quot;content_length&quot;: 47,
+      &quot;content_truncated&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;exact_text_limit&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;outcome&quot;: &quot;page_text&quot;,
+      &quot;content_length&quot;: 30000,
+      &quot;content_truncated&quot;: false
+    },
+    {
+      &quot;name&quot;: &quot;over_text_limit&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;outcome&quot;: &quot;text_excerpt&quot;,
+      &quot;content_length&quot;: 30000,
+      &quot;content_truncated&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;paper_identity_boundaries&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;50ba4154663f95edcd7b92d97215f121febe8a244c4bb818ea0160654d8ec056&quot;
+}</pre>
