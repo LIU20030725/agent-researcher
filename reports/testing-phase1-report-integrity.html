@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><h1>Report framework and distributed evidence</h1><pre>{
+  &quot;scope&quot;: &quot;actual GPTR detailed report and original keyword selection with external fixtures; no live quality claim&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;framework_labels&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;variants&quot;: [
+        &quot;chinese&quot;,
+        &quot;english&quot;,
+        &quot;CRLF&quot;,
+        &quot;source_originals&quot;,
+        &quot;nested_long_fence&quot;,
+        &quot;unclosed_fence&quot;,
+        &quot;indented_and_quoted&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;cross_language_distributed_evidence&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;later_local_context_lacked_hysense&quot;: true,
+      &quot;later_prompt_and_conclusion_contain_exact_007_abstract&quot;: true,
+      &quot;source_scope&quot;: &quot;abstract&quot;,
+      &quot;shared_events&quot;: [
+        {
+          &quot;event&quot;: &quot;shared_evidence_selected&quot;,
+          &quot;phase&quot;: &quot;chapter&quot;,
+          &quot;query&quot;: &quot;凝胶制造优化&quot;,
+          &quot;candidate_sources&quot;: 2,
+          &quot;selected_sources&quot;: 2,
+          &quot;context_characters&quot;: 1030
+        },
+        {
+          &quot;event&quot;: &quot;shared_evidence_selected&quot;,
+          &quot;phase&quot;: &quot;chapter&quot;,
+          &quot;query&quot;: &quot;工程耐久与应用限制&quot;,
+          &quot;candidate_sources&quot;: 2,
+          &quot;selected_sources&quot;: 2,
+          &quot;context_characters&quot;: 1030
+        },
+        {
+          &quot;event&quot;: &quot;shared_evidence_selected&quot;,
+          &quot;phase&quot;: &quot;conclusion&quot;,
+          &quot;query&quot;: &quot;机器人触觉器件技术调研&quot;,
+          &quot;candidate_sources&quot;: 2,
+          &quot;selected_sources&quot;: 2,
+          &quot;context_characters&quot;: 1030
+        }
+      ],
+      &quot;native_selection_calls&quot;: 13,
+      &quot;fixture_model_calls&quot;: 11,
+      &quot;fixture_search_calls&quot;: 5,
+      &quot;limitation&quot;: &quot;Prompts preserve original qualitative claim and abstract scope; fixture prose is not live-model semantic validation.&quot;
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;f6299e900585cbcba0d75e3fbc52799adabfb3d5f766499d35228512e393b177&quot;
+}</pre>

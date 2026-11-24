@@ -1,0 +1,57 @@
+{
+  "scope": "actual GPTR detailed report and original keyword selection with external fixtures; no live quality claim",
+  "checks": [
+    {
+      "name": "framework_labels",
+      "status": "pass",
+      "variants": [
+        "chinese",
+        "english",
+        "CRLF",
+        "source_originals",
+        "nested_long_fence",
+        "unclosed_fence",
+        "indented_and_quoted"
+      ]
+    },
+    {
+      "name": "cross_language_distributed_evidence",
+      "status": "pass",
+      "later_local_context_lacked_hysense": true,
+      "later_prompt_and_conclusion_contain_exact_007_abstract": true,
+      "source_scope": "abstract",
+      "shared_events": [
+        {
+          "event": "shared_evidence_selected",
+          "phase": "chapter",
+          "query": "凝胶制造优化",
+          "candidate_sources": 2,
+          "selected_sources": 2,
+          "context_characters": 1030
+        },
+        {
+          "event": "shared_evidence_selected",
+          "phase": "chapter",
+          "query": "工程耐久与应用限制",
+          "candidate_sources": 2,
+          "selected_sources": 2,
+          "context_characters": 1030
+        },
+        {
+          "event": "shared_evidence_selected",
+          "phase": "conclusion",
+          "query": "机器人触觉器件技术调研",
+          "candidate_sources": 2,
+          "selected_sources": 2,
+          "context_characters": 1030
+        }
+      ],
+      "native_selection_calls": 13,
+      "fixture_model_calls": 11,
+      "fixture_search_calls": 5,
+      "limitation": "Prompts preserve original qualitative claim and abstract scope; fixture prose is not live-model semantic validation."
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "f6299e900585cbcba0d75e3fbc52799adabfb3d5f766499d35228512e393b177"
+}
