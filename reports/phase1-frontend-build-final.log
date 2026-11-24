@@ -1,0 +1,45 @@
+
+> codex-research-next-local@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+  - Experiments (use with caution):
+    · cpus
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/13) ...
+   Generating static pages (3/13) 
+   Generating static pages (6/13) 
+   Generating static pages (9/13) 
+ ✓ Generating static pages (13/13)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    149 B           138 kB
+├ ○ /_not-found                          873 B          88.1 kB
+├ ƒ /api/local/[...path]                 0 B                0 B
+├ ○ /archive                             147 B           131 kB
+├ ƒ /clarification/[id]                  3.95 kB         108 kB
+├ ○ /mocks                               138 B          87.4 kB
+├ ○ /mocks/archive                       147 B           131 kB
+├ ƒ /mocks/failed                        152 B           221 kB
+├ ƒ /mocks/home                          149 B           138 kB
+├ ƒ /mocks/report                        152 B           221 kB
+├ ƒ /mocks/review                        152 B           221 kB
+├ ƒ /mocks/run                           151 B           221 kB
+├ ƒ /native                              145 B           180 kB
+├ ƒ /native/plans/[id]                   144 B           180 kB
+└ ƒ /research/[id]                       11.5 kB         224 kB
++ First Load JS shared by all            87.3 kB
+  ├ chunks/117-1507e3ee457fd904.js       31.7 kB
+  ├ chunks/fd9d1056-6bed1d18fd09486c.js  53.6 kB
+  └ other shared chunks (total)          1.9 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

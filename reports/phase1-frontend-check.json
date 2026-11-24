@@ -1,0 +1,45 @@
+{
+  "scope": "offline React DOM with mocked API and Markdown rendering, not browser/backend/model verification",
+  "checks": [
+    {
+      "name": "Agent saved outline and constraints displayed",
+      "pass": true
+    },
+    {
+      "name": "No required manual outline field",
+      "pass": true
+    },
+    {
+      "name": "Opening plan never starts research",
+      "pass": true
+    },
+    {
+      "name": "Changed sources block launch until saved",
+      "pass": true
+    },
+    {
+      "name": "Saving source change preserves constraints",
+      "pass": true
+    },
+    {
+      "name": "Launch binds newly saved plan hash and actual model",
+      "pass": true
+    },
+    {
+      "name": "Report TOC has unique anchors",
+      "pass": true
+    },
+    {
+      "name": "Unsafe source URL not rendered as link",
+      "pass": true
+    },
+    {
+      "name": "Search excerpt explicitly not full text",
+      "pass": true
+    },
+    {
+      "name": "Task persisted in navigation URL",
+      "pass": true
+    }
+  ]
+}

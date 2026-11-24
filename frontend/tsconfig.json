@@ -35,7 +35,8 @@
     ".next/types/**/*.ts",
     "components/Task/ImagesCarousel.jsx",
     ".next-verify/types/**/*.ts",
-    ".next-codex027/types/**/*.ts"
+    ".next-codex027/types/**/*.ts",
+    ".next-native/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

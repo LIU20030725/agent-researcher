@@ -7,3 +7,4 @@ node_modules/
 next-env.d.ts
 .next-verify/
 .next-codex027/
+.next-native/

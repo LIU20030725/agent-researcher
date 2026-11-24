@@ -99,6 +99,7 @@ export default function HomeScreen({
         <h1 className="font-display text-[clamp(2.4rem,4.6vw,4.2rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
           你想研究什么？
         </h1>
+        <Link href="/native" className="mt-4 inline-block text-sm text-rubric underline underline-offset-4">打开 Codex 原生研究方案</Link>
 
         <form
           className="mt-9"
