@@ -1,0 +1,56 @@
+{
+  "scope": "Actual native detailed report and keyword selection; original 007b abstract, synthetic author metadata; not real model semantic validation",
+  "checks": [
+    {
+      "name": "actual_atom_parser_metadata",
+      "status": "pass"
+    },
+    {
+      "name": "durability_with_source_authors",
+      "status": "pass",
+      "abstract_characters": 1527,
+      "long_document_characters": 24886,
+      "write_prompts": 2,
+      "source_not_truncated": true,
+      "partial_selected_before_restoration": true
+    },
+    {
+      "name": "durability_missing_authors",
+      "status": "pass",
+      "abstract_characters": 1527,
+      "long_document_characters": 24886,
+      "write_prompts": 2,
+      "source_not_truncated": true,
+      "partial_selected_before_restoration": true
+    },
+    {
+      "name": "svelte_missing_authors",
+      "status": "pass",
+      "abstract_characters": 1530,
+      "long_document_characters": 24886,
+      "write_prompts": 2,
+      "source_not_truncated": true,
+      "partial_selected_before_restoration": true
+    },
+    {
+      "name": "8000_missing_authors",
+      "status": "pass",
+      "abstract_characters": 8000,
+      "long_document_characters": 24886,
+      "write_prompts": 2,
+      "source_not_truncated": true,
+      "partial_selected_before_restoration": true
+    },
+    {
+      "name": "8001_missing_authors",
+      "status": "pass",
+      "abstract_characters": 8001,
+      "long_document_characters": 24886,
+      "write_prompts": 2,
+      "source_not_truncated": true,
+      "partial_selected_before_restoration": true
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b"
+}
