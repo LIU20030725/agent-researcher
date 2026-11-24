@@ -124,7 +124,11 @@ class NativeResearch:
             row = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (request.idempotency_key,)).fetchone()
             if row:
                 prior = json.loads(row[0])
-                if prior['launch_fingerprint'] != fingerprint:
+                legacy_match = ('provider' not in prior and request.provider == 'codex'
+                    and prior.get('plan_id') == plan_id and prior.get('plan_hash') == request.expected_hash
+                    and prior.get('model') == request.model and prior.get('engine') == 'gpt_researcher_native_codex'
+                    and prior['launch_fingerprint'] == plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model}))
+                if prior['launch_fingerprint'] != fingerprint and not legacy_match:
                     raise NativeConflict('Idempotency key belongs to another confirmed launch.')
                 return prior
             task = {'task_id': uuid.uuid4().hex, 'plan_id': plan_id, 'plan_hash': plan['plan_hash'],
