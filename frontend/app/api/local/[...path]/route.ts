@@ -5,7 +5,7 @@ export const dynamic='force-dynamic';
 async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const path='/'+params.path.join('/');
  const codexResearch=path==='/api/codex/research';
- const nativeRead=/^\/api\/native\/(?:plans|tasks)\/[a-f0-9]{32}$/.test(path);
+ const nativeRead=path==='/api/native/api-status'||/^\/api\/native\/(?:plans|tasks)\/[a-f0-9]{32}$/.test(path);
  const nativeWrite=path==='/api/native/plans'||/^\/api\/native\/plans\/[a-f0-9]{32}\/start$/.test(path)||/^\/api\/native\/tasks\/[a-f0-9]{32}\/cancel$/.test(path);
  if((nativeRead&&req.method!=='GET')||(nativeWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported native research method'},{status:405});
  if(codexResearch&&req.method!=='POST')return NextResponse.json({detail:'Unsupported research method'},{status:405});

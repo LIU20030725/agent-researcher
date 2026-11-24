@@ -9,7 +9,8 @@ global.IntersectionObserver=class{observe(){}disconnect(){}};
 const {createRoot}=req('react-dom/client'),mount=createRoot(document.getElementById('root'));
 const id='a'.repeat(32),hash='b'.repeat(64),calls=[],checks=[];
 let row={plan_id:id,plan_hash:hash,plan:{query:'触觉方案测试',purpose:'比较技术路线',outline:['材料','性能'],sources:['web','arxiv'],report_type:'research_report',language:'chinese',max_results:3,region:'中国',date_from:'2025-01-01',date_to:'2026-11-25',hard_conditions:['可追溯'],exclusions:['不含广告']}};
-const api=async(p,data)=>{calls.push({p,data});if(p==='/api/codex/status')return{authenticated:true,auth_mode:'chatgpt',models:[{id:'actual-model',display_name:'实际模型'}]};if(p==='/api/native/plans'&&data){row={plan_id:'c'.repeat(32),plan_hash:'d'.repeat(64),plan:data};return row}if(p.endsWith('/start'))return{task_id:'e'.repeat(32),plan:row.plan,status:'completed',model:'actual-model',report:'# 完成',events:[],sources:[{url:'javascript:alert(1)',title:'危险链接',read_depth:'search_excerpt',platform:'web'}]};return row};
+let apiConfigured=true;
+const api=async(p,data)=>{calls.push({p,data});if(p==='/api/native/api-status')return{provider:'api',model:'configured-api',credential_present:apiConfigured,verified:false};if(p==='/api/codex/status')return{authenticated:true,auth_mode:'chatgpt',models:[{id:'actual-model',display_name:'实际模型'}]};if(p==='/api/native/plans'&&data){row={plan_id:'c'.repeat(32),plan_hash:'d'.repeat(64),plan:data};return row}if(p.endsWith('/start'))return{task_id:'e'.repeat(32),plan:row.plan,status:'completed',model:data.model,provider:data.provider,report:'# 完成',events:[],sources:[{url:'javascript:alert(1)',title:'危险链接',read_depth:'search_excerpt',platform:'web'}]};return row};
 const helperModule={exports:{}};new Function('require','module','exports',ts.transpileModule(fs.readFileSync(path.join(root,'lib/research/nativePresentation.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(req,helperModule,helperModule.exports);
 const file=path.join(root,'app/(gr)/native/NativeScreen.tsx');
 const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
@@ -26,7 +27,7 @@ async function settle(fn){await act(async()=>{if(fn)fn();await new Promise(r=>se
  await settle(()=>document.querySelectorAll('input[type=checkbox]')[1].click());
  let start=[...document.querySelectorAll('button')].find(b=>b.textContent==='确认开始');
  assert('Changed sources block launch until saved',start.disabled);
- await settle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='保存来源选择').click());
+ await settle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='保存方案选择').click());
  assert('Saving source change preserves constraints',calls.find(c=>c.p==='/api/native/plans').data.hard_conditions[0]==='可追溯');
  await settle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='确认开始').click());
  const launch=calls.find(c=>c.p.endsWith('/start'));
@@ -35,6 +36,26 @@ async function settle(fn){await act(async()=>{if(fn)fn();await new Promise(r=>se
  assert('Unsafe source URL not rendered as link',![...document.querySelectorAll('a')].some(a=>a.href.startsWith('javascript:')));
  assert('Search excerpt explicitly not full text',document.body.textContent.includes('搜索摘要（未读取正文）'));
  assert('Task persisted in navigation URL',location.search.includes('task_id='));
+
+ for(const mode of ['research_report','detailed_report','deep']){
+  row={...row,plan_id:id,plan_hash:hash,plan:{...row.plan,report_type:'research_report'}};
+  await settle(()=>mount.render(React.createElement(Screen,{key:mode,planId:id})));
+  const select=async(index,value)=>settle(()=>{const el=document.querySelectorAll('select')[index];el.value=value;el.dispatchEvent(new window.Event('change',{bubbles:true}))});
+  await select(0,mode);await select(1,'api');
+  assert(mode+' shows configured API and unverified connectivity',document.body.textContent.includes('configured-api')&&document.body.textContent.includes('尚未验证连通')&&!document.querySelector('input[type=password]'));
+  if(mode!=='research_report'){
+   assert(mode+' blocks unsaved mode launch',[...document.querySelectorAll('button')].find(b=>b.textContent==='确认开始').disabled);
+   await settle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='保存方案选择').click());
+   assert(mode+' preserves source and constraints',row.plan.report_type===mode&&row.plan.hard_conditions[0]==='可追溯');
+  }
+  await settle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='确认开始').click());
+  const request=calls.filter(c=>c.p.endsWith('/start')).at(-1).data;
+  assert(mode+' explicitly launches API configured model',request.provider==='api'&&request.model==='configured-api');
+  assert(mode+' execution has no provider switch',document.querySelectorAll('select').length===0&&document.body.textContent.includes('API / configured-api'));
+ }
+ apiConfigured=false;await settle(()=>mount.render(React.createElement(Screen,{key:'unconfigured',planId:id})));
+ await settle(()=>{const el=document.querySelectorAll('select')[1];el.value='api';el.dispatchEvent(new window.Event('change',{bubbles:true}))});
+ assert('Unavailable API does not fall back to Codex',[...document.querySelectorAll('button')].find(b=>b.textContent==='确认开始').disabled&&document.body.textContent.includes('配置或凭据不可用'));
  await settle(()=>mount.unmount());
  fs.writeFileSync(path.join(__dirname,'phase1-frontend-check.json'),JSON.stringify({scope:'offline React DOM with mocked API and Markdown rendering, not browser/backend/model verification',checks},null,2));
  console.log(JSON.stringify({passed:checks.length,checks}));

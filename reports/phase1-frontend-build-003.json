@@ -1,0 +1,19 @@
+{
+  "scope": "offline build and mocked component checks, not deployment/browser/model verification",
+  "build_command": "RESEARCH_UI_DIST_DIR=.next-native npm run build",
+  "build_exit_code": 0,
+  "build_id": "Qh3FaBnEcfSGdWWkwL-pU",
+  "component_checks": 24,
+  "typecheck_exit_code": 0,
+  "service_started": false,
+  "model_calls": 0,
+  "source_calls": 0,
+  "sha256": {
+    "frontend/app/(gr)/native/NativeScreen.tsx": "bdee794c9b774eaadf8a136519e9fca2a5356b67553f4249df25f67a179eb611",
+    "frontend/app/api/local/[...path]/route.ts": "173336dcceca8e27981bd7c5afc76efcfd1650f647c04768736d2305b9def5f6",
+    "frontend/lib/research/nativePresentation.ts": "3aac5bd48ddee2ee673f4847163b04d7092df7dac525bdf1bfc6c335be519a5b",
+    "reports/phase1-frontend-check.cjs": "76ddb9b48bf18129008961628fc7530db4b3eff3b7eec3115b17a594dd650f63",
+    "reports/phase1-frontend-check.json": "40e5bdfffba202aaabc2fe87e21a687a17f2f0d089a04f0e9a89ffd9ce2c6508",
+    "reports/phase1-frontend-build-003.log": "9c9e3e2d8020e02dcf1f25cbcf849aa6764c526b64b2ccbb7d2aafae64d94513"
+  }
+}

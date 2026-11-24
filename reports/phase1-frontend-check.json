@@ -40,6 +40,62 @@
     {
       "name": "Task persisted in navigation URL",
       "pass": true
+    },
+    {
+      "name": "research_report shows configured API and unverified connectivity",
+      "pass": true
+    },
+    {
+      "name": "research_report explicitly launches API configured model",
+      "pass": true
+    },
+    {
+      "name": "research_report execution has no provider switch",
+      "pass": true
+    },
+    {
+      "name": "detailed_report shows configured API and unverified connectivity",
+      "pass": true
+    },
+    {
+      "name": "detailed_report blocks unsaved mode launch",
+      "pass": true
+    },
+    {
+      "name": "detailed_report preserves source and constraints",
+      "pass": true
+    },
+    {
+      "name": "detailed_report explicitly launches API configured model",
+      "pass": true
+    },
+    {
+      "name": "detailed_report execution has no provider switch",
+      "pass": true
+    },
+    {
+      "name": "deep shows configured API and unverified connectivity",
+      "pass": true
+    },
+    {
+      "name": "deep blocks unsaved mode launch",
+      "pass": true
+    },
+    {
+      "name": "deep preserves source and constraints",
+      "pass": true
+    },
+    {
+      "name": "deep explicitly launches API configured model",
+      "pass": true
+    },
+    {
+      "name": "deep execution has no provider switch",
+      "pass": true
+    },
+    {
+      "name": "Unavailable API does not fall back to Codex",
+      "pass": true
     }
   ]
 }
