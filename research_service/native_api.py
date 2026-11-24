@@ -20,6 +20,10 @@ def api_status():
         address = urlsplit(data['base_url'])
         if address.scheme != 'https' or not address.hostname or address.username or address.password or address.query or address.fragment:
             raise ValueError()
+        if not isinstance(data['model'], str) or not data['model'].strip():
+            raise ValueError()
+        if type(data['max_output_tokens']) is not int or not 1 <= data['max_output_tokens'] <= 8192:
+            raise ValueError()
         return {'provider': 'api', 'model': data['model'], 'base_url': data['base_url'],
                 'max_output_tokens': data['max_output_tokens'],
                 'credential_present': bool(os.environ.get(data['api_key_env'])) or (ROOT / 'work/model-gateway-key.dpapi').is_file(),
