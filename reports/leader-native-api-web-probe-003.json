@@ -1,0 +1,44 @@
+{
+  "started_at": "2026-11-24T18:28:56.322185+00:00",
+  "query": "GelSight optical tactile sensing",
+  "status": "failed",
+  "proxy": "http://127.0.0.1:4780",
+  "proxy_destination_policy": "fixed_ddg_search_hostname_tls_verified; fetch_public_ip_pinning",
+  "provider": "duckduckgo_html_and_public_http",
+  "model_calls": 0,
+  "paid_service_calls": 0,
+  "scope": "one search; at most two result reads; zero retries or redirects",
+  "source_hashes": {
+    "web.py": "50ba4154663f95edcd7b92d97215f121febe8a244c4bb818ea0160654d8ec056",
+    "native_worker.py": "fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b"
+  },
+  "request_intents": [
+    {
+      "operation": "search",
+      "hop": 0,
+      "status": "reserved",
+      "retries": 0,
+      "started_at": "2026-11-24T18:28:56.326185+00:00",
+      "url": "https://html.duckduckgo.com/html/",
+      "url_sha256": "b08268a7509e1b80600d6a217e51e86132d0fd4bbb6d63430271016658c6f193"
+    }
+  ],
+  "requests": [
+    {
+      "operation": "search",
+      "hop": 0,
+      "status": "settled",
+      "http_status": 202,
+      "retries": 0,
+      "started_at": "2026-11-24T18:28:56.326185+00:00",
+      "finished_at": "2026-11-24T18:28:57.245110+00:00",
+      "url": "https://html.duckduckgo.com/html/",
+      "url_sha256": "b08268a7509e1b80600d6a217e51e86132d0fd4bbb6d63430271016658c6f193"
+    }
+  ],
+  "results": [],
+  "reads": [],
+  "error_code": "rate_limited",
+  "error_type": "SourceError",
+  "finished_at": "2026-11-24T18:28:57.245611+00:00"
+}
