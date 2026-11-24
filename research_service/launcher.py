@@ -13,9 +13,9 @@ from .instance_identity import effective_database, instance_identity
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def healthy():
+def healthy(base='http://127.0.0.1:8765'):
     try:
-        with build_opener(ProxyHandler({})).open('http://127.0.0.1:8765/health', timeout=1) as response:
+        with build_opener(ProxyHandler({})).open(base + '/health', timeout=1) as response:
             data = json.load(response)
             expected = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
             return data.get('status') == 'ok' and data.get('upstream_commit') == 'ddd4db36208d9c8e49f3b2436efda97baecb5433' and data.get('build_hash') == expected and data.get('instance_id') == instance_identity(ROOT, effective_database(ROOT))
@@ -36,6 +36,12 @@ def refuse_occupied_service():
 
 
 def ensure_service():
+    if 'RESEARCH_SERVICE_URL' in os.environ:
+        from .mcp_server import service_base
+        base = service_base()
+        if not healthy(base):
+            raise RuntimeError('Explicit research service is unavailable or has a different build/database identity; no service was started.')
+        return
     if healthy():
         return
     refuse_occupied_service()
