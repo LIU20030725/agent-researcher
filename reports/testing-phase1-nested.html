@@ -1,0 +1,83 @@
+<!doctype html><meta charset="utf-8"><h1>Nested research targeted regression</h1><pre>{
+  &quot;scope&quot;: &quot;actual DetailedReport and DeepResearch with mocked external boundaries; in-process cancellation only, not OS child termination&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;detailed_two_topics&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;native_trace&quot;: [
+        [
+          &quot;research_service\\native_worker.py&quot;,
+          &quot;get_embeddings&quot;
+        ],
+        [
+          &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;,
+          &quot;_research_subtopic&quot;
+        ],
+        [
+          &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;,
+          &quot;run&quot;
+        ],
+        [
+          &quot;upstream\\gpt_researcher\\context\\lexical.py&quot;,
+          &quot;rank_written_sections&quot;
+        ],
+        [
+          &quot;upstream\\gpt_researcher\\scraper\\scraper.py&quot;,
+          &quot;run&quot;
+        ]
+      ],
+      &quot;rank_calls&quot;: [
+        {
+          &quot;query&quot;: &quot;Fixture material comparison&quot;,
+          &quot;nonempty_written_sections&quot;: false
+        },
+        {
+          &quot;query&quot;: &quot;Fixture material reliability&quot;,
+          &quot;nonempty_written_sections&quot;: true
+        }
+      ],
+      &quot;blocked_calls&quot;: 0,
+      &quot;released_calls&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;detailed_cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;native_trace&quot;: [
+        [
+          &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;,
+          &quot;_research_subtopic&quot;
+        ],
+        [
+          &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;,
+          &quot;run&quot;
+        ],
+        [
+          &quot;upstream\\gpt_researcher\\scraper\\scraper.py&quot;,
+          &quot;run&quot;
+        ]
+      ],
+      &quot;rank_calls&quot;: [],
+      &quot;blocked_calls&quot;: 1,
+      &quot;released_calls&quot;: 1
+    },
+    {
+      &quot;name&quot;: &quot;deep_cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;native_trace&quot;: [
+        [
+          &quot;upstream\\gpt_researcher\\skills\\deep_research.py&quot;,
+          &quot;deep_research&quot;
+        ],
+        [
+          &quot;upstream\\gpt_researcher\\skills\\deep_research.py&quot;,
+          &quot;run&quot;
+        ]
+      ],
+      &quot;rank_calls&quot;: [],
+      &quot;blocked_calls&quot;: 1,
+      &quot;released_calls&quot;: 1
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;fb028c2d0b5086ccdec1a6cb84a76597013c2cfd0ff716bc3051d8ef2b8f0bd8&quot;
+}</pre>

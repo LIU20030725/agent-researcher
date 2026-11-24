@@ -1,0 +1,83 @@
+{
+  "scope": "actual DetailedReport and DeepResearch with mocked external boundaries; in-process cancellation only, not OS child termination",
+  "checks": [
+    {
+      "name": "detailed_two_topics",
+      "status": "pass",
+      "native_trace": [
+        [
+          "research_service\\native_worker.py",
+          "get_embeddings"
+        ],
+        [
+          "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+          "_research_subtopic"
+        ],
+        [
+          "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+          "run"
+        ],
+        [
+          "upstream\\gpt_researcher\\context\\lexical.py",
+          "rank_written_sections"
+        ],
+        [
+          "upstream\\gpt_researcher\\scraper\\scraper.py",
+          "run"
+        ]
+      ],
+      "rank_calls": [
+        {
+          "query": "Fixture material comparison",
+          "nonempty_written_sections": false
+        },
+        {
+          "query": "Fixture material reliability",
+          "nonempty_written_sections": true
+        }
+      ],
+      "blocked_calls": 0,
+      "released_calls": 0
+    },
+    {
+      "name": "detailed_cancel",
+      "status": "pass",
+      "native_trace": [
+        [
+          "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+          "_research_subtopic"
+        ],
+        [
+          "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+          "run"
+        ],
+        [
+          "upstream\\gpt_researcher\\scraper\\scraper.py",
+          "run"
+        ]
+      ],
+      "rank_calls": [],
+      "blocked_calls": 1,
+      "released_calls": 1
+    },
+    {
+      "name": "deep_cancel",
+      "status": "pass",
+      "native_trace": [
+        [
+          "upstream\\gpt_researcher\\skills\\deep_research.py",
+          "deep_research"
+        ],
+        [
+          "upstream\\gpt_researcher\\skills\\deep_research.py",
+          "run"
+        ]
+      ],
+      "rank_calls": [],
+      "blocked_calls": 1,
+      "released_calls": 1
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "fb028c2d0b5086ccdec1a6cb84a76597013c2cfd0ff716bc3051d8ef2b8f0bd8"
+}

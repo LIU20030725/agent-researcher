@@ -27,7 +27,8 @@
       "status": "pass",
       "mock_http_requests": 1,
       "event_names": [
-        "model_started"
+        "model_started",
+        "model_failed"
       ]
     },
     {
@@ -35,7 +36,8 @@
       "status": "pass",
       "mock_http_requests": 1,
       "event_names": [
-        "model_started"
+        "model_started",
+        "model_failed"
       ]
     },
     {
@@ -44,7 +46,8 @@
       "mock_http_requests": 1,
       "event_names": [
         "model_started",
-        "model_usage"
+        "model_usage",
+        "model_failed"
       ]
     },
     {
@@ -53,7 +56,58 @@
       "mock_http_requests": 1,
       "event_names": [
         "model_started",
-        "model_usage"
+        "model_usage",
+        "model_failed"
+      ]
+    },
+    {
+      "name": "null_length",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage",
+        "model_failed"
+      ]
+    },
+    {
+      "name": "missing_length",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage",
+        "model_failed"
+      ]
+    },
+    {
+      "name": "whitespace_length",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage",
+        "model_failed"
+      ]
+    },
+    {
+      "name": "empty_stop",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage",
+        "model_failed"
+      ]
+    },
+    {
+      "name": "sensitive_finish",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage",
+        "model_failed"
       ]
     },
     {
@@ -71,5 +125,5 @@
     }
   ],
   "network_attempts": [],
-  "source_sha256": "f2747dc5bd1057c926505ae03fbb9f897599add6ebf8f80bc6ff4223ecf7f2c6"
+  "source_sha256": "6dc057baa63cb3024106a63ad3f3604b2aa73c0b52fc8858bb320aa31facc083"
 }

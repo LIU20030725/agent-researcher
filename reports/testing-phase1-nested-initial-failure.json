@@ -1,0 +1,68 @@
+{
+  "scope": "actual DetailedReport and DeepResearch with mocked external boundaries; in-process cancellation only, not OS child termination",
+  "checks": [
+    {
+      "name": "detailed_two_topics",
+      "status": "pass",
+      "native_trace": [
+        [
+          "research_service\\native_worker.py",
+          "get_embeddings"
+        ],
+        [
+          "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+          "_research_subtopic"
+        ],
+        [
+          "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+          "run"
+        ],
+        [
+          "upstream\\gpt_researcher\\context\\lexical.py",
+          "rank_written_sections"
+        ],
+        [
+          "upstream\\gpt_researcher\\scraper\\scraper.py",
+          "run"
+        ]
+      ],
+      "rank_calls": [
+        {
+          "query": "Fixture material comparison",
+          "nonempty_written_sections": false
+        },
+        {
+          "query": "Fixture material reliability",
+          "nonempty_written_sections": true
+        }
+      ],
+      "blocked_calls": 0,
+      "released_calls": 0
+    },
+    {
+      "name": "detailed_cancel",
+      "status": "fail",
+      "error": "{'blocked': 1, 'released': 0, 'pending': ['<coroutine object execute.<locals>.search at 0x0000023628692BF0>', '<coroutine object execute.<locals>.search at 0x00000236286983D0>']}",
+      "traceback": "Traceback (most recent call last):\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_phase1_nested.py\", line 60, in main\n    try:checks.append(await case(name))\n                      ^^^^^^^^^^^^^^^^\n  File \"H:\\codex\\skill插件安装\\research-codex\\tests\\testing_phase1_nested.py\", line 46, in case\n    assert state['blocked'] and state['blocked']==state['released'],{'blocked':state['blocked'],'released':state['released'],'pending':[str(t.get_coro()) for t in asyncio.all_tasks() if t is not asyncio.current_task() and not t.done()]}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'blocked': 1, 'released': 0, 'pending': ['<coroutine object execute.<locals>.search at 0x0000023628692BF0>', '<coroutine object execute.<locals>.search at 0x00000236286983D0>']}\n"
+    },
+    {
+      "name": "deep_cancel",
+      "status": "pass",
+      "native_trace": [
+        [
+          "upstream\\gpt_researcher\\skills\\deep_research.py",
+          "deep_research"
+        ],
+        [
+          "upstream\\gpt_researcher\\skills\\deep_research.py",
+          "run"
+        ]
+      ],
+      "rank_calls": [],
+      "blocked_calls": 1,
+      "released_calls": 1
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "d63a0c49d6ae9023f6bb0bffaff4b5f5a3b7d08c5392a20af45c49f0da7bc5fe"
+}

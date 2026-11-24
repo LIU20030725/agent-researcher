@@ -185,12 +185,13 @@ async def main():
         except BaseException as e:
             checks.append({'name':mode,'status':'fail','error':str(e),'unhandled':ctx.get('unhandled',[]),'traceback':traceback.format_exc()[-6000:]})
 
-with deny_external_network(network),patch('asyncio.create_subprocess_exec',side_effect=AssertionError('process prohibited')):
-    sys.setprofile(profile)
-    try:asyncio.run(main())
-    finally:sys.setprofile(None)
-result={'scope':'real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI','checks':checks,'network_attempts':network,'native_method_trace':sorted(traced),'source_sha256':hashlib.sha256((ROOT/'research_service/native_worker.py').read_bytes()).hexdigest(), 'upstream_hashes':{p:hashlib.sha256((ROOT/'upstream/gpt_researcher'/p).read_bytes()).hexdigest() for p in ('agent.py','skills/researcher.py','skills/writer.py','utils/llm.py','utils/costs.py')}}
-out=ROOT/'reports/testing-phase1-worker'
-out.with_suffix('.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
-out.with_suffix('.html').write_text('<!doctype html><meta charset="utf-8"><h1>Real GPTR offline lifecycle</h1><p>Run .venv/Scripts/python tests/testing_phase1_worker.py. Mock model outputs and source responses; actual upstream agent/conductor/writer execution recorded. No live semantics or UI acceptance.</p><pre>'+html.escape(json.dumps(result,ensure_ascii=False,indent=2))+'</pre>',encoding='utf-8')
-print(json.dumps(result,ensure_ascii=False));sys.exit(int(bool(network) or any(c['status']=='fail' for c in checks)))
+if __name__=='__main__':
+    with deny_external_network(network),patch('asyncio.create_subprocess_exec',side_effect=AssertionError('process prohibited')):
+        sys.setprofile(profile)
+        try:asyncio.run(main())
+        finally:sys.setprofile(None)
+    result={'scope':'real imported upstream agent/conductor/writer; only external transport fixtures; not live model/source or UI','checks':checks,'network_attempts':network,'native_method_trace':sorted(traced),'source_sha256':hashlib.sha256((ROOT/'research_service/native_worker.py').read_bytes()).hexdigest(), 'upstream_hashes':{p:hashlib.sha256((ROOT/'upstream/gpt_researcher'/p).read_bytes()).hexdigest() for p in ('agent.py','skills/researcher.py','skills/writer.py','utils/llm.py','utils/costs.py')}}
+    out=ROOT/'reports/testing-phase1-worker'
+    out.with_suffix('.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    out.with_suffix('.html').write_text('<!doctype html><meta charset="utf-8"><h1>Real GPTR offline lifecycle</h1><p>Run .venv/Scripts/python tests/testing_phase1_worker.py. Mock model outputs and source responses; actual upstream agent/conductor/writer execution recorded. No live semantics or UI acceptance.</p><pre>'+html.escape(json.dumps(result,ensure_ascii=False,indent=2))+'</pre>',encoding='utf-8')
+    print(json.dumps(result,ensure_ascii=False));sys.exit(int(bool(network) or any(c['status']=='fail' for c in checks)))
