@@ -25,6 +25,16 @@ from .codex_bridge import CodexError
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def source_identity(url):
+    """Group arXiv versions as one paper; retain exact read URLs separately."""
+    parsed = urlsplit(url)
+    if parsed.hostname in ('arxiv.org', 'www.arxiv.org', 'export.arxiv.org'):
+        match = re.fullmatch(r'/(?:abs|pdf)/(\d{4}\.\d{4,5}|[a-zA-Z.-]+/\d{7})(?:v\d+)?(?:\.pdf)?/?', parsed.path)
+        if match:
+            return 'https://arxiv.org/abs/' + match.group(1)
+    return url
+
+
 def source_error_details(exc, adapter=None):
     """Expose controlled adapter diagnostics, never response bodies or credentials."""
     result = {'error': type(exc).__name__}
@@ -179,12 +189,30 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             content = str(doc.get('content') or doc.get('description') or '').strip()
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
-                            saved = {k: doc.get(k) for k in ('url', 'title', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance')}
+                            saved = {k: doc.get(k) for k in ('url', 'title', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
+                                'content_truncated', 'extracted_characters', 'retained_characters')}
                             saved['content'] = content
-                            sources[doc['url']] = saved
+                            identity = source_identity(doc['url'])
+                            observation = {k: saved[k] for k in ('url', 'platform', 'read_depth', 'provenance', 'fetched_at', 'content_truncated')}
+                            existing = sources.get(identity)
+                            if existing:
+                                if doc['url'] not in existing['aliases']:
+                                    existing['aliases'].append(doc['url'])
+                                if observation not in existing['observations']:
+                                    existing['observations'].append(observation)
+                                event('source', source=existing)
+                                if not any(item['url'] == identity for item in results):
+                                    results.append({'url': identity, 'href': identity, 'title': existing['title'],
+                                        'body': existing['content'][:1500], 'raw_content':
+                                        f"Content scope: {existing['read_depth']}. Text truncated: {existing.get('content_truncated', 'unknown')}. "
+                                        "Extracted text is not proof of complete paper reading.\n" + existing['content']})
+                                continue
+                            saved.update(url=identity, aliases=[doc['url']], observations=[observation])
+                            sources[identity] = saved
                             event('source', source=saved)
-                            results.append({'url': doc['url'], 'href': doc['url'], 'title': doc.get('title') or doc['url'],
-                                'body': content[:1500], 'raw_content': f"Content scope: {doc.get('read_depth')}. Provenance: {doc.get('provenance')}.\n{content}"})
+                            results.append({'url': identity, 'href': identity, 'title': doc.get('title') or identity,
+                                'body': content[:1500], 'raw_content': f"Content scope: {doc.get('read_depth')}. Text truncated: {doc.get('content_truncated', 'unknown')}. "
+                                f"This is extracted page text or an abstract, not proof of complete paper reading. Provenance: {doc.get('provenance')}.\n{content}"})
                         event('search_completed', platform=platform, query=query, count=len(docs))
                     except Exception as exc:
                         event('source_failed', platform=platform, query=query, **source_error_details(exc))

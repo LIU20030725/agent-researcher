@@ -337,6 +337,12 @@ class Web:
         soup = BeautifulSoup(page.body, 'lxml', from_encoding=charset.group(1) if charset else None)
         if soup.select_one('.anomaly-modal, #challenge-form, form[action*="anomaly.js"]'):
             raise SourceError('access_denied', 'Search/page challenge detected; no bypass.')
+        title = soup.title.get_text(' ', strip=True).lower() if soup.title else ''
+        text = soup.get_text(' ', strip=True).lower()
+        if (('checking your browser' in title or 'just a moment' in title or 'verify you are human' in title)
+                and any(marker in text for marker in ('recaptcha', 'checking your browser before accessing',
+                                                      'verify you are human', 'enable javascript and cookies'))):
+            raise SourceError('access_denied', 'Browser verification page detected; no bypass.')
         return soup
 
     async def search(self, query, limit=2, *, query_domains=()):
@@ -397,13 +403,15 @@ class Web:
             content = parser.get_text_from_soup(parser.clean_soup(soup))
         if not content.strip():
             raise SourceError('empty_content', 'Public page yielded no readable text.')
-        truncated = len(content) > MAX_TEXT
+        extracted_characters = len(content)
+        truncated = extracted_characters > MAX_TEXT
         content = content[:MAX_TEXT]
         return dict(document_id='web:' + hashlib.sha256(page.url.encode()).hexdigest(), platform='web',
                     original_id=page.url, url=page.url, requested_url=url, title=title,
                     author=None, published_at=None, fetched_at=now(), query=query,
                     description=content, content=content, read_depth='text_excerpt' if truncated else 'page_text',
-                    content_truncated=truncated, backend_version=BACKEND_VERSION, source='public_http',
+                    content_truncated=truncated, extracted_characters=extracted_characters,
+                    retained_characters=len(content), backend_version=BACKEND_VERSION, source='public_http',
                     image_candidates=image_candidates,
                     raw={'response_sha256': hashlib.sha256(page.body).hexdigest(), 'content_type':page.content_type,
                          'bytes_received':len(page.body), 'http_requests':page.requests,
