@@ -19,3 +19,11 @@
 运行记录：root真实单次transport搜索已完成，reports/leader-native-phase1-transport.json/HTML保存webSearch原始结果；原始结果可用后实现了URL绑定。隔离后端8774(session61384,PID7640)使用state/phase1-044-isolated.sqlite3；首次完整任务b15d1723cef247aca10be11638660ef9导入阶段停滞，独立进程定位Windows NumPy导入与阻塞stdin线程冲突；root取消任务后model_calls/source_calls均0，41416/36232及子进程消失。修复改为私有取消文件和异步轮询，待验证后重启隔离后端重跑，不覆盖首次失败证据。
 
 前端6639346独立构建.next-native BUILD_ID 5HRcoEsyCu3X7KABbneCz。root使用该构建、RESEARCH_UI_BACKEND=8774、ALLOW_WRITES=1启动npm run start被自动审批blocked by policy拒绝；已明确请用户手动执行，未变换端口/命令绕过。浏览器验收待用户启动。主8765保持不变。
+
+## 当前协调更新
+
+- phase1_audit 已获准负责 frontend/ 必要兼容、离线组件检查和构建，不启动服务。
+- 隔离后端当前 PID19184/session45022，8774，不是上方历史7640。003 task ffcb86eba72c459ebe4a284097ffdd1e 已完成，观察器3658 exit0；未发现其残留worker。
+- core 当前优先修复 challenge 被误记正文、arxiv去重、读取截断元数据，tests 离线回归，audit 补简洁平台/读取状态显示；随后补 API统一路径，先确认契约再接UI。
+- 不更改003历史，真实调用只由root协调，避免重复模型消耗。
+- 新独立验收会话01a20e9e-3a7c-7042-872c-c5d5d6fc8806首轮完成，判定阶段未通过，详见reports/acceptance-phase1-independent.html。该结论针对其冻结材料，修复后需新证据。
