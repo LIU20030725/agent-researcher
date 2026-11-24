@@ -24,6 +24,19 @@ async def main(args):
         raise ValueError('Output must be a JSON filename inside reports/')
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / 'research_service').glob('native_*.py')}
     result = {'mode': args.mode, 'model': args.model, 'source_hashes': hashes, 'events': [], 'status': 'started'}
+    if args.task_id:
+        resume_path = ROOT / 'reports' / args.resume_from if args.resume_from else output
+        if resume_path.parent.resolve() != (ROOT / 'reports').resolve() or resume_path.suffix != '.json':
+            raise ValueError('Resume input must be a JSON filename inside reports/')
+        if resume_path.exists():
+            previous = json.loads(resume_path.read_text(encoding='utf-8'))
+            if previous.get('task_id') != args.task_id:
+                raise ValueError('Resume record belongs to another task; no requests sent.')
+            result = previous
+            result['observer_source_hashes'] = hashes
+            result['resumed_from'] = resume_path.name
+        elif args.resume_from:
+            raise ValueError('Resume record not found; no requests sent.')
     def persist():
         output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
         output.with_suffix('.html').write_text('<!doctype html><meta charset="utf-8"><title>Native phase 1 verification</title><h1>Native phase 1 verification</h1><pre>' + html.escape(json.dumps(result, ensure_ascii=False, indent=2)) + '</pre>', encoding='utf-8')
@@ -66,10 +79,27 @@ async def main(args):
         result['task_id'] = task_id
         persist()
         while True:
-            response = await client.get('/api/native/tasks/' + task_id)
-            response.raise_for_status()
+            # GET is observational: retry only this same task, never plan/start.
+            for attempt in range(4):
+                try:
+                    response = await client.get('/api/native/tasks/' + task_id)
+                    response.raise_for_status()
+                    break
+                except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+                    status = getattr(getattr(exc, 'response', None), 'status_code', None)
+                    retryable = isinstance(exc, httpx.TransportError) or status in (429, 500, 502, 503, 504)
+                    result.setdefault('poll_errors', []).append({'type': type(exc).__name__, 'http_status': status,
+                        'attempt': attempt + 1, 'task_id': task_id})
+                    result['observation_status'] = 'retrying' if retryable and attempt < 3 else 'interrupted'
+                    persist()
+                    if not retryable or attempt == 3:
+                        print(json.dumps({'task_id': task_id, 'observation_status': 'interrupted',
+                            'research_status': result.get('status'), 'output': str(output)}), flush=True)
+                        raise
+                    await asyncio.sleep(2 ** attempt)
             task = response.json()
-            result.update(status=task['status'], task=task)
+            result.update(status=task['status'], task=task, observation_status='connected',
+                plan_id=task['plan_id'], plan_hash=task['plan_hash'])
             persist()
             print(json.dumps({'task_id': task_id, 'status': task['status'], 'events': len(task['events']), 'sources': len(task['sources'])}), flush=True)
             if task['status'] not in ('queued', 'running'):
@@ -85,6 +115,7 @@ parser.add_argument('--service-url', default='http://127.0.0.1:8774')
 parser.add_argument('--query', default='What are the main tactile sensing approaches for robotic hands?')
 parser.add_argument('--sources', default='web,arxiv')
 parser.add_argument('--task-id')
+parser.add_argument('--resume-from', help='Original JSON filename in reports; preserves launch intent and idempotency key when observing an existing task.')
 parser.add_argument('--output', default='leader-native-phase1-live.json')
 if __name__ == '__main__':
     asyncio.run(main(parser.parse_args()))
