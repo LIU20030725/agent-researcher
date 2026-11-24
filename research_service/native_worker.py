@@ -94,6 +94,12 @@ def diverse_candidates(rows, limit=8):
 
 async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv):
     plan = NativePlan.model_validate(request['plan']).model_dump()
+    user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
+                                                   'hard_conditions', 'exclusions', 'language')}
+    user_requirements['selected_sources'] = [
+        {'web': 'public web pages', 'arxiv': 'arXiv research papers'}[source] for source in plan['sources']]
+    user_requirements['research_mode'] = {'research_report': 'standard research',
+        'detailed_report': 'detailed research with subtopics', 'deep': 'deep research with follow-up investigations'}[plan['report_type']]
     model = request['model']
     if not isinstance(model, str) or not model.strip():
         raise ValueError('model_required')
@@ -164,7 +170,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     'For report writing, cite supplied source URLs beside factual claims. Never fill missing comparison evidence with model memory. '
                     'A source about one technology cannot support claims about another. Label inferences and their supporting observations. '
                     'Extracted or truncated text and abstracts do not prove full-paper reading.\n'
-                    'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(plan, ensure_ascii=False) + '\n'
+                    'The final report must discuss the research subject, not internal execution settings or acceptance/testing commentary. '
+                    'Use as many relevant supplied sources as needed to support the findings; no global citation count limit is imposed.\n'
+                    'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(user_requirements, ensure_ascii=False) + '\n'
                     + json.dumps(messages, ensure_ascii=False))
                 if provider_name == 'api':
                     prompt = prompt.replace('format INSIDE the text field.', 'format directly in your response; do not add an outer text wrapper.')
@@ -353,7 +361,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     event('gptr_write_started')
                     report = await researcher.write_report(custom_prompt=(
                     'Write a research report in ' + plan['language'] + ' answering: ' + plan['query'] + '. '
-                    'Follow these confirmed requirements and hierarchical outline: ' + json.dumps(plan, ensure_ascii=False) + '. '
+                    'Follow these confirmed requirements and hierarchical outline: ' + json.dumps(user_requirements, ensure_ascii=False) + '. '
                     'Use clear Markdown headings and useful comparison tables. Cite actual supplied source URLs next to claims. '
                     'Do not invent links, facts or images. Distinguish abstracts and search excerpts from full text. '
                     'Every factual comparison cell and core conclusion must be supported by the actual supplied content, not model memory. '
