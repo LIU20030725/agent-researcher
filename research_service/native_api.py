@@ -113,8 +113,10 @@ class NativeAPI:
                 text = message.get('content')
                 diagnostic['content_present'] = 'content' in message and text is not None
                 diagnostic['content_length'] = len(text) if isinstance(text, str) else None
+                if finish_reason == 'length':
+                    raise ValueError('api_output_limit')
                 if not isinstance(text, str) or not text.strip():
-                    raise ValueError('api_output_limit' if finish_reason == 'length' else 'api_empty_response')
+                    raise ValueError('api_empty_response')
                 if self.secret in text:
                     raise ValueError('api_credential_echo')
                 return text
