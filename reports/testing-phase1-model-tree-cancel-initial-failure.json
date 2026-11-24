@@ -1,0 +1,68 @@
+{
+  "scope": "Actual coordinator/native_worker/NativeCodex protocol; own fake app-server and model leaf, no real model/token/source calls",
+  "status": "failed",
+  "tracked_pids": [
+    12560,
+    23452,
+    31872,
+    32704
+  ],
+  "before_cancel": {
+    "status": "running",
+    "model_calls": 1,
+    "source_calls": 0
+  },
+  "cancel_seconds": 0.579,
+  "remaining_pids": [
+    12560,
+    32704
+  ],
+  "fixture_events": [
+    {
+      "event": "worker_started",
+      "pid": 23452
+    },
+    {
+      "event": "server_started",
+      "pid": 31872
+    },
+    {
+      "event": "turn_dispatched",
+      "pid": 31872,
+      "child_pid": 12560
+    },
+    {
+      "event": "leaf_started",
+      "pid": 32704
+    },
+    {
+      "event": "turn_interrupted",
+      "pid": 31872
+    },
+    {
+      "event": "worker_exiting",
+      "pid": 23452,
+      "network_attempts": 0
+    }
+  ],
+  "task_status": "cancelled",
+  "model_calls": 1,
+  "source_calls": 0,
+  "task_events": [
+    "started",
+    "gptr_conduct_started",
+    "model_started",
+    "cancelled"
+  ],
+  "dispatches": 1,
+  "error": "AssertionError: owned model descendants survived cancellation: [12560, 32704]",
+  "fixture_cleanup_pids": [
+    12560
+  ],
+  "hashes": {
+    "native_worker.py": "fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b",
+    "native_research.py": "193763bd508493be080fdff3f410ec4d43e2c886f08c10c6965989bd0a606a1b",
+    "native_codex.py": "8c3f153b06c7429309db1ea7d9fdee8e7755fea677c9df198a9ec266166f1ace",
+    "codex_bridge.py": "d74a31780d8d8bfe54a1f9ec8da1ea2987ccbdf739cc36f087dc5f3059942c99"
+  }
+}

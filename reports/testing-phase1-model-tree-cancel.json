@@ -1,0 +1,187 @@
+{
+  "scope": "Own local fake model tree, no real token/source calls; not actual hosted-model cancellation",
+  "checks": [
+    {
+      "name": "cancel",
+      "scope": "Actual coordinator/native_worker/NativeCodex protocol; own fake app-server and model leaf; normal/bind_fail use transport-only execute fixture",
+      "status": "pass",
+      "tracked_pids": [
+        5236,
+        12448,
+        31228,
+        39804,
+        41308
+      ],
+      "before_cancel": {
+        "status": "running",
+        "model_calls": 1,
+        "source_calls": 0
+      },
+      "cancel_seconds": 0.468,
+      "recorded_pids_checked": [
+        5236,
+        12448,
+        31228,
+        39804,
+        41308
+      ],
+      "remaining_pids": [],
+      "fixture_events": [
+        {
+          "event": "worker_started",
+          "pid": 39804
+        },
+        {
+          "event": "app_process_spawned",
+          "pid": 39804,
+          "child_pid": 41308
+        },
+        {
+          "event": "server_started",
+          "pid": 5236
+        },
+        {
+          "event": "turn_dispatched",
+          "pid": 5236,
+          "child_pid": 12448
+        },
+        {
+          "event": "leaf_started",
+          "pid": 31228
+        },
+        {
+          "event": "turn_interrupted",
+          "pid": 5236
+        },
+        {
+          "event": "worker_exiting",
+          "pid": 39804,
+          "network_attempts": 0
+        }
+      ],
+      "task_status": "cancelled",
+      "model_calls": 1,
+      "source_calls": 0,
+      "task_events": [
+        "started",
+        "gptr_conduct_started",
+        "model_started",
+        "cancelled"
+      ],
+      "dispatches": 1,
+      "fixture_cleanup_pids": [],
+      "after_fixture_cleanup_remaining_pids": []
+    },
+    {
+      "name": "normal",
+      "scope": "Actual coordinator/native_worker/NativeCodex protocol; own fake app-server and model leaf; normal/bind_fail use transport-only execute fixture",
+      "status": "pass",
+      "tracked_pids": [],
+      "before_cancel": {
+        "status": "completed",
+        "model_calls": 1,
+        "source_calls": 0
+      },
+      "cancel_seconds": 0.0,
+      "recorded_pids_checked": [
+        4540,
+        4760,
+        16516,
+        31052,
+        39244
+      ],
+      "remaining_pids": [],
+      "fixture_events": [
+        {
+          "event": "worker_started",
+          "pid": 4760
+        },
+        {
+          "event": "app_process_spawned",
+          "pid": 4760,
+          "child_pid": 39244
+        },
+        {
+          "event": "server_started",
+          "pid": 16516
+        },
+        {
+          "event": "turn_dispatched",
+          "pid": 16516,
+          "child_pid": 4540
+        },
+        {
+          "event": "leaf_started",
+          "pid": 31052
+        },
+        {
+          "event": "worker_exiting",
+          "pid": 4760,
+          "network_attempts": 0
+        }
+      ],
+      "task_status": "completed",
+      "model_calls": 1,
+      "source_calls": 0,
+      "task_events": [
+        "started",
+        "model_started",
+        "model_completed",
+        "report"
+      ],
+      "dispatches": 1,
+      "fixture_cleanup_pids": [],
+      "after_fixture_cleanup_remaining_pids": []
+    },
+    {
+      "name": "bind_fail",
+      "scope": "Actual coordinator/native_worker/NativeCodex protocol; own fake app-server and model leaf; normal/bind_fail use transport-only execute fixture",
+      "status": "pass",
+      "tracked_pids": [],
+      "before_cancel": {
+        "status": "failed",
+        "model_calls": 0,
+        "source_calls": 0
+      },
+      "cancel_seconds": 0.0,
+      "recorded_pids_checked": [
+        6972,
+        20652
+      ],
+      "remaining_pids": [],
+      "fixture_events": [
+        {
+          "event": "worker_started",
+          "pid": 6972
+        },
+        {
+          "event": "app_process_spawned",
+          "pid": 6972,
+          "child_pid": 20652
+        },
+        {
+          "event": "worker_exiting",
+          "pid": 6972,
+          "network_attempts": 0
+        }
+      ],
+      "task_status": "failed",
+      "model_calls": 0,
+      "source_calls": 0,
+      "task_events": [
+        "started",
+        "failed"
+      ],
+      "dispatches": 0,
+      "fixture_cleanup_pids": [],
+      "after_fixture_cleanup_remaining_pids": []
+    }
+  ],
+  "hashes": {
+    "native_worker.py": "fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b",
+    "native_research.py": "193763bd508493be080fdff3f410ec4d43e2c886f08c10c6965989bd0a606a1b",
+    "native_codex.py": "245f663c0913ec90ddf68449bea97c2f4e16f76ef38bce0123c665739e1ac70d",
+    "codex_bridge.py": "d74a31780d8d8bfe54a1f9ec8da1ea2987ccbdf739cc36f087dc5f3059942c99",
+    "owned_job.py": "b48ac0f648c7f8ee98763a5a9a7f9c213c525ce756e1048ccfa95fd7c08eaee2"
+  }
+}

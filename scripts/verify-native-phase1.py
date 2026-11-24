@@ -23,6 +23,7 @@ async def main(args):
     if output.parent.resolve() != (ROOT / 'reports').resolve() or output.suffix != '.json':
         raise ValueError('Output must be a JSON filename inside reports/')
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT / 'research_service').glob('native_*.py')}
+    hashes['owned_job.py'] = hashlib.sha256((ROOT / 'research_service/owned_job.py').read_bytes()).hexdigest()
     provider = getattr(args, 'provider', 'codex')
     report_type = getattr(args, 'report_type', 'research_report')
     result = {'mode': args.mode, 'model': args.model, 'provider': provider, 'report_type': report_type,
