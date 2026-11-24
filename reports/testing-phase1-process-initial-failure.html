@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><h1>Native worker process entry check</h1><p>Run .venv/Scripts/python tests/testing_phase1_process.py. Own short-lived Python processes only. Execute replaced with fixture; no Codex child, model, source or existing service operation.</p><pre>{
+  &quot;scope&quot;: &quot;actual Python child with native_worker.main; execute replaced by zero-model fixture; no existing service/task touched&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;normal&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;pid&quot;: 14080,
+      &quot;timed_out_with_stdin_open&quot;: false,
+      &quot;exit_code&quot;: 0,
+      &quot;seconds&quot;: 1.28,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\r\n{\&quot;event\&quot;: \&quot;report\&quot;, \&quot;markdown\&quot;: \&quot;# Zero-model fixture\&quot;}\r\n&quot;,
+      &quot;stderr&quot;: &quot;&quot;
+    },
+    {
+      &quot;name&quot;: &quot;import&quot;,
+      &quot;status&quot;: &quot;fail&quot;,
+      &quot;pid&quot;: 29812,
+      &quot;timed_out_with_stdin_open&quot;: true,
+      &quot;exit_code&quot;: 1,
+      &quot;seconds&quot;: 20.0,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\r\n&quot;,
+      &quot;stderr&quot;: &quot;f6\\u5b89\\u88c5\\research-codex\\research_service\\native_worker.py\&quot;, line 198 in watch_cancel\n  File \&quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\threading.py\&quot;, line 1012 in run\n  File \&quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\threading.py\&quot;, line 1075 in _bootstrap_inner\n  File \&quot;C:\\Users\\liuchengji\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\threading.py\&quot;, line 1032 in _bootstrap\n\nThread 0x00009810 (most recent call first):\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap_external&gt;\&quot;, line 1293 in create_module\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 813 in module_from_spec\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 921 in _load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1331 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1415 in _handle_fromlist\n  File \&quot;H:\\codex\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\research-codex\\.venv\\Lib\\site-packages\\numpy\\_core\\multiarray.py\&quot;, line 11 in &lt;module&gt;\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap_external&gt;\&quot;, line 999 in exec_module\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 935 in _load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1331 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1415 in _handle_fromlist\n  File \&quot;H:\\codex\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\research-codex\\.venv\\Lib\\site-packages\\numpy\\_core\\__init__.py\&quot;, line 24 in &lt;module&gt;\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap_external&gt;\&quot;, line 999 in exec_module\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 935 in _load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1331 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1310 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;H:\\codex\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\research-codex\\.venv\\Lib\\site-packages\\numpy\\__config__.py\&quot;, line 4 in &lt;module&gt;\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap_external&gt;\&quot;, line 999 in exec_module\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 935 in _load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1331 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;H:\\codex\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\research-codex\\.venv\\Lib\\site-packages\\numpy\\__init__.py\&quot;, line 122 in &lt;module&gt;\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap_external&gt;\&quot;, line 999 in exec_module\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 935 in _load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1331 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;H:\\codex\\skill\\u63d2\\u4ef6\\u5b89\\u88c5\\research-codex\\.venv\\Lib\\site-packages\\langchain_community\\document_loaders\\parsers\\images.py\&quot;, line 7 in &lt;module&gt;\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 488 in _call_with_frames_removed\n  File \&quot;&lt;frozen importlib._bootstrap_external&gt;\&quot;, line 999 in exec_module\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 935 in _load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1331 in _find_and_load_unlocked\n  File \&quot;&lt;frozen importlib._bootstrap&gt;\&quot;, line 1360 in _find_and_load\n  File \&quot;H:\\codex\\skill\\u&quot;
+    },
+    {
+      &quot;name&quot;: &quot;cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;pid&quot;: 39836,
+      &quot;timed_out_with_stdin_open&quot;: false,
+      &quot;exit_code&quot;: 1,
+      &quot;seconds&quot;: 1.12,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\r\n{\&quot;event\&quot;: \&quot;failed\&quot;, \&quot;error\&quot;: \&quot;CancelledError\&quot;}\r\n&quot;,
+      &quot;stderr&quot;: &quot;&quot;
+    }
+  ],
+  &quot;source_sha256&quot;: &quot;aa3e6412067f5d20f71da81d62f3ae5734ab4d1e2059db6c6eda55d8c39c48b6&quot;
+}</pre>

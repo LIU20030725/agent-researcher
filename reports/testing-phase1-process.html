@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><h1>Native worker process entry check</h1><p>Run .venv/Scripts/python tests/testing_phase1_process.py. Own short-lived Python processes only. Execute replaced with fixture; no Codex child, model, source or existing service operation.</p><pre>{
+  &quot;scope&quot;: &quot;actual Python child with native_worker.main; execute replaced by zero-model fixture; no existing service/task touched&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;normal&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;pid&quot;: 28208,
+      &quot;timed_out&quot;: false,
+      &quot;exit_code&quot;: 0,
+      &quot;seconds&quot;: 1.16,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\n{\&quot;event\&quot;: \&quot;report\&quot;, \&quot;markdown\&quot;: \&quot;# Zero-model fixture\&quot;}\n&quot;,
+      &quot;stderr&quot;: &quot;&quot;
+    },
+    {
+      &quot;name&quot;: &quot;import&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;pid&quot;: 8328,
+      &quot;timed_out&quot;: false,
+      &quot;exit_code&quot;: 0,
+      &quot;seconds&quot;: 3.25,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\n{\&quot;event\&quot;: \&quot;fixture_imported\&quot;, \&quot;module\&quot;: \&quot;gpt_researcher.agent\&quot;}\n{\&quot;event\&quot;: \&quot;report\&quot;, \&quot;markdown\&quot;: \&quot;# Zero-model fixture\&quot;}\n&quot;,
+      &quot;stderr&quot;: &quot;&quot;
+    },
+    {
+      &quot;name&quot;: &quot;cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;pid&quot;: 41400,
+      &quot;timed_out&quot;: false,
+      &quot;exit_code&quot;: 1,
+      &quot;seconds&quot;: 1.14,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\n{\&quot;event\&quot;: \&quot;failed\&quot;, \&quot;error\&quot;: \&quot;CancelledError\&quot;}\n&quot;,
+      &quot;stderr&quot;: &quot;&quot;
+    },
+    {
+      &quot;name&quot;: &quot;early_cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;pid&quot;: 40520,
+      &quot;timed_out&quot;: false,
+      &quot;exit_code&quot;: 1,
+      &quot;seconds&quot;: 0.89,
+      &quot;stdout&quot;: &quot;{\&quot;event\&quot;: \&quot;fixture_entered\&quot;}\n{\&quot;event\&quot;: \&quot;failed\&quot;, \&quot;error\&quot;: \&quot;CancelledError\&quot;}\n&quot;,
+      &quot;stderr&quot;: &quot;&quot;
+    }
+  ],
+  &quot;source_sha256&quot;: &quot;ab26225656dfe179708cea0ec96891cb13712b3c53b1f1880052bf8daa8848f1&quot;
+}</pre>

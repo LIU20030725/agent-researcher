@@ -1,0 +1,46 @@
+{
+  "scope": "actual Python child with native_worker.main; execute replaced by zero-model fixture; no existing service/task touched",
+  "checks": [
+    {
+      "name": "normal",
+      "status": "pass",
+      "pid": 28208,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 1.16,
+      "stdout": "{\"event\": \"fixture_entered\"}\n{\"event\": \"report\", \"markdown\": \"# Zero-model fixture\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "import",
+      "status": "pass",
+      "pid": 8328,
+      "timed_out": false,
+      "exit_code": 0,
+      "seconds": 3.25,
+      "stdout": "{\"event\": \"fixture_entered\"}\n{\"event\": \"fixture_imported\", \"module\": \"gpt_researcher.agent\"}\n{\"event\": \"report\", \"markdown\": \"# Zero-model fixture\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "cancel",
+      "status": "pass",
+      "pid": 41400,
+      "timed_out": false,
+      "exit_code": 1,
+      "seconds": 1.14,
+      "stdout": "{\"event\": \"fixture_entered\"}\n{\"event\": \"failed\", \"error\": \"CancelledError\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "early_cancel",
+      "status": "pass",
+      "pid": 40520,
+      "timed_out": false,
+      "exit_code": 1,
+      "seconds": 0.89,
+      "stdout": "{\"event\": \"fixture_entered\"}\n{\"event\": \"failed\", \"error\": \"CancelledError\"}\n",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": "ab26225656dfe179708cea0ec96891cb13712b3c53b1f1880052bf8daa8848f1"
+}

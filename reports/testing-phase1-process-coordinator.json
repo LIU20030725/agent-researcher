@@ -1,0 +1,45 @@
+{
+  "scope": "actual coordinator/SQLite and actual child Python main; execute fixture prohibits model/source/child process",
+  "checks": [
+    {
+      "name": "import",
+      "status": "pass",
+      "spawned": 1,
+      "pids": [
+        35812
+      ],
+      "events": [
+        "started",
+        "fixture_entered",
+        "fixture_imported",
+        "report"
+      ]
+    },
+    {
+      "name": "cancel",
+      "status": "pass",
+      "spawned": 1,
+      "pids": [
+        18564
+      ],
+      "events": [
+        "started",
+        "fixture_entered",
+        "cancelled"
+      ]
+    },
+    {
+      "name": "early_cancel",
+      "status": "pass",
+      "spawned": 0,
+      "pids": [],
+      "events": [
+        "cancelled"
+      ]
+    }
+  ],
+  "hashes": {
+    "research_service/native_worker.py": "ab26225656dfe179708cea0ec96891cb13712b3c53b1f1880052bf8daa8848f1",
+    "research_service/native_research.py": "7aa33d4f5f9100317c01e13564a1e301b05286298bb70d92256665cc96aebbc6"
+  }
+}

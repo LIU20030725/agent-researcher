@@ -53,7 +53,10 @@ async def run_case(mode):
             if mode=='cancel_running':
                 await asyncio.sleep(0)
                 await service.cancel(tid)
-                assert service.get(tid)['status']=='cancelled' and b'cancel' in child.written and child.returncode is not None;return
+                assert service.get(tid)['status']=='cancelled' and child.returncode is not None
+                cancel=Path(calls[0][1]['env']['RESEARCH_NATIVE_CANCEL_FILE'])
+                assert not cancel.parent.exists(),'private cancellation directory leaked'
+                return
             await asyncio.gather(*list(service.workers.values()))
             result=service.get(tid)
             assert result['status']=='completed' and len(calls)==1
@@ -62,6 +65,7 @@ async def run_case(mode):
             assert [e['sequence'] for e in result['events']]==list(range(1,len(result['events'])+1))
             assert result['sources'][0]['url'] in result['report']
             assert json.loads(child.written)['plan']==service.get_plan(saved['plan_id'])['plan']
+            assert not Path(calls[0][1]['env']['RESEARCH_NATIVE_CANCEL_FILE']).parent.exists(),'private cancellation directory leaked'
             if mode=='env':assert all('API_KEY' not in k and 'AUTH_TOKEN' not in k for k in calls[0][1]['env'])
             if mode=='recover':
                 result['status']='running';service.save(result);service.recover()

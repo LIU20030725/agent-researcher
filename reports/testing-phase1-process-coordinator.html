@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><h1>Real coordinator process verification</h1><p>Run .venv/Scripts/python tests/testing_phase1_process_coordinator.py. Isolated database, actual own Python worker entry, fixture execution with no models/sources. Checks import completion, cooperative cancellation, pre-start cancellation and private directory cleanup. Does not create a Codex child.</p><pre>{
+  &quot;scope&quot;: &quot;actual coordinator/SQLite and actual child Python main; execute fixture prohibits model/source/child process&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;import&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;spawned&quot;: 1,
+      &quot;pids&quot;: [
+        35812
+      ],
+      &quot;events&quot;: [
+        &quot;started&quot;,
+        &quot;fixture_entered&quot;,
+        &quot;fixture_imported&quot;,
+        &quot;report&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;spawned&quot;: 1,
+      &quot;pids&quot;: [
+        18564
+      ],
+      &quot;events&quot;: [
+        &quot;started&quot;,
+        &quot;fixture_entered&quot;,
+        &quot;cancelled&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;early_cancel&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;spawned&quot;: 0,
+      &quot;pids&quot;: [],
+      &quot;events&quot;: [
+        &quot;cancelled&quot;
+      ]
+    }
+  ],
+  &quot;hashes&quot;: {
+    &quot;research_service/native_worker.py&quot;: &quot;ab26225656dfe179708cea0ec96891cb13712b3c53b1f1880052bf8daa8848f1&quot;,
+    &quot;research_service/native_research.py&quot;: &quot;7aa33d4f5f9100317c01e13564a1e301b05286298bb70d92256665cc96aebbc6&quot;
+  }
+}</pre>
