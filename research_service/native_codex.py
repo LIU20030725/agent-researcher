@@ -2,6 +2,7 @@
 import asyncio
 import json
 import os
+import signal
 import tempfile
 
 from .codex_bridge import AppServer, CodexError, DISABLED_FEATURES, executable, verify_version
@@ -13,6 +14,7 @@ class NativeCodex(AppServer):
         self.event = event or (lambda *args, **kwargs: None)
         self.lock = asyncio.Lock()
         self.failed = False
+        self.owned_job = None
 
     async def __aenter__(self):
         self.directory = tempfile.TemporaryDirectory(prefix='research-native-')
@@ -20,11 +22,17 @@ class NativeCodex(AppServer):
         try:
             binary = executable()
             await verify_version(binary)
+            if os.name == 'nt':
+                from .owned_job import OwnedJob
+                self.owned_job = OwnedJob()
             self.process = await asyncio.create_subprocess_exec(binary, 'app-server', '--stdio',
                 '-c', 'model_provider="openai"', '-c', 'forced_login_method="chatgpt"', '-c', 'web_search="live"',
                 *[arg for feature in DISABLED_FEATURES for arg in ('-c', f'features.{feature}=false')],
                 cwd=self.directory.name, env=env, stdin=asyncio.subprocess.PIPE,
-                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000)
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000,
+                **({'start_new_session': True} if os.name != 'nt' else {}))
+            if self.owned_job:
+                self.owned_job.attach(self.process)
             await self.rpc('initialize', {'clientInfo': {'name': 'research_native', 'version': '0.1.0'}, 'capabilities': {'experimentalApi': True}})
             await self.send({'method': 'initialized'})
             config = (await self.rpc('config/read', {'includeLayers': False})).get('config', {})
@@ -39,6 +47,36 @@ class NativeCodex(AppServer):
         except BaseException:
             await self.__aexit__(None, None, None)
             raise
+
+    async def __aexit__(self, *args):
+        if self.owned_job:
+            self.owned_job.close()
+            self.owned_job = None
+        if self.process:
+            if os.name != 'nt':
+                try:
+                    os.killpg(self.process.pid, signal.SIGTERM)
+                except ProcessLookupError:
+                    pass
+            elif self.process.returncode is None:
+                # Also handles assignment failure before the job owned the child.
+                try:
+                    self.process.terminate()
+                except ProcessLookupError:
+                    pass
+            try:
+                await asyncio.wait_for(self.process.wait(), 3)
+            except asyncio.TimeoutError:
+                self.process.kill()
+                await self.process.wait()
+            finally:
+                if os.name != 'nt':
+                    try:
+                        os.killpg(self.process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+        if self.directory:
+            self.directory.cleanup()
 
     async def complete(self, model, prompt, *, search=False):
         if self.failed:
