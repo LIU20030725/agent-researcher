@@ -1,0 +1,33 @@
+{
+  "scope": "local stored report/abstract semantic recheck only",
+  "input": "reports\\leader-native-phase1-mcp-detailed-007b.json",
+  "sha256": "4ebbf1b6b5acd6bd96004025565ad1e720bbe88f55489cfe210f99d9b8ede226",
+  "task_id": "049fe20b3daa4e5ebb5fc08526f8beb4",
+  "sources": 22,
+  "report_characters": 21682,
+  "previous_review": "phase1-live-semantic-review-007.md",
+  "old_issue_007_P1": "resolved_in_this_live_sample",
+  "supported_numeric_samples": [
+    "Evetac 1000 Hz and 498 Hz",
+    "FasTac depth/force errors and GPU/FPGA latency",
+    "FeelAnyForce 200K,15 N,4%",
+    "MISTac dimensions/resolution/force",
+    "Durable fingertip accelerated endpoints with scope limits"
+  ],
+  "remaining_findings": [
+    {
+      "id": "007b-P2",
+      "issue": "report claims source excerpts omit load/sample/trailing data although saved full abstracts contain them",
+      "action": "derive truncation from metadata, check whole saved source before absence assertions"
+    },
+    {
+      "id": "007b-author-attribution",
+      "issue": "named author labels not present in saved source fields or abstracts; not independently verified",
+      "action": "use title/id or actually acquired author metadata"
+    }
+  ],
+  "no_external_calls": true,
+  "no_app_or_history_changes": true,
+  "ui_pass": false,
+  "whole_project_pass": false
+}
