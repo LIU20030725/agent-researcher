@@ -68,13 +68,15 @@ class Arxiv:
             original_id = url.split('/abs/', 1)[1]
             if not PAPER_ID.fullmatch(original_id):
                 continue
+            summary = entry.findtext('a:summary', '', NS).strip()
             docs.append(dict(document_id='arxiv:' + original_id, platform='arxiv', original_id=original_id,
                              url='https://arxiv.org/abs/' + original_id,
                              title=' '.join(entry.findtext('a:title', '', NS).split()),
                              author=[a.findtext('a:name', '', NS) for a in entry.findall('a:author', NS)],
                              published_at=entry.findtext('a:published', None, NS), fetched_at=now(),
                              updated_at=entry.findtext('a:updated', None, NS),
-                             description=entry.findtext('a:summary', '', NS).strip(), read_depth='abstract',
+                             description=summary, read_depth='abstract', content_truncated=False,
+                             extracted_characters=len(summary), retained_characters=len(summary),
                              backend_version='arxiv-atom-v1', raw=ET.tostring(entry, encoding='unicode')))
         return docs
 

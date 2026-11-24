@@ -198,6 +198,10 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     'Use as many relevant supplied sources as needed to support the findings; no global citation count limit is imposed.\n'
                     'Before claiming that evidence does not exist, check the supplied cross-topic original evidence. '
                     'A local section gap is not a global absence. Distinguish documented qualitative improvement from missing quantitative measurements.\n'
+                    'Context selection and original-source truncation are separate: selected_excerpts may omit facts present in the saved source. '
+                    'Only explicit source_content_truncated=true establishes local truncation; never infer it from an excerpt. '
+                    'complete_saved_abstract contains the full saved API abstract, not the paper full text. '
+                    'Use author names only from supplied source author metadata; otherwise cite the title or paper ID, never invent author attribution.\n'
                     'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(user_requirements, ensure_ascii=False) + '\n'
                     + json.dumps(messages, ensure_ascii=False))
                 if provider_name == 'api':
@@ -285,7 +289,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             content = str(doc.get('content') or doc.get('description') or '').strip()
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
-                            saved = {k: doc.get(k) for k in ('url', 'title', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
+                            saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
                                 'content_truncated', 'extracted_characters', 'retained_characters')}
                             saved['content'] = content
                             saved['representative_url'] = doc['url']
@@ -297,8 +301,16 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     existing['aliases'].append(doc['url'])
                                 if observation not in existing['observations']:
                                     existing['observations'].append(observation)
-                                if content_rank(saved) > content_rank(existing):
+                                if not existing.get('author') and saved.get('author'):
+                                    existing['author'] = saved['author']
+                                if not existing.get('original_id') and saved.get('original_id'):
+                                    existing['original_id'] = saved['original_id']
+                                if (content_rank(saved) > content_rank(existing) or
+                                    (content_rank(saved) == content_rank(existing) == 2
+                                     and saved.get('read_depth') == 'abstract' and existing.get('read_depth') != 'abstract')):
                                     aliases, observations = existing['aliases'], existing['observations']
+                                    saved['author'] = saved.get('author') or existing.get('author')
+                                    saved['original_id'] = saved.get('original_id') or existing.get('original_id')
                                     existing.update(saved, url=identity, aliases=aliases, observations=observations)
                                     results[:] = [item for item in results if item['url'] != identity]
                                 event('source', source=existing)
@@ -353,12 +365,42 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             def get_embeddings(self):
                 raise RuntimeError('Remote embeddings disabled; use upstream keyword section ranking.')
 
+        class SourceScopePrompts:
+            def __init__(self, original):
+                self.original = original
+
+            def __getattr__(self, name):
+                return getattr(self.original, name)
+
+            def pretty_print_docs(self, docs, top_n=None):
+                prepared, restored = [], set()
+                for document in docs[:top_n] if top_n is not None else docs:
+                    source = sources.get(document.metadata.get('source'))
+                    if not source:
+                        prepared.append(document)
+                        continue
+                    complete_abstract = (source.get('read_depth') == 'abstract'
+                        and source.get('content_truncated') is False and len(source['content']) <= 8000)
+                    if complete_abstract and source['url'] in restored:
+                        continue
+                    if complete_abstract:
+                        restored.add(source['url'])
+                    scope = {'source_read_scope': source.get('read_depth'),
+                             'source_content_truncated': source.get('content_truncated'),
+                             'context_selection': 'complete_saved_abstract' if complete_abstract else 'selected_excerpts',
+                             'author': source.get('author'), 'paper_id': source.get('original_id')}
+                    content = source['content'] if complete_abstract else document.page_content
+                    prepared.append(document.model_copy(update={'page_content':
+                        'Source metadata: ' + json.dumps(scope, ensure_ascii=False) + '\n' + content}))
+                return self.original.pretty_print_docs(prepared)
+
         class ConfiguredResearcher(GPTResearcher):
             def __init__(self, *args, **kwargs):
                 kwargs.setdefault('research_observer', observer)
                 super().__init__(*args, **kwargs)
                 self.add_costs = NoEstimate()
                 self.memory = NoRemoteEmbeddings()
+                self.prompt_family = SourceScopePrompts(self.prompt_family)
 
             async def shared_evidence(self, phase):
                 from gpt_researcher.context.select import select_context
