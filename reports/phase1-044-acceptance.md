@@ -56,3 +56,5 @@
 008深入任务仍在执行，本节不预判通过。免费API网页探测三份leader-native-api-web-probe-001/002/003 JSON保留：直连TCP超时；复用既有loopback代理并固定公网IP时TLS超时；显式固定搜索域名代理解析时HTTP202，被适配器标为rate_limited。累计仅三次搜索HTTP、零模型派发、零付费服务调用。停止重试，没有修改全局代理或native运行配置，API网页闭环仍未通过，不能由API arxiv006替代。
 
 本机假模型进程树取消发现残留孙进程，代码b5605af增加私有非继承Job句柄清理；测试正在归档正常退出/取消/绑定失败范围，不宣称当前在途008已部署该修复或远端请求停止计费。第一阶段需求矩阵见phase1-044-final-gates.md。
+
+取消修复正式复验：46f5453 的 testing-phase1-model-tree-cancel.json 三项checks均pass，分别实际派发后取消、正常transport退出、绑定失败零派发；剩余PID与fixture清理列表均空，源码含owned_job哈希。仅真实本机假模型进程树证据，不推断远端取消计费或008旧部署已修复。
