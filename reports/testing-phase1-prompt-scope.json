@@ -1,0 +1,83 @@
+{
+  "scope": "actual native three-mode execution and generated prompts, mocked model/arxiv HTTP boundaries; does not prove live model wording",
+  "checks": [
+    {
+      "name": "codex_standard",
+      "status": "pass",
+      "arxiv_query_limits": [
+        2,
+        2,
+        2
+      ],
+      "sources": 6,
+      "report_fixture_citations": 6,
+      "model_fixture_calls": 6
+    },
+    {
+      "name": "codex_detailed",
+      "status": "pass",
+      "arxiv_query_limits": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "sources": 8,
+      "report_fixture_citations": 8,
+      "model_fixture_calls": 12
+    },
+    {
+      "name": "codex_deep",
+      "status": "pass",
+      "arxiv_query_limits": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "sources": 8,
+      "report_fixture_citations": 8,
+      "model_fixture_calls": 14
+    },
+    {
+      "name": "api_standard",
+      "status": "pass",
+      "arxiv_query_limits": [
+        2,
+        2,
+        2
+      ],
+      "sources": 6,
+      "report_fixture_citations": 6,
+      "model_fixture_calls": 6
+    },
+    {
+      "name": "api_detailed",
+      "status": "pass",
+      "arxiv_query_limits": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "sources": 8,
+      "report_fixture_citations": 8,
+      "model_fixture_calls": 12
+    },
+    {
+      "name": "api_deep",
+      "status": "pass",
+      "arxiv_query_limits": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "sources": 8,
+      "report_fixture_citations": 8,
+      "model_fixture_calls": 14
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "c8586b3b35176cd5dbec9c38247b4ffc38938efbbb6cf3e13db9483f385ca559"
+}
