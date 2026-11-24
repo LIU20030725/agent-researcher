@@ -1,0 +1,31 @@
+{
+  "task_id": "ffcb86eba72c459ebe4a284097ffdd1e",
+  "status": "completed",
+  "evidence_sha256": "8707ce6736fb848228e52058983e31b201fa0658f38fbc4a4641dce1dabcda56",
+  "source_hashes": {
+    "native_codex.py": "8c3f153b06c7429309db1ea7d9fdee8e7755fea677c9df198a9ec266166f1ace",
+    "native_research.py": "7aa33d4f5f9100317c01e13564a1e301b05286298bb70d92256665cc96aebbc6",
+    "native_worker.py": "286621f3458509ae9df362c6cad7010d2704b19ab1bad6ba31846935be247552"
+  },
+  "events": 180,
+  "model_calls": 11,
+  "source_calls": 25,
+  "source_entries": 14,
+  "citation_urls": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13469682/",
+    "https://www.csail.mit.edu/news/qa-warehouse-robots-feel-sight"
+  ],
+  "unknown_citation_urls": [],
+  "verdict": "partial_core_success_not_stage_acceptance",
+  "defects": [
+    "CAPTCHA page PMC5751610 falsely stored as page_text",
+    "arXiv versions/cross-channel same paper duplicated",
+    "PMC13469682 content capped at 30000 characters but report describes full text"
+  ],
+  "pending": [
+    "browser workflow",
+    "API native path",
+    "mode compatibility",
+    "independent review of final corrected version"
+  ]
+}
