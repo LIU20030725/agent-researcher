@@ -6,6 +6,8 @@
 <pre>Set-Location -LiteralPath 'H:\codex\skill插件安装\research-codex'
 &amp; '.\.venv\Scripts\python.exe' '.\scripts\probe-native-api-web.py' --live --query 'GelSight optical tactile sensing' --output 'leader-native-api-web-probe-001.json'</pre>
 <p>默认不带 --live 不联网。脚本记录发送前意图，限制1次搜索、最多2次读取；默认不跟随重定向、不重试。已有同名JSON或HTML时拒绝执行，避免无意重复请求。输出保存在 reports，失败返回非零退出码，不自动改用其他搜索后端。</p>
+<p>可显式复用现有本机代理，不改全局设置。只接受无凭据的 HTTP loopback，仍校验和固定公开目标 IP，不自动切换为代理解析域名。只读发现本机已有127.0.0.1:4780监听；是否当次能连通需root执行，作者未连接。</p>
+<pre>&amp; '.\.venv\Scripts\python.exe' '.\scripts\probe-native-api-web.py' --live --proxy 'http://127.0.0.1:4780' --query 'GelSight optical tactile sensing' --output 'leader-native-api-web-probe-002.json'</pre>
 <h2>证据与脱敏</h2>
 <p>JSON/HTML保留来源代码哈希、受控错误、HTTP状态与阶段、阅读层级、实际字符数、截断标记、正文哈希。URL去除查询与片段，另存原URL哈希；不写响应正文、Cookie、请求头、凭据、IP或原始异常消息。报告0模型调用源于本脚本没有模型调用路径，不代表后续API调研免费。</p>
 <h2>作者验证与限制</h2>

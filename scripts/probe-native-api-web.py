@@ -37,10 +37,14 @@ async def main(args):
         raise ValueError('Output must be a JSON filename inside reports/.')
     if output.exists() or output.with_suffix('.html').exists():
         raise ValueError('Output exists; inspect the prior run or choose a new filename. No calls made.')
-    from research_service.web import Web
+    from research_service.web import Web, PublicNetworkBackend
     from research_service.bilibili import SourceError
     from research_service.storage import now
+    backend = PublicNetworkBackend(proxy_url=args.proxy)
+    if args.proxy:
+        backend._proxy_address()  # Validate credential-free loopback before any request.
     report = {'started_at': now(), 'query': args.query, 'status': 'started',
+              'proxy': args.proxy, 'proxy_destination_policy': 'public_ip_pinning_no_hostname_fallback',
               'provider': 'duckduckgo_html_and_public_http', 'model_calls': 0,
               'paid_service_calls': 0, 'scope': 'one search; at most two result reads; zero retries or redirects',
               'source_hashes': {name: hashlib.sha256((ROOT / 'research_service' / name).read_bytes()).hexdigest()
@@ -66,7 +70,7 @@ async def main(args):
         return {'status': 'failed', 'error_code': code if re.fullmatch(r'[a-z_]+', code) else 'source_failed',
                 'error_type': type(exc).__name__}
 
-    adapter = Web(before_request=reserve)  # Same defaults as native API web path.
+    adapter = Web(before_request=reserve, network_backend=backend)
     persist()
     try:
         rows = await adapter.search(args.query, limit=2)
@@ -102,5 +106,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--query', default='GelSight optical tactile sensing')
+    parser.add_argument('--proxy', help='Optional existing credential-free HTTP loopback proxy; public-IP pinning remains enabled.')
     parser.add_argument('--output', default='leader-native-api-web-probe.json')
     raise SystemExit(asyncio.run(main(parser.parse_args())))
