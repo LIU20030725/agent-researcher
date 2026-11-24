@@ -63,6 +63,20 @@
       "model_calls": 6,
       "searches": 3,
       "reads": 3
+    },
+    {
+      "name": "upgrade_content",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 2
+    },
+    {
+      "name": "no_downgrade",
+      "status": "pass",
+      "model_calls": 6,
+      "searches": 3,
+      "reads": 2
     }
   ],
   "network_attempts": [],
@@ -96,7 +110,7 @@
       "write_report"
     ]
   ],
-  "source_sha256": "59bcb0b0ae806a833bdb1f03b7f9d6640475d30baa0ad97fc6aa346570a35107",
+  "source_sha256": "e9ca4cb9225dd99f5405d3909c9958abfb2cbb123aa6e2e1bbf67ba042e14b5b",
   "upstream_hashes": {
     "agent.py": "4f6de53f1ae2d2c697d4b79dc33d55483ffe1ed52d211ce356cb6b1c7ac406f6",
     "skills/researcher.py": "621403e282885726e55a31688877d0a9f883509eaec688eec5cf30091c5475fc",

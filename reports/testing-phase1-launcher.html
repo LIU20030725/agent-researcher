@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><h1>Launcher routing regression</h1><pre>{
+  &quot;scope&quot;: &quot;actual launcher and service URL validation, mocked HTTP opener; no service startup; default healthy reuse only&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;explicit_healthy&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;http_fixture_urls&quot;: [
+        &quot;http://127.0.0.1:8774/health&quot;
+      ],
+      &quot;process_launches&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;unavailable&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;http_fixture_urls&quot;: [
+        &quot;http://127.0.0.1:8774/health&quot;
+      ],
+      &quot;process_launches&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;wrong_hash&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;http_fixture_urls&quot;: [
+        &quot;http://127.0.0.1:8774/health&quot;
+      ],
+      &quot;process_launches&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;wrong_db&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;http_fixture_urls&quot;: [
+        &quot;http://127.0.0.1:8774/health&quot;
+      ],
+      &quot;process_launches&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;external_rejected&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;http_fixture_urls&quot;: [],
+      &quot;process_launches&quot;: 0
+    },
+    {
+      &quot;name&quot;: &quot;default_healthy&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;http_fixture_urls&quot;: [
+        &quot;http://127.0.0.1:8765/health&quot;
+      ],
+      &quot;process_launches&quot;: 0
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;c4bc68cb859e3a40e376275a73f9e5624f2c0e79fba1ae3092ad5f69ff5f268b&quot;
+}</pre>

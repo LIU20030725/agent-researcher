@@ -35,6 +35,16 @@ def source_identity(url):
     return url
 
 
+def content_rank(doc):
+    # arXiv /abs HTML is still an abstract page, regardless of navigation length.
+    parsed = urlsplit(doc.get('representative_url') or doc.get('url', ''))
+    if parsed.hostname in ('arxiv.org', 'www.arxiv.org', 'export.arxiv.org') and parsed.path.startswith('/abs/'):
+        return 2
+    return {'metadata': 0, 'snippet': 1, 'description': 1, 'abstract': 2,
+            'text_excerpt': 3, 'partial_text': 3, 'page_text': 4,
+            'full_text': 5, 'pdf_text_layer': 5}.get(doc.get('read_depth'), 0)
+
+
 def source_error_details(exc, adapter=None):
     """Expose controlled adapter diagnostics, never response bodies or credentials."""
     result = {'error': type(exc).__name__}
@@ -192,6 +202,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             saved = {k: doc.get(k) for k in ('url', 'title', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
                                 'content_truncated', 'extracted_characters', 'retained_characters')}
                             saved['content'] = content
+                            saved['representative_url'] = doc['url']
                             identity = source_identity(doc['url'])
                             observation = {k: saved[k] for k in ('url', 'platform', 'read_depth', 'provenance', 'fetched_at', 'content_truncated')}
                             existing = sources.get(identity)
@@ -200,6 +211,10 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     existing['aliases'].append(doc['url'])
                                 if observation not in existing['observations']:
                                     existing['observations'].append(observation)
+                                if content_rank(saved) > content_rank(existing):
+                                    aliases, observations = existing['aliases'], existing['observations']
+                                    existing.update(saved, url=identity, aliases=aliases, observations=observations)
+                                    results[:] = [item for item in results if item['url'] != identity]
                                 event('source', source=existing)
                                 if not any(item['url'] == identity for item in results):
                                     results.append({'url': identity, 'href': identity, 'title': existing['title'],

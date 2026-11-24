@@ -1,0 +1,53 @@
+{
+  "scope": "actual launcher and service URL validation, mocked HTTP opener; no service startup; default healthy reuse only",
+  "checks": [
+    {
+      "name": "explicit_healthy",
+      "status": "pass",
+      "http_fixture_urls": [
+        "http://127.0.0.1:8774/health"
+      ],
+      "process_launches": 0
+    },
+    {
+      "name": "unavailable",
+      "status": "pass",
+      "http_fixture_urls": [
+        "http://127.0.0.1:8774/health"
+      ],
+      "process_launches": 0
+    },
+    {
+      "name": "wrong_hash",
+      "status": "pass",
+      "http_fixture_urls": [
+        "http://127.0.0.1:8774/health"
+      ],
+      "process_launches": 0
+    },
+    {
+      "name": "wrong_db",
+      "status": "pass",
+      "http_fixture_urls": [
+        "http://127.0.0.1:8774/health"
+      ],
+      "process_launches": 0
+    },
+    {
+      "name": "external_rejected",
+      "status": "pass",
+      "http_fixture_urls": [],
+      "process_launches": 0
+    },
+    {
+      "name": "default_healthy",
+      "status": "pass",
+      "http_fixture_urls": [
+        "http://127.0.0.1:8765/health"
+      ],
+      "process_launches": 0
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "c4bc68cb859e3a40e376275a73f9e5624f2c0e79fba1ae3092ad5f69ff5f268b"
+}

@@ -22,6 +22,10 @@ class Client:
             ctx['searches'].append(prompt)
             if ctx['mode']=='cross_channel':
                 return {'sources':[{'url':'https://arxiv.org/abs/2601.00001v2','title':'Paper','snippet':'metadata'}]}
+            if ctx['mode'] in ('upgrade_content','no_downgrade'):
+                urls=['https://arxiv.org/abs/2601.00001v1','https://arxiv.org/pdf/2601.00001v2.pdf']
+                if ctx['mode']=='no_downgrade':urls.reverse()
+                return {'sources':[{'url':u,'title':'Paper','snippet':'metadata'} for u in urls]}
             if ctx['mode']=='diverse_retry':
                 urls=['https://a.example/blocked','https://a.example/good','https://b.example/blocked','https://c.example/good','https://c.example/good']
                 return {'sources':[{'url':u,'title':'Fixture tactile','snippet':'fixture'} for u in urls]}
@@ -35,7 +39,7 @@ class Client:
             return json.dumps(['tactile sensor fixture alpha','tactile sensor fixture beta'])
         if 'Write a research report in ' in prompt:
             ctx['write_prompt']=prompt
-            url='https://arxiv.org/abs/2601.00001' if ctx['mode']=='cross_channel' else ctx['successful_urls'][0]
+            url='https://arxiv.org/abs/2601.00001' if ctx['mode'] in ('cross_channel','upgrade_content','no_downgrade') else ctx['successful_urls'][0]
             text='# Overview\nFixture tactile evidence. [Source]('+url+')\n\n## Comparison\nFixture comparison.'
             if ctx['mode']=='unknown_citation':text+='\n[Invented](https://invented.example/not-read)'
             if ctx['mode']=='missing_citation':text='# Overview\nFixture without citations.'
@@ -53,6 +57,8 @@ class Web:
             self.request_records=[{'http_status':403,'failure_phase':'response','exception_type':'HTTPStatusError'}]
             raise SourceError('blocked','HTTP 403 fixture denied')
         ctx['successful_urls'].append(url)
+        if ctx['mode'] in ('upgrade_content','no_downgrade'):
+            return {'url':url,'title':'Paper','platform':'web','read_depth':'page_text' if '/abs/' in url else 'pdf_text_layer','content':'ABSTRACT_NAVIGATION ' * 200 if '/abs/' in url else 'SUBSTANTIVE_BODY methods and experiments confirm tactile material properties.'}
         content='Tactile sensor fixture evidence '+query+' supports a comparison of sensor materials.'
         if ctx['mode']=='large_context':content=(content+'\n')*80
         if ctx['mode']=='truncated_context':
@@ -89,7 +95,14 @@ async def case(mode):
     assert ('upstream\\gpt_researcher\\agent.py','conduct_research') in traced
     assert any('skills\\researcher.py' in p and n=='conduct_research' for p,n in traced)
     assert any('skills\\writer.py' in p for p,n in traced)
-    assert ('https://arxiv.org/abs/2601.00001' if mode=='cross_channel' else ctx['successful_urls'][0]) in ctx['write_prompt']
+    assert ('https://arxiv.org/abs/2601.00001' if mode in ('cross_channel','upgrade_content','no_downgrade') else ctx['successful_urls'][0]) in ctx['write_prompt']
+    if mode in ('upgrade_content','no_downgrade'):
+        assert len(result['sources'])==1
+        source=result['sources'][0]
+        assert source['read_depth']=='pdf_text_layer' and source['representative_url']=='https://arxiv.org/pdf/2601.00001v2.pdf'
+        assert source['content'].startswith('SUBSTANTIVE_BODY')
+        assert len(source['aliases'])==2 and len(source['observations'])==2
+        assert 'SUBSTANTIVE_BODY' in ctx['write_prompt'] and 'ABSTRACT_NAVIGATION' not in ctx['write_prompt']
     assert 'not model memory' in ctx['write_prompt'] and 'Label any inference explicitly' in ctx['write_prompt']
     if mode=='truncated_context':
         assert all(s['content_truncated'] is True and s['extracted_characters']==30001 and s['retained_characters']==30000 for s in result['sources'])
@@ -121,7 +134,7 @@ async def case(mode):
         assert all('"hard_conditions"' not in p for p in translations)
 
 async def main():
-    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context'):
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context','upgrade_content','no_downgrade'):
         try:
             await asyncio.wait_for(case(mode),20)
             checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})
