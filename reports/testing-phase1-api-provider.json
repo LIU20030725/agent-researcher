@@ -1,0 +1,75 @@
+{
+  "scope": "actual NativeAPI with MockTransport; zero real model/search calls",
+  "checks": [
+    {
+      "name": "success",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage"
+      ]
+    },
+    {
+      "name": "model_mismatch",
+      "status": "pass",
+      "mock_http_requests": 0,
+      "event_names": []
+    },
+    {
+      "name": "search_forbidden",
+      "status": "pass",
+      "mock_http_requests": 0,
+      "event_names": []
+    },
+    {
+      "name": "timeout",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started"
+      ]
+    },
+    {
+      "name": "rate_limit",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started"
+      ]
+    },
+    {
+      "name": "empty",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage"
+      ]
+    },
+    {
+      "name": "echo_secret",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage"
+      ]
+    },
+    {
+      "name": "config_valid_readonly_env",
+      "status": "pass"
+    },
+    {
+      "name": "config_invalid_readonly_env",
+      "status": "pass"
+    },
+    {
+      "name": "status_invalid_fields",
+      "status": "pass",
+      "variants": 5
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "f2747dc5bd1057c926505ae03fbb9f897599add6ebf8f80bc6ff4223ecf7f2c6"
+}

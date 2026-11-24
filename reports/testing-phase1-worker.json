@@ -77,10 +77,53 @@
       "model_calls": 6,
       "searches": 3,
       "reads": 2
+    },
+    {
+      "name": "detailed",
+      "status": "pass",
+      "model_calls": 12,
+      "searches": 4,
+      "reads": 4
+    },
+    {
+      "name": "deep",
+      "status": "pass",
+      "model_calls": 14,
+      "searches": 4,
+      "reads": 4
+    },
+    {
+      "name": "api_web_dynamic",
+      "status": "pass",
+      "model_calls": 3,
+      "searches": 3,
+      "reads": 3
+    },
+    {
+      "name": "api_detailed",
+      "status": "pass",
+      "model_calls": 8,
+      "searches": 4,
+      "reads": 4
+    },
+    {
+      "name": "api_deep",
+      "status": "pass",
+      "model_calls": 10,
+      "searches": 4,
+      "reads": 4
     }
   ],
   "network_attempts": [],
   "native_method_trace": [
+    [
+      "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+      "_research_subtopic"
+    ],
+    [
+      "upstream\\backend\\report_type\\detailed_report\\detailed_report.py",
+      "run"
+    ],
     [
       "upstream\\gpt_researcher\\actions\\report_generation.py",
       "generate_report"
@@ -92,6 +135,18 @@
     [
       "upstream\\gpt_researcher\\agent.py",
       "write_report"
+    ],
+    [
+      "upstream\\gpt_researcher\\scraper\\scraper.py",
+      "run"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\deep_research.py",
+      "deep_research"
+    ],
+    [
+      "upstream\\gpt_researcher\\skills\\deep_research.py",
+      "run"
     ],
     [
       "upstream\\gpt_researcher\\skills\\researcher.py",
@@ -110,7 +165,7 @@
       "write_report"
     ]
   ],
-  "source_sha256": "e9ca4cb9225dd99f5405d3909c9958abfb2cbb123aa6e2e1bbf67ba042e14b5b",
+  "source_sha256": "d63a0c49d6ae9023f6bb0bffaff4b5f5a3b7d08c5392a20af45c49f0da7bc5fe",
   "upstream_hashes": {
     "agent.py": "4f6de53f1ae2d2c697d4b79dc33d55483ffe1ed52d211ce356cb6b1c7ac406f6",
     "skills/researcher.py": "621403e282885726e55a31688877d0a9f883509eaec688eec5cf30091c5475fc",

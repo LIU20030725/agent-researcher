@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><h1>API provider offline boundaries</h1><pre>{
+  &quot;scope&quot;: &quot;actual NativeAPI with MockTransport; zero real model/search calls&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;success&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 1,
+      &quot;event_names&quot;: [
+        &quot;model_started&quot;,
+        &quot;model_usage&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;model_mismatch&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 0,
+      &quot;event_names&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;search_forbidden&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 0,
+      &quot;event_names&quot;: []
+    },
+    {
+      &quot;name&quot;: &quot;timeout&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 1,
+      &quot;event_names&quot;: [
+        &quot;model_started&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;rate_limit&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 1,
+      &quot;event_names&quot;: [
+        &quot;model_started&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;empty&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 1,
+      &quot;event_names&quot;: [
+        &quot;model_started&quot;,
+        &quot;model_usage&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;echo_secret&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;mock_http_requests&quot;: 1,
+      &quot;event_names&quot;: [
+        &quot;model_started&quot;,
+        &quot;model_usage&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;config_valid_readonly_env&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;config_invalid_readonly_env&quot;,
+      &quot;status&quot;: &quot;pass&quot;
+    },
+    {
+      &quot;name&quot;: &quot;status_invalid_fields&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;variants&quot;: 5
+    }
+  ],
+  &quot;network_attempts&quot;: [],
+  &quot;source_sha256&quot;: &quot;f2747dc5bd1057c926505ae03fbb9f897599add6ebf8f80bc6ff4223ecf7f2c6&quot;
+}</pre>

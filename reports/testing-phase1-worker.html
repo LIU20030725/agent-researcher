@@ -77,10 +77,53 @@
       &quot;model_calls&quot;: 6,
       &quot;searches&quot;: 3,
       &quot;reads&quot;: 2
+    },
+    {
+      &quot;name&quot;: &quot;detailed&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 12,
+      &quot;searches&quot;: 4,
+      &quot;reads&quot;: 4
+    },
+    {
+      &quot;name&quot;: &quot;deep&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 14,
+      &quot;searches&quot;: 4,
+      &quot;reads&quot;: 4
+    },
+    {
+      &quot;name&quot;: &quot;api_web_dynamic&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 3,
+      &quot;searches&quot;: 3,
+      &quot;reads&quot;: 3
+    },
+    {
+      &quot;name&quot;: &quot;api_detailed&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 8,
+      &quot;searches&quot;: 4,
+      &quot;reads&quot;: 4
+    },
+    {
+      &quot;name&quot;: &quot;api_deep&quot;,
+      &quot;status&quot;: &quot;pass&quot;,
+      &quot;model_calls&quot;: 10,
+      &quot;searches&quot;: 4,
+      &quot;reads&quot;: 4
     }
   ],
   &quot;network_attempts&quot;: [],
   &quot;native_method_trace&quot;: [
+    [
+      &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;,
+      &quot;_research_subtopic&quot;
+    ],
+    [
+      &quot;upstream\\backend\\report_type\\detailed_report\\detailed_report.py&quot;,
+      &quot;run&quot;
+    ],
     [
       &quot;upstream\\gpt_researcher\\actions\\report_generation.py&quot;,
       &quot;generate_report&quot;
@@ -92,6 +135,18 @@
     [
       &quot;upstream\\gpt_researcher\\agent.py&quot;,
       &quot;write_report&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\scraper\\scraper.py&quot;,
+      &quot;run&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\skills\\deep_research.py&quot;,
+      &quot;deep_research&quot;
+    ],
+    [
+      &quot;upstream\\gpt_researcher\\skills\\deep_research.py&quot;,
+      &quot;run&quot;
     ],
     [
       &quot;upstream\\gpt_researcher\\skills\\researcher.py&quot;,
@@ -110,7 +165,7 @@
       &quot;write_report&quot;
     ]
   ],
-  &quot;source_sha256&quot;: &quot;e9ca4cb9225dd99f5405d3909c9958abfb2cbb123aa6e2e1bbf67ba042e14b5b&quot;,
+  &quot;source_sha256&quot;: &quot;d63a0c49d6ae9023f6bb0bffaff4b5f5a3b7d08c5392a20af45c49f0da7bc5fe&quot;,
   &quot;upstream_hashes&quot;: {
     &quot;agent.py&quot;: &quot;4f6de53f1ae2d2c697d4b79dc33d55483ffe1ed52d211ce356cb6b1c7ac406f6&quot;,
     &quot;skills/researcher.py&quot;: &quot;621403e282885726e55a31688877d0a9f883509eaec688eec5cf30091c5475fc&quot;,

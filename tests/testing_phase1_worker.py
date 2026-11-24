@@ -1,15 +1,18 @@
 """Real upstream GPTResearcher lifecycle, fake external Codex/Web/arXiv boundaries."""
 import asyncio,hashlib,html,json,os,sys,traceback
+import httpx
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'upstream'))
+sys.stdout.reconfigure(encoding='utf-8');sys.stderr.reconfigure(encoding='utf-8')
 from offline_transport_guard import deny_external_network
 from research_service.native_worker import execute
 checks=[];network=[];ctx={};traced=set()
 
 def profile(frame,event,arg):
-    if event=='call' and 'gpt_researcher' in frame.f_code.co_filename:
-        if frame.f_code.co_name in ('conduct_research','write_report','generate_report','plan_research','_search_relevant_source_urls'):
+    if event=='call' and ('gpt_researcher' in frame.f_code.co_filename or 'detailed_report.py' in frame.f_code.co_filename):
+        if frame.f_code.co_name in ('conduct_research','write_report','generate_report','plan_research','_search_relevant_source_urls','run','deep_research','_research_subtopic'):
             traced.add((str(Path(frame.f_code.co_filename).relative_to(ROOT)),frame.f_code.co_name))
 
 class Client:
@@ -33,6 +36,18 @@ class Client:
             return {'sources':[{'url':url,'title':'Fixture tactile evidence','snippet':'Tactile fixture metadata only'}]}
         if prompt.startswith('Convert this research question'):
             return 'all:tactile AND all:sensor'
+        if ctx['mode'] in ('detailed','deep'):
+            normalized=prompt.replace('\\"','"')
+            if '"questions": ["<question 1>"' in normalized:return json.dumps({'questions':['tactile fixture question']})
+            if '"researchGoal": "<research goal>"' in normalized:return json.dumps([{'query':'deep tactile fixture alpha','researchGoal':'Compare materials'}])
+            if '"learnings": [{"insight"' in normalized:return json.dumps({'learnings':[{'insight':'Tactile fixture finding','sourceUrl':ctx['successful_urls'][0]}],'followUpQuestions':[]})
+            if 'Construct a list of subtopics' in prompt:return json.dumps({'subtopics':[{'task':'Fixture material comparison'}]})
+            if 'report introduction' in prompt:return '# Tactile report\nFixture introduction.'
+            if 'Write the conclusion:' in prompt:return '## Conclusion\nFixture conclusion.'
+            if 'draft section title' in prompt.lower():return '### Fixture materials'
+            if 'construct a detailed report on the subtopic:' in prompt:
+                ctx['write_prompt']=prompt
+                return '## Fixture materials\n[Source]('+ctx['successful_urls'][0]+')'
         if '"server"' in prompt or '\\"server\\"' in prompt or 'agent_role_prompt' in prompt:
             return json.dumps({'server':'Research Agent','agent_role_prompt':'Research tactile sensors from supplied evidence.'})
         if 'search queries' in prompt.lower() or 'search_queries' in prompt.lower():
@@ -44,11 +59,14 @@ class Client:
             if ctx['mode']=='unknown_citation':text+='\n[Invented](https://invented.example/not-read)'
             if ctx['mode']=='missing_citation':text='# Overview\nFixture without citations.'
             return text
-        ctx['unhandled'].append(prompt[:250])
+        ctx['unhandled'].append(prompt[-5000:])
         raise AssertionError('unhandled fixture model prompt: '+prompt[:250])
 
 class Web:
     def __init__(self):self.request_records=[]
+    async def search(self,query,limit=3,**kwargs):
+        ctx['searches'].append(query)
+        return [{'url':'https://example.org/source-'+str(len(ctx['searches'])),'title':'API fixture','snippet':'metadata'}]
     async def fetch(self,url,query):
         ctx['read_urls'].append(url)
         if ctx['mode']=='read_fail':raise ValueError('fixture inaccessible')
@@ -73,11 +91,28 @@ class Arxiv:
         return [{'url':url,'title':'Tactile research','platform':'arxiv','read_depth':'abstract','description':'Tactile sensor fixture abstract compares sensor materials.'}]
 
 async def case(mode):
+    api=mode.startswith('api_')
+    if api:mode=mode[4:]
     ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],successful_urls=[],arxiv=[],unhandled=[],events=[])
     plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['web','arxiv'] if mode=='cross_channel' else ['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
+    if mode in ('detailed','deep'):plan['report_type']='detailed_report' if mode=='detailed' else 'deep'
     def event(name,**fields):ctx['events'].append({'event':name,**fields})
     try:
-        result=await execute({'plan':plan,'model':'fixture-model'},event,client_factory=Client,web_factory=Web,arxiv_factory=Arxiv)
+        request={'plan':plan,'model':'fixture-model'}
+        if api:
+            from research_service.native_api import NativeAPI
+            async def handler(req):
+                body=json.loads(req.content)
+                assert req.headers['Authorization']=='Bearer fixture-api-sentinel' and body['model']=='fixture-model'
+                value=await Client(event).complete(body['model'],body['messages'][0]['content'])
+                return httpx.Response(200,json={'choices':[{'message':{'content':value}}]})
+            def factory(config,secret,event):return NativeAPI(config,secret,event,transport=httpx.MockTransport(handler))
+            request.update(provider='api',api_config={'base_url':'https://fixture.invalid/v1','model':'fixture-model','max_output_tokens':512},api_secret='fixture-api-sentinel')
+        with patch('research_service.native_api.NativeAPI',side_effect=factory) if api else nullcontext():
+            result=await execute(request,event,client_factory=(lambda **kw: (_ for _ in ()).throw(AssertionError('Codex forbidden in API mode'))) if api else Client,web_factory=Web,arxiv_factory=Arxiv)
+        if api:
+            assert 'api_secret' not in request
+            assert 'fixture-api-sentinel' not in json.dumps({'result':result,'events':ctx['events']})
     except ValueError as e:
         if mode=='unknown_citation':assert str(e)=='report_unknown_source_citations';return
         if mode=='missing_citation':assert str(e)=='report_missing_source_citations';return
@@ -89,8 +124,17 @@ async def case(mode):
         raise
     assert mode!='unknown_citation','unknown source accepted'
     names=[e['event'] for e in ctx['events']]
+    if mode=='detailed':
+        assert not ctx['unhandled'],ctx['unhandled']
+        assert names.index('gptr_detailed_started')<names.index('gptr_detailed_completed')<names.index('report')
+        assert any('detailed_report.py' in p and n=='run' for p,n in traced)
+        assert any('detailed_report.py' in p and n=='_research_subtopic' for p,n in traced)
+        assert result['sources'] and result['report'] and len(ctx['read_urls'])>=2
+        return
+    if mode=='deep':assert any('deep_research.py' in p and n=='deep_research' for p,n in traced)
     assert names.index('gptr_conduct_started')<names.index('gptr_conduct_completed')<names.index('gptr_write_started')<names.index('report')
     assert result['sources'] and result['report']
+    assert not ctx['unhandled'],ctx['unhandled']
     assert any('alpha' in p for p in ctx['searches']) if mode!='arxiv_only' else not ctx['searches']
     assert ('upstream\\gpt_researcher\\agent.py','conduct_research') in traced
     assert any('skills\\researcher.py' in p and n=='conduct_research' for p,n in traced)
@@ -134,7 +178,7 @@ async def case(mode):
         assert all('"hard_conditions"' not in p for p in translations)
 
 async def main():
-    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context','upgrade_content','no_downgrade'):
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context','upgrade_content','no_downgrade','detailed','deep','api_web_dynamic','api_detailed','api_deep'):
         try:
             await asyncio.wait_for(case(mode),20)
             checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})

@@ -1,0 +1,19 @@
+{
+  "scope": "actual coordinator and temporary SQLite; mock configuration credential and child; no real service/model/credential access",
+  "checks": [
+    {
+      "name": "credential_stdin_only",
+      "status": "pass"
+    },
+    {
+      "name": "configuration_changed_before_spawn",
+      "status": "pass"
+    },
+    {
+      "name": "legacy_replay",
+      "status": "pass"
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "193763bd508493be080fdff3f410ec4d43e2c886f08c10c6965989bd0a606a1b"
+}
