@@ -91,6 +91,16 @@
       ]
     },
     {
+      "name": "partial_length",
+      "status": "pass",
+      "mock_http_requests": 1,
+      "event_names": [
+        "model_started",
+        "model_usage",
+        "model_failed"
+      ]
+    },
+    {
       "name": "empty_stop",
       "status": "pass",
       "mock_http_requests": 1,
@@ -125,5 +135,5 @@
     }
   ],
   "network_attempts": [],
-  "source_sha256": "6dc057baa63cb3024106a63ad3f3604b2aa73c0b52fc8858bb320aa31facc083"
+  "source_sha256": "5d8c4e5ef16e822d2275864e6b0ed71b55a46d7bb93494173e8167840f664912"
 }
