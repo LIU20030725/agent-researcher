@@ -31,3 +31,5 @@
 当前运行替换：旧隔离session45022已在任务全terminal后停止；新8774 PID21572/session77308健康hash匹配（e083642后端）。API004 task30e31e874a144eb585798a85205e6891已failed，无活跃研究。core补API首错诊断，tests补必要分支，audit前端5296a26 build就绪未启动。
 
 最新运行（前述PID仅历史）：隔离8774 PID32052/session34623，使用原隔离DB及work/phase1-model-config.local.json（单次8192，原配置2048未变）；API006已completed。worker当前c8586b3b35176cd5dbec9c38247b4ffc38938efbbb6cf3e13db9483f385ca559，health加载同冻结。MCP只读实际probe已通过native4列举及006回读、SDK子进程清理；不等同桌面插件激活。Codex详细007 task2ec7c20d8ba34286a06dacd10d273bef正在执行，观察器session53152，勿重复启动。前端最新build WPB3Yp-a0xkhqKL-I5xfg，3100未启动；启动说明reports/phase1-start-and-activate-005.html。
+
+最新：8774 PID24964/session32032，原隔离DB+8192隔离API配置；007b真实MCP prepare/start/get task049fe20b3daa4e5ebb5fc08526f8beb4已completed，观察器74407 exit0/SDK cleanup true，30model/16sourceops/22abstractsources，21682字符。旧007-P1经audit2b4a36d在该样本限定关闭；残余P2源摘要完整性表述交core/tests继续，尚未启动deep008。当前无活跃研究任务。当前桌面工具未激活；CUA能读插件入口但按钮动作未打开页面，未更改设置，已结束此CUA部分。用户手动启动前端问题再次更新为最终build WPB3Yp-a0xkhqKL-I5xfg，尚未收到Ready回复。
