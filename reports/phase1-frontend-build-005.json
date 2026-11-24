@@ -1,0 +1,17 @@
+{
+  "scope": "build only; no service start, model/source calls or host activation",
+  "frontend_source_commit": "052d0ee",
+  "build_exit_code": 0,
+  "dist_dir": ".next-native",
+  "build_id": "WPB3Yp-a0xkhqKL-I5xfg",
+  "sha256": {
+    "frontend/app/(gr)/native/NativeScreen.tsx": "4c933fda9424112062d74963d23c1ca798d254ae067c7a4a1079b2b70d8bf438",
+    "frontend/lib/research/nativePresentation.ts": "b77da563c324716335180f44c57184439ae645cc06ddef7420bf0a3e442adcc3",
+    "frontend/app/api/local/[...path]/route.ts": "173336dcceca8e27981bd7c5afc76efcfd1650f647c04768736d2305b9def5f6",
+    "frontend/next.config.mjs": "bf71fce7cfd42277cdd89ff3bda57454c4a52c9a94fc769ffb95cd8b7506622b",
+    "frontend/.next-native/BUILD_ID": "c26233c82ba38971b72d5a0a1ccb97a42fedbe2b4ba66afa0746d86c9077ced6",
+    "reports/phase1-frontend-build-005.log": "521a3e8107530f54e16451e297691f44b5fb10905207b2530252f8e328b2848f",
+    "skills/research/SKILL.md": "4c9a66392c6bb005e49ba4306c161274f9d21683f61efbc180a24832a4fb523e",
+    "plugins/codex-research-local/skills/research/SKILL.md": "4c9a66392c6bb005e49ba4306c161274f9d21683f61efbc180a24832a4fb523e"
+  }
+}
