@@ -4,13 +4,14 @@ Only this child process installs provider/retriever adapters. The HTTP server's
 global GPTR state and legacy API-key route are never patched.
 """
 import asyncio
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, asynccontextmanager
 import json
 import os
 from pathlib import Path
 import re
 import sys
 import tempfile
+import threading
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
@@ -109,6 +110,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     sources, cache, page_cache = {}, {}, {}
     loop = asyncio.get_running_loop()
     retrieval_lock = asyncio.Lock()
+    submitted_searches, search_tasks = set(), set()
+    submission_lock = threading.Lock()
+    closing = False
     provider_name = request.get('provider', 'codex')
     if provider_name == 'api':
         from .native_api import NativeAPI
@@ -117,7 +121,28 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
         active_client = client_factory(event=event)
     else:
         raise ValueError('invalid_provider')
-    async with active_client as client:
+    @asynccontextmanager
+    async def managed_client():
+        nonlocal closing
+        async with active_client as connection:
+            try:
+                yield connection
+            finally:
+                with submission_lock:
+                    closing = True
+                    pending = tuple(submitted_searches)
+                for future in pending:
+                    future.cancel()
+                # Let thread-safe cancellations reach their asyncio tasks before
+                # closing the model transport. No detached search may keep using it.
+                await asyncio.sleep(0)
+                outstanding = tuple(search_tasks)
+                for task in outstanding:
+                    task.cancel()
+                if outstanding:
+                    await asyncio.gather(*outstanding, return_exceptions=True)
+
+    async with managed_client() as client:
         class Provider:
             max_attempts = 1
             last_response_metadata = None
@@ -155,6 +180,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             return Provider()
 
         async def search(query, limit):
+            task = asyncio.current_task()
+            search_tasks.add(task)
+            task.add_done_callback(search_tasks.discard)
             async with retrieval_lock:
                 key = (query, limit)
                 if key in cache:
@@ -263,7 +291,16 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             def __init__(self, query, **kwargs):
                 self.query = query
             def search(self, max_results=3):
-                return asyncio.run_coroutine_threadsafe(search(self.query, min(max_results, plan['max_results'])), loop).result()
+                with submission_lock:
+                    if closing:
+                        raise RuntimeError('research_closed')
+                    future = asyncio.run_coroutine_threadsafe(search(self.query, min(max_results, plan['max_results'])), loop)
+                    submitted_searches.add(future)
+                try:
+                    return future.result()
+                finally:
+                    with submission_lock:
+                        submitted_searches.discard(future)
 
         def observer(name, **fields):
             # Public lifecycle facts only, not model reasoning or raw prompts.
