@@ -44,6 +44,30 @@
     {
       "name": "Unknown diagnostic avoids raw text in summary",
       "pass": true
+    },
+    {
+      "name": "api_output_limit controlled Chinese text",
+      "pass": true
+    },
+    {
+      "name": "api_empty_response controlled Chinese text",
+      "pass": true
+    },
+    {
+      "name": "api_request_failed controlled Chinese text",
+      "pass": true
+    },
+    {
+      "name": "api_credential_echo controlled Chinese text",
+      "pass": true
+    },
+    {
+      "name": "HTTP status preserved only in detail",
+      "pass": true
+    },
+    {
+      "name": "Unknown error never exposes raw body",
+      "pass": true
     }
   ]
 }

@@ -7,6 +7,12 @@ export function nativeFailure(event:NativeRecord){
  const codes:Record<string,string>={access_denied:'访问受限或需要验证',rate_limited:'平台限流',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足'};
  return codes[event.error_code]||(event.http_status===429?'平台限流':event.http_status===403?'访问受限':event.http_status===404?'页面不存在':event.error==='TimeoutError'?'请求超时':'请求未完成');
 }
+export function nativeModelFailure(code:unknown):{message:string;detail?:string}{
+ const messages:Record<string,string>={api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理'};
+ if(typeof code==='string'&&messages[code])return {message:messages[code]};
+ if(typeof code==='string'&&/^api_http_\d{3}$/.test(code))return {message:'模型接口请求失败',detail:'HTTP 状态码：'+code.slice(-3)};
+ return {message:'模型执行未完成'};
+}
 export function nativeCoverage(selected:string[],events:NativeRecord[],sources:NativeRecord[],status:string){
  return selected.map(platform=>{
    const records=events.filter(e=>e.platform===platform);

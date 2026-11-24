@@ -9,8 +9,8 @@ global.IntersectionObserver=class{observe(){}disconnect(){}};
 const {createRoot}=req('react-dom/client'),mount=createRoot(document.getElementById('root'));
 const id='a'.repeat(32),hash='b'.repeat(64),calls=[],checks=[];
 let row={plan_id:id,plan_hash:hash,plan:{query:'触觉方案测试',purpose:'比较技术路线',outline:['材料','性能'],sources:['web','arxiv'],report_type:'research_report',language:'chinese',max_results:3,region:'中国',date_from:'2025-01-01',date_to:'2026-11-25',hard_conditions:['可追溯'],exclusions:['不含广告']}};
-let apiConfigured=true;
-const api=async(p,data)=>{calls.push({p,data});if(p==='/api/native/api-status')return{provider:'api',model:'configured-api',credential_present:apiConfigured,verified:false};if(p==='/api/codex/status')return{authenticated:true,auth_mode:'chatgpt',models:[{id:'actual-model',display_name:'实际模型'}]};if(p==='/api/native/plans'&&data){row={plan_id:'c'.repeat(32),plan_hash:'d'.repeat(64),plan:data};return row}if(p.endsWith('/start'))return{task_id:'e'.repeat(32),plan:row.plan,status:'completed',model:data.model,provider:data.provider,report:'# 完成',events:[],sources:[{url:'javascript:alert(1)',title:'危险链接',read_depth:'search_excerpt',platform:'web'}]};return row};
+let apiConfigured=true,failureTask=null;
+const api=async(p,data)=>{calls.push({p,data});if(p.startsWith('/api/native/tasks/')&&failureTask)return failureTask;if(p==='/api/native/api-status')return{provider:'api',model:'configured-api',credential_present:apiConfigured,verified:false};if(p==='/api/codex/status')return{authenticated:true,auth_mode:'chatgpt',models:[{id:'actual-model',display_name:'实际模型'}]};if(p==='/api/native/plans'&&data){row={plan_id:'c'.repeat(32),plan_hash:'d'.repeat(64),plan:data};return row}if(p.endsWith('/start'))return{task_id:'e'.repeat(32),plan:row.plan,status:'completed',model:data.model,provider:data.provider,report:'# 完成',events:[],sources:[{url:'javascript:alert(1)',title:'危险链接',read_depth:'search_excerpt',platform:'web'}]};return row};
 const helperModule={exports:{}};new Function('require','module','exports',ts.transpileModule(fs.readFileSync(path.join(root,'lib/research/nativePresentation.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(req,helperModule,helperModule.exports);
 const file=path.join(root,'app/(gr)/native/NativeScreen.tsx');
 const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
@@ -56,6 +56,13 @@ async function settle(fn){await act(async()=>{if(fn)fn();await new Promise(r=>se
  apiConfigured=false;await settle(()=>mount.render(React.createElement(Screen,{key:'unconfigured',planId:id})));
  await settle(()=>{const el=document.querySelectorAll('select')[1];el.value='api';el.dispatchEvent(new window.Event('change',{bubbles:true}))});
  assert('Unavailable API does not fall back to Codex',[...document.querySelectorAll('button')].find(b=>b.textContent==='确认开始').disabled&&document.body.textContent.includes('配置或凭据不可用'));
+
+ for(const [code,label] of [['api_output_limit','模型输出达到上限'],['api_http_429','模型接口请求失败'],['private raw response','模型执行未完成']]){
+  failureTask={task_id:id,plan:row.plan,status:'failed',model:'configured-api',provider:'api',report:'',error:code,events:[{sequence:1,event:'model_failed',error_code:code}],sources:[]};
+  await settle(()=>mount.render(React.createElement(Screen,{key:code,taskId:id})));
+  assert('Failed task/event localized '+code,document.body.textContent.includes(label)&&!document.body.textContent.includes(code));
+  if(code==='api_http_429')assert('HTTP code available in collapsed details',document.body.textContent.includes('HTTP 状态码：429')&&document.querySelector('details details:not([open])'));
+ }
  await settle(()=>mount.unmount());
  fs.writeFileSync(path.join(__dirname,'phase1-frontend-check.json'),JSON.stringify({scope:'offline React DOM with mocked API and Markdown rendering, not browser/backend/model verification',checks},null,2));
  console.log(JSON.stringify({passed:checks.length,checks}));

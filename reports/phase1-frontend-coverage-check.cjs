@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),Module=require('module');
 const req=Module.createRequire(path.resolve(__dirname,'../frontend/package.json')),ts=req('typescript');
 const mod={exports:{}};new Function('require','module','exports',ts.transpileModule(fs.readFileSync(path.resolve(__dirname,'../frontend/lib/research/nativePresentation.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(req,mod,mod.exports);
-const {nativeCoverage,nativeSourceDepth,nativeFailure}=mod.exports,checks=[];
+const {nativeCoverage,nativeSourceDepth,nativeFailure,nativeModelFailure}=mod.exports,checks=[];
 function check(name,pass){checks.push({name,pass:!!pass});if(!pass)throw Error(name)}
 check('Truncated page is explicit',nativeSourceDepth({read_depth:'page_text',content_truncated:true})==='网页正文 · 内容已截断');
 check('Unknown truncation never labelled full read',nativeSourceDepth({read_depth:'abstract',content_truncated:null})==='摘要');
@@ -16,5 +16,8 @@ const merged=[{platform:'web',observations:[{platform:'web'},{platform:'arxiv'},
 check('Merged source counted once per actual platform',nativeCoverage(['web','arxiv'],[],merged,'completed').every(c=>c.count===1));
 check('Captcha/access failure not called empty results',nativeFailure({error_code:'access_denied'}).includes('验证'));
 check('Unknown diagnostic avoids raw text in summary',nativeFailure({error_message:'opaque diagnostic'})==='请求未完成');
+for(const [code,text] of Object.entries({api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理'}))check(code+' controlled Chinese text',nativeModelFailure(code).message===text);
+check('HTTP status preserved only in detail',nativeModelFailure('api_http_429').message==='模型接口请求失败'&&nativeModelFailure('api_http_429').detail==='HTTP 状态码：429');
+check('Unknown error never exposes raw body',nativeModelFailure('raw secret body').message==='模型执行未完成'&&!nativeModelFailure('raw secret body').detail);
 fs.writeFileSync(path.resolve(__dirname,'phase1-frontend-coverage-check.json'),JSON.stringify({scope:'offline pure presentation functions, no backend/browser/source/model calls',checks},null,2));
 console.log(JSON.stringify({passed:checks.length,checks}));

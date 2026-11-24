@@ -96,6 +96,22 @@
     {
       "name": "Unavailable API does not fall back to Codex",
       "pass": true
+    },
+    {
+      "name": "Failed task/event localized api_output_limit",
+      "pass": true
+    },
+    {
+      "name": "Failed task/event localized api_http_429",
+      "pass": true
+    },
+    {
+      "name": "HTTP code available in collapsed details",
+      "pass": true
+    },
+    {
+      "name": "Failed task/event localized private raw response",
+      "pass": true
     }
   ]
 }
