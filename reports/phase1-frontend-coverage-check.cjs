@@ -1,0 +1,20 @@
+const fs=require('fs'),path=require('path'),Module=require('module');
+const req=Module.createRequire(path.resolve(__dirname,'../frontend/package.json')),ts=req('typescript');
+const mod={exports:{}};new Function('require','module','exports',ts.transpileModule(fs.readFileSync(path.resolve(__dirname,'../frontend/lib/research/nativePresentation.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(req,mod,mod.exports);
+const {nativeCoverage,nativeSourceDepth,nativeFailure}=mod.exports,checks=[];
+function check(name,pass){checks.push({name,pass:!!pass});if(!pass)throw Error(name)}
+check('Truncated page is explicit',nativeSourceDepth({read_depth:'page_text',content_truncated:true})==='网页正文 · 内容已截断');
+check('Unknown truncation never labelled full read',nativeSourceDepth({read_depth:'abstract',content_truncated:null})==='摘要');
+check('Unknown depth remains unknown',nativeSourceDepth({read_depth:'new_unknown'})==='内容范围未记录');
+check('Unverified candidate not full text',nativeSourceDepth({read_depth:'unverified_search_excerpt'}).includes('未读取正文'));
+const data=nativeCoverage(['web','arxiv'],[{platform:'web',event:'search_completed',count:1},{platform:'arxiv',event:'source_failed',error_code:'rate_limited'}],[{platform:'web',url:'https://example.org'}],'completed');
+check('Platform failure remains visible after report completion',data[0].label==='已读取资料'&&data[1].label==='检索或读取受限');
+check('Zero results not confused with failure',nativeCoverage(['web'],[{platform:'web',event:'search_completed',count:0}],[],'completed')[0].label==='未取得可用资料');
+check('Untouched selected platform remains unsearched',nativeCoverage(['arxiv'],[],[],'completed')[0].label==='尚未检索');
+check('Partial read failure remains partial',nativeCoverage(['web'],[{platform:'web',event:'source_read_failed'}],[{platform:'web'}],'completed')[0].label==='部分资料读取成功');
+const merged=[{platform:'web',observations:[{platform:'web'},{platform:'arxiv'},{platform:'arxiv'}]}];
+check('Merged source counted once per actual platform',nativeCoverage(['web','arxiv'],[],merged,'completed').every(c=>c.count===1));
+check('Captcha/access failure not called empty results',nativeFailure({error_code:'access_denied'}).includes('验证'));
+check('Unknown diagnostic avoids raw text in summary',nativeFailure({error_message:'opaque diagnostic'})==='请求未完成');
+fs.writeFileSync(path.resolve(__dirname,'phase1-frontend-coverage-check.json'),JSON.stringify({scope:'offline pure presentation functions, no backend/browser/source/model calls',checks},null,2));
+console.log(JSON.stringify({passed:checks.length,checks}));

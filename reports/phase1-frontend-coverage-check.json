@@ -1,0 +1,49 @@
+{
+  "scope": "offline pure presentation functions, no backend/browser/source/model calls",
+  "checks": [
+    {
+      "name": "Truncated page is explicit",
+      "pass": true
+    },
+    {
+      "name": "Unknown truncation never labelled full read",
+      "pass": true
+    },
+    {
+      "name": "Unknown depth remains unknown",
+      "pass": true
+    },
+    {
+      "name": "Unverified candidate not full text",
+      "pass": true
+    },
+    {
+      "name": "Platform failure remains visible after report completion",
+      "pass": true
+    },
+    {
+      "name": "Zero results not confused with failure",
+      "pass": true
+    },
+    {
+      "name": "Untouched selected platform remains unsearched",
+      "pass": true
+    },
+    {
+      "name": "Partial read failure remains partial",
+      "pass": true
+    },
+    {
+      "name": "Merged source counted once per actual platform",
+      "pass": true
+    },
+    {
+      "name": "Captcha/access failure not called empty results",
+      "pass": true
+    },
+    {
+      "name": "Unknown diagnostic avoids raw text in summary",
+      "pass": true
+    }
+  ]
+}
