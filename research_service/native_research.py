@@ -1,0 +1,227 @@
+"""Persistent confirmed plans and isolated native GPT Researcher executions."""
+import asyncio
+import hashlib
+import json
+import os
+import sys
+import uuid
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from .storage import now
+
+
+class NativePlan(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    query: str = Field(min_length=1, max_length=2000)
+    purpose: str = Field(default='', max_length=2000)
+    region: str = Field(default='', max_length=500)
+    date_from: str | None = None
+    date_to: str | None = None
+    hard_conditions: list[str] = Field(default_factory=list, max_length=20)
+    exclusions: list[str] = Field(default_factory=list, max_length=20)
+    outline: list[str] = Field(min_length=1, max_length=20)
+    sources: list[Literal['web', 'arxiv']] = Field(min_length=1, max_length=2)
+    report_type: Literal['research_report'] = 'research_report'
+    language: Literal['chinese', 'english'] = 'chinese'
+    max_results: int = Field(default=3, ge=1, le=5)
+
+    @model_validator(mode='after')
+    def check(self):
+        if not self.query.strip() or any(not x.strip() or len(x) > 500 for x in self.outline):
+            raise ValueError('A query and nonempty outline are required.')
+        if len(set(self.sources)) != len(self.sources):
+            raise ValueError('Duplicate sources.')
+        from datetime import date
+        for value in (self.date_from, self.date_to):
+            if value is not None and (not __import__('re').fullmatch(r'\d{4}-\d{2}-\d{2}', value) or not date.fromisoformat(value)):
+                raise ValueError('Use an ISO calendar date.')
+        if self.date_from and self.date_to and self.date_from > self.date_to:
+            raise ValueError('Date range is reversed.')
+        if any(not x.strip() or len(x) > 1000 for x in self.hard_conditions + self.exclusions):
+            raise ValueError('Invalid constraint.')
+        return self
+
+
+class NativeStart(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    expected_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+    idempotency_key: str = Field(pattern=r'^[a-f0-9]{32}$')
+    model: str = Field(min_length=1, max_length=150)
+    confirmed: Literal[True]
+
+
+def plan_hash(plan):
+    return hashlib.sha256(json.dumps(plan, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+class NativeConflict(ValueError):
+    pass
+
+
+class NativeResearch:
+    def __init__(self, store, spawn=None):
+        self.store = store
+        self.workers = {}
+        self.spawn = spawn or asyncio.create_subprocess_exec
+        with store.lock:
+            store.db.execute('CREATE TABLE IF NOT EXISTS native_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
+            store.db.execute('CREATE TABLE IF NOT EXISTS native_tasks (id TEXT PRIMARY KEY, launch_key TEXT UNIQUE NOT NULL, data TEXT NOT NULL)')
+            store.db.commit()
+
+    def create_plan(self, plan: NativePlan):
+        data = plan.model_dump()
+        row = {'plan_id': uuid.uuid4().hex, 'plan': data, 'plan_hash': plan_hash(data), 'created_at': now()}
+        with self.store.lock:
+            self.store.db.execute('INSERT INTO native_plans VALUES (?,?)', (row['plan_id'], json.dumps(row, ensure_ascii=False)))
+            self.store.db.commit()
+        return row
+
+    def get_plan(self, plan_id):
+        with self.store.lock:
+            row = self.store.db.execute('SELECT data FROM native_plans WHERE id=?', (plan_id,)).fetchone()
+        if not row:
+            raise KeyError(plan_id)
+        return json.loads(row[0])
+
+    def get(self, task_id):
+        with self.store.lock:
+            row = self.store.db.execute('SELECT data FROM native_tasks WHERE id=?', (task_id,)).fetchone()
+        if not row:
+            raise KeyError(task_id)
+        return json.loads(row[0])
+
+    def save(self, task):
+        task['updated_at'] = now()
+        with self.store.lock:
+            self.store.db.execute('UPDATE native_tasks SET data=? WHERE id=?', (json.dumps(task, ensure_ascii=False), task['task_id']))
+            self.store.db.commit()
+
+    def event(self, task_id, event, **fields):
+        task = self.get(task_id)
+        task['events'].append({'sequence': len(task['events']) + 1, 'time': now(), 'event': event, **fields})
+        self.save(task)
+        return task
+
+    async def start(self, plan_id, request: NativeStart):
+        plan = self.get_plan(plan_id)
+        if request.expected_hash != plan['plan_hash']:
+            raise NativeConflict('Plan changed; confirm the saved version.')
+        fingerprint = plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model})
+        with self.store.lock:
+            row = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (request.idempotency_key,)).fetchone()
+            if row:
+                prior = json.loads(row[0])
+                if prior['launch_fingerprint'] != fingerprint:
+                    raise NativeConflict('Idempotency key belongs to another confirmed launch.')
+                return prior
+            task = {'task_id': uuid.uuid4().hex, 'plan_id': plan_id, 'plan_hash': plan['plan_hash'],
+                'plan': plan['plan'], 'model': request.model, 'engine': 'gpt_researcher_native_codex',
+                'billing': 'existing_codex_chatgpt_authorization', 'launch_fingerprint': fingerprint,
+                'status': 'queued', 'created_at': now(), 'updated_at': now(), 'events': [], 'sources': [],
+                'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None}
+            self.store.db.execute('INSERT INTO native_tasks VALUES (?,?,?)', (task['task_id'], request.idempotency_key, json.dumps(task, ensure_ascii=False)))
+            self.store.db.commit()
+        self.workers[task['task_id']] = asyncio.create_task(self.run(task['task_id']))
+        return task
+
+    async def run(self, task_id):
+        process = None
+        try:
+            task = self.event(task_id, 'started')
+            task['status'] = 'running'
+            self.save(task)
+            env = {k: v for k, v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY', 'ACCESS_TOKEN', 'AUTH_TOKEN', 'OPENAI_BASE_URL'))}
+            env['PYTHONIOENCODING'] = 'utf-8'
+            process = await self.spawn(sys.executable, '-m', 'research_service.native_worker',
+                cwd=str(Path(__file__).resolve().parents[1]), env=env, stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000)
+            process.stdin.write((json.dumps({'plan': task['plan'], 'model': task['model']}, ensure_ascii=False) + '\n').encode())
+            await process.stdin.drain()
+            completed = False
+            while True:
+                line = await process.stdout.readline()
+                if not line:
+                    break
+                payload = json.loads(line)
+                event = payload.pop('event')
+                current = self.event(task_id, event, **payload)
+                if event == 'source':
+                    source = payload['source']
+                    current['sources'] = [s for s in current['sources'] if s['url'] != source['url']] + [source]
+                if event == 'model_started':
+                    current['model_calls'] += 1
+                if event == 'source_started':
+                    current['source_calls'] += 1
+                if event == 'model_usage':
+                    current['usage'] = {'accounting': 'raw_per_turn_events_not_invoice',
+                        'events': [e['usage'] for e in current['events'] if e['event'] == 'model_usage']}
+                if event == 'report':
+                    current['report'] = payload['markdown']
+                    current['status'] = 'completed'
+                    completed = True
+                if event == 'failed':
+                    current['status'] = 'failed'
+                    current['error'] = payload.get('error', 'native_worker_failed')
+                self.save(current)
+            code = await process.wait()
+            current = self.get(task_id)
+            if code != 0 or not completed:
+                current['status'] = 'failed'
+                current['error'] = current['error'] or 'native_worker_incomplete'
+                self.save(current)
+        except asyncio.CancelledError:
+            if process and process.returncode is None:
+                try:
+                    process.stdin.write(b'{"cancel":true}\n')
+                    await process.stdin.drain()
+                    await asyncio.wait_for(process.wait(), 15)
+                except Exception:
+                    pass
+            current = self.event(task_id, 'cancelled')
+            current['status'] = 'cancelled'
+            self.save(current)
+        except Exception:
+            current = self.event(task_id, 'failed', error='native_worker_failed')
+            current['status'] = 'failed'
+            current['error'] = 'native_worker_failed'
+            self.save(current)
+        finally:
+            if process and process.returncode is None:
+                if os.name == 'nt' and getattr(process, 'pid', None):
+                    killer = await asyncio.create_subprocess_exec('taskkill', '/PID', str(process.pid), '/T', '/F',
+                        stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+                    await killer.wait()
+                else:
+                    process.terminate()
+                await process.wait()
+            self.workers.pop(task_id, None)
+
+    async def cancel(self, task_id):
+        self.get(task_id)
+        worker = self.workers.get(task_id)
+        if worker:
+            worker.cancel()
+            try:
+                await worker
+            except asyncio.CancelledError:
+                pass
+            current = self.get(task_id)
+            if current['status'] in ('queued', 'running'):
+                current = self.event(task_id, 'cancelled')
+                current['status'] = 'cancelled'
+                self.save(current)
+            self.workers.pop(task_id, None)
+        return self.get(task_id)
+
+    def recover(self):
+        with self.store.lock:
+            rows = self.store.db.execute('SELECT data FROM native_tasks').fetchall()
+        for row in rows:
+            task = json.loads(row[0])
+            if task['status'] in ('queued', 'running'):
+                task['status'] = 'interrupted'
+                task['error'] = 'service_restarted_no_automatic_replay'
+                self.save(task)

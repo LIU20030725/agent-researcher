@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>第一阶段原生研究：作者交付</title><style>body{max-width:1000px;margin:40px auto;padding:24px;background:#f5f0e3;color:#292720;font:16px/1.7 system-ui}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfc5af;padding:10px;text-align:left}code{overflow-wrap:anywhere}</style>
+<h1>GPT Researcher 原生 Codex 闭环：作者交付</h1><p>2026-11-25。作者仅执行离线编译；实际模型及来源调用由主 Agent 协调。本文不是完整第一阶段或全平台验收。</p>
+<h2>实现</h2><table><tr><th>文件</th><th>作用</th></tr>
+<tr><td>research_service/native_codex.py</td><td>复用现有 ChatGPT app-server 授权。关闭 shell/MCP/插件等，只有搜索 turn 允许原生 webSearch。普通模型 completion 关闭搜索。发生失败后停止继续派发。</td></tr>
+<tr><td>research_service/native_worker.py</td><td>真实导入上游 GPTResearcher，执行 conduct_research 与 write_report；动态查询经 Codex 搜索或 arXiv 接口。读取真实网页内容或论文摘要后交回原生 context/filter/writer。仅当前子进程安装适配。</td></tr>
+<tr><td>research_service/native_research.py</td><td>确认方案 hash、幂等启动、持久状态/事件/来源/报告、隔离 worker、取消与重启中断状态。</td></tr>
+<tr><td>research_service/app.py / mcp_server.py</td><td>新增 native plan/start/get/cancel HTTP 与 MCP 工具；旧 research 路径不改变。MCP 地址可显式配置为 loopback。</td></tr>
+<tr><td>upstream/gpt_researcher/utils/llm.py</td><td>允许 Provider 用合法正整数减少重试次数，默认行为不变；native Provider 为一次。独立 upstream Git 仓库需单独记录提交。</td></tr>
+<tr><td>scripts/verify-native-phase1.py</td><td>默认不调用；显式 --live 后支持 transport 或隔离 HTTP 闭环验证，保存确认 hash、幂等 key、任务 ID 和源码 hash；支持按已有 ID 继续观察。</td></tr></table>
+<h2>已修复问题与证据范围</h2><table><tr><th>问题</th><th>严重性</th><th>修复/验证</th></tr>
+<tr><td>并发排队请求越过失败熔断</td><td>P1</td><td>取得锁后再次检查 failed。独立测试用假 transport 验证，见 testing-phase1-transport。</td></tr>
+<tr><td>worker 尚未开始时取消留下 queued</td><td>P1</td><td>cancel 捕获 pre-start CancelledError，保存 cancelled 并清理注册表。独立测试使用临时 SQLite。</td></tr>
+<tr><td>上游 API 费用估算触发 tokenizer 下载</td><td>P1</td><td>标准 native run 禁用 API 美元估价 callback，保留 Codex 实际用量事件，未知用量/费用为 null，不显示虚构 0。真实 GPTR 离线生命周期测试禁止 socket/DNS。</td></tr>
+<tr><td>模型搜索摘要被当作已读正文</td><td>P1</td><td>只从原生 webSearch.results 取候选 URL/标题/摘要，实际 HTTP 读取失败仅存候选事件，不进报告证据。至少真实来源内容才可写报告。</td></tr>
+<tr><td>Windows worker 取消可能遗留 app-server</td><td>P1</td><td>stdin 协作取消，等待 worker 退出并清理持有 transport，超时仅终止跟踪 worker PID 的进程树。真实进程树退出需主 Agent 验证。</td></tr></table>
+<h2>复现与验收入口</h2><p>离线测试由独立测试 Agent 维护：<a href="testing-phase1-worker.html">原生生命周期</a>、<a href="testing-phase1-coordinator.html">持久协调</a>、<a href="testing-phase1-transport.html">transport</a>、<a href="testing-phase1-api.html">ASGI/MCP</a>。各报告记录实际源码 hash 和测试范围，不将 fixture 当作真实来源证明。</p>
+<pre>.venv/Scripts/python.exe scripts/verify-native-phase1.py
+# 上面默认零调用；真实运行仅由主 Agent 协调
+# --live --mode service --service-url http://127.0.0.1:8774 --model gpt-5.6-sol</pre>
+<h2>保留限制</h2><ul><li>当前 native 新入口仅标准 research_report、web/arxiv；其它模式与平台明确拒绝，不冒充全部接通。现有模型 API 路径保留，尚未以新入口完成统一接入。</li><li>网页第一阶段以 HTML 正文读取为主，PDF 阅读未接入；arXiv 为摘要，不是全文。原生搜索实际结果结构由主 Agent 的真实 transport 报告证明。</li><li>确认日期、地域、硬条件进入研究与写作提示；不宣称所有来源支持严格服务端时间过滤。</li><li>model_calls 是 turn 派发记录，source_calls 是本地来源操作记录，不是所有原生搜索内部 HTTP 请求数量；用量为 raw per-turn 事件，不当作账单。</li><li>本轮未操作主服务、主数据库或账户，不安装额外服务，不自动使用 API Key/付费回退。完整实际研究、浏览器交互和独立新会话验收由主 Agent 后续执行。</li></ul></html>

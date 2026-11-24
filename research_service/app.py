@@ -16,6 +16,7 @@ from .ownership import ServiceOwnership
 from .instance_identity import effective_database, instance_identity
 from .codex_bridge import connection_status, start_report, CodexError
 from .codex_research import CodexResearchRequest, start_research
+from .native_research import NativeResearch, NativePlan, NativeStart, NativeConflict
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -27,6 +28,7 @@ BUILD_HASH = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'res
 store = Store(str(effective_database(ROOT)))
 INSTANCE_ID = instance_identity(ROOT, store.path)
 service = ResearchService(store)
+native = NativeResearch(store)
 
 
 @asynccontextmanager
@@ -34,15 +36,48 @@ async def lifespan(app):
     with ServiceOwnership(store.path):
         service.recover_prepared_launches()
         store.recover()
+        native.recover()
         try:
             yield
         finally:
             for task_id in list(service.workers):
                 await service.cancel(task_id)
+            for task_id in list(native.workers):
+                await native.cancel(task_id)
 
 
 app = FastAPI(title='Codex Research local service', lifespan=lifespan)
 TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, max_length=32)]
+
+
+@app.exception_handler(NativeConflict)
+async def native_conflict(request, exc):
+    return JSONResponse({'error': str(exc)}, status_code=409)
+
+
+@app.post('/api/native/plans')
+async def native_create_plan(plan: NativePlan):
+    return native.create_plan(plan)
+
+
+@app.get('/api/native/plans/{plan_id}')
+async def native_get_plan(plan_id: TaskId):
+    return native.get_plan(plan_id)
+
+
+@app.post('/api/native/plans/{plan_id}/start')
+async def native_start_plan(plan_id: TaskId, body: NativeStart):
+    return await native.start(plan_id, body)
+
+
+@app.get('/api/native/tasks/{task_id}')
+async def native_get_task(task_id: TaskId):
+    return native.get(task_id)
+
+
+@app.post('/api/native/tasks/{task_id}/cancel')
+async def native_cancel_task(task_id: TaskId):
+    return await native.cancel(task_id)
 
 
 @app.middleware('http')

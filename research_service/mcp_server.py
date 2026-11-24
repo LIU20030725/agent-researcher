@@ -1,6 +1,8 @@
 """MCP talks to the same running HTTP service/UI, never starts a second worker."""
 import json
 import re
+import os
+from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, ProxyHandler
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -13,6 +15,14 @@ mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
 
 
+def service_base():
+    value = os.environ.get('RESEARCH_SERVICE_URL', BASE).rstrip('/')
+    parsed = urlsplit(value)
+    if parsed.scheme != 'http' or parsed.hostname not in ('127.0.0.1', 'localhost') or parsed.username or parsed.password or parsed.path or parsed.query or parsed.fragment:
+        raise ValueError('Research service must be an HTTP loopback address.')
+    return value
+
+
 def task_path(task_id):
     """Task IDs are opaque lowercase UUID hex, never URL/path fragments."""
     if not isinstance(task_id, str) or re.fullmatch(r'[0-9a-f]{32}', task_id) is None:
@@ -22,9 +32,39 @@ def task_path(task_id):
 
 def request(path, data=None):
     payload = json.dumps(data).encode() if data is not None else None
-    with build_opener(ProxyHandler({})).open(Request(BASE + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=10) as response:
+    with build_opener(ProxyHandler({})).open(Request(service_base() + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=10) as response:
         content = response.read().decode('utf-8')
         return json.loads(content) if 'application/json' in response.headers.get('Content-Type', '') else content
+
+
+def native_id(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
+        raise ValueError('Expected a 32-character lowercase hexadecimal ID.')
+    return value
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def prepare_native_research(query: str, outline: list[str], sources: list[Literal['web', 'arxiv']], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = []):
+    """Save the outline formed in this conversation for user confirmation; does not dispatch models or searches."""
+    return request('/api/native/plans', dict(query=query, outline=outline, sources=sources, purpose=purpose, language=language, max_results=max_results, region=region, date_from=date_from, date_to=date_to, hard_conditions=hard_conditions, exclusions=exclusions))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
+def start_native_research(plan_id: str, expected_hash: str, model: str, idempotency_key: str, confirmed: bool):
+    """Start only the user-confirmed saved plan with native GPT Researcher and existing ChatGPT authorization."""
+    return request('/api/native/plans/' + native_id(plan_id) + '/start', dict(expected_hash=expected_hash, model=model, idempotency_key=idempotency_key, confirmed=confirmed))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_research(task_id: str):
+    """Read actual native GPTR activity, source content scope and report."""
+    return request('/api/native/tasks/' + native_id(task_id))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def cancel_native_research(task_id: str):
+    """Stop native research while retaining sources and events."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/cancel', {})
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
