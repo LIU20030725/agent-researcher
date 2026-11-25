@@ -10,6 +10,10 @@ async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const nativeWrite=path==='/api/native/plans'||(draftCollection&&req.method==='POST')||/^\/api\/native\/(?:plans|drafts)\/[a-f0-9]{32}\/start$/.test(path)||/^\/api\/native\/drafts\/[a-f0-9]{32}\/update$/.test(path)||/^\/api\/native\/tasks\/[a-f0-9]{32}\/(?:cancel|continue)$/.test(path);
  const projectRead=path==='/api/native/library'||/^\/api\/native\/nodes\/[a-f0-9]{32}(?:\/tree)?$/.test(path);
  const projectWrite=/^\/api\/native\/(?:categories|nodes)$/.test(path)||/^\/api\/native\/categories\/[a-f0-9]{32}\/update$/.test(path)||/^\/api\/native\/nodes\/[a-f0-9]{32}\/(?:update|open|drafts|import|summaries)$/.test(path);
+ const reportTurnsCollection=/^\/api\/native\/tasks\/[a-f0-9]{32}\/report-turns$/.test(path);
+ const reportChatRead=(reportTurnsCollection&&req.method==='GET')||/^\/api\/native\/report-turns\/[a-f0-9]{32}$/.test(path);
+ const reportChatWrite=(reportTurnsCollection&&req.method==='POST')||/^\/api\/native\/report-turns\/[a-f0-9]{32}\/cancel$/.test(path);
+ if((reportChatRead&&req.method!=='GET')||(reportChatWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported report question method'},{status:405});
  const turnsCollection=/^\/api\/native\/drafts\/[a-f0-9]{32}\/turns$/.test(path);
  const conversationRead=(turnsCollection&&req.method==='GET')||/^\/api\/native\/turns\/[a-f0-9]{32}$/.test(path);
  const conversationWrite=(turnsCollection&&req.method==='POST')||/^\/api\/native\/turns\/[a-f0-9]{32}\/(?:cancel|apply)$/.test(path);
@@ -24,7 +28,7 @@ async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const nativeImageWrite=/^\/api\/native\/tasks\/[a-f0-9]{32}\/images\/[a-f0-9]{64}\/fetch$/.test(path)||/^\/api\/native\/images\/[a-f0-9]{32}\/cancel$/.test(path);
  if((nativeImageRead&&req.method!=='GET')||(nativeImageWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported native image method'},{status:405});
  if((imageRead&&req.method!=='GET')||(imageWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported image method'},{status:405});
- if(!nativeRead&&!nativeWrite&&!projectRead&&!projectWrite&&!conversationRead&&!conversationWrite&&!nativeImageRead&&!nativeImageWrite&&!codexResearch&&!imageRead&&!imageWrite&&!/^\/(health|api\/(codex\/status|sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export|codex-report))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
+ if(!reportChatRead&&!reportChatWrite&&!nativeRead&&!nativeWrite&&!projectRead&&!projectWrite&&!conversationRead&&!conversationWrite&&!nativeImageRead&&!nativeImageWrite&&!codexResearch&&!imageRead&&!imageWrite&&!/^\/(health|api\/(codex\/status|sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export|codex-report))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
  if(!isLocalSameOrigin(req.headers,req.method))return NextResponse.json({detail:'Same origin required'},{status:403});
  const backend=new URL(process.env.RESEARCH_UI_BACKEND||'http://127.0.0.1:8767');
  if(backend.protocol!=='http:'||!['127.0.0.1','localhost'].includes(backend.hostname)||backend.username||backend.password)return NextResponse.json({detail:'Explicit loopback backend required'},{status:503});
