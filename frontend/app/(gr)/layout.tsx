@@ -9,7 +9,7 @@ import { TopBar } from './_components/ui';
 import './gr.css';
 
 export const metadata: Metadata = {
-  title: 'GPT Researcher',
+  title: 'Agent Researcher',
 };
 
 export const viewport: Viewport = {

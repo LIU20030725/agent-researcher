@@ -1,7 +1,7 @@
 ﻿param(
     [switch]$VerifiedBuild,
     [switch]$CanvasBuild,
-    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045')]
+    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045', '.next-agent046')]
     [string]$BuildDir,
     [string]$Backend,
     [switch]$CheckOnly
@@ -16,7 +16,7 @@ if (@($buildChoices | Where-Object { $_ }).Count -gt 1) {
 }
 $selectedBuild = if ($BuildDir) { $BuildDir } elseif ($CanvasBuild) { '.next-canvas045' } elseif ($VerifiedBuild) { '.next-verify' } else { '.next' }
 if (-not $PSBoundParameters.ContainsKey('Backend')) {
-    $Backend = if ($selectedBuild -eq '.next-canvas045') { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
+    $Backend = if ($selectedBuild -in @('.next-canvas045', '.next-agent046')) { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
 }
 $backendUri = $null
 if (-not [Uri]::TryCreate($Backend, [UriKind]::Absolute, [ref]$backendUri) -or

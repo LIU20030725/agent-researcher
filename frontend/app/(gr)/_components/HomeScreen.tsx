@@ -254,7 +254,7 @@ export default function HomeScreen({
         )}
 
         <footer className="mt-16 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-rule-soft pt-4">
-          <p className="text-[12.5px] text-ink-3">GPT Researcher 可能出错。使用报告前请核查来源。</p>
+          <p className="text-[12.5px] text-ink-3">Agent Researcher 可能出错。使用报告前请核查来源。</p>
           <Connection />
         </footer>
       </main>

@@ -1,6 +1,6 @@
 {
-  "name": "GPT Researcher",
-  "short_name": "GPT Research",
+  "name": "Agent Researcher",
+  "short_name": "Agent Research",
   "description": "AI research assistant that helps you find information and answer questions.",
   "start_url": "/",
   "display": "standalone",
