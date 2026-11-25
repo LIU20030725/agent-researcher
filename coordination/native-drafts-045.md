@@ -43,18 +43,23 @@
 | ⑥ 研究地图折叠/平移/缩放/报告联动 | 已实现待验证：真实节点接口，无静态假数据 | ResearchMap.tsx、ProjectScreen.tsx |
 | ⑦ 网页/arXiv原生路由及内容范围 | 已验证：既有Codex/论文样本；API网页限流/超时外部阻塞 | native_worker.py、arxiv.py |
 | ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 未实现原生路由；逐站能力未验证 | 043清单 |
-| ⑦ OpenAlex/IEEE/ACM/Springer/ScienceDirect | 未实现原生路由；逐站能力未验证 | 043清单 |
+| ⑦ OpenAlex | 已验证匿名basic Works题录/摘要协议及GPTR消费离线；实时连通未验证，全文/分页未实现 | openalex_public.py、native_worker.py |
+| ⑦ IEEE/ACM/Springer/ScienceDirect | 未实现原生路由；逐站能力未验证 | native_platforms.py |
 | ⑦ 专利OPS/Espacenet/CNIPA/Google/WIPO | 已有部分独立适配，原生路由未实现；账号/逐站验证缺口保留 | patents.py、patents_public.py |
 | ⑦ MediaCrawler B站/抖音/小红书/知乎 | 未实现约定路线；旧B站适配不等同该路线 | bilibili.py、bilibili_raw.py |
 | ⑦ 微信公众号发现/读取 | 未实现专门路线；网页链接不算直连 | web.py |
 | ⑦ X twscrape | 未实现约定路线；旧X模块不等同该路线；账号验证受限 | x.py |
 | ⑦ YouTube yt-dlp基础信息 | 未实现约定路线；旧官方/public适配不等同该路线 | youtube.py、youtube_public.py |
-| ⑦ GitHub仓库/README/Issues/Discussions/Releases | 未实现原生路由，分项待验证 | 043清单 |
+| ⑦ GitHub仓库/README | 已验证匿名REST协议及GPTR消费离线，实时连通未验证 | github_public.py、native_worker.py |
+| ⑦ GitHub Issues/Discussions/Releases | 未实现；未因仓库通路抹掉分项缺口 | native_platforms.py |
 | ⑦ 企业披露/统计/政策/采购/行业产品 | 未实现逐站适配；通用网页补充不称直连 | 043清单 |
-| ⑦ 各平台availability、凭据配置、失败与内容层级 | 已实现待验证：仅现有渠道部分，不覆盖全部目标渠道 | native_worker.py及各适配器 |
+| ⑦ 全范围registry/availability | 已实现52渠道清单与真实状态；未实现渠道明确not_implemented，全不可用不派模型 | native_platforms.py |
+| ⑦ 凭据配置、失败与内容层级 | 已实现现有4渠道部分：匿名路线不读取凭据，429任务内停止；其余登录配置及驱动未实现 | native_worker.py及各适配器 |
 | ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
 | ⑧ 分层可折叠目录/阅读定位 | 已实现待验证：折叠、跳转、高亮及窄屏目录 | NativeReport.tsx |
-| ⑧ 图片/表格/受控结构图 | 原生路线未完整实现（markdown表格已有渲染） | markdownHelper.ts、NativeScreen.tsx |
+| ⑧ 图片 | 已验证原生候选绑定/PNG缓存/私网防护离线；前端接入构建中，真实图片未测 | native_images.py、NativeSourceImages.tsx |
+| ⑧ 表格 | 已实现markdown真实数据表格渲染，报告数据可靠性逐样本验证 | NativeReport.tsx |
+| ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
 | ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；打印/另存PDF入口实现，浏览器/PDF效果未测，不称直接PDF文件生成 | nativeReport.ts、NativeReport.tsx |
 | ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
 | ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
@@ -79,3 +84,11 @@
 
 恢复后端ef366cb；报告/继续前端6765ad8 typecheck/build通过，BUILD_ID Vgva6auzMySRwqCOIYE-Z。7bc7f8c实际markdown/DOMPurify/JSDOM导出检查通过，无server/新依赖。下一批平台分组选择、原生图片缓存、受控结构图。
 
+
+
+平台后端c85ab13，573526c共11组离线检查通过（实际协议与GPTR消费、DOI去重、429任务级停止、未实现渠道不派发）。web/arxiv/github/openalex实现，不代表此刻网络可用；其余清单尚未原生接通。
+
+
+图片/图解tests cc85c6e：后端5组与前端6组通过，0网络。后续平台并行ownership：native_drafts_tests独占新native_x.py/native_youtube.py/native_social_tools.py及相关tests，负责twscrape/yt-dlp；backend不得编辑这些文件直至handoff，继续其他research_service(专利/MediaCrawler/集成)；frontend独占frontend。
+
+平台后续ownership扩展：frontend在图片build提交后独占新research_service/native_site_routes.py及对应新tests，负责043允许的指定站点网页发现纯路由（必须site_discovery标识，非平台原生搜索）；backend不得碰该文件直至handoff，负责集成/专利/MediaCrawler；social agent仍独占其3个新模块。社交依赖本地安装仅新增固定包（twscrape0.21.1/yt-dlp2026.11.23等），未升级既有GPTR/httpx/pydantic。
