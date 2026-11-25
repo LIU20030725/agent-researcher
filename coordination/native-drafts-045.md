@@ -35,7 +35,7 @@
 | ③ 步骤快照回看 | 已实现待验证：真实事件分组及固定快照，构建通过 | NativeActivity.tsx、NativeScreen.tsx |
 | ③ 取消 | 已验证：既有进程树离线/握手；保留成果 | owned_job.py、native_research.py |
 | ③ 中断恢复/继续 | 已验证隔离协议/离线GPTR：保留资料创建新固定版本，非原进程断点恢复；页面待验证 | native_projects.py、native_worker.py |
-| ③ 同任务暂停/恢复派发 | 前端067f551已实现且类型/状态离线检查通过，后端派发闸门验证中；取消后新任务继续不能替代 | native_research.py、native_worker.py、NativeScreen.tsx |
+| ③ 同任务暂停/恢复派发 | 6b468e5/067f551已实现且root独立离线复跑通过；同task恢复、在途收尾、重启interrupted，不等同取消后新任务 | native_research.py、native_worker.py、NativeScreen.tsx |
 | ④ 分类、收藏、最近、全局搜索完整路径、根计数 | 已验证隔离协议，界面待验证 | native_projects.py、ProjectLibrary.tsx |
 | ⑤ 根/子独立报告及同题版本 | 已验证隔离协议；精确task绑定，不改父报告 | native_projects.py |
 | ⑤ 明确汇总并绑定子版本 | 已验证快照与真实GPTR离线写作消费；真实模型效果待验证 | native_projects.py、native_context.py、native_worker.py |
@@ -59,59 +59,35 @@
 | ⑦ Crossref后台DOI核对 | 模块b1cf881离线验证通过，worker待集成；不新增正文/独立证据 | native_crossref.py |
 | ⑦ 全范围registry/availability | 已实现52渠道清单与真实状态；未实现渠道明确not_implemented，全不可用不派模型 | native_platforms.py |
 | ⑦ 凭据配置、失败与内容层级 | 已实现当前adapter显式配置及失败状态；匿名不读凭据、429停止；真实登录/限流逐站待验证 | native_worker.py及各适配器 |
-| ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
+| ⑧ 中文报告目录、真实来源引用 | 已实现正文引用/已读区分及离线AST检查；真实浏览器待验证 | NativeScreen.tsx、nativePresentation.ts |
 | ⑧ 分层可折叠目录/阅读定位 | 已实现待验证：折叠、跳转、高亮及窄屏目录 | NativeReport.tsx |
 | ⑧ 图片 | 已验证原生候选绑定/PNG缓存/私网防护离线；前端接入及构建通过，真实图片未测 | native_images.py、NativeSourceImages.tsx |
 | ⑧ 表格 | 已实现markdown真实数据表格渲染，报告数据可靠性逐样本验证 | NativeReport.tsx |
 | ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
-| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028直接PDF中文/表格/引用/PNG离线检查通过，端点集成中；结构图仅HTML保留，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
+| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028/640d9f8直接PDF与端点通过ab17abb实际本机owned子进程/ASGI检查；结构图补齐中，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
 | ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
 | ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
 
-## 当前下一模块所有权
+## 当前批次与所有权
 
-沿用同三名子Agent：backend owns research_service/、skills/research/；frontend owns frontend/；tests owns tests/。项目研究树先对齐契约并实现真实持久数据，不等浏览器启动。root维护本台账及审查。只提交各自文件。
+- backend：research_service（除下述独占文件）、skills/research；整合Crossref/SEC/日期范围/专利真实状态，补技能暂停说明。
+- frontend：frontend及native_pdf_export.py、新受控PDF图解helper；补PDF图解，最后一次构建与源码审阅包在后端冻结后生成。不启动服务。
+- tests：新增集成测试，隔离SQLite/实际GPTR假外部边界；不重复长调研。
+- root：本台账、审查及必要独立复跑。历史脏文件/主服务/主库保留。
 
+## 关键实现与验证索引
 
-项目后端 b6330e6；测试 8a82c03、5a1d8f1：7组项目协议+9组草稿回归，真实上游GPTR/假外部边界消费检查6.8秒通过、零网络。前端项目地图构建中。下一模块：结构化层级提纲、独立API网页对话；仍三子Agent互斥所有权。
+- 草稿eece299/5f35fc3；项目b6330e6/8b81e4a；API提纲e108fe4/65e1b06；恢复ef366cb/6765ad8。实际ASGI/SQLite和真实GPTR假边界通过，浏览器未测。
+- 图片0b2cadd、结构图9ea2564；平台c85ab13、专利b1ad72c、社交18517ac/cac47f2；站点54d137b、论文48ff6fb、PDF读取c29e647、GitHub ff87418。各相关离线检查通过，非实时平台可用证明。
+- MediaCrawler182631c/微信cd71688；真实checkout、登录及签名未验证，抖音明确browser_signing_unavailable。root独立公众号Web→GPTR离线检查通过。
+- 报告追问276954f/c2da0f5/96d3f1d及代理c24b522；673c8ae隔离工作台串联：5 held任务/2 fake模型/零网络。历史同plan双task独立导入、同task幂等/跨node拒绝、summary复用证据无新source请求已验证。
+- 暂停6b468e5/067f551：root独立复跑tests/testing_native_pause.py通过；API锁队列、Codex假RPC turn前、复合HTTP、同task恢复/取消/重启中断，零真实模型。
+- PDF152b028/640d9f8；ab17abb实际ASGI+本机owned子进程中文/表格/引用/缓存PNG与超时/取消回收通过；结构图补齐中，非浏览器验证。
+- 4941a5b正文引用AST区分已读/正文引用，不计参考清单/代码/图片；5fc1cdd数据摘录非全文。日期58a1760、Crossref b1cf881、SEC f6f53d8独立模块离线通过，worker整合待验证。
+- 打包3a03d01：核对本地上游补丁HEAD/diff/hash；审阅包是源码时间点快照，非已安装/可搬运独立发行包。桌面仍旧工具，未激活本批。
 
-项目界面 8b81e4a：/native/projects 分类收藏最近搜索；/native/projects/[id] 地图/版本/子研究/重做/汇总。前端typecheck与优化build通过，BUILD_ID X3976ZvBf2dRfQ_ZWCvpe；未启动服务，交互待验证。
+## 明确保留
 
-
-第三模块后端 e108fe4；测试5af64e4：9组API对话/层级提纲检查通过（假API+实际ASGI/SQLite），零外网、无研究启动；前端构建中。下一模块原生继续恢复、报告步骤回看/目录导出；后端随后统一平台registry与GitHub/OpenAlex分项接入，不把注册选项称为已可用。
-
-第三模块前端65e1b06：API入口采用显式网页对话，Codex预览不附加聊天框；递归outline_tree与冻结方案渲染。typecheck/build通过，BUILD_ID NdjT2rNhqzrM6bJDMm6Dz。真实浏览器/API对话未验证。
-
-
-继续研究测试7f15dd1、96ae192通过：实际ASGI/SQLite+真实GPTR假边界，原task/report/events不变，原provider/model保留，saved URL及aliases命中缓存不fetch；没有网络/真实模型。
-
-
-恢复后端ef366cb；报告/继续前端6765ad8 typecheck/build通过，BUILD_ID Vgva6auzMySRwqCOIYE-Z。7bc7f8c实际markdown/DOMPurify/JSDOM导出检查通过，无server/新依赖。下一批平台分组选择、原生图片缓存、受控结构图。
-
-
-
-平台后端c85ab13，573526c共11组离线检查通过（实际协议与GPTR消费、DOI去重、429任务级停止、未实现渠道不派发）。web/arxiv/github/openalex实现，不代表此刻网络可用；其余清单尚未原生接通。
-
-
-图片/图解tests cc85c6e：后端5组与前端6组通过，0网络。后续平台并行ownership：native_drafts_tests独占新native_x.py/native_youtube.py/native_social_tools.py及相关tests，负责twscrape/yt-dlp；backend不得编辑这些文件直至handoff，继续其他research_service(专利/MediaCrawler/集成)；frontend独占frontend。
-
-平台后续ownership扩展：frontend在图片build提交后独占新research_service/native_site_routes.py及对应新tests，负责043允许的指定站点网页发现纯路由（必须site_discovery标识，非平台原生搜索）；backend不得碰该文件直至handoff，负责集成/专利/MediaCrawler；social agent仍独占其3个新模块。社交依赖本地安装仅新增固定包（twscrape0.21.1/yt-dlp2026.11.23等），未升级既有GPTR/httpx/pydantic。
-
-图片后端0b2cadd；平台/图片/结构图前端9ea2564。前端相关JSDOM安全回归、typecheck与优化build通过，BUILD_ID lK2ofIDBgdbXdwb3GMpb9；图文真实浏览器未验证。
-
-讨论中设计约束（未批准布局重写）：项目research node与报告version/task及内部section身份分开；文章heading不创建研究child。将来双击报告内部图/文章章节联动仍待用户确认，当前只保留分离设计，不移植ReasonGraph/新增Claude依赖。
-后续ownership：frontend独占scripts/package_plugin.py、scripts/install_local.py、.codex-plugin/plugin.json、plugins/源码副本及其新tests，核对新MCP/skills分发与排除敏感状态；不修改已安装cache、不杀宿主。backend保留research_service与skills/research、集中配置依赖说明；social agent继续GitHub分项模块。
-
-
-新交付：social18517ac/cac47f2，5组实装库fake边界检查；专利b1ad72c，root独立执行patents4组+platforms11组通过，无网络；站点ed4f596(26条)8组纯路由检查；PDF f9e64ef 7组真实合成文档解析。后端当前按social→site→PDF接原生，随后MediaCrawler。GitHub内容分项由social agent新文件单独实现。
-
-
-本批整合：182631c MediaCrawler接口；96d3f1d报告追问路由及GitHub回调修复；c24b522前端追问代理与取消来源域名清理；673c8ae实际ASGI/临时SQLite全工作台串联通过，5 held任务、2 fake模型、零真实网络/子进程。历史同plan双task导入独立版本、重复task幂等、跨node拒绝；真实GPTR假边界确认全平台不可用时明确summary仍可消费保存证据，不启动来源请求。
-
-报告追问：276954f/c2da0f5/96d3f1d，API报告固定hash和来源快照，只回答/引用，不修改报告或派发研究；离线验证通过，浏览器及真实模型未测。打包3a03d01验证本地补丁commit/源码hash，当前审阅包为时间点快照，非已安装或独立可搬运发行包。
-
-当前所有权/下一批：backend继续微信公众号公开文章专门解析及MediaCrawler签名状态；frontend核对直接PDF导出可实施路径（新增后端文件先协调）；tests只读核对官方数据API/专利剩余缺口及MediaCrawler协议。root维护台账。内部章节图新布局仍仅讨论，不实施。
-
-公众号cd71688：root独立重跑相关Web/GPTR离线fixture通过，零网络；不代表实时公众号可读。PDF新模块复用现有PyMuPDF，中文/表格/引用/缓存PNG检查通过，接口仍集成中；结构图仅HTML保留，PDF如实提示。暂停/恢复同task派发闸门编码中。
-
-当前剩余批次：backend同任务暂停/恢复与PDF受控子进程端点，随后集成Crossref/SEC；tests独占native_sec.py及docs/native-sec.md；frontend独占native_patent_routes.py补Espacenet/WIPO官方域发现边界。SEC需显式CIK映射和User-Agent，未配置仍保持既有指定站点路线；专利新闻/登录页不能冒充原文。
+- 运行服务尚未部署本批；3100启动历史策略拒绝，不换命令/端口绕过。浏览器交互/真实账号/实时来源逐项未验证，不重跑008。
+- 内部章节图新阅读布局仍仅讨论：research_node_id与report version/task/section分离；标题不创建子研究。不移植ReasonGraph代码或增加Claude依赖。
+- CNIPA专利系统、Espacenet/WIPO自动读取缺口保留；657e4ad仅官方域发现/已取得页面纯解析，未接手动导入，不能算原生搜索或全文闭环。统计/采购允许指定站点路线，不因缺API否定已有合法实现，也不宣称官方API已接通。
