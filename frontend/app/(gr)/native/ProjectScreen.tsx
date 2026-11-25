@@ -69,7 +69,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
           // sibling draft from polling must not replace local pending edits.
           if (draftNavigationLocked.current) return;
           setDetail(result);
-          if (first) {setRename(result.node.title); setBaseTaskId(result.node.latest_readable?.task_id || [...result.versions].reverse().find(v => v.task_id)?.task_id || ''); first = false;}
+          if (first) {setShowPlan(!result.node.latest_readable); setRename(result.node.title); setBaseTaskId(result.node.latest_readable?.task_id || [...result.versions].reverse().find(v => v.task_id)?.task_id || ''); first = false;}
         }
       } catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '研究记录读取失败。');}
       finally {reading = false;}

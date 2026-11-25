@@ -6,6 +6,8 @@ import ResearchOutline from './ResearchOutline';
 
 const failures: Record<string, string> = {cancelled: '已取消，尚未应用的建议不会改写方案。', interrupted: '处理已中断；已保存记录仍可查看，未自动重发。', conflict: '方案在对话期间有更新，建议尚未应用。请核对后再决定是否采用。'};
 function failureMessage(code: string | null) {
+  if (code === 'api_content_filtered') return '模型输出被接口过滤，未应用修改。';
+  if (code === 'api_unexpected_tool_call') return '模型返回了不支持的工具调用，未应用修改。';
   const labels: Record<string, string> = {invalid_model_response: '模型返回的方案格式不完整，未应用修改。', unconfigured: '本机模型 API 配置或凭据不可用。', api_output_limit: '模型输出达到配置上限，返回的方案未应用。', api_empty_response: '模型没有返回可用内容。', api_request_failed: '模型 API 请求失败，未自动重试。', api_credential_echo: '模型返回了敏感内容，已停止处理。', api_http_401: '模型 API 拒绝了当前授权。', api_http_403: '模型 API 不允许本次请求。', api_http_429: '模型 API 达到调用限制，未自动重试。'};
   return code && labels[code] ? labels[code] : code && /^api_http_\d{3}$/.test(code) ? '模型 API 返回 HTTP ' + code.slice(-3) + '，未自动重试。' : '本次整理未完成，未自动重试。';
 }

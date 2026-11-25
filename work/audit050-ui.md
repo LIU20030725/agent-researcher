@@ -15,3 +15,11 @@
 - `npm run typecheck`（frontend）：本轮唯一类型检查通过；无生产构建。
 
 未验：新freeze真实浏览器长响应状态、项目库交互、章节滚动/拖动/窄屏视觉、PDF/HTML实际下载，以及真实模型或来源链路。root独占CUA；待后续轮次和最终独立复验，不作全功能通过结论。
+
+## 第二轮
+
+root实际049发现已有报告节点被待确认草稿默认遮盖；React先复现失败。ProjectScreen首次载入有latest_readable的节点改为摘要/阅读，草稿沿原按钮显式进入；无报告节点仍默认方案，后续poll不重置显式选择。未改库、研究状态或草稿内容。
+
+与engine确认04dce23事件合同：research_branch_fragment携带markdown/question/branch_id、validation=pending_final_report、final_report=false；通用持久层填sequence/time。UI历史改为“阶段内容 · 待最终报告核对”；拒绝事件显示“阶段内容未保存：引用未核对”。仅pre纯文本，不写报告正文。新增api_content_filtered/api_unexpected_tool_call中文，同时覆盖研究错误与方案对话失败。
+
+同一脚本扩至7组，通过阶段标签/安全文本/固定历史/中文错误、报告默认优先及显式草稿选中保持；新增两组修前分别失败，修后全部通过。049保护回归与本轮唯一typecheck均exit0。无构建、服务操作或浏览器验收。

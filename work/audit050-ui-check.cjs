@@ -32,6 +32,8 @@ async function conversationRace(){
  const before=gets.length,currentPoll=[...timers.values()][0].fn;
  await flush(()=>{currentPoll();currentPoll();});
  assert.equal(gets.length-before,1,'one GET at a time, even when response takes > polling interval');
+ await flush(()=>gets.at(-1).resolve({turns:[{...turn,status:'failed',error:'api_content_filtered'},{...turn,turn_id:'e'.repeat(32),status:'failed',error:'api_unexpected_tool_call'}]}));
+ assert(document.body.textContent.includes('模型输出被接口过滤，未应用修改。'));assert(document.body.textContent.includes('模型返回了不支持的工具调用，未应用修改。'));
  assert(requests.filter(r=>r.body).every(r=>r.url.endsWith('/cancel')));
  }finally{await flush(()=>app.unmount());}
 }
@@ -94,4 +96,23 @@ async function libraryFiltering(){
  const child={...node,node_id:'c'.repeat(32),title:'子报告',path:[{node_id:id,title:'根研究'},{node_id:'c'.repeat(32),title:'子报告'}]};await flush(()=>requests.at(-1).resolve({categories:[category],nodes:[child]}));assert(document.body.textContent.includes('根研究 / 子报告'));assert(document.querySelector('h2').closest('a').href.endsWith('?node_id='+'c'.repeat(32)));
  }finally{await flush(()=>app.unmount());}
 }
-(async()=>{await check('conversation cancel / delayed polling / overlapping GET',conversationRace);await check('manual edit / save CAS / reload / unknown confirmation exact retry',draftEditing);await check('project tree and detail polling serialization',projectPolling);await check('root-child map select / double-click / Enter / collapse / restore',mapInteraction);await check('library recent / category / search child paths / stale response',libraryFiltering);console.log(JSON.stringify(cases,null,2));if(cases.some(c=>c.status==='fail'))process.exitCode=1;})();
+async function activityFragments(){
+ const presentation=load('lib/research/nativePresentation.ts',{'./nativeCitations':{nativeInlineCitations:()=>new Set()}});
+ const C=load('app/(gr)/native/NativeActivity.tsx',{'@/lib/research/nativePresentation':presentation,'@/lib/research/nativeReport':{publicSourceUrl:()=>null},'./ConfirmedDomains':()=>null,'./ResearchOutline':()=>null,'@/lib/research/nativePlatforms':{platformStateLabel:()=>''}}).default;
+ const fragment={event:'research_branch_fragment',branch_id:'branch-a',sequence:1,markdown:'## 阶段文字\n<script>fixture</script>',validation:'pending_final_report',final_report:false};
+ const task={task_id:id,plan:{query:'问题',sources:[]},status:'running',report:'',events:[fragment,{event:'research_branch_fragment_rejected',sequence:2,reason_code:'fragment_source_citations_unverified'}]};const app=createRoot(document.getElementById('root'));
+ try{await flush(()=>app.render(React.createElement(C,{task})));assert(document.body.textContent.includes('阶段内容未保存：引用未核对'));await flush(()=>document.querySelector('button[aria-pressed]').click());assert(document.body.textContent.includes('阶段内容'),'history fragment must be labelled provisional');assert(!document.body.textContent.includes('查看当时的报告文本'),'stage content must not be called report text');assert.equal(document.querySelectorAll('script').length,0);
+ await flush(()=>app.render(React.createElement(C,{task:{...task,events:[{...fragment,markdown:'新来的内容'}]}})));assert(document.body.textContent.includes('阶段文字'));assert(!document.body.textContent.includes('新来的内容'),'historical snapshot stays fixed');
+ assert.equal(presentation.nativeModelFailure('api_content_filtered').message,'模型输出被接口过滤');assert.equal(presentation.nativeModelFailure('api_unexpected_tool_call').message,'模型返回了不支持的工具调用');
+ }finally{await flush(()=>app.unmount());}
+}
+async function readablePrecedence(){
+ const version={task_id:'c'.repeat(32),version:1,status:'completed',has_report:true,created_at:'2026-11-26'};
+ const node={node_id:id,root_id:id,title:'有报告项目',path:[{node_id:id,title:'有报告项目'}],inflight:[],latest_readable:version};
+ const pending={...draft,updated_at:'2026-11-26',plan:{query:'待确认草稿'},launch:null};
+ const C=load('app/(gr)/native/ProjectScreen.tsx',{'next/link':({href,children,...props})=>React.createElement('a',{href,...props},children),'@/lib/research/local':{api:async()=>({report:'已保存正文'})},'@/lib/research/nativeDraft':{nativeIdPattern:/^[a-f0-9]{32}$/},'@/lib/research/nativeProjects':{projectRequest:async url=>url==='/library'?{categories:[],nodes:[node]}:url.endsWith('/tree')?{nodes:[node]}:{node,versions:[version],drafts:[pending]},researchStatuses:{completed:'已完成'},nodeHref:()=>'',taskHref:()=>'/native?task_id='+version.task_id,draftHref:()=>''},'./ResearchMap':()=>null,'./DraftScreen':()=>React.createElement('div',{'data-test-draft':true},'待确认组件'),'@/lib/research/nativeProjectNavigation':{nodeReadingHref:()=>'/native?task_id='+version.task_id}}).default;
+ const app=createRoot(document.getElementById('root'));try{await flush(()=>app.render(React.createElement(C,{rootId:id})));assert(!document.querySelector('[data-test-draft]'),'readable node must default to summary, even with pending draft');assert(document.body.textContent.includes('阅读独立报告'));
+ await flush(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='待确认草稿 · 待确认').click());assert(document.querySelector('[data-test-draft]'));await flush(()=>{for(const t of timers.values())t.fn();});assert(document.querySelector('[data-test-draft]'),'poll must keep explicit draft selection');
+ }finally{await flush(()=>app.unmount());}
+}
+(async()=>{await check('conversation cancel / delayed polling / overlapping GET',conversationRace);await check('manual edit / save CAS / reload / unknown confirmation exact retry',draftEditing);await check('project tree and detail polling serialization',projectPolling);await check('root-child map select / double-click / Enter / collapse / restore',mapInteraction);await check('library recent / category / search child paths / stale response',libraryFiltering);await check('branch stage label / safe text / fixed history / API Chinese errors',activityFragments);await check('readable report default / explicit draft entry preserved on poll',readablePrecedence);console.log(JSON.stringify(cases,null,2));if(cases.some(c=>c.status==='fail'))process.exitCode=1;})();
