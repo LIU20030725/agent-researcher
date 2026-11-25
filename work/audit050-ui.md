@@ -49,3 +49,5 @@ root后续已部署051并验设置/报告入口/桌面和390阅读；这些归ro
 独立UI复现对话GET错误恢复后旧alert残留，本人确认exit1；分离syncError，成功poll仅清读取错误，发送/应用error不动。独立方已确认读错恢复及发送409仍保留。项目图接backend新latest_task/pending_draft合同；有可读报告维持报告优先，无报告时后端确认的新pending优先于旧失败任务。字段缺失/未知状态只显示待确认，不猜未开始。作者主脚本现11组、typecheck通过；后端字段及最终独立复验冻结后再构建052，不触碰8775。
 
 最终独立专项2/2通过（同实例task.status变化+真实ResearchMap优先级，六文件hash归独立方），backend4d7e4cc合同已合入。root授权后以HEAD `e0a293a364c0a682b95a2ccb386db9894e85ad20`（应用tracked干净，含48da415）构建052，session77643 exit0，BUILD_ID `iyC9T_YIHy-dY3lv9cpNN`。日志`work/audit050-ui-build052.log` SHA256 `25765CFD17BAFD1787A4C18D64459724126EEB799CF7D7518FD78FAC59C4FEBA`；Next自动补052类型目录。051仍`zYX-fPzKmgl2ZsxSWgQQL`，无服务动作，部署/CUA由root执行。
+
+052实际CUA后新增短尾导航边界：用户点第二个同名章节，滚动封顶后底部观察规则抢选末节。作者history脚本扩测先exit1（last≠two），修复用明确导航target保选，直到wheel/滚动键/触摸移动/滚动条交互释放；不更改20px目标。作者短尾/长文/手动滚动及typecheck通过。独立真实NativeReport+Map专项也先红后绿，含重复同id、异步scroll、移动隐藏pane和新task重置，归独立方。root批准独立053，保留052，不动服务/backend/plugin。

@@ -15,6 +15,7 @@ import NativeSourceImages from './NativeSourceImages';
 export default function NativeReport({task}: {task: {task_id: string; plan_hash: string; plan: {query: string;outline?:string[];outline_tree?:any}; events?:any[]; report: string; model: string; status: string; sources: NativeSource[]}}) {
   const [tab,setTab]=useState<'sections'|'plan'|'activity'>('sections'),[split,setSplit]=useState(38),[pendingSelected,setPendingSelected]=useState(''),[mobilePane,setMobilePane]=useState<'map'|'body'>('map'),[navigateTo,setNavigateTo]=useState<string|null>(null);
   const reader=useRef<HTMLDivElement>(null),workspace=useRef<HTMLDivElement>(null),splitDrag=useRef(false),readingRestored=useRef(false);
+  const navigationTarget=useRef<string|null>(null);
   const [html, setHtml] = useState(''), [headings, setHeadings] = useState<NativeHeading[]>([]), [selected, setSelected] = useState('');
   const [renderedSources, setRenderedSources] = useState<NativeSource[]>([]);
   const [sourceCard, setSourceCard] = useState<{source: NativeSource; top: number} | null>(null), [error, setError] = useState('');
@@ -36,16 +37,24 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
       if(!readingRestored.current){try{root.scrollTop=Number(localStorage.getItem('native-report-scroll:'+task.task_id))||0;}catch{}readingRestored.current=true;}
       try{localStorage.setItem('native-report-scroll:'+task.task_id,String(root.scrollTop));}catch{}
       const titles=[...(article.current?.querySelectorAll('h1,h2,h3,h4,h5,h6')||[])];const top=root.getBoundingClientRect().top+60;let current=titles[0];
+      // A short tail cannot always reach the requested top offset. Keep the
+      // explicitly chosen chapter until the reader takes over scrolling.
+      if(navigationTarget.current&&titles.some(item=>item.id===navigationTarget.current)){setSelected(navigationTarget.current);return;}
+      navigationTarget.current=null;
       for(const item of titles){if(item.getBoundingClientRect().top<=top)current=item;else break;}
       if(root.scrollHeight>root.clientHeight+2&&root.scrollHeight-root.scrollTop-root.clientHeight<=2)current=titles[titles.length-1];
       if(current)setSelected(current.id);
     };
-    root.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
-    return()=>{root.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
+    const release=()=>{navigationTarget.current=null;};
+    const releasePointer=(event:PointerEvent)=>{if(event.target===root)release();};
+    const releaseKey=(event:KeyboardEvent)=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))release();};
+    root.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+    root.addEventListener('wheel',release,{passive:true});root.addEventListener('touchmove',release,{passive:true});root.addEventListener('pointerdown',releasePointer);root.addEventListener('keydown',releaseKey);update();
+    return()=>{root.removeEventListener('scroll',update);window.removeEventListener('resize',update);root.removeEventListener('wheel',release);root.removeEventListener('touchmove',release);root.removeEventListener('pointerdown',releasePointer);root.removeEventListener('keydown',releaseKey);};
   },[html,mobilePane,showingBranch]);
   useEffect(()=>{try{const saved=Number(localStorage.getItem('native-report-split:'+task.task_id));if(saved>=25&&saved<=60)setSplit(saved);}catch{}},[task.task_id]);
   function resize(value:number){const next=Math.max(25,Math.min(60,value));setSplit(next);try{localStorage.setItem('native-report-split:'+task.task_id,String(next));}catch{}}
-  function navigate(id:string){setMobilePane('body');setNavigateTo(id);}
+  function navigate(id:string){navigationTarget.current=id;setMobilePane('body');setNavigateTo(id);}
   useEffect(()=>{if(!navigateTo)return;const frame=requestAnimationFrame(()=>{const target=article.current?.querySelector<HTMLElement>('[id="'+navigateTo+'"]');if(target&&reader.current&&reader.current.getClientRects().length){reader.current.scrollTo({top:target.getBoundingClientRect().top-reader.current.getBoundingClientRect().top+reader.current.scrollTop-20,behavior:'smooth'});setSelected(navigateTo);setNavigateTo(null);}});return()=>cancelAnimationFrame(frame);},[navigateTo,mobilePane,html]);
   useEffect(() => {if (sourceCard) sourceClose.current?.focus();}, [sourceCard]);
   const close = () => {setSourceCard(null); sourceAnchor.current?.focus();};
