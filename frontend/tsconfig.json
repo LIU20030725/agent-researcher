@@ -38,7 +38,8 @@
     ".next-codex027/types/**/*.ts",
     ".next-native/types/**/*.ts",
     ".next-canvas045/types/**/*.ts",
-    ".next-agent046/types/**/*.ts"
+    ".next-agent046/types/**/*.ts",
+    ".next-canvas047/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
