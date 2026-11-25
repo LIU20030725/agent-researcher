@@ -46,3 +46,10 @@ export function nativeSourceScope(source:NativeRecord):string|null {
  const labels:Record<string,string>={unknown:'发布日期不明，已保留',in_range:'发布日期在所选范围内',overlap:'发布日期仅精确到年或月，与所选范围重叠',out_of_range:'发布日期超出所选范围'};
  return labels[scope.status]||null;
 }
+
+export function nativeMetadataNote(source:NativeRecord):string|null {
+ const status=source.crossref_check?.status;
+ if(!status)return null;
+ const labels:Record<string,string>={matched:'Crossref 书目信息已核对；不代表正文或研究结论已核实。',metadata_mismatch:'Crossref 书目信息与已存记录存在差异，请核对原始来源。',not_found:'Crossref 未找到对应记录；不能据此判断资料不存在。',invalid_doi:'DOI 格式不足以进行 Crossref 核对。',rate_limited:'Crossref 核对受限：平台限流。',unconfigured:'Crossref 核对尚未配置。',network_error:'Crossref 核对未完成：网络连接失败。',failed:'Crossref 书目信息核对未完成。'};
+ return labels[status]||'Crossref 书目信息核对状态待确认。';
+}
