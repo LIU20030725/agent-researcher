@@ -21,6 +21,7 @@ from .arxiv import Arxiv
 from .github_public import GitHubPublic
 from .openalex_public import OpenAlexPublic
 from .native_patents import NativeGooglePatents, NativeOPS
+from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status, build_site_queries, matches_site_url
 from .native_x import NativeX
 from .native_youtube import NativeYouTube
 from .native_platforms import platform_status, platform_label, IMPLEMENTED
@@ -129,6 +130,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
         user_requirements['outline_tree'] = plan['outline_tree']
     user_requirements['selected_sources'] = [platform_label(source) for source in plan['sources']]
     availability = {platform['id']: platform for platform in platform_status()['platforms']}
+    for identity in set(plan['sources']).intersection(SITE_DISCOVERY_IDS):
+        availability[identity].update(site_route_status(identity, (plan.get('source_domains') or {}).get(identity)))
     platform_adapters = {}
     for identity, factory in {'github': github_factory, 'openalex': openalex_factory,
                               'google_patents': google_patents_factory, 'epo_ops': ops_factory,
@@ -289,15 +292,21 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     if not request_managed:
                         event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube') else 'source_operation')
                     try:
-                        if platform == 'web':
+                        if platform == 'web' or platform in SITE_DISCOVERY_IDS:
+                            scoped = platform in SITE_DISCOVERY_IDS
+                            domains = (plan.get('source_domains') or {}).get(platform)
+                            search_query = query
+                            if scoped:
+                                queries = build_site_queries(platform, query, domains)
+                                search_query = '(' + ' OR '.join(item.split(' ', 1)[0] for item in queries) + ') ' + query
                             if provider_name == 'api':
-                                public_rows = await web_factory().search(query, limit=5)
+                                public_rows = await web_factory().search(search_query, limit=5)
                                 found = {'sources': [{'url': row['url'], 'title': row['title'],
                                           'snippet': row.get('snippet') or row.get('description') or ''} for row in public_rows],
                                          'provenance': 'duckduckgo_html'}
                             else:
                                 found = await client.complete(model,
-                                f'Use web search to find up to {limit} relevant original public sources for this research query: {query}\n'
+                                f'Use web search to find up to {limit} relevant original public sources for this research query: {search_query}\n'
                                 'Prefer original HTML technical pages or paper abstract pages over direct PDF links. '
                                 'Return title, exact public URL and a brief search excerpt. Do not invent URLs. Use the web search tool; do not rely on memory.', search=True)
                             rows = found.get('sources')
@@ -308,23 +317,33 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 if len(docs) >= limit:
                                     break
                                 url = row['url']
-                                if url in page_cache:
-                                    event('source_read_cache_hit', platform='web', url=url, success=page_cache[url] is not None)
-                                    if page_cache[url] is not None:
-                                        docs.append(page_cache[url])
+                                if scoped and not matches_site_url(platform, url, domains):
+                                    event('source_candidate_rejected', platform=platform, url=url, reason='outside_confirmed_site_scope')
                                     continue
-                                event('source_started', platform='web', query=query, operation='read', url=url)
+                                if url in page_cache:
+                                    event('source_read_cache_hit', platform=platform, url=url, success=page_cache[url] is not None)
+                                    if page_cache[url] is not None:
+                                        cached_page = page_cache[url]
+                                        if not scoped or matches_site_url(platform, cached_page['url'], domains):
+                                            docs.append({**cached_page, 'platform': platform, 'extraction_backend': 'web', 'access_mode': 'site_discovery' if scoped else 'public_web'})
+                                    continue
+                                event('source_started', platform=platform, query=query, operation='read', url=url)
                                 adapter = web_factory()
                                 try:
+                                    if scoped and getattr(adapter, 'max_redirects', 0):
+                                        raise SourceError('invalid_scope', 'Site routes require zero redirects.')
                                     doc = await adapter.fetch(url, query)
+                                    if scoped and not matches_site_url(platform, doc['url'], domains):
+                                        raise SourceError('invalid_scope', 'Fetched URL is outside confirmed site scope.')
+                                    doc.update(platform=platform, extraction_backend='web', access_mode='site_discovery' if scoped else 'public_web')
                                     doc['provenance'] = ('public_search_and_public_http' if provider_name == 'api' else
                                         'codex_native_search_result_and_public_http' if found.get('provenance') == 'codex_native_web_search_results'
                                         else 'codex_search_suggested_url_verified_by_public_http')
                                 except Exception as exc:
                                     # An excerpt remains an excerpt, never claim fetched full text.
                                     page_cache[url] = None
-                                    event('source_read_failed', platform='web', url=url, **source_error_details(exc, adapter))
-                                    event('source_candidate', platform='web', url=url, title=row['title'],
+                                    event('source_read_failed', platform=platform, url=url, **source_error_details(exc, adapter))
+                                    event('source_candidate', platform=platform, url=url, title=row['title'],
                                           read_depth='unverified_search_excerpt', excerpt=row['snippet'])
                                     continue
                                 page_cache[url] = doc
@@ -378,7 +397,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons')}
                             saved['content'] = content
                             saved['representative_url'] = doc['url']
                             doi = doc.get('doi')

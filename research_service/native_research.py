@@ -53,6 +53,7 @@ class NativePlan(BaseModel):
     outline: list[str] = Field(min_length=1, max_length=20)
     outline_tree: list[OutlineNode] | None = Field(default=None, min_length=1, max_length=20)
     sources: list[NativeSource] = Field(min_length=1, max_length=len(PLATFORM_IDS))
+    source_domains: dict[str, list[str]] | None = None
     report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'
     language: Literal['chinese', 'english'] = 'chinese'
     max_results: int = Field(default=3, ge=1, le=5)
@@ -70,6 +71,8 @@ class NativePlan(BaseModel):
         data = handler(self)
         if data.get('outline_tree') is None:
             data.pop('outline_tree', None)
+        if data.get('source_domains') is None:
+            data.pop('source_domains', None)
         return data
 
     @model_validator(mode='after')
@@ -82,6 +85,14 @@ class NativePlan(BaseModel):
                 raise ValueError('Outline root titles must match the legacy outline.')
         if len(set(self.sources)) != len(self.sources):
             raise ValueError('Duplicate sources.')
+        if self.source_domains is not None:
+            from .native_site_routes import resolve_site_route, SITE_DISCOVERY_IDS
+            if len(self.source_domains) > 5:
+                raise ValueError('Too many explicit site scopes.')
+            for identity, domains in self.source_domains.items():
+                if identity not in SITE_DISCOVERY_IDS or identity not in self.sources:
+                    raise ValueError('Site scope must belong to a selected site route.')
+                resolve_site_route(identity, domains)
         from datetime import date
         for value in (self.date_from, self.date_to):
             if value is not None and (not __import__('re').fullmatch(r'\d{4}-\d{2}-\d{2}', value) or not date.fromisoformat(value)):

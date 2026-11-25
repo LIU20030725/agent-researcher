@@ -206,7 +206,7 @@ class NativeProjects:
                 if request.category_id:
                     raise NativeConflict('Child nodes inherit the root category.')
                 base = self._base(parent['node_id'], request.base_task_id)
-                plan = {key: base['plan'][key] for key in ('report_type', 'sources', 'date_from', 'date_to', 'region', 'language')}
+                plan = {key: base['plan'].get(key) for key in ('report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains')}
                 manual = self._manual(base, set(plan))
                 self._protect_inherited(base, request.plan, manual)
                 metadata = {'kind': 'child', 'context': {'kind': 'inherited', 'inputs': [self._snapshot(parent['node_id'], base, include_report=False)]}}
@@ -390,7 +390,7 @@ class NativeProjects:
             metadata = {'kind': 'summary', 'base_task_id': base['task_id'], 'status': 'ready_for_confirmation', 'context': {'kind': 'summary', 'inputs': snapshots}}
             if 'query' in request.patch and request.patch['query'] != base['plan']['query']:
                 raise NativeConflict('A summary is a new version of the same research question.')
-            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language'})
+            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains'})
             self._protect_inherited(base, request.patch, manual)
             draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual)
             return {'node': self._summary(node), 'draft': draft, 'summary': metadata}

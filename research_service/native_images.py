@@ -36,7 +36,7 @@ class NativeImages:
     def candidates(task):
         found = {}
         for source in task['sources']:
-            if source.get('platform') != 'web' or not source.get('content'):
+            if (source.get('platform') != 'web' and source.get('extraction_backend') != 'web') or not source.get('content'):
                 continue
             allowed = {source['url'], source.get('representative_url'), *source.get('aliases', [])}
             for candidate in source.get('image_candidates') or []:
