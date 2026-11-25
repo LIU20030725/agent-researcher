@@ -37,3 +37,9 @@ root实际049发现native共享旧设置。作者React先复现5旧页签失败�
 补真实source_excluded/分项状态/检索路径中文，以及engine新api_unknown_finish_reason中文。脚本扩至10组exit0，包含路由双向切换、状态失败恢复与零POST、平台清单失败/恢复保留手选。第三轮typecheck通过；随后engine追加错误码后再typecheck一次通过。051独立构建目录与脚本默认已准备，050/049不覆盖。最终独立设置复验及051浏览器验收另记，不预先宣告通过。
 
 第三轮收尾：独立UI已4/4 exit0，包含真实SettingsDialog/NativeModelSettings及路由边界、迟到响应/单接口失败/刷新/后端check（证据归独立方）。源码freeze64af3e3，051 build session47462 exit0，BUILD_ID `zYX-fPzKmgl2ZsxSWgQQL`；日志`work/audit050-ui-build051.log` SHA256 `557237CFE60B442E6C698AB068877E99D11A75BF4D7864C3FD73A66B961EEC13`。Next自动补051类型目录。实际CheckOnly因PID5884仍监听3100而exit1，拒绝启动/切换，未匹配051。050/049 BUILD_ID均不变，051 CUA仍待root。
+
+## 第四轮（root动态CUA反馈）
+
+root后续已部署051并验设置/报告入口/桌面和390阅读；这些归root。隔离动态任务发现最终HTML到达卸载分支历史。`node work/audit050-ui-history.cjs`实际NativeReport+NativeActivity修前exit1，修后确认第5步及当时0来源在新来源/最终报告到达后保持；只有点击“阅读报告”才切最终章节/正文。未选分支仍默认展示报告。
+
+项目摘要泄露research-diagram JSON/Markdown表格也在真实ProjectScreen先复现exit1。新增本地纯文字摘要提取，跳过围栏代码、图块、表格与标题，保留普通段落；不额外调用模型。10组主脚本、history脚本、049回归及本轮typecheck均exit0。仅两应用文件相关修改，未构建/启停服务，待独立复验及root决定部署。

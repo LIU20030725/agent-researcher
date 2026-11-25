@@ -20,6 +20,9 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
   const [sourceCard, setSourceCard] = useState<{source: NativeSource; top: number} | null>(null), [error, setError] = useState('');
   const [images, setImages] = useState<CachedNativeImage[]>([]), [exporting, setExporting] = useState(false);
   const article = useRef<HTMLElement>(null), sourceClose = useRef<HTMLButtonElement>(null), sourceAnchor = useRef<HTMLElement | null>(null);
+  const pendingHeadings=useMemo(()=>pendingReportHeadings(task.task_id,task.plan,task.events||[]),[task.task_id,task.plan,task.events]);
+  const pendingBranch=pendingHeadings.find(item=>item.id===pendingSelected&&item.kind==='branch');
+  const showingBranch=!!pendingBranch, showingReport=!!html&&!showingBranch;
   useEffect(() => {
     let disposed = false;
     if(!task.report.trim()){setHtml('');setHeadings([]);return;}
@@ -27,7 +30,7 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     return () => {disposed = true;};
   }, [task.report, task.sources]);
   useEffect(() => {
-    const root=reader.current;if(!root||!html)return;
+    const root=reader.current;if(!root||!html||showingBranch)return;
     const update=()=>{
       if(!root.getClientRects().length)return;
       if(!readingRestored.current){try{root.scrollTop=Number(localStorage.getItem('native-report-scroll:'+task.task_id))||0;}catch{}readingRestored.current=true;}
@@ -39,7 +42,7 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     };
     root.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
     return()=>{root.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
-  },[html,mobilePane]);
+  },[html,mobilePane,showingBranch]);
   useEffect(()=>{try{const saved=Number(localStorage.getItem('native-report-split:'+task.task_id));if(saved>=25&&saved<=60)setSplit(saved);}catch{}},[task.task_id]);
   function resize(value:number){const next=Math.max(25,Math.min(60,value));setSplit(next);try{localStorage.setItem('native-report-split:'+task.task_id,String(next));}catch{}}
   function navigate(id:string){setMobilePane('body');setNavigateTo(id);}
@@ -68,8 +71,6 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
       const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(task.plan.query.replace(/[<>:"/\\|?*]/g,'_').slice(0,80)||'研究报告')+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
     }catch(e){setError(e instanceof Error?e.message:'PDF 导出未完成。');}finally{setExporting(false);}
   }
-  const pendingHeadings=useMemo(()=>pendingReportHeadings(task.task_id,task.plan,task.events||[]),[task.task_id,task.plan,task.events]);
-  const pendingBranch=pendingHeadings.find(item=>item.id===pendingSelected&&item.kind==='branch');
   const inlineCited=useMemo(()=>nativeInlineCitations(task.report,task.sources),[task.report,task.sources]);
   const source = sourceCard?.source;
   const citedInBody=source?inlineCited.has(sourceLookup(task.sources)(source.url) ?? -1):false;
@@ -78,9 +79,9 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     {error && <p role="alert" className="mb-4 text-sm text-rubric">{error}</p>}
     <div className="mb-3 flex gap-5 border-b border-ink/15 pb-2 text-sm sm:hidden"><button type="button" aria-pressed={mobilePane==='map'} onClick={()=>setMobilePane('map')} className={mobilePane==='map'?'text-rubric underline underline-offset-4':''}>结构图</button><button type="button" aria-pressed={mobilePane==='body'} onClick={()=>setMobilePane('body')} className={mobilePane==='body'?'text-rubric underline underline-offset-4':''}>正文</button></div>
     <div ref={workspace} className="flex h-[calc(100dvh-245px)] min-h-[360px] sm:h-[calc(100dvh-210px)] flex-col border border-ink/20 sm:flex-row">
-      <aside className={(mobilePane==='map'?'flex':'hidden')+' min-h-0 w-full flex-1 shrink-0 flex-col border-ink/20 sm:flex sm:w-[var(--report-left)] sm:flex-none'} style={{'--report-left':split+'%'} as React.CSSProperties}><div className="flex flex-wrap gap-4 border-b border-ink/15 bg-paper-hi px-4 py-3 text-xs">{([['sections','本报告章节'],['plan','确认提纲'],['activity','研究活动']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)} className={tab===id?'text-rubric underline underline-offset-4':'text-ink/55'}>{label}</button>)}</div><div className="min-h-0 flex-1">{tab==='sections'?<ReportStructureMap headings={html?headings:pendingHeadings} selected={html?selected:pendingSelected} onSelect={id=>{if(html)navigate(id);else {setPendingSelected(id);if(pendingHeadings.find(item=>item.id===id)?.kind==='branch')setMobilePane('body');}}} taskId={task.task_id}/>:tab==='plan'?<ReportStructureMap headings={pendingHeadings.filter(item=>item.kind!=='branch'&&!item.id.startsWith('branches-'))} selected={pendingSelected} onSelect={setPendingSelected} taskId={task.task_id+'-plan'}/>:<ReportBranches task={task}/>}</div></aside>
+      <aside className={(mobilePane==='map'?'flex':'hidden')+' min-h-0 w-full flex-1 shrink-0 flex-col border-ink/20 sm:flex sm:w-[var(--report-left)] sm:flex-none'} style={{'--report-left':split+'%'} as React.CSSProperties}><div className="flex flex-wrap gap-4 border-b border-ink/15 bg-paper-hi px-4 py-3 text-xs">{([['sections','本报告章节'],['plan','确认提纲'],['activity','研究活动']] as const).map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)} className={tab===id?'text-rubric underline underline-offset-4':'text-ink/55'}>{label}</button>)}</div><div className="min-h-0 flex-1">{tab==='sections'?<ReportStructureMap headings={showingReport?headings:pendingHeadings} selected={showingReport?selected:pendingSelected} onSelect={id=>{if(showingReport)navigate(id);else {setPendingSelected(id);if(pendingHeadings.find(item=>item.id===id)?.kind==='branch')setMobilePane('body');}}} taskId={task.task_id}/>:tab==='plan'?<ReportStructureMap headings={pendingHeadings.filter(item=>item.kind!=='branch'&&!item.id.startsWith('branches-'))} selected={pendingSelected} onSelect={setPendingSelected} taskId={task.task_id+'-plan'}/>:<ReportBranches task={task}/>}</div></aside>
       <div role="separator" aria-label="调整章节图与正文宽度" aria-orientation="vertical" aria-valuemin={25} aria-valuemax={60} aria-valuenow={split} tabIndex={0} onKeyDown={event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();resize(event.key==='Home'?25:event.key==='End'?60:split+(event.key==='ArrowRight'?2:-2));}}} onPointerDown={event=>{splitDrag.current=true;event.currentTarget.setPointerCapture(event.pointerId);}} onPointerMove={event=>{if(splitDrag.current&&workspace.current){const bounds=workspace.current.getBoundingClientRect();resize((event.clientX-bounds.left)/bounds.width*100);}}} onPointerUp={()=>{splitDrag.current=false;}} onPointerCancel={()=>{splitDrag.current=false;}} className="hidden w-2 shrink-0 cursor-col-resize touch-none border-x border-ink/15 bg-paper-hi hover:bg-ink/10 sm:block"/>
-      <div ref={reader} className={(mobilePane==='body'?'block':'hidden')+' relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain sm:block'}>{!html&&<div className="p-8"><p role="status" className="text-sm text-ink/55">{task.report?'正在排版已保存报告…':'正文尚未生成。可查看左侧确认提纲与真实研究活动。'}</p>{pendingBranch&&<div className="mt-5"><h3 className="font-display text-xl">{pendingBranch.text}</h3><NativeActivity key={pendingBranch.branchId} task={{...task,events:(task.events||[]).filter((event:any)=>event.branch_id===pendingBranch.branchId),report:''}}/></div>}</div>}<article ref={article} className="gr-prose min-w-0 break-words bg-paper-hi px-4 py-5 shadow-[0_0_0_1px_rgba(29,25,21,.12)] lg:px-7 [&_h1]:scroll-mt-24 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_h5]:scroll-mt-24 [&_h6]:scroll-mt-24 [&_a[data-native-source]]:decoration-dotted" dangerouslySetInnerHTML={{__html: html}} onClick={event => {
+      <div ref={reader} className={(mobilePane==='body'?'block':'hidden')+' relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain sm:block'}>{(!html||showingBranch)&&<div className="p-8">{html?<button type="button" className="text-sm text-rubric underline underline-offset-4" onClick={()=>{setPendingSelected('');setMobilePane('body');}}>阅读报告</button>:<p role="status" className="text-sm text-ink/55">{task.report?'正在排版已保存报告…':'正文尚未生成。可查看左侧确认提纲与真实研究活动。'}</p>}{pendingBranch&&<div className="mt-5"><h3 className="font-display text-xl">{pendingBranch.text}</h3><NativeActivity key={pendingBranch.branchId} task={{...task,events:(task.events||[]).filter((event:any)=>event.branch_id===pendingBranch.branchId),report:''}}/></div>}</div>}<article ref={article} hidden={showingBranch} className="gr-prose min-w-0 break-words bg-paper-hi px-4 py-5 shadow-[0_0_0_1px_rgba(29,25,21,.12)] lg:px-7 [&_h1]:scroll-mt-24 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_h5]:scroll-mt-24 [&_h6]:scroll-mt-24 [&_a[data-native-source]]:decoration-dotted" dangerouslySetInnerHTML={{__html: html}} onClick={event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-native-source]');
       if (!anchor || !article.current) return;

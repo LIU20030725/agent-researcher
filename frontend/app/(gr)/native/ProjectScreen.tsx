@@ -9,6 +9,22 @@ import DraftScreen from './DraftScreen';
 import {nodeReadingHref} from '@/lib/research/nativeProjectNavigation';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-40';
+export function projectExcerpt(report: string): string {
+  const lines = report.split(/\r?\n/), prose: string[] = [];
+  let fence = '', table = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], marker = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+    if (fence) {if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length) fence = ''; continue;}
+    if (marker) {fence = marker[1]; continue;}
+    if (table && line.includes('|')) continue;
+    table = false;
+    if (line.includes('|') && /^\s*\|?\s*:?-{3,}:?\s*\|/.test(lines[i + 1] || '')) {table = true; continue;}
+    if (/^\s*\||^\s*#{1,6}\s|^(?: {4}|\t)/.test(line)) continue;
+    prose.push(line);
+  }
+  const text = prose.join('\n').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  return text.slice(0, 420) + (text.length > 420 ? '…' : '');
+}
 export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; initialNodeId?: string}) {
   const [nodes, setNodes] = useState<ResearchNode[]>([]), [detail, setDetail] = useState<ResearchNodeDetail | null>(null);
   const [selectedId, setSelectedId] = useState(''), [categories, setCategories] = useState<ResearchCategory[]>([]);
@@ -86,8 +102,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
     let disposed = false;
     api('/api/native/tasks/' + taskId).then(task => {
       if (!disposed && typeof task.report === 'string') {
-        const text = task.report.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^\s*#{1,6}\s+/gm, '').replace(/[*`]/g, '').trim();
-        setExcerpt(text.slice(0, 420) + (text.length > 420 ? '…' : ''));
+        setExcerpt(projectExcerpt(task.report));
       }
     }).catch(() => {if (!disposed) setExcerpt('');});
     return () => {disposed = true;};
