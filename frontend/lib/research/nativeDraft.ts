@@ -1,5 +1,7 @@
+export type NativeOutlineItem = {title: string; children: NativeOutlineItem[]};
 export type NativeDraftPlan = {
   query: string; purpose: string; outline: string[]; sources: string[];
+  outline_tree?: NativeOutlineItem[] | null;
   report_type: string; language: string; max_results: number;
   region: string; date_from: string | null; date_to: string | null;
   hard_conditions: string[]; exclusions: string[];

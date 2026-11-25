@@ -4,6 +4,8 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import {api} from '@/lib/research/local';
 import {DraftOptions, DraftRequestError, NativeDraft, draftRequest, nativeIdPattern, nativeModes} from '@/lib/research/nativeDraft';
 import {nodeHref, taskHref} from '@/lib/research/nativeProjects';
+import ResearchOutline from './ResearchOutline';
+import DraftConversation from './DraftConversation';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50';
 const optionFields = ['sources', 'report_type', 'region', 'date_from', 'date_to'];
@@ -22,6 +24,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   const [authenticated, setAuthenticated] = useState(false), [connectionLoaded, setConnectionLoaded] = useState(false);
   const [apiStatus, setApiStatus] = useState<{model?: string; credential_present?: boolean} | null>(null);
   const [attempt, setAttempt] = useState<NonNullable<NativeDraft['launch']>['request'] | null>(null);
+  const [conversationActive, setConversationActive] = useState(false);
   const current = useRef<NativeDraft | null>(null), edits = useRef<Partial<DraftOptions>>({});
   const busy = useRef(false), paused = useRef(false), launchLock = useRef(false), alive = useRef(true);
   const adopt = useCallback((row: NativeDraft) => {current.current = row; setDraft(row);}, []);
@@ -47,6 +50,9 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   useEffect(() => {
     if (draft?.launch?.request) {setProvider(draft.launch.request.provider); setModel(draft.launch.request.model);}
   }, [draft?.launch?.request.provider, draft?.launch?.request.model]);
+  useEffect(() => {
+    try {const stored = localStorage.getItem('native-draft-provider:' + draftId); if (stored === 'api') setProvider('api');} catch {}
+  }, [draftId]);
   useEffect(() => {
     if (!draft) return;
     try {
@@ -118,11 +124,18 @@ export default function DraftScreen({draftId}: {draftId: string}) {
     catch (e) {setError(errorText(e)); if (e instanceof DraftRequestError && e.status === 409) {paused.current = true; setConflict(true);}}
     finally {busy.current = false; setSaving(false);}
   }
+  const syncConversation = useCallback(() => {
+    const before = current.current;
+    if (!before || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
+    draftRequest<NativeDraft>('/' + draftId).then(row => {
+      if (alive.current && current.current === before && !busy.current && !launchLock.current && !paused.current && !Object.keys(edits.current).length) {adopt(row); setSyncError('');}
+    }).catch(() => {if (alive.current) setSyncError('暂时无法同步最新方案，已显示的内容仍保留。');});
+  }, [draftId, adopt]);
   const selectedModel = provider === 'api' ? apiStatus?.model || '' : model;
   const connected = provider === 'api' ? apiStatus?.credential_present === true && !!selectedModel : authenticated && !!selectedModel;
   async function start() {
     const row = current.current;
-    if (!row || !row.ready || row.launch?.task_id || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
+    if (!row || !row.ready || row.launch?.task_id || conversationActive || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
     launchLock.current = true; setLaunching(true); setError('');
     try {
       const storageKey = 'native-draft-launch:' + draftId + ':' + row.version + ':' + row.plan_hash;
@@ -153,8 +166,9 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   const dirty = Object.keys(pending).length > 0;
   const locked = draft?.manual_fields.filter(f => optionFields.includes(f)) || [];
   const confirmation = draft?.launch?.request || attempt;
-  const cannotStart = !draft?.ready || !!draft?.launch?.task_id || dirty || saving || launching || !!saveError || conflict || (!confirmation && !connected);
-  return <main className="mx-auto max-w-[1100px] px-5 py-10 sm:px-8">
+  const showConversation = (confirmation?.provider || provider) === 'api';
+  const cannotStart = !draft?.ready || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || !!saveError || conflict || (!confirmation && !connected);
+  return <main className={'mx-auto px-5 py-10 sm:px-8 ' + (showConversation ? 'max-w-[1450px]' : 'max-w-[1100px]')}>
     <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/20 pb-4">
       <Link href={draft?.node ? nodeHref(draft.node) : '/native'} onClick={e => {if (dirty || saving || launching) e.preventDefault();}} aria-disabled={dirty || saving || launching} className="text-sm text-ink/60 hover:text-rubric">← {draft?.node ? '返回研究地图' : '研究方案'}</Link>
       <p role="status" aria-live="polite" className={'text-xs ' + (saveError || dirty ? 'text-rubric' : 'text-ink/55')}>{saving ? '正在保存…' : saveError ? '尚未保存' : dirty ? '有未保存的选择' : draft ? '已保存 · 版本 ' + draft.version : '研究草稿'}</p>
@@ -167,12 +181,14 @@ export default function DraftScreen({draftId}: {draftId: string}) {
     </div></div>}
     {loading ? <p role="status" className="py-12">正在读取研究草稿…</p> : plan && draft ? <>
       <header className="mb-8"><p className="mb-3 text-xs text-rubric">{draft.launch?.task_id ? '已确认的研究方案' : draft.launch ? '确认待恢复' : '待确认的研究方案'}</p><h1 className="font-display text-[clamp(1.8rem,4vw,3rem)] leading-tight">{plan.query || '研究问题待补充'}</h1>{plan.purpose && <p className="mt-4 max-w-3xl text-ink/70">{plan.purpose}</p>}{draft.launch?.task_id && <Link className="mt-5 inline-block text-sm text-rubric underline underline-offset-4" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看这次研究的进度与报告 →</Link>}</header>
-      <section className="grid gap-10 border-y border-ink/20 py-8 md:grid-cols-[1fr_280px]">
-        <div><h2 className="font-display text-xl">研究提纲</h2>{plan.outline.length ? <ol className="mt-5 list-decimal space-y-4 pl-5">{plan.outline.map((heading, i) => <li key={i} className="whitespace-pre-wrap">{heading}</li>)}</ol> : <p className="mt-5 text-sm text-ink/60">等待在对话中整理提纲。</p>}
+      <div className={showConversation ? 'grid items-start gap-7 xl:grid-cols-[minmax(300px,.8fr)_minmax(0,1.5fr)]' : ''}>
+      {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
+      <section className="grid min-w-0 gap-8 border-y border-ink/20 py-8 md:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="min-w-0"><h2 className="font-display text-xl">研究提纲</h2><div className="mt-5"><ResearchOutline outline={plan.outline} tree={plan.outline_tree}/></div>
           {!!plan.hard_conditions.length && <div className="mt-8"><h3 className="text-sm text-ink/65">研究要求</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{plan.hard_conditions.map((s, i) => <li key={i}>{s}</li>)}</ul></div>}
           {!!plan.exclusions.length && <div className="mt-6"><h3 className="text-sm text-ink/65">不包含</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{plan.exclusions.map((s, i) => <li key={i}>{s}</li>)}</ul></div>}
           {!!draft.context?.inputs.length && <details className="mt-7 border-t border-ink/15 pt-4 text-sm" open={draft.context.kind === 'summary'}><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '此次汇总采用的子报告' : '沿用的研究资料'}</summary><ul className="mt-3 space-y-2 text-xs text-ink/65">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>报告版本 {item.node_version}</Link> · {item.source_count} 条已保存来源</li>)}</ul></details>}
-          <p className="mt-8 text-sm text-ink/55">继续在 Agent 对话中调整问题和提纲，保存后会同步到这里。</p>
+          {!showConversation && <p className="mt-8 text-sm text-ink/55">继续在 Agent 对话中调整问题和提纲，保存后会同步到这里。</p>}
         </div>
         <div className="space-y-6">
           <fieldset disabled={launching}><legend className="mb-3 text-sm">资料来源</legend>{[['web', '公开网页'], ['arxiv', 'arXiv 论文']].map(([id, label]) => <label key={id} className="mb-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={plan.sources.includes(id)} onChange={e => change('sources', e.target.checked ? [...plan.sources, id] : plan.sources.filter(s => s !== id))}/>{label}</label>)}{!plan.sources.length && <p className="mt-2 text-xs text-rubric">请选择至少一类资料来源。</p>}</fieldset>
@@ -180,14 +196,16 @@ export default function DraftScreen({draftId}: {draftId: string}) {
           <fieldset disabled={launching}><legend className="text-sm">时间范围</legend><label className="mt-2 block text-xs text-ink/60">开始日期<input type="date" className={input} value={plan.date_from || ''} max={plan.date_to || undefined} onChange={e => change('date_from', e.target.value || null)}/></label><label className="mt-3 block text-xs text-ink/60">结束日期<input type="date" className={input} value={plan.date_to || ''} min={plan.date_from || undefined} onChange={e => change('date_to', e.target.value || null)}/></label></fieldset>
           <label className="block text-sm">地域<input className={input} maxLength={500} placeholder="不限" value={plan.region} disabled={launching} onChange={e => change('region', e.target.value)}/></label>
           {locked.length > 0 && <div className="text-xs text-ink/55"><p>手动选择优先保留。</p><button type="button" disabled={saving || dirty || launching || conflict || !!saveError} onClick={releaseOptions} className="mt-2 underline underline-offset-4 disabled:opacity-40">允许对话调整这些选项</button></div>}
-          {confirmation ? <div className="border-t border-ink/15 pt-5 text-sm"><p>已确认模型：{confirmation.provider === 'api' ? 'API' : 'Codex'} / {confirmation.model}</p>{!draft.launch?.task_id && <p className="mt-2 text-xs text-ink/55">尚未取得任务记录。重试会沿用原确认请求；修改选项保存为新版本后，可重新选择模型。</p>}</div> : <div className="border-t border-ink/15 pt-5"><label className="block text-sm">模型来源<select className={input} value={provider} disabled={launching} onChange={e => setProvider(e.target.value as 'codex' | 'api')}><option value="codex">Codex</option><option value="api">已配置的模型 API</option></select></label>
+          {confirmation ? <div className="border-t border-ink/15 pt-5 text-sm"><p>已确认模型：{confirmation.provider === 'api' ? 'API' : 'Codex'} / {confirmation.model}</p>{!draft.launch?.task_id && <p className="mt-2 text-xs text-ink/55">尚未取得任务记录。重试会沿用原确认请求；修改选项保存为新版本后，可重新选择模型。</p>}</div> : <div className="border-t border-ink/15 pt-5"><label className="block text-sm">模型来源<select className={input} value={provider} disabled={launching || conversationActive} onChange={e => {const value = e.target.value as 'codex' | 'api'; setProvider(value); try {localStorage.setItem('native-draft-provider:' + draftId, value);} catch {}}}><option value="codex">Codex</option><option value="api">已配置的模型 API</option></select></label>
             {provider === 'codex' ? <><label className="mt-4 block text-sm">Codex 模型<select className={input} value={model} disabled={launching || !authenticated} onChange={e => setModel(e.target.value)}><option value="">{connectionLoaded ? '请选择模型' : '正在检查连接…'}</option>{models.map(m => <option key={m.id} value={m.id}>{m.display_name}</option>)}</select></label>{connectionLoaded && !authenticated && <p className="mt-3 text-xs text-rubric">请先在本机登录 Codex 的 ChatGPT 授权。</p>}</> : <div className="mt-4 text-sm"><p>{apiStatus?.model || 'API 模型未配置'}</p><p className="mt-2 text-xs text-ink/55">{apiStatus === null ? '正在读取配置…' : apiStatus.credential_present ? '已找到本机配置，尚未验证连通。' : '本机 API 配置或凭据不可用。'}</p></div>}
           </div>}
           {!draft.ready && <p className="text-xs text-rubric">待补充：{draft.missing_fields.map(f => fieldNames[f] || f).join('、')}</p>}
+          {conversationActive && <p role="status" className="text-xs text-ink/55">方案对话处理中，完成后再确认研究。</p>}
           {draft.launch?.task_id && !dirty ? <Link className="gr-btn w-full justify-center" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看研究</Link> : <button type="button" className="gr-btn w-full justify-center disabled:opacity-40" disabled={cannotStart} onClick={start}>{launching ? '正在确认并开始…' : confirmation ? '重试原确认请求' : '确认开始'}</button>}
           <p className="text-xs text-ink/55">{(confirmation?.provider || provider) === 'codex' ? '使用现有 Codex 授权及其额度。' : '使用本机已配置 API，产生模型 token 费用。'}</p>
         </div>
       </section>
+      </div>
     </> : null}
   </main>;
 }
