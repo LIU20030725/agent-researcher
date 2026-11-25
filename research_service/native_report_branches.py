@@ -28,6 +28,9 @@ class ReportBranches:
 
     def event(self, name, **fields):
         branch = self.current.get()
+        if (branch and self.origins.get(branch) == 'root' and name == 'source_started'
+                and fields.get('operation') == 'search'):
+            self.emit('research_branch_progress', branch_id=branch, phase='searching')
         if branch and self.origins.get(branch) != 'root' and 'branch_id' not in fields:
             fields['branch_id'] = branch
         self.emit(name, **fields)

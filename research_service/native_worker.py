@@ -738,7 +738,6 @@ async def execute(request, event, **factories):
     root = branches.add(plan.query, 'root')
     async with DispatchGate(os.environ.get('RESEARCH_NATIVE_CONTROL_FILE'), event) as gate:
         with branches.scope(root):
-            branches.progress('searching')
             return await _execute(request, branches.event, gate=gate, branches=branches, **factories)
 
 
