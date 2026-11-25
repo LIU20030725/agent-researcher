@@ -12,7 +12,7 @@
 
 范围：先补现有不可变原生方案之前缺失的草稿链路。旧 native plan/hash/task 保持兼容。项目树、平台扩展、结构化层级提纲及完整浏览器验收仍分别跟踪，不能用本批通过代替全产品完成。
 
-限制：3100 启动曾被自动审批策略拒绝，本批不换命令/端口绕过；桌面原生 MCP 工具是否激活仍未验证。离线协议测试不会称为真实研究成功。
+限制：3100 启动曾被自动审批策略拒绝，本批不换命令/端口绕过；该草稿批次当时未验证桌面原生 MCP 激活；当前结果见⑨。离线协议测试不会称为真实研究成功。
 
 ## 草稿批次结果
 
@@ -26,7 +26,7 @@
 
 | 子功能 | 状态与范围 | 代码入口 |
 |---|---|---|
-| ① Codex对话整理/修订提纲并保存 | 已实现待验证：MCP新增草稿；桌面未激活 | mcp_server.py、skills/research/SKILL.md |
+| ① Codex对话整理/修订提纲并保存 | 已实现；桌面新聊天已发现草稿工具，实际对话整理、修订与写入链路待验 | mcp_server.py、skills/research/SKILL.md |
 | ① 独立API网页对话生成/修订提纲 | 已验证隔离协议；网页构建中，真实API对话待验证 | native_chat.py、DraftConversation.tsx |
 | ① 结构化层级提纲 | 已验证schema/旧hash兼容离线；递归页面待验证 | native_research.py、ResearchOutline.tsx |
 | ① 实时预览、恢复、固定版本确认 | 已验证：隔离协议/构建；浏览器待验证 | native_drafts.py、DraftScreen.tsx |
@@ -67,8 +67,8 @@
 | ⑧ 表格 | 已实现markdown真实数据表格渲染，报告数据可靠性逐样本验证 | NativeReport.tsx |
 | ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
 | ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028/640d9f8直接PDF与端点通过ab17abb实际本机owned子进程/ASGI检查；1c8049f受控结构图已补且离线通过，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
-| ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
-| ⑨ 安装配置与桌面激活 | 0.2.0严格离线重建和本机安装目录已就绪，实际launcher发现38工具并读取隔离项目；桌面仍旧工具，待用户注册重载 | launcher.py、plugin元数据、skills/research |
+| ⑨ MCP与HTTP共用服务 | 独立SDK握手列出38工具并读到项目；桌面重启后的新聊天发现草稿、项目、暂停/恢复、报告读取工具，并实际通过MCP只读查询现有项目 | app.py、mcp_server.py；桌面证据见下 |
+| ⑨ 安装配置与桌面激活 | 已安装并启用0.2.0，旧marketplace条目已停用；Codex已重启，新聊天实际加载工具并读到两个已完成报告节点 | launcher.py、plugin元数据、skills/research；桌面证据见下 |
 
 ## 当前批次与所有权
 
@@ -86,7 +86,7 @@
 - 暂停6b468e5/067f551：root独立复跑tests/testing_native_pause.py通过；API锁队列、Codex假RPC turn前、复合HTTP、同task恢复/取消/重启中断，零真实模型。
 - PDF152b028/640d9f8；ab17abb实际ASGI+本机owned子进程中文/表格/引用/缓存PNG与超时/取消回收通过；结构图1c8049f及相关检查已补，非浏览器验证。
 - 4941a5b正文引用AST区分已读/正文引用，不计参考清单/代码/图片；5fc1cdd数据摘录非全文。日期58a1760、Crossref b1cf881、SEC f6f53d8已由8526035整合并通过df0997f真实GPTR/MockTransport验证。
-- 打包3a03d01：核对本地上游补丁HEAD/diff/hash；审阅包是源码时间点快照，非已安装/可搬运独立发行包。桌面仍旧工具，未激活本批。
+- 打包3a03d01：核对本地上游补丁HEAD/diff/hash；审阅包是源码时间点快照，非已安装/可搬运独立发行包。该历史审阅包生成时尚未激活桌面；当前结果见⑨。
 
 ## 明确保留
 
@@ -110,4 +110,6 @@ CNIPA只读核对：官方2025-05-21答复要求免费注册登录检索/下载�
 
 真实045阅读页优化524aa61：顶部短标题优先项目名，无项目名读保存H1，完整问题进可展开范围；去重复标题/导出说明，默认38/62分栏，表格局部横滚与打印宽度独立。真实008标题/章节/引用、007b六表DOM、类型与生产构建通过。新版frontend/.next-canvas045 BUILD_ID dvL7igYKopoKuIL5766RU。当前3100仍运行.next-native U89VqsEEkB4LJRnMfJuX8；由协调会话安排用户在frontend目录沿用npm run start、后端8774、写入配置1，仅切换RESEARCH_UI_DIST_DIR=.next-canvas045后验真实布局。
 
-插件升级准备aadd39e/efc45ef：严格离线rebuild exit0、install_local exit0。可注册目录work/plugin-upgrade-020-final-20261125/marketplace，marketplace research-codex-prepared，插件codex-research-local 0.2.0；同父目录/venv，receipt固定efc45ef及202依赖。root复核清单77文件摘要匹配，MCP env仅RESEARCH_SERVICE_URL=http://127.0.0.1:8774及RESEARCH_DB=state/canvas-045-live.sqlite3（配置内绝对路径）；真实配置从TEMP启动launcher后SDK 38工具，get_native_node(tree=true)返回已知007b根/008子，零模型/来源/写操作。桌面旧0.1.0未替换，重启和新聊天为用户明确激活边界，精确命令见docs/plugin-upgrade.md。既有两个前端构建ID未变。
+插件升级准备aadd39e/efc45ef：严格离线rebuild exit0、install_local exit0。可注册目录work/plugin-upgrade-020-final-20261125/marketplace，marketplace research-codex-prepared，插件codex-research-local 0.2.0；同父目录/venv，receipt固定efc45ef及202依赖。root复核清单77文件摘要匹配，MCP env仅RESEARCH_SERVICE_URL=http://127.0.0.1:8774及RESEARCH_DB=state/canvas-045-live.sqlite3（配置内绝对路径）；真实配置从TEMP启动launcher后SDK 38工具，get_native_node(tree=true)返回已知007b根/008子，零模型/来源/写操作。此段记录安装前的独立SDK验证；桌面结果见下。精确命令见docs/plugin-upgrade.md，已有记录为work/plugin-upgrade-020-final-20261125/marketplace/local-install-record.json。既有两个前端构建ID未变。
+
+⑨ 桌面实测（2026-11-25）：旧`codex-research-local@research-codex-local`已停用，`codex-research-local@research-codex-prepared`已启用，桌面安装缓存为`C:/Users/liuchengji/.codex/plugins/cache/research-codex-prepared/codex-research-local/0.2.0`。退出重启Codex后，首次验证聊天`01a21186-e062-74f0-8c08-757417fd9ae4`因后端随桌面退出未完成MCP握手；在原`state/canvas-045-live.sqlite3`只读启动预检通过后，恢复`127.0.0.1:8774`（PID43228，session22166）。验证新聊天`01a21189-3411-7893-98b4-925d7c183321`实际调用`get_native_node(tree=true)`成功（工具记录`exec-12d505e9-9efe-4ec8-b91f-a0a5b2d2279e`），返回根`7cdbf14d86284b198083ffad37aa2357`和子`7558484ba4da44b09e4ce24daa372cd7`，均为第1版、completed、有报告；实际看见`create_native_draft`、`list_native_projects`、`pause_native_research`、`resume_native_research`、`get_native_research`等。主库`state/research.sqlite3`及隔离库重启前后SHA-256一致，未重新派发调研。38工具总数来自此前独立SDK，不作为桌面工具总数；本次桌面实测仅确认工具暴露和项目只读链路。3100布局仍单列待验。
