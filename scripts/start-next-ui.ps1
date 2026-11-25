@@ -1,9 +1,30 @@
-﻿param([switch]$VerifiedBuild)
+﻿param(
+    [switch]$VerifiedBuild,
+    [switch]$CanvasBuild,
+    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045')]
+    [string]$BuildDir,
+    [string]$Backend,
+    [switch]$CheckOnly
+)
 $ErrorActionPreference = 'Stop'
 # Handle native failures explicitly, consistently across PowerShell versions.
 $PSNativeCommandUseErrorActionPreference = $false
 $frontendRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../frontend')).Path
-$selectedBuild = if ($VerifiedBuild) { '.next-verify' } else { '.next' }
+$buildChoices = @($VerifiedBuild.IsPresent, $CanvasBuild.IsPresent, $PSBoundParameters.ContainsKey('BuildDir'))
+if (@($buildChoices | Where-Object { $_ }).Count -gt 1) {
+    throw 'VerifiedBuild、CanvasBuild 和 BuildDir 只能选择一个。'
+}
+$selectedBuild = if ($BuildDir) { $BuildDir } elseif ($CanvasBuild) { '.next-canvas045' } elseif ($VerifiedBuild) { '.next-verify' } else { '.next' }
+if (-not $PSBoundParameters.ContainsKey('Backend')) {
+    $Backend = if ($selectedBuild -eq '.next-canvas045') { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
+}
+$backendUri = $null
+if (-not [Uri]::TryCreate($Backend, [UriKind]::Absolute, [ref]$backendUri) -or
+    $backendUri.Scheme -ne 'http' -or $backendUri.Host -notin @('127.0.0.1', 'localhost') -or
+    $backendUri.UserInfo -or $backendUri.AbsolutePath -ne '/' -or $backendUri.Query -or $backendUri.Fragment) {
+    throw 'Backend 必须是无凭据、路径或查询参数的本机 HTTP 地址。'
+}
+$Backend = $Backend.TrimEnd('/')
 $buildDirectory = Join-Path $frontendRoot $selectedBuild
 $buildIdPath = Join-Path $buildDirectory 'BUILD_ID'
 if (-not (Test-Path -LiteralPath $buildIdPath -PathType Leaf)) {
@@ -13,6 +34,7 @@ $selectedBuildId = (Get-Content -LiteralPath $buildIdPath -Raw).Trim()
 if (-not $selectedBuildId) { throw ('BUILD_ID 为空：' + $buildIdPath) }
 Write-Host ('选定构建目录：' + $buildDirectory)
 Write-Host ('选定 BUILD_ID：' + $selectedBuildId)
+Write-Host ('选定后端：' + $Backend)
 Write-Host '目标地址：http://127.0.0.1:3100（此处仅为启动计划，尚未确认服务启动）'
 
 $listeners = @(Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object { $_.LocalPort -eq 3100 })
@@ -27,8 +49,14 @@ if ($listeners.Count -gt 0) {
     exit 1
 }
 
+Write-Host '端口 3100 当前没有监听 PID。'
+if ($CheckOnly) {
+    Write-Host '只读检查结束；未启动服务，未改变环境变量。'
+    exit 0
+}
+
 $env:RESEARCH_UI_DIST_DIR = $selectedBuild
-$env:RESEARCH_UI_BACKEND = 'http://127.0.0.1:8765'
+$env:RESEARCH_UI_BACKEND = $Backend
 $env:RESEARCH_UI_ALLOW_WRITES = '1'
 Push-Location -LiteralPath $frontendRoot
 try {
