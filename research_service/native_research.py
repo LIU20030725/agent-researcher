@@ -309,11 +309,11 @@ class NativeResearch:
                     if os.name == 'nt' and getattr(process, 'pid', None):
                         killer = await asyncio.create_subprocess_exec('taskkill', '/PID', str(process.pid), '/T', '/F',
                             stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
-                        await killer.wait()
+                        await asyncio.wait_for(killer.wait(), 5)
                     else:
                         process.terminate()
-                    await process.wait()
-            except Exception:
+                    await asyncio.wait_for(process.wait(), 5)
+            except (Exception, asyncio.CancelledError):
                 cleanup_failed = True
                 try:
                     cancel_file.touch()
@@ -330,6 +330,9 @@ class NativeResearch:
                 self.controls.pop(task_id, None)
                 # A possibly live worker must retain its cooperative stop signal.
                 if not cleanup_failed:
+                    current = self.get(task_id)
+                    if current.pop('worker_cleanup_pending', None) is not None:
+                        self.save(current)
                     shutil.rmtree(cancellation)
 
     def _write_control(self, task):
@@ -375,12 +378,18 @@ class NativeResearch:
                 self.save(current)
             control = self.controls.get(task_id)
             if control is not None:
+                current['worker_cleanup_pending'] = True
+                self.save(current)
                 control.with_name('cancel').touch()
-            worker.cancel()
+            if not worker.cancelling():
+                worker.cancel()
             try:
-                await worker
+                # A repeated request (or its disconnected HTTP caller) must not
+                # inject another cancellation into the worker's exit cleanup.
+                await asyncio.shield(worker)
             except asyncio.CancelledError:
-                pass
+                if not worker.done():
+                    raise
             current = self.get(task_id)
             if current['status'] in ('queued', 'running', 'pausing', 'paused'):
                 current = self.event(task_id, 'cancelled')

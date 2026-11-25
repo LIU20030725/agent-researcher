@@ -44,3 +44,9 @@ root提出finally风险后，先复现fake wait/terminate抛OSError导致workers
 同脚本25项exit0、零socket/DNS：增加实际NativeAPI+MockTransport的HTTP错误正文/credential echo/transport异常合成密钥检查，所有持久事件和SQLite dump无假密钥；仅测试合成字符串，不读取真实凭据。重新打开临时库running/paused变interrupted，completed不改，事件/正文不改、无worker重放。当前原生任务是全快照GET轮询，无SSE游标接口；3次轮询事件sequence连续、内容相同。跨源Origin写入403且原草稿不变。子报告v2保存后失败仍可latest_readable，既有汇总继续固定v1正文/task/context，旧v1不改。
 
 与engine04dce23对齐：research_branch_fragment走通用事件持久化，不触发report终态过滤；独立执行其`work/audit050-engine-check.py --fragments` exit0，实际GPTR+fake模型/来源完成章节后结论失败，NativeResearch/临时SQLite保片段但无最终report。日志的$0.0是合成GPTR测试输出，不是账户收费核验；MCPRetriever缺包warning不扩大为真实连接通过。
+
+## 独立复核发现后的双取消修复
+
+独立Agent在e99bb37发现P1，作者复现同样失败：第一次cancel进入finally等待进程，第二次worker.cancel打断等待，CancelledError绕过Exception，导致pending为空、停止标记删除、continue可用。保留该失败事实；25项作者检查没有覆盖此交错，不能替代独立测试。
+
+修复：已有cancelling计数的worker不再次cancel；调用者用shield等待，HTTP调用者取消不传播到worker；首次取消立即持久pending，确认正常清理才清除；finally同时处理CancelledError，终止/等待各限5秒，未确认则保留pending/停止标记。作者运行独立Agent调整后的可释放CleanupRace得到pending=true、继续阻断、信号保留，且25项作者回归exit0。未改独立脚本或覆盖其JSON；独立最终结论由测试Agent给出。
