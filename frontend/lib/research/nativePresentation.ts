@@ -31,6 +31,7 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    else if(availability?.state==='rate_limited')label='平台限流';
    else if(availability?.state==='login_required')label='需要登录';
    else if(searches.length&&searches.every(e=>e.count===0))label='未取得可用资料';
+   else if(attempted&&['pausing','paused'].includes(status))label=status==='paused'?'已暂停，保留已有进度':'正在暂停，在途请求可能收尾';
    else if(attempted)label=['queued','running'].includes(status)?'正在检索':'未记录读取结果';
    return {platform,name:nativePlatformName(platform),count,label,failures};
  });

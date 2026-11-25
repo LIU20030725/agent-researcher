@@ -13,7 +13,7 @@ export type ResearchNode = {
 export type ResearchCategory = {category_id: string; title: string; root_count: number};
 export type ResearchLibrary = {categories: ResearchCategory[]; nodes: ResearchNode[]};
 export type ResearchNodeDetail = {node: ResearchNode; children: ResearchNode[]; versions: ResearchVersion[]; drafts: NativeDraft[]};
-export const researchStatuses: Record<string, string> = {not_started: '确认待恢复', queued: '等待开始', running: '正在研究', completed: '已完成', failed: '未完成', cancelled: '已停止', interrupted: '执行中断'};
+export const researchStatuses: Record<string, string> = {not_started: '确认待恢复', queued: '等待开始', running: '正在研究', pausing: '正在暂停', paused: '已暂停', completed: '已完成', failed: '未完成', cancelled: '已停止', interrupted: '执行中断'};
 export const nodeHref = (node: Pick<ResearchNode, 'root_id' | 'node_id'>) => '/native/projects/' + node.root_id + '?node_id=' + node.node_id;
 export const taskHref = (taskId: string, node: Pick<ResearchNode, 'root_id' | 'node_id'>) => '/native?task_id=' + taskId + '&root_id=' + node.root_id + '&node_id=' + node.node_id;
 export const draftHref = (draftId: string, node: Pick<ResearchNode, 'root_id' | 'node_id'>) => '/native/drafts/' + draftId + '?root_id=' + node.root_id + '&node_id=' + node.node_id;
