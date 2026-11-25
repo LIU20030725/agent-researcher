@@ -56,10 +56,18 @@ async def verify(a):
                 'report_type': 'detailed_report', 'region': '中国', 'date_from': '2025-01-01', 'date_to': '2026-01-01'}
         root = await post('/nodes', {'title': '灵巧手', 'category_id': category['category_id'], 'plan': plan})
         root_id = root['node']['node_id']
+        root['draft'] = await post('/drafts/' + root['draft']['draft_id'] + '/update', {
+            'expected_version': root['draft']['version'], 'actor': 'user',
+            'patch': {'region': '中国', 'query': plan['query']},
+        })
         parent_task = await finish(await start(root['draft']), '# Synthetic parent\nOriginal parent report.')
         parent_snapshot = a.native.get(parent_task['task_id'])
         child = await post('/nodes', {'title': '磁性传感', 'parent_id': root_id, 'base_task_id': parent_task['task_id']})
         child_id = child['node']['node_id']
+        assert 'region' in child['draft']['manual_fields'] and 'query' not in child['draft']['manual_fields']
+        await post('/drafts/' + child['draft']['draft_id'] + '/update', {
+            'expected_version': child['draft']['version'], 'actor': 'agent', 'patch': {'region': '全球'},
+        }, (409,))
         await post('/nodes/' + child_id + '/update', {'category_id': category['category_id']}, (409, 422))
         assert child['draft']['plan']['query'] == '' and child['draft']['plan']['outline'] == []
         for key in ('sources', 'report_type', 'region', 'date_from', 'date_to', 'language'):
@@ -92,6 +100,7 @@ async def verify(a):
         repeated = await post('/nodes/' + child_id + '/drafts', {'base_task_id': child_task['task_id']})
         repeated_draft = repeated.get('draft', repeated)
         assert repeated_draft['plan']['query'] == child_task['plan']['query']
+        assert 'region' in repeated_draft['manual_fields']
         inflight = await start(repeated_draft)
         view = await get('/nodes/' + child_id)
         assert len(view['versions']) == 2
@@ -127,6 +136,7 @@ async def verify(a):
         })
         summary_draft = summary.get('draft', summary)
         assert summary_draft['draft_id'] != root['draft']['draft_id']
+        assert 'region' in summary_draft['manual_fields'] and 'query' not in summary_draft['manual_fields']
         snapshots = summary['summary']['context']['inputs']
         assert len(snapshots) == 1
         assert snapshots[0]['task_id'] == child_task['task_id']
