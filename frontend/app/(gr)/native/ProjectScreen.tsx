@@ -5,6 +5,7 @@ import {api} from '@/lib/research/local';
 import {NativeDraft, nativeIdPattern} from '@/lib/research/nativeDraft';
 import {ResearchLibrary, ResearchNode, ResearchNodeDetail, ResearchCategory, ResearchTaskVersion, draftHref, projectRequest, researchStatuses, taskHref} from '@/lib/research/nativeProjects';
 import ResearchMap from './ResearchMap';
+import {nodeReadingHref} from '@/lib/research/nativeProjectNavigation';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-40';
 export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; initialNodeId?: string}) {
@@ -89,8 +90,15 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
       location.assign(draftHref(result.draft.draft_id, result.node));
     });
   }
+  function openNode(id: string) {
+    const exact = nodes.find(item => item.node_id === id && item.root_id === rootId);
+    if (!exact) return;
+    select(id);
+    const href = nodeReadingHref(exact);
+    if (href) location.assign(href);
+  }
   const root = nodes.find(n => n.node_id === rootId);
-  const node = detail?.node;
+  const node = detail?.node.node_id === selectedId ? detail.node : undefined;
   const summaryCandidates = node ? nodes.filter(n => n.node_id !== node.node_id && n.path.some(p => p.node_id === node.node_id) && n.latest_readable) : [];
   const draftRows = detail?.drafts || [];
   const taskVersions = detail?.versions.filter((v): v is ResearchTaskVersion => !!v.task_id) || [];
@@ -99,14 +107,14 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
     <header className="mb-7"><p className="mb-2 text-xs text-rubric">研究地图</p><h1 className="font-display text-3xl">{root?.title || '研究项目'}</h1></header>
     {error && <p role="alert" className="mb-5 text-sm text-rubric">{error}</p>}
     {loading ? <p role="status" className="py-12 text-sm">正在读取研究关系…</p> : <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_350px]">
-      <div className="min-w-0"><ResearchMap nodes={nodes} selectedId={selectedId} onSelect={select} storageKey={storageKey + ':map'}/>
+      <div className="min-w-0"><ResearchMap key={storageKey} nodes={nodes} selectedId={selectedId} onSelect={select} onOpen={openNode} storageKey={storageKey + ':map'}/>
         <details className="mt-5 border-b border-ink/20 pb-4 text-sm"><summary className="cursor-pointer text-ink/60">全部研究节点（{nodes.length}）</summary><ul className="mt-4 space-y-2">{nodes.map(n => <li key={n.node_id}><button type="button" onClick={() => select(n.node_id)} className={'text-left hover:text-rubric ' + (n.node_id === selectedId ? 'text-rubric' : 'text-ink/65')}>{n.path.map(p => p.title).join(' / ')}</button></li>)}</ul></details>
       </div>
       <aside aria-label="所选研究" className="min-w-0 border border-ink/20 bg-paper-hi p-5">{!node || !detail ? <p role="status" className="text-sm text-ink/55">正在读取节点…</p> : <>
         <nav aria-label="研究路径" className="mb-4 flex flex-wrap gap-1 text-xs text-ink/50">{node.path.map((part, index) => <span key={part.node_id}>{index > 0 && <span className="mx-1">/</span>}<button type="button" onClick={() => select(part.node_id)} className="hover:text-rubric">{part.title}</button></span>)}</nav>
         <div className="flex items-start gap-3"><h2 className="flex-1 font-display text-xl leading-snug">{node.title}</h2><button type="button" disabled={busy} aria-label={node.favorite ? '取消收藏此研究' : '收藏此研究'} aria-pressed={node.favorite} onClick={() => void mutate(async () => {await projectRequest('/nodes/' + node.node_id + '/update', {favorite: !node.favorite});})} className={'text-xl ' + (node.favorite ? 'text-rubric' : 'text-ink/35')}>{node.favorite ? '★' : '☆'}</button></div>
         {node.inflight.length > 0 && <ul className="mt-4 space-y-2 text-xs text-rubric">{node.inflight.map(version => <li key={version.task_id}><Link className="underline underline-offset-4" href={taskHref(version.task_id, node)}>版本 {version.version} · {researchStatuses[version.status] || '状态待确认'} →</Link></li>)}</ul>}
-        {node.latest_readable ? <div className="mt-5"><p className="text-xs text-ink/50">最新可读报告 · 版本 {node.latest_readable.version}</p>{excerpt && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink/70">{excerpt}</p>}<Link className="gr-btn mt-5 w-full justify-center" href={taskHref(node.latest_readable.task_id, node)}>阅读独立报告</Link></div> : <p className="mt-5 text-sm text-ink/55">这项研究还没有可读报告。</p>}
+        {node.latest_readable ? <div className="mt-5"><p className="text-xs text-ink/50">最新可读报告 · 版本 {node.latest_readable.version}</p>{excerpt && <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink/70">{excerpt}</p>}<Link className="gr-btn mt-5 w-full justify-center" href={taskHref(node.latest_readable.task_id, node)}>阅读独立报告</Link></div> : <div className="mt-5"><p className="text-sm text-ink/55">这项研究还没有可读报告。</p>{nodeReadingHref(node) && <Link className="gr-btn mt-5 w-full justify-center" href={nodeReadingHref(node)!}>查看正在研究的报告</Link>}</div>}
         {draftRows.length > 0 && <div className="mt-6 border-t border-ink/15 pt-4"><h3 className="mb-3 text-sm">方案草稿</h3><ul className="space-y-3">{draftRows.map(draft => <li key={draft.draft_id}><Link className="text-sm text-rubric underline underline-offset-4" href={draftHref(draft.draft_id, node)}>{draft.plan.query || '待完善的问题'} · {draft.launch?.task_id ? '已确认' : '待确认'}</Link><p className="mt-1 text-xs text-ink/45">方案版本 {draft.version}</p></li>)}</ul></div>}
         <div className="mt-6 border-t border-ink/15 pt-5"><div className="flex flex-wrap gap-4 text-sm"><button type="button" disabled={busy || !taskVersions.length} onClick={() => setChildForm(v => !v)} className="text-rubric underline underline-offset-4 disabled:opacity-40">沿新方向深入</button><button type="button" disabled={busy || !taskVersions.length} onClick={() => void openDraft('redo')} className="underline underline-offset-4 disabled:opacity-40">同题重新研究</button></div>{!taskVersions.length && <p className="mt-3 text-xs text-ink/50">确认当前方案后，可沿它的研究范围继续深入。</p>}
           {taskVersions.length > 1 && <label className="mt-4 block text-xs text-ink/55">沿用哪个版本的范围<select className={input} disabled={busy} value={baseTaskId} onChange={e => setBaseTaskId(e.target.value)}>{taskVersions.map(v => <option key={v.task_id} value={v.task_id}>版本 {v.version} · {researchStatuses[v.status] || v.status}</option>)}</select></label>}
