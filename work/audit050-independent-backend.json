@@ -1,0 +1,153 @@
+{
+  "initial_freeze": "e99bb37",
+  "verified_code_freeze": "fd2bd97",
+  "focused": true,
+  "source_sha256": {
+    "native_research.py": "ff3e5d0a95935a758055f60b0bdd7f8d6bc7d9df27f2128859a61594af0585b5",
+    "native_projects.py": "3a0b9e0d168485e94646ef8d71b1cf88669aa9f1888b8f952617a93e0e9d194d",
+    "native_api.py": "cbbbabc08a35898909eb8ae566d33b765f7d9c9168436c71f28fbc19eebc1bc8",
+    "native_worker.py": "e02c5aeeb3de745994d1b2ee45dd728d7a0878e63123a8da47cfc3ccd9c20175",
+    "native_report_branches.py": "49f458e0a5fc3118532393dc468f85d8a078b43960c15b528ebe1609f48c768e"
+  },
+  "results": [
+    {
+      "case": "repeated_cancel_during_unknown_process_cleanup",
+      "passed": true,
+      "status": "cancelled",
+      "worker_cleanup_pending": true,
+      "continuation_blocked": true,
+      "process_exit_known": false,
+      "cancel_signal_retained": true
+    },
+    {
+      "case": "cancel_request_disconnect_preserves_unknown_exit_barrier",
+      "passed": true,
+      "worker_cleanup_pending": true,
+      "continuation_blocked": true,
+      "cancel_signal_retained": true
+    },
+    {
+      "case": "finish_reason_stop",
+      "passed": true,
+      "accepted": true,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_completed",
+          "provider": "api",
+          "purpose": "gptr_completion"
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_None",
+      "passed": true,
+      "accepted": true,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_completed",
+          "provider": "api",
+          "purpose": "gptr_completion"
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_unexpected_vendor_reason",
+      "passed": true,
+      "accepted": false,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_failed",
+          "provider": "api",
+          "error_code": "api_unknown_finish_reason",
+          "finish_reason": "other",
+          "content_present": true,
+          "content_length": 22,
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "citation_balanced",
+      "passed": true,
+      "actual": [
+        "https://example.org/A_(B_(C))"
+      ],
+      "expected": [
+        "https://example.org/A_(B_(C))"
+      ]
+    },
+    {
+      "case": "citation_forged_suffix",
+      "passed": true,
+      "actual": [
+        "https://example.org/A_(B_(C))/forged"
+      ],
+      "expected": [
+        "https://example.org/A_(B_(C))/forged"
+      ]
+    },
+    {
+      "case": "citation_adjacent_markdown",
+      "passed": true,
+      "actual": [
+        "https://example.net/e",
+        "https://example.org/A_(B_(C))"
+      ],
+      "expected": [
+        "https://example.net/e",
+        "https://example.org/A_(B_(C))"
+      ]
+    }
+  ],
+  "network_attempts": [],
+  "scope": "independent temporary SQLite / synthetic process / MockTransport, no live model or source"
+}

@@ -1,0 +1,309 @@
+{
+  "initial_freeze": "e99bb37",
+  "source_sha256": {
+    "native_research.py": "ff3e5d0a95935a758055f60b0bdd7f8d6bc7d9df27f2128859a61594af0585b5",
+    "native_projects.py": "3a0b9e0d168485e94646ef8d71b1cf88669aa9f1888b8f952617a93e0e9d194d",
+    "native_api.py": "02b56ab063ccf651dc9fff98aaf62b231926f0f0a05de71cc723747c890931f5",
+    "native_worker.py": "6c4138d9acb43bc8fdf293c9e5c1640215a5a587c87e2bb4c590a225f0c9842d",
+    "native_report_branches.py": "49f458e0a5fc3118532393dc468f85d8a078b43960c15b528ebe1609f48c768e"
+  },
+  "results": [
+    {
+      "case": "repeated_cancel_during_unknown_process_cleanup",
+      "passed": true,
+      "status": "cancelled",
+      "worker_cleanup_pending": true,
+      "continuation_blocked": true,
+      "process_exit_known": false,
+      "cancel_signal_retained": true
+    },
+    {
+      "case": "cancel_request_disconnect_preserves_unknown_exit_barrier",
+      "passed": true,
+      "worker_cleanup_pending": true,
+      "continuation_blocked": true,
+      "cancel_signal_retained": true
+    },
+    {
+      "case": "concurrent_confirm_after_prestart_cancel_never_replays",
+      "passed": true,
+      "confirmations": 16,
+      "spawn_count": 0
+    },
+    {
+      "case": "concurrent_branch_fragments_persist_with_accounting_after_failure",
+      "passed": true,
+      "fragment_count": 2,
+      "model_calls": 1
+    },
+    {
+      "case": "reopened_database_exact_fragment_sequences",
+      "passed": true
+    },
+    {
+      "case": "finish_reason_stop",
+      "passed": true,
+      "accepted": true,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_completed",
+          "provider": "api",
+          "purpose": "gptr_completion"
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_length",
+      "passed": true,
+      "accepted": false,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_failed",
+          "provider": "api",
+          "error_code": "api_output_limit",
+          "finish_reason": "length",
+          "content_present": true,
+          "content_length": 22,
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_content_filter",
+      "passed": true,
+      "accepted": false,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_failed",
+          "provider": "api",
+          "error_code": "api_content_filtered",
+          "finish_reason": "content_filter",
+          "content_present": true,
+          "content_length": 22,
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_tool_calls",
+      "passed": true,
+      "accepted": false,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_failed",
+          "provider": "api",
+          "error_code": "api_unexpected_tool_call",
+          "finish_reason": "tool_calls",
+          "content_present": true,
+          "content_length": 22,
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_function_call",
+      "passed": true,
+      "accepted": false,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_failed",
+          "provider": "api",
+          "error_code": "api_unexpected_tool_call",
+          "finish_reason": "function_call",
+          "content_present": true,
+          "content_length": 22,
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          }
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_None",
+      "passed": true,
+      "accepted": true,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_completed",
+          "provider": "api",
+          "purpose": "gptr_completion"
+        }
+      ]
+    },
+    {
+      "case": "finish_reason_unexpected_vendor_reason",
+      "passed": false,
+      "accepted": true,
+      "requests": 1,
+      "events": [
+        {
+          "event": "model_started",
+          "model": "synthetic",
+          "provider": "api"
+        },
+        {
+          "event": "model_usage",
+          "usage": {
+            "prompt_tokens": 2,
+            "completion_tokens": 3,
+            "total_tokens": 5
+          },
+          "provider": "api"
+        },
+        {
+          "event": "model_completed",
+          "provider": "api",
+          "purpose": "gptr_completion"
+        }
+      ]
+    },
+    {
+      "case": "citation_balanced",
+      "passed": true,
+      "actual": [
+        "https://example.org/A_(B_(C))"
+      ],
+      "expected": [
+        "https://example.org/A_(B_(C))"
+      ]
+    },
+    {
+      "case": "citation_forged_suffix",
+      "passed": true,
+      "actual": [
+        "https://example.org/A_(B_(C))/forged"
+      ],
+      "expected": [
+        "https://example.org/A_(B_(C))/forged"
+      ]
+    },
+    {
+      "case": "citation_prose_period_preserved_ambiguous",
+      "passed": true,
+      "actual": [
+        "https://example.org/A_(B_(C))."
+      ],
+      "expected": [
+        "https://example.org/A_(B_(C))."
+      ]
+    },
+    {
+      "case": "citation_adjacent_markdown",
+      "passed": false,
+      "actual": [
+        "https://example.net/e",
+        "https://example.org/A_(B_(C)))[b"
+      ],
+      "expected": [
+        "https://example.net/e",
+        "https://example.org/A_(B_(C))"
+      ]
+    }
+  ],
+  "network_attempts": [],
+  "scope": "independent temporary SQLite / synthetic process / MockTransport, no live model or source"
+}
