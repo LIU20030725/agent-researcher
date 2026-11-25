@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import json
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -10,6 +11,11 @@ TZ = dt.timezone(dt.timedelta(hours=8))
 parser = argparse.ArgumentParser()
 parser.add_argument('--until', default='2026-11-26T04:00:00+08:00')
 parser.add_argument('--output', default='work/audit050-soak.jsonl')
+def safe_build_id(value):
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', value):
+        raise argparse.ArgumentTypeError('manifest build ID must contain only 1-128 ASCII letters, digits, underscore or hyphen')
+    return value
+parser.add_argument('--manifest-build', type=safe_build_id, default='r5twq5ByXuir5lOezCBlr')
 args = parser.parse_args()
 deadline = dt.datetime.fromisoformat(args.until)
 output = Path(args.output)
@@ -17,7 +23,7 @@ output.parent.mkdir(parents=True, exist_ok=True)
 targets = {
     'health': 'http://127.0.0.1:8774/health',
     'draft': 'http://127.0.0.1:8774/api/native/drafts/6fc2f7d592db4d06bd713f78c1c54350',
-    'manifest': 'http://127.0.0.1:3100/_next/static/r5twq5ByXuir5lOezCBlr/_buildManifest.js',
+    'manifest': f'http://127.0.0.1:3100/_next/static/{args.manifest_build}/_buildManifest.js',
 }
 # No redirects/proxy fallback: every request remains an explicit loopback GET.
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -53,7 +59,7 @@ while True:
                     else:
                         item.update({k: body.get(k) for k in ('version', 'plan_hash', 'launch')})
                 else:
-                    item['expected_build'] = 'r5twq5ByXuir5lOezCBlr'
+                    item['expected_build'] = args.manifest_build
                     item['ok'] = item['ok'] and b'__BUILD_MANIFEST' in raw
         except Exception as exc:
             item = {'ok': False, 'error': type(exc).__name__ + ': ' + str(exc)[:250]}
