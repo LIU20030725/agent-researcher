@@ -121,8 +121,13 @@ async def verify(a):
         assert unowned_run['research_context']['inputs'][0]['node_id'] is None
         failed = a.native.get(old['task_id'])
         failed['status'] = 'failed'
+        failed['provider'] = 'api'
+        failed['model'] = 'saved-api-model'
         a.native.save(failed)
-        await post('/tasks/' + old['task_id'] + '/continue', {'idempotency_key': uuid.uuid4().hex}, 201)
+        api_continuation = await post('/tasks/' + old['task_id'] + '/continue', {'idempotency_key': uuid.uuid4().hex}, 201)
+        assert api_continuation['continuation']['provider'] == 'api' and api_continuation['continuation']['model'] == 'saved-api-model'
+        recovered_draft = await get('/drafts/' + api_continuation['draft']['draft_id'])
+        assert recovered_draft['continuation']['provider'] == 'api' and recovered_draft['continuation']['model'] == 'saved-api-model'
         failed['status'] = 'completed'
         a.native.save(failed)
         await post('/tasks/' + old['task_id'] + '/continue', {'idempotency_key': uuid.uuid4().hex}, 409)

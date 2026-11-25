@@ -60,9 +60,34 @@ async def verify():
     assert any(Path(path).name == 'agent.py' and method == 'write_report' for path, method in traced)
     assert any('writer.py' in path for path, _ in traced)
     assert not ctx['unhandled']
+    cached_url = originals[0]['url']
+
+    class CachedClient(Client):
+        async def complete(self, model, prompt, search=False):
+            if search:
+                ctx['searches'].append(prompt)
+                return {'sources': [{'url': cached_url, 'title': 'Tactile sensor saved evidence', 'snippet': 'saved metadata'}]}
+            if 'Write a research report in ' in prompt:
+                ctx['write_prompt'] = prompt
+                return '# Tactile comparison\n[Original](' + cached_url + ')'
+            return await super().complete(model, prompt, search)
+
+    class NoFetchWeb(Web):
+        async def fetch(self, url, query):
+            raise AssertionError('saved URL must not trigger another read: ' + url)
+
+    continuation_context = {'kind': 'continuation', 'inputs': [{**context['inputs'][0], 'report': ''}]}
+    request = {**request, 'research_context': continuation_context, 'context_hash': plan_hash(continuation_context)}
+    ctx['read_urls'].clear()
+    continued = await execute(request, event, client_factory=CachedClient, web_factory=NoFetchWeb, arxiv_factory=Arxiv)
+    assert not ctx['read_urls']
+    assert originals[0]['content'] in ctx['write_prompt']
+    assert 'PRIOR_REPORT_SENTINEL' not in ctx['write_prompt']
+    assert any(source['url'] == cached_url for source in continued['sources'])
+    assert any(item['event'] == 'source_read_cache_hit' for item in ctx['events'])
     return {'scope': 'real imported upstream conduct_research/write_report and writer prompt; mock external model/source boundaries',
             'saved_scopes_consumed': list(scopes), 'prior_report_is_context_only': True,
-            'saved_sources_refetched': False, 'native_method_trace': sorted(traced)}
+            'saved_sources_refetched': False, 'continuation_same_url_fetch_forbidden': True, 'native_method_trace': sorted(traced)}
 
 
 if __name__ == '__main__':
