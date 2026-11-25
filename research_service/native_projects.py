@@ -1,3 +1,4 @@
+from .native_context import REUSABLE_READ_DEPTHS
 """Project paths and immutable research-version associations for native tasks."""
 import json
 import uuid
@@ -132,7 +133,7 @@ class NativeProjects:
         root = self._read('native_nodes', node['root_id'])
         return {**node, 'category_id': root['category_id'], 'path': self._path(node),
                 'latest_readable': readable[-1] if readable else None,
-                'inflight': [version for version in versions if version['status'] in ('queued', 'running')],
+                'inflight': [version for version in versions if version['status'] in ('queued', 'running', 'pausing', 'paused')],
                 'view_path': '/native/projects/' + node['root_id'] + '?node_id=' + node['node_id']}
 
     def library(self, q='', category_id=None, favorites=False, recent=False):
@@ -357,7 +358,7 @@ class NativeProjects:
                 self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata, ensure_ascii=False)))
             record = {'request': signature, 'draft_id': draft['draft_id'], 'metadata': metadata,
                       'continuation': {'previous_task_id': task_id, 'previous_status': base['status'],
-                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims') for source in base['sources']),
+                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in REUSABLE_READ_DEPTHS for source in base['sources']),
                           'unknown_requests_replayed': False, 'provider': base.get('provider', 'codex'), 'model': base['model']}}
             self.store.db.execute('INSERT INTO native_task_continuations VALUES (?,?,?)', (request.idempotency_key, draft['draft_id'], json.dumps(record, ensure_ascii=False)))
             return self._continuation_view(record)

@@ -5,6 +5,9 @@ from .native_research import plan_hash
 from .web import validate_url
 
 
+REUSABLE_READ_DEPTHS = ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description', 'issue_text', 'release_notes', 'discussion_text')
+
+
 def prepare_context(request):
     context = request.get('research_context')
     if not context:
@@ -20,7 +23,7 @@ def prepare_context(request):
         for original in item['sources']:
             if not isinstance(original.get('content'), str) or not original['content'].strip():
                 continue
-            if original.get('read_depth') not in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description', 'issue_text', 'release_notes', 'discussion_text'):
+            if original.get('read_depth') not in REUSABLE_READ_DEPTHS:
                 continue
             url = validate_url(original['url'])
             saved = copy.deepcopy(original)

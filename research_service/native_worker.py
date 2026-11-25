@@ -124,7 +124,11 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler):
+async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, gate=None):
+    from .native_dispatch import gate_methods
+    original_web_factory, original_arxiv_factory = web_factory, arxiv_factory
+    web_factory = lambda: gate_methods(original_web_factory(), gate, ('search', 'fetch'), 'source')
+    arxiv_factory = lambda: gate_methods(original_arxiv_factory(), gate, ('request',), 'source')
     plan = NativePlan.model_validate(request['plan']).model_dump()
     from .native_context import prepare_context
     sources, prior_reports, context_references = prepare_context(request)
@@ -158,10 +162,13 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             state = adapter.configuration_status().get('status')
             availability[identity]['state'] = 'ready_unverified' if state == 'unverified' else state
         if getattr(adapter, 'manages_request_events', False):
-            def source_request_event(operation=None, query=None, url=None, *, identity=identity, **fields):
+            async def source_request_event(operation=None, query=None, url=None, *, identity=identity, **fields):
+                await gate.wait()
                 event('source_started', platform=identity, **{key: value for key, value in
                       {'operation': operation, 'query': query, 'url': url, **fields}.items() if value is not None})
             adapter.request_event = source_request_event
+    for adapter in platform_adapters.values():
+        gate_methods(adapter, gate, ('search', 'fetch'), 'source')
     runnable = {identity for identity, info in availability.items() if info['state'] == 'ready_unverified'}
     for platform in availability.values():
         if platform['id'] in plan['sources']:
@@ -210,6 +217,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
         active_client = client_factory(event=event)
     else:
         raise ValueError('invalid_provider')
+    active_client.dispatch_gate = gate
+    if not getattr(active_client, 'dispatch_gate_managed', False):
+        gate_methods(active_client, gate, ('complete',), 'model')
     @asynccontextmanager
     async def managed_client():
         nonlocal closing
@@ -306,6 +316,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                         continue
                     request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False)
                     if not request_managed:
+                        await gate.wait()
                         event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
                     try:
                         if platform == 'web' or platform in SITE_DISCOVERY_IDS or platform in PAPER_DISCOVERY_IDS:
@@ -350,6 +361,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                         if not scoped or scope_matches(platform, cached_page['url'], domains):
                                             docs.append({**cached_page, 'platform': platform, 'extraction_backend': 'web', 'access_mode': 'site_discovery' if scoped else 'public_web'})
                                     continue
+                                await gate.wait()
                                 event('source_started', platform=platform, query=query, operation='read', url=url)
                                 adapter = web_factory()
                                 try:
@@ -408,6 +420,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     event('source_read_cache_hit', platform=platform, url=saved_before['url'], success=True)
                                     continue
                                 if not request_managed:
+                                    await gate.wait()
                                     event('source_started', platform=platform, query=query, operation='read', url=candidate['url'], request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
                                 try:
                                     doc = await adapter.fetch(identity, query)
@@ -639,6 +652,12 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     raise ValueError('report_unknown_source_citations')
                 event('report', markdown=report)
                 return {'report': report, 'sources': list(sources.values())}
+
+
+async def execute(request, event, **factories):
+    from .native_dispatch import DispatchGate
+    async with DispatchGate(os.environ.get('RESEARCH_NATIVE_CONTROL_FILE'), event) as gate:
+        return await _execute(request, event, gate=gate, **factories)
 
 
 async def main():

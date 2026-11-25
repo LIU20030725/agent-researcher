@@ -78,15 +78,22 @@ class NativeCodex(AppServer):
         if self.directory:
             self.directory.cleanup()
 
+    dispatch_gate_managed = True
+
     async def complete(self, model, prompt, *, search=False):
         if self.failed:
             raise CodexError('native_transport_stopped')
         if not isinstance(prompt, str) or len(prompt.encode('utf-8')) > 400_000:
             raise CodexError('native_input_too_large')
         async with self.lock:
+            if getattr(self, 'dispatch_gate', None):
+                await self.dispatch_gate.wait()
             if self.failed:
                 raise CodexError('native_transport_stopped')
             try:
+                gate = getattr(self, 'dispatch_gate', None)
+                if gate:
+                    return await gate.run('model', lambda: self._turn(model, prompt, search))
                 return await self._turn(model, prompt, search)
             except BaseException:
                 self.failed = True
@@ -109,6 +116,8 @@ class NativeCodex(AppServer):
             'sources': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False,
                 'required': ['title', 'url', 'snippet'], 'properties': {k: {'type': 'string'} for k in ('title', 'url', 'snippet')}}}}}
             if search else {'type': 'object', 'additionalProperties': False, 'required': ['text'], 'properties': {'text': {'type': 'string'}}})
+        if getattr(self, 'dispatch_gate', None):
+            await self.dispatch_gate.wait()
         self.event('model_started', purpose='web_search' if search else 'gptr_completion', model=model)
         started = await self.rpc('turn/start', {'threadId': thread_id, 'environments': [], 'outputSchema': schema,
             'input': [{'type': 'text', 'text': prompt, 'text_elements': []}]})

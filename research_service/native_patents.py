@@ -133,7 +133,9 @@ class NativeOPS:
             raise SourceError(self.stopped, 'OPS channel stopped; no automatic retry or token refresh.')
         url = 'https://ops.epo.org' + path
         if self.request_event:
-            self.request_event(operation=operation, query=query, url=url)
+            result = self.request_event(operation=operation, query=query, url=url)
+            if __import__('inspect').isawaitable(result):
+                await result
         try:
             async with httpx.AsyncClient(timeout=25, follow_redirects=False, transport=self.transport, trust_env=False) as client:
                 async with client.stream(method, url, params=params, data=data, headers={'Accept': 'application/xml', **(headers or {})}) as response:

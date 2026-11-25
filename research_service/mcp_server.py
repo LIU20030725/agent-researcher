@@ -296,5 +296,18 @@ for _name in ('create_research', 'revise_research', 'resume_research',
     _tool.parameters = _args.model_json_schema()
 
 
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def pause_native_research(task_id: str):
+    """Pause new dispatch in the same worker; already issued operations may finish."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/pause', {})
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def resume_native_research(task_id: str):
+    """Resume only the same live task; never replay an interrupted worker."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/resume', {})
+
+
 if __name__ == '__main__':
     mcp.run(transport='stdio')

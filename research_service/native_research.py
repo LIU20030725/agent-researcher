@@ -126,6 +126,7 @@ class NativeResearch:
     def __init__(self, store, spawn=None):
         self.store = store
         self.workers = {}
+        self.controls = {}
         self.spawn = spawn or asyncio.create_subprocess_exec
         with store.lock:
             store.db.execute('CREATE TABLE IF NOT EXISTS native_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
@@ -211,9 +212,11 @@ class NativeResearch:
         process = None
         cancellation = tempfile.TemporaryDirectory(prefix='research-native-cancel-')
         cancel_file = Path(cancellation.name) / 'cancel'
+        self.controls[task_id] = Path(cancellation.name) / 'control.json'
+        self._write_control(self.get(task_id))
         try:
             task = self.event(task_id, 'started')
-            task['status'] = 'running'
+            task['status'] = 'pausing' if task.get('pause_requested') else 'running'
             self.save(task)
             worker_request = {'plan': task['plan'], 'model': task['model'], 'provider': task.get('provider', 'codex')}
             if task.get('research_context'):
@@ -227,6 +230,7 @@ class NativeResearch:
             env = {k: v for k, v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY', 'ACCESS_TOKEN', 'AUTH_TOKEN', 'OPENAI_BASE_URL'))}
             env['PYTHONIOENCODING'] = 'utf-8'
             env['RESEARCH_NATIVE_CANCEL_FILE'] = str(cancel_file)
+            env['RESEARCH_NATIVE_CONTROL_FILE'] = str(self.controls[task_id])
             process = await self.spawn(sys.executable, '-m', 'research_service.native_worker',
                 cwd=str(Path(__file__).resolve().parents[1]), env=env, stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000)
@@ -242,6 +246,12 @@ class NativeResearch:
                 payload = json.loads(line)
                 event = payload.pop('event')
                 current = self.event(task_id, event, **payload)
+                if event in ('paused', 'dispatch_resumed', 'pause_inflight_updated') and current['status'] in ('queued', 'running', 'pausing', 'paused') and payload.get('control_seq') == current.get('control_seq', 0):
+                    current['inflight_operations'] = payload.get('inflight_operations', {})
+                    if event == 'paused' and current.get('pause_requested'):
+                        current['status'] = 'paused'
+                    elif event == 'dispatch_resumed' and not current.get('pause_requested'):
+                        current['status'] = 'running'
                 if event == 'source':
                     source = payload['source']
                     current['sources'] = [s for s in current['sources'] if s['url'] != source['url']] + [source]
@@ -291,7 +301,39 @@ class NativeResearch:
                     process.terminate()
                 await process.wait()
             self.workers.pop(task_id, None)
+            self.controls.pop(task_id, None)
             cancellation.cleanup()
+
+    def _write_control(self, task):
+        path = self.controls.get(task['task_id'])
+        if path is not None:
+            temporary = path.with_suffix('.tmp')
+            temporary.write_text(json.dumps({'seq': task.get('control_seq', 0), 'paused': bool(task.get('pause_requested'))}), encoding='utf-8')
+            temporary.replace(path)
+
+    def pause(self, task_id):
+        task = self.get(task_id)
+        if task['status'] not in ('queued', 'running', 'pausing', 'paused') or task_id not in self.workers:
+            raise NativeConflict('Only a live research task can pause dispatch.')
+        if task.get('pause_requested'):
+            return task
+        task = self.event(task_id, 'pause_requested')
+        task.update(status='pausing', pause_requested=True, control_seq=task.get('control_seq', 0) + 1)
+        self.save(task)
+        self._write_control(task)
+        return self.get(task_id)
+
+    def resume(self, task_id):
+        task = self.get(task_id)
+        if task_id not in self.workers or task['status'] not in ('pausing', 'paused', 'running'):
+            raise NativeConflict('Resume requires the same live worker; interrupted tasks require explicit continuation.')
+        if not task.get('pause_requested'):
+            return task
+        task = self.event(task_id, 'resume_requested')
+        task.update(status='running', pause_requested=False, control_seq=task.get('control_seq', 0) + 1)
+        self.save(task)
+        self._write_control(task)
+        return self.get(task_id)
 
     async def cancel(self, task_id):
         self.get(task_id)
@@ -303,7 +345,7 @@ class NativeResearch:
             except asyncio.CancelledError:
                 pass
             current = self.get(task_id)
-            if current['status'] in ('queued', 'running'):
+            if current['status'] in ('queued', 'running', 'pausing', 'paused'):
                 current = self.event(task_id, 'cancelled')
                 current['status'] = 'cancelled'
                 self.save(current)
@@ -315,7 +357,7 @@ class NativeResearch:
             rows = self.store.db.execute('SELECT data FROM native_tasks').fetchall()
         for row in rows:
             task = json.loads(row[0])
-            if task['status'] in ('queued', 'running'):
+            if task['status'] in ('queued', 'running', 'pausing', 'paused'):
                 task['status'] = 'interrupted'
                 task['error'] = 'service_restarted_no_automatic_replay'
                 self.save(task)

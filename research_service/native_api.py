@@ -84,50 +84,58 @@ class NativeAPI:
         await self.http.aclose()
         self.secret = None
 
+    dispatch_gate_managed = True
+
     async def complete(self, model, prompt, search=False):
         async with self.lock:
-            if self.failed:
-                raise ValueError(self.failure_code or 'api_previous_failure')
-            if search or model != self.config['model']:
-                raise ValueError('api_model_or_search_mismatch')
-            diagnostic = {'finish_reason': None, 'content_present': False, 'content_length': None, 'usage': None}
-            try:
-                self.event('model_started', model=model, provider='api')
-                response = await self.http.post(self.config['base_url'].rstrip('/') + '/chat/completions',
-                    headers={'Authorization': 'Bearer ' + self.secret},
-                    json={'model': model, 'messages': [{'role': 'user', 'content': prompt}],
-                          'max_tokens': self.config['max_output_tokens'], 'stream': False})
-                if response.status_code != 200:
-                    raise ValueError('api_http_' + str(response.status_code))
-                data = response.json()
-                usage = data.get('usage')
-                safe_usage = ({k: usage[k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')
-                               if type(usage.get(k)) is int and usage[k] >= 0} if isinstance(usage, dict) else None)
-                self.event('model_usage', usage=safe_usage or None, provider='api')
-                diagnostic['usage'] = safe_usage or None
-                choice = data['choices'][0]
-                finish_reason = choice.get('finish_reason')
-                diagnostic['finish_reason'] = (finish_reason if finish_reason in ('stop', 'length', 'tool_calls', 'content_filter', 'function_call')
-                                                else None if finish_reason is None else 'other')
-                message = choice['message']
-                text = message.get('content')
-                diagnostic['content_present'] = 'content' in message and text is not None
-                diagnostic['content_length'] = len(text) if isinstance(text, str) else None
-                if finish_reason == 'length':
-                    raise ValueError('api_output_limit')
-                if not isinstance(text, str) or not text.strip():
-                    raise ValueError('api_empty_response')
-                if self.secret in text:
-                    raise ValueError('api_credential_echo')
-                return text
-            except asyncio.CancelledError:
-                self.failed = True
-                self.failure_code = 'api_cancelled'
-                self.event('model_failed', provider='api', error_code=self.failure_code, **diagnostic)
-                raise
-            except Exception as exc:
-                self.failed = True
-                code = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'api_http_\d{3}|api_empty_response|api_credential_echo|api_output_limit', str(exc)) else 'api_request_failed'
-                self.failure_code = code
-                self.event('model_failed', provider='api', error_code=code, **diagnostic)
-                raise ValueError(code) from None
+            gate = getattr(self, 'dispatch_gate', None)
+            if gate:
+                return await gate.run('model', lambda: self._complete(model, prompt, search))
+            return await self._complete(model, prompt, search)
+
+    async def _complete(self, model, prompt, search):
+        if self.failed:
+            raise ValueError(self.failure_code or 'api_previous_failure')
+        if search or model != self.config['model']:
+            raise ValueError('api_model_or_search_mismatch')
+        diagnostic = {'finish_reason': None, 'content_present': False, 'content_length': None, 'usage': None}
+        try:
+            self.event('model_started', model=model, provider='api')
+            response = await self.http.post(self.config['base_url'].rstrip('/') + '/chat/completions',
+                headers={'Authorization': 'Bearer ' + self.secret},
+                json={'model': model, 'messages': [{'role': 'user', 'content': prompt}],
+                      'max_tokens': self.config['max_output_tokens'], 'stream': False})
+            if response.status_code != 200:
+                raise ValueError('api_http_' + str(response.status_code))
+            data = response.json()
+            usage = data.get('usage')
+            safe_usage = ({k: usage[k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')
+                           if type(usage.get(k)) is int and usage[k] >= 0} if isinstance(usage, dict) else None)
+            self.event('model_usage', usage=safe_usage or None, provider='api')
+            diagnostic['usage'] = safe_usage or None
+            choice = data['choices'][0]
+            finish_reason = choice.get('finish_reason')
+            diagnostic['finish_reason'] = (finish_reason if finish_reason in ('stop', 'length', 'tool_calls', 'content_filter', 'function_call')
+                                            else None if finish_reason is None else 'other')
+            message = choice['message']
+            text = message.get('content')
+            diagnostic['content_present'] = 'content' in message and text is not None
+            diagnostic['content_length'] = len(text) if isinstance(text, str) else None
+            if finish_reason == 'length':
+                raise ValueError('api_output_limit')
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError('api_empty_response')
+            if self.secret in text:
+                raise ValueError('api_credential_echo')
+            return text
+        except asyncio.CancelledError:
+            self.failed = True
+            self.failure_code = 'api_cancelled'
+            self.event('model_failed', provider='api', error_code=self.failure_code, **diagnostic)
+            raise
+        except Exception as exc:
+            self.failed = True
+            code = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'api_http_\d{3}|api_empty_response|api_credential_echo|api_output_limit', str(exc)) else 'api_request_failed'
+            self.failure_code = code
+            self.event('model_failed', provider='api', error_code=code, **diagnostic)
+            raise ValueError(code) from None

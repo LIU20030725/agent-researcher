@@ -497,3 +497,12 @@ async def native_report_chat_get(turn_id: TaskId):
 @app.post('/api/native/report-turns/{turn_id}/cancel')
 async def native_report_chat_cancel(turn_id: TaskId):
     return await native_report_chat.cancel(turn_id)
+
+
+@app.post('/api/native/tasks/{task_id}/pause')
+async def native_task_pause(task_id: TaskId):
+    return native.pause(task_id)
+
+@app.post('/api/native/tasks/{task_id}/resume')
+async def native_task_resume(task_id: TaskId):
+    return native.resume(task_id)
