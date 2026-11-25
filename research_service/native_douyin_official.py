@@ -39,8 +39,8 @@ def configuration_status():
  except SourceError:state='unconfigured'
  return {'status':state,'verified':False,'network_checked':False,'access_mode':'official_api','native_search':True,
          'required_scope':SCOPE,'request_accounting':'per_http_request','web_signing_used':False,
-         'capabilities':{'search':True,'metadata':True,'description':True,'full_text':False,'media_download':False,'subtitles':False,'comments':False},
-         'content_scope':'官方视频搜索首屏及接口实际返回的标题/说明；未观看视频或读取字幕',
+         'capabilities':{'search':True,'metadata':True,'description':False,'full_text':False,'media_download':False,'subtitles':False,'comments':False},
+         'content_scope':'官方视频搜索首屏基础信息（标题、作者、时间）；不读取平台提取文本、视频或字幕',
          'note':'需应用获批抖音视频垂搜权限、有效client_token和明确免费配额；不自动开通、刷新令牌或转为付费。'}
 
 class NativeDouyinOfficial:
@@ -84,16 +84,15 @@ class NativeDouyinOfficial:
  async def fetch(self,identity,query):
   doc=self.candidates.get((query,identity))
   if doc is None:raise SourceError('blocked','Only this query\'s official search result can be read.')
-  if not doc['content']:raise SourceError('no_content','The official response contains no description text.')
   return {**copy.deepcopy(doc),'content_prefetched':True,'fetch_http_requests':0}
  def _record(self,row,query):
   if not isinstance(row,dict) or not isinstance(row.get('item_id'),str) or not re.fullmatch(r'\d{5,30}',row['item_id']):raise ValueError()
   identity=row['item_id'];url='https://www.douyin.com/video/'+identity
   if row.get('link') not in (None,url,url+'/'):raise ValueError()
   def clean(value,limit):return value[:limit] if isinstance(value,str) else ''
-  title=clean(row.get('title'),1000);text=clean(row.get('high_quality_text'),30000) or title
+  title=clean(row.get('title'),1000)
   stamp=row.get('create_time');published=None
   if type(stamp) is int:
    try:published=datetime.fromtimestamp(stamp,tz=timezone.utc).isoformat()
    except (ValueError,OverflowError,OSError):pass
-  return {'platform':'douyin','original_id':identity,'url':url,'title':title,'author':clean(row.get('nickname'),500),'published_at':published,'fetched_at':now(),'query':query,'content':text,'description':text,'read_depth':'description','content_kind':'video_metadata','content_truncated':isinstance(row.get('high_quality_text'),str) and len(row['high_quality_text'])>30000,'video_content_read':False,'transcript_read':False,'comments_read':False,'provenance':'douyin_open_platform_video_search','access_mode':'official_api','request_accounting':'per_http_request','text_origin':'platform_high_quality_text' if row.get('high_quality_text') else 'video_title','backend_version':'douyin-official-search-v1'}
+  return {'platform':'douyin','original_id':identity,'url':url,'title':title,'author':clean(row.get('nickname'),500),'published_at':published,'fetched_at':now(),'query':query,'content':'','description':'','read_depth':'metadata','metadata_only':True,'usable_body':False,'content_kind':'video_metadata','content_truncated':False,'video_content_read':False,'transcript_read':False,'comments_read':False,'provenance':'douyin_open_platform_video_search','access_mode':'official_api','request_accounting':'per_http_request','text_origin':'video_title_only','high_quality_text_used':False,'backend_version':'douyin-official-search-v1'}

@@ -50,6 +50,6 @@
 
 示例刻意不可执行：设备 ID 须是官方场景获得的有效正 Int64 十进制字符串；有效期与免费配额须据真实授权填写，不生成、猜测设备标识，不为测试开通应用/额度。配置不含 app secret；token 文件单独保存，不打包或在诊断中输出。这里只消费已准备的 client token，不执行授权码交换、自动刷新、购买额度。缺配置、权限拒绝、过期、限流或配额用尽即停止该路由，绝不退回网页签名或付费通路。
 
-官方适配器只取首屏最多 5 条；请求前记一次真实 HTTP 操作。后续读取只使用该查询已返回的标题及 `high_quality_text`，不下载视频、字幕、评论，也不声称看过视频；`high_quality_text` 仅按平台返回说明保存，不能称为逐字转写。返回数据若无文本即 `no_content`。本批只有离线协议测试，实际应用权限和可用性未验证。
+官方适配器只取首屏最多 5 条；请求前记一次真实 HTTP 操作。后续读取仅复用该查询已返回的标题、作者和时间等基础信息；`high_quality_text` 的公开契约未明确是作者简介，因此默认忽略该字段，不下载视频、字幕、评论。标题保持 `metadata` 线索，`content` 为空、`usable_body=false`，不能当作已读正文或作者简介。本批只有离线协议测试，实际应用权限和可用性未验证。
 
 MediaCrawler 仓库的抖音客户端包含页面签名/网页网关参数逻辑；本机未发现 `RESEARCH_MEDIACRAWLER_CONFIG` 指定的已固定 checkout，故本次核对的是[项目当前公开源码](https://github.com/NanmiCoder/MediaCrawler/blob/main/media_platform/douyin/client.py)，不能称本机已安装版本验证。网页客户端保持 `browser_signing_unavailable`，直接子进程入口同样拒绝抖音网页执行；不会复刻签名、填充虚假网关签名头、导出浏览器状态或处理验证码。官方路由的显式配置独立于 MediaCrawler Cookie 文件。

@@ -16,7 +16,7 @@ class Official(unittest.IsolatedAsyncioTestCase):
   async def handler(request):
    calls.append(request);self.assertEqual(str(request.url).split('?')[0],'https://open.douyin.com/dy_open_api/v1/search/video/');self.assertEqual(request.method,'GET');self.assertEqual(request.headers['access-token'],'synthetic-client-token');self.assertNotIn('cookie',request.headers);self.assertNotIn('a_bogus',request.url.params)
    return httpx.Response(200,json={'err_no':0,'data':{'data':{'video_list':[{'item_id':'123456789','title':'标题','high_quality_text':'平台说明','link':'https://www.douyin.com/video/123456789','create_time':1700000000}]}}})
-  adapter=NativeDouyinOfficial(httpx.MockTransport(handler),lambda **event:events.append(event));rows=await adapter.search('研究',3);self.assertEqual(rows[0]['read_depth'],'metadata');doc=await adapter.fetch('123456789','研究');self.assertEqual(doc['content'],'平台说明');self.assertFalse(doc['transcript_read']);self.assertEqual(len(calls),1);self.assertEqual(len(events),1)
+  adapter=NativeDouyinOfficial(httpx.MockTransport(handler),lambda **event:events.append(event));rows=await adapter.search('研究',3);self.assertEqual(rows[0]['read_depth'],'metadata');doc=await adapter.fetch('123456789','研究');self.assertEqual(doc['content'],'');self.assertEqual(doc['read_depth'],'metadata');self.assertFalse(doc['usable_body']);self.assertNotIn('平台说明',json.dumps(doc,ensure_ascii=False));self.assertFalse(doc['transcript_read']);self.assertEqual(len(calls),1);self.assertEqual(len(events),1)
   with self.assertRaises(SourceError):await adapter.fetch('123456789','other')
  async def test_quota_stops_without_retry(self):
   calls=[]
