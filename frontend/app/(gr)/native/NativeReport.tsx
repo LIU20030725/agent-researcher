@@ -27,10 +27,18 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     return () => {disposed = true;};
   }, [task.report, task.sources]);
   useEffect(() => {
-    const root=reader.current;if(!root||!html||!root.getClientRects().length)return;
-    if(!readingRestored.current){try{root.scrollTop=Number(localStorage.getItem('native-report-scroll:'+task.task_id))||0;}catch{}readingRestored.current=true;}
-    const update=()=>{if(!root.getClientRects().length)return;try{localStorage.setItem('native-report-scroll:'+task.task_id,String(root.scrollTop));}catch{}const titles=[...(article.current?.querySelectorAll('h1,h2,h3,h4,h5,h6')||[])];const top=root.getBoundingClientRect().top+60;let current=titles[0];for(const item of titles){if(item.getBoundingClientRect().top<=top)current=item;else break;}if(current)setSelected(current.id);};
-    root.addEventListener('scroll',update,{passive:true});update();return()=>root.removeEventListener('scroll',update);
+    const root=reader.current;if(!root||!html)return;
+    const update=()=>{
+      if(!root.getClientRects().length)return;
+      if(!readingRestored.current){try{root.scrollTop=Number(localStorage.getItem('native-report-scroll:'+task.task_id))||0;}catch{}readingRestored.current=true;}
+      try{localStorage.setItem('native-report-scroll:'+task.task_id,String(root.scrollTop));}catch{}
+      const titles=[...(article.current?.querySelectorAll('h1,h2,h3,h4,h5,h6')||[])];const top=root.getBoundingClientRect().top+60;let current=titles[0];
+      for(const item of titles){if(item.getBoundingClientRect().top<=top)current=item;else break;}
+      if(root.scrollHeight>root.clientHeight+2&&root.scrollHeight-root.scrollTop-root.clientHeight<=2)current=titles[titles.length-1];
+      if(current)setSelected(current.id);
+    };
+    root.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+    return()=>{root.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
   },[html,mobilePane]);
   useEffect(()=>{try{const saved=Number(localStorage.getItem('native-report-split:'+task.task_id));if(saved>=25&&saved<=60)setSplit(saved);}catch{}},[task.task_id]);
   function resize(value:number){const next=Math.max(25,Math.min(60,value));setSplit(next);try{localStorage.setItem('native-report-split:'+task.task_id,String(next));}catch{}}

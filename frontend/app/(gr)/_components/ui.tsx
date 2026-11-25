@@ -84,15 +84,17 @@ export function Connection() {
 export function TopBar() {
   const current = usePathname();
   const links = useLinks();
+  const native = current.startsWith('/native');
+  const home = native ? '/native' : links.home;
   const navItems = [
-    { href: links.home, label: "新建研究", short: "新建" },
+    { href: home, label: "新建研究", short: "新建" },
     { href: '/native/projects', label: "我的研究", short: "研究" },
-    { href: links.archive, label: "归档", short: "归档" },
+    ...(!native ? [{ href: links.archive, label: "归档", short: "归档" }] : []),
     { href: 'https://docs.gptr.dev', label: "文档", short: "文档" },
   ];
   return (
     <header className="sticky top-0 z-40 grid h-16 grid-cols-[1fr_auto] items-center border-b border-rule-soft bg-paper/90 px-5 backdrop-blur md:grid-cols-[1fr_auto_1fr] md:px-8">
-      <Link href={links.home} className="inline-flex items-center gap-2.5 whitespace-nowrap text-[16px] font-semibold tracking-[-0.015em]">
+      <Link href={home} className="inline-flex items-center gap-2.5 whitespace-nowrap text-[16px] font-semibold tracking-[-0.015em]">
         <span className="gr-mark text-[26px]" aria-hidden="true" />
         GPT Researcher
       </Link>
