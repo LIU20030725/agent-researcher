@@ -25,5 +25,5 @@ class Export(unittest.TestCase):
  def test_diagram_json_is_not_body(self):
   data=render_native_pdf('Text\n```research-diagram\n{"secret_schema":"junk"}\n```','title',[])
   text=''.join(page.get_text() for page in pymupdf.open(stream=data,filetype='pdf'))
-  self.assertNotIn('secret_schema',text);self.assertIn('HTML',text)
+  self.assertNotIn('secret_schema',text);self.assertIn('图解暂未展示',text)
 if __name__=='__main__':unittest.main()

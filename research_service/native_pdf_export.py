@@ -26,8 +26,15 @@ def render_native_pdf(report, title, sources, images=()):
  import markdown
  from bs4 import BeautifulSoup
  import pymupdf
- # Diagram JSON is an internal representation, never dump it into the report.
- report=re.sub(r'```research-diagram[^\n]*\n[\s\S]*?```','\n（结构图请在 HTML 报告中查看。）\n',report)
+ from .native_pdf_diagram import parse_diagram,diagram_png
+ diagrams=[]
+ def replace_diagram(match):
+  if len(diagrams)>=12:return '\n（图解数量超出导出范围。）\n'
+  diagram=parse_diagram(match.group(1),sources)
+  if diagram is None:return '\n（图解暂未展示：格式或已保存来源不完整。）\n'
+  diagrams.append(diagram)
+  return '\nNATIVE_PDF_DIAGRAM_'+str(len(diagrams)-1)+'\n'
+ report=re.sub(r'^```research-diagram[ \t]*\r?\n([\s\S]*?)^```[ \t]*$',replace_diagram,report,flags=re.M)
  soup=BeautifulSoup(markdown.markdown(report,extensions=['tables','fenced_code']),'html.parser')
  allowed={'p','h1','h2','h3','h4','h5','h6','ul','ol','li','table','thead','tbody','tr','th','td','blockquote','pre','code','strong','em','b','i','br','hr','a','del','s'}
  for tag in list(soup.find_all(True)):
@@ -60,7 +67,14 @@ def render_native_pdf(report, title, sources, images=()):
   if total>16*1024*1024:raise PDFExportError('images_too_large')
   name='saved-image-'+str(index)+'.png';archive.add((data,name))
   figures.append('<p><img src="'+name+'"/></p><p>'+html.escape(str(item.get('caption') or '来源配图，未进行视觉核实'))+' · <a href="'+html.escape(source_url,quote=True)+'">图片出处</a></p>')
- body='<h1>'+html.escape(title)+'</h1>'+str(soup)+''.join(figures)+'<h2>资料来源</h2><ol>'+''.join(source_rows)+'</ol>'
+ diagram_html=str(soup)
+ for index,diagram in enumerate(diagrams):
+  name='diagram-'+str(index)+'.png';archive.add((diagram_png(diagram),name))
+  references='；'.join('<a href="'+html.escape(diagram['source_refs'][i],quote=True)+'">'+html.escape(str(sources[i].get('title') or sources[i]['url']))+'</a>' for i in diagram['source_indices'])
+  labels='<ul>'+''.join('<li>'+html.escape(node['label'])+'</li>' for node in diagram['nodes'])+'</ul>'
+  figure='<h3>'+html.escape(diagram['title'])+'</h3><p><img src="'+name+'"/></p><p>根据资料整理 · '+references+'</p>'+labels
+  diagram_html=diagram_html.replace('<p>NATIVE_PDF_DIAGRAM_'+str(index)+'</p>',figure)
+ body='<h1>' +html.escape(title)+'</h1>'+diagram_html+''.join(figures)+'<h2>资料来源</h2><ol>'+''.join(source_rows)+'</ol>'
  css='body {font-family:sans-serif;font-size:11pt;line-height:1.6;color:#2c251f;background:#fffdf7} h1{font-size:22pt} h2{font-size:17pt} a{color:#8b3e2e} table{border-collapse:collapse;width:100%} th,td{border:1px solid #cfc5b4;padding:5px} pre{white-space:pre-wrap;font-size:9pt} img{max-width:100%} blockquote{border-left:2px solid #b59b7e;padding-left:10px}'
  story=pymupdf.Story(html=body,user_css=css,archive=archive)
  def rect(number,filled):
