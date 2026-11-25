@@ -12,7 +12,7 @@ from research_service.native_site_routes import (
 class NativeSiteRoutesTests(unittest.TestCase):
     def test_registry_identity_and_honest_access_mode(self):
         self.assertTrue(set(SITE_DISCOVERY_IDS).issubset(PLATFORM_IDS))
-        for platform in ('gov_cn', 'miit', 'ndrc', 'most', 'eu_commission', 'caict', 'sec', 'cninfo', 'sse', 'szse', 'hkex'):
+        for platform in ('gov_cn', 'miit', 'ndrc', 'most', 'eu_commission', 'caict', 'sec', 'cninfo', 'sse', 'szse', 'hkex', 'nbs', 'customs', 'world_bank', 'oecd', 'eurostat', 'un_comtrade', 'ccgp', 'ggzy', 'ted', 'sam_gov'):
             row = site_route_status(platform)
             self.assertEqual(row['access_mode'], 'site_discovery')
             self.assertEqual(row['state'], 'ready_unverified')
@@ -20,6 +20,7 @@ class NativeSiteRoutesTests(unittest.TestCase):
             self.assertFalse(row['comprehensive_search'])
             self.assertFalse(row['verified'])
             self.assertFalse(row['network_checked'])
+            self.assertFalse(row['official_data_api'])
 
     def test_exact_and_dot_boundary_only(self):
         for url in ('https://www.gov.cn/policy.html', 'http://www.gov.cn:80/policy.html', 'https://english.www.gov.cn/a', 'https://WWW.GOV.CN:443/a?q=b#x'):
@@ -37,7 +38,7 @@ class NativeSiteRoutesTests(unittest.TestCase):
             self.assertFalse(matches_site_url('gov_cn', url), url)
 
     def test_dynamic_scope_never_guessed(self):
-        for platform in ('company_ir', 'industry_associations', 'product_docs', 'other_government'):
+        for platform in ('company_ir', 'industry_associations', 'product_docs', 'other_government', 'local_statistics'):
             self.assertEqual(site_route_status(platform)['state'], 'unconfigured')
             self.assertFalse(matches_site_url(platform, 'https://example.com/a'))
             with self.assertRaises(SiteRouteError) as raised:
@@ -73,6 +74,23 @@ class NativeSiteRoutesTests(unittest.TestCase):
             row = prepare_site_search('sec', 'annual report')
             self.assertEqual(row['queries'], ['site:sec.gov annual report'])
             self.assertTrue(matches_site_url('sec', 'https://www.sec.gov/Archives/report.html'))
+
+    def test_statistics_and_procurement_remain_scoped_web_discovery(self):
+        examples = {'nbs': 'https://data.stats.gov.cn/a', 'customs': 'http://www.customs.gov.cn/a',
+                    'world_bank': 'https://data.worldbank.org/indicator/a', 'oecd': 'https://data-explorer.oecd.org/a',
+                    'eurostat': 'https://ec.europa.eu/eurostat/databrowser/a', 'un_comtrade': 'https://comtradeplus.un.org/a',
+                    'ccgp': 'http://www.ccgp.gov.cn/a', 'ggzy': 'http://www.ggzy.gov.cn/a',
+                    'ted': 'https://ted.europa.eu/en/a', 'sam_gov': 'https://sam.gov/a'}
+        for platform, url in examples.items():
+            self.assertTrue(matches_site_url(platform, url), platform)
+            self.assertFalse(matches_site_url(platform, 'https://unrelated.example/a'), platform)
+            self.assertEqual(prepare_site_search(platform, 'public data')['access_mode'], 'site_discovery')
+        self.assertFalse(matches_site_url('world_bank', 'https://unrelated.worldbank.org/a'))
+        self.assertFalse(matches_site_url('eurostat', 'https://ec.europa.eu/commission/a'))
+        self.assertFalse(matches_site_url('eurostat', 'https://ec.europa.eu/eurostat-elsewhere/a'))
+        for path in ('/eurostat/../commission/a', '/eurostat/%2e%2e/commission/a', '/eurostat/%252e%252e/commission/a', '/eurostat/%2f..%2fcommission/a'):
+            self.assertFalse(matches_site_url('eurostat', 'https://ec.europa.eu' + path), path)
+        self.assertEqual(build_site_queries('eurostat', 'robotics employment'), ['site:ec.europa.eu/eurostat robotics employment'])
 
 
 if __name__ == '__main__':

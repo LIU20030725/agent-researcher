@@ -6,8 +6,9 @@ retain the Web transport's public-DNS and content checks. A site-scoped web sear
 is never represented as a publisher's native API or comprehensive site search.
 """
 from dataclasses import dataclass
+import posixpath
 import re
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from .domains import normalize_domains
 
@@ -18,6 +19,7 @@ class SiteDiscoveryRoute:
     label: str
     domains: tuple[str, ...]
     explicit_domains_required: bool = False
+    path_prefixes: tuple[str, ...] = ()
 
 
 # Configured public publishing scopes, not a statement of current availability.
@@ -34,10 +36,21 @@ SITE_ROUTES = {
     'sse': SiteDiscoveryRoute('sse', '上海证券交易所', ('sse.com.cn',)),
     'szse': SiteDiscoveryRoute('szse', '深圳证券交易所', ('szse.cn',)),
     'hkex': SiteDiscoveryRoute('hkex', '港交所披露易', ('hkexnews.hk',)),
+    'nbs': SiteDiscoveryRoute('nbs', '国家统计局公开页面', ('stats.gov.cn',)),
+    'customs': SiteDiscoveryRoute('customs', '海关总署公开页面', ('customs.gov.cn',)),
+    'world_bank': SiteDiscoveryRoute('world_bank', 'World Bank 公开数据页面', ('data.worldbank.org', 'databank.worldbank.org')),
+    'oecd': SiteDiscoveryRoute('oecd', 'OECD 公开页面', ('oecd.org',)),
+    'eurostat': SiteDiscoveryRoute('eurostat', 'Eurostat 公开页面', ('ec.europa.eu',), path_prefixes=('/eurostat',)),
+    'un_comtrade': SiteDiscoveryRoute('un_comtrade', 'UN Comtrade 公开页面', ('comtradeplus.un.org', 'comtrade.un.org')),
+    'ccgp': SiteDiscoveryRoute('ccgp', '中国政府采购网', ('ccgp.gov.cn',)),
+    'ggzy': SiteDiscoveryRoute('ggzy', '全国公共资源交易平台', ('ggzy.gov.cn',)),
+    'ted': SiteDiscoveryRoute('ted', '欧盟 TED 公开公告', ('ted.europa.eu',)),
+    'sam_gov': SiteDiscoveryRoute('sam_gov', 'SAM.gov 公开页面', ('sam.gov',)),
     'company_ir': SiteDiscoveryRoute('company_ir', '企业投资者关系', (), True),
     'industry_associations': SiteDiscoveryRoute('industry_associations', '行业协会与研究机构', (), True),
     'product_docs': SiteDiscoveryRoute('product_docs', '企业白皮书、产品手册与开发文档', (), True),
     'other_government': SiteDiscoveryRoute('other_government', '其他国家政府部门', (), True),
+    'local_statistics': SiteDiscoveryRoute('local_statistics', '地方统计局', (), True),
 }
 SITE_DISCOVERY_IDS = tuple(SITE_ROUTES)
 _REGISTRY_SCOPES = frozenset(('com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn', 'ac.cn',
@@ -78,12 +91,12 @@ def site_route_status(platform_id, allowed_domains=None):
     configured = bool(route.domains)
     return {
         'platform': route.platform, 'label': route.label,
-        'access_mode': 'site_discovery', 'domains': list(route.domains),
+        'access_mode': 'site_discovery', 'domains': list(route.domains), 'path_prefixes': list(route.path_prefixes),
         'state': 'ready_unverified' if configured else 'unconfigured',
         'implemented': True, 'verified': False, 'network_checked': False,
-        'native_search': False, 'comprehensive_search': False,
+        'native_search': False, 'comprehensive_search': False, 'official_data_api': False,
         'content_scope': '指定公开站点发现及已读取页面文本；文档可读范围由实际读取记录决定',
-        'note': ('使用通用搜索发现指定站点页面，不是站内原生检索或完整披露库。'
+        'note': ('使用通用搜索发现指定公开页面，不是站内原生检索、官方数据 API 或完整披露库。'
                  if configured else '需要用户明确配置 allowed_domains；未猜测目标网站，也未检索。'),
     }
 
@@ -97,7 +110,7 @@ def build_site_queries(platform_id, query, allowed_domains=None):
             or any(ord(char) < 32 or ord(char) == 127 for char in query)
             or re.search(r'(?<!\w)(?:site|domain|inurl|url)\s*:', query, re.IGNORECASE)):
         raise SiteRouteError('invalid_query', 'Provide a bounded plain research query without domain operators.')
-    return [f'site:{domain} {query.strip()}' for domain in route.domains]
+    return [f'site:{domain}{prefix} {query.strip()}' for domain in route.domains for prefix in (route.path_prefixes or ('',))]
 
 
 def matches_site_url(platform_id, url, allowed_domains=None):
@@ -116,7 +129,20 @@ def matches_site_url(platform_id, url, allowed_domains=None):
         host = normalize_domains([parsed.hostname or ''])[0]
     except (TypeError, ValueError, UnicodeError):
         return False
-    return any(host == domain or host.endswith('.' + domain) for domain in route.domains)
+    if not any(host == domain or host.endswith('.' + domain) for domain in route.domains):
+        return False
+    if not route.path_prefixes:
+        return True
+    path = parsed.path
+    for _ in range(3):
+        decoded = unquote(path)
+        if decoded == path:
+            break
+        path = decoded
+    if '\\' in path or re.search(r'%[0-9a-fA-F]{2}', path) or any(ord(char) < 32 for char in path):
+        return False
+    path = posixpath.normpath(path)
+    return any(path == prefix or path.startswith(prefix + '/') for prefix in route.path_prefixes)
 
 
 def prepare_site_search(platform_id, query, allowed_domains=None):
