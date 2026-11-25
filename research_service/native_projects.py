@@ -129,16 +129,38 @@ class NativeProjects:
                     task = json.loads(stored[0])
                     if task['plan_id'] != version['plan_id']:
                         task = None
-            version.update(task_id=task['task_id'] if task else None, status=task['status'] if task else 'not_started', has_report=bool(task and task.get('report', '').strip()))
+            version.update(task_id=task['task_id'] if task else None, status=task['status'] if task else 'not_started',
+                           task_created_at=task.get('created_at') if task else None,
+                           has_report=bool(task and task.get('report', '').strip()))
             result.append(version)
         return result
 
     def _summary(self, node):
         versions = self._versions(node['node_id'])
         readable = [version for version in versions if version['has_report']]
+        actual = [version for version in versions if version['task_id']]
+        latest_task = actual[-1] if actual else None
+        consumed = {(version.get('draft_id'), version.get('draft_version')) for version in actual}
+        # Read latest draft versions directly: drafts.get() calls navigation()
+        # and would recursively summarize this node. No extra client requests.
+        rows = self.store.db.execute('''SELECT v.data FROM native_node_drafts d
+            JOIN native_draft_versions v ON v.id=d.draft_id
+            WHERE d.node_id=? AND v.version=(SELECT MAX(newer.version)
+                FROM native_draft_versions newer WHERE newer.id=v.id)''', (node['node_id'],)).fetchall()
+        pending = []
+        for row in rows:
+            draft = json.loads(row[0])
+            if (draft['draft_id'], draft['version']) in consumed:
+                continue
+            if latest_task and (not latest_task.get('task_created_at') or draft['updated_at'] <= latest_task['task_created_at']):
+                continue
+            pending.append(draft)
+        pending_draft = max(pending, key=lambda draft: (draft['updated_at'], draft['draft_id'])) if pending else None
         root = self._read('native_nodes', node['root_id'])
         return {**node, 'category_id': root['category_id'], 'path': self._path(node),
                 'latest_readable': readable[-1] if readable else None,
+                'latest_task': latest_task,
+                'pending_draft': {key: pending_draft[key] for key in ('draft_id', 'version', 'created_at', 'updated_at')} if pending_draft else None,
                 'inflight': [version for version in versions if version['status'] in ('queued', 'running', 'pausing', 'paused')],
                 'view_path': '/native/projects/' + node['root_id'] + '?node_id=' + node['node_id']}
 
@@ -424,7 +446,7 @@ class NativeProjects:
             metadata = {'kind': 'summary', 'base_task_id': base['task_id'], 'status': 'ready_for_confirmation', 'context': {'kind': 'summary', 'inputs': snapshots}}
             if 'query' in request.patch and request.patch['query'] != base['plan']['query']:
                 raise NativeConflict('A summary is a new version of the same research question.')
-            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains'})
+            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains', 'hard_conditions', 'exclusions'})
             self._protect_inherited(base, request.patch, manual)
             draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual)
             return {'node': self._summary(node), 'draft': draft, 'summary': metadata}

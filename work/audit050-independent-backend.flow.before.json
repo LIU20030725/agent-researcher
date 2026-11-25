@@ -1,0 +1,63 @@
+{
+  "results": [
+    {
+      "case": "mcp_agent_source_change_matches_api_manual_guard",
+      "passed": true,
+      "http_status": 409
+    },
+    {
+      "case": "api_planner_cannot_patch_manual_sources",
+      "passed": true,
+      "status": "failed"
+    },
+    {
+      "case": "planner_outline_creates_new_version_preserving_manual_controls",
+      "passed": true
+    },
+    {
+      "case": "child_creation_cannot_override_inherited_manual_source",
+      "passed": true,
+      "http_status": 409
+    },
+    {
+      "case": "mcp_summary_patch_cannot_remove_explicit_parent_constraints",
+      "passed": false,
+      "http_status": 201,
+      "actual_manual_fields": [
+        "sources"
+      ]
+    },
+    {
+      "case": "summary_draft_retains_constraint_locks_for_later_agent_updates",
+      "passed": false,
+      "http_status": 200,
+      "inherited_manual_fields": [
+        "sources"
+      ]
+    },
+    {
+      "case": "post_confirmation_edit_preserves_task_and_summary_fixed_input",
+      "passed": true
+    },
+    {
+      "case": "continuation_inherits_manual_source_guard",
+      "passed": true,
+      "http_status": 409
+    },
+    {
+      "case": "continuation_confirmation_rejects_changed_question",
+      "passed": true,
+      "http_status": 409
+    }
+  ],
+  "network_attempts": [],
+  "synthetic_held_launches": 2,
+  "source_sha256": {
+    "native_drafts.py": "2385d92832317674f4e87cb303724fc9cf7aa4605fd47525c66b83cebda2a306",
+    "native_chat.py": "e4537394365d222b38e3ff7967e93919634231f223bbd18cc275ccae6f39b3f9",
+    "native_projects.py": "3a0b9e0d168485e94646ef8d71b1cf88669aa9f1888b8f952617a93e0e9d194d",
+    "mcp_server.py": "7b21045369729a7603d9e5315a36f9669a021466680f10c97179511e26d7dc72",
+    "app.py": "3b6469de6173f450c0898de4d01e130561c32d847260977ff46aa78862155a79"
+  },
+  "scope": "actual ASGI + SQLite + MCP wrapper route capture; synthetic planner/held worker, not real MCP stdio or model"
+}
