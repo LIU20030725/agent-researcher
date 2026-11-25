@@ -11,8 +11,9 @@ export type NativeDraft = {
   manual_fields: string[]; ready: boolean; missing_fields: string[];
   created_at: string; updated_at: string; view_path: string;
   node?: {node_id: string; root_id: string; title: string; path: {node_id: string; title: string}[]; view_path: string} | null;
-  context?: {kind: 'summary' | 'inherited'; inputs: {node_id: string; node_version: number; task_id: string; plan_id: string; status: string; source_count: number}[]} | null;
+  context?: {kind: 'summary' | 'inherited' | 'continuation'; inputs: {node_id: string | null; node_version: number | null; task_id: string; plan_id: string; status: string; source_count: number}[]} | null;
   context_hash?: string;
+  continuation?: {previous_task_id: string; previous_status: string; reused_source_count: number; unknown_requests_replayed: false; provider: 'codex' | 'api'; model: string} | null;
   launch: null | {plan_id: string; task_id: string | null; status: string; request: {
     expected_version: number; expected_hash: string; idempotency_key: string;
     provider: 'codex' | 'api'; model: string; confirmed: true;

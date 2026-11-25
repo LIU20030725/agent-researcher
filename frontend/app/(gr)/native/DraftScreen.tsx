@@ -40,7 +40,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
 
   useEffect(() => {
     let disposed = false;
-    api('/api/codex/status').then(s => {if (!disposed) {setAuthenticated(s.authenticated === true && s.auth_mode === 'chatgpt'); setModels(Array.isArray(s.models) ? s.models : []); setModel(s.models?.[0]?.id || '');}})
+    api('/api/codex/status').then(s => {if (!disposed) {setAuthenticated(s.authenticated === true && s.auth_mode === 'chatgpt'); setModels(Array.isArray(s.models) ? s.models : []); setModel(current => current || s.models?.[0]?.id || '');}})
       .catch(() => {if (!disposed) setAuthenticated(false);}).finally(() => {if (!disposed) setConnectionLoaded(true);});
     api('/api/native/api-status').then(s => {if (!disposed) setApiStatus(typeof s.model === 'string' ? s : {credential_present: false});})
       .catch(() => {if (!disposed) setApiStatus({credential_present: false});});
@@ -53,6 +53,11 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   useEffect(() => {
     try {const stored = localStorage.getItem('native-draft-provider:' + draftId); if (stored === 'api') setProvider('api');} catch {}
   }, [draftId]);
+  useEffect(() => {
+    if (!draft?.continuation || draft.launch) return;
+    try {if (!localStorage.getItem('native-draft-provider:' + draftId)) setProvider(draft.continuation.provider);} catch {setProvider(draft.continuation.provider);}
+    setModel(draft.continuation.model);
+  }, [draftId, draft?.continuation?.provider, draft?.continuation?.model]);
   useEffect(() => {
     if (!draft) return;
     try {
@@ -187,7 +192,8 @@ export default function DraftScreen({draftId}: {draftId: string}) {
         <div className="min-w-0"><h2 className="font-display text-xl">研究提纲</h2><div className="mt-5"><ResearchOutline outline={plan.outline} tree={plan.outline_tree}/></div>
           {!!plan.hard_conditions.length && <div className="mt-8"><h3 className="text-sm text-ink/65">研究要求</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{plan.hard_conditions.map((s, i) => <li key={i}>{s}</li>)}</ul></div>}
           {!!plan.exclusions.length && <div className="mt-6"><h3 className="text-sm text-ink/65">不包含</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{plan.exclusions.map((s, i) => <li key={i}>{s}</li>)}</ul></div>}
-          {!!draft.context?.inputs.length && <details className="mt-7 border-t border-ink/15 pt-4 text-sm" open={draft.context.kind === 'summary'}><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '此次汇总采用的子报告' : '沿用的研究资料'}</summary><ul className="mt-3 space-y-2 text-xs text-ink/65">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>报告版本 {item.node_version}</Link> · {item.source_count} 条已保存来源</li>)}</ul></details>}
+          {!!draft.context?.inputs.length && <details className="mt-7 border-t border-ink/15 pt-4 text-sm" open={draft.context.kind === 'summary'}><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '此次汇总采用的子报告' : '沿用的研究资料'}</summary><ul className="mt-3 space-y-2 text-xs text-ink/65">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node && item.node_id ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>{item.node_version ? '报告版本 ' + item.node_version : '先前研究任务'}</Link> · {item.source_count} 条已保存来源</li>)}</ul></details>}
+          {draft.continuation && <p className="mt-5 text-xs leading-relaxed text-ink/55">将沿用先前保存的 {draft.continuation.reused_source_count} 条来源，确认为独立新版本；不重放结果未知的旧请求。原模型：{draft.continuation.provider === 'api' ? 'API' : 'Codex'} / {draft.continuation.model}。</p>}
           {!showConversation && <p className="mt-8 text-sm text-ink/55">继续在 Agent 对话中调整问题和提纲，保存后会同步到这里。</p>}
         </div>
         <div className="space-y-6">
