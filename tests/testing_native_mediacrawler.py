@@ -16,11 +16,12 @@ async def verify():
  for platform,identity in identities.items():
   calls=[]
   async def runner(payload):
-   calls.append(payload['operation']);row={'id':identity,'title':'Fixture','content':'Saved description or authored post.'}
+   calls.append(payload['operation']);row={'id':identity,'title':'Fixture','content':'Saved description or authored post.','thumbnail_url':'https://example.org/cover.png'}
    return [row] if payload['operation']=='search' else row
   adapter=NativeMediaCrawler(platform,runner)
   with patch('research_service.native_mediacrawler.configuration',return_value={'commit':'a'*40}):
    rows=await adapter.search('fixture');doc=await adapter.fetch(rows[0]['original_id'],'fixture')
+   assert doc['thumbnail_url']=='https://example.org/cover.png'
    assert doc['video_content_read'] is False and doc['comments_read'] is False
    assert doc['read_depth']==('description' if platform in ('bilibili','douyin') else 'post_text')
    try: await adapter.fetch(identity,'different')

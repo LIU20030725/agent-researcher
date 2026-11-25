@@ -116,7 +116,12 @@ class NativeMediaCrawler:
         title=safe_text(row.get('title'),1000);content=safe_text(row.get('content'),30000)
         if read and not content.strip(): raise SourceError('no_content','No readable post text or video description was returned.')
         video=platform in ('bilibili','douyin')
-        return dict(platform=platform,original_id=identity,url=url,title=title,author=safe_text(row.get('author'),500),published_at=row.get('published_at'),fetched_at=now(),query=query,content=content if read else '',description=content,read_depth=('description' if video else 'post_text') if read else 'metadata',content_kind='video_metadata' if video else 'social_post',content_truncated=bool(row.get('truncated')),video_content_read=False,transcript_read=False,comments_read=False,request_accounting=ACCOUNTING,provenance='mediacrawler_explicit_local_client',backend_version='mediacrawler-client-v1')
+        thumbnail=None
+        if isinstance(row.get('thumbnail_url'),str):
+            from .web import validate_url
+            try:thumbnail=validate_url(row['thumbnail_url'])
+            except SourceError:pass
+        return dict(platform=platform,original_id=identity,url=url,title=title,author=safe_text(row.get('author'),500),published_at=row.get('published_at'),fetched_at=now(),query=query,content=content if read else '',description=content,read_depth=('description' if video else 'post_text') if read else 'metadata',content_kind='video_metadata' if video else 'social_post',content_truncated=bool(row.get('truncated')),video_content_read=False,transcript_read=False,comments_read=False,thumbnail_url=thumbnail,request_accounting=ACCOUNTING,provenance='mediacrawler_explicit_local_client',backend_version='mediacrawler-client-v1')
 
 async def _client_operation(payload):
     """Load only explicit checkout; replace retrying request methods, not parsers/signers."""
@@ -188,7 +193,11 @@ async def _client_operation(payload):
         if isinstance(stamp,(int,float)):
             try: published=datetime.fromtimestamp(stamp/1000 if stamp>100000000000 else stamp,tz=timezone.utc).isoformat()
             except (ValueError,OverflowError,OSError): pass
-        result={'id':str(identity or ''),'title':plain(title,1000),'content':plain(content),'author':plain(author,500),'published_at':published,'truncated':isinstance(content,str) and len(content)>30000}
+        thumbnail = value.get('pic') if platform == 'bilibili' else None
+        if platform == 'douyin':
+            urls = ((value.get('video') or {}).get('cover') or {}).get('url_list') or []
+            thumbnail = urls[0] if urls and isinstance(urls[0],str) else None
+        result={'thumbnail_url':thumbnail,'id':str(identity or ''),'title':plain(title,1000),'content':plain(content),'author':plain(author,500),'published_at':published,'truncated':isinstance(content,str) and len(content)>30000}
         if platform=='xiaohongshu': result['xsec_token']=token or value.get('xsec_token','')
         if platform=='zhihu': result['question_id']=str(value.get('question_id') or (re.search(r'/question/(\d+)/',url).group(1) if re.search(r'/question/(\d+)/',url) else ''))
         return result

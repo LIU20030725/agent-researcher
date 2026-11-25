@@ -43,6 +43,9 @@ def render_native_pdf(report, title, sources, images=()):
   url=_url(source.get('url'))
   if not url:continue
   known.add(url)
+  for alias in [*(source.get('aliases') or []),source.get('representative_url')]:
+   checked=_url(alias)
+   if checked:known.add(checked)
   source_rows.append('<li><a href="'+html.escape(url,quote=True)+'">'+html.escape(str(source.get('title') or url))+'</a><p>'+html.escape(url)+'</p></li>')
  archive=pymupdf.Archive();figures=[];total=0
  if len(images)>12:raise PDFExportError('too_many_images')

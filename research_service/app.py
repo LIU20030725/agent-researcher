@@ -506,3 +506,47 @@ async def native_task_pause(task_id: TaskId):
 @app.post('/api/native/tasks/{task_id}/resume')
 async def native_task_resume(task_id: TaskId):
     return native.resume(task_id)
+
+
+class NativePDFRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    expected_report_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+
+@app.post('/api/native/tasks/{task_id}/pdf')
+async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
+    from .native_pdf_export import report_hash, PDFExportError
+    from .native_pdf_runner import render_saved_pdf
+    task = native.get(task_id)
+    report = task.get('report', '')
+    if not report.strip():
+        raise HTTPException(409, 'A saved report is required.')
+    if report_hash(report) != body.expected_report_hash:
+        raise NativeConflict('Report changed; reload before exporting.')
+    images, total_bytes, seen = [], 0, set()
+    known_urls = {url for source in task['sources'] for url in [source['url'], *(source.get('aliases') or []), source.get('representative_url')] if isinstance(url,str)}
+    image_state = native_images.list(task_id)
+    current_candidates = {candidate['asset_id']: candidate for candidate in image_state['candidates']}
+    for record in image_state['requests']:
+        candidate = record.get('candidate') or {}
+        current_candidate = current_candidates.get(record.get('asset_id'))
+        if not current_candidate or any(candidate.get(key) != current_candidate.get(key) for key in ('asset_id', 'url', 'source_url', 'document_id')):
+            continue
+        if record.get('status') != 'cached' or candidate.get('source_url') not in known_urls or record.get('asset_id') in seen:
+            continue
+        try:
+            data = native_images.content(record['image_request_id'])
+        except KeyError:
+            continue
+        if len(data) > 2_000_000 or total_bytes + len(data) > 16_000_000:
+            continue
+        images.append({'data': data, 'source_url': candidate['source_url'], 'caption': candidate.get('caption') or candidate.get('alt') or candidate.get('title') or ''})
+        total_bytes += len(data)
+        seen.add(record.get('asset_id'))
+        if len(images) == 12:
+            break
+    try:
+        data = await render_saved_pdf(report, task['plan']['query'], task['sources'], images)
+    except PDFExportError as exc:
+        raise HTTPException(422, str(exc)) from None
+    return Response(data, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="research-{task_id}.pdf"',
+                    'ETag': '"' + body.expected_report_hash + '"', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store'})
