@@ -8,12 +8,13 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator, TypeAdapter
 
 from .native_research import NativePlan, NativeStart, NativeConflict, OutlineNode, plan_hash
 from .storage import now
+from .native_platforms import NativeSource, PLATFORM_IDS
 
 
 class DraftPlan(NativePlan):
     query: str = Field(default='', max_length=2000)
     outline: list[str] = Field(default_factory=list, max_length=20)
-    sources: list[Literal['web', 'arxiv']] = Field(default_factory=list, max_length=2)
+    sources: list[NativeSource] = Field(default_factory=list, max_length=len(PLATFORM_IDS))
 
     @model_validator(mode='after')
     def check(self):

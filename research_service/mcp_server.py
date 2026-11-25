@@ -10,6 +10,7 @@ from pydantic import StrictInt
 from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
+from .native_platforms import NativeSource
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
 from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 
@@ -43,6 +44,12 @@ def native_id(value):
     if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
         raise ValueError('Expected a 32-character lowercase hexadecimal ID.')
     return value
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_platforms():
+    """Read the full native platform inventory and implemented scope. This never probes connectivity or claims live availability."""
+    return request('/api/native/platforms')
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
@@ -136,7 +143,7 @@ def start_native_draft(draft_id: str, start: StartNativeDraft):
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
-def prepare_native_research(query: str, outline: list[str], sources: list[Literal['web', 'arxiv']], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = [], report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'):
+def prepare_native_research(query: str, outline: list[str], sources: list[NativeSource], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = [], report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'):
     """Save the outline formed in this conversation for user confirmation; does not dispatch models or searches."""
     return request('/api/native/plans', dict(query=query, outline=outline, sources=sources, purpose=purpose, language=language, max_results=max_results, region=region, date_from=date_from, date_to=date_to, hard_conditions=hard_conditions, exclusions=exclusions, report_type=report_type))
 

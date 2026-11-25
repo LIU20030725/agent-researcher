@@ -20,6 +20,7 @@ from .native_research import NativeResearch, NativePlan, NativeStart, NativeConf
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
 from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
+from .native_platforms import platform_status
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -62,6 +63,11 @@ TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, 
 @app.exception_handler(NativeConflict)
 async def native_conflict(request, exc):
     return JSONResponse({'error': str(exc)}, status_code=409)
+
+
+@app.get('/api/native/platforms')
+async def native_platform_registry():
+    return platform_status()
 
 
 @app.get('/api/native/library')

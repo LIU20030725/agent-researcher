@@ -27,7 +27,7 @@ def prepare_context(request):
             saved['url'] = url
             saved.setdefault('aliases', [url])
             saved.setdefault('observations', [])
-            origin = {**ref, 'source_url': original['url'], 'source_id': original.get('source_id', original.get('id')), 'original_id': original.get('original_id')}
+            origin = {**ref, 'source_url': original['url'], 'source_id': original.get('source_id') or original.get('document_id') or original.get('id'), 'original_id': original.get('original_id')}
             if url in sources:
                 sources[url]['reused_from'].append(origin)
                 continue

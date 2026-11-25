@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
 
 from .storage import now
+from .native_platforms import NativeSource, PLATFORM_IDS
 
 
 class OutlineNode(BaseModel):
@@ -51,7 +52,7 @@ class NativePlan(BaseModel):
     exclusions: list[str] = Field(default_factory=list, max_length=20)
     outline: list[str] = Field(min_length=1, max_length=20)
     outline_tree: list[OutlineNode] | None = Field(default=None, min_length=1, max_length=20)
-    sources: list[Literal['web', 'arxiv']] = Field(min_length=1, max_length=2)
+    sources: list[NativeSource] = Field(min_length=1, max_length=len(PLATFORM_IDS))
     report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'
     language: Literal['chinese', 'english'] = 'chinese'
     max_results: int = Field(default=3, ge=1, le=5)

@@ -1,0 +1,86 @@
+"""Honest native source inventory. Availability never performs a network probe."""
+from typing import Literal
+from .storage import now
+
+# IDs are persisted in confirmed plans; do not rename old identifiers.
+_ENTRIES = [
+    ('web', '其他公开网页', '公开网页', 'GPT Researcher 网页检索与读取'),
+    ('arxiv', 'arXiv', '海外论文', '官方 Atom API'),
+    ('openalex', 'OpenAlex', '海外论文', '官方匿名 Works API'),
+    ('cnki', '知网', '国内论文', '逐站题录/摘要/公开全文'),
+    ('wanfang', '万方', '国内论文', '逐站题录/摘要/公开全文'),
+    ('cqvip', '维普', '国内论文', '逐站题录/摘要/公开全文'),
+    ('sciencepaper', '中国科技论文在线', '国内论文', '公开论文检索'),
+    ('cas_ir', '中科院机构知识库', '国内论文', '机构知识库公开页面'),
+    ('university_ir', '高校机构知识库', '国内论文', '指定高校机构知识库'),
+    ('ieee', 'IEEE', '海外论文', '公开题录/摘要/开放全文'),
+    ('acm', 'ACM', '海外论文', '公开题录/摘要/开放全文'),
+    ('springer', 'Springer', '海外论文', '公开题录/摘要/开放全文'),
+    ('sciencedirect', 'ScienceDirect', '海外论文', '公开题录/摘要/开放全文'),
+    ('epo_ops', 'EPO OPS', '专利', '官方免费账号接口'),
+    ('espacenet', 'Espacenet', '专利', '专利发现与原文核对'),
+    ('cnipa', '国家知识产权局', '专利', '国内系统适配'),
+    ('google_patents', 'Google Patents', '专利', '公开专利搜索与原文'),
+    ('wipo', 'WIPO PATENTSCOPE', '专利', '专利发现与原文核对'),
+    ('bilibili', 'B站', '国内社交', 'MediaCrawler 基础信息'),
+    ('douyin', '抖音', '国内社交', 'MediaCrawler 基础信息'),
+    ('xiaohongshu', '小红书', '国内社交', 'MediaCrawler 公开正文'),
+    ('zhihu', '知乎', '国内社交', 'MediaCrawler 公开正文'),
+    ('wechat', '微信公众号', '国内社交', '公开文章发现与正文'),
+    ('x', 'X', '海外与技术', 'twscrape 授权账号'),
+    ('youtube', 'YouTube', '海外与技术', 'yt-dlp 仅基础信息'),
+    ('github', 'GitHub', '海外与技术', '官方匿名 REST'),
+    ('cninfo', '巨潮资讯', '企业披露', '官方披露与公开文档'),
+    ('sse', '上海证券交易所', '企业披露', '官方披露与公开文档'),
+    ('szse', '深圳证券交易所', '企业披露', '官方披露与公开文档'),
+    ('hkex', '港交所披露易', '企业披露', '官方披露与公开文档'),
+    ('sec', 'SEC EDGAR', '企业披露', '官方免费接口'),
+    ('company_ir', '企业投资者关系', '企业披露', '企业 IR 公开网页/PDF'),
+    ('nbs', '国家统计局', '官方统计', '官方数据接口/页面'),
+    ('customs', '海关总署', '官方统计', '官方数据接口/页面'),
+    ('local_statistics', '地方统计局', '官方统计', '指定官方统计页面'),
+    ('world_bank', 'World Bank', '官方统计', '官方免费数据接口'),
+    ('oecd', 'OECD', '官方统计', '官方免费数据接口'),
+    ('eurostat', 'Eurostat', '官方统计', '官方免费数据接口'),
+    ('un_comtrade', 'UN Comtrade', '官方统计', '官方免费范围接口'),
+    ('gov_cn', '中国政府网', '政策', '原始政策发布页'),
+    ('miit', '工业和信息化部', '政策', '原始政策发布页'),
+    ('ndrc', '国家发展改革委', '政策', '原始政策发布页'),
+    ('most', '科学技术部', '政策', '原始政策发布页'),
+    ('eu_commission', '欧盟委员会', '政策', '原始政策发布页'),
+    ('other_government', '其他国家政府部门', '政策', '指定原始政策发布页'),
+    ('ccgp', '中国政府采购网', '采购', '官方采购公告'),
+    ('ggzy', '全国公共资源交易平台', '采购', '官方采购公告'),
+    ('ted', '欧盟 TED', '采购', '官方免费范围接口'),
+    ('sam_gov', 'SAM.gov', '采购', '官方免费范围接口'),
+    ('caict', '中国信通院', '行业与产品', '公开报告/白皮书'),
+    ('industry_associations', '行业协会与研究机构', '行业与产品', '公开网页/PDF'),
+    ('product_docs', '企业白皮书、产品手册与开发文档', '行业与产品', '公开网页/PDF'),
+]
+PLATFORM_IDS = tuple(row[0] for row in _ENTRIES)
+NativeSource = Literal[PLATFORM_IDS]
+IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex'))
+
+
+def platform_status():
+    rows = []
+    for identity, label, category, route in _ENTRIES:
+        implemented = identity in IMPLEMENTED
+        row = dict(id=identity, label=label, category=category, route=route,
+                   state='ready_unverified' if implemented else 'not_implemented', implemented=implemented, verified=False,
+                   content_scope='尚未接入原生执行链路', capabilities={},
+                   note='选中后会如实记录受限；公开网页链接不等于站内直连。')
+        if identity == 'web':
+            row.update(content_scope='公开页面正文或截断文本', capabilities={'search': True, 'read': True}, note='Codex 原生搜索或 API 模式公开搜索；当前连通性/限流未探测。')
+        elif identity == 'arxiv':
+            row.update(content_scope='题录和摘要，不代表论文全文', capabilities={'search': True, 'abstract': True, 'full_text': False}, note='官方免费 Atom API，当前连通性未探测。')
+        elif identity == 'github':
+            row.update(content_scope='公开仓库元数据与 README', capabilities={'repositories': True, 'readme': True, 'issues': False, 'discussions': False, 'releases': False}, note='匿名官方 API；不读取凭据；限流即停止，分项能力尚不完整。')
+        elif identity == 'openalex':
+            row.update(content_scope='题录和可用摘要，不代表全文', capabilities={'search': True, 'abstract': True, 'full_text': False, 'cursor_paging': False}, note='仅匿名 basic Works API 首屏；不读取 API key，不涉及预付余额，免费范围耗尽即停止。')
+        rows.append(row)
+    return {'platforms': rows, 'checked_at': now(), 'network_checked': False}
+
+
+def platform_label(identity):
+    return next(row[1] for row in _ENTRIES if row[0] == identity)

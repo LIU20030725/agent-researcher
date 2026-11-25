@@ -18,6 +18,9 @@ from urllib.parse import urlsplit
 from .native_codex import NativeCodex
 from .native_research import NativePlan
 from .arxiv import Arxiv
+from .github_public import GitHubPublic
+from .openalex_public import OpenAlexPublic
+from .native_platforms import platform_status, platform_label, IMPLEMENTED
 from .web import Web, validate_url
 from .storage import now
 from .bilibili import SourceError
@@ -115,14 +118,18 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv):
+async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=GitHubPublic, openalex_factory=OpenAlexPublic):
     plan = NativePlan.model_validate(request['plan']).model_dump()
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
     if plan.get('outline_tree'):
         user_requirements['outline_tree'] = plan['outline_tree']
-    user_requirements['selected_sources'] = [
-        {'web': 'public web pages', 'arxiv': 'arXiv research papers'}[source] for source in plan['sources']]
+    user_requirements['selected_sources'] = [platform_label(source) for source in plan['sources']]
+    for platform in platform_status()['platforms']:
+        if platform['id'] in plan['sources']:
+            event('platform_status', platform=platform['id'], state=platform['state'], implemented=platform['implemented'], verified=False, content_scope=platform['content_scope'])
+    if not set(plan['sources']).intersection(IMPLEMENTED):
+        raise ValueError('selected_platforms_unavailable')
     user_requirements['research_mode'] = {'research_report': 'standard research',
         'detailed_report': 'detailed research with subtopics', 'deep': 'deep research with follow-up investigations'}[plan['report_type']]
     model = request['model']
@@ -140,7 +147,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
 
     from .native_context import prepare_context
     sources, prior_reports, context_references = prepare_context(request)
-    cache, page_cache = {}, {}
+    cache, page_cache, adapter_cache = {}, {}, {}
+    platform_adapters = {'github': github_factory(), 'openalex': openalex_factory()}
+    blocked_platforms = {}
     for reused in sources.values():
         for alias in [reused['url'], *reused.get('aliases', [])]:
             page_cache[alias] = dict(reused)
@@ -239,6 +248,14 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     return cache[key]
                 results = []
                 for platform in plan['sources']:
+                    if platform not in IMPLEMENTED:
+                        continue
+                    if platform in blocked_platforms:
+                        event('source_skipped', platform=platform, query=query, error_code=blocked_platforms[platform], reason='channel_stopped_for_this_task')
+                        continue
+                    if platform in ('github', 'openalex') and (not query.strip() or len(query) > (256 if platform == 'github' else 2000)):
+                        event('source_failed', platform=platform, query=query, code='invalid_query', message='Query exceeds the official adapter boundary; no request dispatched.')
+                        continue
                     event('source_started', platform=platform, query=query, operation='search')
                     try:
                         if platform == 'web':
@@ -281,7 +298,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     continue
                                 page_cache[url] = doc
                                 docs.append(doc)
-                        else:
+                        elif platform == 'arxiv':
                             translated = (await client.complete(model, 'Convert this research question into a concise English arXiv API Boolean search_query. '
                                 'Use all:field terms with AND/OR and parentheses as needed. Return only the query, no markdown. '
                                 'Search for the core scientific topic, not every requirement of the answer. For a comparison, allow either compared technology '
@@ -295,20 +312,52 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             docs = await arxiv_factory().request({'search_query': translated, 'start': 0, 'max_results': limit})
                             for doc in docs:
                                 doc['provenance'] = 'arxiv_atom_api'
+                        else:
+                            adapter = platform_adapters[platform]
+                            candidates = await adapter.search(query, limit=limit)
+                            docs = []
+                            for candidate in candidates:
+                                identity = candidate['original_id']
+                                cached = adapter_cache.get((platform, identity))
+                                if cached is not None:
+                                    event('source_read_cache_hit', platform=platform, url=cached['url'], success=True)
+                                    docs.append(cached)
+                                    continue
+                                saved_before = next((source for source in sources.values() if source.get('platform') == platform and source.get('original_id') == identity), None)
+                                if saved_before:
+                                    docs.append(saved_before)
+                                    adapter_cache[(platform, identity)] = saved_before
+                                    event('source_read_cache_hit', platform=platform, url=saved_before['url'], success=True)
+                                    continue
+                                event('source_started', platform=platform, query=query, operation='read', url=candidate['url'])
+                                try:
+                                    doc = await adapter.fetch(identity, query)
+                                    adapter_cache[(platform, identity)] = doc
+                                    docs.append(doc)
+                                except Exception as exc:
+                                    event('source_read_failed', platform=platform, url=candidate['url'], **source_error_details(exc, adapter))
+                                    event('source_candidate', platform=platform, url=candidate['url'], title=candidate['title'], read_depth='metadata')
+                                    if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted'):
+                                        blocked_platforms[platform] = exc.status
+                                        event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
+                                        break
                         for doc in docs:
                             content = str(doc.get('content') or doc.get('description') or '').strip()
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates')}
                             saved['content'] = content
                             saved['representative_url'] = doc['url']
-                            identity = source_identity(doc['url'])
+                            doi = doc.get('doi')
+                            identity = doi.lower() if isinstance(doi, str) and re.fullmatch(r'https://doi.org/10\.[0-9]{4,9}/[^\s]+', doi) else source_identity(doc['url'])
                             observation = {k: saved[k] for k in ('url', 'platform', 'read_depth', 'provenance', 'fetched_at', 'content_truncated')}
+                            aliases = list(dict.fromkeys([doc['url'], *([doi] if doi else []), *([doc['repository_url']] if doc.get('repository_url') else [])]))
                             existing = sources.get(identity)
                             if existing:
-                                if doc['url'] not in existing['aliases']:
-                                    existing['aliases'].append(doc['url'])
+                                for alias in aliases:
+                                    if alias not in existing['aliases']:
+                                        existing['aliases'].append(alias)
                                 if observation not in existing['observations']:
                                     existing['observations'].append(observation)
                                 if not existing.get('author') and saved.get('author'):
@@ -330,7 +379,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                         f"Content scope: {existing['read_depth']}. Text truncated: {existing.get('content_truncated', 'unknown')}. "
                                         "Extracted text is not proof of complete paper reading.\n" + existing['content']})
                                 continue
-                            saved.update(url=identity, aliases=[doc['url']], observations=[observation])
+                            saved.update(url=identity, aliases=aliases, observations=[observation])
                             sources[identity] = saved
                             event('source', source=saved)
                             results.append({'url': identity, 'href': identity, 'title': doc.get('title') or identity,
@@ -338,6 +387,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 f"This is extracted page text or an abstract, not proof of complete paper reading. Provenance: {doc.get('provenance')}.\n{content}"})
                         event('search_completed', platform=platform, query=query, count=len(docs))
                     except Exception as exc:
+                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted'):
+                            blocked_platforms[platform] = exc.status
+                            event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                         event('source_failed', platform=platform, query=query, **source_error_details(exc))
                         if getattr(client, 'failed', False):
                             raise
