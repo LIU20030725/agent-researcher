@@ -1,0 +1,138 @@
+"""Offline native drafts contract: real ASGI/SQLite, held execution, no models."""
+import asyncio
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+import httpx
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from offline_transport_guard import deny_external_network
+
+
+async def verify(a):
+    dispatches = []
+    checks = []
+
+    async def held(task_id):
+        dispatches.append(task_id)
+        await asyncio.Event().wait()
+
+    a.native.run = held
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a.app), base_url='http://testserver') as client:
+        async def post(path, body, status=200):
+            response = await client.post(path, json=body)
+            assert response.status_code == status, (path, response.status_code, response.text)
+            return response.json()
+
+        async def get(path, status=200):
+            response = await client.get(path)
+            assert response.status_code == status, (path, response.status_code, response.text)
+            return response.json()
+
+        empty = await post('/api/native/drafts', {'plan': {}}, 201)
+        assert not empty['ready'] and empty['missing_fields']
+        assert not dispatches and a.store.db.execute('SELECT COUNT(*) FROM native_tasks').fetchone()[0] == 0
+        checks.append('incomplete draft saves without dispatch')
+
+        plan = {'query': '离线触觉方案', 'outline': ['比较原理', '部署限制'], 'sources': ['arxiv']}
+        draft = await post('/api/native/drafts', {'plan': plan}, 201)
+        path = '/api/native/drafts/' + draft['draft_id']
+        original = await get(path)
+        assert original == {**draft, 'launch': None} and draft['ready']
+        assert {item['draft_id'] for item in (await get('/api/native/drafts'))['drafts']} == {empty['draft_id'], draft['draft_id']}
+        await post(path + '/update', {'expected_version': draft['version'], 'actor': 'agent', 'patch': {'date_from': '2026-02-30'}}, 422)
+        assert await get(path) == original
+        edited = await post(path + '/update', {'expected_version': draft['version'], 'actor': 'user', 'patch': {'region': '中国', 'report_type': 'detailed_report'}})
+        assert edited['version'] == draft['version'] + 1
+        assert {'region', 'report_type'} <= set(edited['manual_fields'])
+        await post(path + '/update', {'expected_version': draft['version'], 'actor': 'agent', 'patch': {'purpose': 'stale'}}, 409)
+        assert (await get(path)) == {**edited, 'launch': None}
+        await post(path + '/update', {'expected_version': edited['version'], 'actor': 'agent', 'patch': {'region': '全球'}}, 409)
+        await post(path + '/update', {'expected_version': edited['version'], 'actor': 'agent', 'patch': {}, 'release_fields': ['region']}, 409)
+        assert (await get(path)) == {**edited, 'launch': None}
+        checks.append('CAS and manual selection protection reject without mutation')
+
+        revised = await post(path + '/update', {'expected_version': edited['version'], 'actor': 'agent', 'patch': {'outline': ['比较原理', '部署限制', '证据不足'], 'region': '中国'}})
+        assert revised['plan']['region'] == '中国' and revised['plan']['report_type'] == 'detailed_report'
+        released = await post(path + '/update', {'expected_version': revised['version'], 'actor': 'user', 'patch': {}, 'release_fields': ['region']})
+        assert 'region' not in released['manual_fields']
+        ready = await post(path + '/update', {'expected_version': released['version'], 'actor': 'agent', 'patch': {'region': '全球'}})
+        assert ready['plan']['region'] == '全球'
+        assert await get(path + '?version=' + str(draft['version'])) == original
+        checks.append('agent outline revision, explicit unlock, immutable history')
+
+        launch = {'expected_version': ready['version'], 'expected_hash': ready['plan_hash'], 'idempotency_key': 'a' * 32, 'model': 'offline-fixture', 'provider': 'codex', 'confirmed': True}
+        await post(path + '/start', {**launch, 'expected_version': draft['version']}, 409)
+        await post(path + '/start', {**launch, 'expected_hash': '0' * 64}, 409)
+        await post(path + '/start', {**launch, 'confirmed': False}, 422)
+        await post('/api/native/drafts/' + empty['draft_id'] + '/start', {**launch, 'expected_version': empty['version'], 'expected_hash': empty['plan_hash']}, 422)
+        assert not dispatches
+        task = await post(path + '/start', launch)
+        await asyncio.sleep(0)
+        again = await post(path + '/start', launch)
+        assert again['task_id'] == task['task_id'] and dispatches == [task['task_id']]
+        await post(path + '/start', {**launch, 'idempotency_key': 'b' * 32}, 409)
+        await post(path + '/start', {**launch, 'model': 'different-model'}, 409)
+        assert task['draft_id'] == draft['draft_id'] and task['draft_version'] == ready['version']
+        assert (await get(path))['launch']['task_id'] == task['task_id']
+        frozen = await get('/api/native/plans/' + task['plan_id'])
+        assert frozen['plan'] == ready['plan'] and frozen['plan_hash'] == ready['plan_hash']
+        checks.append('confirmed fixed version and one dispatch per launch')
+
+        newer = await post(path + '/update', {'expected_version': ready['version'], 'actor': 'agent', 'patch': {'purpose': '新的目的'}})
+        assert newer['version'] > ready['version']
+        assert await get('/api/native/plans/' + task['plan_id']) == frozen
+        assert (await get('/api/native/tasks/' + task['task_id']))['plan'] == frozen['plan']
+        assert (await post(path + '/start', launch))['task_id'] == task['task_id']
+        assert len(dispatches) == 1
+        checks.append('editing started draft never mutates frozen plan or task')
+
+        await a.native.cancel(task['task_id'])
+        # Re-open the actual database through fresh service objects. Reads/recovery cannot dispatch.
+        from research_service.storage import Store
+        from research_service.native_research import NativeResearch
+        from research_service.native_drafts import NativeDrafts
+        reopened = Store(a.store.path)
+        try:
+            native2 = NativeResearch(reopened)
+            drafts2 = NativeDrafts(native2)
+            assert drafts2.get(draft['draft_id'])['plan'] == newer['plan']
+            assert drafts2.get(draft['draft_id'], draft['version']) == original
+            restored_launch = drafts2.get(draft['draft_id'], ready['version'])['launch']
+            assert restored_launch['task_id'] == task['task_id'] and restored_launch['status'] == 'cancelled'
+            native2.recover()
+            assert not native2.workers and len(dispatches) == 1
+        finally:
+            reopened.db.close()
+        checks.append('SQLite restart restores drafts and history without execution')
+
+        legacy = await post('/api/native/plans', plan)
+        old_task = await post('/api/native/plans/' + legacy['plan_id'] + '/start', {k: v for k, v in {**launch, 'expected_hash': legacy['plan_hash'], 'idempotency_key': 'c' * 32}.items() if k != 'expected_version'})
+        await asyncio.sleep(0)
+        assert old_task['plan_hash'] == legacy['plan_hash'] and len(dispatches) == 2
+        await a.native.cancel(old_task['task_id'])
+        await get('/api/native/drafts/' + 'f' * 32, 404)
+        checks.append('legacy native plan/start remains compatible')
+    return checks
+
+
+def main():
+    attempts = []
+    with tempfile.TemporaryDirectory(prefix='native-drafts-offline-') as temporary, patch.dict(os.environ, {'RESEARCH_DB': str(Path(temporary) / 'isolated.sqlite')}), deny_external_network(attempts), patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process prohibited')):
+        from research_service import app as a
+        assert Path(a.store.path).parent == Path(temporary)
+        try:
+            checks = asyncio.run(verify(a))
+            assert not attempts
+            print(json.dumps({'scope': 'actual ASGI/SQLite; execution held; not browser/model acceptance', 'passed': checks, 'network_attempts': attempts}, ensure_ascii=False, indent=2))
+        finally:
+            a.store.db.close()
+
+
+if __name__ == '__main__':
+    main()
