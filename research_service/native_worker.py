@@ -130,7 +130,7 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, douyin_official_factory=NativeDouyinOfficial, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None):
+async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, douyin_official_factory=NativeDouyinOfficial, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None, branches=None):
     from .native_dispatch import gate_methods
     original_web_factory, original_arxiv_factory = web_factory, arxiv_factory
     web_factory = lambda: gate_methods(original_web_factory(), gate, ('search', 'fetch'), 'source')
@@ -224,6 +224,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
     from gpt_researcher import GPTResearcher
     import gpt_researcher as gptr_package
     from backend.report_type.detailed_report import detailed_report as detailed_module
+    from gpt_researcher.skills.deep_research import DeepResearchSkill
     import gpt_researcher.agent as agent_module
     from gpt_researcher.llm_provider import GenericLLMProvider
     from gpt_researcher.config.variables.default import DEFAULT_CONFIG
@@ -553,11 +554,15 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
             requires_scraping = False
             def __init__(self, query, **kwargs):
                 self.query = query
+                self.branch_id = branches.current.get()
             def search(self, max_results=3):
                 with submission_lock:
                     if closing:
                         raise RuntimeError('research_closed')
-                    future = asyncio.run_coroutine_threadsafe(search(self.query, min(max_results, plan['max_results'])), loop)
+                    async def scoped_search():
+                        with branches.scope(self.branch_id):
+                            return await search(self.query, min(max_results, plan['max_results']))
+                    future = asyncio.run_coroutine_threadsafe(scoped_search(), loop)
                     submitted_searches.add(future)
                 try:
                     return future.result()
@@ -622,6 +627,19 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 self.add_costs = NoEstimate()
                 self.memory = NoRemoteEmbeddings()
                 self.prompt_family = SourceScopePrompts(self.prompt_family)
+                self.native_branch_id = None
+                if (plan['report_type'] == 'deep' and
+                    branches.in_deep_iteration.get()):
+                    self.native_branch_id = branches.add(self.query, 'gptr_deep_query_execution')
+
+            async def conduct_research(self, *args, **kwargs):
+                if self.native_branch_id:
+                    with branches.scope(self.native_branch_id):
+                        branches.progress('searching')
+                        result = await super().conduct_research(*args, **kwargs)
+                        branches.progress('completed')
+                        return result
+                return await super().conduct_research(*args, **kwargs)
 
             async def shared_evidence(self, phase):
                 from gpt_researcher.context.select import select_context
@@ -664,7 +682,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
         with tempfile.TemporaryDirectory(prefix='gptr-native-config-') as directory:
             path = Path(directory) / 'config.json'
             path.write_text(json.dumps(config), encoding='utf-8')
-            with patch.dict(os.environ, env, clear=True), patch.object(GenericLLMProvider, 'from_provider', side_effect=factory), patch.object(agent_module, 'get_retrievers', return_value=[NativeSources]), patch.object(gptr_package, 'GPTResearcher', ConfiguredResearcher), patch.object(detailed_module, 'GPTResearcher', ConfiguredResearcher):
+            with patch.dict(os.environ, env, clear=True), patch.object(GenericLLMProvider, 'from_provider', side_effect=factory), patch.object(agent_module, 'get_retrievers', return_value=[NativeSources]), patch.object(gptr_package, 'GPTResearcher', ConfiguredResearcher), patch.object(detailed_module, 'GPTResearcher', ConfiguredResearcher), patch.object(DeepResearchSkill, 'deep_research', branches.deep_method(DeepResearchSkill.deep_research)):
                 researcher = ConfiguredResearcher(query=plan['query'],
                     report_type=plan['report_type'], config_path=str(path), verbose=False, research_observer=observer)
                 # ChatGPT usage is reported by native tokenUsage events. GPTR's
@@ -672,7 +690,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 # No estimated zero-dollar/token claim is exposed to the task.
                 event('gptr_detailed_started' if plan['report_type'] == 'detailed_report' else 'gptr_conduct_started')
                 if plan['report_type'] == 'detailed_report':
-                    detailed = detailed_module.DetailedReport(query=plan['query'], report_type='detailed_report',
+                    detailed = branches.detailed_type(detailed_module.DetailedReport)(query=plan['query'], report_type='detailed_report',
                         report_source='web', config_path=str(path), mcp_strategy='disabled', max_search_results=plan['max_results'])
                     report = await detailed.run()
                     context = detailed.gpt_researcher.context
@@ -685,6 +703,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     raise ValueError('research_no_usable_sources')
                 event('gptr_detailed_completed' if plan['report_type'] == 'detailed_report' else 'gptr_conduct_completed', source_count=len(sources))
                 if plan['report_type'] != 'detailed_report':
+                    branches.progress('writing')
                     event('gptr_write_started')
                     report = await researcher.write_report(custom_prompt=(
                     'Write a research report in ' + plan['language'] + ' answering: ' + plan['query'] + '. '
@@ -707,13 +726,20 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 if unknown:
                     raise ValueError('report_unknown_source_citations')
                 event('report', markdown=report)
+                branches.progress('completed')
                 return {'report': report, 'sources': list(sources.values())}
 
 
 async def execute(request, event, **factories):
     from .native_dispatch import DispatchGate
+    from .native_report_branches import ReportBranches
+    plan = NativePlan.model_validate(request['plan'])
+    branches = ReportBranches(event)
+    root = branches.add(plan.query, 'root')
     async with DispatchGate(os.environ.get('RESEARCH_NATIVE_CONTROL_FILE'), event) as gate:
-        return await _execute(request, event, gate=gate, **factories)
+        with branches.scope(root):
+            branches.progress('searching')
+            return await _execute(request, branches.event, gate=gate, branches=branches, **factories)
 
 
 async def main():
