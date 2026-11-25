@@ -77,8 +77,8 @@ def parse_patent_page(platform,url,html,expected_publication=None):
  number=field('publicationNumber','publication-number','citation_patent_number')
  if not number:raise PatentPageError('publication_number_missing')
  number=publication_number(number)
- expected=publication_number(expected_publication) if expected_publication else identity['publication_number']
- if expected and expected!=number:raise PatentPageError('publication_identity_mismatch')
+ expected=publication_number(expected_publication) if expected_publication else None
+ if (expected and expected!=number) or (identity['publication_number'] and identity['publication_number']!=number):raise PatentPageError('publication_identity_mismatch')
  # WIPO internal docId is not a publication number. Require an explicit DOM
  # identity, rather than infer publication number from the URL or title.
  if platform=='wipo':

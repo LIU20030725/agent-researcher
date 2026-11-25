@@ -1,5 +1,6 @@
 """Versioned native research drafts; reads and edits never dispatch work."""
 import asyncio
+import copy
 import json
 import uuid
 from typing import Literal
@@ -81,7 +82,7 @@ class NativeDrafts:
         data = plan.model_dump()
         missing = [key for key in ('query', 'outline', 'sources') if not data[key] or (key == 'query' and not data[key].strip())]
         return dict(draft_id=draft_id, version=version, plan=data, plan_hash=plan_hash(data),
-                    manual_fields=sorted(manual_fields), created_at=created_at, updated_at=now(),
+                    manual_fields=sorted(manual_fields), provided_materials=[], created_at=created_at, updated_at=now(),
                     ready=not missing, missing_fields=missing, view_path='/native/drafts/' + draft_id)
 
     def _insert(self, row):
@@ -97,6 +98,24 @@ class NativeDrafts:
         with self.store.lock, self.store.db:
             self._insert(row)
         return row
+
+    def material_sources(self, draft_id, version):
+        with self.store.lock:
+            row = self.store.db.execute('SELECT data FROM native_draft_versions WHERE id=? AND version=?', (draft_id, version)).fetchone()
+        if not row:
+            raise KeyError(draft_id)
+        return json.loads(row[0]).get('provided_sources', [])
+
+    def context_for(self, draft_id, version):
+        link = self.projects.draft_link(draft_id) if self.projects else None
+        context = copy.deepcopy(link.get('context')) if link and link.get('context') else None
+        materials = self.material_sources(draft_id, version)
+        if materials:
+            context = context or {'kind': 'provided_material', 'inputs': []}
+            context['inputs'].append({'node_id': link.get('node_id') if link else None, 'node_version': None,
+                                      'task_id': None, 'plan_id': None, 'status': 'user_provided', 'report': '',
+                                      'sources': materials, 'draft_id': draft_id, 'draft_version': version})
+        return context
 
     def get(self, draft_id, version=None):
         with self.store.lock:
@@ -126,10 +145,17 @@ class NativeDrafts:
                     result['continuation'] = link['continuation']
                 if link.get('node_id'):
                     result['node'] = self.projects.navigation(link['node_id'])
-                if link.get('context'):
-                    result['context_hash'] = plan_hash(link['context'])
-                    result['plan_hash'] = plan_hash({'plan': result['plan'], 'context_hash': result['context_hash']})
-                    result['context'] = {'kind': link['context']['kind'], 'inputs': [{key: value for key, value in item.items() if key not in ('report', 'sources')} | {'source_count': len(item['sources'])} for item in link['context']['inputs']]}
+        materials = result.pop('provided_sources', [])
+        if materials:
+            from .native_patent_import import material_summary
+            result['provided_materials'] = [material_summary(item) for item in materials]
+        else:
+            result['provided_materials'] = []
+        context = self.context_for(draft_id, result['version'])
+        if context:
+            result['context_hash'] = plan_hash(context)
+            result['plan_hash'] = plan_hash({'plan': result['plan'], 'context_hash': result['context_hash']})
+            result['context'] = {'kind': context['kind'], 'inputs': [{key: value for key, value in item.items() if key not in ('report', 'sources')} | {'source_count': len(item['sources'])} for item in context['inputs']]}
         return result
 
     def list(self):
@@ -157,6 +183,11 @@ class NativeDrafts:
                 manual.update(patch)
                 manual.difference_update(request.release_fields)
             row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'])
+            materials = self.material_sources(draft_id, prior['version'])
+            if materials:
+                if any(item['platform'] not in row['plan']['sources'] for item in materials):
+                    raise NativeConflict('Remove attached patent materials before deselecting their platform.')
+                row['provided_sources'] = materials
             self._insert(row)
         return self.get(draft_id)
 
@@ -183,6 +214,12 @@ class NativeDrafts:
                     frozen = dict(plan_id=uuid.uuid4().hex, plan=data, plan_hash=plan_hash(data), created_at=now(), draft_id=draft_id, draft_version=draft['version'])
                     if self.projects:
                         self.projects.bind_plan(draft_id, draft['version'], frozen, request.idempotency_key)
+                    context = self.context_for(draft_id, draft['version'])
+                    if context:
+                        frozen['research_context'] = context
+                        frozen['context_hash'] = plan_hash(context)
+                        if draft.get('provided_materials'):
+                            frozen['plan_hash'] = plan_hash({'plan': data, 'context_hash': frozen['context_hash']})
                     # Plan and launch binding commit together; later failures reuse this exact plan/key.
                     self.store.db.execute('INSERT INTO native_plans VALUES (?,?)', (frozen['plan_id'], json.dumps(frozen, ensure_ascii=False)))
                     binding = dict(plan_id=frozen['plan_id'], request=signature)
