@@ -76,7 +76,11 @@ def platform_status():
         elif identity == 'arxiv':
             row.update(content_scope='题录和摘要，不代表论文全文', capabilities={'search': True, 'abstract': True, 'full_text': False}, note='官方免费 Atom API，当前连通性未探测。')
         elif identity == 'github':
-            row.update(content_scope='公开仓库元数据与 README', capabilities={'repositories': True, 'readme': True, 'issues': False, 'discussions': False, 'releases': False}, note='匿名官方 API；不读取凭据；限流即停止，分项能力尚不完整。')
+            from .native_github_content import configuration_status
+            config = configuration_status()
+            row.update(content_scope='公开仓库 README、Issue 正文、首项 Release 与可配置 Discussion 正文',
+                       capabilities={'repositories': True, 'readme': True, 'issues': True, 'discussions': True, 'releases': True, 'comments': False},
+                       components=config['components'], note='REST 匿名；Discussion 仅显式 token 文件。Release 由本次仓库搜索发现，不是全站发布搜索。缺配置分项不可用，当前连通性未探测。')
         elif identity == 'openalex':
             row.update(content_scope='题录和可用摘要，不代表全文', capabilities={'search': True, 'abstract': True, 'full_text': False, 'cursor_paging': False}, note='仅匿名 basic Works API 首屏；不读取 API key，不涉及预付余额，免费范围耗尽即停止。')
         elif identity in ('x', 'youtube'):

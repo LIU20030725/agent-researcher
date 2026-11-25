@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 from .native_codex import NativeCodex
 from .native_research import NativePlan
 from .arxiv import Arxiv
-from .github_public import GitHubPublic
+from .native_github_content import NativeGitHub
 from .openalex_public import OpenAlexPublic
 from .native_patents import NativeGooglePatents, NativeOPS
 from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status, build_site_queries, matches_site_url
@@ -71,7 +71,7 @@ def content_rank(doc):
     parsed = urlsplit(doc.get('representative_url') or doc.get('url', ''))
     if parsed.hostname in ('arxiv.org', 'www.arxiv.org', 'export.arxiv.org') and parsed.path.startswith('/abs/'):
         return 2
-    return {'metadata': 0, 'snippet': 1, 'description': 1, 'post_text': 3, 'abstract': 2,
+    return {'metadata': 0, 'snippet': 1, 'description': 1, 'post_text': 3, 'issue_text': 3, 'release_notes': 3, 'discussion_text': 3, 'abstract': 2,
             'text_excerpt': 3, 'partial_text': 3, 'page_text': 4,
             'full_text': 5, 'pdf_text_layer': 5, 'claims': 4}.get(doc.get('read_depth'), 0)
 
@@ -122,7 +122,7 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=GitHubPublic, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube):
+async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube):
     plan = NativePlan.model_validate(request['plan']).model_dump()
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
@@ -365,6 +365,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                         else:
                             adapter = platform_adapters[platform]
                             candidates = await adapter.search(query, limit=limit)
+                            for component, state in getattr(adapter, 'last_component_states', {}).items():
+                                event('source_component_status', platform=platform, component=component, state=state, verified=False)
                             docs = []
                             for candidate in candidates:
                                 identity = candidate['original_id']
@@ -397,7 +399,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons')}
                             saved['content'] = content
                             saved['representative_url'] = doc['url']
                             doi = doc.get('doi')

@@ -91,6 +91,7 @@ def site_route_status(platform_id, allowed_domains=None):
     configured = bool(route.domains)
     return {
         'platform': route.platform, 'label': route.label,
+        'explicit_domains_required': route.explicit_domains_required,
         'access_mode': 'site_discovery', 'domains': list(route.domains), 'path_prefixes': list(route.path_prefixes),
         'state': 'ready_unverified' if configured else 'unconfigured',
         'implemented': True, 'verified': False, 'network_checked': False,

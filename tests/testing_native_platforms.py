@@ -114,7 +114,7 @@ async def verify():
     assert inventory['network_checked'] is False
     entries = {row['id']: row for row in inventory['platforms']}
     assert all(not row['verified'] for row in entries.values())
-    assert entries['github']['capabilities']['issues'] is False and entries['openalex']['capabilities']['full_text'] is False
+    assert entries['github']['capabilities']['issues'] is True and entries['openalex']['capabilities']['full_text'] is False
     assert entries['cnki']['state'] == 'not_implemented' and not entries['cnki']['implemented']
     assert {'bilibili', 'douyin', 'xiaohongshu', 'zhihu', 'wechat', 'x', 'youtube', 'github', 'openalex', 'cnipa'} <= entries.keys()
     assert not ({'weibo', 'kuaishou', 'tieba', 'pubmed'} & entries.keys())

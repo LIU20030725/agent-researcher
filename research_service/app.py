@@ -21,6 +21,7 @@ from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, S
 from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .native_platforms import platform_status
+from .native_dependencies import dependency_status, upstream_snapshot
 from .native_images import NativeImages, FetchNativeImage
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
@@ -29,6 +30,7 @@ import re
 from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[1]
+UPSTREAM_SNAPSHOT = upstream_snapshot(ROOT)
 BUILD_HASH = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
 store = Store(str(effective_database(ROOT)))
 INSTANCE_ID = instance_identity(ROOT, store.path)
@@ -313,7 +315,7 @@ async def start_clarification(draft_id: TaskId, start: StartDraft):
 
 @app.get('/health')
 async def health():
-    return {'status': 'ok', 'mode': 'metadata-default-model-opt-in', 'paid_sources': False, 'build_hash': BUILD_HASH, 'instance_id': INSTANCE_ID, 'ui_build_hash': hashlib.sha256((ROOT / 'research_service/static/research.js').read_bytes()).hexdigest(), 'upstream_commit': 'ddd4db36208d9c8e49f3b2436efda97baecb5433'}
+    return {'status': 'ok', 'mode': 'metadata-default-model-opt-in', 'paid_sources': False, 'build_hash': BUILD_HASH, 'instance_id': INSTANCE_ID, 'ui_build_hash': hashlib.sha256((ROOT / 'research_service/static/research.js').read_bytes()).hexdigest(), **UPSTREAM_SNAPSHOT}
 
 
 @app.get('/api/codex/status')
@@ -468,3 +470,8 @@ async def index():
         raise HTTPException(503, 'Pinned official upstream checkout required')
     original = (frontend / 'index.html').read_text(encoding='utf-8')
     return original.replace('</body>', '<script src="/extension/research.js"></script></body>')
+
+
+@app.get('/api/native/dependencies')
+def native_dependency_status():
+    return dependency_status()

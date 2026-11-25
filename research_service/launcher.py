@@ -9,8 +9,10 @@ import time
 from urllib.request import build_opener, ProxyHandler
 from urllib.error import HTTPError
 from .instance_identity import effective_database, instance_identity
+from .native_dependencies import upstream_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
+UPSTREAM_SNAPSHOT = upstream_snapshot(ROOT)
 
 
 def healthy(base='http://127.0.0.1:8765'):
@@ -18,7 +20,7 @@ def healthy(base='http://127.0.0.1:8765'):
         with build_opener(ProxyHandler({})).open(base + '/health', timeout=1) as response:
             data = json.load(response)
             expected = hashlib.sha256(b''.join(p.read_bytes() for p in sorted((ROOT / 'research_service').glob('*.py')))).hexdigest()
-            return data.get('status') == 'ok' and data.get('upstream_commit') == 'ddd4db36208d9c8e49f3b2436efda97baecb5433' and data.get('build_hash') == expected and data.get('instance_id') == instance_identity(ROOT, effective_database(ROOT))
+            return data.get('status') == 'ok' and data.get('upstream_commit') == UPSTREAM_SNAPSHOT['upstream_commit'] and data.get('build_hash') == expected and data.get('instance_id') == instance_identity(ROOT, effective_database(ROOT))
     except Exception:
         return False
 
@@ -76,6 +78,10 @@ def ensure_service():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--check-dependencies']:
+        from .native_dependencies import dependency_status
+        print(json.dumps(dependency_status(), ensure_ascii=False))
+        raise SystemExit(0)
     ensure_service()
     from .mcp_server import mcp
     mcp.run(transport='stdio')

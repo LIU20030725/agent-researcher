@@ -20,7 +20,7 @@ def prepare_context(request):
         for original in item['sources']:
             if not isinstance(original.get('content'), str) or not original['content'].strip():
                 continue
-            if original.get('read_depth') not in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description'):
+            if original.get('read_depth') not in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description', 'issue_text', 'release_notes', 'discussion_text'):
                 continue
             url = validate_url(original['url'])
             saved = copy.deepcopy(original)
