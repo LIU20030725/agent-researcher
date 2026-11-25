@@ -1,9 +1,9 @@
 ---
 name: local-research
-description: Start and inspect persistent local research tasks using the original GPT Researcher UI.
+description: Agent Researcher — 跨平台调研与可视化报告，保存草稿、研究项目和有来源依据的报告。
 ---
 
-This workflow is bundled inside the research plugin alongside its real MCP server and original GPT Researcher task viewer. Use the codex-research-local MCP tools. The launcher starts the local service if needed; do not replace the plugin task store with a chat-only answer.
+This workflow is bundled inside Agent Researcher alongside its real MCP server and original GPT Researcher task viewer. Use the codex-research-local MCP tools. The launcher starts the local service if needed; do not replace the plugin task store with a chat-only answer.
 
 ## Native GPT Researcher workflow (baseline 044)
 

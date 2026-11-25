@@ -1,7 +1,18 @@
 {
   "name": "codex-research-local",
-  "version": "0.2.0",
-  "description": "Local native research drafts, projects, saved progress and sourced reports (development preview; prepared local checkout required)",
+  "version": "0.2.1",
+  "description": "跨平台调研与可视化报告",
   "mcpServers": "./.mcp.json",
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Researcher",
+    "shortDescription": "跨平台调研与可视化报告",
+    "category": "Productivity",
+    "logo": "./assets/agent-researcher.png",
+    "composerIcon": "./assets/agent-researcher.png",
+    "composerIconDark": "./assets/agent-researcher.png",
+    "defaultPrompt": [
+      "帮我围绕一个主题开展跨平台调研，并生成有来源依据的可视化报告。"
+    ]
+  }
 }

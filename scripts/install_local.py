@@ -145,7 +145,7 @@ def content_for(check):
     files={prefix+'.codex-plugin/plugin.json':encoded(manifest),
            prefix+'skills/research/SKILL.md':(root/'skills/research/SKILL.md').read_bytes(),
            prefix+'.mcp.json':encoded({'mcpServers':{'codex-research-local':server}}),
-           '.agents/plugins/marketplace.json':encoded({'name':'research-codex-prepared','interface':{'displayName':'Research Codex Local Checkout'},'plugins':[{'name':'codex-research-local','source':{'source':'local','path':'./plugins/codex-research-local'},'policy':{'installation':'AVAILABLE','authentication':'ON_INSTALL'},'category':'Productivity'}]})}
+           '.agents/plugins/marketplace.json':encoded({'name':'research-codex-prepared','interface':{'displayName':'Agent Researcher 本地插件'},'plugins':[{'name':'codex-research-local','source':{'source':'local','path':'./plugins/codex-research-local'},'policy':{'installation':'AVAILABLE','authentication':'ON_INSTALL'},'category':'Productivity'}]})}
     from package_plugin import source_snapshot
     files.update({prefix+k:v for k,v in source_snapshot(root).items()})
     record={'schema_version':1,'kind':'local-checkout-reference-not-standalone',**check,

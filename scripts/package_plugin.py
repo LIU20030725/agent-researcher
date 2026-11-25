@@ -5,6 +5,7 @@ selected checkout's prepared environment. No state, credentials or dependencies
 are copied. Runtime readiness is separately checked by install_local.py.
 """
 import argparse
+import json
 from pathlib import Path
 
 
@@ -21,6 +22,20 @@ def source_snapshot(root):
         files[target]=path.read_bytes()
     if 'source/research_service/mcp_server.py' not in files and not any('mcp' in n for n in files):
         raise ValueError('Missing MCP source')
+    manifest=json.loads((root/'.codex-plugin/plugin.json').read_text(encoding='utf-8-sig'))
+    for key in ('logo', 'logoDark', 'composerIcon', 'composerIconDark'):
+        asset=manifest.get('interface', {}).get(key)
+        if asset is None:
+            continue
+        if not isinstance(asset, str) or not asset.startswith('./assets/') or '\\' in asset:
+            raise ValueError('Plugin artwork must be a local ./assets/ path')
+        relative=Path(asset)
+        if '..' in relative.parts:
+            raise ValueError('Redirected plugin artwork')
+        path=root/relative
+        if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root):
+            raise ValueError('Missing/redirected plugin artwork')
+        files[relative.as_posix()]=path.read_bytes()
     return files
 
 
