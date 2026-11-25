@@ -1,3 +1,4 @@
+import {nativeInlineCitations} from './nativeCitations';
 /** Presentation of recorded facts only; source failures never imply no results. */
 export type NativeRecord=Record<string,any>;
 const platformNames:Record<string,string>={web:'公开网页',arxiv:'arXiv 论文',openalex:'OpenAlex',github:'GitHub'};
@@ -15,7 +16,8 @@ export function nativeModelFailure(code:unknown):{message:string;detail?:string}
  if(typeof code==='string'&&/^api_http_\d{3}$/.test(code))return {message:'模型接口请求失败',detail:'HTTP 状态码：'+code.slice(-3)};
  return {message:'模型执行未完成'};
 }
-export function nativeCoverage(selected:string[],events:NativeRecord[],sources:NativeRecord[],status:string){
+export function nativeCoverage(selected:string[],events:NativeRecord[],sources:NativeRecord[],status:string,report?:string){
+ const cited=typeof report==='string'&&report.trim()?nativeInlineCitations(report,sources):null;
  return selected.map(platform=>{
    const records=events.filter(e=>e.platform===platform);
    const count=sources.filter(s=>s.platform===platform||(Array.isArray(s.observations)&&s.observations.some((o:NativeRecord)=>o.platform===platform))).length;
@@ -33,7 +35,8 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    else if(searches.length&&searches.every(e=>e.count===0))label='未取得可用资料';
    else if(attempted&&['pausing','paused'].includes(status))label=status==='paused'?'已暂停，保留已有进度':'正在暂停，在途请求可能收尾';
    else if(attempted)label=['queued','running'].includes(status)?'正在检索':'未记录读取结果';
-   return {platform,name:nativePlatformName(platform),count,label,failures};
+   const referenced=cited===null?null:sources.filter((source,index)=>cited.has(index)&&(source.platform===platform||(Array.isArray(source.observations)&&source.observations.some((o:NativeRecord)=>o.platform===platform)))).length;
+   return {platform,name:nativePlatformName(platform),count,label,failures,referenced,citationStatus:cited!==null?'known':report===undefined?'unknown':'no_report'};
  });
 }
 
