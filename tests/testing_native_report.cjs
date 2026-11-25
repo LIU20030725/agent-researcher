@@ -45,6 +45,43 @@ function load(file) {
   assert(exported.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("default-src 'none'"));
   assert.equal(exported.querySelectorAll('article h1,article h2,article h3,article h4').length, 5);
   assert(exported.querySelector('.sources').textContent.includes('original evidence'));
-  console.log(JSON.stringify({scope: 'actual TS markdown/sanitizer/export in local JSDOM; not browser or PDF acceptance', passed: ['sanitized report and standalone export', 'real source aliases only, no forged citation attributes', 'hierarchical heading parents', 'escaped title, source metadata and content']}, null, 2));
+  const {renderControlledDiagram, prepareControlledDiagrams} = load('lib/research/nativeDiagram.ts');
+  const graph = {kind: 'flow', title: '根据资料整理', nodes: [{id: 'a', label: '<script>alert(1)</script>'}, {id: 'b', label: '结果'}], edges: [{from: 'a', to: 'b', label: '</svg><img src=x onerror=alert(1)>'}], source_urls: ['https://example.org/alias']};
+  for (const kind of ['flow', 'mindmap', 'architecture']) {
+    const graphHtml = renderControlledDiagram(JSON.stringify({...graph, kind}), sources);
+    assert(graphHtml, kind + ' diagram was not rendered');
+    const graphDoc = new dom.window.DOMParser().parseFromString(graphHtml, 'text/html');
+    assert.equal(graphDoc.querySelectorAll('svg').length, 1);
+    assert.equal(graphDoc.querySelectorAll('script,img,iframe,foreignObject,image,use,animate').length, 0);
+    assert.equal(graphDoc.querySelectorAll('[onclick],[onerror],[onload]').length, 0);
+    assert.equal(graphDoc.querySelectorAll('svg a,svg [href],svg [xlink\\:href]').length, 0);
+    assert([...graphDoc.querySelectorAll('a[href]')].every(a => sourceLookup(sources)(a.getAttribute('href')) !== undefined));
+  }
+  for (const invalid of [{...graph, click: 'javascript:alert(1)'}, {...graph, source_urls: ['https://unknown.example/']}, {...graph, edges: [{from: 'a', to: 'missing'}]}, {...graph, nodes: [{id: 'a', label: 'one'}, {id: 'a', label: 'two'}]}, {...graph, nodes: [{id: 'a', label: 'one', href: 'https://evil.invalid'}]}]) {
+    assert.equal(renderControlledDiagram(JSON.stringify(invalid), sources), null);
+  }
+  const diagramMarkdown = '```research-diagram\n' + JSON.stringify(graph) + '\n```';
+  assert.equal(prepareControlledDiagrams(diagramMarkdown, sources).figures.length, 1);
+  const diagramReport = await renderNativeReport(diagramMarkdown, sources);
+  const diagramDoc = new dom.window.DOMParser().parseFromString(diagramReport.html, 'text/html');
+  assert.equal(diagramDoc.querySelectorAll('svg').length, 1);
+  assert.equal(diagramDoc.querySelectorAll('script,img,foreignObject').length, 0);
+  const {cachedNativeImages, embedCachedImages} = load('lib/research/nativeImages.ts');
+  const taskId = 'a'.repeat(32), requestId = 'b'.repeat(32);
+  const imageSource = {...sources[0], document_id: 'web:fixture', platform: 'web', content: 'Original read evidence'};
+  const candidate = {asset_id: 'c'.repeat(64), document_id: 'web:fixture', source_url: imageSource.url, url: 'https://example.org/image.png', caption: 'source image', status: 'discovered', visual_analysis: false};
+  const record = {image_request_id: requestId, task_id: taskId, asset_id: candidate.asset_id, status: 'cached', source_url: candidate.source_url, caption: 'source image', visual_analysis: false, content_path: '/api/native/images/' + requestId + '/content', candidate, sha256: 'd'.repeat(64), mime_type: 'image/png', width: 64, height: 64};
+  const images = cachedNativeImages(taskId, [imageSource], {candidates: [candidate], requests: [record]});
+  assert.equal(images.length, 1);
+  assert.equal(images[0].localUrl, '/api/local/api/native/images/' + requestId + '/content');
+  for (const change of [{status: 'running'}, {task_id: 'e'.repeat(32)}, {mime_type: 'image/svg+xml'}, {visual_analysis: true}, {width: 4000000}, {content_path: 'https://evil.invalid/image.png'}, {candidate: {...candidate, url: 'https://evil.invalid/other.png'}}, {source_url: 'https://unknown.example/'}]) {
+    assert.equal(cachedNativeImages(taskId, [imageSource], {candidates: [candidate], requests: [{...record, ...change}]}).length, 0);
+  }
+  assert.equal(cachedNativeImages(taskId, [{...imageSource, content: ''}], {candidates: [candidate], requests: [record]}).length, 0);
+  const previousFetch = global.fetch; let fetched = 0;
+  global.fetch = async () => {fetched++; throw Error('unexpected network');};
+  try {await assert.rejects(embedCachedImages([{...images[0], localUrl: 'https://evil.invalid/track'}])); assert.equal(fetched, 0);}
+  finally {global.fetch = previousFetch;}
+  console.log(JSON.stringify({scope: 'actual TS markdown/sanitizer/export in local JSDOM; not browser or PDF acceptance', passed: ['sanitized report and standalone export', 'real source aliases only, no forged citation attributes', 'hierarchical heading parents', 'escaped title, source metadata and content', 'controlled diagram types, escaped labels, strict schema and source-bound captions', 'only task/source-bound cached PNG paths display; export rejects remote fetch']}, null, 2));
   dom.window.close();
 })().catch(error => {console.error(error); process.exitCode = 1; dom.window.close();});
