@@ -35,3 +35,5 @@ root实际049发现已有报告节点被待确认草稿默认遮盖；React先�
 root实际049发现native共享旧设置。作者React先复现5旧页签失败，修为native及子路由仅“模型连接/后端”，legacy页保持原面板；API配置位置来自native_api.py真实RESEARCH_MODEL_CONFIG/default路径，不读密钥、不新增配置保存端点。codex状态路径仅initialize/account(read refreshToken=false)/model(list)，无thread/turn派发。模型状态错误可刷新；不让旧预算/文档/Tavily等控件误导native研究。
 
 补真实source_excluded/分项状态/检索路径中文，以及engine新api_unknown_finish_reason中文。脚本扩至10组exit0，包含路由双向切换、状态失败恢复与零POST、平台清单失败/恢复保留手选。第三轮typecheck通过；随后engine追加错误码后再typecheck一次通过。051独立构建目录与脚本默认已准备，050/049不覆盖。最终独立设置复验及051浏览器验收另记，不预先宣告通过。
+
+第三轮收尾：独立UI已4/4 exit0，包含真实SettingsDialog/NativeModelSettings及路由边界、迟到响应/单接口失败/刷新/后端check（证据归独立方）。源码freeze64af3e3，051 build session47462 exit0，BUILD_ID `zYX-fPzKmgl2ZsxSWgQQL`；日志`work/audit050-ui-build051.log` SHA256 `557237CFE60B442E6C698AB068877E99D11A75BF4D7864C3FD73A66B961EEC13`。Next自动补051类型目录。实际CheckOnly因PID5884仍监听3100而exit1，拒绝启动/切换，未匹配051。050/049 BUILD_ID均不变，051 CUA仍待root。
