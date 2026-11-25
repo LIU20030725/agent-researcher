@@ -3,7 +3,7 @@ export type NativeRecord=Record<string,any>;
 const platformNames:Record<string,string>={web:'公开网页',arxiv:'arXiv 论文',openalex:'OpenAlex',github:'GitHub'};
 export function registerNativePlatformLabels(rows:{id:string;label:string}[]){for(const row of rows)if(typeof row.id==='string'&&typeof row.label==='string')platformNames[row.id]=row.label;}
 export const nativePlatformName=(platform:unknown)=>typeof platform==='string'?(platformNames[platform]||platform):'来源未记录';
-const depths:Record<string,string>={full_text:'正文',webpage_text:'网页正文',page_text:'网页正文',text_excerpt:'网页正文节选',snippet:'搜索摘要',abstract:'摘要',metadata:'基础信息',search_excerpt:'搜索摘要（未读取正文）',unverified_search_excerpt:'搜索线索（未读取正文）'};
+const depths:Record<string,string>={post_text:'帖子正文',description:'视频简介',pdf_text_layer:'PDF 文本层',claims_and_abstract:'摘要及权利要求',full_text:'正文',webpage_text:'网页正文',page_text:'网页正文',text_excerpt:'网页正文节选',snippet:'搜索摘要',abstract:'摘要',metadata:'基础信息',search_excerpt:'搜索摘要（未读取正文）',unverified_search_excerpt:'搜索线索（未读取正文）'};
 export function nativeSourceDepth(source:NativeRecord){const depth=depths[source.read_depth]||'内容范围未记录';return depth+(source.content_truncated===true?' · 内容已截断':'')}
 export function nativeFailure(event:NativeRecord){
  const codes:Record<string,string>={not_implemented:'尚未接入原生研究',login_required:'需要登录',access_denied:'访问受限或需要验证',rate_limited:'平台限流',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足'};

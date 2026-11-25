@@ -34,7 +34,7 @@ export default function NativeActivity({task}: {task: {task_id: string; plan: Na
     setSnapshot(JSON.parse(JSON.stringify({event, sources: historySources(history), recordedCount: history.length}))); setPlanOpen(false);
   }
   const selected = snapshot?.event;
-  const knownDetails = selected ? [['研究问题', selected.query], ['实际检索词', selected.dispatched_query], ['标题', selected.title], ['结果数量', selected.count ?? selected.result_count], ['已存来源数', selected.source_count], ['模型', selected.model], ['提供方', selected.provider], ['接入状态', selected.event === 'platform_status' ? platformStateLabel(selected.state) : null], ['内容范围', selected.content_scope]].filter(([, value]) => value !== undefined && value !== null && value !== '') : [];
+  const knownDetails = selected ? [['研究问题', selected.query], ['实际检索词', selected.dispatched_query], ['标题', selected.title], ['结果数量', selected.count ?? selected.result_count], ['已存来源数', selected.source_count], ['模型', selected.model], ['提供方', selected.provider], ['接入状态', selected.event === 'platform_status' ? platformStateLabel(selected.state) : null], ['内容范围', selected.content_scope], ['请求计量', selected.request_accounting === 'tool_operation_internal_http_unknown' ? '来源操作（工具内部 HTTP 次数未知）' : null]].filter(([, value]) => value !== undefined && value !== null && value !== '') : [];
   return <details className="mt-5 text-sm" open={!task.report}>
     <summary className="cursor-pointer">研究过程 · {task.events.length} 条真实记录</summary>
     <div className="mt-4 grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
