@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "case": "transient_pause",
+      "passed": false,
+      "error": "PermissionError",
+      "elapsed_seconds": 0.0,
+      "status_before": "running",
+      "status_after": "pausing",
+      "sequence_after": 11,
+      "persistent_snapshot_unchanged": false
+    },
+    {
+      "case": "permanent_pause",
+      "passed": false,
+      "error": "PermissionError",
+      "elapsed_seconds": 0.0,
+      "status_before": "running",
+      "status_after": "pausing",
+      "sequence_after": 11,
+      "persistent_snapshot_unchanged": false
+    },
+    {
+      "case": "permanent_resume",
+      "passed": false,
+      "error": "PermissionError",
+      "elapsed_seconds": 0.0,
+      "status_before": "paused",
+      "status_after": "running",
+      "sequence_after": 11,
+      "persistent_snapshot_unchanged": false
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": "ff3e5d0a95935a758055f60b0bdd7f8d6bc7d9df27f2128859a61594af0585b5",
+  "scope": "actual Windows file sharing handles, isolated SQLite, synthetic held coroutine, no services"
+}

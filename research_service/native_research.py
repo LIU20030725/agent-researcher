@@ -6,6 +6,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import uuid
 from pathlib import Path
 from typing import Literal
@@ -215,8 +216,8 @@ class NativeResearch:
         cleanup_failed = False
         cancel_file = cancellation / 'cancel'
         self.controls[task_id] = cancellation / 'control.json'
-        self._write_control(self.get(task_id))
         try:
+            self._write_control(self.get(task_id))
             task = self.event(task_id, 'started')
             task['status'] = 'pausing' if task.get('pause_requested') else 'running'
             self.save(task)
@@ -339,8 +340,26 @@ class NativeResearch:
         path = self.controls.get(task['task_id'])
         if path is not None:
             temporary = path.with_suffix('.tmp')
-            temporary.write_text(json.dumps({'seq': task.get('control_seq', 0), 'paused': bool(task.get('pause_requested'))}), encoding='utf-8')
-            temporary.replace(path)
+            try:
+                temporary.write_text(json.dumps({'seq': task.get('control_seq', 0), 'paused': bool(task.get('pause_requested'))}), encoding='utf-8')
+                # Windows readers may briefly hold the destination without delete
+                # sharing. Keep atomic publication; never truncate a live control.
+                delays = (0.005, 0.01, 0.02, 0.04, 0.08)
+                for attempt in range(len(delays) + 1):
+                    try:
+                        temporary.replace(path)
+                        break
+                    except PermissionError as exc:
+                        if os.name != 'nt' or exc.winerror not in (5, 32, 33) or attempt == len(delays):
+                            raise
+                        time.sleep(delays[attempt])
+            except OSError:
+                raise NativeConflict('Worker control could not be delivered; the previous dispatch state was preserved. Retry the operation.') from None
+            finally:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
     def pause(self, task_id):
         task = self.get(task_id)
@@ -348,10 +367,10 @@ class NativeResearch:
             raise NativeConflict('Only a live research task can pause dispatch.')
         if task.get('pause_requested'):
             return task
-        task = self.event(task_id, 'pause_requested')
         task.update(status='pausing', pause_requested=True, control_seq=task.get('control_seq', 0) + 1)
-        self.save(task)
         self._write_control(task)
+        task['events'].append({'sequence': len(task['events']) + 1, 'time': now(), 'event': 'pause_requested'})
+        self.save(task)
         return self.get(task_id)
 
     def resume(self, task_id):
@@ -360,10 +379,10 @@ class NativeResearch:
             raise NativeConflict('Resume requires the same live worker; interrupted tasks require explicit continuation.')
         if not task.get('pause_requested'):
             return task
-        task = self.event(task_id, 'resume_requested')
         task.update(status='running', pause_requested=False, control_seq=task.get('control_seq', 0) + 1)
-        self.save(task)
         self._write_control(task)
+        task['events'].append({'sequence': len(task['events']) + 1, 'time': now(), 'event': 'resume_requested'})
+        self.save(task)
         return self.get(task_id)
 
     async def cancel(self, task_id):

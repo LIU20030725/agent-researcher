@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "case": "transient_pause",
+      "passed": true,
+      "error": null,
+      "elapsed_seconds": 0.0779999999795109,
+      "status_before": "running",
+      "status_after": "pausing",
+      "sequence_after": 11,
+      "persistent_snapshot_unchanged": false
+    },
+    {
+      "case": "permanent_pause",
+      "passed": true,
+      "error": "NativeConflict",
+      "elapsed_seconds": 0.15700000000651926,
+      "status_before": "running",
+      "status_after": "running",
+      "sequence_after": 10,
+      "persistent_snapshot_unchanged": true
+    },
+    {
+      "case": "permanent_resume",
+      "passed": true,
+      "error": "NativeConflict",
+      "elapsed_seconds": 0.15700000000651926,
+      "status_before": "paused",
+      "status_after": "paused",
+      "sequence_after": 10,
+      "persistent_snapshot_unchanged": true
+    },
+    {
+      "case": "unthrottled_200_transitions_with_real_reader",
+      "passed": true,
+      "reader_snapshots": 11163,
+      "reader_errors": [],
+      "control_errors": [],
+      "final_sequence": 210
+    }
+  ],
+  "network_attempts": [],
+  "source_sha256": {
+    "native_research.py": "bbb77ebe3f6c30accde55065ca9351b2a2b8e93364e372b0d98e4ba92f738263",
+    "native_dispatch.py": "f94d021c4f0a9ac2ccfcf5c8f1f1095b2cfc90587992019424b1b89d21dd42e2"
+  },
+  "scope": "actual Windows file sharing handles, isolated SQLite, synthetic held coroutine, no services"
+}
