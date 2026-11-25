@@ -20,6 +20,10 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
   const [showPlan,setShowPlan]=useState(true),[selectedDraftId,setSelectedDraftId]=useState('');
   const lock = useRef(false), draftNavigationLocked = useRef(false);
   const lockDraftNavigation = useCallback((locked:boolean) => {draftNavigationLocked.current=locked;}, []);
+  function refreshRecords() {
+    if (draftNavigationLocked.current) {setError('方案有未保存的选择或正在保存，请保存后刷新。'); return;}
+    setRefresh(value => value + 1);
+  }
   const storageKey = 'native-project:' + rootId;
   useEffect(() => {
     let id = initialNodeId && nativeIdPattern.test(initialNodeId) ? initialNodeId : '';
@@ -57,6 +61,9 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
         const result = await projectRequest<ResearchNodeDetail>('/nodes/' + selectedId);
         if (!disposed) {
           if (result.node.root_id !== rootId) {select(rootId); return;}
+          // Keep the mounted draft while its choices are being saved. A newer
+          // sibling draft from polling must not replace local pending edits.
+          if (draftNavigationLocked.current) return;
           setDetail(result);
           if (first) {setRename(result.node.title); setBaseTaskId(result.node.latest_readable?.task_id || [...result.versions].reverse().find(v => v.task_id)?.task_id || ''); first = false;}
         }
@@ -109,7 +116,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
   const previewDraft = node && showPlan ? pendingDraft : undefined;
   const taskVersions = detail?.versions.filter((v): v is ResearchTaskVersion => !!v.task_id) || [];
   return <main className="mx-auto max-w-[1800px] px-3 py-3 sm:px-5">
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-4"><Link href="/native/projects" onClick={event=>{if(draftNavigationLocked.current){event.preventDefault();setError('方案正在保存，请稍后离开。');}}} className="text-sm text-ink/60 hover:text-rubric">← 我的研究</Link><button type="button" onClick={() => setRefresh(v => v + 1)} className="text-xs text-ink/55 underline underline-offset-4">刷新记录</button></div>
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-4"><Link href="/native/projects" onClick={event=>{if(draftNavigationLocked.current){event.preventDefault();setError('方案正在保存，请稍后离开。');}}} className="text-sm text-ink/60 hover:text-rubric">← 我的研究</Link><button type="button" onClick={refreshRecords} className="text-xs text-ink/55 underline underline-offset-4">刷新记录</button></div>
     <header className="mb-3 flex min-w-0 items-center gap-3"><h1 title={root?.title} className="min-w-0 truncate font-display text-xl">{root?.title || '研究项目'}</h1><span className="shrink-0 text-xs text-ink/50">研究地图</span></header>
     {error && <p role="alert" className="mb-5 text-sm text-rubric">{error}</p>}
     {loading ? <p role="status" className="py-12 text-sm">正在读取研究关系…</p> : <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_260px] xl:grid-cols-[minmax(0,1fr)_320px]">
