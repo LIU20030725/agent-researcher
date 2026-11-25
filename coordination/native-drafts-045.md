@@ -45,14 +45,16 @@
 | ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 未实现原生路由；逐站能力未验证 | 043清单 |
 | ⑦ OpenAlex | 已验证匿名basic Works题录/摘要协议及GPTR消费离线；实时连通未验证，全文/分页未实现 | openalex_public.py、native_worker.py |
 | ⑦ IEEE/ACM/Springer/ScienceDirect | 未实现原生路由；逐站能力未验证 | native_platforms.py |
-| ⑦ 专利OPS/Espacenet/CNIPA/Google/WIPO | 已有部分独立适配，原生路由未实现；账号/逐站验证缺口保留 | patents.py、patents_public.py |
+| ⑦ Google Patents / EPO OPS | 已验证原生adapter及GPTR消费离线；Google需显式启用，OPS需免费非付费账号配置；实时未测 | native_patents.py、native_worker.py |
+| ⑦ Espacenet/CNIPA/WIPO | 原生接入未实现，登录/逐站能力缺口保留，不用其他平台代替 | native_platforms.py |
 | ⑦ MediaCrawler B站/抖音/小红书/知乎 | 未实现约定路线；旧B站适配不等同该路线 | bilibili.py、bilibili_raw.py |
 | ⑦ 微信公众号发现/读取 | 未实现专门路线；网页链接不算直连 | web.py |
-| ⑦ X twscrape | 未实现约定路线；旧X模块不等同该路线；账号验证受限 | x.py |
-| ⑦ YouTube yt-dlp基础信息 | 未实现约定路线；旧官方/public适配不等同该路线 | youtube.py、youtube_public.py |
+| ⑦ X twscrape | adapter已实现并通过实装库假边界检查；原生集成中，账号/网络未测 | native_x.py、native_social_tools.py |
+| ⑦ YouTube yt-dlp基础信息 | adapter已实现并通过实装库假边界检查；原生集成中，实时未测，禁下载/字幕/评论 | native_youtube.py、native_social_tools.py |
 | ⑦ GitHub仓库/README | 已验证匿名REST协议及GPTR消费离线，实时连通未验证 | github_public.py、native_worker.py |
 | ⑦ GitHub Issues/Discussions/Releases | 未实现；未因仓库通路抹掉分项缺口 | native_platforms.py |
-| ⑦ 企业披露/统计/政策/采购/行业产品 | 未实现逐站适配；通用网页补充不称直连 | 043清单 |
+| ⑦ 企业披露/统计/政策/采购/行业产品：指定站点 | 26条site_discovery纯路由已验证；原生集成中，不是站内检索或官方数据API | native_site_routes.py |
+| ⑦ 官方统计/披露/采购数据API | 未实现，站点发现不覆盖这些分项 | 043清单 |
 | ⑦ 全范围registry/availability | 已实现52渠道清单与真实状态；未实现渠道明确not_implemented，全不可用不派模型 | native_platforms.py |
 | ⑦ 凭据配置、失败与内容层级 | 已实现现有4渠道部分：匿名路线不读取凭据，429任务内停止；其余登录配置及驱动未实现 | native_worker.py及各适配器 |
 | ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
@@ -92,3 +94,11 @@
 图片/图解tests cc85c6e：后端5组与前端6组通过，0网络。后续平台并行ownership：native_drafts_tests独占新native_x.py/native_youtube.py/native_social_tools.py及相关tests，负责twscrape/yt-dlp；backend不得编辑这些文件直至handoff，继续其他research_service(专利/MediaCrawler/集成)；frontend独占frontend。
 
 平台后续ownership扩展：frontend在图片build提交后独占新research_service/native_site_routes.py及对应新tests，负责043允许的指定站点网页发现纯路由（必须site_discovery标识，非平台原生搜索）；backend不得碰该文件直至handoff，负责集成/专利/MediaCrawler；social agent仍独占其3个新模块。社交依赖本地安装仅新增固定包（twscrape0.21.1/yt-dlp2026.11.23等），未升级既有GPTR/httpx/pydantic。
+
+图片后端0b2cadd；平台/图片/结构图前端9ea2564。前端相关JSDOM安全回归、typecheck与优化build通过，BUILD_ID lK2ofIDBgdbXdwb3GMpb9；图文真实浏览器未验证。
+
+讨论中设计约束（未批准布局重写）：项目research node与报告version/task及内部section身份分开；文章heading不创建研究child。将来双击报告内部图/文章章节联动仍待用户确认，当前只保留分离设计，不移植ReasonGraph/新增Claude依赖。
+后续ownership：frontend独占scripts/package_plugin.py、scripts/install_local.py、.codex-plugin/plugin.json、plugins/源码副本及其新tests，核对新MCP/skills分发与排除敏感状态；不修改已安装cache、不杀宿主。backend保留research_service与skills/research、集中配置依赖说明；social agent继续GitHub分项模块。
+
+
+新交付：social18517ac/cac47f2，5组实装库fake边界检查；专利b1ad72c，root独立执行patents4组+platforms11组通过，无网络；站点ed4f596(26条)8组纯路由检查；PDF f9e64ef 7组真实合成文档解析。后端当前按social→site→PDF接原生，随后MediaCrawler。GitHub内容分项由social agent新文件单独实现。
