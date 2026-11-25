@@ -35,12 +35,12 @@
 | ③ 步骤快照回看 | 未实现完整交互：已有持久事件列表 | native_research.py、NativeScreen.tsx |
 | ③ 取消 | 已验证：既有进程树离线/握手；保留成果 | owned_job.py、native_research.py |
 | ③ 中断恢复/继续 | 未实现原生继续：恢复只标记interrupted，不自动重派发 | native_research.py |
-| ④ 分类、收藏、最近、全局搜索完整路径、根计数 | 未实现，当前开发模块 | 拟native_projects.py |
-| ⑤ 根/子独立报告及同题版本 | 未实现，当前开发模块 | 拟native_projects.py |
-| ⑤ 明确汇总并绑定子版本 | 未实现，当前开发模块；不能只存元数据称已综合 | 拟native_projects.py/native_worker.py |
-| ⑤ 子研究继承可修改范围、父证据出处 | 未实现，当前开发模块 | 拟native_projects.py |
-| ⑤ 返回恢复画布 | 未实现，当前开发模块 | frontend/native |
-| ⑥ 研究地图折叠/平移/缩放/报告联动 | 未实现，当前开发模块 | frontend/native |
+| ④ 分类、收藏、最近、全局搜索完整路径、根计数 | 已验证隔离协议，界面待验证 | native_projects.py、ProjectLibrary.tsx |
+| ⑤ 根/子独立报告及同题版本 | 已验证隔离协议；精确task绑定，不改父报告 | native_projects.py |
+| ⑤ 明确汇总并绑定子版本 | 已验证快照与真实GPTR离线写作消费；真实模型效果待验证 | native_projects.py、native_context.py、native_worker.py |
+| ⑤ 子研究继承可修改范围、父证据出处 | 已验证隔离协议与离线GPTR消费；手选锁保留 | native_projects.py、native_context.py |
+| ⑤ 返回恢复画布 | 已实现待验证：sessionStorage | ProjectScreen.tsx、ResearchMap.tsx |
+| ⑥ 研究地图折叠/平移/缩放/报告联动 | 已实现待验证：真实节点接口，无静态假数据 | ResearchMap.tsx、ProjectScreen.tsx |
 | ⑦ 网页/arXiv原生路由及内容范围 | 已验证：既有Codex/论文样本；API网页限流/超时外部阻塞 | native_worker.py、arxiv.py |
 | ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 未实现原生路由；逐站能力未验证 | 043清单 |
 | ⑦ OpenAlex/IEEE/ACM/Springer/ScienceDirect | 未实现原生路由；逐站能力未验证 | 043清单 |
@@ -62,3 +62,8 @@
 ## 当前下一模块所有权
 
 沿用同三名子Agent：backend owns research_service/、skills/research/；frontend owns frontend/；tests owns tests/。项目研究树先对齐契约并实现真实持久数据，不等浏览器启动。root维护本台账及审查。只提交各自文件。
+
+
+项目后端 b6330e6；测试 8a82c03、5a1d8f1：7组项目协议+9组草稿回归，真实上游GPTR/假外部边界消费检查6.8秒通过、零网络。前端项目地图构建中。下一模块：结构化层级提纲、独立API网页对话；仍三子Agent互斥所有权。
+
+项目界面 8b81e4a：/native/projects 分类收藏最近搜索；/native/projects/[id] 地图/版本/子研究/重做/汇总。前端typecheck与优化build通过，BUILD_ID X3976ZvBf2dRfQ_ZWCvpe；未启动服务，交互待验证。
