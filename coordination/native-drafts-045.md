@@ -95,3 +95,5 @@
 最终集成：df0997f 10次MockTransport HTTP与source_started一致，3保存来源；日期范围外DOI不发Crossref，未知保unknown；SEC提交日与统计期间分离；核对差异/429不覆盖原证据，复用保元数据且旧snapshot不变。823ad85仅PDF代理35s，f149aea MCP pause/resume拒未知参数。地域仅模型约束与not_evaluated，不称自动核实。
 
 冻结应用代码f149aea；最终构建JorJLvGqyZTlWExsdJ_jP通过。审阅包work/plugin-review-freeze-f149aea-20261125（74文件，tree SHA256 492fc630ebc92bf89b2830876396a6e2bb9b0dd038b785217e82c9749b092979），对应json记录；source-review-only-not-installed，非运行部署或独立可安装发行物。应用/前端/skills/scripts tracked干净，仅原历史2份tracked修改保留。
+
+CNIPA只读核对：官方2025-05-21答复要求免费注册登录检索/下载（https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=494044）；2025-06-27 API咨询指向注册数据服务，未提供已验证检索API契约（https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=496965）。因此在线适配仍未实现且缺认证/检索/详情契约，不是填配置即接通。自然人可注册；不称必须机构授权。官方导出本地导入仅候选后续，未冒充在线检索，未新增未确认产品流程。
