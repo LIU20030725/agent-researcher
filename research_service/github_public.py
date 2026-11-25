@@ -5,6 +5,7 @@ https://docs.github.com/en/rest/repos/contents#get-a-repository-readme
 import base64
 import binascii
 import re
+import inspect
 from urllib.parse import urlsplit
 from .public_json import PublicJSON
 from .bilibili import SourceError
@@ -12,9 +13,16 @@ from .storage import now
 
 
 class GitHubPublic:
-    def __init__(self, transport=None):
+    def __init__(self, transport=None, request_event=None):
+        self.request_event = request_event
         self.http = PublicJSON('https://api.github.com', transport, {'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10'})
         self.candidates = {}
+
+    async def _event(self, operation, query, path):
+        if self.request_event:
+            result = self.request_event(operation, query, 'https://api.github.com' + path)
+            if inspect.isawaitable(result):
+                await result
 
     @staticmethod
     def _repo(value):
@@ -25,6 +33,7 @@ class GitHubPublic:
     async def search(self, query, limit=3):
         if not isinstance(query, str) or not query.strip() or len(query) > 256 or type(limit) is not int or not 1 <= limit <= 5:
             raise SourceError('failed', 'GitHub needs a concise repository query and 1–5 results.')
+        await self._event('search', query, '/search/repositories')
         data = await self.http.get('/search/repositories', {'q': query, 'per_page': limit, 'page': 1})
         if not isinstance(data.get('items'), list):
             raise SourceError('failed', 'Malformed repository search response.')
@@ -49,6 +58,7 @@ class GitHubPublic:
         prior = self.candidates.get((repo, query))
         if not prior:
             raise SourceError('failed', 'README must belong to a result of this exact search.')
+        await self._event('read', query, '/repos/' + repo + '/readme')
         data = await self.http.get('/repos/' + repo + '/readme')
         parsed = urlsplit(data.get('html_url') or '')
         if parsed.scheme != 'https' or parsed.netloc != 'github.com' or not parsed.path.startswith('/' + repo + '/blob/') or parsed.query or parsed.fragment:
