@@ -1,14 +1,41 @@
-"""Build the small local-dev plugin; never copies state, secrets or dependencies."""
-import json
-from pathlib import Path
-import shutil
+"""Build an auditable local-checkout reference, never an installed-cache update.
 
-root = Path(__file__).resolve().parents[1]
-package = root / 'plugins/codex-research-local'
-(package / '.codex-plugin').mkdir(parents=True, exist_ok=True)
-(package / 'skills/research').mkdir(parents=True, exist_ok=True)
-shutil.copyfile(root / '.codex-plugin/plugin.json', package / '.codex-plugin/plugin.json')
-shutil.copyfile(root / 'skills/research/SKILL.md', package / 'skills/research/SKILL.md')
-command = str(root / '.venv/Scripts/python.exe')
-(package / '.mcp.json').write_text(json.dumps({'mcpServers': {'codex-research-local': {'command': command, 'args': ['-m', 'research_service.launcher']}}}, ensure_ascii=False, indent=2), encoding='utf-8')
-print(str(package))
+The bundled Python sources are an integrity snapshot; MCP intentionally runs the
+selected checkout's prepared environment. No state, credentials or dependencies
+are copied. Runtime readiness is separately checked by install_local.py.
+"""
+import argparse
+from pathlib import Path
+
+
+def source_snapshot(root):
+    root=Path(root).resolve()
+    names=[p for p in (root/'research_service').rglob('*.py') if '__pycache__' not in p.parts]
+    names += [p for p in (root/'skills/research').rglob('*.md')]
+    files={}
+    for path in sorted(names):
+        if not path.resolve().is_relative_to(root) or path.is_symlink():
+            raise ValueError('Redirected package source')
+        relative=path.relative_to(root).as_posix()
+        target=relative if relative.startswith('skills/') else 'source/'+relative
+        files[target]=path.read_bytes()
+    if 'source/research_service/mcp_server.py' not in files and not any('mcp' in n for n in files):
+        raise ValueError('Missing MCP source')
+    return files
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',required=True,help='New review-only directory; never installed cache')
+    args=parser.parse_args()
+    root=Path(__file__).resolve().parents[1]
+    from dependency_provenance import validate_source_checkout, validate_upstream
+    from install_local import prepare
+    validate_source_checkout(root)
+    check={'checkout':str(root),'python':str(root/'.venv/Scripts/python.exe'),
+           'readiness':'source-review-only; environment not validated; not installation-ready',
+           'upstream_provenance':validate_upstream(root)}
+    prepare(check,Path(args.output))
+    print(str(Path(args.output).resolve()))
+
+if __name__=='__main__':main()

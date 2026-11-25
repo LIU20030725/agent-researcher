@@ -4,16 +4,33 @@ from pathlib import Path
 LOCKS=('requirements.lock.txt','requirements.gptr.lock.txt','requirements.build.lock.txt','requirements.artifacts.lock.txt')
 UV_VERSION='0.11.21'
 PIN='ddd4db36208d9c8e49f3b2436efda97baecb5433'
+PATCHED_PIN='add18cdd5e3efbd8da61b0ceaa306918ed6726b5'
+
+def validate_upstream(root):
+ root=Path(root).resolve(); upstream=root/'upstream'
+ lock=json.loads((root/'upstream.lock.json').read_text(encoding='utf-8-sig'))
+ if lock.get('commit')!=PIN or lock.get('base_commit')!=PIN or lock.get('patched_commit')!=PATCHED_PIN:raise ValueError('Wrong upstream lock pins')
+ def git(*args):return subprocess.check_output(['git','-C',str(upstream),*args])
+ if Path(git('rev-parse','--show-toplevel').decode().strip()).resolve()!=upstream:raise ValueError('Upstream must be its own Git root')
+ if git('rev-parse','HEAD').decode().strip()!=PATCHED_PIN:raise ValueError('Wrong upstream HEAD')
+ if git('status','--porcelain','--untracked-files=no').strip():raise ValueError('Modified tracked upstream')
+ subprocess.run(['git','-C',str(upstream),'merge-base','--is-ancestor',PIN,PATCHED_PIN],check=True,capture_output=True)
+ patch=lock.get('patch',{}); name=patch.get('path')
+ if name!='patches/gpt-researcher-native-provider-retry.patch':raise ValueError('Unexpected upstream patch path')
+ path=root/name
+ if not path.is_file() or not path.resolve().is_relative_to(root):raise ValueError('Missing/redirected upstream patch')
+ actual=git('diff','--binary','--no-ext-diff',PIN,PATCHED_PIN)
+ if path.read_bytes()!=actual or hashlib.sha256(actual).hexdigest()!=patch.get('sha256'):raise ValueError('Upstream patch digest/content mismatch')
+ return {'base_commit':PIN,'patched_commit':PATCHED_PIN,'patch':patch}
+
 def validate_source_checkout(root):
+ root=Path(root).resolve()
  if Path(subprocess.check_output(['git','-C',str(root),'rev-parse','--show-toplevel'],text=True,encoding='utf-8').strip()).resolve()!=root:raise ValueError('Selected checkout must be its Git root')
- if json.loads((root/'upstream.lock.json').read_text(encoding='utf-8-sig')).get('commit')!=PIN:raise ValueError('Wrong upstream lock pin')
- upstream=root/'upstream'
- if Path(subprocess.check_output(['git','-C',str(upstream),'rev-parse','--show-toplevel'],text=True,encoding='utf-8').strip()).resolve()!=upstream:raise ValueError('Upstream must be its own Git root')
- if subprocess.check_output(['git','-C',str(upstream),'rev-parse','HEAD'],text=True,encoding='utf-8').strip()!=PIN:raise ValueError('Wrong upstream HEAD; no build permitted')
- if subprocess.check_output(['git','-C',str(upstream),'status','--porcelain','--untracked-files=no'],text=True,encoding='utf-8').strip():raise ValueError('Modified tracked upstream; no build permitted')
+ validate_upstream(root)
  for name in ('research_service/__init__.py','research_service/launcher.py','upstream/gpt_researcher/__init__.py','upstream/frontend/index.html'):
   p=root/name
   if not p.is_file() or not p.resolve().is_relative_to(root):raise ValueError('Missing/redirected build source: '+name)
+
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def normalized(name):return re.sub(r'[-_.]+','-',name).lower()
 def pins(root):
@@ -58,7 +75,7 @@ def pins(root):
  return result
 
 def source_files(root):
- files=set(LOCKS)|{'requirements.build.artifacts.lock.txt'}|{'pyproject.toml','upstream.lock.json','.codex-plugin/plugin.json','scripts/install_local.py','scripts/rebuild_local.py','scripts/dependency_provenance.py'}
+ files=set(LOCKS)|{'requirements.build.artifacts.lock.txt'}|{'pyproject.toml','upstream.lock.json','.codex-plugin/plugin.json','scripts/install_local.py','scripts/rebuild_local.py','scripts/dependency_provenance.py','scripts/package_plugin.py','patches/gpt-researcher-native-provider-retry.patch'}
  for folder in ('research_service','skills'):
   files.update(p.relative_to(root).as_posix() for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
  tracked=subprocess.check_output(['git','-C',str(root/'upstream'),'ls-files','-z']).decode().split('\0')

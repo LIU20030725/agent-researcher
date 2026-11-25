@@ -14,7 +14,7 @@ import subprocess
 import sys
 import tempfile
 
-from dependency_provenance import pins, source_files, verify_versions, sha
+from dependency_provenance import pins, source_files, verify_versions, sha, validate_upstream, PATCHED_PIN
 
 PIN = 'ddd4db36208d9c8e49f3b2436efda97baecb5433'
 PROBE = r'''
@@ -66,15 +66,9 @@ def validate_checkout(checkout, python=None):
         file=checkout/relative
         if not file.is_file() or not file.resolve().is_relative_to(checkout):
             raise InstallError('Required checkout file missing/outside checkout: '+relative)
-    lock=json.loads((checkout/'upstream.lock.json').read_text(encoding='utf-8-sig'))
-    if lock.get('commit') != PIN: raise InstallError('Unsupported upstream pin in lock; expected '+PIN)
+    try: upstream_provenance=validate_upstream(checkout)
+    except ValueError as exc: raise InstallError(str(exc)) from None
     upstream=checkout/'upstream'
-    upstream_top=Path(run([git,'-C',str(upstream),'rev-parse','--show-toplevel'],cwd=checkout)).resolve()
-    if upstream_top != upstream.resolve(): raise InstallError('upstream must have its own verified Git checkout.')
-    actual=run([git,'-C',str(upstream),'rev-parse','HEAD'],cwd=checkout)
-    if actual != PIN: raise InstallError('Wrong upstream commit: expected '+PIN+', found '+actual)
-    if run([git,'-C',str(upstream),'status','--porcelain','--untracked-files=no'],cwd=checkout):
-        raise InstallError('Pinned upstream has tracked modifications; restore/review them before packaging.')
     python=Path(python).resolve(strict=True) if python else (checkout/'.venv/Scripts/python.exe').resolve(strict=True)
     if not python.is_file(): raise InstallError('Selected Python executable is missing.')
     requirements={}
@@ -106,14 +100,14 @@ def validate_checkout(checkout, python=None):
     receipt_path=python.parent.parent/'research-build-record.json'
     if not receipt_path.is_file(): raise InstallError('Missing verified rebuild receipt; explicitly run scripts/rebuild_local.py into a new venv. Installer downloads nothing.')
     receipt=json.loads(receipt_path.read_text(encoding='utf-8-sig'))
-    if receipt.get('schema_version')!=1 or receipt.get('upstream_commit')!=PIN or Path(receipt.get('checkout','')).resolve()!=checkout or Path(receipt.get('venv','')).resolve()!=python.parent.parent:
+    if receipt.get('schema_version')!=1 or receipt.get('upstream_commit')!=PATCHED_PIN or Path(receipt.get('checkout','')).resolve()!=checkout or Path(receipt.get('venv','')).resolve()!=python.parent.parent:
         raise InstallError('Build receipt identity mismatch.')
     if receipt.get('source_files')!=source_files(checkout):raise InstallError('Source/lock/build files changed since verified rebuild; rebuild explicitly.')
     snapshot=json.loads(run([str(python),'-I',str(checkout/'scripts/dependency_provenance.py')],cwd=checkout,timeout=600))
     try: verify_versions(snapshot,requirements)
     except ValueError as exc: raise InstallError(str(exc)) from None
     if snapshot!=receipt.get('environment'):raise InstallError('Installed dependency files changed since verified rebuild.')
-    return {'build_record':receipt,'build_record_sha256':sha(receipt_path),'checkout':str(checkout),'python':str(python),'upstream_commit':PIN,'python_version':info['python'],'dependencies_checked':len(requirements)}
+    return {'build_record':receipt,'build_record_sha256':sha(receipt_path),'checkout':str(checkout),'python':str(python),'upstream_commit':PATCHED_PIN,'upstream_provenance':upstream_provenance,'python_version':info['python'],'dependencies_checked':len(requirements)}
 
 
 def content_for(check):
@@ -126,6 +120,8 @@ def content_for(check):
            prefix+'skills/research/SKILL.md':(root/'skills/research/SKILL.md').read_bytes(),
            prefix+'.mcp.json':encoded({'mcpServers':{'codex-research-local':{'command':check['python'],'args':['-m','research_service.launcher']}}}),
            '.agents/plugins/marketplace.json':encoded({'name':'research-codex-local','interface':{'displayName':'Research Codex Local Checkout'},'plugins':[{'name':'codex-research-local','source':{'source':'local','path':'./plugins/codex-research-local'},'policy':{'installation':'AVAILABLE','authentication':'ON_INSTALL'},'category':'Productivity'}]})}
+    from package_plugin import source_snapshot
+    files.update({prefix+k:v for k,v in source_snapshot(root).items()})
     record={'schema_version':1,'kind':'local-checkout-reference-not-standalone',**check,
             'files':{k:hashlib.sha256(v).hexdigest() for k,v in files.items()},'state_policy':'state stays in checkout; never copied or deleted'}
     files['local-install-record.json']=encoded(record)

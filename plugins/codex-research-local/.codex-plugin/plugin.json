@@ -1,7 +1,7 @@
 {
   "name": "codex-research-local",
   "version": "0.1.0",
-  "description": "Local research tasks with original GPT Researcher UI and bounded public source access (development preview)",
+  "description": "Local native research drafts, projects, saved progress and sourced reports (development preview; prepared local checkout required)",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/"
 }
