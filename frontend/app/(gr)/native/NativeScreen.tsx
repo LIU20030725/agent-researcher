@@ -2,13 +2,14 @@
 import Link from 'next/link';
 import {useEffect,useRef,useState} from 'react';
 import {api} from '@/lib/research/local';
+import {nodeHref} from '@/lib/research/nativeProjects';
 import {markdownToHtml} from '@/helpers/markdownHelper';
 import {ErrorNotice} from '../_components/SystemNotice';
 import {nativeCoverage,nativeFailure,nativeModelFailure,nativePlatformName,nativeSourceDepth} from '@/lib/research/nativePresentation';
 
 type Plan={query:string;purpose:string;outline:string[];sources:string[];report_type:string;language:string;max_results:number;region?:string;date_from?:string|null;date_to?:string|null;hard_conditions?:string[];exclusions?:string[]};
 type SavedPlan={plan_id:string;plan_hash:string;plan:Plan};
-type Task={task_id:string;status:string;plan:Plan;model:string;provider?:'codex'|'api';report:string;error?:string;model_calls:number;source_calls:number;events:Record<string,any>[];sources:Record<string,any>[]};
+type Task={node?:{node_id:string;root_id:string;title:string};task_id:string;status:string;plan:Plan;model:string;provider?:'codex'|'api';report:string;error?:string;model_calls:number;source_calls:number;events:Record<string,any>[];sources:Record<string,any>[]};
 const modes:Record<string,string>={research_report:'标准调研',detailed_report:'详细报告',deep:'深入研究'};
 const idPattern=/^[a-f0-9]{32}$/;
 const input='w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric';
@@ -19,7 +20,7 @@ function eventLabel(name:string){return eventNames[name]||eventNames[name.replac
 function safeUrl(value:unknown){try{const u=new URL(String(value));return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null}catch{return null}}
 function message(error:unknown){return error instanceof Error?error.message:'请求未完成，请稍后重试。'}
 
-export default function NativeScreen({planId,taskId}:{planId?:string;taskId?:string}){
+export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:string;taskId?:string;rootId?:string;nodeId?:string}){
  const [plan,setPlan]=useState<SavedPlan|null>(null),[task,setTask]=useState<Task|null>(null);
  const [models,setModels]=useState<{id:string;display_name:string}[]>([]),[model,setModel]=useState('');
  const [provider,setProvider]=useState<'codex'|'api'>('codex'),[apiStatus,setApiStatus]=useState<Record<string,any>|null>(null),[reportType,setReportType]=useState('research_report');
@@ -46,7 +47,7 @@ export default function NativeScreen({planId,taskId}:{planId?:string;taskId?:str
  const coverage=task?nativeCoverage(task.plan.sources,task.events,task.sources,task.status):[];
  const navigation=<nav aria-label="报告目录" className="space-y-2 text-sm">{toc.map(item=><a key={item.id} href={'#'+item.id} onClick={()=>setSelected(item.id)} aria-current={selected===item.id?'location':undefined} className={'block border-l py-1 pl-3 '+(selected===item.id?'border-rubric text-rubric':'border-ink/15 text-ink/65')} style={{marginLeft:Math.max(0,item.level-1)*10}}>{item.text}</a>)}</nav>;
  return <main className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8">
-   <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/20 pb-4"><Link href="/" className="text-sm text-ink/60 hover:text-rubric">← 返回首页</Link><span className="text-xs text-ink/60">GPT Researcher · 研究</span></div>
+   <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/20 pb-4"><Link href={task?.node?nodeHref(task.node):rootId&&nodeId&&idPattern.test(rootId)&&idPattern.test(nodeId)?nodeHref({root_id:rootId,node_id:nodeId}):"/native"} className="text-sm text-ink/60 hover:text-rubric">← {task?.node||(rootId&&nodeId)?"返回研究地图":"研究方案"}</Link><span className="text-xs text-ink/60">GPT Researcher · 研究</span></div>
    <ErrorNotice issue={error}/>
    {loading?<p role="status" className="py-12">正在读取研究记录…</p>:!current?<section className="mx-auto max-w-xl py-12"><h1 className="font-display text-3xl">确认研究方案</h1><p className="mt-5 text-sm text-ink/65">在 Agent 对话中确定问题和提纲，再打开 Agent 提供的方案链接。</p><form className="mt-8 flex gap-3" onSubmit={e=>{e.preventDefault();if(idPattern.test(openId.trim()))location.assign('/native?plan_id='+openId.trim());else setError('请输入有效的方案编号。')}}><label className="flex-1"><span className="sr-only">已保存的方案编号</span><input className={input} placeholder="已保存的方案编号" value={openId} onChange={e=>setOpenId(e.target.value)}/></label><button className="gr-btn" type="submit">打开方案</button></form></section>:<>
    <header className="mb-8"><p className="mb-3 text-xs text-rubric">{task?(statusNames[task.status]||'状态待确认'):'待确认方案'}</p><h1 className="font-display text-[clamp(1.8rem,4vw,3rem)] leading-tight">{current.query}</h1>{current.purpose&&<p className="mt-4 max-w-3xl text-ink/70">{current.purpose}</p>}<Constraints plan={current}/></header>

@@ -86,6 +86,7 @@ export function TopBar() {
   const links = useLinks();
   const navItems = [
     { href: links.home, label: "新建研究", short: "新建" },
+    { href: '/native/projects', label: "我的研究", short: "研究" },
     { href: links.archive, label: "归档", short: "归档" },
     { href: 'https://docs.gptr.dev', label: "文档", short: "文档" },
   ];

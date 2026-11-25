@@ -16,7 +16,7 @@ export default function DraftLibrary() {
     return () => {live = false;};
   }, [refresh]);
   return <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8">
-    <Link href="/" className="text-sm text-ink/60 hover:text-rubric">← 返回首页</Link>
+    <Link href="/native/projects" className="text-sm text-ink/60 hover:text-rubric">← 我的研究</Link>
     <header className="mt-10 border-b border-ink/20 pb-6">
       <h1 className="font-display text-3xl">研究方案</h1>
       <p className="mt-4 text-sm text-ink/65">在 Agent 对话中整理问题和提纲，在这里查看草稿、选择范围并确认开始。</p>
