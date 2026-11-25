@@ -370,7 +370,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False) and (platform != 'sec' or sec_api)
                     if platform == 'sec':
                         event('source_route_selected', platform='sec', access_mode='official_api' if sec_api else 'site_discovery', native_search=False)
-                    if not request_managed:
+                    if not request_managed and platform != 'arxiv':
                         await gate.wait()
                         event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
                     try:
@@ -452,6 +452,8 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                 raise ValueError('invalid_arxiv_query')
                             event('query_translated', platform='arxiv', query=query, dispatched_query=translated)
                             retrieval_vocabulary.add(translated)
+                            await gate.wait()
+                            event('source_started', platform='arxiv', query=query, operation='search', request_accounting='source_operation')
                             docs = await arxiv_factory().request({'search_query': translated, 'start': 0, 'max_results': limit})
                             for doc in docs:
                                 doc['provenance'] = 'arxiv_atom_api'

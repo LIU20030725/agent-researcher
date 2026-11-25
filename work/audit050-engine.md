@@ -35,3 +35,13 @@ root 授权仅修 `tests/testing_phase1_api_provider.py` 的事件定位断言�
 root 授权后修复：`detailed_type` 可选 on_fragment 回调，默认不暴露未校验正文（保留旧分支测试安全契约）；worker 的回调只保留有已存引用且无陌生 URL 的章节，发 `research_branch_fragment(markdown, question, validation='pending_final_report', final_report=False)`，branch_id 沿真实上下文，sequence/time 由持久层赋值。无引用/陌生引用只发拒绝诊断，不含正文。终态和 task.report 不变，最终报告校验不删除历史阶段片段。
 
 `--fragments` 在实际 GPTR 详细研究完成章节后让 fake model 结论失败：修复前断言“completed chapter lost”失败；修复后 replay worker 事件至实际 NativeResearch.run（仅进程边界 fake），临时 SQLite 回读保留准确 markdown/branch_id，task.status=failed、report=''，未冒充最终成功。另测陌生引用章节只有拒绝记录而无片段/泄漏地址。原有分支并发归属/默认不暴露 UNCHECKED_BODY 两项通过；三模式×provider 六项复验通过。标准/深入单次写作在返回前的流式保存仍未实现，此次只保完整返回的详细章节。
+
+## 第 2 轮续查：平台与复用
+
+`--platforms` 使用真实 OpenAlexPublic + MockTransport：同时选择 openalex/x/epo_ops/wipo，四者各有明确状态，只有 OpenAlex 发请求；空结果与没有开放摘要均不得生成最终报告；429 仅 1 次 mock HTTP，后续查询 source_skipped，无通用网页/其他 provider 回退。所有运行清空外部配置环境，未读取用户账号配置。
+
+发现 arXiv 翻译失败前已发 source_started，错误增加来源次数。先复现“arxiv translation rejection counted as dispatched source request”，再把该事件移到翻译合法后、调用 adapter 前。修复后非法翻译 0 来源事件/0 网络；真实 Arxiv Atom adapter + MockTransport 正常查询的来源事件与 HTTP 请求逐一相等，正文仍标 abstract。
+
+`--context` 复用既有实际 GPTR 上下文检查：父来源原文不重复读取，父报告仅上下文、不变成原始证据；仅用户提供资料且所选平台不可用时 0 source_started，保留未联机验证标记。真实 NativeDouyinOfficial + MockTransport 官方题录/关键词不变成可用正文。真实 NativeYouTube + fake tool runner（该适配器不是 HTTP 协议，未冒充 MockTransport 或 yt-dlp 实测）把 description、video_content_read=false、transcript_read=false 与“未读视频/字幕”约束送进 GPTR writer，详情读取 1 次后缓存复用；工具内部 HTTP 次数仍 unknown。
+
+这批未修改平台清单、已选来源或付费路径；未断言全部站点可用。日期排除事件 source_excluded 的前端中文映射遗漏已通知 frontend agent，不改历史事件名称。
