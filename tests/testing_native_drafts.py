@@ -1,6 +1,7 @@
 """Offline native drafts contract: real ASGI/SQLite, held execution, no models."""
 import asyncio
 import json
+import logging
 import os
 import sys
 import tempfile
@@ -57,6 +58,34 @@ async def verify(a):
         assert (await get(path)) == {**edited, 'launch': None}
         checks.append('CAS and manual selection protection reject without mutation')
 
+        from research_service import mcp_server
+        from mcp.server.fastmcp.exceptions import ToolError
+        logging.getLogger('httpx').setLevel(logging.WARNING)
+        tool = mcp_server.mcp._tool_manager.get_tool('update_native_draft')
+        arguments = {'draft_id': draft['draft_id'], 'update': {'expected_version': edited['version'], 'patch': {'region': '全球'}}}
+        with patch.object(mcp_server, 'request', return_value={'captured': True}) as transport:
+            for extra in ({'actor': 'user'}, {'release_fields': ['region']}):
+                try:
+                    await tool.run({**arguments, 'update': {**arguments['update'], **extra}})
+                except ToolError as error:
+                    assert 'Extra inputs are not permitted' in str(error)
+                else:
+                    raise AssertionError('MCP accepted forged user authority')
+            try:
+                await tool.run({**arguments, 'actor': 'user'})
+            except ToolError as error:
+                assert 'Extra inputs are not permitted' in str(error)
+            else:
+                raise AssertionError('MCP accepted forged top-level authority')
+            transport.assert_not_called()
+            await tool.run(arguments)
+            sent_path, sent_body = transport.call_args.args
+            assert sent_path == path + '/update' and sent_body['actor'] == 'agent'
+            assert not sent_body.get('release_fields')
+        await post(sent_path, sent_body, 409)
+        assert (await get(path)) == {**edited, 'launch': None}
+        checks.append('actual MCP argument validation forbids impersonating user or releasing choices')
+
         revised = await post(path + '/update', {'expected_version': edited['version'], 'actor': 'agent', 'patch': {'outline': ['比较原理', '部署限制', '证据不足'], 'region': '中国'}})
         assert revised['plan']['region'] == '中国' and revised['plan']['report_type'] == 'detailed_report'
         released = await post(path + '/update', {'expected_version': revised['version'], 'actor': 'user', 'patch': {}, 'release_fields': ['region']})
@@ -78,6 +107,14 @@ async def verify(a):
         assert again['task_id'] == task['task_id'] and dispatches == [task['task_id']]
         await post(path + '/start', {**launch, 'idempotency_key': 'b' * 32}, 409)
         await post(path + '/start', {**launch, 'model': 'different-model'}, 409)
+        assert dispatches == [task['task_id']], 'second browser confirmation must not dispatch twice'
+        other = await post('/api/native/drafts', {'plan': {**plan, 'query': '另一个独立调研'}}, 201)
+        other_path = '/api/native/drafts/' + other['draft_id']
+        await post(other_path + '/start', {**launch, 'expected_version': other['version'], 'expected_hash': other['plan_hash']}, 409)
+        other_launch = (await get(other_path))['launch']
+        assert other_launch is None or other_launch['task_id'] is None, 'conflicting key linked another draft task'
+        assert dispatches == [task['task_id']]
+        checks.append('cross-draft key conflict never links or dispatches another draft task')
         assert task['draft_id'] == draft['draft_id'] and task['draft_version'] == ready['version']
         assert (await get(path))['launch']['task_id'] == task['task_id']
         frozen = await get('/api/native/plans/' + task['plan_id'])
