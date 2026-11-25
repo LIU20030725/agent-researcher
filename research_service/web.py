@@ -327,8 +327,8 @@ class Web:
             if status != 200:
                 raise SourceError('failed', f'Public web HTTP {status}; no retry.')
             content_type = headers.get('content-type', '').lower()
-            if content_type.split(';')[0].strip() not in ('text/html', 'application/xhtml+xml', 'text/plain'):
-                raise SourceError('unsupported_content', 'Only declared HTML or plain-text pages are supported.')
+            if content_type.split(';')[0].strip() not in ('text/html', 'application/xhtml+xml', 'text/plain', 'application/pdf'):
+                raise SourceError('unsupported_content', 'Only declared HTML, plain text or PDF documents are supported.')
             return Page(url, status, content_type, body, hop + 1)
 
     @staticmethod
@@ -392,6 +392,18 @@ class Web:
     async def fetch(self, url, query):
         page = await self._get(url, 'fetch')
         image_candidates=[]
+        if page.content_type.split(';')[0].strip() == 'application/pdf':
+            from .native_pdf import extract_pdf_text, PDFTextError
+            try:
+                extracted = extract_pdf_text(page.body)
+            except PDFTextError as exc:
+                raise SourceError(exc.code, 'PDF text layer is unavailable: ' + exc.code) from exc
+            return dict(**extracted, document_id='web:' + hashlib.sha256(page.url.encode()).hexdigest(),
+                        platform='web', original_id=page.url, url=page.url, requested_url=url,
+                        title='', author=None, published_at=None, fetched_at=now(), query=query,
+                        description=extracted['content'], backend_version=BACKEND_VERSION, source='public_http',
+                        image_candidates=[], raw={'response_sha256': hashlib.sha256(page.body).hexdigest(),
+                        'content_type': page.content_type, 'bytes_received': len(page.body), 'http_requests': page.requests})
         parser, parser_hash = _upstream_parser()
         if page.content_type.startswith('text/plain'):
             content, title = page.body.decode('utf-8', errors='replace'), ''
