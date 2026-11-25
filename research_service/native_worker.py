@@ -24,6 +24,7 @@ from .native_patents import NativeGooglePatents, NativeOPS
 from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status, build_site_queries, matches_site_url
 from .native_paper_routes import PAPER_DISCOVERY_IDS, paper_route_status, build_paper_queries, matches_paper_url
 from .native_mediacrawler import NativeMediaCrawler, PLATFORMS as MEDIA_PLATFORMS
+from .native_douyin_official import NativeDouyinOfficial
 from .native_sec import NativeSEC
 from .native_crossref import NativeCrossref
 from .native_source_scope import evaluate_source_scope
@@ -129,7 +130,7 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None):
+async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, douyin_official_factory=NativeDouyinOfficial, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None):
     from .native_dispatch import gate_methods
     original_web_factory, original_arxiv_factory = web_factory, arxiv_factory
     web_factory = lambda: gate_methods(original_web_factory(), gate, ('search', 'fetch'), 'source')
@@ -182,6 +183,11 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
             platform_adapters[identity] = mediacrawler_factory(identity)
         except (ValueError, TypeError, SourceError):
             availability[identity]['state'] = 'unconfigured'
+    if 'douyin' in plan['sources']:
+        try:
+            platform_adapters['douyin'] = douyin_official_factory()
+        except (ValueError, TypeError, SourceError):
+            pass  # No implicit cookie route or paid fallback.
     if 'sec' in plan['sources']:
         try:
             platform_adapters['sec'] = sec_factory()
@@ -204,7 +210,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
         if platform['id'] in plan['sources']:
             event('platform_status', platform=platform['id'], state=platform['state'], implemented=platform['implemented'], verified=False, content_scope=platform['content_scope'])
     if not set(plan['sources']).intersection(runnable):
-        if (request.get('research_context') or {}).get('kind') == 'summary' and sources:
+        if (request.get('research_context') or {}).get('kind') in ('summary', 'provided_material') and sources:
             event('saved_context_only', reason='selected_platforms_unavailable', source_count=len(sources), context_hash=request.get('context_hash'))
         else:
             raise ValueError('selected_platforms_unavailable')
@@ -477,9 +483,13 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                 continue
                             content = str(doc.get('content') or doc.get('description') or '').strip()
                             if not content:
+                                event('source_candidate', platform=platform, url=doc.get('url'), title=doc.get('title'),
+                                      author=doc.get('author'), published_at=doc.get('published_at'), read_depth='metadata',
+                                      content_kind=doc.get('content_kind'), access_mode=doc.get('access_mode'), usable_body=False,
+                                      thumbnail_url=doc.get('thumbnail_url'), thumbnail_fetched=False)
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'crossref_check', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'patent_sections', 'patent_read_status', 'full_patent_read', 'drawings_read', 'legal_status_read', 'source_urls', 'channel_status', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'authors', 'evidence_markers', 'journal', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons', 'scope', 'published_at_precision', 'published_at_kind', 'facts', 'filing_date', 'report_period', 'cik', 'accession_number', 'api_url', 'full_report_read', 'fact_count', 'facts_retained')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'crossref_check', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'patent_sections', 'patent_read_status', 'full_patent_read', 'drawings_read', 'legal_status_read', 'source_urls', 'channel_status', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'authors', 'evidence_markers', 'journal', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons', 'scope', 'published_at_precision', 'published_at_kind', 'facts', 'filing_date', 'report_period', 'cik', 'accession_number', 'api_url', 'full_report_read', 'fact_count', 'facts_retained', 'online_verified', 'automatic_fetch', 'provided_at', 'html_sha256', 'extracted_sha256', 'retained_sha256', 'text_limits')}
                             saved['content'] = content
                             await check_doi(saved)
                             saved['representative_url'] = doc['url']
@@ -593,6 +603,8 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     scope = {'source_read_scope': source.get('read_depth'),
                              'source_content_truncated': source.get('content_truncated'),
                              'confirmed_scope': source.get('scope'),
+                             'source_provenance': source.get('provenance'), 'access_mode': source.get('access_mode'),
+                             'online_verified': source.get('online_verified'),
                              'patent_read_status': source.get('patent_read_status'), 'full_patent_read': source.get('full_patent_read'),
                              'content_kind': source.get('content_kind'), 'video_content_read': source.get('video_content_read'),
                              'transcript_read': source.get('transcript_read'),
@@ -614,7 +626,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
             async def shared_evidence(self, phase):
                 from gpt_researcher.context.select import select_context
                 pages = [{'url': source['url'], 'title': source.get('title') or source['url'],
-                          'raw_content': f"Content scope: {source['read_depth']}; truncated: {source.get('content_truncated', 'unknown')}.\n" + source['content']}
+                          'raw_content': f"Content scope: {source['read_depth']}; truncated: {source.get('content_truncated', 'unknown')}; provenance: {source.get('provenance')}; online_verified: {source.get('online_verified', 'unknown')}.\n" + source['content']}
                          for source in sources.values()]
                 # Reuse already executed English queries and source titles so a
                 # Chinese chapter can retrieve English evidence without another model turn.

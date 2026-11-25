@@ -56,3 +56,8 @@ MediaCrawler 仓库的抖音客户端包含页面签名/网页网关参数逻辑
 
 
 OPS 专利读取先取摘要，再调用官方 `fulltext` availability；只对同一 docdb 公开号（包括 kind）明确声明可用的 `claims` / `description` 发起读取，每层最多一次。不同 A1/B1 或同族不替换。每层保留请求 URL、语言、claim/段落定位与截断、失败状态；缺一层不会伪称完整专利，图纸和法律状态仍未读取。401/429/免费额度耗尽停止后续请求，已读文本保留。正文说明依据 [OPS 3.2 官方参考指南 §3.1.2](https://link.epo.org/web/searching-for-patents/data/en-ops-v3.2-documentation-version-1.3.20.pdf) 和 [官方覆盖说明](https://www.epo.org/en/service-support/faq/searching-patents/open-patent-services/coverage/what-coverage-full-text)；availability 不等于取得正文，官方覆盖不代表每篇均可读。本批仅离线协议验证，无真实专利请求。
+
+
+已选 WIPO/Espacenet 的草稿可附加用户主动选择的本地保存 HTML：上传字节而非服务器路径/远程抓取，URL、公开号与文内号必须一致。仅存提取文本及原文/提取文本 hash；摘要、权利要求按限额保存，CAS 修改/移除形成新版本，冻结后不受后续编辑影响。来源明确 `user_provided_publication_not_live_verified`，不是官方在线读取认证；只有真实可用正文才供 worker 离线消费。CNIPA/PDF 导入未据此扩展。
+
+抖音官方视频垂搜是独立显式应用授权路线（见官方适配配置说明），不自动使用 MediaCrawler Cookie 或网页签名。默认仅标题、作者、时间、封面 URL 等元数据候选；平台提取关键词不作简介或正文，封面不自动抓取。只有这类元数据而无其他正文证据时研究会报无可用证据，不生成假成功报告。

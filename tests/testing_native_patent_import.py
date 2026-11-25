@@ -92,6 +92,9 @@ async def verify(a):
     api_draft=create();api_request=req(api_draft).model_dump()
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a.app),base_url='http://testserver') as client:
         endpoint='/api/native/drafts/'+api_draft['draft_id']+'/patent-imports'
+        invalid=await client.post(endpoint,json={**api_request,'provided_by_user':False})
+        assert invalid.status_code==422 and invalid.json()=={'error':'invalid_patent_import_request'}
+        assert api_request['html_base64'] not in invalid.text
         response=await client.post(endpoint,json=api_request)
         assert response.status_code==201,response.text
         api_added=response.json();assert len(api_added['provided_materials'])==1 and 'RAW_SECRET_NOT_STORED' not in response.text

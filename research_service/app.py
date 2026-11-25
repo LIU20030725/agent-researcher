@@ -3,6 +3,8 @@ import hashlib
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request, Path as PathParameter
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
 from typing import Annotated
 from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -24,6 +26,8 @@ from .native_report_chat import NativeReportChat, ReportChatRequest
 from .native_platforms import platform_status
 from .native_dependencies import dependency_status, upstream_snapshot
 from .native_images import NativeImages, FetchNativeImage
+from .native_patent_import import NativePatentImports, AddPatentImport, RemovePatentImport
+from .native_patent_routes import PatentPageError
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -42,6 +46,7 @@ native_projects = NativeProjects(native_drafts)
 native_chat = NativeChat(native_drafts)
 native_report_chat = NativeReportChat(native)
 native_images = NativeImages(native)
+native_patent_imports = NativePatentImports(native_drafts)
 
 
 @asynccontextmanager
@@ -257,6 +262,18 @@ async def local_only(request: Request, call_next):
         return JSONResponse({'error': 'Local host required'}, status_code=403)
     if origin and origin not in ('http://127.0.0.1:8765', 'http://localhost:8765'):
         return JSONResponse({'error': 'Same origin required'}, status_code=403)
+    if request.method == 'POST' and re.fullmatch(r'/api/native/drafts/[^/]+/patent-imports(?:/[^/]+/remove)?', request.url.path):
+        maximum = 3_000_000
+        length = request.headers.get('content-length')
+        if length and (not length.isdigit() or int(length) > maximum):
+            return JSONResponse({'error': 'patent_import_request_too_large'}, status_code=413)
+        chunks, total = [], 0
+        async for chunk in request.stream():
+            total += len(chunk)
+            if total > maximum:
+                return JSONResponse({'error': 'patent_import_request_too_large'}, status_code=413)
+            chunks.append(chunk)
+        request._body = b''.join(chunks)
     return await call_next(request)
 
 
@@ -550,3 +567,23 @@ async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
         raise HTTPException(422, str(exc)) from None
     return Response(data, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="research-{task_id}.pdf"',
                     'ETag': '"' + body.expected_report_hash + '"', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store'})
+
+
+@app.exception_handler(PatentPageError)
+async def native_patent_parse_error(request, exc):
+    return JSONResponse({'error': exc.code}, status_code=422)
+
+@app.post('/api/native/drafts/{draft_id}/patent-imports', status_code=201)
+async def native_patent_material_add(draft_id: TaskId, body: AddPatentImport):
+    return native_patent_imports.add(draft_id, body)
+
+@app.post('/api/native/drafts/{draft_id}/patent-imports/{import_id}/remove')
+async def native_patent_material_remove(draft_id: TaskId, import_id: TaskId, body: RemovePatentImport):
+    return native_patent_imports.remove(draft_id, import_id, body)
+
+
+@app.exception_handler(RequestValidationError)
+async def safe_native_upload_validation(request: Request, exc):
+    if re.fullmatch(r'/api/native/drafts/[^/]+/patent-imports(?:/[^/]+/remove)?', request.url.path):
+        return JSONResponse({'error': 'invalid_patent_import_request'}, status_code=422)
+    return await request_validation_exception_handler(request, exc)

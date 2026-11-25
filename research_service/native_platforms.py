@@ -125,10 +125,21 @@ def platform_status():
         if identity in PAPER_DISCOVERY_IDS:
             row.update(paper_route_status(identity))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'explicit_abstract': True, 'full_text': False}
+        if identity == 'douyin':
+            from .native_douyin_official import configuration_status
+            official = configuration_status()
+            row['components'] = {'mediacrawler': row['state'], 'official_api': official['status']}
+            if official['status'] == 'unverified':
+                row.update(state='ready_unverified', capabilities=official['capabilities'], content_scope=official['content_scope'],
+                           access_mode='official_api', native_search=True, request_accounting='per_http_request', reason=None, note=official['note'])
+            else:
+                row['note'] += ' 官方视频垂搜是独立显式应用授权路线；未配置不切换，且仅基础信息不能冒充已读正文。'
         if identity in ('espacenet', 'wipo'):
             from .native_patent_routes import patent_route_status
             row.update(patent_route_status(identity))
-            row['capabilities'] = {'official_domain_query_builder': True, 'automatic_fetch': False, 'manual_import': False, 'native_search': False}
+            row['manual_import_implemented'] = True
+            row['note'] += ' 用户主动提供的已保存公开HTML可作为固定草稿资料；不验证其官方联机真实性。'
+            row['capabilities'] = {'official_domain_query_builder': True, 'automatic_fetch': False, 'manual_import': True, 'native_search': False}
         rows.append(row)
     return {'platforms': rows, 'checked_at': now(), 'network_checked': False}
 
