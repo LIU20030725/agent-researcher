@@ -127,6 +127,10 @@ class NativeAPI:
                 raise ValueError('api_content_filtered')
             if finish_reason in ('tool_calls', 'function_call'):
                 raise ValueError('api_unexpected_tool_call')
+            # Some compatible endpoints omit this field. Preserve that legacy
+            # contract, but never treat an explicit unknown terminal state as success.
+            if finish_reason is not None and finish_reason != 'stop':
+                raise ValueError('api_unknown_finish_reason')
             if not isinstance(text, str) or not text.strip():
                 raise ValueError('api_empty_response')
             if self.secret in text:
@@ -140,7 +144,7 @@ class NativeAPI:
             raise
         except Exception as exc:
             self.failed = True
-            code = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'api_http_\d{3}|api_empty_response|api_credential_echo|api_output_limit|api_content_filtered|api_unexpected_tool_call', str(exc)) else 'api_request_failed'
+            code = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'api_http_\d{3}|api_empty_response|api_credential_echo|api_output_limit|api_content_filtered|api_unexpected_tool_call|api_unknown_finish_reason', str(exc)) else 'api_request_failed'
             self.failure_code = code
             self.event('model_failed', provider='api', error_code=code, **diagnostic)
             raise ValueError(code) from None

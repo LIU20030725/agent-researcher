@@ -16,7 +16,7 @@ from research_service.native_api import NativeAPI
 
 
 async def api_checks():
-    for reason in ('content_filter', 'tool_calls', 'function_call', 'length', 'stop'):
+    for reason in ('content_filter', 'tool_calls', 'function_call', 'length', 'unexpected_vendor_reason', 'stop', None):
         calls, events = [], []
         def handler(request):
             calls.append(request)
@@ -29,7 +29,7 @@ async def api_checks():
             try:
                 result = await client.complete('fixture', 'fixture prompt')
             except ValueError:
-                assert reason != 'stop'
+                assert reason not in ('stop', None)
                 assert client.failed
                 try:
                     await client.complete('fixture', 'do not retry')
@@ -38,11 +38,11 @@ async def api_checks():
                 else:
                     raise AssertionError('failed transport retried')
             else:
-                assert reason == 'stop', f'incomplete {reason} response accepted: {result}'
+                assert reason in ('stop', None), f'incomplete {reason} response accepted: {result}'
                 assert [name for name, _ in events].count('model_completed') == 1
             assert len(calls) == 1
-            assert sum(name == 'model_failed' for name, _ in events) == (reason != 'stop')
-    print('PASS API terminal response and no-retry checks (5 cases)')
+            assert sum(name == 'model_failed' for name, _ in events) == (reason not in ('stop', None))
+    print('PASS API terminal response and no-retry checks (7 cases; missing reason retains compatibility)')
 
 
 async def lifecycle_checks():
@@ -74,6 +74,7 @@ async def citation_checks():
     assert url in result['report'] and result['sources'][0]['url'] == url
     assert report_urls('[source](' + url + ')') == {url}
     assert report_urls('[source](https://example.org/a_(b_(c)))') == {'https://example.org/a_(b_(c))'}
+    assert report_urls('[a](https://example.org/A_(B_(C)))[b](https://example.net/e)') == {'https://example.org/A_(B_(C))', 'https://example.net/e'}
     assert report_urls('[fake](' + url + '/invented)') == {url + '/invented'}
     assert report_urls('```research-diagram\n{"source_urls":["https://invented.example/not-read"]}\n```') == {'https://invented.example/not-read'}
     for mode in ('unknown_citation', 'missing_citation'):

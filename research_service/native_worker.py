@@ -44,10 +44,17 @@ def report_urls(report):
     urls = set()
     for match in re.finditer(r'https?://[^\s<>\]"\u3002]+', report):
         value = match.group(0)
-        # A link destination may itself contain balanced parentheses, e.g. a
-        # Wikipedia or publisher URL. The outer Markdown ')' is not its URL.
-        while value.endswith(')') and value.count(')') > value.count('('):
-            value = value[:-1]
+        # A link destination may itself contain balanced parentheses. Stop at
+        # its first unmatched ')' even when the next Markdown link is adjacent.
+        depth = 0
+        for index, char in enumerate(value):
+            if char == '(':
+                depth += 1
+            elif char == ')':
+                if depth == 0:
+                    value = value[:index]
+                    break
+                depth -= 1
         urls.add(value)
     return urls
 

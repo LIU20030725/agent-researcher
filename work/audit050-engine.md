@@ -45,3 +45,9 @@ root 授权后修复：`detailed_type` 可选 on_fragment 回调，默认不暴�
 `--context` 复用既有实际 GPTR 上下文检查：父来源原文不重复读取，父报告仅上下文、不变成原始证据；仅用户提供资料且所选平台不可用时 0 source_started，保留未联机验证标记。真实 NativeDouyinOfficial + MockTransport 官方题录/关键词不变成可用正文。真实 NativeYouTube + fake tool runner（该适配器不是 HTTP 协议，未冒充 MockTransport 或 yt-dlp 实测）把 description、video_content_read=false、transcript_read=false 与“未读视频/字幕”约束送进 GPTR writer，详情读取 1 次后缓存复用；工具内部 HTTP 次数仍 unknown。
 
 这批未修改平台清单、已选来源或付费路径；未断言全部站点可用。日期排除事件 source_excluded 的前端中文映射遗漏已通知 frontend agent，不改历史事件名称。
+
+## 独立复验反馈修复
+
+independent_backend_050 发现相邻 Markdown 链接 `[a](https://example.org/A_(B_(C)))[b](https://example.net/e)` 首 URL 吸入后续标记；已先追加作者断言复现失败，再改为扫描平衡括号并在首个多余闭括号处结束，而非仅删除尾部闭括号。精确白名单继续保留，引用检查通过。裸地址句末英文句号有 URL/标点歧义，本批不擅自删除真实地址字符。
+
+同轮显式 `finish_reason='unexpected_vendor_reason'` 被接受已先复现，修复为 `api_unknown_finish_reason` 粘性失败、诊断仅 `other`、不重试。按 root 指示缺省/None 保留兼容，不声称确认完整性；新错误中文已交 frontend。作者 7 项结束状态检查（含 None 兼容）和既有 16 项 API 检查通过，等待独立复验，不改独立脚本。
