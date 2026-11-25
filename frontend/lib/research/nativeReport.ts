@@ -5,7 +5,7 @@ import {prepareControlledDiagrams} from './nativeDiagram';
 export {escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
 export type {NativeSource} from './nativeEvidence';
 export type NativeHeading = {id: string; text: string; level: number; parent: string | null};
-export async function renderNativeReport(markdown: string, sources: NativeSource[]) {
+export async function renderNativeReport(markdown: string, sources: NativeSource[], sectionScope = '') {
   const diagrams = prepareControlledDiagrams(markdown, sources);
   const rendered = await markdownToHtml(diagrams.markdown);
   const body = rendered.trim() || '<pre>' + escapeHtml(markdown) + '</pre>';
@@ -15,7 +15,7 @@ export async function renderNativeReport(markdown: string, sources: NativeSource
   document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((element, index) => {
     const level = Number(element.tagName.slice(1));
     while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-    const heading = {id: 'native-section-' + index, text: element.textContent || '', level, parent: stack[stack.length - 1]?.id || null};
+    const heading = {id: (sectionScope ? 'native-'+sectionScope+'-section-' : 'native-section-') + index, text: element.textContent || '', level, parent: stack[stack.length - 1]?.id || null};
     element.id = heading.id; headings.push(heading); stack.push(heading);
   });
   const findSource = sourceLookup(sources);
