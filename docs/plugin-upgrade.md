@@ -1,6 +1,6 @@
 # 本地原生插件升级准备
 
-插件版本 0.2.2，显示名 Agent Researcher，简介「跨平台调研与可视化报告」；生成的 marketplace 名为 `research-codex-prepared`，与仓库旧 `research-codex-local` 区分。内部 ID 仍为 `codex-research-local`。不要同时启用旧、新两个实例。
+插件版本 0.2.3，显示名 Agent Researcher，简介「跨平台调研与可视化报告」；生成的 marketplace 名为 `research-codex-prepared`，与仓库旧 `research-codex-local` 区分。内部 ID 仍为 `codex-research-local`。不要同时启用旧、新两个实例。
 
 `scripts/package_plugin.py` 只生成源码审阅快照，**不是已验证安装包**。MCP 实际运行所选 checkout 的 Python，不运行包内 `source/` 快照。已安装 cache 0.1.0 不会因为仓库源码或版本号变化自动更新。
 
@@ -29,7 +29,7 @@ Set-Location $env:TEMP  # 在项目外登记，避免项目内旧 catalog 影响
 codex.exe --version
 # 仅当旧条目确实安装且决定替换；也可先在桌面停用旧条目
 codex.exe plugin remove codex-research-local@research-codex-local
-codex.exe plugin marketplace add 'H:/codex/skill插件安装/research-codex/work/plugin-canvas-022/marketplace'
+codex.exe plugin marketplace add 'H:/codex/skill插件安装/research-codex/work/plugin-entry-023/marketplace'
 codex.exe plugin marketplace list
 # 先核对 research-codex-prepared 的 root 正是上一行路径，再执行
 codex.exe plugin add codex-research-local@research-codex-prepared --json
