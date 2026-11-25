@@ -245,6 +245,13 @@ class NativeResearch:
                     break
                 payload = json.loads(line)
                 event = payload.pop('event')
+                if event == 'report':
+                    current = self.get(task_id)
+                    if current['status'] in ('completed', 'failed', 'cancelled', 'interrupted'):
+                        self.event(task_id, 'worker_event_ignored', worker_event='report', reason='terminal_report')
+                        continue
+                    if not isinstance(payload.get('markdown'), str) or not payload['markdown'].strip():
+                        raise ValueError('invalid_worker_report')
                 current = self.event(task_id, event, **payload)
                 if event in ('paused', 'dispatch_resumed', 'pause_inflight_updated') and current['status'] in ('queued', 'running', 'pausing', 'paused') and payload.get('control_seq') == current.get('control_seq', 0):
                     current['inflight_operations'] = payload.get('inflight_operations', {})

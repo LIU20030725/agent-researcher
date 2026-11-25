@@ -217,7 +217,7 @@ class NativeReportChat:
             if turn['status'] in ('queued', 'running'):
                 turn.update(status='cancelled', error='cancelled', outcome_unknown=any(e['event'] == 'model_started' for e in turn['events']))
                 self.save(turn)
-                worker = self.workers.get(turn_id)
+                worker = self.workers.pop(turn_id, None)
                 if worker:
                     worker.cancel()
             return self.get(turn_id)
