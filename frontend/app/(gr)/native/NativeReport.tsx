@@ -42,13 +42,24 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     } catch (e) {setError(e instanceof Error ? e.message : '报告导出未完成。');}
     finally {setExporting(false);}
   }
+  async function exportPdf() {
+    if(exporting)return;setExporting(true);setError('');
+    try {
+      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(task.report)))).map(value=>value.toString(16).padStart(2,'0')).join('');
+      const response=await fetch('/api/local/api/native/tasks/'+task.task_id+'/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_report_hash:hash})});
+      if(!response.ok)throw Error(response.status===409?'报告已更新，请刷新后重新导出。':response.status===503?'PDF 导出组件暂不可用，可使用打印 / 另存为 PDF。':'PDF 生成未完成，可重试或使用打印 / 另存为 PDF。');
+      const blob=await response.blob();if(blob.type!=='application/pdf'||blob.size>32*1024*1024)throw Error('服务未返回有效 PDF。');
+      const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(task.plan.query.replace(/[<>:"/\\|?*]/g,'_').slice(0,80)||'研究报告')+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    }catch(e){setError(e instanceof Error?e.message:'PDF 导出未完成。');}finally{setExporting(false);}
+  }
   const navigation = <nav aria-label="报告目录" className="space-y-1 text-sm">{visibleHeadings.map(heading => {
     const hasChildren = headings.some(item => item.parent === heading.id);
     return <div key={heading.id} className="flex items-start" style={{marginLeft: Math.max(0, heading.level - 1) * 10}}>{hasChildren ? <button type="button" aria-label={(collapsed.includes(heading.id) ? '展开' : '折叠') + heading.text} aria-expanded={!collapsed.includes(heading.id)} onClick={() => setCollapsed(items => items.includes(heading.id) ? items.filter(id => id !== heading.id) : [...items, heading.id])} className="w-5 shrink-0 py-1 text-xs text-ink/45">{collapsed.includes(heading.id) ? '▸' : '▾'}</button> : <span className="w-5 shrink-0"/>}<a href={'#' + heading.id} onClick={() => setSelected(heading.id)} aria-current={selected === heading.id ? 'location' : undefined} className={'block border-l py-1 pl-2 ' + (selected === heading.id ? 'border-rubric text-rubric' : 'border-ink/15 text-ink/65')}>{heading.text}</a></div>;
   })}</nav>;
   const source = sourceCard?.source;
   return <section aria-label="研究报告">
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-xl">研究报告</h2><div className="flex flex-wrap gap-4 text-xs text-ink/65"><button type="button" disabled={!html || exporting} onClick={() => void exportReport(false)} className="underline underline-offset-4 disabled:opacity-40">{exporting ? '正在准备导出…' : '下载 HTML'}</button><button type="button" disabled={!html || exporting} onClick={() => void exportReport(true)} className="underline underline-offset-4 disabled:opacity-40">打印 / 另存为 PDF</button></div></div>
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-xl">研究报告</h2><div className="flex flex-wrap gap-4 text-xs text-ink/65"><button type="button" disabled={!html || exporting} onClick={() => void exportReport(false)} className="underline underline-offset-4 disabled:opacity-40">{exporting ? '正在准备导出…' : '下载 HTML'}</button><button type="button" disabled={!html || exporting} onClick={() => void exportPdf()} className="underline underline-offset-4 disabled:opacity-40">下载 PDF</button><button type="button" disabled={!html || exporting} onClick={() => void exportReport(true)} className="underline underline-offset-4 disabled:opacity-40">打印 / 另存为 PDF</button></div></div>
+    <p className="mb-4 text-[11px] text-ink/45">直接下载 PDF 保留正文、表格、引用及已缓存配图；结构图请使用 HTML 或浏览器打印。</p>
     {error && <p role="alert" className="mb-4 text-sm text-rubric">{error}</p>}
     {!html ? <p role="status" className="py-8 text-sm text-ink/55">正在排版报告…</p> : <div className="grid items-start gap-8 lg:grid-cols-[220px_minmax(0,1fr)]"><aside className="sticky top-20 hidden max-h-[80vh] overflow-y-auto lg:block">{navigation}</aside><div className="relative min-w-0"><details className="mb-6 border-b border-ink/20 pb-4 lg:hidden"><summary className="cursor-pointer text-sm">报告目录</summary><div className="mt-4">{navigation}</div></details><article ref={article} className="gr-prose min-w-0 break-words bg-paper-hi px-5 py-8 shadow-[0_0_0_1px_rgba(29,25,21,.12)] sm:px-10 [&_h1]:scroll-mt-24 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_h5]:scroll-mt-24 [&_h6]:scroll-mt-24 [&_table]:block [&_table]:overflow-x-auto [&_a[data-native-source]]:decoration-dotted" dangerouslySetInnerHTML={{__html: html}} onClick={event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
