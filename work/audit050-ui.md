@@ -23,3 +23,7 @@ root实际049发现已有报告节点被待确认草稿默认遮盖；React先�
 与engine确认04dce23事件合同：research_branch_fragment携带markdown/question/branch_id、validation=pending_final_report、final_report=false；通用持久层填sequence/time。UI历史改为“阶段内容 · 待最终报告核对”；拒绝事件显示“阶段内容未保存：引用未核对”。仅pre纯文本，不写报告正文。新增api_content_filtered/api_unexpected_tool_call中文，同时覆盖研究错误与方案对话失败。
 
 同一脚本扩至7组，通过阶段标签/安全文本/固定历史/中文错误、报告默认优先及显式草稿选中保持；新增两组修前分别失败，修后全部通过。049保护回归与本轮唯一typecheck均exit0。无构建、服务操作或浏览器验收。
+
+后续root明确授权一次构建和启动脚本变更：44f1af5加入独立.next-canvas050，默认050/8774，保留049。`RESEARCH_UI_DIST_DIR=.next-canvas050 npm run build` session98124最终exit0，BUILD_ID `Y_23sDHm_EypYoBQcr-bV`，日志`work/audit050-ui-build.log`；Next自动补tsconfig的050类型目录。没有覆盖049（BUILD_ID仍r5twq5ByXuir5lOezCBlr）。
+
+两个实际`-CheckOnly`都因3100监听PID5884正常exit1：默认050 manifest未匹配且拒绝启动/切换；显式049精确manifest匹配当前服务且拒绝重复启动。只读本机GET，无服务动作。实际HTML/PDF下载和引用弹窗由root另验，非本agent执行。
