@@ -55,8 +55,8 @@
 | ⑦ GitHub仓库/README | 已验证匿名REST协议及GPTR消费离线，实时连通未验证 | github_public.py、native_worker.py |
 | ⑦ GitHub Issues/Discussions/Releases | 已实现并通过实际adapter/GPTR离线消费；Discussions需显式token，实时未测 | native_github_content.py、native_worker.py |
 | ⑦ 企业披露/统计/政策/采购/行业产品：指定站点 | 26条site_discovery已集成并通过离线GPTR消费，不是站内检索或官方数据API | native_site_routes.py |
-| ⑦ 官方统计/披露/采购数据API | 未实现API；044允许统计/采购指定站点路线，SEC官方免费接口仍待补 | native_site_routes.py、043清单 |
-| ⑦ Crossref后台DOI核对 | 模块b1cf881离线验证通过，worker待集成；不新增正文/独立证据 | native_crossref.py |
+| ⑦ 官方统计/披露/采购数据API | SEC显式CIK官方submissions/companyfacts已实现且离线集成通过；其他统计/采购为044允许的指定站点路线，不冒充API | native_site_routes.py、043清单 |
+| ⑦ Crossref后台DOI核对 | 8526035/df0997f真实GPTR假边界集成通过；不新增正文/独立证据 | native_crossref.py |
 | ⑦ 全范围registry/availability | 已实现52渠道清单与真实状态；未实现渠道明确not_implemented，全不可用不派模型 | native_platforms.py |
 | ⑦ 凭据配置、失败与内容层级 | 已实现当前adapter显式配置及失败状态；匿名不读凭据、429停止；真实登录/限流逐站待验证 | native_worker.py及各适配器 |
 | ⑧ 中文报告目录、真实来源引用 | 已实现正文引用/已读区分及离线AST检查；真实浏览器待验证 | NativeScreen.tsx、nativePresentation.ts |
@@ -64,14 +64,14 @@
 | ⑧ 图片 | 已验证原生候选绑定/PNG缓存/私网防护离线；前端接入及构建通过，真实图片未测 | native_images.py、NativeSourceImages.tsx |
 | ⑧ 表格 | 已实现markdown真实数据表格渲染，报告数据可靠性逐样本验证 | NativeReport.tsx |
 | ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
-| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028/640d9f8直接PDF与端点通过ab17abb实际本机owned子进程/ASGI检查；结构图补齐中，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
+| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028/640d9f8直接PDF与端点通过ab17abb实际本机owned子进程/ASGI检查；1c8049f受控结构图已补且离线通过，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
 | ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
 | ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
 
 ## 当前批次与所有权
 
-- backend：research_service（除下述独占文件）、skills/research；整合Crossref/SEC/日期范围/专利真实状态，补技能暂停说明。
-- frontend：frontend及native_pdf_export.py、新受控PDF图解helper；补PDF图解，最后一次构建与源码审阅包在后端冻结后生成。不启动服务。
+- backend：research_service（除下述独占文件）、skills/research；8526035/f149aea已冻结；只读核对CNIPA具体阻塞，不改应用文件。
+- frontend：frontend及native_pdf_export.py、新受控PDF图解helper；PDF图解1c8049f已补；执行唯一最终构建与源码审阅包。不启动服务。
 - tests：新增集成测试，隔离SQLite/实际GPTR假外部边界；不重复长调研。
 - root：本台账、审查及必要独立复跑。历史脏文件/主服务/主库保留。
 
@@ -82,8 +82,8 @@
 - MediaCrawler182631c/微信cd71688；真实checkout、登录及签名未验证，抖音明确browser_signing_unavailable。root独立公众号Web→GPTR离线检查通过。
 - 报告追问276954f/c2da0f5/96d3f1d及代理c24b522；673c8ae隔离工作台串联：5 held任务/2 fake模型/零网络。历史同plan双task独立导入、同task幂等/跨node拒绝、summary复用证据无新source请求已验证。
 - 暂停6b468e5/067f551：root独立复跑tests/testing_native_pause.py通过；API锁队列、Codex假RPC turn前、复合HTTP、同task恢复/取消/重启中断，零真实模型。
-- PDF152b028/640d9f8；ab17abb实际ASGI+本机owned子进程中文/表格/引用/缓存PNG与超时/取消回收通过；结构图补齐中，非浏览器验证。
-- 4941a5b正文引用AST区分已读/正文引用，不计参考清单/代码/图片；5fc1cdd数据摘录非全文。日期58a1760、Crossref b1cf881、SEC f6f53d8独立模块离线通过，worker整合待验证。
+- PDF152b028/640d9f8；ab17abb实际ASGI+本机owned子进程中文/表格/引用/缓存PNG与超时/取消回收通过；结构图1c8049f及相关检查已补，非浏览器验证。
+- 4941a5b正文引用AST区分已读/正文引用，不计参考清单/代码/图片；5fc1cdd数据摘录非全文。日期58a1760、Crossref b1cf881、SEC f6f53d8已由8526035整合并通过df0997f真实GPTR/MockTransport验证。
 - 打包3a03d01：核对本地上游补丁HEAD/diff/hash；审阅包是源码时间点快照，非已安装/可搬运独立发行包。桌面仍旧工具，未激活本批。
 
 ## 明确保留
@@ -91,3 +91,5 @@
 - 运行服务尚未部署本批；3100启动历史策略拒绝，不换命令/端口绕过。浏览器交互/真实账号/实时来源逐项未验证，不重跑008。
 - 内部章节图新阅读布局仍仅讨论：research_node_id与report version/task/section分离；标题不创建子研究。不移植ReasonGraph代码或增加Claude依赖。
 - CNIPA专利系统、Espacenet/WIPO自动读取缺口保留；657e4ad仅官方域发现/已取得页面纯解析，未接手动导入，不能算原生搜索或全文闭环。统计/采购允许指定站点路线，不因缺API否定已有合法实现，也不宣称官方API已接通。
+
+最终集成：df0997f 10次MockTransport HTTP与source_started一致，3保存来源；日期范围外DOI不发Crossref，未知保unknown；SEC提交日与统计期间分离；核对差异/429不覆盖原证据，复用保元数据且旧snapshot不变。823ad85仅PDF代理35s，f149aea MCP pause/resume拒未知参数。地域仅模型约束与not_evaluated，不称自动核实。
