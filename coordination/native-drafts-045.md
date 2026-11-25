@@ -32,9 +32,9 @@
 | ① 实时预览、恢复、固定版本确认 | 已验证：隔离协议/构建；浏览器待验证 | native_drafts.py、DraftScreen.tsx |
 | ② 深度/平台/时间/地域手选优先 | 已验证：CAS与MCP保护离线；页面待验证；平台当前web/arxiv | native_drafts.py、DraftScreen.tsx |
 | ③ GPTR标准/详细/深入及真实进度 | 已验证：006/007b/008历史样本限定，不重复跑 | native_research.py、native_worker.py、NativeScreen.tsx |
-| ③ 步骤快照回看 | 未实现完整交互：已有持久事件列表 | native_research.py、NativeScreen.tsx |
+| ③ 步骤快照回看 | 已实现待验证：真实事件分组及固定快照，构建通过 | NativeActivity.tsx、NativeScreen.tsx |
 | ③ 取消 | 已验证：既有进程树离线/握手；保留成果 | owned_job.py、native_research.py |
-| ③ 中断恢复/继续 | 未实现原生继续：恢复只标记interrupted，不自动重派发 | native_research.py |
+| ③ 中断恢复/继续 | 已验证隔离协议/离线GPTR：保留资料创建新固定版本，非原进程断点恢复；页面待验证 | native_projects.py、native_worker.py |
 | ④ 分类、收藏、最近、全局搜索完整路径、根计数 | 已验证隔离协议，界面待验证 | native_projects.py、ProjectLibrary.tsx |
 | ⑤ 根/子独立报告及同题版本 | 已验证隔离协议；精确task绑定，不改父报告 | native_projects.py |
 | ⑤ 明确汇总并绑定子版本 | 已验证快照与真实GPTR离线写作消费；真实模型效果待验证 | native_projects.py、native_context.py、native_worker.py |
@@ -53,9 +53,9 @@
 | ⑦ 企业披露/统计/政策/采购/行业产品 | 未实现逐站适配；通用网页补充不称直连 | 043清单 |
 | ⑦ 各平台availability、凭据配置、失败与内容层级 | 已实现待验证：仅现有渠道部分，不覆盖全部目标渠道 | native_worker.py及各适配器 |
 | ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
-| ⑧ 分层可折叠目录/阅读定位 | 已有跳转高亮，完整折叠未实现 | NativeScreen.tsx |
+| ⑧ 分层可折叠目录/阅读定位 | 已实现待验证：折叠、跳转、高亮及窄屏目录 | NativeReport.tsx |
 | ⑧ 图片/表格/受控结构图 | 原生路线未完整实现（markdown表格已有渲染） | markdownHelper.ts、NativeScreen.tsx |
-| ⑧ HTML/PDF导出 | 原生产品入口未实现；历史生成报告不等同导出功能 | NativeScreen.tsx |
+| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；打印/另存PDF入口实现，浏览器/PDF效果未测，不称直接PDF文件生成 | nativeReport.ts、NativeReport.tsx |
 | ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
 | ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
 
@@ -72,3 +72,10 @@
 第三模块后端 e108fe4；测试5af64e4：9组API对话/层级提纲检查通过（假API+实际ASGI/SQLite），零外网、无研究启动；前端构建中。下一模块原生继续恢复、报告步骤回看/目录导出；后端随后统一平台registry与GitHub/OpenAlex分项接入，不把注册选项称为已可用。
 
 第三模块前端65e1b06：API入口采用显式网页对话，Codex预览不附加聊天框；递归outline_tree与冻结方案渲染。typecheck/build通过，BUILD_ID NdjT2rNhqzrM6bJDMm6Dz。真实浏览器/API对话未验证。
+
+
+继续研究测试7f15dd1、96ae192通过：实际ASGI/SQLite+真实GPTR假边界，原task/report/events不变，原provider/model保留，saved URL及aliases命中缓存不fetch；没有网络/真实模型。
+
+
+恢复后端ef366cb；报告/继续前端6765ad8 typecheck/build通过，BUILD_ID Vgva6auzMySRwqCOIYE-Z。7bc7f8c实际markdown/DOMPurify/JSDOM导出检查通过，无server/新依赖。下一批平台分组选择、原生图片缓存、受控结构图。
+
