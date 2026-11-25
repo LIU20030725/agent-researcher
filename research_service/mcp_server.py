@@ -11,6 +11,7 @@ from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_platforms import NativeSource
+from .native_images import FetchNativeImage
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
 from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 
@@ -44,6 +45,32 @@ def native_id(value):
     if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
         raise ValueError('Expected a 32-character lowercase hexadecimal ID.')
     return value
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def list_native_images(task_id: str):
+    """List only saved source-bound image candidates and previous cache attempts; this never downloads images."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/images')
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
+def fetch_native_image(task_id: str, asset_id: str, fetch: FetchNativeImage):
+    """After explicit user selection, attempt one bounded public image GET and safe local raster decode. No remote hotlink, model call, redirect or automatic retry."""
+    if not re.fullmatch(r'[a-f0-9]{64}', asset_id):
+        raise ValueError('Invalid saved asset identity.')
+    return request('/api/native/tasks/' + native_id(task_id) + '/images/' + asset_id + '/fetch', fetch.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_image(image_request_id: str):
+    """Read the saved image request outcome and local content path; cached does not mean visual analysis."""
+    return request('/api/native/images/' + native_id(image_request_id))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def cancel_native_image(image_request_id: str):
+    """Cancel an image read, preserving unknown remote outcomes and prior cached results."""
+    return request('/api/native/images/' + native_id(image_request_id) + '/cancel', {})
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
@@ -261,7 +288,7 @@ def start_confirmed_research(draft_id: str, start: StartDraft):
 for _name in ('create_research', 'revise_research', 'resume_research',
               'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research',
               'create_native_draft', 'update_native_draft', 'start_native_draft',
-              'continue_native_research', 'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
+              'fetch_native_image', 'continue_native_research', 'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
     _tool = mcp._tool_manager.get_tool(_name)
     _args = _tool.fn_metadata.arg_model
     _args.model_config['extra'] = 'forbid'

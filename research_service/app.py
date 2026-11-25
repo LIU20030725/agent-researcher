@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request, Path as PathParameter
 from typing import Annotated
-from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from .models import ResearchBrief, Revision, Resume
 from .host_discovery import markdown_provenance
@@ -21,6 +21,7 @@ from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, S
 from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .native_platforms import platform_status
+from .native_images import NativeImages, FetchNativeImage
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -36,6 +37,7 @@ native = NativeResearch(store)
 native_drafts = NativeDrafts(native)
 native_projects = NativeProjects(native_drafts)
 native_chat = NativeChat(native_drafts)
+native_images = NativeImages(native)
 
 
 @asynccontextmanager
@@ -45,9 +47,12 @@ async def lifespan(app):
         store.recover()
         native.recover()
         native_chat.recover()
+        native_images.recover()
         try:
             yield
         finally:
+            for image_id in list(native_images.workers):
+                await native_images.cancel(image_id)
             for turn_id in list(native_chat.workers):
                 await native_chat.cancel(turn_id)
             for task_id in list(service.workers):
@@ -63,6 +68,31 @@ TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, 
 @app.exception_handler(NativeConflict)
 async def native_conflict(request, exc):
     return JSONResponse({'error': str(exc)}, status_code=409)
+
+
+@app.get('/api/native/tasks/{task_id}/images')
+async def native_image_candidates(task_id: TaskId):
+    return native_images.list(task_id)
+
+
+@app.post('/api/native/tasks/{task_id}/images/{asset_id}/fetch', status_code=202)
+async def native_image_fetch(task_id: TaskId, asset_id: Annotated[str, PathParameter(pattern=r'^[a-f0-9]{64}$')], body: FetchNativeImage):
+    return native_images.start(task_id, asset_id, body)
+
+
+@app.get('/api/native/images/{image_id}')
+async def native_image_get(image_id: TaskId):
+    return native_images.get(image_id)
+
+
+@app.post('/api/native/images/{image_id}/cancel')
+async def native_image_cancel(image_id: TaskId):
+    return await native_images.cancel(image_id)
+
+
+@app.get('/api/native/images/{image_id}/content')
+async def native_image_content(image_id: TaskId):
+    return Response(native_images.content(image_id), media_type='image/png', headers={'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=3600'})
 
 
 @app.get('/api/native/platforms')
