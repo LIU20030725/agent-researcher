@@ -71,7 +71,7 @@
 ## 当前批次与所有权
 
 - backend：research_service（除下述独占文件）、skills/research；8526035/f149aea已冻结；只读核对CNIPA具体阻塞，不改应用文件。
-- frontend：frontend及native_pdf_export.py、新受控PDF图解helper；PDF图解1c8049f已补；执行唯一最终构建与源码审阅包。不启动服务。
+- frontend：frontend及native_pdf_export.py、新受控PDF图解helper；PDF图解1c8049f已补；最终构建通过，BUILD_ID JorJLvGqyZTlWExsdJ_jP；唯一源码审阅包已生成。不启动服务。
 - tests：新增集成测试，隔离SQLite/实际GPTR假外部边界；不重复长调研。
 - root：本台账、审查及必要独立复跑。历史脏文件/主服务/主库保留。
 
@@ -93,3 +93,5 @@
 - CNIPA专利系统、Espacenet/WIPO自动读取缺口保留；657e4ad仅官方域发现/已取得页面纯解析，未接手动导入，不能算原生搜索或全文闭环。统计/采购允许指定站点路线，不因缺API否定已有合法实现，也不宣称官方API已接通。
 
 最终集成：df0997f 10次MockTransport HTTP与source_started一致，3保存来源；日期范围外DOI不发Crossref，未知保unknown；SEC提交日与统计期间分离；核对差异/429不覆盖原证据，复用保元数据且旧snapshot不变。823ad85仅PDF代理35s，f149aea MCP pause/resume拒未知参数。地域仅模型约束与not_evaluated，不称自动核实。
+
+冻结应用代码f149aea；最终构建JorJLvGqyZTlWExsdJ_jP通过。审阅包work/plugin-review-freeze-f149aea-20261125（74文件，tree SHA256 492fc630ebc92bf89b2830876396a6e2bb9b0dd038b785217e82c9749b092979），对应json记录；source-review-only-not-installed，非运行部署或独立可安装发行物。应用/前端/skills/scripts tracked干净，仅原历史2份tracked修改保留。
