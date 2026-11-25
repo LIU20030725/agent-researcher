@@ -95,4 +95,9 @@ class NativeDouyinOfficial:
   if type(stamp) is int:
    try:published=datetime.fromtimestamp(stamp,tz=timezone.utc).isoformat()
    except (ValueError,OverflowError,OSError):pass
-  return {'platform':'douyin','original_id':identity,'url':url,'title':title,'author':clean(row.get('nickname'),500),'published_at':published,'fetched_at':now(),'query':query,'content':'','description':'','read_depth':'metadata','metadata_only':True,'usable_body':False,'content_kind':'video_metadata','content_truncated':False,'video_content_read':False,'transcript_read':False,'comments_read':False,'provenance':'douyin_open_platform_video_search','access_mode':'official_api','request_accounting':'per_http_request','text_origin':'video_title_only','high_quality_text_used':False,'backend_version':'douyin-official-search-v1'}
+  thumbnail=None
+  if isinstance(row.get('cover'),str) and row['cover'].startswith('https://'):
+   from .web import validate_url
+   try:thumbnail=validate_url(row['cover'])
+   except SourceError:pass
+  return {'thumbnail_url':thumbnail,'thumbnail_may_expire':bool(thumbnail),'thumbnail_fetched':False,'platform':'douyin','original_id':identity,'url':url,'title':title,'author':clean(row.get('nickname'),500),'published_at':published,'fetched_at':now(),'query':query,'content':'','description':'','read_depth':'metadata','metadata_only':True,'usable_body':False,'content_kind':'video_metadata','content_truncated':False,'video_content_read':False,'transcript_read':False,'comments_read':False,'provenance':'douyin_open_platform_video_search','access_mode':'official_api','request_accounting':'per_http_request','text_origin':'video_title_only','high_quality_text_used':False,'backend_version':'douyin-official-search-v1'}
