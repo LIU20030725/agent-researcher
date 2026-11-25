@@ -25,7 +25,7 @@
 
 会话文件由用户自行准备，schema 为 `{"cookies":{},"local_storage":{},"user_agent":""}`。不会提取浏览器凭据，也不会自动登录或打开浏览器。配置检查要求显式源码 checkout 的 Git HEAD 与 commit 一致、已跟踪代码无修改；客户端依赖实际导入、签名能力及登录仅在显式执行时确认，配置通过不等于运行成功。缺某平台 session 只停该平台。
 
-隔离子进程只调用官方客户端搜索首屏/单条详情方法，替换请求层以限定元数据路径、响应大小、请求数量并禁重试/代理轮换。不调用 bulk crawler main，不取视频/字幕/评论。抖音当前运行器不具备浏览器签名，配置预检固定为 unconfigured（browser_signing_unavailable），不伪造浏览器签名或回退旧适配器。本轮仅离线接口与控制边界验证，未安装/探测 MediaCrawler 平台会话。
+隔离子进程只调用所选 MediaCrawler 客户端搜索首屏/单条详情方法，替换请求层以限定元数据路径、响应大小、请求数量并禁重试/代理轮换。不调用 bulk crawler main，不取视频/字幕/评论。抖音当前运行器不具备浏览器签名，配置预检固定为 unconfigured（browser_signing_unavailable），不伪造浏览器签名或回退旧适配器。本轮仅离线接口与控制边界验证，未安装/探测 MediaCrawler 平台会话。
 
 客户端方法依据：[MediaCrawler 官方源码](https://github.com/NanmiCoder/MediaCrawler/tree/main/media_platform)。仅用户已确认的个人学习用途。
 
@@ -36,3 +36,20 @@
 已知 DOI 会由 Crossref 官方免费接口作题录核对（同任务 DOI 缓存），保存 `crossref_check`，不替换原始摘要、作者或日期，也不增加一条独立证据。限流停止该核对渠道。SEC 显式配置见 [native-sec.md](native-sec.md)，只对查询匹配的已配置公司读 submissions/companyfacts；其余查询仍明确为已选站点发现。
 
 日期范围对每份新读及复用来源的明确发布日期执行筛选；明确范围外排除，未知日期保留并标记 unknown，月/年精度按区间相交处理。统计期间不冒充发布日期。地域作为研究约束保留，未实施关键词硬过滤，来源显示 not_evaluated，不声称已自动核实地域。
+
+
+## 抖音：官方视频垂搜与网页签名分开
+
+2026-11-25 核对[抖音视频搜索官方文档](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/douyin-search-capability/aweme-dy-video-search)：官方只读 `GET https://open.douyin.com/dy_open_api/v1/search/video/` 使用 `aweme.dy.video_search`（抖音视频垂搜对外）应用权限和 `client_token`，不是旧 `video.list` 的授权账号视频列表，也不是网页 `a_bogus` 签名。应先在[能力管理](https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/common-solution)核实应用获批范围及免费配额。文档存在不代表当前账号已授权或免费额度充足。
+
+仅在用户已有获批应用、现成未过期 client token、该应用合法设备 ID，并确认免费配额及不会自动计费后，设置 `RESEARCH_DOUYIN_OFFICIAL_CONFIG` 指向本机绝对 JSON 路径：
+
+```json
+{"enabled":false,"app_id":"your-approved-app","approved_scopes":["aweme.dy.video_search"],"client_token_file":"H:/private/douyin-client-token.txt","device_id":"assigned-device-id","expires_at":"2026-11-25T12:00:00+08:00","free_quota_confirmed":false,"no_automatic_billing":true}
+```
+
+示例刻意不可执行：设备 ID 须是官方场景获得的有效正 Int64 十进制字符串；有效期与免费配额须据真实授权填写，不生成、猜测设备标识，不为测试开通应用/额度。配置不含 app secret；token 文件单独保存，不打包或在诊断中输出。这里只消费已准备的 client token，不执行授权码交换、自动刷新、购买额度。缺配置、权限拒绝、过期、限流或配额用尽即停止该路由，绝不退回网页签名或付费通路。
+
+官方适配器只取首屏最多 5 条；请求前记一次真实 HTTP 操作。后续读取只使用该查询已返回的标题及 `high_quality_text`，不下载视频、字幕、评论，也不声称看过视频；`high_quality_text` 仅按平台返回说明保存，不能称为逐字转写。返回数据若无文本即 `no_content`。本批只有离线协议测试，实际应用权限和可用性未验证。
+
+MediaCrawler 仓库的抖音客户端包含页面签名/网页网关参数逻辑；本机未发现 `RESEARCH_MEDIACRAWLER_CONFIG` 指定的已固定 checkout，故本次核对的是[项目当前公开源码](https://github.com/NanmiCoder/MediaCrawler/blob/main/media_platform/douyin/client.py)，不能称本机已安装版本验证。网页客户端保持 `browser_signing_unavailable`，直接子进程入口同样拒绝抖音网页执行；不会复刻签名、填充虚假网关签名头、导出浏览器状态或处理验证码。官方路由的显式配置独立于 MediaCrawler Cookie 文件。

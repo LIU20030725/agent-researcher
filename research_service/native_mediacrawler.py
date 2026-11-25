@@ -44,7 +44,10 @@ def configuration(platform):
 def configuration_status(platform):
     if platform == 'douyin':
         return {'status':'unconfigured','verified':False,'network_checked':False,'request_accounting':ACCOUNTING,
-                'reason':'browser_signing_unavailable','capabilities':{'search':False,'description':False,'comments':False,'media_download':False,'subtitles':False}}
+                'reason':'browser_signing_unavailable','access_mode':'web_client_unavailable',
+                'blockers':['documented_web_signing_not_available','browser_state_export_not_enabled'],
+                'official_route':{'module':'native_douyin_official','configuration_env':'RESEARCH_DOUYIN_OFFICIAL_CONFIG','implicit_fallback':False},
+                'note':'网页客户端不运行签名仿造；官方垂搜需独立申请应用权限和显式配置，不由会话Cookie解锁。','capabilities':{'search':False,'description':False,'comments':False,'media_download':False,'subtitles':False}}
     try: configuration(platform); state='unverified'
     except SourceError: state='unconfigured'
     return {'status':state,'verified':False,'network_checked':False,'request_accounting':ACCOUNTING,
@@ -131,6 +134,7 @@ async def _client_operation(payload):
     from bs4 import BeautifulSoup
     import httpx
     platform=payload['platform'];configured=payload['configuration']
+    if platform=='douyin':raise SourceError('unconfigured','Douyin web-client signing is not an authorized runtime path; use an explicitly configured official search adapter.')
     sys.path.insert(0,configured['checkout'])
     os.chdir(configured['checkout'])
     state=json.loads(Path(configured['session']).read_text(encoding='utf-8'))
