@@ -35,6 +35,11 @@ class RedoInput(Payload):
     patch: dict = Field(default_factory=dict)
 
 
+class ContinueInput(Payload):
+    idempotency_key: str = Field(pattern=r'^[a-f0-9]{32}$')
+    patch: dict = Field(default_factory=dict)
+
+
 class ImportInput(Payload):
     task_id: str
 
@@ -58,6 +63,7 @@ class NativeProjects:
         drafts.projects = self
         with self.store.lock:
             for sql in (
+                'CREATE TABLE IF NOT EXISTS native_task_continuations (request_key TEXT PRIMARY KEY, draft_id TEXT UNIQUE NOT NULL, data TEXT NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS native_categories (id TEXT PRIMARY KEY, data TEXT NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS native_nodes (id TEXT PRIMARY KEY, data TEXT NOT NULL)',
                 'CREATE TABLE IF NOT EXISTS native_node_drafts (draft_id TEXT PRIMARY KEY, node_id TEXT NOT NULL, data TEXT NOT NULL)',
@@ -264,7 +270,12 @@ class NativeProjects:
 
     def draft_link(self, draft_id):
         row = self.store.db.execute('SELECT node_id,data FROM native_node_drafts WHERE draft_id=?', (draft_id,)).fetchone()
-        return {'node_id': row[0], **json.loads(row[1])} if row else None
+        continuation = self.store.db.execute('SELECT data FROM native_task_continuations WHERE draft_id=?', (draft_id,)).fetchone()
+        link = {'node_id': row[0], **json.loads(row[1])} if row else None
+        if continuation:
+            record = json.loads(continuation[0])
+            link = {**(link or record['metadata']), 'continuation': record['continuation']}
+        return link
 
     def navigation(self, node_id):
         node = self._read('native_nodes', node_id)
@@ -284,9 +295,13 @@ class NativeProjects:
         if link.get('context'):
             frozen['research_context'] = link['context']
             frozen['context_hash'] = plan_hash(link['context'])
-        if link.get('kind') in ('redo', 'summary') and frozen['plan']['query'] != self.native.get(link['base_task_id'])['plan']['query']:
+        if link.get('kind') in ('redo', 'summary', 'continuation') and frozen['plan']['query'] != self.native.get(link['base_task_id'])['plan']['query']:
             raise NativeConflict('A new research question belongs in a child node.')
-        node_id = link['node_id']
+        if link.get('kind') == 'continuation':
+            frozen['previous_task_id'] = link['base_task_id']
+        node_id = link.get('node_id')
+        if not node_id:
+            return
         ordinal = self.store.db.execute('SELECT COALESCE(MAX(version),0)+1 FROM native_node_versions WHERE node_id=?', (node_id,)).fetchone()[0]
         record = dict(version=ordinal, plan_id=frozen['plan_id'], draft_id=draft_id, draft_version=draft_version, launch_key=launch_key, created_at=now())
         self.store.db.execute('INSERT INTO native_node_versions VALUES (?,?,?,?)', (node_id, ordinal, frozen['plan_id'], json.dumps(record, ensure_ascii=False)))
@@ -305,6 +320,49 @@ class NativeProjects:
             record = dict(version=ordinal, plan_id=task['plan_id'], draft_id=None, draft_version=None, imported_task_id=task['task_id'], created_at=now())
             self.store.db.execute('INSERT INTO native_node_versions VALUES (?,?,?,?)', (node_id, ordinal, task['plan_id'], json.dumps(record, ensure_ascii=False)))
             return self.get(node_id)
+
+    def continue_task(self, task_id, request: ContinueInput):
+        signature = {'task_id': task_id, **request.model_dump()}
+        with self.store.lock, self.store.db:
+            existing = self.store.db.execute('SELECT data FROM native_task_continuations WHERE request_key=?', (request.idempotency_key,)).fetchone()
+            if existing:
+                record = json.loads(existing[0])
+                if record['request'] != signature:
+                    raise NativeConflict('Continuation key belongs to a different request.')
+                return self._continuation_view(record)
+            base = self.native.get(task_id)
+            if base['status'] not in ('failed', 'interrupted', 'cancelled'):
+                raise NativeConflict('Only stopped or interrupted research can be continued; use redo for completed research.')
+            patch = normalize_draft_patch(request.patch)
+            if 'query' in patch and patch['query'] != base['plan']['query']:
+                raise NativeConflict('A new research question requires a new direction.')
+            manual = self._manual(base)
+            self._protect_inherited(base, patch, manual)
+            node_id, node_version = None, None
+            for node in self._nodes():
+                version = next((version for version in self._versions(node['node_id']) if version['task_id'] == task_id), None)
+                if version:
+                    node_id, node_version = node['node_id'], version['version']
+                    break
+            snapshot = {'node_id': node_id, 'node_version': node_version, 'task_id': task_id, 'plan_id': base['plan_id'],
+                        'report': '', 'sources': base['sources'], 'status': base['status']}
+            metadata = {'node_id': node_id, 'kind': 'continuation', 'base_task_id': task_id,
+                        'context': {'kind': 'continuation', 'inputs': [snapshot]}}
+            draft = self.drafts._row(uuid.uuid4().hex, 1, DraftPlan.model_validate({**base['plan'], **patch}), manual, now())
+            self.drafts._insert(draft)
+            if node_id:
+                self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata, ensure_ascii=False)))
+            record = {'request': signature, 'draft_id': draft['draft_id'], 'metadata': metadata,
+                      'continuation': {'previous_task_id': task_id, 'previous_status': base['status'],
+                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text') for source in base['sources']),
+                          'unknown_requests_replayed': False, 'provider': base.get('provider', 'codex'), 'model': base['model']}}
+            self.store.db.execute('INSERT INTO native_task_continuations VALUES (?,?,?)', (request.idempotency_key, draft['draft_id'], json.dumps(record, ensure_ascii=False)))
+            return self._continuation_view(record)
+
+    def _continuation_view(self, record):
+        node_id = record['metadata']['node_id']
+        return {'draft': self.drafts.get(record['draft_id']), 'node': self._summary(self._read('native_nodes', node_id)) if node_id else None,
+                'continuation': record['continuation']}
 
     def _snapshot(self, node_id, task, include_report):
         version = next(version['version'] for version in self._versions(node_id) if version['task_id'] == task['task_id'])

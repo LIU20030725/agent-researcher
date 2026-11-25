@@ -18,7 +18,7 @@ from .codex_bridge import connection_status, start_report, CodexError
 from .codex_research import CodexResearchRequest, start_research
 from .native_research import NativeResearch, NativePlan, NativeStart, NativeConflict
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
-from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput
+from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
@@ -188,6 +188,11 @@ async def native_get_plan(plan_id: TaskId):
 @app.post('/api/native/plans/{plan_id}/start')
 async def native_start_plan(plan_id: TaskId, body: NativeStart):
     return await native.start(plan_id, body)
+
+
+@app.post('/api/native/tasks/{task_id}/continue', status_code=201)
+async def native_continue_task(task_id: TaskId, body: ContinueInput):
+    return native_projects.continue_task(task_id, body)
 
 
 @app.get('/api/native/tasks/{task_id}')

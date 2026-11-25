@@ -121,7 +121,10 @@ class NativeDrafts:
         if self.projects:
             link = self.projects.draft_link(draft_id)
             if link:
-                result['node'] = self.projects.navigation(link['node_id'])
+                if link.get('continuation'):
+                    result['continuation'] = link['continuation']
+                if link.get('node_id'):
+                    result['node'] = self.projects.navigation(link['node_id'])
                 if link.get('context'):
                     result['context_hash'] = plan_hash(link['context'])
                     result['plan_hash'] = plan_hash({'plan': result['plan'], 'context_hash': result['context_hash']})

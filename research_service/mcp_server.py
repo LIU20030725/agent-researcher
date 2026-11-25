@@ -11,7 +11,7 @@ from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
-from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput
+from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 
 mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
@@ -43,6 +43,12 @@ def native_id(value):
     if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
         raise ValueError('Expected a 32-character lowercase hexadecimal ID.')
     return value
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def continue_native_research(task_id: str, continuation: ContinueInput):
+    """Prepare a new fixed draft from cancelled/failed/interrupted research and its saved evidence. Does not resume an old worker or replay unknown requests; confirm the new draft to launch a new task."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/continue', continuation.model_dump())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
@@ -248,7 +254,7 @@ def start_confirmed_research(draft_id: str, start: StartDraft):
 for _name in ('create_research', 'revise_research', 'resume_research',
               'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research',
               'create_native_draft', 'update_native_draft', 'start_native_draft',
-              'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
+              'continue_native_research', 'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
     _tool = mcp._tool_manager.get_tool(_name)
     _args = _tool.fn_metadata.arg_model
     _args.model_config['extra'] = 'forbid'

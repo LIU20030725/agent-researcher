@@ -142,6 +142,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     sources, prior_reports, context_references = prepare_context(request)
     cache, page_cache = {}, {}
     for reused in sources.values():
+        for alias in [reused['url'], *reused.get('aliases', [])]:
+            page_cache[alias] = dict(reused)
         event('source', source=reused)
     if context_references:
         event('research_context_loaded', kind=request['research_context']['kind'], inputs=context_references, source_count=len(sources), report_context_characters=len(prior_reports))

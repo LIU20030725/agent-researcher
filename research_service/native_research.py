@@ -186,7 +186,7 @@ class NativeResearch:
                 'billing': 'existing_codex_chatgpt_authorization' if request.provider == 'codex' else 'configured_model_api_tokens', 'launch_fingerprint': fingerprint,
                 'status': 'queued', 'created_at': now(), 'updated_at': now(), 'events': [], 'sources': [],
                 'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None}
-            for key in ('node_id', 'node_version', 'research_context', 'context_hash'):
+            for key in ('node_id', 'node_version', 'research_context', 'context_hash', 'previous_task_id'):
                 if key in plan:
                     task[key] = plan[key]
             self.store.db.execute('INSERT INTO native_tasks VALUES (?,?,?)', (task['task_id'], request.idempotency_key, json.dumps(task, ensure_ascii=False)))
