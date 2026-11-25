@@ -24,6 +24,9 @@ from .native_patents import NativeGooglePatents, NativeOPS
 from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status, build_site_queries, matches_site_url
 from .native_paper_routes import PAPER_DISCOVERY_IDS, paper_route_status, build_paper_queries, matches_paper_url
 from .native_mediacrawler import NativeMediaCrawler, PLATFORMS as MEDIA_PLATFORMS
+from .native_sec import NativeSEC
+from .native_crossref import NativeCrossref
+from .native_source_scope import evaluate_source_scope
 from .native_x import NativeX
 from .native_youtube import NativeYouTube
 from .native_platforms import platform_status, platform_label, IMPLEMENTED
@@ -73,7 +76,7 @@ def content_rank(doc):
     parsed = urlsplit(doc.get('representative_url') or doc.get('url', ''))
     if parsed.hostname in ('arxiv.org', 'www.arxiv.org', 'export.arxiv.org') and parsed.path.startswith('/abs/'):
         return 2
-    return {'metadata': 0, 'snippet': 1, 'description': 1, 'post_text': 3, 'issue_text': 3, 'release_notes': 3, 'discussion_text': 3, 'abstract': 2,
+    return {'metadata': 0, 'snippet': 1, 'description': 1, 'post_text': 3, 'issue_text': 3, 'release_notes': 3, 'discussion_text': 3, 'data_excerpt': 4, 'abstract': 2,
             'text_excerpt': 3, 'partial_text': 3, 'page_text': 4,
             'full_text': 5, 'pdf_text_layer': 5, 'claims': 4}.get(doc.get('read_depth'), 0)
 
@@ -124,7 +127,7 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, gate=None):
+async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None):
     from .native_dispatch import gate_methods
     original_web_factory, original_arxiv_factory = web_factory, arxiv_factory
     web_factory = lambda: gate_methods(original_web_factory(), gate, ('search', 'fetch'), 'source')
@@ -132,6 +135,26 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
     plan = NativePlan.model_validate(request['plan']).model_dump()
     from .native_context import prepare_context
     sources, prior_reports, context_references = prepare_context(request)
+    def apply_scope(source):
+        checked = evaluate_source_scope(source, plan.get('date_from'), plan.get('date_to'), plan.get('region', ''))
+        source['scope'] = checked['scope']
+        if not checked['include']:
+            event('source_excluded', platform=source.get('platform'), url=source.get('url'), reason='outside_confirmed_publication_dates', scope=checked['scope'])
+        return checked['include']
+    sources = {identity: source for identity, source in sources.items() if apply_scope(source)}
+    crossref = None
+    async def check_doi(source):
+        nonlocal crossref
+        if not source.get('doi') or isinstance(source.get('crossref_check'), dict):
+            return
+        if crossref is None:
+            crossref = crossref_factory()
+            async def metadata_request(**fields):
+                await gate.wait()
+                event('source_started', platform='crossref', evidence_role='metadata_check_only', **fields)
+            crossref.request_event = metadata_request
+        source['crossref_check'] = await gate.run('source', lambda: crossref.check(source['doi'], source))
+        event('source_metadata_checked', platform='crossref', source_url=source['url'], check=source['crossref_check'])
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
     if plan.get('outline_tree'):
@@ -157,6 +180,11 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
             platform_adapters[identity] = mediacrawler_factory(identity)
         except (ValueError, TypeError, SourceError):
             availability[identity]['state'] = 'unconfigured'
+    if 'sec' in plan['sources']:
+        try:
+            platform_adapters['sec'] = sec_factory()
+        except (ValueError, TypeError, SourceError):
+            pass  # Explicitly selected SEC public-site discovery remains available.
     for identity, adapter in platform_adapters.items():
         if hasattr(adapter, 'configuration_status'):
             state = adapter.configuration_status().get('status')
@@ -264,7 +292,9 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     'A source about one technology cannot support claims about another. Label inferences and their supporting observations. '
                     'Extracted or truncated text and abstracts do not prove full-paper reading.\n'
                     'Video metadata/description means only title, description, author and date; no video or subtitles were read. '
-                    'Social post_text records author statements, not independently verified facts.\n'
+                    'Social post_text records author statements, not independently verified facts. '
+                    'Structured data_excerpt is only the saved facts with their exact units, periods and filing identity, not the full filing. '
+                    'Unknown publication dates remain unknown; do not claim they meet the requested date range. Region is a research requirement, not an automatically verified keyword filter.\n'
                     'When a source-backed structural diagram materially helps, you may include a fenced research-diagram JSON object with '
                     'title, kind (flow, mindmap or architecture), nodes [{id,label}], edges [{from,to,label?}], and source_urls. '
                     'Use at most 24 nodes and 40 edges. IDs must match [A-Za-z][A-Za-z0-9_-]{0,31}; each edge references existing IDs. '
@@ -314,12 +344,15 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     if platform in ('github', 'openalex') and (not query.strip() or len(query) > (256 if platform == 'github' else 2000)):
                         event('source_failed', platform=platform, query=query, code='invalid_query', message='Query exceeds the official adapter boundary; no request dispatched.')
                         continue
-                    request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False)
+                    sec_api = platform == 'sec' and platform in platform_adapters and bool(platform_adapters[platform].companies_for(query))
+                    request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False) and (platform != 'sec' or sec_api)
+                    if platform == 'sec':
+                        event('source_route_selected', platform='sec', access_mode='official_api' if sec_api else 'site_discovery', native_search=False)
                     if not request_managed:
                         await gate.wait()
                         event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
                     try:
-                        if platform == 'web' or platform in SITE_DISCOVERY_IDS or platform in PAPER_DISCOVERY_IDS:
+                        if (platform == 'web' or platform in SITE_DISCOVERY_IDS or platform in PAPER_DISCOVERY_IDS) and not sec_api:
                             paper = platform in PAPER_DISCOVERY_IDS
                             scoped = platform in SITE_DISCOVERY_IDS or paper
                             scope_matches = matches_paper_url if paper else matches_site_url
@@ -434,12 +467,15 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                         event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                                         break
                         for doc in docs:
+                            if not apply_scope(doc):
+                                continue
                             content = str(doc.get('content') or doc.get('description') or '').strip()
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'authors', 'evidence_markers', 'journal', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'crossref_check', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'authors', 'evidence_markers', 'journal', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons', 'scope', 'published_at_precision', 'published_at_kind', 'facts', 'filing_date', 'report_period', 'cik', 'accession_number', 'api_url', 'full_report_read', 'fact_count', 'facts_retained')}
                             saved['content'] = content
+                            await check_doi(saved)
                             saved['representative_url'] = doc['url']
                             doi = doc.get('doi')
                             identity = doi.lower() if isinstance(doi, str) and re.fullmatch(r'https://doi.org/10\.[0-9]{4,9}/[^\s]+', doi) else source_identity(doc['url'])
@@ -550,6 +586,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                         restored.add(source['url'])
                     scope = {'source_read_scope': source.get('read_depth'),
                              'source_content_truncated': source.get('content_truncated'),
+                             'confirmed_scope': source.get('scope'),
                              'content_kind': source.get('content_kind'), 'video_content_read': source.get('video_content_read'),
                              'transcript_read': source.get('transcript_read'),
                              'context_selection': 'complete_saved_abstract' if complete_abstract else 'selected_excerpts',

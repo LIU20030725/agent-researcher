@@ -134,6 +134,10 @@ async def verify():
     def no_other_source():
         raise AssertionError('unselected source factory invoked')
 
+    class FixtureCrossref:
+        async def check(self, doi, existing=None):
+            return {'status': 'matched', 'evidence_role': 'metadata_check_only', 'request_performed': False}
+
     for rate_limit in (False, True, 'doi'):
         ctx.clear()
         ctx.update(mode='web_dynamic', prompts=[], searches=[], read_urls=[], successful_urls=[], arxiv=[], unhandled=[], events=[])
@@ -160,12 +164,12 @@ async def verify():
         with patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process forbidden')):
             result = await execute({'plan': {'query': 'Tactile sensor fixture investigation', 'outline': ['Overview'], 'sources': ['github', 'openalex', 'wipo']}, 'model': 'fixture-model'}, event,
                 client_factory=Model, web_factory=no_other_source, arxiv_factory=no_other_source,
-                github_factory=lambda: GitHubPublic(transport=httpx.MockTransport(github_handler)),
+                github_factory=lambda: GitHubPublic(transport=httpx.MockTransport(github_handler)), crossref_factory=FixtureCrossref,
                 openalex_factory=lambda: OpenAlexPublic(transport=httpx.MockTransport(openalex_handler)))
         started = [item for item in ctx['events'] if item['event'] == 'source_started']
         assert len(started) == len(http_calls), 'HTTP operations must match persistent source dispatch accounting'
         assert not any(item['platform'] == 'wipo' for item in started)
-        assert any(item['event'] == 'platform_status' and item['platform'] == 'wipo' and item['state'] == 'not_implemented' for item in ctx['events'])
+        assert any(item['event'] == 'platform_status' and item['platform'] == 'wipo' and item['state'] == 'unconfigured' for item in ctx['events'])
         assert 'Synthetic tactile evidence.' in ctx['write_prompt']
         assert any(source['platform'] == 'openalex' and source['read_depth'] == 'abstract' for source in result['sources'])
         if rate_limit is True:

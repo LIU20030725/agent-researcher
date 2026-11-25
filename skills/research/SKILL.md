@@ -7,6 +7,9 @@ This workflow is bundled inside the research plugin alongside its real MCP serve
 
 ## Native GPT Researcher workflow (baseline 044)
 
+Native task control: `pause_native_research(task_id)` closes new model/source dispatch in the same live worker; issued operations may finish. `resume_native_research(task_id)` opens that same worker's gate. Persisted paused/pausing tasks become interrupted on service restart and are never automatically replayed. `continue_native_research` instead prepares a NEW draft/task from a stopped task's saved evidence, requiring the usual fixed-plan confirmation. Do not confuse these with legacy `resume_research`. Model and source operation counts are not exact HTTP-in-flight counts for composite tools.
+
+
 For the new native route, this section supersedes legacy saved-evidence, fixed-call-budget and old-mode descriptions below. Legacy tools remain for existing tasks; do not silently migrate or reinterpret them. Native standard, detailed and deep routes are implemented. Saved real samples cover API standard (006), Codex detailed (007b) and Codex deep (008); these scoped results do not establish all-platform, desktop activation or full-product acceptance. Do not rerun those samples merely to prove availability.
 
 - Form the research question, purpose and outline in this conversation, preserving actual region, dates, hard conditions and exclusions. Do not invent user answers or require the user to fill an outline form.

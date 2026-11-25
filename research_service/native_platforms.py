@@ -113,12 +113,22 @@ def platform_status():
         if identity in SITE_DISCOVERY_IDS:
             row.update(site_route_status(identity))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'official_data_api': False}
+        if identity == 'sec':
+            from .native_sec import configuration_status
+            sec_status = configuration_status()
+            row['capabilities']['official_data_api'] = True
+            row['components'] = {'site_discovery': 'ready_unverified', 'official_data_api': sec_status['status']}
+            row['note'] = '明确公司 CIK/查询映射及联系 User-Agent 后读取官方 submissions/companyfacts；未匹配映射走已选公开站点发现。不猜公司、不承诺全站 API 搜索或完整财报。'
         if identity == 'wechat':
             row.update(content_scope='公开文章页面中实际可读的标题、作者和正文；不包括评论',
                        note='仅通用搜索发现 mp.weixin.qq.com 公开文章并专门读取文章正文，不是微信原生搜索或全站覆盖。验证码/登录/删除页保留真实失败，不绕过。')
         if identity in PAPER_DISCOVERY_IDS:
             row.update(paper_route_status(identity))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'explicit_abstract': True, 'full_text': False}
+        if identity in ('espacenet', 'wipo'):
+            from .native_patent_routes import patent_route_status
+            row.update(patent_route_status(identity))
+            row['capabilities'] = {'official_domain_query_builder': True, 'automatic_fetch': False, 'manual_import': False, 'native_search': False}
         rows.append(row)
     return {'platforms': rows, 'checked_at': now(), 'network_checked': False}
 

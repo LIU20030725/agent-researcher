@@ -5,7 +5,7 @@ from .native_research import plan_hash
 from .web import validate_url
 
 
-REUSABLE_READ_DEPTHS = ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description', 'issue_text', 'release_notes', 'discussion_text')
+REUSABLE_READ_DEPTHS = ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description', 'issue_text', 'release_notes', 'discussion_text', 'data_excerpt')
 
 
 def prepare_context(request):
