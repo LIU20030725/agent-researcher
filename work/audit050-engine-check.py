@@ -1,6 +1,9 @@
 """Offline author checks; no credentials, service, or production database."""
 import asyncio
+import json
 import sys
+import tempfile
+import uuid
 from pathlib import Path
 from unittest.mock import patch
 
@@ -77,8 +80,76 @@ async def citation_checks():
     print('PASS actual GPTR report accepts exact saved balanced-parenthesis source URL and diagram URL')
 
 
+async def fragment_checks():
+    import testing_phase1_worker as f
+    from research_service.native_research import NativePlan, NativeResearch, NativeStart
+    from research_service.storage import Store
+    class Model(f.Client):
+        async def complete(self, model, prompt, search=False):
+            if 'Write the conclusion:' in prompt:
+                self.failed = True
+                raise ValueError('fixture_conclusion_failed')
+            return await super().complete(model, prompt, search)
+    f.ctx.clear()
+    f.ctx.update(mode='detailed', prompts=[], searches=[], read_urls=[], successful_urls=[], arxiv=[], unhandled=[], events=[])
+    events = []
+    plan = {'query': 'Tactile sensor fixture investigation', 'outline': ['Overview'], 'sources': ['web'], 'report_type': 'detailed_report'}
+    try:
+        await f.execute({'plan': plan, 'model': 'fixture'}, lambda name, **fields: events.append({'event': name, **fields}),
+                        client_factory=Model, web_factory=f.Web)
+    except ValueError as exc:
+        assert str(exc) == 'research_no_usable_sources'
+    else:
+        raise AssertionError('fixture did not fail after writing chapter')
+    fragments = [e for e in events if e['event'] == 'research_branch_fragment']
+    assert len(fragments) == 1, 'completed chapter lost after later conclusion failure'
+    assert fragments[0]['final_report'] is False and fragments[0]['validation'] == 'pending_final_report'
+    assert not any(e['event'] == 'report' for e in events)
+    events.append({'event': 'failed', 'error': 'fixture_conclusion_failed'})
+    class Pipe:
+        def write(self, data): pass
+        async def drain(self): pass
+        def close(self): pass
+    class Process:
+        returncode = 1
+        stdin = Pipe()
+        def __init__(self):
+            self.stdout = asyncio.StreamReader()
+            self.stdout.feed_data(('\n'.join(json.dumps(e) for e in events) + '\n').encode())
+            self.stdout.feed_eof()
+        async def wait(self): return 1
+    async def spawn(*args, **kwargs): return Process()
+    with tempfile.TemporaryDirectory(prefix='audit050-fragments-') as directory:
+        store = Store(Path(directory) / 'isolated.sqlite')
+        native = NativeResearch(store, spawn=spawn)
+        saved = native.create_plan(NativePlan.model_validate(plan))
+        task = await native.start(saved['plan_id'], NativeStart(expected_hash=saved['plan_hash'], idempotency_key=uuid.uuid4().hex, model='fixture', confirmed=True))
+        await native.workers[task['task_id']]
+        loaded = NativeResearch(store, spawn=spawn).get(task['task_id'])
+        assert loaded['status'] == 'failed' and loaded['report'] == ''
+        persisted = [e for e in loaded['events'] if e['event'] == 'research_branch_fragment']
+        assert persisted[0]['markdown'] == fragments[0]['markdown']
+        assert persisted[0]['branch_id'] == fragments[0]['branch_id']
+        store.db.close()
+    class BadChapter(Model):
+        async def complete(self, model, prompt, search=False):
+            if 'construct a detailed report on the subtopic:' in prompt:
+                return '## Unverified\n[Unknown](https://invented.example/unchecked)'
+            return await super().complete(model, prompt, search)
+    events.clear()
+    try:
+        await f.execute({'plan': plan, 'model': 'fixture'}, lambda name, **fields: events.append({'event': name, **fields}),
+                        client_factory=BadChapter, web_factory=f.Web)
+    except ValueError:
+        pass
+    assert any(e['event'] == 'research_branch_fragment_rejected' for e in events)
+    assert not any(e['event'] == 'research_branch_fragment' for e in events)
+    assert 'https://invented.example/unchecked' not in json.dumps(events)
+    print('PASS real GPTR completed chapter survives later failure via actual NativeResearch event consumption and isolated SQLite; no final report')
+
+
 if __name__ == '__main__':
     attempts = []
     with deny_external_network(attempts), patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process prohibited')):
-        asyncio.run(lifecycle_checks() if '--lifecycle' in sys.argv else citation_checks() if '--citations' in sys.argv else api_checks())
+        asyncio.run(lifecycle_checks() if '--lifecycle' in sys.argv else citation_checks() if '--citations' in sys.argv else fragment_checks() if '--fragments' in sys.argv else api_checks())
     assert not attempts

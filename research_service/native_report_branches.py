@@ -39,7 +39,7 @@ class ReportBranches:
         if self.current.get():
             self.event('research_branch_progress', branch_id=self.current.get(), phase=phase)
 
-    def detailed_type(self, base):
+    def detailed_type(self, base, on_fragment=None):
         branches = self
         class TracedDetailed(base):
             async def _get_all_subtopics(self):
@@ -59,6 +59,8 @@ class ReportBranches:
                 with branches.scope(subtopic['_native_branch_id']):
                     branches.progress('writing')
                     result = await super()._write_subtopic_report(subtopic, *args, **kwargs)
+                    if on_fragment is not None and isinstance(result, dict):
+                        on_fragment(subtopic, result.get('report'))
                     branches.progress('completed')
                     return result
         return TracedDetailed

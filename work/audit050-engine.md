@@ -31,3 +31,7 @@ root 授权仅修 `tests/testing_phase1_api_provider.py` 的事件定位断言�
 `--citations` 修复后通过：真 GPTR 合法括号来源 + diagram URL，纯提取嵌套括号/伪造后缀/陌生 diagram URL，以及原有真实 GPTR missing/unknown citation 拒绝。图表 fixture 仅证明 URL 提取，不证明图表 JSON 结构或前端渲染。
 
 部分成果边界：详细章节 writer 已返回章节但只发 completed progress，未产生 fragment；NativeActivity 已支持任意事件 markdown 快照，native_research 通用事件可保存，但最终 task.report 仅在 report 事件写入。已报 root 协调此缺口；不得把章节完成当整个报告完成。
+
+root 授权后修复：`detailed_type` 可选 on_fragment 回调，默认不暴露未校验正文（保留旧分支测试安全契约）；worker 的回调只保留有已存引用且无陌生 URL 的章节，发 `research_branch_fragment(markdown, question, validation='pending_final_report', final_report=False)`，branch_id 沿真实上下文，sequence/time 由持久层赋值。无引用/陌生引用只发拒绝诊断，不含正文。终态和 task.report 不变，最终报告校验不删除历史阶段片段。
+
+`--fragments` 在实际 GPTR 详细研究完成章节后让 fake model 结论失败：修复前断言“completed chapter lost”失败；修复后 replay worker 事件至实际 NativeResearch.run（仅进程边界 fake），临时 SQLite 回读保留准确 markdown/branch_id，task.status=failed、report=''，未冒充最终成功。另测陌生引用章节只有拒绝记录而无片段/泄漏地址。原有分支并发归属/默认不暴露 UNCHECKED_BODY 两项通过；三模式×provider 六项复验通过。标准/深入单次写作在返回前的流式保存仍未实现，此次只保完整返回的详细章节。

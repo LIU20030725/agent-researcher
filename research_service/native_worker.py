@@ -588,6 +588,19 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
             allowed = {k: v for k, v in fields.items() if k in ('query', 'provider', 'url', 'title', 'count', 'result_count', 'reason_code', 'content_length')}
             event('gptr_' + name, **allowed)
 
+        def retain_fragment(subtopic, markdown):
+            # A completed chapter is recoverable work, not a final report.
+            # Never publish unchecked links via the partial-result channel.
+            if not isinstance(markdown, str) or not markdown.strip():
+                return
+            urls = report_urls(markdown)
+            known = set(sources) | {alias for source in sources.values() for alias in source.get('aliases', [])}
+            if not urls.intersection(known) or urls.difference(known):
+                event('research_branch_fragment_rejected', reason_code='fragment_source_citations_unverified')
+                return
+            event('research_branch_fragment', markdown=localize_report_framework(markdown, plan['language']),
+                  question=subtopic.get('task'), validation='pending_final_report', final_report=False)
+
         class NoEstimate:
             def __bool__(self):
                 return False
@@ -703,7 +716,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 # No estimated zero-dollar/token claim is exposed to the task.
                 event('gptr_detailed_started' if plan['report_type'] == 'detailed_report' else 'gptr_conduct_started')
                 if plan['report_type'] == 'detailed_report':
-                    detailed = branches.detailed_type(detailed_module.DetailedReport)(query=plan['query'], report_type='detailed_report',
+                    detailed = branches.detailed_type(detailed_module.DetailedReport, on_fragment=retain_fragment)(query=plan['query'], report_type='detailed_report',
                         report_source='web', config_path=str(path), mcp_strategy='disabled', max_search_results=plan['max_results'])
                     report = await detailed.run()
                     context = detailed.gpt_researcher.context
