@@ -27,8 +27,8 @@
 | 子功能 | 状态与范围 | 代码入口 |
 |---|---|---|
 | ① Codex对话整理/修订提纲并保存 | 已实现待验证：MCP新增草稿；桌面未激活 | mcp_server.py、skills/research/SKILL.md |
-| ① 独立API网页对话生成/修订提纲 | 未实现：当前API是研究执行模型路径，不能算网页对话入口 | native_api.py |
-| ① 结构化层级提纲 | 未实现：当前outline仍字符串列表 | native_research.py |
+| ① 独立API网页对话生成/修订提纲 | 已验证隔离协议；网页构建中，真实API对话待验证 | native_chat.py、DraftConversation.tsx |
+| ① 结构化层级提纲 | 已验证schema/旧hash兼容离线；递归页面待验证 | native_research.py、ResearchOutline.tsx |
 | ① 实时预览、恢复、固定版本确认 | 已验证：隔离协议/构建；浏览器待验证 | native_drafts.py、DraftScreen.tsx |
 | ② 深度/平台/时间/地域手选优先 | 已验证：CAS与MCP保护离线；页面待验证；平台当前web/arxiv | native_drafts.py、DraftScreen.tsx |
 | ③ GPTR标准/详细/深入及真实进度 | 已验证：006/007b/008历史样本限定，不重复跑 | native_research.py、native_worker.py、NativeScreen.tsx |
@@ -67,3 +67,8 @@
 项目后端 b6330e6；测试 8a82c03、5a1d8f1：7组项目协议+9组草稿回归，真实上游GPTR/假外部边界消费检查6.8秒通过、零网络。前端项目地图构建中。下一模块：结构化层级提纲、独立API网页对话；仍三子Agent互斥所有权。
 
 项目界面 8b81e4a：/native/projects 分类收藏最近搜索；/native/projects/[id] 地图/版本/子研究/重做/汇总。前端typecheck与优化build通过，BUILD_ID X3976ZvBf2dRfQ_ZWCvpe；未启动服务，交互待验证。
+
+
+第三模块后端 e108fe4；测试5af64e4：9组API对话/层级提纲检查通过（假API+实际ASGI/SQLite），零外网、无研究启动；前端构建中。下一模块原生继续恢复、报告步骤回看/目录导出；后端随后统一平台registry与GitHub/OpenAlex分项接入，不把注册选项称为已可用。
+
+第三模块前端65e1b06：API入口采用显式网页对话，Codex预览不附加聊天框；递归outline_tree与冻结方案渲染。typecheck/build通过，BUILD_ID NdjT2rNhqzrM6bJDMm6Dz。真实浏览器/API对话未验证。
