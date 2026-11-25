@@ -20,7 +20,7 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
   const [sourceCard, setSourceCard] = useState<{source: NativeSource; top: number} | null>(null), [error, setError] = useState('');
   const [images, setImages] = useState<CachedNativeImage[]>([]), [exporting, setExporting] = useState(false);
   const article = useRef<HTMLElement>(null), sourceClose = useRef<HTMLButtonElement>(null), sourceAnchor = useRef<HTMLElement | null>(null);
-  const pendingHeadings=useMemo(()=>pendingReportHeadings(task.task_id,task.plan,task.events||[]),[task.task_id,task.plan,task.events]);
+  const pendingHeadings=useMemo(()=>pendingReportHeadings(task.task_id,task.plan,task.events||[],task.status),[task.task_id,task.plan,task.events,task.status]);
   const pendingBranch=pendingHeadings.find(item=>item.id===pendingSelected&&item.kind==='branch');
   const showingBranch=!!pendingBranch, showingReport=!!html&&!showingBranch;
   useEffect(() => {

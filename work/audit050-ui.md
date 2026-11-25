@@ -43,3 +43,7 @@ root实际049发现native共享旧设置。作者React先复现5旧页签失败�
 root后续已部署051并验设置/报告入口/桌面和390阅读；这些归root。隔离动态任务发现最终HTML到达卸载分支历史。`node work/audit050-ui-history.cjs`实际NativeReport+NativeActivity修前exit1，修后确认第5步及当时0来源在新来源/最终报告到达后保持；只有点击“阅读报告”才切最终章节/正文。未选分支仍默认展示报告。
 
 项目摘要泄露research-diagram JSON/Markdown表格也在真实ProjectScreen先复现exit1。新增本地纯文字摘要提取，跳过围栏代码、图块、表格与标题，保留普通段落；不额外调用模型。10组主脚本、history脚本、049回归及本轮typecheck均exit0。仅两应用文件相关修改，未构建/启停服务，待独立复验及root决定部署。
+
+同轮动态反馈：当前图未完成分支随任务显示暂停/正在暂停/停止/失败/中断；任务完成但分支无完成事件显示“已结束”，不冒充分支completed，保留已completed/failed分支及历史events。修前取消任务仍writing断言失败，修后纯转换及真实图六状态/恢复通过。
+
+独立UI复现对话GET错误恢复后旧alert残留，本人确认exit1；分离syncError，成功poll仅清读取错误，发送/应用error不动。独立方已确认读错恢复及发送409仍保留。项目图接backend新latest_task/pending_draft合同；有可读报告维持报告优先，无报告时后端确认的新pending优先于旧失败任务。字段缺失/未知状态只显示待确认，不猜未开始。作者主脚本现11组、typecheck通过；后端字段及最终独立复验冻结后再构建052，不触碰8775。

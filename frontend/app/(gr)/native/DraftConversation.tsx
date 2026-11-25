@@ -15,6 +15,7 @@ function failureMessage(code: string | null) {
 function removals(turn: NativeTurn) {return [...(turn.removed_constraints?.hard_conditions || []).map(text => '研究要求：' + text), ...(turn.removed_constraints?.exclusions || []).map(text => '排除项：' + text)];}
 export default function DraftConversation({draft, disabled, apiReady, onApplied, onActive}: {draft: NativeDraft; disabled: boolean; apiReady: boolean; onApplied: () => void; onActive: (active: boolean) => void}) {
   const [turns, setTurns] = useState<NativeTurn[]>([]), [message, setMessage] = useState(''), [error, setError] = useState('');
+  const [syncError, setSyncError] = useState('');
   const [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [pending, setPending] = useState<NativeTurnRequest | null>(null);
   const [refresh, setRefresh] = useState(0);
   const lock = useRef(false), latestApplied = useRef(0), localPending = useRef<NativeTurnRequest | null>(null);
@@ -33,13 +34,13 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
       try {
         const result = await conversationRequest<{turns: NativeTurn[]}>('/drafts/' + draft.draft_id + '/turns');
         if (disposed) return;
-        setTurns(result.turns);
+        setTurns(result.turns); setSyncError('');
         if (localPending.current && result.turns.some(turn => turn.request.idempotency_key === localPending.current?.idempotency_key)) {
           localPending.current = null; setPending(null); try {localStorage.removeItem(storageKey);} catch {}
         }
         const applied = Math.max(0, ...result.turns.map(turn => turn.applied_version || 0));
         if (applied > latestApplied.current) {latestApplied.current = applied; applyCallback.current();}
-      } catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '无法读取对话。');}
+      } catch (e) {if (!disposed) setSyncError(e instanceof Error ? e.message : '无法读取对话。');}
       finally {reading = false; if (!disposed) setLoading(false);}
     }
     void load(); const timer = setInterval(() => {void load();}, 2000);
@@ -90,7 +91,7 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
         </div>
       </article>)}
     </div>
-    <div className="border-t border-ink/15 p-5">{error && <p role="alert" className="mb-3 text-xs text-rubric">{error}</p>}{pending && <div className="mb-4 text-xs text-ink/65"><p>上次发送的结果尚未确认。重新发送会沿用同一请求。</p><details className="mt-2"><summary className="cursor-pointer">查看待确认原消息</summary><p className="mt-2 whitespace-pre-wrap break-words">{pending.message}</p></details><button type="button" disabled={busy || disabled || active} onClick={() => void send(pending)} className="mt-2 underline underline-offset-4 disabled:opacity-40">重试原消息</button></div>}
+    <div className="border-t border-ink/15 p-5">{syncError && <p role="alert" className="mb-3 text-xs text-rubric">{syncError}</p>}{error && <p role="alert" className="mb-3 text-xs text-rubric">{error}</p>}{pending && <div className="mb-4 text-xs text-ink/65"><p>上次发送的结果尚未确认。重新发送会沿用同一请求。</p><details className="mt-2"><summary className="cursor-pointer">查看待确认原消息</summary><p className="mt-2 whitespace-pre-wrap break-words">{pending.message}</p></details><button type="button" disabled={busy || disabled || active} onClick={() => void send(pending)} className="mt-2 underline underline-offset-4 disabled:opacity-40">重试原消息</button></div>}
       <form onSubmit={event => {event.preventDefault(); void send();}}><label className="sr-only" htmlFor="native-conversation-message">研究要求或调整</label><textarea id="native-conversation-message" className="min-h-28 w-full resize-y border border-ink/25 bg-paper px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50" maxLength={8000} value={message} onChange={event => setMessage(event.target.value)} disabled={busy || active || !!pending} placeholder="想重点了解什么？"/><div className="mt-3 flex items-center justify-between gap-3"><p className="text-[11px] text-ink/50">{disabled ? '请先保存并核对当前方案' : !apiReady ? '需要可用的本机 API 配置' : active ? '正在整理，稍后可继续' : '手动选项优先保留'}</p><button type="submit" className="gr-btn disabled:opacity-40" disabled={busy || disabled || active || !!pending || !apiReady || !message.trim()}>{busy ? '正在提交…' : '发送'}</button></div></form>
     </div>
   </section>;

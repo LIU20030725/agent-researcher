@@ -9,6 +9,8 @@ export type ResearchNode = {
   favorite: boolean; created_at: string; updated_at: string; last_opened_at: string | null;
   path: {node_id: string; title: string}[]; latest_readable: ResearchTaskVersion | null;
   inflight: ResearchTaskVersion[]; view_path: string;
+  latest_task?: ResearchTaskVersion | null;
+  pending_draft?: {draft_id: string; version: number; created_at: string; updated_at: string} | null;
 };
 export type ResearchCategory = {category_id: string; title: string; root_count: number};
 export type ResearchLibrary = {categories: ResearchCategory[]; nodes: ResearchNode[]};
