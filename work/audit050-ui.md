@@ -51,3 +51,5 @@ root后续已部署051并验设置/报告入口/桌面和390阅读；这些归ro
 最终独立专项2/2通过（同实例task.status变化+真实ResearchMap优先级，六文件hash归独立方），backend4d7e4cc合同已合入。root授权后以HEAD `e0a293a364c0a682b95a2ccb386db9894e85ad20`（应用tracked干净，含48da415）构建052，session77643 exit0，BUILD_ID `iyC9T_YIHy-dY3lv9cpNN`。日志`work/audit050-ui-build052.log` SHA256 `25765CFD17BAFD1787A4C18D64459724126EEB799CF7D7518FD78FAC59C4FEBA`；Next自动补052类型目录。051仍`zYX-fPzKmgl2ZsxSWgQQL`，无服务动作，部署/CUA由root执行。
 
 052实际CUA后新增短尾导航边界：用户点第二个同名章节，滚动封顶后底部观察规则抢选末节。作者history脚本扩测先exit1（last≠two），修复用明确导航target保选，直到wheel/滚动键/触摸移动/滚动条交互释放；不更改20px目标。作者短尾/长文/手动滚动及typecheck通过。独立真实NativeReport+Map专项也先红后绿，含重复同id、异步scroll、移动隐藏pane和新task重置，归独立方。root批准独立053，保留052，不动服务/backend/plugin。
+
+053收尾：应用freeze4976b90；独立最终touch专项pass，正文轻点不释放、touchmove恢复跟随（NativeReport hash `5f1ad4a99218fd14b7de05337eab938d70c57cbea3a0d81a569db3131e13b06f`）。build session11412 exit0，BUILD_ID `GlQ-IQeuDbH4IBkRnqZfM`，日志`work/audit050-ui-build053.log` SHA256 `164E512E156B34B7B1DD5BEEF05AD0AC914A2BB2CA2C07C09FDECC2AA9BAD6F8`。052仍`iyC9T_YIHy-dY3lv9cpNN`；未操作服务，root负责最终实际边界复验。

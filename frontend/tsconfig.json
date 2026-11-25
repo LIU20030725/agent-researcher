@@ -44,7 +44,8 @@
     ".next-canvas049/types/**/*.ts",
     ".next-canvas050/types/**/*.ts",
     ".next-canvas051/types/**/*.ts",
-    ".next-canvas052/types/**/*.ts"
+    ".next-canvas052/types/**/*.ts",
+    ".next-canvas053/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
