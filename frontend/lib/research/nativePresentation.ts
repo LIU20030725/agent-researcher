@@ -36,3 +36,10 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    return {platform,name:nativePlatformName(platform),count,label,failures};
  });
 }
+
+export function nativeSourceScope(source:NativeRecord):string|null {
+ const scope=source.scope?.date;
+ if(!scope||scope.status==='unrestricted')return null;
+ const labels:Record<string,string>={unknown:'发布日期不明，已保留',in_range:'发布日期在所选范围内',overlap:'发布日期仅精确到年或月，与所选范围重叠',out_of_range:'发布日期超出所选范围'};
+ return labels[scope.status]||null;
+}
