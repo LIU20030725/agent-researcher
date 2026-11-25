@@ -273,13 +273,13 @@ class NativeResearch:
                     current['report'] = payload['markdown']
                     current['status'] = 'completed'
                     completed = True
-                if event == 'failed':
+                if event == 'failed' and current['status'] != 'cancelled':
                     current['status'] = 'failed'
                     current['error'] = payload.get('error', 'native_worker_failed')
                 self.save(current)
             code = await process.wait()
             current = self.get(task_id)
-            if code != 0 or not completed:
+            if current['status'] != 'cancelled' and (code != 0 or not completed):
                 current['status'] = 'failed'
                 current['error'] = current['error'] or 'native_worker_incomplete'
                 self.save(current)
@@ -290,14 +290,17 @@ class NativeResearch:
                     await asyncio.wait_for(process.wait(), 15)
                 except Exception:
                     pass
-            current = self.event(task_id, 'cancelled')
-            current['status'] = 'cancelled'
-            self.save(current)
+            current = self.get(task_id)
+            if current['status'] not in ('completed', 'failed', 'cancelled', 'interrupted'):
+                current = self.event(task_id, 'cancelled')
+                current['status'] = 'cancelled'
+                self.save(current)
         except Exception:
-            current = self.event(task_id, 'failed', error='native_worker_failed')
-            current['status'] = 'failed'
-            current['error'] = 'native_worker_failed'
-            self.save(current)
+            if self.get(task_id)['status'] != 'cancelled':
+                current = self.event(task_id, 'failed', error='native_worker_failed')
+                current['status'] = 'failed'
+                current['error'] = 'native_worker_failed'
+                self.save(current)
         finally:
             if process and process.returncode is None:
                 if os.name == 'nt' and getattr(process, 'pid', None):
@@ -343,9 +346,18 @@ class NativeResearch:
         return self.get(task_id)
 
     async def cancel(self, task_id):
-        self.get(task_id)
+        current = self.get(task_id)
         worker = self.workers.get(task_id)
         if worker:
+            # Persist user intent before yielding: a transport may suppress cancellation
+            # and deliver a late report or failure while the worker is being stopped.
+            if current['status'] in ('queued', 'running', 'pausing', 'paused'):
+                current = self.event(task_id, 'cancelled')
+                current['status'] = 'cancelled'
+                self.save(current)
+            control = self.controls.get(task_id)
+            if control is not None:
+                control.with_name('cancel').touch()
             worker.cancel()
             try:
                 await worker

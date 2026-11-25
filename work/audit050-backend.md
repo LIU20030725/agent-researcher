@@ -28,3 +28,11 @@
 独立交叉复核仍由 root 安排。同步/异步超时的 provider 分类、更多异常矩阵留第2轮；现有正常路径通过不当成全部生命周期证明。无 CUA、真实来源或真实模型语义结论，未提升全项目验收。仅本简报和可重复脚本，无每轮 HTML 堆叠。
 
 `work/audit050-soak.py` 已编译检查，未由作者运行：root 可在 repo 根执行 `.venv/Scripts/python.exe work/audit050-soak.py`。仅指定 loopback GET，默认北京时间 04:00 截止；30 秒间隔、5 秒请求超时、禁代理重定向。epoch 按 health build_hash / 049 manifest 可用性变化划分；manifest 可用不能单独证明当前服务正在运行该 build。统计、草稿 version/hash/launch 记录 JSONL，首末/5分钟汇总，失败可读输出，不自动修复服务。
+
+## 第二轮异常矩阵
+
+新增真实协议风险已先失败复现：fake transport 吞掉 CancelledError 后返回 report，`cancel()` 原实现得到 completed 且保存迟到正文。修改仅 NativeResearch：在 yield 前持久化 cancelled 并写取消信号；迟到报告、failed、非法 JSON 和不完整退出不能反转取消状态；已保存来源仍保留。取消完成任务不破坏其报告。
+
+同一回归脚本扩至 16/16 exit 0、network_attempts=[]。新增：12 个并发 ASGI 确认请求仅一 task/一次 held dispatch；换 key 确认固定版本返回409；取消后同 key 仍返回原 cancelled task，不重放；DELETE node=405、POST archive=404，任务/节点版本关联原样（功能不存在，不冒称已实现归档删除）；同步 TimeoutError 和异步 ReadTimeout 均保存失败/结果未知、不修改草稿、不重试，同 key 返回原 turn。后两项直接 fake client 注入，所以 `planning_failed` 是当前安全降级码，不声称真实 HTTP 超时已细分。Provider 真实 timeout 映射归 engine 范围。
+
+验证脚本建设过程中另外两次失败是测试夹具问题：比较 create 的原始 draft 与 get 的含 launch 字段视图；fake process 缺 terminate。已修夹具并复跑，不列为产品缺陷。暂停针对性回归仍 exit 0。未重复整套第一轮历史脚本；无服务操作/真实平台调用。
