@@ -13,8 +13,8 @@ export default function NativeSourceImages({taskId, planHash, sources, onImages}
   const cached = useMemo(() => cachedNativeImages(taskId, sources, inventory), [taskId, sources, inventory]);
   useEffect(() => {callback.current(cached);}, [cached]);
   useEffect(() => {
-    let disposed = false;
-    async function load() {try {const result = await nativeImageRequest<NativeImageInventory>('/tasks/' + taskId + '/images'); if (!disposed) {setInventory(result); setError('');}} catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '图片记录暂不可读取。');}}
+    let disposed = false, reading = false;
+    async function load() {if (reading) return; reading = true; try {const result = await nativeImageRequest<NativeImageInventory>('/tasks/' + taskId + '/images'); if (!disposed) {setInventory(result); setError('');}} catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '图片记录暂不可读取。');} finally {reading = false;}}
     void load(); const timer = setInterval(() => {void load();}, 4000);
     return () => {disposed = true; clearInterval(timer);};
   }, [taskId, refresh]);

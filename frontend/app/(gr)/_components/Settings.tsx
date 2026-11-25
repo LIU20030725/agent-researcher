@@ -2,6 +2,8 @@
 import {uiLabel,uiDate} from '@/lib/research/labels';
 import {EnhancedSettings} from './Enhanced';
 import {CodexConnection} from './Codex';
+import NativeModelSettings from './NativeModelSettings';
+import {usePathname} from 'next/navigation';
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { reportLabel, type BriefValue } from '@/lib/research/brief';
@@ -33,13 +35,14 @@ const GearIcon = () => (
 );
 
 export function SettingsButton() {
+  const native = /^\/native(?:\/|$)/.test(usePathname() || '');
   const backend = useBackend();
   const tab = useSettingsTab();
   const offline = backend.status === 'offline';
   return (
     <button
       type="button"
-      onClick={() => openSettings(offline ? 'backend' : 'research')}
+      onClick={() => openSettings(offline ? 'backend' : native ? 'codex' : 'research')}
       aria-haspopup="dialog"
       aria-expanded={tab !== null}
       aria-label={offline ? "设置，后端未连接" : "设置"}
@@ -390,12 +393,13 @@ function BackendPanel() {
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function Dialog({ tab }: { tab: SettingsTab }) {
+function Dialog({ tab, native = false }: { tab: SettingsTab; native?: boolean }) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const [brief, setBrief] = useBrief();
   const backend = useBackend();
   const mcp = checkMcp(brief.mcp_configs);
+  const tabs = native ? [{id:'codex' as const,label:'模型连接'}, {id:'backend' as const,label:'后端'}] : TABS;
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -437,8 +441,8 @@ function Dialog({ tab }: { tab: SettingsTab }) {
   };
 
   const move = (by: number) => {
-    const i = TABS.findIndex((t) => t.id === tab);
-    const next = TABS[(i + by + TABS.length) % TABS.length].id;
+    const i = tabs.findIndex((t) => t.id === tab);
+    const next = tabs[(i + by + tabs.length) % tabs.length].id;
     openSettings(next);
     requestAnimationFrame(() => document.getElementById(`settings-tab-${next}`)?.focus());
   };
@@ -473,7 +477,7 @@ function Dialog({ tab }: { tab: SettingsTab }) {
             }}
             className="gr-scroll flex flex-none overflow-x-auto border-b border-rule-soft px-2 sm:flex-col sm:overflow-visible sm:border-b-0 sm:border-r sm:px-0 sm:py-3"
           >
-            {TABS.map((t) => (
+            {tabs.map((t) => (
               <button
                 key={t.id}
                 id={`settings-tab-${t.id}`}
@@ -496,12 +500,12 @@ function Dialog({ tab }: { tab: SettingsTab }) {
             {tab === 'research' && <><ResearchPanel brief={brief} onChange={setBrief} /><div className="mt-8"><EnhancedSettings brief={brief} onChange={setBrief}/></div></>}
             {tab === 'mcp' && <p>此集成已禁用外部 MCP 研究与自动工具选择，直接使用本地研究接口。</p>}
             {tab === 'documents' && <><p className="mb-5">请在研究设置中填写明确的本地路径。上传、删除、文件夹扫描和远程 OCR 均已禁用。</p><EnhancedSettings brief={brief} onChange={setBrief}/></>}
-            {tab === 'backend' && <><h3 className="font-display text-xl">本地研究后端</h3><p className="mt-4">状态： {uiLabel(backend.status)}。同源代理连接明确指定的本地后端。默认只读，打开页面不会调用模型或来源。</p><button className="gr-btn-line mt-4" onClick={()=>backend.check()}>检查连接</button></>}
-            {tab === 'codex' && <CodexConnection/>}
+            {tab === 'backend' && <><h3 className="font-display text-xl">本地研究后端</h3><p className="mt-4">状态： {uiLabel(backend.status)}。{native ? '当前页面通过同源代理连接本机研究服务。' : '同源代理连接明确指定的本地后端。默认只读，打开页面不会调用模型或来源。'}</p><button className="gr-btn-line mt-4" onClick={()=>backend.check()}>检查连接</button></>}
+            {tab === 'codex' && (native ? <NativeModelSettings/> : <CodexConnection/>)}
           </div>
         </div>
         <footer className="flex flex-none items-center justify-between gap-4 border-t border-rule-soft px-5 py-3 sm:px-7">
-          <p className="text-[12.5px] leading-snug text-ink-3">修改会自动保存在此浏览器中，供新研究使用。</p>
+          <p className="text-[12.5px] leading-snug text-ink-3">{native ? '连接检查不会开始研究。' : '修改会自动保存在此浏览器中，供新研究使用。'}</p>
           <button type="button" className="gr-btn flex-none" onClick={closeSettings}>
             完成
           </button>
@@ -513,5 +517,6 @@ function Dialog({ tab }: { tab: SettingsTab }) {
 
 export function SettingsDialog() {
   const tab = useSettingsTab();
-  return tab === null ? null : <Dialog tab={tab} />;
+  const native = /^\/native(?:\/|$)/.test(usePathname() || '');
+  return tab === null ? null : <Dialog key={native ? 'native' : 'legacy'} native={native} tab={native && tab !== 'backend' ? 'codex' : tab} />;
 }

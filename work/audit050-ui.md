@@ -27,3 +27,11 @@ root实际049发现已有报告节点被待确认草稿默认遮盖；React先�
 后续root明确授权一次构建和启动脚本变更：44f1af5加入独立.next-canvas050，默认050/8774，保留049。`RESEARCH_UI_DIST_DIR=.next-canvas050 npm run build` session98124最终exit0，BUILD_ID `Y_23sDHm_EypYoBQcr-bV`，日志`work/audit050-ui-build.log`；Next自动补tsconfig的050类型目录。没有覆盖049（BUILD_ID仍r5twq5ByXuir5lOezCBlr）。
 
 两个实际`-CheckOnly`都因3100监听PID5884正常exit1：默认050 manifest未匹配且拒绝启动/切换；显式049精确manifest匹配当前服务且拒绝重复启动。只读本机GET，无服务动作。实际HTML/PDF下载和引用弹窗由root另验，非本agent执行。
+
+## 第三轮（独立复验反馈）
+
+独立UI的NativeSourceImages真实组件延迟响应复现：cached先返回、旧running后返回导致图片消失；本人以内存禁用其JSON写入复跑exit1确认，再最小串行化库存轮询。独立方随后重跑3组exit0（其文件/结论归独立方）。
+
+root实际049发现native共享旧设置。作者React先复现5旧页签失败，修为native及子路由仅“模型连接/后端”，legacy页保持原面板；API配置位置来自native_api.py真实RESEARCH_MODEL_CONFIG/default路径，不读密钥、不新增配置保存端点。codex状态路径仅initialize/account(read refreshToken=false)/model(list)，无thread/turn派发。模型状态错误可刷新；不让旧预算/文档/Tavily等控件误导native研究。
+
+补真实source_excluded/分项状态/检索路径中文，以及engine新api_unknown_finish_reason中文。脚本扩至10组exit0，包含路由双向切换、状态失败恢复与零POST、平台清单失败/恢复保留手选。第三轮typecheck通过；随后engine追加错误码后再typecheck一次通过。051独立构建目录与脚本默认已准备，050/049不覆盖。最终独立设置复验及051浏览器验收另记，不预先宣告通过。
