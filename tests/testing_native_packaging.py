@@ -23,6 +23,8 @@ class Packaging(unittest.TestCase):
  def test_allowlisted_extensions(self):
   with tempfile.TemporaryDirectory() as d:
    root=Path(d);(root/'research_service').mkdir();(root/'skills/research').mkdir(parents=True)
+   (root/'.codex-plugin').mkdir()
+   (root/'.codex-plugin/plugin.json').write_text(json.dumps({'name':'codex-research-local','version':'0.0.0','mcpServers':'./.mcp.json','skills':'./skills/'}),encoding='utf-8')
    (root/'research_service/mcp_server.py').write_text('# synthetic')
    for name in ('credentials.json','accounts.db','secret.env','events.log'):(root/'research_service'/name).write_text('synthetic secret')
    (root/'skills/research/SKILL.md').write_text('skill')
