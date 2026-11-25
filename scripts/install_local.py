@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 from dependency_provenance import pins, source_files, verify_versions, sha, validate_upstream, PATCHED_PIN
 
@@ -110,16 +111,41 @@ def validate_checkout(checkout, python=None):
     return {'build_record':receipt,'build_record_sha256':sha(receipt_path),'checkout':str(checkout),'python':str(python),'upstream_commit':PATCHED_PIN,'upstream_provenance':upstream_provenance,'python_version':info['python'],'dependencies_checked':len(requirements)}
 
 
+def service_binding(service_url=None, db=None):
+    """Explicit non-secret service identity; never starts or probes a service."""
+    if bool(service_url) != bool(db):
+        raise InstallError('--service-url and --db must be supplied together.')
+    if not service_url: return {}
+    try:
+        url=urlsplit(service_url)
+        valid=(url.scheme=='http' and url.hostname=='127.0.0.1'
+               and url.port and not url.username and not url.password
+               and url.path in ('','/') and not url.query and not url.fragment)
+    except ValueError: valid=False
+    if not valid: raise InstallError('Service URL must be an explicit HTTP loopback IP and port, without credentials/path/query.')
+    raw=str(db)
+    if raw.startswith(('\\\\','//')) or ':' in raw[2:]:
+        raise InstallError('Database must be a local file, without UNC/device paths or alternate streams.')
+    database=Path(db)
+    if not database.is_absolute() or not database.is_file():
+        raise InstallError('Database must be an existing absolute file path; nothing is created.')
+    return {'RESEARCH_SERVICE_URL':service_url.rstrip('/'),'RESEARCH_DB':str(database.resolve(strict=True))}
+
+
 def content_for(check):
     root=Path(check['checkout']);prefix='plugins/codex-research-local/'
     manifest=json.loads((root/'.codex-plugin/plugin.json').read_text(encoding='utf-8-sig'))
     if manifest.get('name')!='codex-research-local' or manifest.get('mcpServers')!='./.mcp.json' or manifest.get('skills')!='./skills/':
         raise InstallError('Unsupported plugin manifest wiring.')
     def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+    server={'command':check['python'],'args':['-m','research_service.launcher']}
+    if check.get('service_env'):
+        binding=check['service_env']
+        server['env']=service_binding(binding.get('RESEARCH_SERVICE_URL'),binding.get('RESEARCH_DB'))
     files={prefix+'.codex-plugin/plugin.json':encoded(manifest),
            prefix+'skills/research/SKILL.md':(root/'skills/research/SKILL.md').read_bytes(),
-           prefix+'.mcp.json':encoded({'mcpServers':{'codex-research-local':{'command':check['python'],'args':['-m','research_service.launcher']}}}),
-           '.agents/plugins/marketplace.json':encoded({'name':'research-codex-local','interface':{'displayName':'Research Codex Local Checkout'},'plugins':[{'name':'codex-research-local','source':{'source':'local','path':'./plugins/codex-research-local'},'policy':{'installation':'AVAILABLE','authentication':'ON_INSTALL'},'category':'Productivity'}]})}
+           prefix+'.mcp.json':encoded({'mcpServers':{'codex-research-local':server}}),
+           '.agents/plugins/marketplace.json':encoded({'name':'research-codex-prepared','interface':{'displayName':'Research Codex Local Checkout'},'plugins':[{'name':'codex-research-local','source':{'source':'local','path':'./plugins/codex-research-local'},'policy':{'installation':'AVAILABLE','authentication':'ON_INSTALL'},'category':'Productivity'}]})}
     from package_plugin import source_snapshot
     files.update({prefix+k:v for k,v in source_snapshot(root).items()})
     record={'schema_version':1,'kind':'local-checkout-reference-not-standalone',**check,
@@ -174,11 +200,15 @@ def main(argv=None):
     parser.add_argument('--python',help='Prepared target virtualenv Python; default target/.venv/Scripts/python.exe')
     parser.add_argument('--output',help='New local marketplace directory; existing output accepted only byte-identically')
     parser.add_argument('--check-only',action='store_true',help='Validate without writing any package')
+    parser.add_argument('--service-url',help='Explicit existing HTTP loopback service; requires --db')
+    parser.add_argument('--db',help='Existing absolute database path; requires --service-url')
     args=parser.parse_args(argv)
     try:
         if os.name!='nt':raise InstallError('This local installer currently supports Windows only.')
         if not args.check_only and not args.output:raise InstallError('--output is required unless --check-only is used.')
+        binding=service_binding(args.service_url,args.db)
         checked=validate_checkout(args.checkout,args.python)
+        if binding: checked['service_env']=binding
         result={'status':'ready',**checked} if args.check_only else prepare(checked,args.output)
         print(json.dumps(result,ensure_ascii=True));return 0
     except (InstallError,OSError,ValueError,KeyError) as exc:

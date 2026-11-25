@@ -1,0 +1,23 @@
+# 本地原生插件升级准备
+
+插件版本 0.2.0；生成的 marketplace 名为 `research-codex-prepared`，与仓库旧 `research-codex-local` 区分。插件仍名 `codex-research-local`。不要同时启用旧、新两个实例。
+
+`scripts/package_plugin.py` 只生成源码审阅快照，**不是已验证安装包**。MCP 实际运行所选 checkout 的 Python，不运行包内 `source/` 快照。已安装 cache 0.1.0 不会因为仓库源码或版本号变化自动更新。
+
+严格准备流程（PowerShell；替换三个路径，目标目录必须全新）：
+
+```powershell
+$repo = 'H:/codex/skill插件安装/research-codex'
+$target = "$repo/work/my-plugin-upgrade"
+$basePython = 'C:/Users/liuchengji/AppData/Roaming/uv/python/cpython-3.12-windows-x86_64-none/python.exe'
+& "$repo/.venv/Scripts/python.exe" "$repo/scripts/rebuild_local.py" --checkout $repo --venv "$target/venv" --python $basePython
+& "$target/venv/Scripts/python.exe" "$repo/scripts/install_local.py" --checkout $repo --python "$target/venv/Scripts/python.exe" --service-url http://127.0.0.1:8774 --db "$repo/state/canvas-045-live.sqlite3" --output "$target/marketplace"
+```
+
+重建只使用离线缓存（可显式传 `--wheelhouse`）；缺材料即失败，不联网补装。receipt 校验源码、上游补丁、依赖和安装文件；源码修改后必须重新准备新环境，不能改写 receipt 冒充通过。当前开发 `.venv` 缺严格 receipt，不能直接视为可安装环境。
+
+服务地址与数据库必须成对给出，只接受 `http://127.0.0.1:<port>` 和现有本地绝对数据库路径。生成 `.mcp.json` 仅写这两个非秘密 env 值；不复制凭据、账号库、state、日志或工作目录。绑定后 launcher 只检查指定现有服务的代码和数据库身份，失败拒绝启动，不另起 8765。准备不代表服务健康验证。
+
+用户执行注册前，先停用或卸载旧插件条目；将新输出目录登记为本地 marketplace，再从 `research-codex-prepared` 安装插件。应在项目之外的目录检查实际解析的 marketplace root，必须指向新输出，不能仍指向仓库旧 catalog。本地目录不能依赖 `plugin marketplace upgrade`（该命令只更新 Git marketplaces）。
+
+随后重启桌面应用并新建聊天，检查新会话实际工具清单含 `pause_native_research`、草稿、项目工具及新技能。旧会话缓存的工具可能保持不变，不能以版本号或包内源码证明桌面已经加载。此流程不自动注册、卸载、重启或修改 cache。可选平台助手和凭据仍需各自显式配置；核心依赖 receipt 不代表这些平台已验证。
