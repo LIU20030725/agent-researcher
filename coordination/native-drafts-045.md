@@ -1,0 +1,64 @@
+# 原生草稿实现批次 045
+
+2026-11-25。用户要求继续补齐功能，代码由子 Agent 编写，root 协调验收；不让前端启动或桌面工具刷新阻塞独立实现。不重复已有真实调研。
+
+基线：reports/development-baseline-044.md、平台附件 043。起始 HEAD 941da7c。历史脏文件保留，旧主服务/主数据库不变。
+
+本批互斥所有权：
+- native_drafts_backend：research_service/ 与 skills/research/，原生草稿持久化、版本冲突、手动选项保护、冻结确认及 HTTP/MCP。
+- native_drafts_frontend：frontend/，草稿预览、保存恢复及确认入口；只构建，不启动服务。
+- native_drafts_tests：tests/ 新增本批相关离线协议测试；临时 SQLite，拒绝外网及真实模型派发。
+- root：本协调记录、代码审查及相关验证。
+
+范围：先补现有不可变原生方案之前缺失的草稿链路。旧 native plan/hash/task 保持兼容。项目树、平台扩展、结构化层级提纲及完整浏览器验收仍分别跟踪，不能用本批通过代替全产品完成。
+
+限制：3100 启动曾被自动审批策略拒绝，本批不换命令/端口绕过；桌面原生 MCP 工具是否激活仍未验证。离线协议测试不会称为真实研究成功。
+
+## 草稿批次结果
+
+- 后端 eece299；测试 ed9a009、9de3e68；前端 5f35fc3。
+- 隔离 ASGI/SQLite 9组相关检查通过（零外网/零模型/零子进程）；前端 typecheck 与 .next-native 构建通过，BUILD_ID cAzOQpmOxbiOhkrNE431Y。浏览器未验证。
+- 可操作源码入口：/native 草稿列表，/native/drafts/[id] 草稿预览；HTTP /api/native/drafts，MCP create/get/list/update/start_native_draft。运行服务尚未部署本批。
+
+## 功能台账（持续更新，不代表全产品验收）
+
+状态：未实现 / 已实现待验证 / 已验证（限注明范围） / 外部阻塞。
+
+| 子功能 | 状态与范围 | 代码入口 |
+|---|---|---|
+| ① Codex对话整理/修订提纲并保存 | 已实现待验证：MCP新增草稿；桌面未激活 | mcp_server.py、skills/research/SKILL.md |
+| ① 独立API网页对话生成/修订提纲 | 未实现：当前API是研究执行模型路径，不能算网页对话入口 | native_api.py |
+| ① 结构化层级提纲 | 未实现：当前outline仍字符串列表 | native_research.py |
+| ① 实时预览、恢复、固定版本确认 | 已验证：隔离协议/构建；浏览器待验证 | native_drafts.py、DraftScreen.tsx |
+| ② 深度/平台/时间/地域手选优先 | 已验证：CAS与MCP保护离线；页面待验证；平台当前web/arxiv | native_drafts.py、DraftScreen.tsx |
+| ③ GPTR标准/详细/深入及真实进度 | 已验证：006/007b/008历史样本限定，不重复跑 | native_research.py、native_worker.py、NativeScreen.tsx |
+| ③ 步骤快照回看 | 未实现完整交互：已有持久事件列表 | native_research.py、NativeScreen.tsx |
+| ③ 取消 | 已验证：既有进程树离线/握手；保留成果 | owned_job.py、native_research.py |
+| ③ 中断恢复/继续 | 未实现原生继续：恢复只标记interrupted，不自动重派发 | native_research.py |
+| ④ 分类、收藏、最近、全局搜索完整路径、根计数 | 未实现，当前开发模块 | 拟native_projects.py |
+| ⑤ 根/子独立报告及同题版本 | 未实现，当前开发模块 | 拟native_projects.py |
+| ⑤ 明确汇总并绑定子版本 | 未实现，当前开发模块；不能只存元数据称已综合 | 拟native_projects.py/native_worker.py |
+| ⑤ 子研究继承可修改范围、父证据出处 | 未实现，当前开发模块 | 拟native_projects.py |
+| ⑤ 返回恢复画布 | 未实现，当前开发模块 | frontend/native |
+| ⑥ 研究地图折叠/平移/缩放/报告联动 | 未实现，当前开发模块 | frontend/native |
+| ⑦ 网页/arXiv原生路由及内容范围 | 已验证：既有Codex/论文样本；API网页限流/超时外部阻塞 | native_worker.py、arxiv.py |
+| ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 未实现原生路由；逐站能力未验证 | 043清单 |
+| ⑦ OpenAlex/IEEE/ACM/Springer/ScienceDirect | 未实现原生路由；逐站能力未验证 | 043清单 |
+| ⑦ 专利OPS/Espacenet/CNIPA/Google/WIPO | 已有部分独立适配，原生路由未实现；账号/逐站验证缺口保留 | patents.py、patents_public.py |
+| ⑦ MediaCrawler B站/抖音/小红书/知乎 | 未实现约定路线；旧B站适配不等同该路线 | bilibili.py、bilibili_raw.py |
+| ⑦ 微信公众号发现/读取 | 未实现专门路线；网页链接不算直连 | web.py |
+| ⑦ X twscrape | 未实现约定路线；旧X模块不等同该路线；账号验证受限 | x.py |
+| ⑦ YouTube yt-dlp基础信息 | 未实现约定路线；旧官方/public适配不等同该路线 | youtube.py、youtube_public.py |
+| ⑦ GitHub仓库/README/Issues/Discussions/Releases | 未实现原生路由，分项待验证 | 043清单 |
+| ⑦ 企业披露/统计/政策/采购/行业产品 | 未实现逐站适配；通用网页补充不称直连 | 043清单 |
+| ⑦ 各平台availability、凭据配置、失败与内容层级 | 已实现待验证：仅现有渠道部分，不覆盖全部目标渠道 | native_worker.py及各适配器 |
+| ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
+| ⑧ 分层可折叠目录/阅读定位 | 已有跳转高亮，完整折叠未实现 | NativeScreen.tsx |
+| ⑧ 图片/表格/受控结构图 | 原生路线未完整实现（markdown表格已有渲染） | markdownHelper.ts、NativeScreen.tsx |
+| ⑧ HTML/PDF导出 | 原生产品入口未实现；历史生成报告不等同导出功能 | NativeScreen.tsx |
+| ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
+| ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
+
+## 当前下一模块所有权
+
+沿用同三名子Agent：backend owns research_service/、skills/research/；frontend owns frontend/；tests owns tests/。项目研究树先对齐契约并实现真实持久数据，不等浏览器启动。root维护本台账及审查。只提交各自文件。
