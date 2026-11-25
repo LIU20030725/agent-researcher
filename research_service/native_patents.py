@@ -69,6 +69,8 @@ class OPSConfig:
             if not path.is_absolute() or not path.is_file() or path.stat().st_size > 32768:
                 return cls()
             data = json.loads(path.read_text(encoding='utf-8-sig'))
+            if not isinstance(data, dict):
+                return cls()
             if set(data) - {'enabled', 'free_only', 'free_account_confirmed', 'consumer_key', 'consumer_secret'}:
                 return cls()
             if any(type(data.get(key, False)) is not bool for key in ('enabled', 'free_only', 'free_account_confirmed')):
@@ -123,7 +125,7 @@ class NativeOPS:
 
     def configuration_status(self):
         return {'status': 'unverified' if self.config.ready() else 'unconfigured', 'provider': 'epo_ops',
-                'free_only': True, 'api_key_required': True, 'capabilities': ['title_abstract_search', 'abstract'],
+                'free_only': True, 'api_key_required': True, 'capabilities': ['title_abstract_search', 'abstract', 'fulltext_availability', 'available_claims', 'available_description'],
                 'request_accounting': 'each_auth_search_read_HTTP_recorded', 'verified': False}
 
     async def _request(self, method, path, *, operation, query='', params=None, data=None, headers=None):
@@ -230,17 +232,60 @@ class NativeOPS:
         if not prior:
             raise SourceError('failed', 'OPS read must match a result of this exact search.')
         await self._authorize(query)
-        path = '/3.2/rest-services/published-data/publication/docdb/' + prior['docdb_reference'] + '/abstract'
-        body = await self._request('GET', path, operation='read', query=query, headers={'Authorization': 'Bearer ' + self.token})
-        docs = _elements(_xml(body), 'exchange-document')
-        matched = [doc for doc in docs if self._identity(doc)[0] == original_id]
-        if len(matched) != 1:
-            raise SourceError('failed', 'OPS detail publication identity mismatch.')
-        abstracts = _elements(matched[0], 'abstract')
-        preferred = next((node for node in abstracts if node.get('lang') == 'en'), abstracts[0] if abstracts else None)
-        content = _text(preferred) if preferred is not None else ''
+        from .native_ops_text import availability, constituent
+        base = '/3.2/rest-services/published-data/publication/docdb/' + prior['docdb_reference']
+        statuses, sections, abstract = {}, [], ''
+        try:
+            body = await self._request('GET', base + '/abstract', operation='read', query=query, headers={'Authorization': 'Bearer ' + self.token})
+            docs = _elements(_xml(body), 'exchange-document')
+            matched = [doc for doc in docs if self._identity(doc)[0] == original_id]
+            if len(matched) != 1:
+                raise SourceError('failed', 'OPS detail publication identity mismatch.')
+            abstracts = _elements(matched[0], 'abstract')
+            preferred = next((node for node in abstracts if node.get('lang') == 'en'), abstracts[0] if abstracts else None)
+            abstract = _text(preferred) if preferred is not None else ''
+            statuses['abstract'] = {'status': 'read' if abstract else 'no_content', 'url': prior['url'], 'content_truncated': len(abstract) > 20000}
+        except SourceError as exc:
+            statuses['abstract'] = {'status': exc.status, 'url': prior['url']}
+        advertised = {}
+        if not self.stopped:
+            try:
+                body = await self._request('GET', base + '/fulltext', operation='availability', query=query,
+                    headers={'Authorization': 'Bearer ' + self.token, 'Accept': 'application/fulltext+xml'})
+                advertised = availability(_xml(body), original_id)
+                statuses['availability'] = {'status': 'checked', 'url': 'https://ops.epo.org' + base + '/fulltext', 'available': advertised}
+            except SourceError as exc:
+                statuses['availability'] = {'status': exc.status, 'url': 'https://ops.epo.org' + base + '/fulltext'}
+        else:
+            statuses['availability'] = {'status': 'not_dispatched', 'reason': self.stopped}
+        for kind in ('claims', 'description'):
+            url = 'https://ops.epo.org' + base + '/' + kind
+            if self.stopped:
+                statuses[kind] = {'status': 'not_dispatched', 'reason': self.stopped, 'url': url}
+                continue
+            if kind not in advertised:
+                statuses[kind] = {'status': 'unavailable' if statuses['availability']['status'] == 'checked' else 'availability_unverified', 'url': url}
+                continue
+            try:
+                body = await self._request('GET', base + '/' + kind, operation='read_' + kind, query=query,
+                    headers={'Authorization': 'Bearer ' + self.token, 'Accept': 'application/fulltext+xml'})
+                section = constituent(_xml(body), original_id, kind, advertised[kind], url)
+                sections.append(section)
+                statuses[kind] = {'status': 'read', 'url': url, 'language': section['language'], 'content_truncated': section['content_truncated']}
+            except SourceError as exc:
+                statuses[kind] = {'status': exc.status, 'url': url}
+        parts = ([abstract[:20000]] if abstract else []) + [section['kind'].upper() + ' (' + section['language'] + ')\n' + section['content'] for section in sections]
+        content = '\n\n'.join(parts)
         if not content:
-            raise SourceError('no_content', 'OPS supplied no abstract; bibliography is not full text.')
-        return {**prior, 'content': content[:30000], 'abstract': content[:30000], 'read_depth': 'abstract',
-                'content_truncated': len(content) > 30000, 'extracted_characters': len(content), 'retained_characters': min(len(content), 30000),
-                'fetched_at': now(), 'content_kind': 'patent_abstract', 'provenance': 'epo_ops_official_abstract'}
+            raise SourceError(self.stopped or 'no_content', 'OPS returned no readable abstract, claims or description for this exact publication.')
+        description_read = any(section['kind'] == 'description' for section in sections)
+        claims = [entry['text'] for section in sections if section['kind'] == 'claims' for entry in section['entries']]
+        return {**prior, 'url': sections[0]['url'] if sections else prior['url'], 'content': content, 'abstract': abstract[:20000], 'claims': claims,
+                'read_depth': 'partial_text' if description_read else 'claims' if claims else 'abstract',
+                'content_truncated': len(abstract) > 20000 or any(section['content_truncated'] for section in sections),
+                'extracted_characters': len(abstract) + sum(section['extracted_characters'] for section in sections),
+                'retained_characters': len(content), 'patent_sections': sections, 'patent_read_status': statuses,
+                'source_urls': list(dict.fromkeys(([prior['url']] if abstract else []) + [section['url'] for section in sections])),
+                'channel_status': self.stopped, 'full_patent_read': False, 'drawings_read': False, 'legal_status_read': False,
+                'fetched_at': now(), 'content_kind': 'patent_text_sections' if sections else 'patent_abstract',
+                'provenance': 'epo_ops_official_constituents' if sections else 'epo_ops_official_abstract'}

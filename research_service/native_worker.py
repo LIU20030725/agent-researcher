@@ -72,6 +72,8 @@ def source_identity(url):
 
 
 def content_rank(doc):
+    if doc.get('content_kind') == 'patent_text_sections':
+        return 5 if any(section.get('kind') == 'description' for section in doc.get('patent_sections', [])) else 4
     # arXiv /abs HTML is still an abstract page, regardless of navigation length.
     parsed = urlsplit(doc.get('representative_url') or doc.get('url', ''))
     if parsed.hostname in ('arxiv.org', 'www.arxiv.org', 'export.arxiv.org') and parsed.path.startswith('/abs/'):
@@ -459,6 +461,10 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                     doc = await adapter.fetch(identity, query)
                                     adapter_cache[(platform, identity)] = doc
                                     docs.append(doc)
+                                    if getattr(adapter, 'stopped', None):
+                                        blocked_platforms[platform] = adapter.stopped
+                                        event('platform_status', platform=platform, state=adapter.stopped, implemented=True, verified=False)
+                                        break
                                 except Exception as exc:
                                     event('source_read_failed', platform=platform, url=candidate['url'], **source_error_details(exc, adapter))
                                     event('source_candidate', platform=platform, url=candidate['url'], title=candidate['title'], read_depth='metadata')
@@ -473,7 +479,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'crossref_check', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'authors', 'evidence_markers', 'journal', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons', 'scope', 'published_at_precision', 'published_at_kind', 'facts', 'filing_date', 'report_period', 'cik', 'accession_number', 'api_url', 'full_report_read', 'fact_count', 'facts_retained')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'crossref_check', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'patent_sections', 'patent_read_status', 'full_patent_read', 'drawings_read', 'legal_status_read', 'source_urls', 'channel_status', 'abstract', 'extraction', 'request_accounting', 'extraction_backend', 'access_mode', 'comments_read', 'authors', 'evidence_markers', 'journal', 'video_content_read', 'transcript_read', 'thumbnail_url', 'pages', 'page_count', 'pages_read', 'pages_omitted', 'empty_page_numbers', 'ocr_performed', 'content_scope', 'text_layer_complete', 'truncation_reasons', 'scope', 'published_at_precision', 'published_at_kind', 'facts', 'filing_date', 'report_period', 'cik', 'accession_number', 'api_url', 'full_report_read', 'fact_count', 'facts_retained')}
                             saved['content'] = content
                             await check_doi(saved)
                             saved['representative_url'] = doc['url']
@@ -483,7 +489,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                             if isinstance(publication, str) and re.fullmatch(r'[A-Z]{2}[A-Z0-9]{3,30}', publication):
                                 identity = publication_identities.setdefault(publication, identity)
                             observation = {k: saved[k] for k in ('url', 'platform', 'read_depth', 'provenance', 'fetched_at', 'content_truncated', 'publication_number', 'family_id')}
-                            aliases = list(dict.fromkeys([doc['url'], *([doi] if doi and doi != identity else []), *([doc['repository_url']] if doc.get('repository_url') else [])]))
+                            aliases = list(dict.fromkeys([doc['url'], *[validate_url(url) for url in doc.get('source_urls', [])], *([doi] if doi and doi != identity else []), *([doc['repository_url']] if doc.get('repository_url') else [])]))
                             family_reference = {'platform': doc.get('platform'), 'family_id': doc.get('family_id')} if doc.get('family_id') else None
                             saved['family_references'] = [family_reference] if family_reference else []
                             existing = sources.get(identity)
@@ -587,6 +593,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     scope = {'source_read_scope': source.get('read_depth'),
                              'source_content_truncated': source.get('content_truncated'),
                              'confirmed_scope': source.get('scope'),
+                             'patent_read_status': source.get('patent_read_status'), 'full_patent_read': source.get('full_patent_read'),
                              'content_kind': source.get('content_kind'), 'video_content_read': source.get('video_content_read'),
                              'transcript_read': source.get('transcript_read'),
                              'context_selection': 'complete_saved_abstract' if complete_abstract else 'selected_excerpts',

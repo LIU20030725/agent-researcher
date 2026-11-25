@@ -107,8 +107,8 @@ def platform_status():
             except (ValueError, TypeError):
                 configured = False
             row.update(state='ready_unverified' if configured else 'unconfigured',
-                       content_scope='摘要及页面实际权利要求，非完整专利/法律状态' if identity == 'google_patents' else '题录及可用摘要，非全文/法律状态',
-                       capabilities={'search': True, 'abstract': True, 'claims': identity == 'google_patents', 'legal_status': False},
+                       content_scope='摘要及页面实际权利要求，非完整专利/法律状态' if identity == 'google_patents' else '题录、可用摘要及同公开号 advertised 权利要求/说明书文本；不含图纸和法律状态',
+                       capabilities={'search': True, 'abstract': True, 'claims': True, 'description': identity == 'epo_ops', 'fulltext_availability': identity == 'epo_ops', 'legal_status': False},
                        note='需显式启用既有公开专利适配器；不购买代理、不走付费搜索。' if identity == 'google_patents' else '需明确配置免费非付费 OPS 账号；缺配置不派发，认证/查询/读取分别计数，不自动刷新令牌。')
         if identity in SITE_DISCOVERY_IDS:
             row.update(site_route_status(identity))

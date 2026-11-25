@@ -53,3 +53,6 @@
 官方适配器只取首屏最多 5 条；请求前记一次真实 HTTP 操作。后续读取仅复用该查询已返回的标题、作者和时间等基础信息；`high_quality_text` 的公开契约未明确是作者简介，因此默认忽略该字段，不下载视频、字幕、评论。标题保持 `metadata` 线索，`content` 为空、`usable_body=false`，不能当作已读正文或作者简介。本批只有离线协议测试，实际应用权限和可用性未验证。
 
 MediaCrawler 仓库的抖音客户端包含页面签名/网页网关参数逻辑；本机未发现 `RESEARCH_MEDIACRAWLER_CONFIG` 指定的已固定 checkout，故本次核对的是[项目当前公开源码](https://github.com/NanmiCoder/MediaCrawler/blob/main/media_platform/douyin/client.py)，不能称本机已安装版本验证。网页客户端保持 `browser_signing_unavailable`，直接子进程入口同样拒绝抖音网页执行；不会复刻签名、填充虚假网关签名头、导出浏览器状态或处理验证码。官方路由的显式配置独立于 MediaCrawler Cookie 文件。
+
+
+OPS 专利读取先取摘要，再调用官方 `fulltext` availability；只对同一 docdb 公开号（包括 kind）明确声明可用的 `claims` / `description` 发起读取，每层最多一次。不同 A1/B1 或同族不替换。每层保留请求 URL、语言、claim/段落定位与截断、失败状态；缺一层不会伪称完整专利，图纸和法律状态仍未读取。401/429/免费额度耗尽停止后续请求，已读文本保留。正文说明依据 [OPS 3.2 官方参考指南 §3.1.2](https://link.epo.org/web/searching-for-patents/data/en-ops-v3.2-documentation-version-1.3.20.pdf) 和 [官方覆盖说明](https://www.epo.org/en/service-support/faq/searching-patents/open-patent-services/coverage/what-coverage-full-text)；availability 不等于取得正文，官方覆盖不代表每篇均可读。本批仅离线协议验证，无真实专利请求。

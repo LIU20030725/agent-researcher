@@ -45,7 +45,7 @@ async def verify():
     doc = await adapter.fetch(rows[0]['original_id'], 'tactile sensor')
     assert doc['content'].startswith('OPS_ABSTRACT_SENTINEL') and doc['read_depth'] == 'abstract'
     assert doc['family_id'] == '42' and doc['published_at'] == '2024-01-01'
-    assert len(calls) == 3 and [event['operation'] for event in events] == ['authorize', 'search', 'read']
+    assert len(calls) == 4 and [event['operation'] for event in events] == ['authorize', 'search', 'read', 'availability']
     for secret in ('synthetic-consumer-key', 'synthetic-consumer-secret', 'synthetic-access-token'):
         assert secret not in json.dumps([doc, events])
     try:
@@ -54,7 +54,7 @@ async def verify():
         pass
     else:
         raise AssertionError('unbound OPS fetch accepted')
-    assert len(calls) == 3
+    assert len(calls) == 4
     checks.append('OPS official auth/search/read paths, exact candidate binding, abstract scope and secret-free data/events')
 
     blocked = NativeOPS(transport=httpx.MockTransport(lambda request: (_ for _ in ()).throw(AssertionError('unconfigured network'))))
