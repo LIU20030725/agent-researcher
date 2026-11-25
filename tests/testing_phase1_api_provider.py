@@ -39,7 +39,9 @@ async def case(mode):
             assert req.headers['Authorization']=='Bearer '+SECRET
             assert payload['model']==CONFIG['model'] and payload['messages']==[{'role':'user','content':'fixture prompt'}]
             assert not payload.get('tools') and payload['stream'] is False
-            assert events[-1]['usage']=={'prompt_tokens':12,'completion_tokens':4,'total_tokens':16}
+            assert [e for e in events if e['event']=='model_usage'][0]['usage']=={'prompt_tokens':12,'completion_tokens':4,'total_tokens':16}
+            assert [e['event'] for e in events].count('model_completed') == 1
+            assert events[-1]['event'] == 'model_completed'
         else:
             outcomes=await asyncio.gather(client.complete(CONFIG['model'],'fixture'),client.complete(CONFIG['model'],'queued fixture'),return_exceptions=True)
             assert all(isinstance(o,BaseException) for o in outcomes),'response containing secret accepted'

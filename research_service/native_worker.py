@@ -39,6 +39,19 @@ from .codex_bridge import CodexError
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def report_urls(report):
+    """Keep balanced URL parentheses; remove only closing Markdown delimiters."""
+    urls = set()
+    for match in re.finditer(r'https?://[^\s<>\]"\u3002]+', report):
+        value = match.group(0)
+        # A link destination may itself contain balanced parentheses, e.g. a
+        # Wikipedia or publisher URL. The outer Markdown ')' is not its URL.
+        while value.endswith(')') and value.count(')') > value.count('('):
+            value = value[:-1]
+        urls.add(value)
+    return urls
+
+
 def localize_report_framework(report, language):
     """Translate only exact framework H2 labels outside fenced/indented code."""
     if language != 'chinese':
@@ -718,7 +731,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 if not isinstance(report, str) or not report.strip():
                     raise ValueError('empty_report')
                 report = localize_report_framework(report, plan['language'])
-                urls = set(re.findall(r'https?://[^\s<>\)\]"\u3002]+', report))
+                urls = report_urls(report)
                 known_urls = set(sources) | {alias for source in sources.values() for alias in source.get('aliases', [])}
                 if not urls.intersection(known_urls):
                     raise ValueError('report_missing_source_citations')
