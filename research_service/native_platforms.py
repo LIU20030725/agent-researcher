@@ -88,7 +88,7 @@ def platform_status():
             from .native_mediacrawler import configuration_status
             config = configuration_status(identity)
             row.update(state='ready_unverified' if config['status'] == 'unverified' else config['status'],
-                       capabilities=config['capabilities'], request_accounting=config['request_accounting'],
+                       capabilities=config['capabilities'], request_accounting=config['request_accounting'], reason=config.get('reason'),
                        content_scope='视频基础信息与简介，未看视频/字幕' if identity in ('bilibili', 'douyin') else '已返回的帖子正文，仅代表作者陈述',
                        note='需用户显式配置 MediaCrawler checkout、解释器和授权会话文件；运行依赖/签名及真实登录未验证，不启浏览器、不抓评论/媒体。')
         elif identity in ('x', 'youtube'):
@@ -113,6 +113,9 @@ def platform_status():
         if identity in SITE_DISCOVERY_IDS:
             row.update(site_route_status(identity))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'official_data_api': False}
+        if identity == 'wechat':
+            row.update(content_scope='公开文章页面中实际可读的标题、作者和正文；不包括评论',
+                       note='仅通用搜索发现 mp.weixin.qq.com 公开文章并专门读取文章正文，不是微信原生搜索或全站覆盖。验证码/登录/删除页保留真实失败，不绕过。')
         if identity in PAPER_DISCOVERY_IDS:
             row.update(paper_route_status(identity))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'explicit_abstract': True, 'full_text': False}

@@ -9,6 +9,9 @@ from offline_transport_guard import deny_external_network
 async def verify():
  with patch.dict(os.environ,{},clear=True):
   for platform in ('bilibili','douyin','xiaohongshu','zhihu'): assert configuration_status(platform)['status']=='unconfigured'
+ with tempfile.TemporaryDirectory() as directory:
+  path=Path(directory)/'config.json';path.write_text('[]')
+  with patch.dict(os.environ,{'RESEARCH_MEDIACRAWLER_CONFIG':str(path)}): assert configuration_status('bilibili')['status']=='unconfigured'
  identities={'bilibili':'BV1234567890','douyin':'123456789','xiaohongshu':'a'*24,'zhihu':'article:123'}
  for platform,identity in identities.items():
   calls=[]
@@ -35,7 +38,7 @@ async def verify():
  calls=[]
  def handler(request):
   calls.append(request)
-  return httpx.Response(429 if len(calls)>1 else 200,json={'code':0,'data':{'result':[{'bvid':'BV1234567890','title':'Fixture','description':'Description'}]}})
+  return httpx.Response(429 if len(calls)>1 else 200,json={'code':0,'data':{'result':[{'ad_card':'not a video'}, {'bvid':'BV1234567890','title':'Fixture','description':'Description'}]}})
  with tempfile.TemporaryDirectory() as directory:
   session=Path(directory)/'session.json';session.write_text(json.dumps({'cookies':{'SESSDATA':'private'}}))
   payload={'platform':'bilibili','operation':'search','query':'fixture','limit':2,'configuration':{'checkout':directory,'session':str(session)}}

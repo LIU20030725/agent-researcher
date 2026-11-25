@@ -338,7 +338,12 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 if scoped and not scope_matches(platform, url, domains):
                                     event('source_candidate_rejected', platform=platform, url=url, reason='outside_confirmed_site_scope')
                                     continue
-                                if url in page_cache:
+                                cached_page = page_cache.get(url)
+                                compatible_cache = (cached_page is None or
+                                    (platform == 'wechat' and cached_page.get('content_kind') == 'wechat_article') or
+                                    (paper and (cached_page.get('content_kind') in ('scholarly_page_body', 'scholarly_abstract') or cached_page.get('read_depth') == 'pdf_text_layer')) or
+                                    (platform != 'wechat' and not paper))
+                                if url in page_cache and compatible_cache:
                                     event('source_read_cache_hit', platform=platform, url=url, success=page_cache[url] is not None)
                                     if page_cache[url] is not None:
                                         cached_page = page_cache[url]
@@ -350,7 +355,10 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 try:
                                     if scoped and getattr(adapter, 'max_redirects', 0):
                                         raise SourceError('invalid_scope', 'Site routes require zero redirects.')
-                                    doc = await adapter.fetch(url, query, paper_platform=platform, allowed_domains=domains) if paper else await adapter.fetch(url, query)
+                                    if platform == 'wechat':
+                                        doc = await adapter.fetch(url, query, article_platform='wechat')
+                                    else:
+                                        doc = await adapter.fetch(url, query, paper_platform=platform, allowed_domains=domains) if paper else await adapter.fetch(url, query)
                                     if scoped and not scope_matches(platform, doc['url'], domains):
                                         raise SourceError('invalid_scope', 'Fetched URL is outside confirmed site scope.')
                                     doc.update(platform=platform, extraction_backend='web', access_mode='site_discovery' if scoped else 'public_web')

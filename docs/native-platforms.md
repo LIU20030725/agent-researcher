@@ -25,6 +25,9 @@
 
 会话文件由用户自行准备，schema 为 `{"cookies":{},"local_storage":{},"user_agent":""}`。不会提取浏览器凭据，也不会自动登录或打开浏览器。配置检查要求显式源码 checkout 的 Git HEAD 与 commit 一致、已跟踪代码无修改；客户端依赖实际导入、签名能力及登录仅在显式执行时确认，配置通过不等于运行成功。缺某平台 session 只停该平台。
 
-隔离子进程只调用官方客户端搜索首屏/单条详情方法，替换请求层以限定元数据路径、响应大小、请求数量并禁重试/代理轮换。不调用 bulk crawler main，不取视频/字幕/评论。抖音客户端若要求未提供的浏览器签名会显示 unconfigured，不伪造浏览器签名或回退旧适配器。本轮仅离线接口与控制边界验证，未安装/探测 MediaCrawler 平台会话。
+隔离子进程只调用官方客户端搜索首屏/单条详情方法，替换请求层以限定元数据路径、响应大小、请求数量并禁重试/代理轮换。不调用 bulk crawler main，不取视频/字幕/评论。抖音当前运行器不具备浏览器签名，配置预检固定为 unconfigured（browser_signing_unavailable），不伪造浏览器签名或回退旧适配器。本轮仅离线接口与控制边界验证，未安装/探测 MediaCrawler 平台会话。
 
 客户端方法依据：[MediaCrawler 官方源码](https://github.com/NanmiCoder/MediaCrawler/tree/main/media_platform)。仅用户已确认的个人学习用途。
+
+
+微信公众号采用 `site_discovery`，仅 `mp.weixin.qq.com/s/...` 或带公开文章参数的 `/s`。搜索结果需要再次通过实际文章路径验证；正文只读取 `#js_content`，不把搜索摘要、登录/验证码/删除提示当文章。图片仍走显式候选确认及本地缓存。不是微信原生搜索，也不保证全站覆盖；未读取评论或通过验证码。

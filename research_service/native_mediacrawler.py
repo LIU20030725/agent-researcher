@@ -20,6 +20,7 @@ def configuration(platform):
         path=Path(os.environ.get('RESEARCH_MEDIACRAWLER_CONFIG',''))
         if not path.is_absolute() or not path.is_file() or path.stat().st_size>32768: raise ValueError()
         data=json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(data,dict) or not isinstance(data.get('sessions'),dict): raise ValueError()
         if set(data)-{'enabled','checkout','python','commit','sessions'} or data.get('enabled') is not True: raise ValueError()
         checkout,python,session=map(Path,(data['checkout'],data['python'],data['sessions'][platform]))
         if not all(p.is_absolute() and p.exists() for p in (checkout,python,session)): raise ValueError()
@@ -32,6 +33,8 @@ def configuration(platform):
         dirty=subprocess.run(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],capture_output=True,text=True,timeout=3,**flags)
         if head.returncode or head.stdout.strip()!=data['commit'] or dirty.returncode or dirty.stdout.strip(): raise ValueError()
         state=json.loads(session.read_text(encoding='utf-8'))
+        if not isinstance(state,dict) or not isinstance(state.get('local_storage',{}),dict) or not isinstance(state.get('user_agent',''),str): raise ValueError()
+        if len(state.get('user_agent',''))>1000 or any(c in state.get('user_agent','') for c in '\r\n'): raise ValueError()
         if set(state)-{'cookies','local_storage','user_agent'} or not isinstance(state.get('cookies'),dict) or not state['cookies']: raise ValueError()
         if any(not isinstance(k,str) or not isinstance(v,str) or any(c in k+v for c in '\r\n;') for k,v in state['cookies'].items()): raise ValueError()
         return {'checkout':str(checkout),'python':str(python),'session':str(session),'commit':data['commit']}
@@ -39,6 +42,9 @@ def configuration(platform):
         raise SourceError('unconfigured','Explicit clean MediaCrawler checkout, interpreter and authorized session file are required.') from None
 
 def configuration_status(platform):
+    if platform == 'douyin':
+        return {'status':'unconfigured','verified':False,'network_checked':False,'request_accounting':ACCOUNTING,
+                'reason':'browser_signing_unavailable','capabilities':{'search':False,'description':False,'comments':False,'media_download':False,'subtitles':False}}
     try: configuration(platform); state='unverified'
     except SourceError: state='unconfigured'
     return {'status':state,'verified':False,'network_checked':False,'request_accounting':ACCOUNTING,
@@ -82,6 +88,8 @@ class NativeMediaCrawler:
         self.platform=platform;self.runner=runner or run_mediacrawler;self.candidates={}
     def configuration_status(self): return configuration_status(self.platform)
     async def _run(self,operation,**fields):
+        if self.platform == 'douyin' and self.runner is run_mediacrawler:
+            raise SourceError('unconfigured','Douyin browser signing is unavailable in this metadata-only runtime.')
         return await self.runner({'platform':self.platform,'operation':operation,'configuration':configuration(self.platform),**fields})
     async def search(self,query,limit=3):
         if not isinstance(query,str) or not query.strip() or len(query)>300 or type(limit) is not int or not 1<=limit<=5: raise ValueError('Invalid MediaCrawler query')
@@ -190,7 +198,16 @@ async def _client_operation(payload):
         elif platform=='douyin': rows=(await client.search_info_by_keyword(query,offset=0)).get('data',[])
         elif platform=='xiaohongshu': rows=(await client.get_note_by_keyword(query,page=1,page_size=limit)).get('items',[])
         else: rows=await client.get_note_by_keyword(query,page=1,page_size=limit)
-        return [row(item) for item in rows[:limit]]
+        if not isinstance(rows,list): raise SourceError('failed','Unexpected MediaCrawler search list.')
+        selected=[]
+        patterns={'bilibili':r'BV[A-Za-z0-9]{10}','douyin':r'\d{5,30}','xiaohongshu':r'[0-9a-f]{24}','zhihu':r'(?:answer|article):\d{1,30}'}
+        for item in rows[:500]:
+            if not isinstance(item,dict) and not hasattr(item,'model_dump'): continue
+            candidate=row(item)
+            if not re.fullmatch(patterns[platform],candidate['id']): continue
+            selected.append(candidate)
+            if len(selected)==limit: break
+        return selected
     candidate=payload['candidate'];identity=candidate['id']
     if platform=='bilibili': value=await client.get_video_info(bvid=identity)
     elif platform=='douyin': value=await client.get_video_by_id(identity)

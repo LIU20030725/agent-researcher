@@ -25,6 +25,7 @@ class SiteDiscoveryRoute:
 # Configured public publishing scopes, not a statement of current availability.
 # www.gov.cn is intentional: the gov.cn registry would include unrelated agencies.
 SITE_ROUTES = {
+    'wechat': SiteDiscoveryRoute('wechat', '微信公众号公开文章', ('mp.weixin.qq.com',), path_prefixes=('/s',)),
     'gov_cn': SiteDiscoveryRoute('gov_cn', '中国政府网', ('www.gov.cn',)),
     'miit': SiteDiscoveryRoute('miit', '工业和信息化部', ('miit.gov.cn',)),
     'ndrc': SiteDiscoveryRoute('ndrc', '国家发展改革委', ('ndrc.gov.cn',)),
@@ -132,6 +133,9 @@ def matches_site_url(platform_id, url, allowed_domains=None):
         return False
     if not any(host == domain or host.endswith('.' + domain) for domain in route.domains):
         return False
+    if platform_id == 'wechat':
+        from .native_wechat import matches_article_url
+        return matches_article_url(url)
     if not route.path_prefixes:
         return True
     path = parsed.path

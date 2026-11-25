@@ -389,9 +389,18 @@ class Web:
             raise SourceError('failed', 'No recognizable search results or explicit empty-result marker; not treated as empty success.')
         return docs
 
-    async def fetch(self, url, query, *, paper_platform=None, allowed_domains=None):
+    async def fetch(self, url, query, *, paper_platform=None, allowed_domains=None, article_platform=None):
         page = await self._get(url, 'fetch')
         image_candidates=[]
+        if article_platform:
+            if article_platform != 'wechat' or page.content_type.split(';')[0].strip() not in ('text/html', 'application/xhtml+xml'):
+                raise SourceError('unsupported_content', 'WeChat article reading requires its public HTML body.')
+            from .native_wechat import parse_article
+            parsed = parse_article(page.url, str(self._soup(page)))
+            return {**parsed, 'platform': 'wechat', 'original_id': page.url, 'url': page.url,
+                    'requested_url': url, 'query': query, 'fetched_at': now(), 'extraction_backend': 'web',
+                    'raw': {'response_sha256': hashlib.sha256(page.body).hexdigest(), 'content_type': page.content_type,
+                            'bytes_received': len(page.body), 'http_requests': page.requests}}
         if page.content_type.split(';')[0].strip() == 'application/pdf':
             from .native_pdf import extract_pdf_text, PDFTextError
             try:
