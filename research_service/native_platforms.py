@@ -59,7 +59,7 @@ _ENTRIES = [
 ]
 PLATFORM_IDS = tuple(row[0] for row in _ENTRIES)
 NativeSource = Literal[PLATFORM_IDS]
-IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops'))
+IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops', 'x', 'youtube'))
 
 
 def platform_status():
@@ -78,6 +78,14 @@ def platform_status():
             row.update(content_scope='公开仓库元数据与 README', capabilities={'repositories': True, 'readme': True, 'issues': False, 'discussions': False, 'releases': False}, note='匿名官方 API；不读取凭据；限流即停止，分项能力尚不完整。')
         elif identity == 'openalex':
             row.update(content_scope='题录和可用摘要，不代表全文', capabilities={'search': True, 'abstract': True, 'full_text': False, 'cursor_paging': False}, note='仅匿名 basic Works API 首屏；不读取 API key，不涉及预付余额，免费范围耗尽即停止。')
+        elif identity in ('x', 'youtube'):
+            from .native_x import configuration_status as x_status
+            from .native_youtube import configuration_status as youtube_status
+            config = (x_status if identity == 'x' else youtube_status)()
+            row.update(state='ready_unverified' if config['status'] == 'unverified' else config['status'],
+                       capabilities=config['capabilities'], request_accounting=config['request_accounting'],
+                       content_scope='帖子原文，仅代表作者陈述' if identity == 'x' else '视频基础信息与简介，未读取视频或字幕',
+                       note='本地受控工具，当前连通性未探测；操作数不等于工具内部 HTTP 请求数。')
         elif identity in ('google_patents', 'epo_ops'):
             from .native_patents import NativeGooglePatents, NativeOPS
             try:

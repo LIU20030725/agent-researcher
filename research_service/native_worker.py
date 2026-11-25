@@ -21,6 +21,8 @@ from .arxiv import Arxiv
 from .github_public import GitHubPublic
 from .openalex_public import OpenAlexPublic
 from .native_patents import NativeGooglePatents, NativeOPS
+from .native_x import NativeX
+from .native_youtube import NativeYouTube
 from .native_platforms import platform_status, platform_label, IMPLEMENTED
 from .web import Web, validate_url
 from .storage import now
@@ -68,7 +70,7 @@ def content_rank(doc):
     parsed = urlsplit(doc.get('representative_url') or doc.get('url', ''))
     if parsed.hostname in ('arxiv.org', 'www.arxiv.org', 'export.arxiv.org') and parsed.path.startswith('/abs/'):
         return 2
-    return {'metadata': 0, 'snippet': 1, 'description': 1, 'abstract': 2,
+    return {'metadata': 0, 'snippet': 1, 'description': 1, 'post_text': 3, 'abstract': 2,
             'text_excerpt': 3, 'partial_text': 3, 'page_text': 4,
             'full_text': 5, 'pdf_text_layer': 5, 'claims': 4}.get(doc.get('read_depth'), 0)
 
@@ -119,7 +121,7 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=GitHubPublic, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS):
+async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=GitHubPublic, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube):
     plan = NativePlan.model_validate(request['plan']).model_dump()
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
@@ -129,7 +131,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     availability = {platform['id']: platform for platform in platform_status()['platforms']}
     platform_adapters = {}
     for identity, factory in {'github': github_factory, 'openalex': openalex_factory,
-                              'google_patents': google_patents_factory, 'epo_ops': ops_factory}.items():
+                              'google_patents': google_patents_factory, 'epo_ops': ops_factory,
+                              'x': x_factory, 'youtube': youtube_factory}.items():
         if identity not in plan['sources']:
             continue
         try:
@@ -231,6 +234,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     'For report writing, cite supplied source URLs beside factual claims. Never fill missing comparison evidence with model memory. '
                     'A source about one technology cannot support claims about another. Label inferences and their supporting observations. '
                     'Extracted or truncated text and abstracts do not prove full-paper reading.\n'
+                    'Video metadata/description means only title, description, author and date; no video or subtitles were read. '
+                    'Social post_text records author statements, not independently verified facts.\n'
                     'When a source-backed structural diagram materially helps, you may include a fenced research-diagram JSON object with '
                     'title, kind (flow, mindmap or architecture), nodes [{id,label}], edges [{from,to,label?}], and source_urls. '
                     'Use at most 24 nodes and 40 edges. IDs must match [A-Za-z][A-Za-z0-9_-]{0,31}; each edge references existing IDs. '
@@ -282,7 +287,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                         continue
                     request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False)
                     if not request_managed:
-                        event('source_started', platform=platform, query=query, operation='search')
+                        event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube') else 'source_operation')
                     try:
                         if platform == 'web':
                             if provider_name == 'api':
@@ -356,7 +361,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     event('source_read_cache_hit', platform=platform, url=saved_before['url'], success=True)
                                     continue
                                 if not request_managed:
-                                    event('source_started', platform=platform, query=query, operation='read', url=candidate['url'])
+                                    event('source_started', platform=platform, query=query, operation='read', url=candidate['url'], request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube') else 'source_operation')
                                 try:
                                     doc = await adapter.fetch(identity, query)
                                     adapter_cache[(platform, identity)] = doc
@@ -373,7 +378,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting', 'video_content_read', 'transcript_read', 'thumbnail_url')}
                             saved['content'] = content
                             saved['representative_url'] = doc['url']
                             doi = doc.get('doi')
@@ -485,6 +490,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                         restored.add(source['url'])
                     scope = {'source_read_scope': source.get('read_depth'),
                              'source_content_truncated': source.get('content_truncated'),
+                             'content_kind': source.get('content_kind'), 'video_content_read': source.get('video_content_read'),
+                             'transcript_read': source.get('transcript_read'),
                              'context_selection': 'complete_saved_abstract' if complete_abstract else 'selected_excerpts',
                              'author': source.get('author'), 'paper_id': source.get('original_id')}
                     content = source['content'] if complete_abstract else document.page_content
