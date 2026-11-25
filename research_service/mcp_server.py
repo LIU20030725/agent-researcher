@@ -10,6 +10,7 @@ from pydantic import StrictInt
 from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
+from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
 
 mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
@@ -41,6 +42,41 @@ def native_id(value):
     if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
         raise ValueError('Expected a 32-character lowercase hexadecimal ID.')
     return value
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def create_native_draft(draft: CreateNativeDraft):
+    """Persist a conversation outline without dispatch. Only mark manual_fields for actual user choices."""
+    return request('/api/native/drafts', draft.model_dump(exclude_unset=True))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def list_native_drafts():
+    """Find recently saved native drafts. Reading never starts research."""
+    return request('/api/native/drafts')
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_draft(draft_id: str, version: StrictInt | None = None):
+    """Read a current draft or immutable historical version; does not dispatch."""
+    path = '/api/native/drafts/' + native_id(draft_id)
+    if version is not None:
+        if version < 1:
+            raise ValueError('version must be positive')
+        path += '?version=' + str(version)
+    return request(path)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def update_native_draft(draft_id: str, update: AgentUpdateNativeDraft):
+    """CAS-edit a draft as the agent. Manual choices remain protected; the user can change or release them in the preview."""
+    return request('/api/native/drafts/' + native_id(draft_id) + '/update', {**update.model_dump(), 'actor': 'agent'})
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
+def start_native_draft(draft_id: str, start: StartNativeDraft):
+    """Freeze and execute the exact user-confirmed draft version/hash. Reuse the entire request on uncertain responses; never auto-start restored drafts."""
+    return request('/api/native/drafts/' + native_id(draft_id) + '/start', start.model_dump())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
@@ -160,7 +196,8 @@ def start_confirmed_research(draft_id: str, start: StartDraft):
 # FastMCP's generated argument models otherwise silently discard unknown keys.
 # Keep advertised schemas and runtime validation aligned at all mutation boundaries.
 for _name in ('create_research', 'revise_research', 'resume_research',
-              'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research'):
+              'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research',
+              'create_native_draft', 'update_native_draft', 'start_native_draft'):
     _tool = mcp._tool_manager.get_tool(_name)
     _args = _tool.fn_metadata.arg_model
     _args.model_config['extra'] = 'forbid'
