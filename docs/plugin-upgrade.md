@@ -21,3 +21,18 @@ $basePython = 'C:/Users/liuchengji/AppData/Roaming/uv/python/cpython-3.12-window
 用户执行注册前，先停用或卸载旧插件条目；将新输出目录登记为本地 marketplace，再从 `research-codex-prepared` 安装插件。应在项目之外的目录检查实际解析的 marketplace root，必须指向新输出，不能仍指向仓库旧 catalog。本地目录不能依赖 `plugin marketplace upgrade`（该命令只更新 Git marketplaces）。
 
 随后重启桌面应用并新建聊天，检查新会话实际工具清单含 `pause_native_research`、草稿、项目工具及新技能。旧会话缓存的工具可能保持不变，不能以版本号或包内源码证明桌面已经加载。此流程不自动注册、卸载、重启或修改 cache。可选平台助手和凭据仍需各自显式配置；核心依赖 receipt 不代表这些平台已验证。
+
+以下仅供用户选择执行，准备脚本不会执行；先保存当前工作。`codex.exe` 应为支持 plugin 命令的桌面 CLI（本机核对 0.171.0-alpha.13），不要混用另一版本 npm 包的 `codex.ps1`。
+
+```powershell
+Set-Location $env:TEMP  # 在项目外登记，避免项目内旧 catalog 影响解析
+codex.exe --version
+# 仅当旧条目确实安装且决定替换；也可先在桌面停用旧条目
+codex.exe plugin remove codex-research-local@research-codex-local
+codex.exe plugin marketplace add 'H:/codex/skill插件安装/research-codex/work/plugin-upgrade-020-final-20261125/marketplace'
+codex.exe plugin marketplace list
+# 先核对 research-codex-prepared 的 root 正是上一行路径，再执行
+codex.exe plugin add codex-research-local@research-codex-prepared --json
+```
+
+也可从桌面选择这个已准备的本地 marketplace 安装。重启应用、新建聊天后再核实际工具；这些命令不保证当前聊天热刷新。若输出目录尚未通过严格准备而不存在，不要登记源码审阅目录替代。
