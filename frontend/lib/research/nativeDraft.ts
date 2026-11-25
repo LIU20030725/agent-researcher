@@ -1,0 +1,33 @@
+export type NativeDraftPlan = {
+  query: string; purpose: string; outline: string[]; sources: string[];
+  report_type: string; language: string; max_results: number;
+  region: string; date_from: string | null; date_to: string | null;
+  hard_conditions: string[]; exclusions: string[];
+};
+export type NativeDraft = {
+  draft_id: string; version: number; plan: NativeDraftPlan; plan_hash: string;
+  manual_fields: string[]; ready: boolean; missing_fields: string[];
+  created_at: string; updated_at: string; view_path: string;
+  launch: null | {plan_id: string; task_id: string | null; status: string; request: {
+    expected_version: number; expected_hash: string; idempotency_key: string;
+    provider: 'codex' | 'api'; model: string; confirmed: true;
+  }};
+};
+export type DraftOptions = Pick<NativeDraftPlan, 'sources' | 'report_type' | 'region' | 'date_from' | 'date_to'>;
+export const nativeModes: Record<string, string> = {research_report: '标准', detailed_report: '详细', deep: '深入'};
+export const nativeIdPattern = /^[a-f0-9]{32}$/;
+export class DraftRequestError extends Error {
+  constructor(public status: number, message: string) {super(message);}
+}
+export async function draftRequest<T>(path: string, body?: unknown): Promise<T> {
+  const response = await fetch('/api/local/api/native/drafts' + path, {
+    method: body === undefined ? 'GET' : 'POST', headers: {'Content-Type': 'application/json'},
+    body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store',
+  });
+  if (!response.ok) throw new DraftRequestError(response.status,
+    response.status === 409 ? '方案已更新，或当前版本已确认。请载入最新方案后核对。' :
+    response.status === 422 ? '选项未保存，请检查日期范围和资料来源。' :
+    response.status === 403 ? '当前预览不允许保存，请检查所连接服务的写入配置。' :
+    response.status === 404 ? '未找到草稿，请检查链接和所连接的服务。' : '暂时无法连接研究服务，请稍后重试。');
+  return response.json();
+}

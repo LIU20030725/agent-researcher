@@ -5,8 +5,9 @@ export const dynamic='force-dynamic';
 async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const path='/'+params.path.join('/');
  const codexResearch=path==='/api/codex/research';
- const nativeRead=path==='/api/native/api-status'||/^\/api\/native\/(?:plans|tasks)\/[a-f0-9]{32}$/.test(path);
- const nativeWrite=path==='/api/native/plans'||/^\/api\/native\/plans\/[a-f0-9]{32}\/start$/.test(path)||/^\/api\/native\/tasks\/[a-f0-9]{32}\/cancel$/.test(path);
+ const draftCollection=path==='/api/native/drafts';
+ const nativeRead=path==='/api/native/api-status'||(draftCollection&&req.method==='GET')||/^\/api\/native\/(?:plans|tasks|drafts)\/[a-f0-9]{32}$/.test(path);
+ const nativeWrite=path==='/api/native/plans'||(draftCollection&&req.method==='POST')||/^\/api\/native\/(?:plans|drafts)\/[a-f0-9]{32}\/start$/.test(path)||/^\/api\/native\/drafts\/[a-f0-9]{32}\/update$/.test(path)||/^\/api\/native\/tasks\/[a-f0-9]{32}\/cancel$/.test(path);
  if((nativeRead&&req.method!=='GET')||(nativeWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported native research method'},{status:405});
  if(codexResearch&&req.method!=='POST')return NextResponse.json({detail:'Unsupported research method'},{status:405});
  const imageRead=/^\/api\/research\/[a-f0-9]{32}\/images\/[a-f0-9]{64}$/.test(path);
