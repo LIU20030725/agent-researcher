@@ -20,6 +20,7 @@ from .native_research import NativeResearch, NativePlan, NativeStart, NativeConf
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
 from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
+from .native_report_chat import NativeReportChat, ReportChatRequest
 from .native_platforms import platform_status
 from .native_dependencies import dependency_status, upstream_snapshot
 from .native_images import NativeImages, FetchNativeImage
@@ -39,6 +40,7 @@ native = NativeResearch(store)
 native_drafts = NativeDrafts(native)
 native_projects = NativeProjects(native_drafts)
 native_chat = NativeChat(native_drafts)
+native_report_chat = NativeReportChat(native)
 native_images = NativeImages(native)
 
 
@@ -49,10 +51,13 @@ async def lifespan(app):
         store.recover()
         native.recover()
         native_chat.recover()
+        native_report_chat.recover()
         native_images.recover()
         try:
             yield
         finally:
+            for turn_id in list(native_report_chat.workers):
+                await native_report_chat.cancel(turn_id)
             for image_id in list(native_images.workers):
                 await native_images.cancel(image_id)
             for turn_id in list(native_chat.workers):
@@ -475,3 +480,20 @@ async def index():
 @app.get('/api/native/dependencies')
 def native_dependency_status():
     return dependency_status()
+
+
+@app.post('/api/native/tasks/{task_id}/report-turns', status_code=202)
+async def native_report_chat_create(task_id: TaskId, body: ReportChatRequest):
+    return native_report_chat.create(task_id, body)
+
+@app.get('/api/native/tasks/{task_id}/report-turns')
+async def native_report_chat_list(task_id: TaskId):
+    return native_report_chat.list(task_id)
+
+@app.get('/api/native/report-turns/{turn_id}')
+async def native_report_chat_get(turn_id: TaskId):
+    return native_report_chat.get(turn_id)
+
+@app.post('/api/native/report-turns/{turn_id}/cancel')
+async def native_report_chat_cancel(turn_id: TaskId):
+    return await native_report_chat.cancel(turn_id)

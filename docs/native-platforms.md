@@ -11,7 +11,7 @@
 - X：`RESEARCH_X_ACCOUNTS_DB` 为用户自行准备的绝对 twscrape SQLite 文件，需有可用授权账号。不会扫描其他凭据、登录、轮换重试或导入浏览器凭据。每个操作选择一个可用账号，不保证不同操作始终同账号。
 - YouTube：固定 yt-dlp 仅搜索与读取视频基础信息/简介。不会下载媒体、字幕、评论或读取 cookie。`RESEARCH_X_PROXY` / `RESEARCH_YOUTUBE_PROXY` 可选，仅已有无凭据 loopback HTTP 代理。
 - GitHub：仓库、README、Issue 正文和本次仓库发现的首项 Release 使用匿名 REST。Discussion 单独要求 `RESEARCH_GITHUB_TOKEN_FILE` 指向用户准备的绝对纯文本 token 文件，只发给官方 GraphQL；未配置不阻断其他分项。没有自动凭据扫描或评论抓取。
-- 指定政策、企业、统计、采购、行业站点是 `site_discovery`：通用搜索发现后验证域与实际读取 URL，不是站内原生检索或官方数据 API。固定域不能被覆盖。动态 company_ir / industry_associations / product_docs / other_government / local_statistics 在草稿 plan 中显式填写 `source_domains`，例如 `{"company_ir":["example.org"]}`，且该来源必须已选择。该字段进入固定方案、版本 CAS 及手动保护。
+- 指定政策、企业、统计、采购、行业站点是 `site_discovery`：通用搜索发现后验证域与实际读取 URL，不是站内原生检索或官方数据 API。固定域不能被覆盖。动态 company_ir / industry_associations / product_docs / other_government / local_statistics 在草稿 plan 中显式填写 `source_domains`，例如 `{"company_ir":["example.org"]}`，且该来源必须已选择。该字段进入固定方案、版本 CAS 及手动保护。高校机构库 university_ir 同样要求明确学术机构域；中科院机构库 cas_ir 默认 ir.cas.cn，可显式限定其他允许的机构域。域名格式检查不代表已核实机构所有权。国内/出版商网页发现只接收显式学术摘要/正文标记，不把普通 description 或页面导航当论文。
 
 视频简介不等于看过视频；帖子仅是作者陈述。工具操作可能内部多次 HTTP，事件会标 `tool_operation_internal_http_unknown`，不伪称一次网络请求。PDF 只提取有文本层的有界页数，保留页码、遗漏与截断，不进行 OCR。
 

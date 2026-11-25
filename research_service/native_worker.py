@@ -158,7 +158,10 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             state = adapter.configuration_status().get('status')
             availability[identity]['state'] = 'ready_unverified' if state == 'unverified' else state
         if getattr(adapter, 'manages_request_events', False):
-            adapter.request_event = lambda identity=identity, **fields: event('source_started', platform=identity, **fields)
+            def source_request_event(operation=None, query=None, url=None, *, identity=identity, **fields):
+                event('source_started', platform=identity, **{key: value for key, value in
+                      {'operation': operation, 'query': query, 'url': url, **fields}.items() if value is not None})
+            adapter.request_event = source_request_event
     runnable = {identity for identity, info in availability.items() if info['state'] == 'ready_unverified'}
     for platform in availability.values():
         if platform['id'] in plan['sources']:
