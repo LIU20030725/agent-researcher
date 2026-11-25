@@ -278,3 +278,8 @@ body:has(.gr).app-container::after {
 @media (prefers-reduced-motion: reduce) {
   .gr *, .gr *::before, .gr *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Native report tables scroll inside the reading pane, never the page. */
+.gr-prose .native-table-scroll { width:100%; max-width:100%; overflow-x:auto; margin:1.25em 0; overscroll-behavior-x:contain; }
+.gr-prose .native-table-scroll table { table-layout:auto; margin:0; }
+.gr-prose .native-table-scroll th, .gr-prose .native-table-scroll td { min-width:140px; max-width:360px; padding:10px 12px; overflow-wrap:anywhere; }
