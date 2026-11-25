@@ -68,7 +68,7 @@
 | ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
 | ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028/640d9f8直接PDF与端点通过ab17abb实际本机owned子进程/ASGI检查；1c8049f受控结构图已补且离线通过，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
 | ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
-| ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
+| ⑨ 安装配置与桌面激活 | 0.2.0严格离线重建和本机安装目录已就绪，实际launcher发现38工具并读取隔离项目；桌面仍旧工具，待用户注册重载 | launcher.py、plugin元数据、skills/research |
 
 ## 当前批次与所有权
 
@@ -109,3 +109,5 @@ CNIPA只读核对：官方2025-05-21答复要求免费注册登录检索/下载�
 045真实接入复核：前端ab1735e，生产目录frontend/.next-native，BUILD_ID U89VqsEEkB4LJRnMfJuX8；Next启动运行目录frontend，RESEARCH_UI_DIST_DIR=.next-native，RESEARCH_UI_BACKEND=http://127.0.0.1:8774，显式写操作需RESEARCH_UI_ALLOW_WRITES=1。当前新版隔离后端GET /health build_hash 0a8073eeb7465a35308ec6381b7ed76cedb1a097b787c3ea84aece01beca559e；GET /api/native/nodes/7cdbf14d86284b198083ffad37aa2357/tree确认新整理根含007b 049fe20b3daa4e5ebb5fc08526f8beb4、子含008 f8180ce55c4e427085b3463e4f6c27e9，008节点7558484ba4da44b09e4ce24daa372cd7。项目画布 /native/projects/7cdbf14d86284b198083ffad37aa2357；008 /native?task_id=f8180ce55c4e427085b3463e4f6c27e9&root_id=7cdbf14d86284b198083ffad37aa2357&node_id=7558484ba4da44b09e4ce24daa372cd7。无需再创建记录或运行模型。f6d8b88隔离ASGI+真实008快照DOM验证通过（4章节锚点、原报告/来源/事件未改）；浏览器由协调会话实测。
 
 真实045阅读页优化524aa61：顶部短标题优先项目名，无项目名读保存H1，完整问题进可展开范围；去重复标题/导出说明，默认38/62分栏，表格局部横滚与打印宽度独立。真实008标题/章节/引用、007b六表DOM、类型与生产构建通过。新版frontend/.next-canvas045 BUILD_ID dvL7igYKopoKuIL5766RU。当前3100仍运行.next-native U89VqsEEkB4LJRnMfJuX8；由协调会话安排用户在frontend目录沿用npm run start、后端8774、写入配置1，仅切换RESEARCH_UI_DIST_DIR=.next-canvas045后验真实布局。
+
+插件升级准备aadd39e/efc45ef：严格离线rebuild exit0、install_local exit0。可注册目录work/plugin-upgrade-020-final-20261125/marketplace，marketplace research-codex-prepared，插件codex-research-local 0.2.0；同父目录/venv，receipt固定efc45ef及202依赖。root复核清单77文件摘要匹配，MCP env仅RESEARCH_SERVICE_URL=http://127.0.0.1:8774及RESEARCH_DB=state/canvas-045-live.sqlite3（配置内绝对路径）；真实配置从TEMP启动launcher后SDK 38工具，get_native_node(tree=true)返回已知007b根/008子，零模型/来源/写操作。桌面旧0.1.0未替换，重启和新聊天为用户明确激活边界，精确命令见docs/plugin-upgrade.md。既有两个前端构建ID未变。
