@@ -21,6 +21,8 @@ def configuration_status():
 
 
 class NativeX:
+    configuration_status = staticmethod(configuration_status)
+
     def __init__(self, runner=None):
         self.runner = runner or run_social_tool
         self.candidates = {}
