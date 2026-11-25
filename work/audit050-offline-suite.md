@@ -13,3 +13,7 @@ Additional contracts: actual in-process MCP list_tools (39 registered tools) and
 Soak change: optional `--manifest-build`, previous 049 default, ASCII `[A-Za-z0-9_-]{1,128}` only, interpolated only into the fixed 3100 manifest URL and expected_build output. Pure validator rejects nine unsafe/invalid values and accepts old/new sample IDs; no soak process started or existing process affected. Health/draft endpoints and read-only GET behavior remain unchanged.
 
 Reproduce individual reviewed case: `.venv/Scripts/python.exe work/audit050-offline-suite.py <case>`; MCP/soak contracts: `.venv/Scripts/python.exe work/audit050-offline-suite-contracts.py`. Evidence: audit050-offline-suite.jsonl (append-only; initial harness failure retained). Do not interpret broad offline pass as live platform availability, end-to-end research quality, installed package readiness, or complete UI acceptance.
+
+## Packaging repair independent recheck
+
+Author added the missing minimal plugin manifest to the synthetic allowlist fixture without relaxing its expected set. Independent rerun on test SHA256 `f78cd34ca7660d435a36409ed62add054be05a0ccf90fad5fc2b07cb55a99228` passes all three permitted methods, zero network attempts. The provenance method remains skipped because it launches git; author's four-test count is not combined with ours. Original failure is retained. This closes the stale-fixture gap only; all twelve reviewed domains now pass their executed assertions. At this recheck the author's formal commit was pending; tested hash above is the binding.
