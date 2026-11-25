@@ -42,24 +42,24 @@
 | ⑤ 返回恢复画布 | 已实现待验证：sessionStorage | ProjectScreen.tsx、ResearchMap.tsx |
 | ⑥ 研究地图折叠/平移/缩放/报告联动 | 已实现待验证：真实节点接口，无静态假数据 | ResearchMap.tsx、ProjectScreen.tsx |
 | ⑦ 网页/arXiv原生路由及内容范围 | 已验证：既有Codex/论文样本；API网页限流/超时外部阻塞 | native_worker.py、arxiv.py |
-| ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 未实现原生路由；逐站能力未验证 | 043清单 |
+| ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 已实现指定站点发现、题录/显式摘要/PDF文本层；原生站内搜索未实现，实时未测 | native_paper_routes.py、web.py |
 | ⑦ OpenAlex | 已验证匿名basic Works题录/摘要协议及GPTR消费离线；实时连通未验证，全文/分页未实现 | openalex_public.py、native_worker.py |
-| ⑦ IEEE/ACM/Springer/ScienceDirect | 未实现原生路由；逐站能力未验证 | native_platforms.py |
+| ⑦ IEEE/ACM/Springer/ScienceDirect | 已实现指定站点发现及公开摘要/PDF文本层；原生站内搜索未实现，实时未测 | native_paper_routes.py、web.py |
 | ⑦ Google Patents / EPO OPS | 已验证原生adapter及GPTR消费离线；Google需显式启用，OPS需免费非付费账号配置；实时未测 | native_patents.py、native_worker.py |
 | ⑦ Espacenet/CNIPA/WIPO | 原生接入未实现，登录/逐站能力缺口保留，不用其他平台代替 | native_platforms.py |
-| ⑦ MediaCrawler B站/抖音/小红书/知乎 | 未实现约定路线；旧B站适配不等同该路线 | bilibili.py、bilibili_raw.py |
+| ⑦ MediaCrawler B站/抖音/小红书/知乎 | 已实现显式MediaCrawler客户端及离线协议；实际checkout/依赖/会话外部阻塞，抖音签名不可用待明确预检 | native_mediacrawler.py |
 | ⑦ 微信公众号发现/读取 | 未实现专门路线；网页链接不算直连 | web.py |
-| ⑦ X twscrape | adapter已实现并通过实装库假边界检查；原生集成中，账号/网络未测 | native_x.py、native_social_tools.py |
-| ⑦ YouTube yt-dlp基础信息 | adapter已实现并通过实装库假边界检查；原生集成中，实时未测，禁下载/字幕/评论 | native_youtube.py、native_social_tools.py |
+| ⑦ X twscrape | 已集成并通过实装库假边界及GPTR消费；账号/网络未测 | native_x.py、native_social_tools.py |
+| ⑦ YouTube yt-dlp基础信息 | 已集成并通过实装库假边界及GPTR消费；实时未测，禁下载/字幕/评论 | native_youtube.py、native_social_tools.py |
 | ⑦ GitHub仓库/README | 已验证匿名REST协议及GPTR消费离线，实时连通未验证 | github_public.py、native_worker.py |
-| ⑦ GitHub Issues/Discussions/Releases | 未实现；未因仓库通路抹掉分项缺口 | native_platforms.py |
-| ⑦ 企业披露/统计/政策/采购/行业产品：指定站点 | 26条site_discovery纯路由已验证；原生集成中，不是站内检索或官方数据API | native_site_routes.py |
+| ⑦ GitHub Issues/Discussions/Releases | 已实现并通过实际adapter/GPTR离线消费；Discussions需显式token，实时未测 | native_github_content.py、native_worker.py |
+| ⑦ 企业披露/统计/政策/采购/行业产品：指定站点 | 26条site_discovery已集成并通过离线GPTR消费，不是站内检索或官方数据API | native_site_routes.py |
 | ⑦ 官方统计/披露/采购数据API | 未实现，站点发现不覆盖这些分项 | 043清单 |
 | ⑦ 全范围registry/availability | 已实现52渠道清单与真实状态；未实现渠道明确not_implemented，全不可用不派模型 | native_platforms.py |
-| ⑦ 凭据配置、失败与内容层级 | 已实现现有4渠道部分：匿名路线不读取凭据，429任务内停止；其余登录配置及驱动未实现 | native_worker.py及各适配器 |
+| ⑦ 凭据配置、失败与内容层级 | 已实现当前adapter显式配置及失败状态；匿名不读凭据、429停止；真实登录/限流逐站待验证 | native_worker.py及各适配器 |
 | ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
 | ⑧ 分层可折叠目录/阅读定位 | 已实现待验证：折叠、跳转、高亮及窄屏目录 | NativeReport.tsx |
-| ⑧ 图片 | 已验证原生候选绑定/PNG缓存/私网防护离线；前端接入构建中，真实图片未测 | native_images.py、NativeSourceImages.tsx |
+| ⑧ 图片 | 已验证原生候选绑定/PNG缓存/私网防护离线；前端接入及构建通过，真实图片未测 | native_images.py、NativeSourceImages.tsx |
 | ⑧ 表格 | 已实现markdown真实数据表格渲染，报告数据可靠性逐样本验证 | NativeReport.tsx |
 | ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
 | ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；打印/另存PDF入口实现，浏览器/PDF效果未测，不称直接PDF文件生成 | nativeReport.ts、NativeReport.tsx |
@@ -102,3 +102,10 @@
 
 
 新交付：social18517ac/cac47f2，5组实装库fake边界检查；专利b1ad72c，root独立执行patents4组+platforms11组通过，无网络；站点ed4f596(26条)8组纯路由检查；PDF f9e64ef 7组真实合成文档解析。后端当前按social→site→PDF接原生，随后MediaCrawler。GitHub内容分项由social agent新文件单独实现。
+
+
+本批整合：182631c MediaCrawler接口；96d3f1d报告追问路由及GitHub回调修复；c24b522前端追问代理与取消来源域名清理；673c8ae实际ASGI/临时SQLite全工作台串联通过，5 held任务、2 fake模型、零真实网络/子进程。历史同plan双task导入独立版本、重复task幂等、跨node拒绝；真实GPTR假边界确认全平台不可用时明确summary仍可消费保存证据，不启动来源请求。
+
+报告追问：276954f/c2da0f5/96d3f1d，API报告固定hash和来源快照，只回答/引用，不修改报告或派发研究；离线验证通过，浏览器及真实模型未测。打包3a03d01验证本地补丁commit/源码hash，当前审阅包为时间点快照，非已安装或独立可搬运发行包。
+
+当前所有权/下一批：backend继续微信公众号公开文章专门解析及MediaCrawler签名状态；frontend核对直接PDF导出可实施路径（新增后端文件先协调）；tests只读核对官方数据API/专利剩余缺口及MediaCrawler协议。root维护台账。内部章节图新布局仍仅讨论，不实施。
