@@ -23,6 +23,7 @@ from .openalex_public import OpenAlexPublic
 from .native_patents import NativeGooglePatents, NativeOPS
 from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status, build_site_queries, matches_site_url
 from .native_paper_routes import PAPER_DISCOVERY_IDS, paper_route_status, build_paper_queries, matches_paper_url
+from .native_mediacrawler import NativeMediaCrawler, PLATFORMS as MEDIA_PLATFORMS
 from .native_x import NativeX
 from .native_youtube import NativeYouTube
 from .native_platforms import platform_status, platform_label, IMPLEMENTED
@@ -123,8 +124,10 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube):
+async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler):
     plan = NativePlan.model_validate(request['plan']).model_dump()
+    from .native_context import prepare_context
+    sources, prior_reports, context_references = prepare_context(request)
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
     if plan.get('outline_tree'):
@@ -145,6 +148,11 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
             platform_adapters[identity] = factory()
         except (ValueError, TypeError, SourceError):
             availability[identity]['state'] = 'unconfigured'
+    for identity in set(plan['sources']).intersection(MEDIA_PLATFORMS):
+        try:
+            platform_adapters[identity] = mediacrawler_factory(identity)
+        except (ValueError, TypeError, SourceError):
+            availability[identity]['state'] = 'unconfigured'
     for identity, adapter in platform_adapters.items():
         if hasattr(adapter, 'configuration_status'):
             state = adapter.configuration_status().get('status')
@@ -156,7 +164,10 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
         if platform['id'] in plan['sources']:
             event('platform_status', platform=platform['id'], state=platform['state'], implemented=platform['implemented'], verified=False, content_scope=platform['content_scope'])
     if not set(plan['sources']).intersection(runnable):
-        raise ValueError('selected_platforms_unavailable')
+        if (request.get('research_context') or {}).get('kind') == 'summary' and sources:
+            event('saved_context_only', reason='selected_platforms_unavailable', source_count=len(sources), context_hash=request.get('context_hash'))
+        else:
+            raise ValueError('selected_platforms_unavailable')
     user_requirements['research_mode'] = {'research_report': 'standard research',
         'detailed_report': 'detailed research with subtopics', 'deep': 'deep research with follow-up investigations'}[plan['report_type']]
     model = request['model']
@@ -172,8 +183,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     from gpt_researcher.config.variables.default import DEFAULT_CONFIG
     from langchain_core.runnables import RunnableLambda
 
-    from .native_context import prepare_context
-    sources, prior_reports, context_references = prepare_context(request)
+
     cache, page_cache, adapter_cache = {}, {}, {}
     blocked_platforms = {}
     publication_identities = {source['publication_number']: source['url'] for source in sources.values() if source.get('publication_number')}
@@ -293,7 +303,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                         continue
                     request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False)
                     if not request_managed:
-                        event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube') else 'source_operation')
+                        event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
                     try:
                         if platform == 'web' or platform in SITE_DISCOVERY_IDS or platform in PAPER_DISCOVERY_IDS:
                             paper = platform in PAPER_DISCOVERY_IDS
@@ -387,7 +397,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     event('source_read_cache_hit', platform=platform, url=saved_before['url'], success=True)
                                     continue
                                 if not request_managed:
-                                    event('source_started', platform=platform, query=query, operation='read', url=candidate['url'], request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube') else 'source_operation')
+                                    event('source_started', platform=platform, query=query, operation='read', url=candidate['url'], request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
                                 try:
                                     doc = await adapter.fetch(identity, query)
                                     adapter_cache[(platform, identity)] = doc

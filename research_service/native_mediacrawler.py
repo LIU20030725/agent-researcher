@@ -1,0 +1,214 @@
+"""Explicit local MediaCrawler client operations, never the bulk crawler entrypoint."""
+import asyncio
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from .bilibili import SourceError
+from .storage import now
+from .native_social_tools import ACCOUNTING, safe_text, failure_status
+
+PLATFORMS={'bilibili':('bilibili','BilibiliClient'),'douyin':('douyin','DouYinClient'),'xiaohongshu':('xhs','XiaoHongShuClient'),'zhihu':('zhihu','ZhiHuClient')}
+ROOT=Path(__file__).resolve().parents[1]
+
+def configuration(platform):
+    try:
+        path=Path(os.environ.get('RESEARCH_MEDIACRAWLER_CONFIG',''))
+        if not path.is_absolute() or not path.is_file() or path.stat().st_size>32768: raise ValueError()
+        data=json.loads(path.read_text(encoding='utf-8'))
+        if set(data)-{'enabled','checkout','python','commit','sessions'} or data.get('enabled') is not True: raise ValueError()
+        checkout,python,session=map(Path,(data['checkout'],data['python'],data['sessions'][platform]))
+        if not all(p.is_absolute() and p.exists() for p in (checkout,python,session)): raise ValueError()
+        if not python.is_file() or not session.is_file() or session.stat().st_size>65536: raise ValueError()
+        if not re.fullmatch('[0-9a-f]{40}',data['commit']): raise ValueError()
+        code=checkout/'media_platform'/PLATFORMS[platform][0]/'client.py'
+        if not code.is_file(): raise ValueError()
+        flags={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
+        head=subprocess.run(['git','-C',str(checkout),'rev-parse','HEAD'],capture_output=True,text=True,timeout=3,**flags)
+        dirty=subprocess.run(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],capture_output=True,text=True,timeout=3,**flags)
+        if head.returncode or head.stdout.strip()!=data['commit'] or dirty.returncode or dirty.stdout.strip(): raise ValueError()
+        state=json.loads(session.read_text(encoding='utf-8'))
+        if set(state)-{'cookies','local_storage','user_agent'} or not isinstance(state.get('cookies'),dict) or not state['cookies']: raise ValueError()
+        if any(not isinstance(k,str) or not isinstance(v,str) or any(c in k+v for c in '\r\n;') for k,v in state['cookies'].items()): raise ValueError()
+        return {'checkout':str(checkout),'python':str(python),'session':str(session),'commit':data['commit']}
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
+        raise SourceError('unconfigured','Explicit clean MediaCrawler checkout, interpreter and authorized session file are required.') from None
+
+def configuration_status(platform):
+    try: configuration(platform); state='unverified'
+    except SourceError: state='unconfigured'
+    return {'status':state,'verified':False,'network_checked':False,'request_accounting':ACCOUNTING,
+            'capabilities':{'search':True,'description':platform in ('bilibili','douyin'),'post_text':platform in ('xiaohongshu','zhihu'),'comments':False,'media_download':False,'subtitles':False},
+            'dependency_check':'configured_checkout_only_runtime_import_not_yet_verified'}
+
+async def run_mediacrawler(payload):
+    process=job=None
+    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','TEMP','TMP','PATH','USERPROFILE','LOCALAPPDATA','APPDATA','SYSTEMDRIVE')}
+    env.update(PYTHONUTF8='1',PYTHONIOENCODING='utf-8')
+    try:
+        kwargs={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
+        process=await asyncio.create_subprocess_exec(payload['configuration']['python'],'-m','research_service.native_mediacrawler',cwd=str(ROOT),env=env,stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.DEVNULL,**kwargs)
+        if os.name=='nt':
+            from .owned_job import OwnedJob
+            job=OwnedJob();job.attach(process)
+        async with asyncio.timeout(60):
+            process.stdin.write(json.dumps(payload).encode()+b'\n');await process.stdin.drain();process.stdin.close()
+            body=bytearray()
+            while chunk:=await process.stdout.read(65536):
+                body.extend(chunk)
+                if len(body)>1000000: raise SourceError('failed','MediaCrawler metadata response is too large.')
+            await process.wait()
+        result=json.loads(body)
+        if not result.get('ok'): raise SourceError(result.get('status','failed'),'MediaCrawler operation unavailable; no retry, login or fallback.')
+        return result['result']
+    except asyncio.CancelledError: raise
+    except SourceError: raise
+    except TimeoutError: raise SourceError('network_error','MediaCrawler operation timed out; no automatic replay.') from None
+    except Exception: raise SourceError('unconfigured','MediaCrawler runtime could not execute the configured client.') from None
+    finally:
+        if job: job.close()
+        if process and process.returncode is None:
+            try: process.kill()
+            except ProcessLookupError: pass
+            await process.wait()
+
+class NativeMediaCrawler:
+    def __init__(self,platform,runner=None):
+        if platform not in PLATFORMS: raise ValueError('Unsupported MediaCrawler platform')
+        self.platform=platform;self.runner=runner or run_mediacrawler;self.candidates={}
+    def configuration_status(self): return configuration_status(self.platform)
+    async def _run(self,operation,**fields):
+        return await self.runner({'platform':self.platform,'operation':operation,'configuration':configuration(self.platform),**fields})
+    async def search(self,query,limit=3):
+        if not isinstance(query,str) or not query.strip() or len(query)>300 or type(limit) is not int or not 1<=limit<=5: raise ValueError('Invalid MediaCrawler query')
+        rows=await self._run('search',query=query,limit=limit)
+        if not isinstance(rows,list) or len(rows)>5: raise SourceError('failed','Invalid MediaCrawler result shape.')
+        docs=[]
+        for row in rows:
+            doc=self._record(row,query,False);self.candidates[(query,doc['original_id'])]=row;docs.append(doc)
+        return docs
+    async def fetch(self,identity,query):
+        candidate=self.candidates.get((query,identity))
+        if candidate is None: raise SourceError('blocked','MediaCrawler detail must match a searched identity and query.')
+        row=await self._run('read',query=query,candidate=candidate)
+        doc=self._record(row,query,True)
+        if doc['original_id']!=identity: raise SourceError('failed','MediaCrawler detail identity mismatch.')
+        return doc
+    def _record(self,row,query,read):
+        identity=str(row.get('id',''));platform=self.platform
+        pattern={'bilibili':r'BV[A-Za-z0-9]{10}','douyin':r'\d{5,30}','xiaohongshu':r'[0-9a-f]{24}','zhihu':r'(?:answer|article):\d{1,30}'}[platform]
+        if not re.fullmatch(pattern,identity): raise SourceError('failed','Invalid MediaCrawler content identity.')
+        if platform=='zhihu':
+            kind,value=identity.split(':');url='https://www.zhihu.com/answer/'+value if kind=='answer' else 'https://zhuanlan.zhihu.com/p/'+value
+        else: url={'bilibili':'https://www.bilibili.com/video/','douyin':'https://www.douyin.com/video/','xiaohongshu':'https://www.xiaohongshu.com/explore/'}[platform]+identity
+        title=safe_text(row.get('title'),1000);content=safe_text(row.get('content'),30000)
+        if read and not content.strip(): raise SourceError('no_content','No readable post text or video description was returned.')
+        video=platform in ('bilibili','douyin')
+        return dict(platform=platform,original_id=identity,url=url,title=title,author=safe_text(row.get('author'),500),published_at=row.get('published_at'),fetched_at=now(),query=query,content=content if read else '',description=content,read_depth=('description' if video else 'post_text') if read else 'metadata',content_kind='video_metadata' if video else 'social_post',content_truncated=bool(row.get('truncated')),video_content_read=False,transcript_read=False,comments_read=False,request_accounting=ACCOUNTING,provenance='mediacrawler_explicit_local_client',backend_version='mediacrawler-client-v1')
+
+async def _client_operation(payload):
+    """Load only explicit checkout; replace retrying request methods, not parsers/signers."""
+    import importlib
+    import types
+    from urllib.parse import urlsplit
+    from bs4 import BeautifulSoup
+    import httpx
+    platform=payload['platform'];configured=payload['configuration']
+    sys.path.insert(0,configured['checkout'])
+    os.chdir(configured['checkout'])
+    state=json.loads(Path(configured['session']).read_text(encoding='utf-8'))
+    cookies=state['cookies'];storage=state.get('local_storage',{})
+    class SessionValues:
+        async def evaluate(self,script,*args):
+            if script.strip()=='() => window.localStorage': return dict(storage)
+            raise SourceError('unconfigured','This client requires browser signing not configured for the metadata-only runner.')
+    module,cls=PLATFORMS[platform]
+    try: client_type=getattr(importlib.import_module('media_platform.'+module+'.client'),cls)
+    except (ImportError,AttributeError): raise SourceError('unconfigured','Configured MediaCrawler checkout dependencies/API are unavailable.') from None
+    origin={'bilibili':'https://www.bilibili.com','douyin':'https://www.douyin.com','xiaohongshu':'https://www.xiaohongshu.com','zhihu':'https://www.zhihu.com'}[platform]
+    cookie='; '.join(k+'='+v for k,v in cookies.items())
+    headers={'User-Agent':state.get('user_agent') or 'Mozilla/5.0','Cookie':cookie,'cookie':cookie,'Origin':origin,'Referer':origin+'/'}
+    client=client_type(headers=headers,playwright_page=SessionValues(),cookie_dict=cookies,proxy=None,proxy_ip_pool=None)
+    allowed={
+      'bilibili':{'api.bilibili.com':('/x/web-interface/nav','/x/web-interface/wbi/search/type','/x/web-interface/view/detail')},
+      'douyin':{'www.douyin.com':('/aweme/v1/web/general/search/single/','/aweme/v1/web/aweme/detail/')},
+      'xiaohongshu':{'edith.xiaohongshu.com':('/api/sns/web/v1/search/notes','/api/sns/web/v1/feed')},
+      'zhihu':{'www.zhihu.com':('/api/v4/search_v3','/question/'),'zhuanlan.zhihu.com':('/p/',)},
+    }[platform]
+    seen=set()
+    async def request(_self,method,url,**kwargs):
+        parsed=urlsplit(url);path=parsed.path
+        matches=any(path==prefix or (prefix in ('/question/','/p/') and path.startswith(prefix)) for prefix in allowed.get(parsed.hostname,()))
+        if parsed.scheme!='https' or parsed.username or parsed.password or parsed.port not in (None,443) or not matches: raise SourceError('blocked','MediaCrawler request outside metadata endpoint allowlist.')
+        if method.upper() not in (('POST',) if platform=='xiaohongshu' else ('GET',)): raise SourceError('blocked','MediaCrawler write operation is not allowed.')
+        if path in seen or len(seen)>=3: raise SourceError('blocked','MediaCrawler retry or operation budget exceeded.')
+        seen.add(path);return_response=kwargs.pop('return_response',False)
+        kwargs={k:v for k,v in kwargs.items() if k in ('params','data','json','headers')}
+        async with httpx.AsyncClient(trust_env=False,follow_redirects=False,timeout=20) as http:
+            async with http.stream(method,url,**kwargs) as response:
+                if response.status_code==429: raise SourceError('rate_limited','MediaCrawler platform throttled the request.')
+                if response.status_code in (401,403): raise SourceError('unconfigured','MediaCrawler authorization was rejected.')
+                if response.status_code!=200: raise SourceError('failed','MediaCrawler endpoint did not return success.')
+                body=bytearray()
+                async for chunk in response.aiter_bytes():
+                    body.extend(chunk)
+                    if len(body)>2000000: raise SourceError('failed','MediaCrawler response exceeds fixed size.')
+        if return_response: return body.decode('utf-8',errors='replace')
+        data=json.loads(body)
+        code=data.get('code',data.get('status_code',0))
+        if code in (-352,-412,300011,300012): raise SourceError('rate_limited','MediaCrawler platform limited the request.')
+        if code not in (0,None) or data.get('success') is False or data.get('error'): raise SourceError('unconfigured','MediaCrawler platform rejected the authorized request.')
+        return data.get('data',{}) if platform in ('bilibili','xiaohongshu') else data
+    client.request=types.MethodType(request,client)
+    def plain(value,limit=30000): return BeautifulSoup(value,'html.parser').get_text(' ',strip=True)[:limit] if isinstance(value,str) else ''
+    def row(value):
+        if hasattr(value,'model_dump'): value=value.model_dump()
+        if not isinstance(value,dict): raise SourceError('failed','Unexpected MediaCrawler item.')
+        if platform=='bilibili':
+            value=value.get('View',value);identity=value.get('bvid');title=value.get('title');content=value.get('desc') or value.get('description');author=(value.get('owner') or {}).get('name') or value.get('author');stamp=value.get('pubdate')
+        elif platform=='douyin':
+            value=value.get('aweme_info',value);identity=value.get('aweme_id');title=content=value.get('desc');author=(value.get('author') or {}).get('nickname');stamp=value.get('create_time')
+        elif platform=='xiaohongshu':
+            identity=value.get('id') or value.get('note_id');token=value.get('xsec_token');value=value.get('note_card',value);identity=identity or value.get('note_id');title=value.get('display_title') or value.get('title');content=value.get('desc');author=(value.get('user') or {}).get('nickname');stamp=value.get('time');
+        else:
+            url=value.get('content_url') or value.get('url','');kind='article' if '/p/' in url else 'answer';identity=kind+':'+str(value.get('content_id') or value.get('id',''));title=value.get('title');content=value.get('content_text') or value.get('content');author=value.get('nickname') or value.get('author');stamp=value.get('created_time')
+        published=None
+        if isinstance(stamp,(int,float)):
+            try: published=datetime.fromtimestamp(stamp/1000 if stamp>100000000000 else stamp,tz=timezone.utc).isoformat()
+            except (ValueError,OverflowError,OSError): pass
+        result={'id':str(identity or ''),'title':plain(title,1000),'content':plain(content),'author':plain(author,500),'published_at':published,'truncated':isinstance(content,str) and len(content)>30000}
+        if platform=='xiaohongshu': result['xsec_token']=token or value.get('xsec_token','')
+        if platform=='zhihu': result['question_id']=str(value.get('question_id') or (re.search(r'/question/(\d+)/',url).group(1) if re.search(r'/question/(\d+)/',url) else ''))
+        return result
+    if payload['operation']=='search':
+        query=payload['query'];limit=payload['limit']
+        if platform=='bilibili': rows=(await client.search_video_by_keyword(query,page=1,page_size=limit)).get('result',[])
+        elif platform=='douyin': rows=(await client.search_info_by_keyword(query,offset=0)).get('data',[])
+        elif platform=='xiaohongshu': rows=(await client.get_note_by_keyword(query,page=1,page_size=limit)).get('items',[])
+        else: rows=await client.get_note_by_keyword(query,page=1,page_size=limit)
+        return [row(item) for item in rows[:limit]]
+    candidate=payload['candidate'];identity=candidate['id']
+    if platform=='bilibili': value=await client.get_video_info(bvid=identity)
+    elif platform=='douyin': value=await client.get_video_by_id(identity)
+    elif platform=='xiaohongshu':
+        value=await client.get_note_by_id(identity,'pc_search',candidate.get('xsec_token',''))
+        value={**value,'id':identity}
+    else:
+        kind,identity_value=identity.split(':')
+        value=await client.get_article_info(identity_value) if kind=='article' else await client.get_answer_info(candidate.get('question_id',''),identity_value)
+    return row(value)
+
+if __name__=='__main__':
+    from contextlib import redirect_stdout
+    result={'ok':False,'status':'failed'}
+    try:
+        line=sys.stdin.buffer.readline(100000)
+        payload=json.loads(line)
+        with redirect_stdout(sys.stderr): result={'ok':True,'result':asyncio.run(_client_operation(payload))}
+    except BaseException as exc:
+        result={'ok':False,'status':failure_status(exc)}
+    print(json.dumps(result,ensure_ascii=False))

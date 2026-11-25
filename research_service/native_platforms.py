@@ -61,7 +61,7 @@ _ENTRIES = [
 ]
 PLATFORM_IDS = tuple(row[0] for row in _ENTRIES)
 NativeSource = Literal[PLATFORM_IDS]
-IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops', 'x', 'youtube')) | frozenset(SITE_DISCOVERY_IDS) | frozenset(PAPER_DISCOVERY_IDS)
+IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops', 'x', 'youtube', 'bilibili', 'douyin', 'xiaohongshu', 'zhihu')) | frozenset(SITE_DISCOVERY_IDS) | frozenset(PAPER_DISCOVERY_IDS)
 
 
 def platform_status():
@@ -84,6 +84,13 @@ def platform_status():
                        components=config['components'], note='REST 匿名；Discussion 仅显式 token 文件。Release 由本次仓库搜索发现，不是全站发布搜索。缺配置分项不可用，当前连通性未探测。')
         elif identity == 'openalex':
             row.update(content_scope='题录和可用摘要，不代表全文', capabilities={'search': True, 'abstract': True, 'full_text': False, 'cursor_paging': False}, note='仅匿名 basic Works API 首屏；不读取 API key，不涉及预付余额，免费范围耗尽即停止。')
+        elif identity in ('bilibili', 'douyin', 'xiaohongshu', 'zhihu'):
+            from .native_mediacrawler import configuration_status
+            config = configuration_status(identity)
+            row.update(state='ready_unverified' if config['status'] == 'unverified' else config['status'],
+                       capabilities=config['capabilities'], request_accounting=config['request_accounting'],
+                       content_scope='视频基础信息与简介，未看视频/字幕' if identity in ('bilibili', 'douyin') else '已返回的帖子正文，仅代表作者陈述',
+                       note='需用户显式配置 MediaCrawler checkout、解释器和授权会话文件；运行依赖/签名及真实登录未验证，不启浏览器、不抓评论/媒体。')
         elif identity in ('x', 'youtube'):
             from .native_x import configuration_status as x_status
             from .native_youtube import configuration_status as youtube_status

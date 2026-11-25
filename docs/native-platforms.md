@@ -15,4 +15,16 @@
 
 视频简介不等于看过视频；帖子仅是作者陈述。工具操作可能内部多次 HTTP，事件会标 `tool_operation_internal_http_unknown`，不伪称一次网络请求。PDF 只提取有文本层的有界页数，保留页码、遗漏与截断，不进行 OCR。
 
-MediaCrawler 四平台尚在接入，当前 registry 的 not_implemented 不表示已连通；不得将旧 B站适配器或普通公开网页当作 MediaCrawler 成功。
+## MediaCrawler 四平台
+
+`RESEARCH_MEDIACRAWLER_CONFIG` 指向绝对 JSON 文件。示例：
+
+```json
+{"enabled":false,"checkout":"H:/tools/MediaCrawler","python":"H:/tools/MediaCrawler/.venv/Scripts/python.exe","commit":"用户核实的40位提交SHA","sessions":{"bilibili":"H:/private/bilibili-session.json","douyin":"H:/private/douyin-session.json","xiaohongshu":"H:/private/xhs-session.json","zhihu":"H:/private/zhihu-session.json"}}
+```
+
+会话文件由用户自行准备，schema 为 `{"cookies":{},"local_storage":{},"user_agent":""}`。不会提取浏览器凭据，也不会自动登录或打开浏览器。配置检查要求显式源码 checkout 的 Git HEAD 与 commit 一致、已跟踪代码无修改；客户端依赖实际导入、签名能力及登录仅在显式执行时确认，配置通过不等于运行成功。缺某平台 session 只停该平台。
+
+隔离子进程只调用官方客户端搜索首屏/单条详情方法，替换请求层以限定元数据路径、响应大小、请求数量并禁重试/代理轮换。不调用 bulk crawler main，不取视频/字幕/评论。抖音客户端若要求未提供的浏览器签名会显示 unconfigured，不伪造浏览器签名或回退旧适配器。本轮仅离线接口与控制边界验证，未安装/探测 MediaCrawler 平台会话。
+
+客户端方法依据：[MediaCrawler 官方源码](https://github.com/NanmiCoder/MediaCrawler/tree/main/media_platform)。仅用户已确认的个人学习用途。
