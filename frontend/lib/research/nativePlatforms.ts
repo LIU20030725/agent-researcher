@@ -1,6 +1,7 @@
 import {registerNativePlatformLabels} from './nativePresentation';
 export type NativePlatform = {
   id: string; label: string; category: string; route: string; state: string;
+  explicit_domains_required?: boolean; domain_example?: string;
   implemented: boolean; verified: boolean; content_scope: string; capabilities: Record<string, unknown>; note: string;
 };
 export type NativePlatformInventory = {platforms: NativePlatform[]; checked_at: string; network_checked: boolean};

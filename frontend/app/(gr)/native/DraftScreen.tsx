@@ -9,7 +9,7 @@ import DraftConversation from './DraftConversation';
 import PlatformPicker from './PlatformPicker';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50';
-const optionFields = ['sources', 'report_type', 'region', 'date_from', 'date_to'];
+const optionFields = ['sources', 'source_domains', 'report_type', 'region', 'date_from', 'date_to'];
 const fieldNames: Record<string, string> = {query: '研究问题', outline: '研究提纲', sources: '资料来源'};
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const errorText = (e: unknown) => e instanceof Error ? e.message : '请求未完成，请重试。';
@@ -113,6 +113,10 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   }, []);
 
   function change<K extends keyof DraftOptions>(key: K, value: DraftOptions[K]) {
+    if (key === 'sources') {
+      const scopes = edits.current.source_domains ?? current.current?.plan.source_domains;
+      if (scopes) edits.current = {...edits.current, source_domains: Object.fromEntries(Object.entries(scopes).filter(([id]) => (value as string[]).includes(id)))};
+    }
     edits.current = {...edits.current, [key]: value}; setPending(edits.current); setEdit(v => v + 1);
   }
   async function reload() {
@@ -198,7 +202,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
           {!showConversation && <p className="mt-8 text-sm text-ink/55">继续在 Agent 对话中调整问题和提纲，保存后会同步到这里。</p>}
         </div>
         <div className="space-y-6">
-          <PlatformPicker value={plan.sources} disabled={launching} onChange={value => change('sources', value)}/>
+          <PlatformPicker domains={plan.source_domains} onDomainsChange={value => change('source_domains', value)} value={plan.sources} disabled={launching} onChange={value => change('sources', value)}/>
           <label className="block text-sm">研究深度<select className={input} value={plan.report_type} disabled={launching} onChange={e => change('report_type', e.target.value)}>{Object.entries(nativeModes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           <fieldset disabled={launching}><legend className="text-sm">时间范围</legend><label className="mt-2 block text-xs text-ink/60">开始日期<input type="date" className={input} value={plan.date_from || ''} max={plan.date_to || undefined} onChange={e => change('date_from', e.target.value || null)}/></label><label className="mt-3 block text-xs text-ink/60">结束日期<input type="date" className={input} value={plan.date_to || ''} min={plan.date_from || undefined} onChange={e => change('date_to', e.target.value || null)}/></label></fieldset>
           <label className="block text-sm">地域<input className={input} maxLength={500} placeholder="不限" value={plan.region} disabled={launching} onChange={e => change('region', e.target.value)}/></label>

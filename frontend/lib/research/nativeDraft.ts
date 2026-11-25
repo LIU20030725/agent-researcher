@@ -1,6 +1,7 @@
 export type NativeOutlineItem = {title: string; children: NativeOutlineItem[]};
 export type NativeDraftPlan = {
   query: string; purpose: string; outline: string[]; sources: string[];
+  source_domains?: Record<string, string[]> | null;
   outline_tree?: NativeOutlineItem[] | null;
   report_type: string; language: string; max_results: number;
   region: string; date_from: string | null; date_to: string | null;
@@ -19,7 +20,7 @@ export type NativeDraft = {
     provider: 'codex' | 'api'; model: string; confirmed: true;
   }};
 };
-export type DraftOptions = Pick<NativeDraftPlan, 'sources' | 'report_type' | 'region' | 'date_from' | 'date_to'>;
+export type DraftOptions = Pick<NativeDraftPlan, 'sources' | 'source_domains' | 'report_type' | 'region' | 'date_from' | 'date_to'>;
 export const nativeModes: Record<string, string> = {research_report: '标准', detailed_report: '详细', deep: '深入'};
 export const nativeIdPattern = /^[a-f0-9]{32}$/;
 export class DraftRequestError extends Error {
@@ -32,7 +33,7 @@ export async function draftRequest<T>(path: string, body?: unknown): Promise<T> 
   });
   if (!response.ok) throw new DraftRequestError(response.status,
     response.status === 409 ? '方案已更新，或当前版本已确认。请载入最新方案后核对。' :
-    response.status === 422 ? '选项未保存，请检查日期范围和资料来源。' :
+    response.status === 422 ? '选项未保存，请检查日期范围、资料来源和域名（仅填写域名，不含网址路径）。' :
     response.status === 403 ? '当前预览不允许保存，请检查所连接服务的写入配置。' :
     response.status === 404 ? '未找到草稿，请检查链接和所连接的服务。' : '暂时无法连接研究服务，请稍后重试。');
   return response.json();
