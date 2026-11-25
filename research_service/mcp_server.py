@@ -283,9 +283,20 @@ def start_confirmed_research(draft_id: str, start: StartDraft):
     return request(draft_path(draft_id) + '/start', start.model_dump())
 
 
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def pause_native_research(task_id: str):
+    """Pause new dispatch in the same worker; already issued operations may finish."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/pause', {})
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def resume_native_research(task_id: str):
+    """Resume only the same live task; never replay an interrupted worker."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/resume', {})
+
+
 # FastMCP's generated argument models otherwise silently discard unknown keys.
 # Keep advertised schemas and runtime validation aligned at all mutation boundaries.
-for _name in ('create_research', 'revise_research', 'resume_research',
+for _name in ('create_research', 'revise_research', 'resume_research', 'pause_native_research', 'resume_native_research',
               'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research',
               'create_native_draft', 'update_native_draft', 'start_native_draft',
               'fetch_native_image', 'continue_native_research', 'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
@@ -296,17 +307,6 @@ for _name in ('create_research', 'revise_research', 'resume_research',
     _tool.parameters = _args.model_json_schema()
 
 
-
-
-@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
-def pause_native_research(task_id: str):
-    """Pause new dispatch in the same worker; already issued operations may finish."""
-    return request('/api/native/tasks/' + native_id(task_id) + '/pause', {})
-
-@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
-def resume_native_research(task_id: str):
-    """Resume only the same live task; never replay an interrupted worker."""
-    return request('/api/native/tasks/' + native_id(task_id) + '/resume', {})
 
 
 if __name__ == '__main__':
