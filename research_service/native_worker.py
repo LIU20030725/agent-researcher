@@ -20,6 +20,7 @@ from .native_research import NativePlan
 from .arxiv import Arxiv
 from .github_public import GitHubPublic
 from .openalex_public import OpenAlexPublic
+from .native_patents import NativeGooglePatents, NativeOPS
 from .native_platforms import platform_status, platform_label, IMPLEMENTED
 from .web import Web, validate_url
 from .storage import now
@@ -69,7 +70,7 @@ def content_rank(doc):
         return 2
     return {'metadata': 0, 'snippet': 1, 'description': 1, 'abstract': 2,
             'text_excerpt': 3, 'partial_text': 3, 'page_text': 4,
-            'full_text': 5, 'pdf_text_layer': 5}.get(doc.get('read_depth'), 0)
+            'full_text': 5, 'pdf_text_layer': 5, 'claims': 4}.get(doc.get('read_depth'), 0)
 
 
 def source_error_details(exc, adapter=None):
@@ -118,17 +119,34 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=GitHubPublic, openalex_factory=OpenAlexPublic):
+async def execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=GitHubPublic, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS):
     plan = NativePlan.model_validate(request['plan']).model_dump()
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
     if plan.get('outline_tree'):
         user_requirements['outline_tree'] = plan['outline_tree']
     user_requirements['selected_sources'] = [platform_label(source) for source in plan['sources']]
-    for platform in platform_status()['platforms']:
+    availability = {platform['id']: platform for platform in platform_status()['platforms']}
+    platform_adapters = {}
+    for identity, factory in {'github': github_factory, 'openalex': openalex_factory,
+                              'google_patents': google_patents_factory, 'epo_ops': ops_factory}.items():
+        if identity not in plan['sources']:
+            continue
+        try:
+            platform_adapters[identity] = factory()
+        except (ValueError, TypeError, SourceError):
+            availability[identity]['state'] = 'unconfigured'
+    for identity, adapter in platform_adapters.items():
+        if hasattr(adapter, 'configuration_status'):
+            state = adapter.configuration_status().get('status')
+            availability[identity]['state'] = 'ready_unverified' if state == 'unverified' else state
+        if getattr(adapter, 'manages_request_events', False):
+            adapter.request_event = lambda identity=identity, **fields: event('source_started', platform=identity, **fields)
+    runnable = {identity for identity, info in availability.items() if info['state'] == 'ready_unverified'}
+    for platform in availability.values():
         if platform['id'] in plan['sources']:
             event('platform_status', platform=platform['id'], state=platform['state'], implemented=platform['implemented'], verified=False, content_scope=platform['content_scope'])
-    if not set(plan['sources']).intersection(IMPLEMENTED):
+    if not set(plan['sources']).intersection(runnable):
         raise ValueError('selected_platforms_unavailable')
     user_requirements['research_mode'] = {'research_report': 'standard research',
         'detailed_report': 'detailed research with subtopics', 'deep': 'deep research with follow-up investigations'}[plan['report_type']]
@@ -148,8 +166,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     from .native_context import prepare_context
     sources, prior_reports, context_references = prepare_context(request)
     cache, page_cache, adapter_cache = {}, {}, {}
-    platform_adapters = {'github': github_factory(), 'openalex': openalex_factory()}
     blocked_platforms = {}
+    publication_identities = {source['publication_number']: source['url'] for source in sources.values() if source.get('publication_number')}
     for reused in sources.values():
         for alias in [reused['url'], *reused.get('aliases', [])]:
             page_cache[alias] = dict(reused)
@@ -254,7 +272,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     return cache[key]
                 results = []
                 for platform in plan['sources']:
-                    if platform not in IMPLEMENTED:
+                    if platform not in runnable:
                         continue
                     if platform in blocked_platforms:
                         event('source_skipped', platform=platform, query=query, error_code=blocked_platforms[platform], reason='channel_stopped_for_this_task')
@@ -262,7 +280,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     if platform in ('github', 'openalex') and (not query.strip() or len(query) > (256 if platform == 'github' else 2000)):
                         event('source_failed', platform=platform, query=query, code='invalid_query', message='Query exceeds the official adapter boundary; no request dispatched.')
                         continue
-                    event('source_started', platform=platform, query=query, operation='search')
+                    request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False)
+                    if not request_managed:
+                        event('source_started', platform=platform, query=query, operation='search')
                     try:
                         if platform == 'web':
                             if provider_name == 'api':
@@ -335,7 +355,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                     adapter_cache[(platform, identity)] = saved_before
                                     event('source_read_cache_hit', platform=platform, url=saved_before['url'], success=True)
                                     continue
-                                event('source_started', platform=platform, query=query, operation='read', url=candidate['url'])
+                                if not request_managed:
+                                    event('source_started', platform=platform, query=query, operation='read', url=candidate['url'])
                                 try:
                                     doc = await adapter.fetch(identity, query)
                                     adapter_cache[(platform, identity)] = doc
@@ -343,7 +364,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 except Exception as exc:
                                     event('source_read_failed', platform=platform, url=candidate['url'], **source_error_details(exc, adapter))
                                     event('source_candidate', platform=platform, url=candidate['url'], title=candidate['title'], read_depth='metadata')
-                                    if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted'):
+                                    if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked'):
                                         blocked_platforms[platform] = exc.status
                                         event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                                         break
@@ -352,15 +373,24 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                             if not content:
                                 continue  # never send empty raw_content to GPTR's implicit scraper
                             saved = {k: doc.get(k) for k in ('url', 'title', 'author', 'original_id', 'platform', 'read_depth', 'published_at', 'fetched_at', 'provenance',
-                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates')}
+                                'content_truncated', 'extracted_characters', 'retained_characters', 'doi', 'document_id', 'source_id', 'content_kind', 'repository_url', 'readme_sha', 'image_candidates', 'publication_number', 'family_id', 'claims', 'claim_locations', 'abstract', 'extraction', 'request_accounting')}
                             saved['content'] = content
                             saved['representative_url'] = doc['url']
                             doi = doc.get('doi')
                             identity = doi.lower() if isinstance(doi, str) and re.fullmatch(r'https://doi.org/10\.[0-9]{4,9}/[^\s]+', doi) else source_identity(doc['url'])
-                            observation = {k: saved[k] for k in ('url', 'platform', 'read_depth', 'provenance', 'fetched_at', 'content_truncated')}
-                            aliases = list(dict.fromkeys([doc['url'], *([doi] if doi else []), *([doc['repository_url']] if doc.get('repository_url') else [])]))
+                            publication = doc.get('publication_number')
+                            if isinstance(publication, str) and re.fullmatch(r'[A-Z]{2}[A-Z0-9]{3,30}', publication):
+                                identity = publication_identities.setdefault(publication, identity)
+                            observation = {k: saved[k] for k in ('url', 'platform', 'read_depth', 'provenance', 'fetched_at', 'content_truncated', 'publication_number', 'family_id')}
+                            aliases = list(dict.fromkeys([doc['url'], *([doi] if doi and doi != identity else []), *([doc['repository_url']] if doc.get('repository_url') else [])]))
+                            family_reference = {'platform': doc.get('platform'), 'family_id': doc.get('family_id')} if doc.get('family_id') else None
+                            saved['family_references'] = [family_reference] if family_reference else []
                             existing = sources.get(identity)
                             if existing:
+                                if family_reference and family_reference not in existing.setdefault('family_references', []):
+                                    existing['family_references'].append(family_reference)
+                                if not existing.get('family_id') and saved.get('family_id'):
+                                    existing['family_id'] = saved['family_id']
                                 for alias in aliases:
                                     if alias not in existing['aliases']:
                                         existing['aliases'].append(alias)
@@ -373,10 +403,10 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 if (content_rank(saved) > content_rank(existing) or
                                     (content_rank(saved) == content_rank(existing) == 2
                                      and saved.get('read_depth') == 'abstract' and existing.get('read_depth') != 'abstract')):
-                                    aliases, observations = existing['aliases'], existing['observations']
+                                    aliases, observations, families = existing['aliases'], existing['observations'], existing.get('family_references', [])
                                     saved['author'] = saved.get('author') or existing.get('author')
                                     saved['original_id'] = saved.get('original_id') or existing.get('original_id')
-                                    existing.update(saved, url=identity, aliases=aliases, observations=observations)
+                                    existing.update(saved, url=identity, aliases=aliases, observations=observations, family_references=families)
                                     results[:] = [item for item in results if item['url'] != identity]
                                 event('source', source=existing)
                                 if not any(item['url'] == identity for item in results):
@@ -393,7 +423,7 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                                 f"This is extracted page text or an abstract, not proof of complete paper reading. Provenance: {doc.get('provenance')}.\n{content}"})
                         event('search_completed', platform=platform, query=query, count=len(docs))
                     except Exception as exc:
-                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted'):
+                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked'):
                             blocked_platforms[platform] = exc.status
                             event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                         event('source_failed', platform=platform, query=query, **source_error_details(exc))

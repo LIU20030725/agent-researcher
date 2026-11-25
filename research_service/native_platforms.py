@@ -59,7 +59,7 @@ _ENTRIES = [
 ]
 PLATFORM_IDS = tuple(row[0] for row in _ENTRIES)
 NativeSource = Literal[PLATFORM_IDS]
-IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex'))
+IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops'))
 
 
 def platform_status():
@@ -78,6 +78,17 @@ def platform_status():
             row.update(content_scope='公开仓库元数据与 README', capabilities={'repositories': True, 'readme': True, 'issues': False, 'discussions': False, 'releases': False}, note='匿名官方 API；不读取凭据；限流即停止，分项能力尚不完整。')
         elif identity == 'openalex':
             row.update(content_scope='题录和可用摘要，不代表全文', capabilities={'search': True, 'abstract': True, 'full_text': False, 'cursor_paging': False}, note='仅匿名 basic Works API 首屏；不读取 API key，不涉及预付余额，免费范围耗尽即停止。')
+        elif identity in ('google_patents', 'epo_ops'):
+            from .native_patents import NativeGooglePatents, NativeOPS
+            try:
+                config = (NativeGooglePatents() if identity == 'google_patents' else NativeOPS()).configuration_status()
+                configured = config['status'] == 'unverified'
+            except (ValueError, TypeError):
+                configured = False
+            row.update(state='ready_unverified' if configured else 'unconfigured',
+                       content_scope='摘要及页面实际权利要求，非完整专利/法律状态' if identity == 'google_patents' else '题录及可用摘要，非全文/法律状态',
+                       capabilities={'search': True, 'abstract': True, 'claims': identity == 'google_patents', 'legal_status': False},
+                       note='需显式启用既有公开专利适配器；不购买代理、不走付费搜索。' if identity == 'google_patents' else '需明确配置免费非付费 OPS 账号；缺配置不派发，认证/查询/读取分别计数，不自动刷新令牌。')
         rows.append(row)
     return {'platforms': rows, 'checked_at': now(), 'network_checked': False}
 

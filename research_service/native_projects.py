@@ -155,7 +155,10 @@ class NativeProjects:
                 if q:
                     drafts = self.store.db.execute('SELECT draft_id FROM native_node_drafts WHERE node_id=?', (node['node_id'],)).fetchall()
                     queries = [self.drafts.get(row[0])['plan']['query'] for row in drafts]
-                    queries += [self.native.get(v['task_id'])['plan']['query'] for v in self._versions(node['node_id']) if v['task_id']]
+                    for version in self._versions(node['node_id']):
+                        if version['task_id']:
+                            saved_task = self.native.get(version['task_id'])
+                            queries.extend([saved_task['plan']['query'], saved_task.get('report', '')])
                     if q.casefold() not in '\n'.join([node['title'], *queries]).casefold():
                         continue
                 selected.append(summary)
@@ -354,7 +357,7 @@ class NativeProjects:
                 self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata, ensure_ascii=False)))
             record = {'request': signature, 'draft_id': draft['draft_id'], 'metadata': metadata,
                       'continuation': {'previous_task_id': task_id, 'previous_status': base['status'],
-                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text') for source in base['sources']),
+                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims') for source in base['sources']),
                           'unknown_requests_replayed': False, 'provider': base.get('provider', 'codex'), 'model': base['model']}}
             self.store.db.execute('INSERT INTO native_task_continuations VALUES (?,?,?)', (request.idempotency_key, draft['draft_id'], json.dumps(record, ensure_ascii=False)))
             return self._continuation_view(record)
