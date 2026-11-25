@@ -41,14 +41,16 @@
 | ⑤ 明确汇总并绑定子版本 | 已验证快照与真实GPTR离线写作消费；真实模型效果待验证 | native_projects.py、native_context.py、native_worker.py |
 | ⑤ 子研究继承可修改范围、父证据出处 | 已验证隔离协议与离线GPTR消费；手选锁保留 | native_projects.py、native_context.py |
 | ⑤ 返回恢复画布 | 已实现待验证：sessionStorage | ProjectScreen.tsx、ResearchMap.tsx |
-| ⑥ 研究地图折叠/平移/缩放/报告联动 | 已实现待验证：真实节点接口，无静态假数据 | ResearchMap.tsx、ProjectScreen.tsx |
+| ⑥ 项目地图折叠/平移/缩放/报告联动 | f053ba5双击/Enter/阅读入口与返回状态；导航与类型检查通过，真实浏览器待验 | ResearchMap.tsx、ProjectScreen.tsx |
+| ⑥ 单报告画布布局与章节联动 | f74af2f分栏、拖分隔、连续HTML正文、折叠、反向高亮与窄屏切换；结构离线检查通过，浏览器待验 | NativeReport.tsx、ReportStructureMap.tsx |
+| ⑥ 确认提纲至实际问题至最终章节 | 4c337b2/1ffdb54独立分支身份和真实事件；并行同名隔离/任务级事件离线通过，详细及深入端到端待验 | native_report_branches.py、ReportBranches.tsx |
 | ⑦ 网页/arXiv原生路由及内容范围 | 已验证：既有Codex/论文样本；API网页限流/超时外部阻塞 | native_worker.py、arxiv.py |
 | ⑦ 国内论文知网/万方/维普/科技论文在线/机构库 | 已实现指定站点发现、题录/显式摘要/PDF文本层；原生站内搜索未实现，实时未测 | native_paper_routes.py、web.py |
 | ⑦ OpenAlex | 已验证匿名basic Works题录/摘要协议及GPTR消费离线；实时连通未验证，全文/分页未实现 | openalex_public.py、native_worker.py |
 | ⑦ IEEE/ACM/Springer/ScienceDirect | 已实现指定站点发现及公开摘要/PDF文本层；原生站内搜索未实现，实时未测 | native_paper_routes.py、web.py |
-| ⑦ Google Patents / EPO OPS | 已验证原生adapter及GPTR消费离线；Google需显式启用，OPS需免费非付费账号配置；实时未测 | native_patents.py、native_worker.py |
-| ⑦ Espacenet/CNIPA/WIPO | 原生接入未实现，登录/逐站能力缺口保留，不用其他平台代替 | native_platforms.py |
-| ⑦ MediaCrawler B站/抖音/小红书/知乎 | 已实现显式MediaCrawler客户端及离线协议；实际checkout/依赖/会话外部阻塞，抖音签名不可用明确unconfigured | native_mediacrawler.py |
+| ⑦ Google Patents / EPO OPS | Google摘要/权利要求及OPS已验证离线；OPS同公开号availability后读取可用权利要求/说明书，记录范围、出处、截断及配额；实时需免费账号配置 | native_patents.py、native_worker.py |
+| ⑦ Espacenet/CNIPA/WIPO | Espacenet/WIPO支持用户已保存HTML导入草稿及冻结阅读，实站保存页面未测；网页自动检索受官方规则限制。CNIPA在线仍缺可验证接口 | native_patent_import.py、native_patent_routes.py |
+| ⑦ MediaCrawler B站/抖音/小红书/知乎 | B站/小红书/知乎显式MediaCrawler及离线协议；真实checkout/会话待验证。抖音网页签名受阻，独立官方垂搜已实现并通过离线检查，需app权限/有效client_token/设备ID/免费配额；只保存候选基础元数据 | native_mediacrawler.py、native_douyin_official.py |
 | ⑦ 微信公众号发现/读取 | 已实现公开文章发现/#js_content正文/失败状态；Web→GPTR离线通过，不是微信站内或全站搜索 | native_wechat.py、web.py |
 | ⑦ X twscrape | 已集成并通过实装库假边界及GPTR消费；账号/网络未测 | native_x.py、native_social_tools.py |
 | ⑦ YouTube yt-dlp基础信息 | 已集成并通过实装库假边界及GPTR消费；实时未测，禁下载/字幕/评论 | native_youtube.py、native_social_tools.py |
@@ -89,11 +91,17 @@
 ## 明确保留
 
 - 运行服务尚未部署本批；3100启动历史策略拒绝，不换命令/端口绕过。浏览器交互/真实账号/实时来源逐项未验证，不重跑008。
-- 内部章节图新阅读布局仍仅讨论：research_node_id与report version/task/section分离；标题不创建子研究。不移植ReasonGraph代码或增加Claude依赖。
-- CNIPA专利系统、Espacenet/WIPO自动读取缺口保留；657e4ad仅官方域发现/已取得页面纯解析，未接手动导入，不能算原生搜索或全文闭环。统计/采购允许指定站点路线，不因缺API否定已有合法实现，也不宣称官方API已接通。
+- 用户已确认045双层报告画布（19f6aeb，044第5/6节及report-canvas-demo-045.html）。研究节点、报告版本、章节及实际研究问题各有身份；按确认提纲→实际分支事件→最终HTML章节导航实现，不按标题猜归属。
+- CNIPA专利系统、Espacenet/WIPO自动读取缺口保留；Espacenet/WIPO已接用户主动选择的保存HTML，须验证公开号/记录身份，未实测两站真实文件。统计/采购允许指定站点路线，不因缺API否定已有合法实现，也不宣称官方API已接通。
 
 最终集成：df0997f 10次MockTransport HTTP与source_started一致，3保存来源；日期范围外DOI不发Crossref，未知保unknown；SEC提交日与统计期间分离；核对差异/429不覆盖原证据，复用保元数据且旧snapshot不变。823ad85仅PDF代理35s，f149aea MCP pause/resume拒未知参数。地域仅模型约束与not_evaluated，不称自动核实。
 
 冻结应用代码f149aea；最终构建JorJLvGqyZTlWExsdJ_jP通过。审阅包work/plugin-review-freeze-f149aea-20261125（74文件，tree SHA256 492fc630ebc92bf89b2830876396a6e2bb9b0dd038b785217e82c9749b092979），对应json记录；source-review-only-not-installed，非运行部署或独立可安装发行物。应用/前端/skills/scripts tracked干净，仅原历史2份tracked修改保留。
 
 CNIPA只读核对：官方2025-05-21答复要求免费注册登录检索/下载（https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=494044）；2025-06-27 API咨询指向注册数据服务，未提供已验证检索API契约（https://www.cnipa.gov.cn/jact/front/mailpubdetail.do?sysid=12&transactId=496965）。因此在线适配仍未实现且缺认证/检索/详情契约，不是填配置即接通。自然人可注册；不称必须机构授权。官方导出本地导入仅候选后续，未冒充在线检索，未新增未确认产品流程。
+
+本轮分工：backend负责OPS公开权利要求/说明书、adapter登记与真实研究分支事件；tests负责Espacenet/WIPO用户已保存HTML通过草稿固定引用；frontend负责抖音官方授权视频垂搜adapter、草稿入口与单报告画布。CNIPA在线仍缺接口契约；抖音媒体网页签名不可用与官方应用授权是独立状态。未部署，不重复长调研。
+
+本轮已落地f57e5cd OPS可用全文分项、a8da5fa/ef1aee1/c3b20a0专利HTML草稿导入、04b6ced/69b6e02/a12c843抖音官方适配，以及9a376d9共用worker集成。root复跑相关三份脚本通过，零平台/模型请求。Espacenet规则 https://www.epo.org/en/service-support/ordering/fair-use 及PATENTSCOPE条款 https://www.wipo.int/en/web/patentscope/data/terms_patentscope 已核。抖音合同见docs/native-platforms.md。
+
+045画布落地f053ba5/f74af2f/4c337b2/1ffdb54。根研究事件按任务级呈现；详细真实子题与深入实际派发问题有独立ID；深入缺可传递的递归父关系时归入任务根。完成后按当前版本HTML正文锚点渲染。结构、版本、同名并行与导航相关离线/类型检查通过；前端当批构建通过，最后状态标签小修通过类型及离线检查；实际窄屏/拖动/滚动及详细深入链路未跑。
