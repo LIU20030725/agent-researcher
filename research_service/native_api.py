@@ -123,10 +123,15 @@ class NativeAPI:
             diagnostic['content_length'] = len(text) if isinstance(text, str) else None
             if finish_reason == 'length':
                 raise ValueError('api_output_limit')
+            if finish_reason == 'content_filter':
+                raise ValueError('api_content_filtered')
+            if finish_reason in ('tool_calls', 'function_call'):
+                raise ValueError('api_unexpected_tool_call')
             if not isinstance(text, str) or not text.strip():
                 raise ValueError('api_empty_response')
             if self.secret in text:
                 raise ValueError('api_credential_echo')
+            self.event('model_completed', provider='api', purpose='gptr_completion')
             return text
         except asyncio.CancelledError:
             self.failed = True
@@ -135,7 +140,7 @@ class NativeAPI:
             raise
         except Exception as exc:
             self.failed = True
-            code = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'api_http_\d{3}|api_empty_response|api_credential_echo|api_output_limit', str(exc)) else 'api_request_failed'
+            code = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'api_http_\d{3}|api_empty_response|api_credential_echo|api_output_limit|api_content_filtered|api_unexpected_tool_call', str(exc)) else 'api_request_failed'
             self.failure_code = code
             self.event('model_failed', provider='api', error_code=code, **diagnostic)
             raise ValueError(code) from None
