@@ -4,9 +4,9 @@ import json
 import uuid
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, TypeAdapter
 
-from .native_research import NativePlan, NativeStart, NativeConflict, plan_hash
+from .native_research import NativePlan, NativeStart, NativeConflict, OutlineNode, plan_hash
 from .storage import now
 
 
@@ -48,6 +48,16 @@ class AgentUpdateNativeDraft(BaseModel):
 
 class StartNativeDraft(NativeStart):
     expected_version: int = Field(ge=1)
+
+
+def normalize_draft_patch(values):
+    patch = dict(values)
+    if patch.get('outline_tree'):
+        tree = TypeAdapter(list[OutlineNode]).validate_python(patch['outline_tree'], strict=True)
+        patch['outline'] = [node.title for node in tree]
+    elif 'outline' in patch and 'outline_tree' not in patch:
+        patch['outline_tree'] = None
+    return patch
 
 
 class NativeDrafts:
@@ -123,7 +133,9 @@ class NativeDrafts:
             rows = self.store.db.execute('SELECT v.data FROM native_draft_versions v JOIN (SELECT id,MAX(version) version FROM native_draft_versions GROUP BY id) latest ON v.id=latest.id AND v.version=latest.version').fetchall()
         return {'drafts': [self.get(row['draft_id']) for row in sorted((json.loads(item[0]) for item in rows), key=lambda row: row['updated_at'], reverse=True)[:100]]}
 
-    def update(self, draft_id, request: UpdateNativeDraft):
+    def update(self, draft_id, request: UpdateNativeDraft, *, accepted_constraint_fields=frozenset()):
+        if set(accepted_constraint_fields) - {'hard_conditions', 'exclusions'}:
+            raise NativeConflict('Only explicit constraint removals can be accepted.')
         self._fields(list(request.patch))
         self._fields(request.release_fields)
         if request.release_fields and request.actor != 'user':
@@ -133,11 +145,12 @@ class NativeDrafts:
             if prior['version'] != request.expected_version:
                 raise NativeConflict('Draft changed; reload before saving.')
             manual = set(prior['manual_fields'])
-            if request.actor == 'agent' and any(key in manual and value != prior['plan'][key] for key, value in request.patch.items()):
+            patch = normalize_draft_patch(request.patch)
+            if request.actor == 'agent' and any(key in manual and key not in accepted_constraint_fields and value != prior['plan'].get(key) for key, value in patch.items()):
                 raise NativeConflict('Manual choices are protected; reload and preserve them.')
-            plan = DraftPlan.model_validate({**prior['plan'], **request.patch})
+            plan = DraftPlan.model_validate({**prior['plan'], **patch})
             if request.actor == 'user':
-                manual.update(request.patch)
+                manual.update(patch)
                 manual.difference_update(request.release_fields)
             row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'])
             self._insert(row)

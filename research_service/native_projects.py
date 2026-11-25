@@ -4,7 +4,7 @@ import uuid
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
-from .native_drafts import DraftPlan
+from .native_drafts import DraftPlan, normalize_draft_patch
 from .native_research import NativeConflict, plan_hash
 from .storage import now
 
@@ -179,7 +179,7 @@ class NativeProjects:
 
     @staticmethod
     def _protect_inherited(base, patch, manual):
-        if any(field in patch and patch[field] != base['plan'][field] for field in manual):
+        if any(field in patch and patch[field] != base['plan'].get(field) for field in manual):
             raise NativeConflict('Inherited manual choices are protected; change them in the user preview.')
 
     def _new_draft(self, node_id, plan, metadata=None, manual_fields=None):
@@ -251,6 +251,7 @@ class NativeProjects:
             return self._summary(node)
 
     def redo(self, node_id, request: RedoInput):
+        request = request.model_copy(update={'patch': normalize_draft_patch(request.patch)})
         with self.store.lock, self.store.db:
             node = self._read('native_nodes', node_id)
             base = self._base(node_id, request.base_task_id)
@@ -311,6 +312,7 @@ class NativeProjects:
                 'report': task['report'] if include_report else '', 'sources': task['sources'], 'status': task['status']}
 
     def summary(self, node_id, request: SummaryInput):
+        request = request.model_copy(update={'patch': normalize_draft_patch(request.patch)})
         with self.store.lock, self.store.db:
             node = self._read('native_nodes', node_id)
             base = self._base(node_id)

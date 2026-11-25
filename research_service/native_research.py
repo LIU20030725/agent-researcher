@@ -9,9 +9,35 @@ import uuid
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
 
 from .storage import now
+
+
+class OutlineNode(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    title: str = Field(min_length=1, max_length=500)
+    children: list['OutlineNode'] = Field(default_factory=list, max_length=20)
+
+    @model_validator(mode='after')
+    def valid_title(self):
+        if not self.title.strip():
+            raise ValueError('Outline title cannot be blank.')
+        return self
+
+
+def validate_outline_tree(tree):
+    count = 0
+    def visit(nodes, depth):
+        nonlocal count
+        if depth > 5 and nodes:
+            raise ValueError('Outline supports at most five levels.')
+        for node in nodes:
+            count += 1
+            if count > 100:
+                raise ValueError('Outline supports at most 100 nodes.')
+            visit(node.children, depth + 1)
+    visit(tree, 1)
 
 
 class NativePlan(BaseModel):
@@ -24,15 +50,35 @@ class NativePlan(BaseModel):
     hard_conditions: list[str] = Field(default_factory=list, max_length=20)
     exclusions: list[str] = Field(default_factory=list, max_length=20)
     outline: list[str] = Field(min_length=1, max_length=20)
+    outline_tree: list[OutlineNode] | None = Field(default=None, min_length=1, max_length=20)
     sources: list[Literal['web', 'arxiv']] = Field(min_length=1, max_length=2)
     report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'
     language: Literal['chinese', 'english'] = 'chinese'
     max_results: int = Field(default=3, ge=1, le=5)
 
+    @model_validator(mode='before')
+    @classmethod
+    def tree_outline(cls, data):
+        if isinstance(data, dict) and data.get('outline_tree') and not data.get('outline'):
+            data = dict(data)
+            data['outline'] = [node.title if isinstance(node, OutlineNode) else node.get('title') if isinstance(node, dict) else None for node in data['outline_tree']]
+        return data
+
+    @model_serializer(mode='wrap')
+    def omit_legacy_tree_default(self, handler):
+        data = handler(self)
+        if data.get('outline_tree') is None:
+            data.pop('outline_tree', None)
+        return data
+
     @model_validator(mode='after')
     def check(self):
         if not self.query.strip() or any(not x.strip() or len(x) > 500 for x in self.outline):
             raise ValueError('A query and nonempty outline are required.')
+        if self.outline_tree:
+            validate_outline_tree(self.outline_tree)
+            if self.outline != [node.title for node in self.outline_tree]:
+                raise ValueError('Outline root titles must match the legacy outline.')
         if len(set(self.sources)) != len(self.sources):
             raise ValueError('Duplicate sources.')
         from datetime import date

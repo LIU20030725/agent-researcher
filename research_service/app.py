@@ -19,6 +19,7 @@ from .codex_research import CodexResearchRequest, start_research
 from .native_research import NativeResearch, NativePlan, NativeStart, NativeConflict
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
 from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput
+from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -33,6 +34,7 @@ service = ResearchService(store)
 native = NativeResearch(store)
 native_drafts = NativeDrafts(native)
 native_projects = NativeProjects(native_drafts)
+native_chat = NativeChat(native_drafts)
 
 
 @asynccontextmanager
@@ -41,9 +43,12 @@ async def lifespan(app):
         service.recover_prepared_launches()
         store.recover()
         native.recover()
+        native_chat.recover()
         try:
             yield
         finally:
+            for turn_id in list(native_chat.workers):
+                await native_chat.cancel(turn_id)
             for task_id in list(service.workers):
                 await service.cancel(task_id)
             for task_id in list(native.workers):
@@ -112,6 +117,31 @@ async def native_node_import(node_id: TaskId, body: ImportInput):
 @app.post('/api/native/nodes/{node_id}/summaries', status_code=201)
 async def native_node_summary(node_id: TaskId, body: SummaryInput):
     return native_projects.summary(node_id, body)
+
+
+@app.post('/api/native/drafts/{draft_id}/turns', status_code=202)
+async def native_chat_create(draft_id: TaskId, body: ChatRequest):
+    return native_chat.create(draft_id, body)
+
+
+@app.get('/api/native/drafts/{draft_id}/turns')
+async def native_chat_list(draft_id: TaskId):
+    return native_chat.list(draft_id)
+
+
+@app.get('/api/native/turns/{turn_id}')
+async def native_chat_get(turn_id: TaskId):
+    return native_chat.get(turn_id)
+
+
+@app.post('/api/native/turns/{turn_id}/cancel')
+async def native_chat_cancel(turn_id: TaskId):
+    return await native_chat.cancel(turn_id)
+
+
+@app.post('/api/native/turns/{turn_id}/apply')
+async def native_chat_apply(turn_id: TaskId, body: ApplyChat):
+    return native_chat.apply(turn_id, body)
 
 
 @app.post('/api/native/drafts', status_code=201)

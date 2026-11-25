@@ -119,6 +119,8 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     plan = NativePlan.model_validate(request['plan']).model_dump()
     user_requirements = {key: plan[key] for key in ('query', 'purpose', 'outline', 'region', 'date_from', 'date_to',
                                                    'hard_conditions', 'exclusions', 'language')}
+    if plan.get('outline_tree'):
+        user_requirements['outline_tree'] = plan['outline_tree']
     user_requirements['selected_sources'] = [
         {'web': 'public web pages', 'arxiv': 'arXiv research papers'}[source] for source in plan['sources']]
     user_requirements['research_mode'] = {'research_report': 'standard research',
