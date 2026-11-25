@@ -1,7 +1,7 @@
 ﻿param(
     [switch]$VerifiedBuild,
     [switch]$CanvasBuild,
-    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045', '.next-agent046', '.next-canvas047')]
+    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048')]
     [string]$BuildDir,
     [string]$Backend,
     [switch]$CheckOnly
@@ -14,9 +14,9 @@ $buildChoices = @($VerifiedBuild.IsPresent, $CanvasBuild.IsPresent, $PSBoundPara
 if (@($buildChoices | Where-Object { $_ }).Count -gt 1) {
     throw 'VerifiedBuild、CanvasBuild 和 BuildDir 只能选择一个。'
 }
-$selectedBuild = if ($BuildDir) { $BuildDir } elseif ($CanvasBuild) { '.next-canvas045' } elseif ($VerifiedBuild) { '.next-verify' } else { '.next' }
+$selectedBuild = if ($BuildDir) { $BuildDir } elseif ($VerifiedBuild) { '.next-verify' } else { '.next-canvas048' }
 if (-not $PSBoundParameters.ContainsKey('Backend')) {
-    $Backend = if ($selectedBuild -in @('.next-canvas045', '.next-agent046', '.next-canvas047')) { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
+    $Backend = if ($selectedBuild -in @('.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048')) { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
 }
 $backendUri = $null
 if (-not [Uri]::TryCreate($Backend, [UriKind]::Absolute, [ref]$backendUri) -or
@@ -32,6 +32,12 @@ if (-not (Test-Path -LiteralPath $buildIdPath -PathType Leaf)) {
 }
 $selectedBuildId = (Get-Content -LiteralPath $buildIdPath -Raw).Trim()
 if (-not $selectedBuildId) { throw ('BUILD_ID 为空：' + $buildIdPath) }
+$runtimeManifestPath = Join-Path $buildDirectory ('static/' + $selectedBuildId + '/_buildManifest.js')
+if (-not (Test-Path -LiteralPath $runtimeManifestPath -PathType Leaf)) { throw '所选构建缺少运行版本标识文件，请重新构建。' }
+if ($selectedBuild -eq '.next-canvas048') {
+    $appPaths = Get-Content -LiteralPath (Join-Path $buildDirectory 'server/app-paths-manifest.json') -Raw | ConvertFrom-Json
+    if (-not $appPaths.PSObject.Properties['/(gr)/native/projects/[id]/page']) { throw '所选构建缺少项目画布路由，未启动。' }
+}
 Write-Host ('选定构建目录：' + $buildDirectory)
 Write-Host ('选定 BUILD_ID：' + $selectedBuildId)
 Write-Host ('选定后端：' + $Backend)
@@ -45,11 +51,23 @@ if ($listeners.Count -gt 0) {
         $ownerName = if ($owner) { $owner.ProcessName } else { '进程已退出或不可查询' }
         Write-Host ('占用 PID：' + $ownerId + '；进程名：' + $ownerName)
     }
+    try {
+        $runningManifest = Invoke-WebRequest -UseBasicParsing -Uri ('http://127.0.0.1:3100/_next/static/' + $selectedBuildId + '/_buildManifest.js') -TimeoutSec 5
+        $expectedManifest = Get-Content -LiteralPath $runtimeManifestPath -Raw
+        if ($runningManifest.StatusCode -eq 200 -and $runningManifest.Content.Trim() -eq $expectedManifest.Trim()) {
+            Write-Host '运行版本检查：当前服务已加载所选构建，无需再次启动。'
+        } else { Write-Host '运行版本检查：当前服务与所选构建不一致，请切换旧前端。' }
+    } catch { Write-Host '运行版本检查：无法确认当前服务已加载所选构建；可能是旧版本或其他服务。' }
     Write-Host '请先确认上述 PID 属于你要停止的旧前端，在其终端按 Ctrl+C；确认端口释放后重新运行本脚本。不会自动终止任何进程。'
     exit 1
 }
 
 Write-Host '端口 3100 当前没有监听 PID。'
+try {
+    $health = Invoke-RestMethod -Uri ($Backend + '/health') -TimeoutSec 5
+    if ($health.status -ne 'ok') { throw '后端健康状态不是 ok。' }
+} catch { throw ('所选调研后端未就绪：' + $Backend + '。未启动前端，也不会自动启动或替换后台服务。') }
+Write-Host '调研后端健康检查通过。'
 if ($CheckOnly) {
     Write-Host '只读检查结束；未启动服务，未改变环境变量。'
     exit 0
