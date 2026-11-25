@@ -13,7 +13,10 @@ async function call(route,method){return context.exports[method]({method,headers
  assert.equal((await call(`/api/native/tasks/${id}/pdf`,'POST')).status,200);
  assert.equal((await call(`/api/native/tasks/${id}/pause`,'POST')).status,200);
  assert.equal((await call(`/api/native/tasks/${id}/resume`,'POST')).status,200);
+ assert.equal((await call(`/api/native/drafts/${id}/patent-imports`,'POST')).status,200);
+ assert.equal((await call(`/api/native/drafts/${id}/patent-imports/${id}/remove`,'POST')).status,200);
  const before=forwarded.length;
+ assert.equal((await call(`/api/native/drafts/${id}/patent-imports`,'GET')).status,405);
  assert.equal((await call(`/api/native/tasks/${id}/pause`,'GET')).status,405);
  assert.equal((await call(`/api/native/tasks/${id}/resume`,'GET')).status,405);
  assert.equal((await call(`/api/native/tasks/${id}/pdf`,'GET')).status,405);

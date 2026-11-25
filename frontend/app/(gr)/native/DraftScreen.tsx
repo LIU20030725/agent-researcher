@@ -6,6 +6,7 @@ import {DraftOptions, DraftRequestError, NativeDraft, draftRequest, nativeIdPatt
 import {nodeHref, taskHref} from '@/lib/research/nativeProjects';
 import ResearchOutline from './ResearchOutline';
 import DraftConversation from './DraftConversation';
+import PatentMaterials from './PatentMaterials';
 import PlatformPicker from './PlatformPicker';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50';
@@ -25,6 +26,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   const [authenticated, setAuthenticated] = useState(false), [connectionLoaded, setConnectionLoaded] = useState(false);
   const [apiStatus, setApiStatus] = useState<{model?: string; credential_present?: boolean} | null>(null);
   const [attempt, setAttempt] = useState<NonNullable<NativeDraft['launch']>['request'] | null>(null);
+  const [materialsBusy,setMaterialsBusy]=useState(false);
   const [conversationActive, setConversationActive] = useState(false);
   const current = useRef<NativeDraft | null>(null), edits = useRef<Partial<DraftOptions>>({});
   const busy = useRef(false), paused = useRef(false), launchLock = useRef(false), alive = useRef(true);
@@ -145,7 +147,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   const connected = provider === 'api' ? apiStatus?.credential_present === true && !!selectedModel : authenticated && !!selectedModel;
   async function start() {
     const row = current.current;
-    if (!row || !row.ready || row.launch?.task_id || conversationActive || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
+    if (!row || !row.ready || row.launch?.task_id || conversationActive || materialsBusy || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
     launchLock.current = true; setLaunching(true); setError('');
     try {
       const storageKey = 'native-draft-launch:' + draftId + ':' + row.version + ':' + row.plan_hash;
@@ -177,7 +179,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
   const locked = draft?.manual_fields.filter(f => optionFields.includes(f)) || [];
   const confirmation = draft?.launch?.request || attempt;
   const showConversation = (confirmation?.provider || provider) === 'api';
-  const cannotStart = !draft?.ready || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || !!saveError || conflict || (!confirmation && !connected);
+  const cannotStart = !draft?.ready || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || materialsBusy || !!saveError || conflict || (!confirmation && !connected);
   return <main className={'mx-auto px-5 py-10 sm:px-8 ' + (showConversation ? 'max-w-[1450px]' : 'max-w-[1100px]')}>
     <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-ink/20 pb-4">
       <Link href={draft?.node ? nodeHref(draft.node) : '/native'} onClick={e => {if (dirty || saving || launching) e.preventDefault();}} aria-disabled={dirty || saving || launching} className="text-sm text-ink/60 hover:text-rubric">← {draft?.node ? '返回研究地图' : '研究方案'}</Link>
@@ -192,13 +194,14 @@ export default function DraftScreen({draftId}: {draftId: string}) {
     {loading ? <p role="status" className="py-12">正在读取研究草稿…</p> : plan && draft ? <>
       <header className="mb-8"><p className="mb-3 text-xs text-rubric">{draft.launch?.task_id ? '已确认的研究方案' : draft.launch ? '确认待恢复' : '待确认的研究方案'}</p><h1 className="font-display text-[clamp(1.8rem,4vw,3rem)] leading-tight">{plan.query || '研究问题待补充'}</h1>{plan.purpose && <p className="mt-4 max-w-3xl text-ink/70">{plan.purpose}</p>}{draft.launch?.task_id && <Link className="mt-5 inline-block text-sm text-rubric underline underline-offset-4" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看这次研究的进度与报告 →</Link>}</header>
       <div className={showConversation ? 'grid items-start gap-7 xl:grid-cols-[minmax(300px,.8fr)_minmax(0,1.5fr)]' : ''}>
-      {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
+      {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || materialsBusy} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
       <section className="grid min-w-0 gap-8 border-y border-ink/20 py-8 md:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0"><h2 className="font-display text-xl">研究提纲</h2><div className="mt-5"><ResearchOutline outline={plan.outline} tree={plan.outline_tree}/></div>
           {!!plan.hard_conditions.length && <div className="mt-8"><h3 className="text-sm text-ink/65">研究要求</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{plan.hard_conditions.map((s, i) => <li key={i}>{s}</li>)}</ul></div>}
           {!!plan.exclusions.length && <div className="mt-6"><h3 className="text-sm text-ink/65">不包含</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm">{plan.exclusions.map((s, i) => <li key={i}>{s}</li>)}</ul></div>}
           {!!draft.context?.inputs.length && <details className="mt-7 border-t border-ink/15 pt-4 text-sm" open={draft.context.kind === 'summary'}><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '此次汇总采用的子报告' : '沿用的研究资料'}</summary><ul className="mt-3 space-y-2 text-xs text-ink/65">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node && item.node_id ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>{item.node_version ? '报告版本 ' + item.node_version : '先前研究任务'}</Link> · {item.source_count} 条已保存来源</li>)}</ul></details>}
           {draft.continuation && <p className="mt-5 text-xs leading-relaxed text-ink/55">将沿用先前保存的 {draft.continuation.reused_source_count} 条来源，确认为独立新版本；不重放结果未知的旧请求。原模型：{draft.continuation.provider === 'api' ? 'API' : 'Codex'} / {draft.continuation.model}。</p>}
+          <PatentMaterials draft={draft} disabled={dirty||saving||launching||conflict||!!saveError||conversationActive} onApplied={syncConversation} onBusy={setMaterialsBusy}/>
           {!showConversation && <p className="mt-8 text-sm text-ink/55">继续在 Agent 对话中调整问题和提纲，保存后会同步到这里。</p>}
         </div>
         <div className="space-y-6">

@@ -11,6 +11,7 @@ export type NativeDraft = {
   draft_id: string; version: number; plan: NativeDraftPlan; plan_hash: string;
   manual_fields: string[]; ready: boolean; missing_fields: string[];
   created_at: string; updated_at: string; view_path: string;
+  provided_materials?: {import_id:string;platform:string;title:string;publication_number:string;source_url:string;read_depth:string;usable_body:boolean;html_sha256:string;extracted_sha256:string;created_at:string;online_verified:false}[];
   node?: {node_id: string; root_id: string; title: string; path: {node_id: string; title: string}[]; view_path: string} | null;
   context?: {kind: 'summary' | 'inherited' | 'continuation'; inputs: {node_id: string | null; node_version: number | null; task_id: string; plan_id: string; status: string; source_count: number}[]} | null;
   context_hash?: string;
