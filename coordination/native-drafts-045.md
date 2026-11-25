@@ -35,6 +35,7 @@
 | ③ 步骤快照回看 | 已实现待验证：真实事件分组及固定快照，构建通过 | NativeActivity.tsx、NativeScreen.tsx |
 | ③ 取消 | 已验证：既有进程树离线/握手；保留成果 | owned_job.py、native_research.py |
 | ③ 中断恢复/继续 | 已验证隔离协议/离线GPTR：保留资料创建新固定版本，非原进程断点恢复；页面待验证 | native_projects.py、native_worker.py |
+| ③ 同任务暂停/恢复派发 | 前端067f551已实现且类型/状态离线检查通过，后端派发闸门验证中；取消后新任务继续不能替代 | native_research.py、native_worker.py、NativeScreen.tsx |
 | ④ 分类、收藏、最近、全局搜索完整路径、根计数 | 已验证隔离协议，界面待验证 | native_projects.py、ProjectLibrary.tsx |
 | ⑤ 根/子独立报告及同题版本 | 已验证隔离协议；精确task绑定，不改父报告 | native_projects.py |
 | ⑤ 明确汇总并绑定子版本 | 已验证快照与真实GPTR离线写作消费；真实模型效果待验证 | native_projects.py、native_context.py、native_worker.py |
@@ -47,14 +48,15 @@
 | ⑦ IEEE/ACM/Springer/ScienceDirect | 已实现指定站点发现及公开摘要/PDF文本层；原生站内搜索未实现，实时未测 | native_paper_routes.py、web.py |
 | ⑦ Google Patents / EPO OPS | 已验证原生adapter及GPTR消费离线；Google需显式启用，OPS需免费非付费账号配置；实时未测 | native_patents.py、native_worker.py |
 | ⑦ Espacenet/CNIPA/WIPO | 原生接入未实现，登录/逐站能力缺口保留，不用其他平台代替 | native_platforms.py |
-| ⑦ MediaCrawler B站/抖音/小红书/知乎 | 已实现显式MediaCrawler客户端及离线协议；实际checkout/依赖/会话外部阻塞，抖音签名不可用待明确预检 | native_mediacrawler.py |
-| ⑦ 微信公众号发现/读取 | 未实现专门路线；网页链接不算直连 | web.py |
+| ⑦ MediaCrawler B站/抖音/小红书/知乎 | 已实现显式MediaCrawler客户端及离线协议；实际checkout/依赖/会话外部阻塞，抖音签名不可用明确unconfigured | native_mediacrawler.py |
+| ⑦ 微信公众号发现/读取 | 已实现公开文章发现/#js_content正文/失败状态；Web→GPTR离线通过，不是微信站内或全站搜索 | native_wechat.py、web.py |
 | ⑦ X twscrape | 已集成并通过实装库假边界及GPTR消费；账号/网络未测 | native_x.py、native_social_tools.py |
 | ⑦ YouTube yt-dlp基础信息 | 已集成并通过实装库假边界及GPTR消费；实时未测，禁下载/字幕/评论 | native_youtube.py、native_social_tools.py |
 | ⑦ GitHub仓库/README | 已验证匿名REST协议及GPTR消费离线，实时连通未验证 | github_public.py、native_worker.py |
 | ⑦ GitHub Issues/Discussions/Releases | 已实现并通过实际adapter/GPTR离线消费；Discussions需显式token，实时未测 | native_github_content.py、native_worker.py |
 | ⑦ 企业披露/统计/政策/采购/行业产品：指定站点 | 26条site_discovery已集成并通过离线GPTR消费，不是站内检索或官方数据API | native_site_routes.py |
-| ⑦ 官方统计/披露/采购数据API | 未实现，站点发现不覆盖这些分项 | 043清单 |
+| ⑦ 官方统计/披露/采购数据API | 未实现API；044允许统计/采购指定站点路线，SEC官方免费接口仍待补 | native_site_routes.py、043清单 |
+| ⑦ Crossref后台DOI核对 | 模块b1cf881离线验证通过，worker待集成；不新增正文/独立证据 | native_crossref.py |
 | ⑦ 全范围registry/availability | 已实现52渠道清单与真实状态；未实现渠道明确not_implemented，全不可用不派模型 | native_platforms.py |
 | ⑦ 凭据配置、失败与内容层级 | 已实现当前adapter显式配置及失败状态；匿名不读凭据、429停止；真实登录/限流逐站待验证 | native_worker.py及各适配器 |
 | ⑧ 中文报告目录、真实来源引用 | 已实现待验证页面；既有样本语义有限检查 | NativeScreen.tsx、nativePresentation.ts |
@@ -62,7 +64,7 @@
 | ⑧ 图片 | 已验证原生候选绑定/PNG缓存/私网防护离线；前端接入及构建通过，真实图片未测 | native_images.py、NativeSourceImages.tsx |
 | ⑧ 表格 | 已实现markdown真实数据表格渲染，报告数据可靠性逐样本验证 | NativeReport.tsx |
 | ⑧ 受控结构图 | 已验证flow/mindmap/architecture有限SVG渲染及来源约束离线；实际模型生成未测 | nativeDiagram.ts、native_worker.py |
-| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；打印/另存PDF入口实现，浏览器/PDF效果未测，不称直接PDF文件生成 | nativeReport.ts、NativeReport.tsx |
+| ⑧ HTML/PDF导出 | HTML实现且离线安全检查通过；152b028直接PDF中文/表格/引用/PNG离线检查通过，端点集成中；结构图仅HTML保留，实际浏览器未测 | nativeReport.ts、NativeReport.tsx |
 | ⑨ MCP与HTTP共用服务 | 已验证既有native4独立SDK；新增draft MCP离线验证；桌面外部阻塞 | app.py、mcp_server.py |
 | ⑨ 安装配置与桌面激活 | 已有源码/launcher；当前桌面旧工具，新工具未激活 | launcher.py、plugin元数据、skills/research |
 
@@ -109,3 +111,7 @@
 报告追问：276954f/c2da0f5/96d3f1d，API报告固定hash和来源快照，只回答/引用，不修改报告或派发研究；离线验证通过，浏览器及真实模型未测。打包3a03d01验证本地补丁commit/源码hash，当前审阅包为时间点快照，非已安装或独立可搬运发行包。
 
 当前所有权/下一批：backend继续微信公众号公开文章专门解析及MediaCrawler签名状态；frontend核对直接PDF导出可实施路径（新增后端文件先协调）；tests只读核对官方数据API/专利剩余缺口及MediaCrawler协议。root维护台账。内部章节图新布局仍仅讨论，不实施。
+
+公众号cd71688：root独立重跑相关Web/GPTR离线fixture通过，零网络；不代表实时公众号可读。PDF新模块复用现有PyMuPDF，中文/表格/引用/缓存PNG检查通过，接口仍集成中；结构图仅HTML保留，PDF如实提示。暂停/恢复同task派发闸门编码中。
+
+当前剩余批次：backend同任务暂停/恢复与PDF受控子进程端点，随后集成Crossref/SEC；tests独占native_sec.py及docs/native-sec.md；frontend独占native_patent_routes.py补Espacenet/WIPO官方域发现边界。SEC需显式CIK映射和User-Agent，未配置仍保持既有指定站点路线；专利新闻/登录页不能冒充原文。
