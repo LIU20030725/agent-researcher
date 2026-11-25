@@ -1,7 +1,7 @@
 ﻿param(
     [switch]$VerifiedBuild,
     [switch]$CanvasBuild,
-    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051')]
+    [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051', '.next-canvas052')]
     [string]$BuildDir,
     [string]$Backend,
     [switch]$CheckOnly
@@ -14,9 +14,9 @@ $buildChoices = @($VerifiedBuild.IsPresent, $CanvasBuild.IsPresent, $PSBoundPara
 if (@($buildChoices | Where-Object { $_ }).Count -gt 1) {
     throw 'VerifiedBuild、CanvasBuild 和 BuildDir 只能选择一个。'
 }
-$selectedBuild = if ($BuildDir) { $BuildDir } elseif ($VerifiedBuild) { '.next-verify' } else { '.next-canvas051' }
+$selectedBuild = if ($BuildDir) { $BuildDir } elseif ($VerifiedBuild) { '.next-verify' } else { '.next-canvas052' }
 if (-not $PSBoundParameters.ContainsKey('Backend')) {
-    $Backend = if ($selectedBuild -in @('.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051')) { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
+    $Backend = if ($selectedBuild -in @('.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051', '.next-canvas052')) { 'http://127.0.0.1:8774' } else { 'http://127.0.0.1:8765' }
 }
 $backendUri = $null
 if (-not [Uri]::TryCreate($Backend, [UriKind]::Absolute, [ref]$backendUri) -or
@@ -34,7 +34,7 @@ $selectedBuildId = (Get-Content -LiteralPath $buildIdPath -Raw).Trim()
 if (-not $selectedBuildId) { throw ('BUILD_ID 为空：' + $buildIdPath) }
 $runtimeManifestPath = Join-Path $buildDirectory ('static/' + $selectedBuildId + '/_buildManifest.js')
 if (-not (Test-Path -LiteralPath $runtimeManifestPath -PathType Leaf)) { throw '所选构建缺少运行版本标识文件，请重新构建。' }
-if ($selectedBuild -in @('.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051')) {
+if ($selectedBuild -in @('.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051', '.next-canvas052')) {
     $appPaths = Get-Content -LiteralPath (Join-Path $buildDirectory 'server/app-paths-manifest.json') -Raw | ConvertFrom-Json
     if (-not $appPaths.PSObject.Properties['/(gr)/native/projects/[id]/page']) { throw '所选构建缺少项目画布路由，未启动。' }
 }
