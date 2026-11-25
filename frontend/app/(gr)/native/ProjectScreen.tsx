@@ -38,11 +38,13 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
   }, [rootId, storageKey]);
   useEffect(() => {
     if (!nativeIdPattern.test(rootId)) {setError('研究编号无效。'); setLoading(false); return;}
-    let disposed = false;
+    let disposed = false, reading = false;
     async function load() {
+      if (reading) return;
+      reading = true;
       try {const result = await projectRequest<{nodes: ResearchNode[]}>('/nodes/' + rootId + '/tree'); if (!disposed) {setNodes(result.nodes); setError('');}}
       catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '研究地图读取失败。');}
-      finally {if (!disposed) setLoading(false);}
+      finally {reading = false; if (!disposed) setLoading(false);}
     }
     void load(); const timer = setInterval(() => {void load();}, 5000);
     return () => {disposed = true; clearInterval(timer);};
@@ -55,8 +57,10 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
   useEffect(() => {
     if (!selectedId || !nativeIdPattern.test(selectedId)) return;
     let disposed = false; setDetail(null); setExcerpt(''); setChildForm(false); setChildTitle(''); setSummaryInputs([]); setShowPlan(true); setSelectedDraftId('');
-    let first = true;
+    let first = true, reading = false;
     async function load() {
+      if (reading) return;
+      reading = true;
       try {
         const result = await projectRequest<ResearchNodeDetail>('/nodes/' + selectedId);
         if (!disposed) {
@@ -68,6 +72,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
           if (first) {setRename(result.node.title); setBaseTaskId(result.node.latest_readable?.task_id || [...result.versions].reverse().find(v => v.task_id)?.task_id || ''); first = false;}
         }
       } catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '研究记录读取失败。');}
+      finally {reading = false;}
     }
     void load();
     // Opening a node records navigation only. It never starts or resumes research.

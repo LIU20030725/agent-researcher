@@ -23,8 +23,10 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
     catch { /* No model dispatch occurs when a browser record cannot be read. */ }
   }, [storageKey]);
   useEffect(() => {
-    let disposed = false;
+    let disposed = false, reading = false;
     async function load() {
+      if (reading) return;
+      reading = true;
       try {
         const result = await conversationRequest<{turns: NativeTurn[]}>('/drafts/' + draft.draft_id + '/turns');
         if (disposed) return;
@@ -35,7 +37,7 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
         const applied = Math.max(0, ...result.turns.map(turn => turn.applied_version || 0));
         if (applied > latestApplied.current) {latestApplied.current = applied; applyCallback.current();}
       } catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '无法读取对话。');}
-      finally {if (!disposed) setLoading(false);}
+      finally {reading = false; if (!disposed) setLoading(false);}
     }
     void load(); const timer = setInterval(() => {void load();}, 2000);
     return () => {disposed = true; clearInterval(timer);};
