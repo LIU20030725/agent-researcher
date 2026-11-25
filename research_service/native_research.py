@@ -3,6 +3,7 @@ import asyncio
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 import uuid
@@ -210,9 +211,10 @@ class NativeResearch:
 
     async def run(self, task_id):
         process = None
-        cancellation = tempfile.TemporaryDirectory(prefix='research-native-cancel-')
-        cancel_file = Path(cancellation.name) / 'cancel'
-        self.controls[task_id] = Path(cancellation.name) / 'control.json'
+        cancellation = Path(tempfile.mkdtemp(prefix='research-native-cancel-'))
+        cleanup_failed = False
+        cancel_file = cancellation / 'cancel'
+        self.controls[task_id] = cancellation / 'control.json'
         self._write_control(self.get(task_id))
         try:
             task = self.event(task_id, 'started')
@@ -302,17 +304,33 @@ class NativeResearch:
                 current['error'] = 'native_worker_failed'
                 self.save(current)
         finally:
-            if process and process.returncode is None:
-                if os.name == 'nt' and getattr(process, 'pid', None):
-                    killer = await asyncio.create_subprocess_exec('taskkill', '/PID', str(process.pid), '/T', '/F',
-                        stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
-                    await killer.wait()
-                else:
-                    process.terminate()
-                await process.wait()
-            self.workers.pop(task_id, None)
-            self.controls.pop(task_id, None)
-            cancellation.cleanup()
+            try:
+                if process and process.returncode is None:
+                    if os.name == 'nt' and getattr(process, 'pid', None):
+                        killer = await asyncio.create_subprocess_exec('taskkill', '/PID', str(process.pid), '/T', '/F',
+                            stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+                        await killer.wait()
+                    else:
+                        process.terminate()
+                    await process.wait()
+            except Exception:
+                cleanup_failed = True
+                try:
+                    cancel_file.touch()
+                except OSError:
+                    pass
+                current = self.event(task_id, 'worker_cleanup_failed', error='native_worker_cleanup_failed')
+                current['worker_cleanup_pending'] = True
+                if current['status'] not in ('cancelled', 'interrupted'):
+                    current['status'] = 'failed'
+                    current['error'] = current['error'] or 'native_worker_cleanup_failed'
+                self.save(current)
+            finally:
+                self.workers.pop(task_id, None)
+                self.controls.pop(task_id, None)
+                # A possibly live worker must retain its cooperative stop signal.
+                if not cleanup_failed:
+                    shutil.rmtree(cancellation)
 
     def _write_control(self, task):
         path = self.controls.get(task['task_id'])

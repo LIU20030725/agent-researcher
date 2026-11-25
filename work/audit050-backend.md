@@ -36,3 +36,11 @@
 同一回归脚本扩至 16/16 exit 0、network_attempts=[]。新增：12 个并发 ASGI 确认请求仅一 task/一次 held dispatch；换 key 确认固定版本返回409；取消后同 key 仍返回原 cancelled task，不重放；DELETE node=405、POST archive=404，任务/节点版本关联原样（功能不存在，不冒称已实现归档删除）；同步 TimeoutError 和异步 ReadTimeout 均保存失败/结果未知、不修改草稿、不重试，同 key 返回原 turn。后两项直接 fake client 注入，所以 `planning_failed` 是当前安全降级码，不声称真实 HTTP 超时已细分。Provider 真实 timeout 映射归 engine 范围。
 
 验证脚本建设过程中另外两次失败是测试夹具问题：比较 create 的原始 draft 与 get 的含 launch 字段视图；fake process 缺 terminate。已修夹具并复跑，不列为产品缺陷。暂停针对性回归仍 exit 0。未重复整套第一轮历史脚本；无服务操作/真实平台调用。
+
+## 第二轮数据完整性追加
+
+root提出finally风险后，先复现fake wait/terminate抛OSError导致workers=1、controls=1且异常逃逸。现嵌套finally释放内存登记；停止失败写脱敏worker_cleanup_failed和worker_cleanup_pending，保留临时目录的cancel信号，不声称OS进程已退出。继续入口对活worker或cleanup_pending拒绝，不能静默并发重启；重启不会清除该标志。正常退出仍清理临时目录。保留目录是明确故障证据与停止信号，不是正常清理成功；需要外部确认进程退出后处理，未新增自动解锁/重启。
+
+同脚本25项exit0、零socket/DNS：增加实际NativeAPI+MockTransport的HTTP错误正文/credential echo/transport异常合成密钥检查，所有持久事件和SQLite dump无假密钥；仅测试合成字符串，不读取真实凭据。重新打开临时库running/paused变interrupted，completed不改，事件/正文不改、无worker重放。当前原生任务是全快照GET轮询，无SSE游标接口；3次轮询事件sequence连续、内容相同。跨源Origin写入403且原草稿不变。子报告v2保存后失败仍可latest_readable，既有汇总继续固定v1正文/task/context，旧v1不改。
+
+与engine04dce23对齐：research_branch_fragment走通用事件持久化，不触发report终态过滤；独立执行其`work/audit050-engine-check.py --fragments` exit0，实际GPTR+fake模型/来源完成章节后结论失败，NativeResearch/临时SQLite保片段但无最终report。日志的$0.0是合成GPTR测试输出，不是账户收费核验；MCPRetriever缺包warning不扩大为真实连接通过。

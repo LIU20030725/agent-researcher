@@ -2,6 +2,7 @@
 import asyncio
 import json
 import os
+import shutil
 import sys
 import tempfile
 import uuid
@@ -15,8 +16,11 @@ from offline_transport_guard import deny_external_network
 from research_service.storage import Store
 from research_service.native_research import NativeResearch, NativePlan, NativeStart
 from research_service.native_report_chat import NativeReportChat, ReportChatRequest, report_hash
-from research_service.native_drafts import NativeDrafts, CreateNativeDraft, DraftPlan
+from research_service.native_drafts import NativeDrafts, CreateNativeDraft, DraftPlan, StartNativeDraft
 from research_service.native_chat import NativeChat, ChatRequest
+from research_service.native_projects import NativeProjects, ContinueInput, NodeInput, RedoInput, SummaryInput
+from research_service.native_research import NativeConflict
+from research_service.native_api import NativeAPI
 
 
 class Input:
@@ -70,6 +74,15 @@ class LateProcess(LiveProcess):
         except asyncio.CancelledError:
             self.late = True
             return self.payload
+
+
+class CleanupFailureProcess(Process):
+    def __init__(self):
+        super().__init__([{'event': 'failed', 'error': 'synthetic_worker_failure'}])
+        self.returncode = None
+
+    async def wait(self): raise OSError('synthetic sensitive cleanup detail')
+    def terminate(self): raise OSError('synthetic sensitive cleanup detail')
 
 
 async def verify():
@@ -134,6 +147,21 @@ async def verify():
                 await late.reading.wait()
                 state = await native.cancel(task['task_id'])
                 results.append({'case': 'cancel_wins_transport_late_' + name, 'pass': state['status'] == 'cancelled' and state['report'] == '', 'actual_status': state['status'], 'actual_report': state['report']})
+            cleanup_process = CleanupFailureProcess()
+            control_paths = []
+            async def cleanup_spawn(*args, **kwargs):
+                control_paths.append(Path(kwargs['env']['RESEARCH_NATIVE_CONTROL_FILE']))
+                return cleanup_process
+            native = NativeResearch(store, spawn=cleanup_spawn)
+            task = await native.start(plan['plan_id'], NativeStart(expected_hash=plan['plan_hash'], idempotency_key=uuid.uuid4().hex, model='fake', confirmed=True))
+            errors = await asyncio.gather(native.workers[task['task_id']], return_exceptions=True)
+            state = native.get(task['task_id'])
+            blocked = False
+            try:
+                NativeProjects(NativeDrafts(native)).continue_task(task['task_id'], ContinueInput(idempotency_key=uuid.uuid4().hex))
+            except NativeConflict: blocked = True
+            results.append({'case': 'cleanup_failure_releases_handles_retains_stop_signal_blocks_continue', 'pass': not native.workers and not native.controls and control_paths[0].with_name('cancel').exists() and state.get('worker_cleanup_pending') is True and blocked, 'remaining_workers': len(native.workers), 'remaining_controls': len(native.controls), 'uncaught_exception': type(errors[0]).__name__ if isinstance(errors[0], BaseException) else None})
+            shutil.rmtree(control_paths[0].parent)  # Synthetic process only; test owns this temporary fixture.
         finally:
             store.db.close()
     return results
@@ -175,6 +203,67 @@ async def verify_timeouts():
     return results
 
 
+async def verify_secret_boundaries():
+    results = []
+    secret = 'AUDIT050-SYNTHETIC-KEY-NOT-A-CREDENTIAL'
+    config = {'base_url': 'https://fixture.invalid', 'model': 'fake', 'max_output_tokens': 100}
+    with tempfile.TemporaryDirectory(prefix='audit050-secrets-') as directory:
+        store = Store(str(Path(directory) / 'isolated.sqlite3'))
+        try:
+            drafts = NativeDrafts(NativeResearch(store))
+            draft = drafts.create(CreateNativeDraft(plan=DraftPlan(query='Synthetic', outline=['Scope'], sources=['web'])))
+            for mode in ('http_error_body', 'credential_echo', 'transport_exception'):
+                def handler(request):
+                    if mode == 'http_error_body': return httpx.Response(500, text=secret)
+                    if mode == 'transport_exception': raise httpx.ReadTimeout(secret)
+                    return httpx.Response(200, json={'choices': [{'finish_reason': 'stop', 'message': {'content': secret}}]})
+                def factory(config, credential, event): return NativeAPI(config, credential, event, transport=httpx.MockTransport(handler))
+                with patch('research_service.native_chat.api_configuration', return_value=(config, secret)):
+                    chat = NativeChat(drafts, factory)
+                    turn = chat.create(draft['draft_id'], ChatRequest(expected_version=draft['version'], expected_hash=draft['plan_hash'], idempotency_key=uuid.uuid4().hex, message='Synthetic question'))
+                    await chat.workers[turn['turn_id']]
+                    state = chat.get(turn['turn_id'])
+                    public_dump = json.dumps(chat.list(draft['draft_id'])) + '\n'.join(store.db.iterdump())
+                    results.append({'case': mode + '_synthetic_secret_not_persisted', 'pass': state['status'] == 'failed' and secret not in public_dump, 'error': state['error']})
+        finally: store.db.close()
+    return results
+
+
+async def verify_fixed_summary():
+    with tempfile.TemporaryDirectory(prefix='audit050-summary-') as directory:
+        store = Store(str(Path(directory) / 'isolated.sqlite3'))
+        scripts = []
+        async def spawn(*args, **kwargs): return Process(scripts.pop(0))
+        try:
+            native = NativeResearch(store, spawn=spawn)
+            drafts = NativeDrafts(native)
+            projects = NativeProjects(drafts)
+            async def finish(draft, text, fail=False):
+                scripts.append([{'event': 'report', 'markdown': text}] + ([{'event': 'failed', 'error': 'fixture_after_report'}] if fail else []))
+                task = await drafts.start(draft['draft_id'], StartNativeDraft(expected_version=draft['version'], expected_hash=draft['plan_hash'], idempotency_key=uuid.uuid4().hex, model='fake', confirmed=True))
+                await native.workers[task['task_id']]
+                return native.get(task['task_id'])
+            root = projects.create(NodeInput(title='Synthetic root', plan={'query': 'Root question', 'outline': ['Scope'], 'sources': ['web']}))
+            await finish(root['draft'], 'Saved root report')
+            child = projects.create(NodeInput(title='Synthetic child', parent_id=root['node']['node_id'], plan={'query': 'Child question', 'outline': ['Child scope']}))
+            first = await finish(child['draft'], 'Saved child version ONE')
+            summary = projects.summary(root['node']['node_id'], SummaryInput(children=[{'node_id': child['node']['node_id'], 'task_id': first['task_id']}], confirmed=True))
+            original_context = drafts.context_for(summary['draft']['draft_id'], 1)
+            redo = projects.redo(child['node']['node_id'], RedoInput(base_task_id=first['task_id']))
+            second = await finish(redo['draft'], 'Saved child version TWO', fail=True)
+            assert second['status'] == 'failed' and second['report'] == 'Saved child version TWO'
+            detail = projects.get(child['node']['node_id'])
+            assert detail['node']['latest_readable']['task_id'] == second['task_id']
+            assert detail['node']['latest_readable']['status'] == 'failed'
+            assert drafts.context_for(summary['draft']['draft_id'], 1) == original_context
+            result = await finish(summary['draft'], 'Summary based on fixed first version')
+            assert result['research_context']['inputs'][0]['task_id'] == first['task_id']
+            assert result['research_context']['inputs'][0]['report'] == 'Saved child version ONE'
+            assert native.get(first['task_id']) == first
+            return [{'case': 'summary_freezes_child_v1_after_v2_completed_or_failed', 'pass': True}, {'case': 'report_then_failure_remains_readable_with_failed_status', 'pass': True}]
+        finally: store.db.close()
+
+
 async def verify_concurrent_asgi(app_module):
     a = app_module
     calls = []
@@ -212,7 +301,34 @@ async def verify_concurrent_asgi(app_module):
         restored.recover()
         replay = await client.post(path + '/start', json=body)
         assert replay.status_code == 200 and replay.json()['task_id'] == identity and replay.json()['status'] == 'cancelled' and len(calls) == 1
-        return [{'case': '12_concurrent_confirmations_one_fixed_task', 'pass': True}, {'case': 'unsupported_delete_archive_preserve_live_association', 'pass': True, 'delete_http': deleted.status_code, 'archive_http': archived.status_code}, {'case': 'conflicting_key_rejected_and_cancelled_confirmation_not_replayed', 'pass': True}]
+        # Native UI uses complete task snapshots, not SSE/cursor replay.
+        a.native.event(identity, 'research_branch_fragment', markdown='Synthetic saved chapter', final_report=False, validation='pending_final_report')
+        frozen = a.native.get(identity)
+        for _ in range(3):
+            polled = (await client.get('/api/native/tasks/' + identity)).json()
+            assert polled['events'] == frozen['events']
+            assert [e['sequence'] for e in polled['events']] == list(range(1, len(polled['events']) + 1))
+        draft_before = a.native_drafts.get(draft['draft_id'])
+        rejected = await client.post(path + '/update', headers={'Origin': 'https://attacker.invalid'}, json={'expected_version': draft_before['version'], 'actor': 'user', 'patch': {'query': 'must not write'}})
+        assert rejected.status_code == 403 and a.native_drafts.get(draft['draft_id']) == draft_before
+        # Reopen the same isolated database, mark only unfinished states interrupted.
+        fixture_ids = []
+        for status in ('running', 'paused', 'completed'):
+            row = {**frozen, 'task_id': uuid.uuid4().hex, 'status': status}
+            with a.store.db:
+                a.store.db.execute('INSERT INTO native_tasks VALUES (?,?,?)', (row['task_id'], uuid.uuid4().hex, json.dumps(row)))
+            fixture_ids.append((row['task_id'], status))
+        reopened = Store(a.store.path)
+        try:
+            recovered = NativeResearch(reopened)
+            recovered.recover()
+            for fixture_id, old_status in fixture_ids:
+                row = recovered.get(fixture_id)
+                assert row['status'] == ('completed' if old_status == 'completed' else 'interrupted')
+                assert row['events'] == frozen['events'] and row['report'] == frozen['report']
+            assert not recovered.workers and len(calls) == 1
+        finally: reopened.db.close()
+        return [{'case': '12_concurrent_confirmations_one_fixed_task', 'pass': True}, {'case': 'unsupported_delete_archive_preserve_live_association', 'pass': True, 'delete_http': deleted.status_code, 'archive_http': archived.status_code}, {'case': 'conflicting_key_rejected_and_cancelled_confirmation_not_replayed', 'pass': True}, {'case': 'polling_event_order_snapshot_and_fragment_preserved', 'pass': True}, {'case': 'cross_origin_write_rejected_without_mutation', 'pass': True}, {'case': 'reopened_running_paused_interrupted_without_replay', 'pass': True}]
 
 
 if __name__ == '__main__':
@@ -220,6 +336,8 @@ if __name__ == '__main__':
     with deny_external_network(attempts), patch('asyncio.create_subprocess_exec', side_effect=AssertionError('Real subprocess prohibited')):
         results = asyncio.run(verify())
         results.extend(asyncio.run(verify_timeouts()))
+        results.extend(asyncio.run(verify_secret_boundaries()))
+        results.extend(asyncio.run(verify_fixed_summary()))
         with tempfile.TemporaryDirectory(prefix='audit050-asgi-') as directory, patch.dict(os.environ, {'RESEARCH_DB': str(Path(directory) / 'isolated.sqlite3')}):
             from research_service import app as a
             assert Path(a.store.path).parent == Path(directory)

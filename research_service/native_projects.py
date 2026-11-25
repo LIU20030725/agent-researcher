@@ -366,6 +366,8 @@ class NativeProjects:
                     raise NativeConflict('Continuation key belongs to a different request.')
                 return self._continuation_view(record)
             base = self.native.get(task_id)
+            if task_id in self.native.workers or base.get('worker_cleanup_pending'):
+                raise NativeConflict('Previous worker exit is not confirmed; continuation is blocked.')
             if base['status'] not in ('failed', 'interrupted', 'cancelled'):
                 raise NativeConflict('Only stopped or interrupted research can be continued; use redo for completed research.')
             patch = normalize_draft_patch(request.patch)
