@@ -1,0 +1,41 @@
+'use client';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {NativeSource, publicSourceUrl} from '@/lib/research/nativeEvidence';
+import {CachedNativeImage, NativeImageCandidate, NativeImageInventory, NativeImageRequest, boundImageCandidates, cachedNativeImages, nativeImageRequest} from '@/lib/research/nativeImages';
+const statuses: Record<string, string> = {queued: '等待读取', running: '正在读取', cached: '已缓存', failed: '读取失败', cancelled: '已取消', interrupted: '服务中断'};
+const errors: Record<string, string> = {redirect_required: '页面要求跳转，未自动跟随', invalid_image: '图片未通过安全解码', unsupported_image: '图片格式或大小不支持', blocked_url: '图片地址不可读取', rate_limited: '来源限流', timeout: '读取超时', image_read_failed: '图片请求未完成', http_error: '来源没有返回可用图片'};
+export default function NativeSourceImages({taskId, planHash, sources, onImages}: {taskId: string; planHash: string; sources: NativeSource[]; onImages: (images: CachedNativeImage[]) => void}) {
+  const [inventory, setInventory] = useState<NativeImageInventory>({candidates: [], requests: []}), [error, setError] = useState(''), [busy, setBusy] = useState(false), [refresh, setRefresh] = useState(0);
+  const [lightbox, setLightbox] = useState<CachedNativeImage | null>(null);
+  const lock = useRef(false), opener = useRef<HTMLButtonElement | null>(null), callback = useRef(onImages); callback.current = onImages;
+  function closeImage() {setLightbox(null); opener.current?.focus();}
+  const candidates = useMemo(() => boundImageCandidates(sources, inventory), [sources, inventory]);
+  const cached = useMemo(() => cachedNativeImages(taskId, sources, inventory), [taskId, sources, inventory]);
+  useEffect(() => {callback.current(cached);}, [cached]);
+  useEffect(() => {
+    let disposed = false;
+    async function load() {try {const result = await nativeImageRequest<NativeImageInventory>('/tasks/' + taskId + '/images'); if (!disposed) {setInventory(result); setError('');}} catch (e) {if (!disposed) setError(e instanceof Error ? e.message : '图片记录暂不可读取。');}}
+    void load(); const timer = setInterval(() => {void load();}, 4000);
+    return () => {disposed = true; clearInterval(timer);};
+  }, [taskId, refresh]);
+  async function read(candidate: NativeImageCandidate, retry: boolean) {
+    if (lock.current) return; lock.current = true; setBusy(true); setError('');
+    try {
+      const storageKey = 'native-image:' + taskId + ':' + candidate.asset_id;
+      let key = retry ? null : localStorage.getItem(storageKey);
+      if (!key) {key = crypto.randomUUID().replace(/-/g, ''); localStorage.setItem(storageKey, key);}
+      const record = await nativeImageRequest<NativeImageRequest>('/tasks/' + taskId + '/images/' + candidate.asset_id + '/fetch', {expected_plan_hash: planHash, idempotency_key: key, confirmed: true});
+      setInventory(current => ({...current, requests: [...current.requests.filter(item => item.image_request_id !== record.image_request_id), record]})); setRefresh(v => v + 1);
+    } catch (e) {setError(e instanceof Error ? e.message : '读取结果未确认，再次点击将沿用原请求。');}
+    finally {lock.current = false; setBusy(false);}
+  }
+  async function cancel(record: NativeImageRequest) {
+    if (lock.current) return; lock.current = true; setBusy(true);
+    try {await nativeImageRequest('/images/' + record.image_request_id + '/cancel', {}); setRefresh(v => v + 1);} catch (e) {setError(e instanceof Error ? e.message : '取消未完成。');} finally {lock.current = false; setBusy(false);}
+  }
+  return <section aria-label="来源图片" className="mt-8 border-t border-ink/20 pt-5">
+    {!!cached.length && <><h3 className="font-display text-xl">来源图片</h3><div className="mt-5 grid gap-6 sm:grid-cols-2">{cached.map((image, index) => <figure key={image.image_request_id}><button type="button" className="block w-full border border-ink/15 bg-paper-hi p-2" onClick={event => {opener.current = event.currentTarget; setLightbox(image);}} aria-label={'放大来源图片 ' + (index + 1)}><img src={image.localUrl} alt={image.caption || '已缓存的来源图片'} loading="lazy" onError={() => setError('图片缓存暂不可读取，请刷新记录。')} className="max-h-72 w-full object-contain"/></button><figcaption className="mt-3 text-xs leading-relaxed text-ink/60">图 {index + 1} · {image.caption || '来源未提供说明'}<br/><a href={image.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{image.sourceTitle}</a><span className="mt-1 block text-[10px] text-ink/45">来源配图 · 未进行视觉核实</span></figcaption></figure>)}</div></>}
+    <details className="mt-4 text-sm"><summary className="cursor-pointer">来源配图 · {cached.length} 张已缓存 / {candidates.length} 条候选</summary><p className="mt-3 text-xs text-ink/55">候选来自已读取网页。点击读取才会请求图片，打开报告不会自动下载远程图片。</p>{error && <p role="alert" className="mt-3 text-xs text-rubric">{error}</p>}{!candidates.length && <p className="mt-4 text-xs text-ink/55">此任务没有保存可读取的图片候选。</p>}<ul className="mt-4 space-y-4">{candidates.map(candidate => {const records = inventory.requests.filter(record => record.asset_id === candidate.asset_id), latest = records[records.length - 1]; const image = cached.find(item => item.asset_id === candidate.asset_id); const active = latest && ['queued', 'running'].includes(latest.status); const retry = !!latest && ['failed', 'cancelled', 'interrupted'].includes(latest.status); return <li key={candidate.asset_id} className="border-b border-ink/10 pb-4"><p className="text-sm">{candidate.caption || '来源图片候选'}</p>{publicSourceUrl(candidate.source_url) && <a href={candidate.source_url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-ink/55 underline underline-offset-4">原始出处</a>}<p className="mt-2 text-xs text-ink/55">{image ? '已缓存' : latest ? statuses[latest.status] || '状态待确认' : '尚未读取'}{latest?.error && ' · ' + (errors[latest.error] || '未取得可用图片')}{latest?.outcome_unknown && ' · 旧请求可能已发送，不自动重试'}</p>{!image && <button type="button" disabled={busy || !!active} onClick={() => void read(candidate, retry)} className="mt-3 border border-ink/25 px-3 py-2 text-xs disabled:opacity-40">{retry ? '重新读取（新增 1 次请求）' : '读取并缓存（1 次请求）'}</button>}{active && <button type="button" disabled={busy} onClick={() => void cancel(latest)} className="ml-3 text-xs text-rubric underline underline-offset-4">取消读取</button>}</li>;})}</ul></details>
+    {lightbox && <div role="dialog" aria-modal="true" aria-label="来源图片预览" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ink/85 p-5" onClick={closeImage} onKeyDown={event => {if (event.key === 'Escape') closeImage(); if (event.key === 'Tab') {event.preventDefault(); event.currentTarget.querySelector('button')?.focus();}}}><button type="button" autoFocus onClick={closeImage} className="mb-4 self-end text-sm text-white">关闭图片</button><img src={lightbox.localUrl} alt={lightbox.caption || '来源图片'} className="max-h-[75vh] max-w-full object-contain" onClick={event => event.stopPropagation()}/><p className="mt-4 max-w-3xl text-sm text-white/80">{lightbox.caption || lightbox.sourceTitle}</p></div>}
+  </section>;
+}

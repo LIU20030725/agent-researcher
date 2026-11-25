@@ -6,6 +6,7 @@ import {DraftOptions, DraftRequestError, NativeDraft, draftRequest, nativeIdPatt
 import {nodeHref, taskHref} from '@/lib/research/nativeProjects';
 import ResearchOutline from './ResearchOutline';
 import DraftConversation from './DraftConversation';
+import PlatformPicker from './PlatformPicker';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50';
 const optionFields = ['sources', 'report_type', 'region', 'date_from', 'date_to'];
@@ -197,7 +198,7 @@ export default function DraftScreen({draftId}: {draftId: string}) {
           {!showConversation && <p className="mt-8 text-sm text-ink/55">继续在 Agent 对话中调整问题和提纲，保存后会同步到这里。</p>}
         </div>
         <div className="space-y-6">
-          <fieldset disabled={launching}><legend className="mb-3 text-sm">资料来源</legend>{[['web', '公开网页'], ['arxiv', 'arXiv 论文']].map(([id, label]) => <label key={id} className="mb-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={plan.sources.includes(id)} onChange={e => change('sources', e.target.checked ? [...plan.sources, id] : plan.sources.filter(s => s !== id))}/>{label}</label>)}{!plan.sources.length && <p className="mt-2 text-xs text-rubric">请选择至少一类资料来源。</p>}</fieldset>
+          <PlatformPicker value={plan.sources} disabled={launching} onChange={value => change('sources', value)}/>
           <label className="block text-sm">研究深度<select className={input} value={plan.report_type} disabled={launching} onChange={e => change('report_type', e.target.value)}>{Object.entries(nativeModes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           <fieldset disabled={launching}><legend className="text-sm">时间范围</legend><label className="mt-2 block text-xs text-ink/60">开始日期<input type="date" className={input} value={plan.date_from || ''} max={plan.date_to || undefined} onChange={e => change('date_from', e.target.value || null)}/></label><label className="mt-3 block text-xs text-ink/60">结束日期<input type="date" className={input} value={plan.date_to || ''} min={plan.date_from || undefined} onChange={e => change('date_to', e.target.value || null)}/></label></fieldset>
           <label className="block text-sm">地域<input className={input} maxLength={500} placeholder="不限" value={plan.region} disabled={launching} onChange={e => change('region', e.target.value)}/></label>

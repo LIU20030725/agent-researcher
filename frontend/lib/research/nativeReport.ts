@@ -1,24 +1,16 @@
 import {markdownToHtml} from '@/helpers/markdownHelper';
 import {nativePlatformName, nativeSourceDepth} from './nativePresentation';
-export type NativeSource = Record<string, any>;
+import {NativeSource, escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
+import {prepareControlledDiagrams} from './nativeDiagram';
+export {escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
+export type {NativeSource} from './nativeEvidence';
 export type NativeHeading = {id: string; text: string; level: number; parent: string | null};
-export const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]!));
-export function publicSourceUrl(value: unknown): string | null {
-  try {const url = new URL(String(value)); return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url.href : null;} catch {return null;}
-}
-function sourceKey(value: unknown) {const safe = publicSourceUrl(value); if (!safe) return ''; const url = new URL(safe); url.hash = ''; return url.href;}
-export function sourceLookup(sources: NativeSource[]) {
-  const lookup = new Map<string, number>();
-  sources.forEach((source, index) => {
-    const urls = [source.url, source.representative_url, ...(Array.isArray(source.aliases) ? source.aliases : []), ...(Array.isArray(source.observations) ? source.observations.map((item: NativeSource) => item.url) : [])];
-    urls.forEach(url => {const key = sourceKey(url); if (key && !lookup.has(key)) lookup.set(key, index);});
-  });
-  return (url: unknown) => lookup.get(sourceKey(url));
-}
 export async function renderNativeReport(markdown: string, sources: NativeSource[]) {
-  const rendered = await markdownToHtml(markdown);
+  const diagrams = prepareControlledDiagrams(markdown, sources);
+  const rendered = await markdownToHtml(diagrams.markdown);
   const body = rendered.trim() || '<pre>' + escapeHtml(markdown) + '</pre>';
   const document = new DOMParser().parseFromString(body, 'text/html');
+  document.querySelectorAll('p').forEach(element => {const match = /^NATIVE_RESEARCH_DIAGRAM_SLOT_(\d+)$/.exec(element.textContent || ''); if (match && diagrams.figures[Number(match[1])]) element.outerHTML = diagrams.figures[Number(match[1])];});
   const headings: NativeHeading[] = [], stack: NativeHeading[] = [];
   document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((element, index) => {
     const level = Number(element.tagName.slice(1));
