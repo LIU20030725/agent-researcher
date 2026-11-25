@@ -2,7 +2,7 @@
 import json
 import re
 import os
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode
 from urllib.request import Request, build_opener, ProxyHandler
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
@@ -11,6 +11,7 @@ from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
+from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput
 
 mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
@@ -42,6 +43,55 @@ def native_id(value):
     if not isinstance(value, str) or not re.fullmatch(r'[0-9a-f]{32}', value):
         raise ValueError('Expected a 32-character lowercase hexadecimal ID.')
     return value
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def list_native_projects(q: str = '', category_id: str | None = None, favorites: bool = False, recent: bool = False):
+    """Search saved titles/questions across the research tree and return full paths. No research dispatch."""
+    return request('/api/native/library?' + urlencode({'q': q, 'category_id': category_id or '', 'favorites': str(favorites).lower(), 'recent': str(recent).lower()}))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def save_native_category(category: CategoryInput, category_id: str | None = None):
+    """Create or rename a project category. Counts include root projects only."""
+    path = '/api/native/categories' + ('/' + native_id(category_id) + '/update' if category_id else '')
+    return request(path, category.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def create_native_node(node: NodeInput):
+    """Save a root or child research node and draft. A child inherits scope from its parent's fixed task, not its question or outline. Does not execute research."""
+    return request('/api/native/nodes', node.model_dump(exclude_unset=True))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_node(node_id: str, tree: bool = False):
+    """Read independent reports/versions or the descendant tree; never overwrite a parent report."""
+    return request('/api/native/nodes/' + native_id(node_id) + ('/tree' if tree else ''))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def update_native_node(node_id: str, update: NodeUpdate):
+    """Rename, favorite or categorize a saved node. Only root projects have a category."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/update', update.model_dump(exclude_unset=True))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def redo_native_node(node_id: str, redo: RedoInput):
+    """Prepare a new draft for the same question in the same node; does not execute or replace old reports."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/drafts', redo.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def import_native_task(node_id: str, task: ImportInput):
+    """Explicitly associate one existing unassigned native task. Never infer old task relationships."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/import', task.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def prepare_native_summary(node_id: str, summary: SummaryInput):
+    """Only on an explicit summary request, save exact descendant report/task/source snapshots as a new draft. This does not generate a report; confirm its context-bound hash to execute."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/summaries', summary.model_dump())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
@@ -197,7 +247,8 @@ def start_confirmed_research(draft_id: str, start: StartDraft):
 # Keep advertised schemas and runtime validation aligned at all mutation boundaries.
 for _name in ('create_research', 'revise_research', 'resume_research',
               'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research',
-              'create_native_draft', 'update_native_draft', 'start_native_draft'):
+              'create_native_draft', 'update_native_draft', 'start_native_draft',
+              'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
     _tool = mcp._tool_manager.get_tool(_name)
     _args = _tool.fn_metadata.arg_model
     _args.model_config['extra'] = 'forbid'

@@ -136,7 +136,13 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
     from gpt_researcher.config.variables.default import DEFAULT_CONFIG
     from langchain_core.runnables import RunnableLambda
 
-    sources, cache, page_cache = {}, {}, {}
+    from .native_context import prepare_context
+    sources, prior_reports, context_references = prepare_context(request)
+    cache, page_cache = {}, {}
+    for reused in sources.values():
+        event('source', source=reused)
+    if context_references:
+        event('research_context_loaded', kind=request['research_context']['kind'], inputs=context_references, source_count=len(sources), report_context_characters=len(prior_reports))
     retrieval_vocabulary = set()
     loop = asyncio.get_running_loop()
     retrieval_lock = asyncio.Lock()
@@ -418,8 +424,12 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                 return selected
 
             async def write_report(self, *args, **kwargs):
-                if plan['report_type'] == 'detailed_report':
+                if plan['report_type'] == 'detailed_report' or context_references:
                     shared = await self.shared_evidence('chapter')
+                    if prior_reports:
+                        shared += '\n\n' + prior_reports
+                    if context_references:
+                        event('research_context_consumed', inputs=context_references, context_characters=len(shared), phase='report_writing')
                     context = list(self.context) if isinstance(self.context, list) else [self.context] if self.context else []
                     if shared and shared not in context:
                         self.context = context + [shared]
@@ -453,6 +463,9 @@ async def execute(request, event, client_factory=NativeCodex, web_factory=Web, a
                     context = detailed.gpt_researcher.context
                 else:
                     context = await researcher.conduct_research()
+                if not context and sources and context_references:
+                    context = await researcher.shared_evidence('saved_context')
+                    researcher.context = [context]
                 if not context or not sources or getattr(client, 'failed', False):
                     raise ValueError('research_no_usable_sources')
                 event('gptr_detailed_completed' if plan['report_type'] == 'detailed_report' else 'gptr_conduct_completed', source_count=len(sources))

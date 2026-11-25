@@ -18,6 +18,7 @@ from .codex_bridge import connection_status, start_report, CodexError
 from .codex_research import CodexResearchRequest, start_research
 from .native_research import NativeResearch, NativePlan, NativeStart, NativeConflict
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
+from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput
 from .source_images import start_image, start_discovery, cache_dir
 from .bilibili import SourceError
 from fastapi.responses import FileResponse
@@ -31,6 +32,7 @@ INSTANCE_ID = instance_identity(ROOT, store.path)
 service = ResearchService(store)
 native = NativeResearch(store)
 native_drafts = NativeDrafts(native)
+native_projects = NativeProjects(native_drafts)
 
 
 @asynccontextmanager
@@ -55,6 +57,61 @@ TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, 
 @app.exception_handler(NativeConflict)
 async def native_conflict(request, exc):
     return JSONResponse({'error': str(exc)}, status_code=409)
+
+
+@app.get('/api/native/library')
+async def native_library(q: str = '', category_id: str | None = None, favorites: bool = False, recent: bool = False):
+    return native_projects.library(q, category_id, favorites, recent)
+
+
+@app.post('/api/native/categories', status_code=201)
+async def native_category(body: CategoryInput):
+    return native_projects.category(body)
+
+
+@app.post('/api/native/categories/{category_id}/update')
+async def native_category_update(category_id: TaskId, body: CategoryInput):
+    return native_projects.category(body, category_id)
+
+
+@app.post('/api/native/nodes', status_code=201)
+async def native_node_create(body: NodeInput):
+    return native_projects.create(body)
+
+
+@app.get('/api/native/nodes/{node_id}')
+async def native_node_get(node_id: TaskId):
+    return native_projects.get(node_id)
+
+
+@app.get('/api/native/nodes/{node_id}/tree')
+async def native_node_tree(node_id: TaskId):
+    return native_projects.tree(node_id)
+
+
+@app.post('/api/native/nodes/{node_id}/update')
+async def native_node_update(node_id: TaskId, body: NodeUpdate):
+    return native_projects.update(node_id, body)
+
+
+@app.post('/api/native/nodes/{node_id}/open')
+async def native_node_open(node_id: TaskId):
+    return native_projects.open(node_id)
+
+
+@app.post('/api/native/nodes/{node_id}/drafts', status_code=201)
+async def native_node_redo(node_id: TaskId, body: RedoInput):
+    return native_projects.redo(node_id, body)
+
+
+@app.post('/api/native/nodes/{node_id}/import')
+async def native_node_import(node_id: TaskId, body: ImportInput):
+    return native_projects.import_task(node_id, body)
+
+
+@app.post('/api/native/nodes/{node_id}/summaries', status_code=201)
+async def native_node_summary(node_id: TaskId, body: SummaryInput):
+    return native_projects.summary(node_id, body)
 
 
 @app.post('/api/native/drafts', status_code=201)
@@ -105,7 +162,7 @@ async def native_start_plan(plan_id: TaskId, body: NativeStart):
 
 @app.get('/api/native/tasks/{task_id}')
 async def native_get_task(task_id: TaskId):
-    return native.get(task_id)
+    return native_projects.task_navigation(native.get(task_id))
 
 
 @app.post('/api/native/tasks/{task_id}/cancel')

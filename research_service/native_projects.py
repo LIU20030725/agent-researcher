@@ -1,0 +1,333 @@
+"""Project paths and immutable research-version associations for native tasks."""
+import json
+import uuid
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+from .native_drafts import DraftPlan
+from .native_research import NativeConflict, plan_hash
+from .storage import now
+
+
+class Payload(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+
+
+class CategoryInput(Payload):
+    title: str = Field(min_length=1, max_length=200)
+
+
+class NodeInput(CategoryInput):
+    category_id: str | None = None
+    parent_id: str | None = None
+    base_task_id: str | None = None
+    plan: dict = Field(default_factory=dict)
+
+
+class NodeUpdate(Payload):
+    title: str | None = Field(default=None, min_length=1, max_length=200)
+    favorite: bool | None = None
+    category_id: str | None = None
+
+
+class RedoInput(Payload):
+    base_task_id: str | None = None
+    patch: dict = Field(default_factory=dict)
+
+
+class ImportInput(Payload):
+    task_id: str
+
+
+class SummaryChild(Payload):
+    node_id: str
+    task_id: str
+
+
+class SummaryInput(Payload):
+    children: list[SummaryChild] = Field(min_length=1, max_length=30)
+    patch: dict = Field(default_factory=dict)
+    confirmed: Literal[True]
+
+
+class NativeProjects:
+    def __init__(self, drafts):
+        self.drafts = drafts
+        self.native = drafts.native
+        self.store = drafts.store
+        drafts.projects = self
+        with self.store.lock:
+            for sql in (
+                'CREATE TABLE IF NOT EXISTS native_categories (id TEXT PRIMARY KEY, data TEXT NOT NULL)',
+                'CREATE TABLE IF NOT EXISTS native_nodes (id TEXT PRIMARY KEY, data TEXT NOT NULL)',
+                'CREATE TABLE IF NOT EXISTS native_node_drafts (draft_id TEXT PRIMARY KEY, node_id TEXT NOT NULL, data TEXT NOT NULL)',
+                'CREATE TABLE IF NOT EXISTS native_node_versions (node_id TEXT, version INTEGER, plan_id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY(node_id,version))',
+            ):
+                self.store.db.execute(sql)
+            self.store.db.commit()
+
+    def _read(self, table, identity):
+        row = self.store.db.execute('SELECT data FROM ' + table + ' WHERE id=?', (identity,)).fetchone()
+        if not row:
+            raise KeyError(identity)
+        return json.loads(row[0])
+
+    def _nodes(self):
+        return [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_nodes')]
+
+    def _save_node(self, node):
+        node['updated_at'] = now()
+        self.store.db.execute('UPDATE native_nodes SET data=? WHERE id=?', (json.dumps(node, ensure_ascii=False), node['node_id']))
+
+    @staticmethod
+    def _title(title):
+        if not title.strip():
+            raise NativeConflict('A nonempty title is required.')
+        return title.strip()
+
+    def category(self, request, category_id=None):
+        with self.store.lock, self.store.db:
+            row = self._read('native_categories', category_id) if category_id else {'category_id': uuid.uuid4().hex, 'created_at': now()}
+            row.update(title=self._title(request.title), updated_at=now())
+            self.store.db.execute('INSERT OR REPLACE INTO native_categories VALUES (?,?)', (row['category_id'], json.dumps(row, ensure_ascii=False)))
+        return row
+
+    def _path(self, node):
+        path, visited = [], set()
+        while node:
+            if node['node_id'] in visited:
+                raise NativeConflict('Invalid project cycle.')
+            visited.add(node['node_id'])
+            path.append({'node_id': node['node_id'], 'title': node['title']})
+            node = self._read('native_nodes', node['parent_id']) if node['parent_id'] else None
+        return list(reversed(path))
+
+    def _versions(self, node_id):
+        rows = self.store.db.execute('SELECT data FROM native_node_versions WHERE node_id=? ORDER BY version', (node_id,)).fetchall()
+        result = []
+        for row in rows:
+            version = json.loads(row[0])
+            task = None
+            if version.get('imported_task_id'):
+                task = self.native.get(version['imported_task_id'])
+            elif version.get('launch_key'):
+                stored = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (version['launch_key'],)).fetchone()
+                if stored:
+                    task = json.loads(stored[0])
+                    if task['plan_id'] != version['plan_id']:
+                        task = None
+            version.update(task_id=task['task_id'] if task else None, status=task['status'] if task else 'not_started', has_report=bool(task and task.get('report', '').strip()))
+            result.append(version)
+        return result
+
+    def _summary(self, node):
+        versions = self._versions(node['node_id'])
+        readable = [version for version in versions if version['has_report']]
+        root = self._read('native_nodes', node['root_id'])
+        return {**node, 'category_id': root['category_id'], 'path': self._path(node),
+                'latest_readable': readable[-1] if readable else None,
+                'inflight': [version for version in versions if version['status'] in ('queued', 'running')],
+                'view_path': '/native/projects/' + node['root_id'] + '?node_id=' + node['node_id']}
+
+    def library(self, q='', category_id=None, favorites=False, recent=False):
+        with self.store.lock:
+            nodes = self._nodes()
+            categories = [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_categories')]
+            for category in categories:
+                category['root_count'] = sum(node['parent_id'] is None and node['category_id'] == category['category_id'] for node in nodes)
+            selected = []
+            for node in nodes:
+                if not (q or favorites or recent) and node['parent_id']:
+                    continue
+                if favorites and not node['favorite']:
+                    continue
+                if recent and not node.get('last_opened_at'):
+                    continue
+                summary = self._summary(node)
+                if category_id and summary['category_id'] != category_id:
+                    continue
+                if q:
+                    drafts = self.store.db.execute('SELECT draft_id FROM native_node_drafts WHERE node_id=?', (node['node_id'],)).fetchall()
+                    queries = [self.drafts.get(row[0])['plan']['query'] for row in drafts]
+                    queries += [self.native.get(v['task_id'])['plan']['query'] for v in self._versions(node['node_id']) if v['task_id']]
+                    if q.casefold() not in '\n'.join([node['title'], *queries]).casefold():
+                        continue
+                selected.append(summary)
+            selected.sort(key=lambda node: (node.get('last_opened_at') or '') if recent else node['updated_at'], reverse=True)
+        return {'categories': categories, 'nodes': selected}
+
+    def _base(self, node_id, task_id=None):
+        versions = self._versions(node_id)
+        candidates = [version for version in versions if version['task_id']]
+        if task_id:
+            candidates = [version for version in candidates if version['task_id'] == task_id]
+        else:
+            readable = [version for version in candidates if version['has_report']]
+            candidates = readable or candidates
+        if not candidates:
+            raise NativeConflict('Select a fixed task belonging to this node first.')
+        return self.native.get(candidates[-1]['task_id'])
+
+    def _manual(self, task, only=None):
+        frozen = self.native.get_plan(task['plan_id'])
+        draft_id = task.get('draft_id') or frozen.get('draft_id')
+        version = task.get('draft_version') or frozen.get('draft_version')
+        if not draft_id:
+            return []
+        fields = self.drafts.get(draft_id, version)['manual_fields']
+        return [field for field in fields if only is None or field in only]
+
+    @staticmethod
+    def _protect_inherited(base, patch, manual):
+        if any(field in patch and patch[field] != base['plan'][field] for field in manual):
+            raise NativeConflict('Inherited manual choices are protected; change them in the user preview.')
+
+    def _new_draft(self, node_id, plan, metadata=None, manual_fields=None):
+        draft = self.drafts._row(uuid.uuid4().hex, 1, DraftPlan.model_validate(plan), manual_fields or [], now())
+        self.drafts._insert(draft)
+        self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata or {}, ensure_ascii=False)))
+        return self.drafts.get(draft['draft_id'])
+
+    def create(self, request: NodeInput):
+        with self.store.lock, self.store.db:
+            identity = uuid.uuid4().hex
+            plan, metadata, manual = {}, {}, []
+            if request.parent_id:
+                parent = self._read('native_nodes', request.parent_id)
+                if request.category_id:
+                    raise NativeConflict('Child nodes inherit the root category.')
+                base = self._base(parent['node_id'], request.base_task_id)
+                plan = {key: base['plan'][key] for key in ('report_type', 'sources', 'date_from', 'date_to', 'region', 'language')}
+                manual = self._manual(base, set(plan))
+                self._protect_inherited(base, request.plan, manual)
+                metadata = {'kind': 'child', 'context': {'kind': 'inherited', 'inputs': [self._snapshot(parent['node_id'], base, include_report=False)]}}
+                root_id, category_id = parent['root_id'], None
+            else:
+                if request.base_task_id:
+                    raise NativeConflict('Root creation does not inherit an unrelated task.')
+                root_id, category_id = identity, request.category_id
+                if category_id:
+                    self._read('native_categories', category_id)
+            plan.update(request.plan)
+            node = dict(node_id=identity, title=self._title(request.title), parent_id=request.parent_id, root_id=root_id, category_id=category_id,
+                        favorite=False, created_at=now(), updated_at=now(), last_opened_at=None)
+            self.store.db.execute('INSERT INTO native_nodes VALUES (?,?)', (identity, json.dumps(node, ensure_ascii=False)))
+            draft = self._new_draft(identity, plan, metadata, manual)
+            return {'node': self._summary(node), 'draft': draft}
+
+    def get(self, node_id):
+        with self.store.lock:
+            node = self._read('native_nodes', node_id)
+            drafts = self.store.db.execute('SELECT draft_id FROM native_node_drafts WHERE node_id=?', (node_id,)).fetchall()
+            return {'node': self._summary(node), 'children': [self._summary(child) for child in self._nodes() if child['parent_id'] == node_id],
+                    'versions': self._versions(node_id), 'drafts': [self.drafts.get(row[0]) for row in drafts]}
+
+    def tree(self, node_id):
+        with self.store.lock:
+            root = self._read('native_nodes', node_id)
+            return {'nodes': [self._summary(node) for node in self._nodes() if node['node_id'] == root['node_id'] or any(part['node_id'] == root['node_id'] for part in self._path(node)[:-1])]}
+
+    def update(self, node_id, request: NodeUpdate):
+        with self.store.lock, self.store.db:
+            node = self._read('native_nodes', node_id)
+            if 'title' in request.model_fields_set:
+                node['title'] = self._title(request.title or '')
+            if request.favorite is not None:
+                node['favorite'] = request.favorite
+            if 'category_id' in request.model_fields_set:
+                if node['parent_id']:
+                    raise NativeConflict('Only root projects can be assigned a category.')
+                if request.category_id:
+                    self._read('native_categories', request.category_id)
+                node['category_id'] = request.category_id
+            self._save_node(node)
+            return self._summary(node)
+
+    def open(self, node_id):
+        with self.store.lock, self.store.db:
+            node = self._read('native_nodes', node_id)
+            node['last_opened_at'] = now()
+            self._save_node(node)
+            return self._summary(node)
+
+    def redo(self, node_id, request: RedoInput):
+        with self.store.lock, self.store.db:
+            node = self._read('native_nodes', node_id)
+            base = self._base(node_id, request.base_task_id)
+            if 'query' in request.patch and request.patch['query'] != base['plan']['query']:
+                raise NativeConflict('A new research question belongs in a child node.')
+            manual = self._manual(base)
+            self._protect_inherited(base, request.patch, manual)
+            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, {'kind': 'redo', 'base_task_id': base['task_id']}, manual)
+            return {'node': self._summary(node), 'draft': draft}
+
+    def draft_link(self, draft_id):
+        row = self.store.db.execute('SELECT node_id,data FROM native_node_drafts WHERE draft_id=?', (draft_id,)).fetchone()
+        return {'node_id': row[0], **json.loads(row[1])} if row else None
+
+    def navigation(self, node_id):
+        node = self._read('native_nodes', node_id)
+        return {key: value for key, value in self._summary(node).items() if key in ('node_id', 'root_id', 'title', 'path', 'view_path')}
+
+    def task_navigation(self, task):
+        for node in self._nodes():
+            if any(version['task_id'] == task['task_id'] for version in self._versions(node['node_id'])):
+                task['node'] = self.navigation(node['node_id'])
+                break
+        return task
+
+    def bind_plan(self, draft_id, draft_version, frozen, launch_key):
+        link = self.draft_link(draft_id)
+        if not link:
+            return
+        if link.get('context'):
+            frozen['research_context'] = link['context']
+            frozen['context_hash'] = plan_hash(link['context'])
+        if link.get('kind') in ('redo', 'summary') and frozen['plan']['query'] != self.native.get(link['base_task_id'])['plan']['query']:
+            raise NativeConflict('A new research question belongs in a child node.')
+        node_id = link['node_id']
+        ordinal = self.store.db.execute('SELECT COALESCE(MAX(version),0)+1 FROM native_node_versions WHERE node_id=?', (node_id,)).fetchone()[0]
+        record = dict(version=ordinal, plan_id=frozen['plan_id'], draft_id=draft_id, draft_version=draft_version, launch_key=launch_key, created_at=now())
+        self.store.db.execute('INSERT INTO native_node_versions VALUES (?,?,?,?)', (node_id, ordinal, frozen['plan_id'], json.dumps(record, ensure_ascii=False)))
+        frozen.update(node_id=node_id, node_version=ordinal, node_launch_key=launch_key)
+
+    def import_task(self, node_id, request: ImportInput):
+        with self.store.lock, self.store.db:
+            self._read('native_nodes', node_id)
+            task = self.native.get(request.task_id)
+            for existing_node in self._nodes():
+                if any(version['task_id'] == task['task_id'] for version in self._versions(existing_node['node_id'])):
+                    if existing_node['node_id'] != node_id:
+                        raise NativeConflict('Task already belongs to another node.')
+                    return self.get(node_id)
+            ordinal = self.store.db.execute('SELECT COALESCE(MAX(version),0)+1 FROM native_node_versions WHERE node_id=?', (node_id,)).fetchone()[0]
+            record = dict(version=ordinal, plan_id=task['plan_id'], draft_id=None, draft_version=None, imported_task_id=task['task_id'], created_at=now())
+            self.store.db.execute('INSERT INTO native_node_versions VALUES (?,?,?,?)', (node_id, ordinal, task['plan_id'], json.dumps(record, ensure_ascii=False)))
+            return self.get(node_id)
+
+    def _snapshot(self, node_id, task, include_report):
+        version = next(version['version'] for version in self._versions(node_id) if version['task_id'] == task['task_id'])
+        return {'node_id': node_id, 'node_version': version, 'task_id': task['task_id'], 'plan_id': task['plan_id'],
+                'report': task['report'] if include_report else '', 'sources': task['sources'], 'status': task['status']}
+
+    def summary(self, node_id, request: SummaryInput):
+        with self.store.lock, self.store.db:
+            node = self._read('native_nodes', node_id)
+            base = self._base(node_id)
+            snapshots, seen = [], set()
+            for choice in request.children:
+                child = self._read('native_nodes', choice.node_id)
+                if choice.task_id in seen or not any(part['node_id'] == node_id for part in self._path(child)[:-1]):
+                    raise NativeConflict('Choose distinct descendant report versions.')
+                seen.add(choice.task_id)
+                task = self._base(choice.node_id, choice.task_id)
+                if not task.get('report', '').strip():
+                    raise NativeConflict('Every summary input must have a saved report.')
+                snapshots.append(self._snapshot(choice.node_id, task, include_report=True))
+            metadata = {'kind': 'summary', 'base_task_id': base['task_id'], 'status': 'ready_for_confirmation', 'context': {'kind': 'summary', 'inputs': snapshots}}
+            if 'query' in request.patch and request.patch['query'] != base['plan']['query']:
+                raise NativeConflict('A summary is a new version of the same research question.')
+            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language'})
+            self._protect_inherited(base, request.patch, manual)
+            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual)
+            return {'node': self._summary(node), 'draft': draft, 'summary': metadata}

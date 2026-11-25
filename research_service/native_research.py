@@ -109,6 +109,8 @@ class NativeResearch:
 
     async def start(self, plan_id, request: NativeStart):
         plan = self.get_plan(plan_id)
+        if plan.get('node_launch_key') and plan['node_launch_key'] != request.idempotency_key:
+            raise NativeConflict('This node version has a fixed launch key.')
         if request.expected_hash != plan['plan_hash']:
             raise NativeConflict('Plan changed; confirm the saved version.')
         config_snapshot = None
@@ -119,7 +121,8 @@ class NativeResearch:
                 raise NativeConflict('Selected model differs from the configured API model.')
             config_snapshot = {key: config[key] for key in ('base_url', 'model', 'max_output_tokens')}
         fingerprint = plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model,
-                                 'provider': request.provider, 'api_config': config_snapshot})
+                                 'provider': request.provider, 'api_config': config_snapshot,
+                                 **({'context_hash': plan['context_hash']} if plan.get('context_hash') else {})})
         with self.store.lock:
             row = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (request.idempotency_key,)).fetchone()
             if row:
@@ -137,6 +140,9 @@ class NativeResearch:
                 'billing': 'existing_codex_chatgpt_authorization' if request.provider == 'codex' else 'configured_model_api_tokens', 'launch_fingerprint': fingerprint,
                 'status': 'queued', 'created_at': now(), 'updated_at': now(), 'events': [], 'sources': [],
                 'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None}
+            for key in ('node_id', 'node_version', 'research_context', 'context_hash'):
+                if key in plan:
+                    task[key] = plan[key]
             self.store.db.execute('INSERT INTO native_tasks VALUES (?,?,?)', (task['task_id'], request.idempotency_key, json.dumps(task, ensure_ascii=False)))
             self.store.db.commit()
         self.workers[task['task_id']] = asyncio.create_task(self.run(task['task_id']))
@@ -151,6 +157,8 @@ class NativeResearch:
             task['status'] = 'running'
             self.save(task)
             worker_request = {'plan': task['plan'], 'model': task['model'], 'provider': task.get('provider', 'codex')}
+            if task.get('research_context'):
+                worker_request.update(research_context=task['research_context'], context_hash=task['context_hash'])
             if worker_request['provider'] == 'api':
                 from .native_api import api_configuration
                 config, secret = api_configuration()

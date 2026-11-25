@@ -55,6 +55,7 @@ class NativeDrafts:
         self.native = native
         self.store = native.store
         self.launch_lock = asyncio.Lock()
+        self.projects = None
         with self.store.lock:
             self.store.db.execute('CREATE TABLE IF NOT EXISTS native_draft_versions (id TEXT, version INTEGER, data TEXT NOT NULL, PRIMARY KEY(id,version))')
             self.store.db.execute('CREATE TABLE IF NOT EXISTS native_draft_launches (id TEXT, version INTEGER, data TEXT NOT NULL, PRIMARY KEY(id,version))')
@@ -107,6 +108,14 @@ class NativeDrafts:
                         result['launch'].update(task_id=data['task_id'], status=data['status'])
             else:
                 result['launch'] = None
+        if self.projects:
+            link = self.projects.draft_link(draft_id)
+            if link:
+                result['node'] = self.projects.navigation(link['node_id'])
+                if link.get('context'):
+                    result['context_hash'] = plan_hash(link['context'])
+                    result['plan_hash'] = plan_hash({'plan': result['plan'], 'context_hash': result['context_hash']})
+                    result['context'] = {'kind': link['context']['kind'], 'inputs': [{key: value for key, value in item.items() if key not in ('report', 'sources')} | {'source_count': len(item['sources'])} for item in link['context']['inputs']]}
         return result
 
     def list(self):
@@ -132,7 +141,7 @@ class NativeDrafts:
                 manual.difference_update(request.release_fields)
             row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'])
             self._insert(row)
-        return row
+        return self.get(draft_id)
 
     async def start(self, draft_id, request: StartNativeDraft):
         # No await between snapshot validation and the durable plan/launch binding.
@@ -155,11 +164,15 @@ class NativeDrafts:
                     plan = NativePlan.model_validate(draft['plan'])
                     data = plan.model_dump()
                     frozen = dict(plan_id=uuid.uuid4().hex, plan=data, plan_hash=plan_hash(data), created_at=now(), draft_id=draft_id, draft_version=draft['version'])
+                    if self.projects:
+                        self.projects.bind_plan(draft_id, draft['version'], frozen, request.idempotency_key)
                     # Plan and launch binding commit together; later failures reuse this exact plan/key.
                     self.store.db.execute('INSERT INTO native_plans VALUES (?,?)', (frozen['plan_id'], json.dumps(frozen, ensure_ascii=False)))
                     binding = dict(plan_id=frozen['plan_id'], request=signature)
                     self.store.db.execute('INSERT INTO native_draft_launches VALUES (?,?,?)', (draft_id, draft['version'], json.dumps(binding, ensure_ascii=False)))
-            body = NativeStart.model_validate(request.model_dump(exclude={'expected_version'}))
+            body_data = request.model_dump(exclude={'expected_version'})
+            body_data['expected_hash'] = self.native.get_plan(binding['plan_id'])['plan_hash']
+            body = NativeStart.model_validate(body_data)
             task = await self.native.start(binding['plan_id'], body)
             task['draft_id'] = draft_id
             task['draft_version'] = request.expected_version
