@@ -61,6 +61,7 @@ def resolve_paper_route(platform_id, allowed_domains=None):
 def paper_route_status(platform_id, allowed_domains=None):
     route = resolve_paper_route(platform_id, allowed_domains)
     return dict(platform=platform_id, label=route.label, domains=list(route.domains), access_mode='site_discovery',
+                explicit_domains_required=route.explicit_domains_required,
                 state='ready_unverified' if route.domains else 'unconfigured', implemented=True, verified=False,
                 network_checked=False, native_search=False, comprehensive_search=False, official_data_api=False,
                 institution_ownership_verified=False if platform_id in ('cas_ir', 'university_ir') else None,

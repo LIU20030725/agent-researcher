@@ -389,7 +389,7 @@ class Web:
             raise SourceError('failed', 'No recognizable search results or explicit empty-result marker; not treated as empty success.')
         return docs
 
-    async def fetch(self, url, query):
+    async def fetch(self, url, query, *, paper_platform=None, allowed_domains=None):
         page = await self._get(url, 'fetch')
         image_candidates=[]
         if page.content_type.split(';')[0].strip() == 'application/pdf':
@@ -404,6 +404,17 @@ class Web:
                         description=extracted['content'], backend_version=BACKEND_VERSION, source='public_http',
                         image_candidates=[], raw={'response_sha256': hashlib.sha256(page.body).hexdigest(),
                         'content_type': page.content_type, 'bytes_received': len(page.body), 'http_requests': page.requests})
+        if paper_platform:
+            from .native_paper_routes import parse_paper_html
+            soup = self._soup(page)
+            parsed = parse_paper_html(paper_platform, page.url, str(soup), allowed_domains)
+            if not parsed['usable_body']:
+                raise SourceError('no_content', 'Only paper metadata was available; no explicit abstract or article body was read.')
+            return {**parsed, 'platform': paper_platform, 'original_id': page.url,
+                    'document_id': 'web:' + hashlib.sha256(page.url.encode()).hexdigest(),
+                    'requested_url': url, 'query': query, 'fetched_at': now(), 'image_candidates': [],
+                    'raw': {'response_sha256': hashlib.sha256(page.body).hexdigest(), 'content_type': page.content_type,
+                            'bytes_received': len(page.body), 'http_requests': page.requests}}
         parser, parser_hash = _upstream_parser()
         if page.content_type.startswith('text/plain'):
             content, title = page.body.decode('utf-8', errors='replace'), ''

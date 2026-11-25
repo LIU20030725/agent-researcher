@@ -115,7 +115,7 @@ async def verify():
     entries = {row['id']: row for row in inventory['platforms']}
     assert all(not row['verified'] for row in entries.values())
     assert entries['github']['capabilities']['issues'] is True and entries['openalex']['capabilities']['full_text'] is False
-    assert entries['cnki']['state'] == 'not_implemented' and not entries['cnki']['implemented']
+    assert entries['cnki']['access_mode'] == 'site_discovery' and entries['cnki']['native_search'] is False
     assert {'bilibili', 'douyin', 'xiaohongshu', 'zhihu', 'wechat', 'x', 'youtube', 'github', 'openalex', 'cnipa'} <= entries.keys()
     assert not ({'weibo', 'kuaishou', 'tieba', 'pubmed'} & entries.keys())
     checks.append('inventory retains promised scope without claiming live connectivity or unsupported capabilities')
@@ -158,14 +158,14 @@ async def verify():
             ctx['events'].append({'event': name, **fields})
 
         with patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process forbidden')):
-            result = await execute({'plan': {'query': 'Tactile sensor fixture investigation', 'outline': ['Overview'], 'sources': ['github', 'openalex', 'cnki']}, 'model': 'fixture-model'}, event,
+            result = await execute({'plan': {'query': 'Tactile sensor fixture investigation', 'outline': ['Overview'], 'sources': ['github', 'openalex', 'wipo']}, 'model': 'fixture-model'}, event,
                 client_factory=Model, web_factory=no_other_source, arxiv_factory=no_other_source,
                 github_factory=lambda: GitHubPublic(transport=httpx.MockTransport(github_handler)),
                 openalex_factory=lambda: OpenAlexPublic(transport=httpx.MockTransport(openalex_handler)))
         started = [item for item in ctx['events'] if item['event'] == 'source_started']
         assert len(started) == len(http_calls), 'HTTP operations must match persistent source dispatch accounting'
-        assert not any(item['platform'] == 'cnki' for item in started)
-        assert any(item['event'] == 'platform_status' and item['platform'] == 'cnki' and item['state'] == 'not_implemented' for item in ctx['events'])
+        assert not any(item['platform'] == 'wipo' for item in started)
+        assert any(item['event'] == 'platform_status' and item['platform'] == 'wipo' and item['state'] == 'not_implemented' for item in ctx['events'])
         assert 'Synthetic tactile evidence.' in ctx['write_prompt']
         assert any(source['platform'] == 'openalex' and source['read_depth'] == 'abstract' for source in result['sources'])
         if rate_limit is True:
@@ -182,7 +182,7 @@ async def verify():
         checks.append('worker ' + ('same DOI merged' if rate_limit == 'doi' else 'rate-limited' if rate_limit else 'success') + ': real adapter dispatch accounting and writer input, unsupported platform not dispatched')
     unsupported_events = []
     try:
-        await execute({'plan': {'query': '未接通平台', 'outline': ['概述'], 'sources': ['cnki', 'cnipa']}, 'model': 'fixture-model'},
+        await execute({'plan': {'query': '未接通平台', 'outline': ['概述'], 'sources': ['wipo', 'cnipa']}, 'model': 'fixture-model'},
                       lambda name, **fields: unsupported_events.append({'event': name, **fields}),
                       client_factory=no_other_source, github_factory=no_other_source, openalex_factory=no_other_source)
     except ValueError as error:

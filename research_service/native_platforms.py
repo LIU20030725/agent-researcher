@@ -1,6 +1,7 @@
 """Honest native source inventory. Availability never performs a network probe."""
 from typing import Literal
 from .storage import now
+from .native_paper_routes import PAPER_DISCOVERY_IDS, paper_route_status
 from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status
 
 # IDs are persisted in confirmed plans; do not rename old identifiers.
@@ -60,7 +61,7 @@ _ENTRIES = [
 ]
 PLATFORM_IDS = tuple(row[0] for row in _ENTRIES)
 NativeSource = Literal[PLATFORM_IDS]
-IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops', 'x', 'youtube')) | frozenset(SITE_DISCOVERY_IDS)
+IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops', 'x', 'youtube')) | frozenset(SITE_DISCOVERY_IDS) | frozenset(PAPER_DISCOVERY_IDS)
 
 
 def platform_status():
@@ -105,6 +106,9 @@ def platform_status():
         if identity in SITE_DISCOVERY_IDS:
             row.update(site_route_status(identity))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'official_data_api': False}
+        if identity in PAPER_DISCOVERY_IDS:
+            row.update(paper_route_status(identity))
+            row['capabilities'] = {'site_discovery': True, 'native_search': False, 'explicit_abstract': True, 'full_text': False}
         rows.append(row)
     return {'platforms': rows, 'checked_at': now(), 'network_checked': False}
 

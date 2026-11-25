@@ -87,12 +87,13 @@ class NativePlan(BaseModel):
             raise ValueError('Duplicate sources.')
         if self.source_domains is not None:
             from .native_site_routes import resolve_site_route, SITE_DISCOVERY_IDS
-            if len(self.source_domains) > 5:
+            from .native_paper_routes import resolve_paper_route, PAPER_DISCOVERY_IDS
+            if len(self.source_domains) > 7:
                 raise ValueError('Too many explicit site scopes.')
             for identity, domains in self.source_domains.items():
-                if identity not in SITE_DISCOVERY_IDS or identity not in self.sources:
+                if identity not in set(SITE_DISCOVERY_IDS) | set(PAPER_DISCOVERY_IDS) or identity not in self.sources:
                     raise ValueError('Site scope must belong to a selected site route.')
-                resolve_site_route(identity, domains)
+                (resolve_paper_route if identity in PAPER_DISCOVERY_IDS else resolve_site_route)(identity, domains)
         from datetime import date
         for value in (self.date_from, self.date_to):
             if value is not None and (not __import__('re').fullmatch(r'\d{4}-\d{2}-\d{2}', value) or not date.fromisoformat(value)):
