@@ -20,7 +20,7 @@ from .codex_bridge import connection_status, start_report, CodexError
 from .codex_research import CodexResearchRequest, start_research
 from .native_research import NativeResearch, NativePlan, NativeStart, NativeConflict
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
-from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
+from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .native_report_chat import NativeReportChat, ReportChatRequest
 from .native_platforms import platform_status
@@ -195,6 +195,11 @@ async def native_chat_apply(turn_id: TaskId, body: ApplyChat):
 @app.post('/api/native/drafts', status_code=201)
 async def native_create_draft(body: CreateNativeDraft):
     return native_drafts.create(body)
+
+
+@app.post('/api/native/drafts/{draft_id}/project')
+async def native_draft_promote(draft_id: TaskId, body: PromoteDraftInput):
+    return native_projects.promote_draft(draft_id, body)
 
 
 @app.get('/api/native/drafts')

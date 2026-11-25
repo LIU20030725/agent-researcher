@@ -45,6 +45,12 @@ class ImportInput(Payload):
     task_id: str
 
 
+class PromoteDraftInput(CategoryInput):
+    category_id: str | None = None
+    expected_version: int = Field(ge=1)
+    expected_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
+
+
 class SummaryChild(Payload):
     node_id: str
     task_id: str
@@ -231,6 +237,31 @@ class NativeProjects:
             drafts = self.store.db.execute('SELECT draft_id FROM native_node_drafts WHERE node_id=?', (node_id,)).fetchall()
             return {'node': self._summary(node), 'children': [self._summary(child) for child in self._nodes() if child['parent_id'] == node_id],
                     'versions': self._versions(node_id), 'drafts': [self.drafts.get(row[0]) for row in drafts]}
+
+    def promote_draft(self, draft_id, request: PromoteDraftInput):
+        """Bind an unlaunched standalone draft to a root without copying or rewriting it."""
+        signature = request.model_dump()
+        with self.store.lock, self.store.db:
+            link = self.draft_link(draft_id)
+            if link:
+                if link.get('promotion') == signature and link.get('node_id'):
+                    return {'node': self._summary(self._read('native_nodes', link['node_id'])),
+                            'draft': self.drafts.get(draft_id)}
+                raise NativeConflict('Draft already has a project or continuation association.')
+            draft = self.drafts.get(draft_id)
+            if draft['version'] != request.expected_version or draft['plan_hash'] != request.expected_hash:
+                raise NativeConflict('Draft changed; reload before attaching it to a project.')
+            if self.store.db.execute('SELECT 1 FROM native_draft_launches WHERE id=? LIMIT 1', (draft_id,)).fetchone():
+                raise NativeConflict('A launched draft cannot be attached; explicitly import its task instead.')
+            if request.category_id:
+                self._read('native_categories', request.category_id)
+            identity = uuid.uuid4().hex
+            node = dict(node_id=identity, title=self._title(request.title), parent_id=None, root_id=identity,
+                        category_id=request.category_id, favorite=False, created_at=now(), updated_at=now(), last_opened_at=None)
+            self.store.db.execute('INSERT INTO native_nodes VALUES (?,?)', (identity, json.dumps(node, ensure_ascii=False)))
+            self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)',
+                                  (draft_id, identity, json.dumps({'promotion': signature}, ensure_ascii=False)))
+            return {'node': self._summary(node), 'draft': self.drafts.get(draft_id)}
 
     def tree(self, node_id):
         with self.store.lock:

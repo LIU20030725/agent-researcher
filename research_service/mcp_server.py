@@ -13,7 +13,8 @@ from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_platforms import NativeSource
 from .native_images import FetchNativeImage
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
-from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput
+from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput
+from .native_preview import preview_links
 
 mcp = FastMCP('codex-research-local')
 BASE = 'http://127.0.0.1:8765'
@@ -38,7 +39,8 @@ def request(path, data=None):
     payload = json.dumps(data).encode() if data is not None else None
     with build_opener(ProxyHandler({})).open(Request(service_base() + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=10) as response:
         content = response.read().decode('utf-8')
-        return json.loads(content) if 'application/json' in response.headers.get('Content-Type', '') else content
+        result = json.loads(content) if 'application/json' in response.headers.get('Content-Type', '') else content
+        return preview_links(result) if path.startswith('/api/native/') else result
 
 
 def native_id(value):
@@ -100,7 +102,7 @@ def save_native_category(category: CategoryInput, category_id: str | None = None
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def create_native_node(node: NodeInput):
-    """Save a root or child research node and draft. A child inherits scope from its parent's fixed task, not its question or outline. Does not execute research."""
+    """Default entry for a new research: save its project root/child and draft, then open view_url (project canvas). draft_url opens its plan. No research dispatch."""
     return request('/api/native/nodes', node.model_dump(exclude_unset=True))
 
 
@@ -136,8 +138,14 @@ def prepare_native_summary(node_id: str, summary: SummaryInput):
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def create_native_draft(draft: CreateNativeDraft):
-    """Persist a conversation outline without dispatch. Only mark manual_fields for actual user choices."""
+    """Save a standalone draft only when intentionally outside a project. For normal new research use create_native_node, so the canvas has a research node."""
     return request('/api/native/drafts', draft.model_dump(exclude_unset=True))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def promote_native_draft(draft_id: str, promotion: PromoteDraftInput):
+    """Explicitly attach an existing unlaunched standalone draft to a new project root. Preserve its ID, versions, plan and manual choices; no copy or research start. Same request is idempotent."""
+    return request('/api/native/drafts/' + native_id(draft_id) + '/project', promotion.model_dump())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
