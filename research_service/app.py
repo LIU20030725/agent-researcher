@@ -140,6 +140,11 @@ async def native_node_create(body: NodeInput):
     return native_projects.create(body)
 
 
+@app.post('/api/native/nodes/{node_id}/delete')
+async def native_node_delete(node_id: TaskId):
+    return native_projects.delete(node_id)
+
+
 @app.get('/api/native/nodes/{node_id}')
 async def native_node_get(node_id: TaskId):
     return native_projects.get(node_id)

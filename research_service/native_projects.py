@@ -66,6 +66,7 @@ class NativeProjects:
     def __init__(self, drafts):
         self.drafts = drafts
         self.native = drafts.native
+        self.native.projects = self
         self.store = drafts.store
         drafts.projects = self
         with self.store.lock:
@@ -83,7 +84,34 @@ class NativeProjects:
         row = self.store.db.execute('SELECT data FROM ' + table + ' WHERE id=?', (identity,)).fetchone()
         if not row:
             raise KeyError(identity)
-        return json.loads(row[0])
+        data = json.loads(row[0])
+        if table == 'native_nodes':
+            root = data if data['parent_id'] is None else json.loads(self.store.db.execute('SELECT data FROM native_nodes WHERE id=?', (data['root_id'],)).fetchone()[0])
+            if root.get('deleted_at'):
+                raise KeyError(identity)
+        return data
+
+    def deleted(self, node):
+        root = self.store.db.execute('SELECT data FROM native_nodes WHERE id=?', (node['root_id'],)).fetchone()
+        return bool(root and json.loads(root[0]).get('deleted_at'))
+
+    def delete(self, node_id):
+        with self.store.lock, self.store.db:
+            root = self._read('native_nodes', node_id)
+            if root['parent_id'] is not None:
+                raise NativeConflict('Only a root project can be deleted.')
+            for node in self._nodes():
+                if node['root_id'] != node_id:
+                    continue
+                for version in self._versions(node['node_id']):
+                    if not version['task_id']:
+                        continue
+                    task = self.native.get(version['task_id'])
+                    if task['status'] not in ('completed', 'failed', 'cancelled', 'interrupted') or task['task_id'] in self.native.workers or task.get('worker_cleanup_pending'):
+                        raise NativeConflict('Project has active research; stop it and wait for cleanup before deleting.')
+            root['deleted_at'] = now()
+            self._save_node(root)
+        return {'node_id': node_id, 'deleted': True, 'deleted_at': root['deleted_at']}
 
     def _nodes(self):
         return [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_nodes')]
@@ -178,7 +206,7 @@ class NativeProjects:
 
     def library(self, q='', category_id=None, favorites=False, recent=False):
         with self.store.lock:
-            nodes = self._nodes()
+            nodes = [node for node in self._nodes() if not self.deleted(node)]
             categories = [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_categories')]
             for category in categories:
                 category['root_count'] = sum(node['parent_id'] is None and node['category_id'] == category['category_id'] for node in nodes)
@@ -249,6 +277,7 @@ class NativeProjects:
             raise NativeConflict('Inherited manual choices are protected; change them in the user preview.')
 
     def _new_draft(self, node_id, plan, metadata=None, manual_fields=None):
+        self._read('native_nodes', node_id)
         draft = self.drafts._row(uuid.uuid4().hex, 1, DraftPlan.model_validate(plan), manual_fields or [], now())
         self.drafts._insert(draft)
         self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata or {}, ensure_ascii=False)))
@@ -316,7 +345,7 @@ class NativeProjects:
     def tree(self, node_id):
         with self.store.lock:
             root = self._read('native_nodes', node_id)
-            return {'nodes': [self._summary(node) for node in self._nodes() if node['node_id'] == root['node_id'] or any(part['node_id'] == root['node_id'] for part in self._path(node)[:-1])]}
+            return {'nodes': [self._summary(node) for node in self._nodes() if not self.deleted(node) and (node['node_id'] == root['node_id'] or any(part['node_id'] == root['node_id'] for part in self._path(node)[:-1]))]}
 
     def update(self, node_id, request: NodeUpdate):
         with self.store.lock, self.store.db:
@@ -387,6 +416,7 @@ class NativeProjects:
         node_id = link.get('node_id')
         if not node_id:
             return
+        self._read('native_nodes', node_id)
         ordinal = self.store.db.execute('SELECT COALESCE(MAX(version),0)+1 FROM native_node_versions WHERE node_id=?', (node_id,)).fetchone()[0]
         record = dict(version=ordinal, plan_id=frozen['plan_id'], draft_id=draft_id, draft_version=draft_version, launch_key=launch_key, created_at=now())
         self.store.db.execute('INSERT INTO native_node_versions VALUES (?,?,?,?)', (node_id, ordinal, frozen['plan_id'], json.dumps(record, ensure_ascii=False)))
@@ -429,6 +459,7 @@ class NativeProjects:
             for node in self._nodes():
                 version = next((version for version in self._versions(node['node_id']) if version['task_id'] == task_id), None)
                 if version:
+                    self._read('native_nodes', node['node_id'])
                     node_id, node_version = node['node_id'], version['version']
                     break
             snapshot = {'node_id': node_id, 'node_version': node_version, 'task_id': task_id, 'plan_id': base['plan_id'],

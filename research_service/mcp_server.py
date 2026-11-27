@@ -112,6 +112,12 @@ def create_native_node(node: NodeInput):
     return request('/api/native/nodes', node.model_dump(exclude_unset=True))
 
 
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False))
+def delete_native_project(node_id: str):
+    """Remove a root project and its descendants from the library without erasing research data. Active research blocks deletion. Requires explicit user intent to delete the project."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/delete', {})
+
+
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def get_native_node(node_id: str, tree: bool = False):
     """Read independent reports/versions or the descendant tree; never overwrite a parent report."""

@@ -187,6 +187,8 @@ class NativeResearch:
                                  **({'context_hash': plan['context_hash']} if plan.get('context_hash') else {})})
         with self.store.lock:
             row = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (request.idempotency_key,)).fetchone()
+            if plan.get('node_id') and getattr(self, 'projects', None):
+                self.projects._read('native_nodes', plan['node_id'])
             if row:
                 prior = json.loads(row[0])
                 legacy_match = ('provider' not in prior and request.provider == 'codex'

@@ -161,7 +161,15 @@ class NativeDrafts:
     def list(self):
         with self.store.lock:
             rows = self.store.db.execute('SELECT v.data FROM native_draft_versions v JOIN (SELECT id,MAX(version) version FROM native_draft_versions GROUP BY id) latest ON v.id=latest.id AND v.version=latest.version').fetchall()
-        return {'drafts': [self.get(row['draft_id']) for row in sorted((json.loads(item[0]) for item in rows), key=lambda row: row['updated_at'], reverse=True)[:100]]}
+        visible = []
+        for row in sorted((json.loads(item[0]) for item in rows), key=lambda row: row['updated_at'], reverse=True):
+            try:
+                visible.append(self.get(row['draft_id']))
+            except KeyError:
+                continue
+            if len(visible) == 100:
+                break
+        return {'drafts': visible}
 
     def update(self, draft_id, request: UpdateNativeDraft, *, accepted_constraint_fields=frozenset()):
         if set(accepted_constraint_fields) - {'hard_conditions', 'exclusions'}:
@@ -195,6 +203,7 @@ class NativeDrafts:
         # No await between snapshot validation and the durable plan/launch binding.
         async with self.launch_lock:
             with self.store.lock, self.store.db:
+                self.get(draft_id)
                 saved = self.store.db.execute('SELECT data FROM native_draft_launches WHERE id=? AND version=?', (draft_id, request.expected_version)).fetchone()
                 signature = request.model_dump()
                 if saved:
