@@ -6,6 +6,8 @@ export type ResearchVersion = {
 export type ResearchTaskVersion = ResearchVersion & {task_id: string};
 export type ResearchNode = {
   node_id: string; title: string; parent_id: string | null; root_id: string; category_id: string | null;
+  storage_dir?: string | null;
+  storage_export?: {status:string;saved_count:number;failed_count:number;updated_at?:string;error?:string|null} | null;
   favorite: boolean; created_at: string; updated_at: string; last_opened_at: string | null;
   path: {node_id: string; title: string}[]; latest_readable: ResearchTaskVersion | null;
   inflight: ResearchTaskVersion[]; view_path: string;
