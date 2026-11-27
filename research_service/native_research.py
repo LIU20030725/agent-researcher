@@ -332,7 +332,15 @@ class NativeResearch:
                 # A possibly live worker must retain its cooperative stop signal.
                 if not cleanup_failed:
                     current = self.get(task_id)
-                    if current.pop('worker_cleanup_pending', None) is not None:
+                    changed = current.pop('worker_cleanup_pending', None) is not None
+                    # paused/resumed payloads are historical snapshots, not a
+                    # live ledger. Only confirmed worker exit makes zero safe;
+                    # a report alone may precede transport/process cleanup.
+                    if process is None or process.returncode is not None:
+                        if current.get('inflight_operations') != {'model': 0, 'source': 0}:
+                            current['inflight_operations'] = {'model': 0, 'source': 0}
+                            changed = True
+                    if changed:
                         self.save(current)
                     shutil.rmtree(cancellation)
 
