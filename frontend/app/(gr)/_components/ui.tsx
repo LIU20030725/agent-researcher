@@ -53,17 +53,21 @@ export function Connection() {
 export function TopBar() {
   const current = usePathname();
   const links = useLinks();
-  const native = current.startsWith('/native');
-  const home = native ? '/native' : links.home;
+  const native = current.startsWith('/native') || current === '/';
+  const [entry,setEntry]=useState<'codex'|'api'>('codex');
+  useEffect(()=>{const sync=()=>{try{setEntry(localStorage.getItem('native-entry-provider')==='api'?'api':'codex');}catch{}};sync();window.addEventListener('native-entry-change',sync);return()=>window.removeEventListener('native-entry-change',sync)},[]);
+  function chooseEntry(value:'codex'|'api'){const event=new CustomEvent('native-entry-select',{detail:value,cancelable:true});if(!window.dispatchEvent(event))return;setEntry(value);try{localStorage.setItem('native-entry-provider',value);}catch{}window.dispatchEvent(new Event('native-entry-change'));}
+  const home = native ? '/native/projects?new=1' : links.home;
   const navItems = [
+    { href: '/native/projects', label: "项目库", short: "项目库" },
     { href: home, label: "新建研究", short: "新建" },
-    { href: '/native/projects', label: "我的研究", short: "研究" },
     ...(!native ? [{ href: links.archive, label: "归档", short: "归档" }] : []),
-    { href: 'https://docs.gptr.dev', label: "文档", short: "文档" },
+    ...(!native ? [{ href: 'https://docs.gptr.dev', label: "文档", short: "文档" }] : []),
   ];
+  if(native)return <header className="sticky top-0 z-40 flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 border-b border-rule-soft bg-paper/95 px-4 py-3 backdrop-blur sm:px-7"><Link href="/native/projects" className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold"><span className="gr-mark text-[25px]" aria-hidden="true"/>Agent Researcher</Link><nav className="ml-auto flex gap-5 text-xs text-ink/65" aria-label="主导航"><Link href="/native/projects">项目库</Link><Link href="/native/projects?new=1" onClick={event=>{if(current==='/native/projects'){event.preventDefault();window.dispatchEvent(new Event('native-create-research'));}}}>新建研究</Link></nav><select aria-label="使用入口" className="border border-ink/20 bg-transparent px-2 py-1 text-[11px]" value={entry} onChange={event=>chooseEntry(event.target.value as 'codex'|'api')}><option value="codex">Codex 端</option><option value="api">独立网页 / API</option></select><SettingsButton/></header>;
   return (
-    <header className="sticky top-0 z-40 grid h-16 grid-cols-[1fr_auto] items-center border-b border-rule-soft bg-paper/90 px-5 backdrop-blur md:grid-cols-[1fr_auto_1fr] md:px-8">
-      <Link href={home} className="inline-flex items-center gap-2.5 whitespace-nowrap text-[16px] font-semibold tracking-[-0.015em]">
+    <header className="sticky top-0 z-40 grid min-h-16 grid-cols-[1fr_auto] items-center border-b border-rule-soft bg-paper/90 px-5 backdrop-blur md:grid-cols-[1fr_auto_1fr] md:px-8">
+      <Link href={native ? '/native/projects' : home} className="inline-flex items-center gap-2.5 whitespace-nowrap text-[16px] font-semibold tracking-[-0.015em]">
         <span className="gr-mark text-[26px]" aria-hidden="true" />
         Agent Researcher
       </Link>
@@ -79,7 +83,7 @@ export function TopBar() {
           </Link>
         ))}
       </nav>
-      <div className="flex items-center gap-5 justify-self-end">
+      <div className="flex items-center gap-3 justify-self-end">
         <nav className="flex gap-5 text-[14px] font-medium text-ink-2 md:hidden" aria-label="主导航">
           {navItems.slice(0, 2).map((item) => (
             <Link
@@ -96,6 +100,7 @@ export function TopBar() {
           <SettingsButton />
         </div>
       </div>
+      {native && <label className="col-span-2 mb-2 flex justify-end md:col-span-3"><span className="sr-only">使用入口</span><select aria-label="使用入口" className="border border-ink/20 bg-transparent px-2 py-1 text-[11px]" value={entry} onChange={event=>chooseEntry(event.target.value as 'codex'|'api')}><option value="codex">Codex 端</option><option value="api">独立网页 / API</option></select></label>}
     </header>
   );
 }

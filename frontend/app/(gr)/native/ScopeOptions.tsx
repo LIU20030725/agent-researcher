@@ -1,0 +1,20 @@
+'use client';
+import {useState} from 'react';
+import type {DraftOptions} from '@/lib/research/nativeDraft';
+import {periodLabel, relativeDates, scopePeriods, scopeRegions, selectedRegions} from '@/lib/research/nativeScope';
+import ResearchDialog from './ResearchDialog';
+const pill = 'rounded-sm border px-3 py-1.5 text-xs disabled:opacity-40 ';
+export default function ScopeOptions({value, disabled, onChange}: {value: Pick<DraftOptions, 'date_from' | 'date_to' | 'region'>; disabled: boolean; onChange: (patch: Partial<DraftOptions>) => void}) {
+  const [editing, setEditing] = useState<'time' | 'region' | null>(null), [from, setFrom] = useState(''), [to, setTo] = useState(''), [region, setRegion] = useState('');
+  const period = periodLabel(value.date_from, value.date_to), regions = selectedRegions(value.region);
+  const custom = regions.some(item => !(scopeRegions as readonly string[]).includes(item));
+  function open(kind: 'time' | 'region') {setFrom(value.date_from || ''); setTo(value.date_to || ''); setRegion(value.region); setEditing(kind);}
+  return <>
+    <div className="flex flex-wrap items-start gap-3"><span className="w-10 pt-2 text-xs text-ink/55">时间</span><div className="flex min-w-0 flex-1 flex-wrap gap-2">{scopePeriods.map(item => <button key={item} type="button" disabled={disabled} aria-pressed={period === item} className={pill + (period === item ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20 bg-paper-hi')} onClick={() => item === '自定义' ? open('time') : onChange(item === '不限' ? {date_from: null, date_to: null} : relativeDates(item === '近一年' ? 1 : item === '近三年' ? 3 : 5))}>{item}</button>)}{period === '自定义' && <span className="w-full text-xs text-ink/55">{value.date_from || '不限'} — {value.date_to || '不限'}</span>}</div></div>
+    <div className="flex flex-wrap items-start gap-3"><span className="w-10 pt-2 text-xs text-ink/55">地域</span><div className="flex min-w-0 flex-1 flex-wrap gap-2">{scopeRegions.map(item => <button key={item} type="button" disabled={disabled} aria-pressed={regions.includes(item)} className={pill + (regions.includes(item) ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20 bg-paper-hi')} onClick={() => {if (item === '全球') {onChange({region: '全球'}); return;} let next = regions.filter(r => r !== '全球'); next = next.includes(item) ? next.filter(r => r !== item) : [...next, item]; onChange({region: next.length ? next.join('、') : '全球'});}}>{item}</button>)}<button type="button" disabled={disabled} aria-pressed={custom} className={pill + (custom ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20 bg-paper-hi')} onClick={() => open('region')}>其他</button>{custom && <span className="w-full break-words text-xs text-ink/55">{value.region}</span>}</div></div>
+    <ResearchDialog open={!!editing} title={editing === 'time' ? '自定义时间' : '其他地域'} onClose={() => setEditing(null)}><form onSubmit={event => {event.preventDefault(); if (disabled) return; if (editing === 'time') {if (from && to && from > to) return; onChange({date_from: from || null, date_to: to || null});} else if (region.trim()) onChange({region: region.trim()}); else return; setEditing(null);}}>
+      {editing === 'time' ? <div className="grid gap-5 sm:grid-cols-2"><label className="text-sm">开始日期<input type="date" className="mt-2 block w-full border border-ink/25 bg-paper-hi p-2" max={to || undefined} value={from} onChange={e => setFrom(e.target.value)}/></label><label className="text-sm">结束日期<input type="date" className="mt-2 block w-full border border-ink/25 bg-paper-hi p-2" min={from || undefined} value={to} onChange={e => setTo(e.target.value)}/></label></div> : <label className="block text-sm">地域<input className="mt-2 block w-full border border-ink/25 bg-paper-hi p-2" required maxLength={500} value={region} onChange={e => setRegion(e.target.value)} placeholder="例如：中国与东南亚"/></label>}
+      <div className="mt-6 flex justify-end border-t border-ink/20 pt-5"><button type="submit" disabled={disabled} className="gr-btn">确定</button></div>
+    </form></ResearchDialog>
+  </>;
+}

@@ -6,13 +6,13 @@ import type {ResearchNode} from '@/lib/research/nativeProjects';
 type Point = {x: number; y: number};
 type Camera = Point & {scale: number};
 type MapState = {camera: Camera; collapsed: string[]; offsets: Record<string, Point>};
-const initial: MapState = {camera: {x: 24, y: 24, scale: 1}, collapsed: [], offsets: {}};
-const width = 248, height = 122;
+const initial: MapState = {camera: {x: 40, y: 100, scale: 1}, collapsed: [], offsets: {}};
+const width = 176, height = 82;
 const boundScale = (n: number) => Math.max(.3, Math.min(1.8, n));
 
 export default function ResearchMap({nodes, selectedId, onSelect, onOpen, storageKey}: {nodes: ResearchNode[]; selectedId: string; onSelect: (id: string) => void; onOpen: (id: string) => void; storageKey: string}) {
   const [state, setState] = useState<MapState>(initial), [restored, setRestored] = useState(false);
-  const viewport = useRef<HTMLDivElement>(null);
+  const viewport = useRef<HTMLDivElement>(null), revealed = useRef('');
   const drag = useRef<{id?: string; start: Point; origin: Point; scale: number; pointer: number} | null>(null);
   useEffect(() => {
     try {
@@ -26,6 +26,14 @@ export default function ResearchMap({nodes, selectedId, onSelect, onOpen, storag
     setRestored(true);
   }, [storageKey]);
   useEffect(() => {if (restored) {try {sessionStorage.setItem(storageKey, JSON.stringify(state));} catch { /* Canvas remains usable if browser storage is unavailable. */ }}}, [state, restored, storageKey]);
+  useEffect(() => {
+    if (!restored || !selectedId || revealed.current === selectedId || !nodes.some(node => node.node_id === selectedId)) return;
+    revealed.current = selectedId;
+    const byId = new Map(nodes.map(node => [node.node_id, node])), ancestors = new Set<string>();
+    let parent = byId.get(selectedId)?.parent_id;
+    while (parent && !ancestors.has(parent)) {ancestors.add(parent); parent = byId.get(parent)?.parent_id;}
+    setState(previous => previous.collapsed.some(id => ancestors.has(id)) ? {...previous, collapsed: previous.collapsed.filter(id => !ancestors.has(id))} : previous);
+  }, [selectedId, restored, nodes]);
   const layout = useMemo(() => {
     const byId = new Map(nodes.map(node => [node.node_id, node]));
     const children = new Map<string, ResearchNode[]>();
@@ -39,9 +47,9 @@ export default function ResearchMap({nodes, selectedId, onSelect, onOpen, storag
       const descendants = collapsed.has(node.node_id) ? [] : (children.get(node.node_id) || []).filter(child => !seen.has(child.node_id));
       let y: number;
       if (descendants.length) {const ys = descendants.map(child => place(child, level + 1)); y = (ys[0] + ys[ys.length - 1]) / 2;}
-      else {y = nextY; nextY += height + 38;}
+      else {y = nextY; nextY += height + 53;}
       const offset = state.offsets[node.node_id] || {x: 0, y: 0};
-      positions.set(node.node_id, {x: level * (width + 75) + offset.x, y: y + offset.y});
+      positions.set(node.node_id, {x: level * (width + 89) + offset.x, y: y + offset.y});
       return y;
     }
     nodes.filter(node => !node.parent_id || !byId.has(node.parent_id)).forEach(node => place(node, 0));
@@ -77,10 +85,10 @@ export default function ResearchMap({nodes, selectedId, onSelect, onOpen, storag
       onPointerCancel={() => {drag.current = null;}}>
       <div className="absolute left-0 top-0" style={{transform: `translate(${state.camera.x}px,${state.camera.y}px) scale(${state.camera.scale})`, transformOrigin: '0 0'}}>
         <svg aria-hidden="true" className="pointer-events-none absolute left-0 top-0 overflow-visible" width="1" height="1">{layout.shown.map(node => {const parent = node.parent_id && layout.positions.get(node.parent_id), point = layout.positions.get(node.node_id); if (!parent || !point) return null; const x1 = parent.x + width, y1 = parent.y + height / 2, x2 = point.x, y2 = point.y + height / 2, mid = (x1 + x2) / 2; return <path key={node.node_id} d={`M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`} stroke="rgba(48,38,29,.3)" strokeWidth="1.5" fill="none"/>;})}</svg>
-        {layout.shown.map(node => {const point = layout.positions.get(node.node_id)!; const count = layout.children.get(node.node_id)?.length || 0; return <div key={node.node_id} data-map-node className={'absolute flex flex-col border bg-paper-hi shadow-sm ' + (selectedId === node.node_id ? 'border-rubric ring-1 ring-rubric/30' : 'border-ink/25')} style={{left: point.x, top: point.y, width, height}}>
-          <div className="flex h-7 shrink-0 items-center justify-between px-3 text-xs text-ink/50"><span>{node.parent_id ? '深入方向' : '总体研究'}</span><button type="button" aria-label={'拖动“' + node.title + '”的位置'} title="拖动调整位置" className="cursor-grab px-2 py-1 text-ink/45 active:cursor-grabbing" onPointerDown={event => {event.stopPropagation(); drag.current = {id: node.node_id, start: {x: event.clientX, y: event.clientY}, origin: state.offsets[node.node_id] || {x: 0, y: 0}, scale: state.camera.scale, pointer: event.pointerId}; viewport.current?.setPointerCapture(event.pointerId);}}>⠿</button></div>
-          <button type="button" onClick={() => onSelect(node.node_id)} onDoubleClick={() => open(node.node_id)} onKeyDown={event => {if (event.key === 'Enter') {event.preventDefault(); open(node.node_id);}}} aria-label={node.title + (nodeReadingTarget(node) ? '，双击或按 Enter 打开报告' : '，尚无报告，选择查看记录')} aria-pressed={selectedId === node.node_id} className="min-h-0 flex-1 px-3 text-left"><span className="line-clamp-2 font-display text-[15px] leading-snug">{node.title}</span><span className="mt-2 block text-[11px] text-ink/55">{nodeProgressLabel(node)}</span></button>
-          {count > 0 && <button type="button" onClick={() => setState(s => ({...s, collapsed: s.collapsed.includes(node.node_id) ? s.collapsed.filter(id => id !== node.node_id) : [...s.collapsed, node.node_id]}))} aria-expanded={!state.collapsed.includes(node.node_id)} className="absolute -bottom-3 left-1/2 -translate-x-1/2 border border-ink/20 bg-paper px-2 py-0.5 text-[10px]">{state.collapsed.includes(node.node_id) ? '展开' : '折叠'} {count}</button>}
+        {layout.shown.map(node => {const point = layout.positions.get(node.node_id)!; const count = layout.children.get(node.node_id)?.length || 0; return <div key={node.node_id} data-map-node className={'absolute flex flex-col rounded border bg-paper-hi shadow-sm ' + (selectedId === node.node_id ? 'border-rubric ring-1 ring-rubric/30' : 'border-ink/25')} style={{left: point.x, top: point.y, width, height}}>
+          <div className="absolute right-0 top-0 flex h-5 items-center text-xs text-ink/40"><button type="button" aria-label={'拖动“' + node.title + '”的位置'} title="拖动调整位置" className="cursor-grab px-2 py-1 text-ink/45 active:cursor-grabbing" onPointerDown={event => {event.stopPropagation(); drag.current = {id: node.node_id, start: {x: event.clientX, y: event.clientY}, origin: state.offsets[node.node_id] || {x: 0, y: 0}, scale: state.camera.scale, pointer: event.pointerId}; viewport.current?.setPointerCapture(event.pointerId);}}>⠿</button></div>
+          <button type="button" onClick={() => onSelect(node.node_id)} onDoubleClick={() => open(node.node_id)} onKeyDown={event => {if (event.key === 'Enter') {event.preventDefault(); open(node.node_id);}}} aria-label={node.title + (nodeReadingTarget(node) ? '，双击或按 Enter 打开报告' : '，尚无报告，选择查看记录')} aria-pressed={selectedId === node.node_id} className="min-h-0 flex-1 px-4 py-3 text-left"><span className="line-clamp-2 font-display text-[16px] leading-snug">{node.title}</span><span className="mt-2 block text-[10px] text-ink/55">{nodeProgressLabel(node)}</span></button>
+          {count > 0 && <button type="button" onClick={() => setState(s => ({...s, collapsed: s.collapsed.includes(node.node_id) ? s.collapsed.filter(id => id !== node.node_id) : [...s.collapsed, node.node_id]}))} aria-expanded={!state.collapsed.includes(node.node_id)} aria-label={(state.collapsed.includes(node.node_id) ? '展开' : '折叠') + node.title} className="absolute -right-2.5 top-[30px] h-5 w-5 rounded-full border border-ink/20 bg-paper text-xs">{state.collapsed.includes(node.node_id) ? '+' : '−'}</button>}
         </div>;})}
       </div>
       {!nodes.length && <p className="p-8 text-sm text-ink/55">没有可显示的研究节点。</p>}

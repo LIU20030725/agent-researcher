@@ -76,9 +76,9 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
     finally {lock.current = false; setBusy(false);}
   }
   const active = turns.some(turnActive);
-  return <section aria-label="API 方案对话" className="flex min-w-0 flex-col border border-ink/20 bg-paper-hi">
-    <header className="border-b border-ink/15 p-5"><h2 className="font-display text-xl">聊一聊研究方向</h2><p className="mt-2 text-xs leading-relaxed text-ink/55">发送会使用已配置 API 整理方案并产生模型 token 费用。确认方案后才开始调研。</p></header>
-    <div className="max-h-[680px] min-h-40 space-y-6 overflow-y-auto p-5" aria-live="polite">
+  return <section aria-label="API 方案对话" className="flex min-w-0 flex-col border border-ink/20 bg-paper-hi md:sticky md:top-20 md:max-h-[calc(100dvh-180px)]">
+    <header className="border-b border-ink/15 p-5"><h2 className="font-display text-xl">Agent 对话</h2><p className="mt-2 text-xs leading-relaxed text-ink/55">使用已配置 API · 确认后开始调研</p></header>
+    <div className="max-h-[450px] min-h-40 flex-1 space-y-6 overflow-y-auto p-5" aria-live="polite">
       {loading ? <p role="status" className="text-sm text-ink/55">正在读取对话…</p> : !turns.length ? <p className="text-sm text-ink/55">说说研究对象、目的，或希望调整的提纲。</p> : turns.map(turn => <article key={turn.turn_id} className="space-y-4 border-b border-ink/10 pb-6 last:border-0">
         <div><p className="mb-2 text-[11px] text-ink/45">你</p><p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{turn.request.message}</p></div>
         <div><p className="mb-2 text-[11px] text-ink/45">{turn.model || '模型'} · {turnStatuses[turn.status] || turn.status}</p>{turn.proposal?.reply && <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-ink/75">{turn.proposal.reply}</p>}{!!turn.proposal?.questions.length && <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-ink/75">{turn.proposal.questions.map((question, i) => <li key={i}>{question}</li>)}</ul>}
