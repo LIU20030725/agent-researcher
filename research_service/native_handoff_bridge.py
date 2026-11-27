@@ -16,7 +16,8 @@ def request(path):
     return service_request(path)
 
 URI = 'ui://agent-researcher/research-plan'
-ORIGIN = 'http://127.0.0.1:3100'
+from .native_preview import preview_origin
+ORIGIN = preview_origin()
 
 def prepare_payload(draft_id, version, expected_hash):
     native_id(draft_id)
@@ -89,6 +90,8 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
  }).catch(()=>{label.textContent='当前会话连接不可用';update();});
 })();
 </script></html>'''
+
+HTML = HTML.replace("'http://127.0.0.1:3100'", json.dumps(ORIGIN))
 
 class BridgeServer(FastMCP):
     async def list_tools(self):
