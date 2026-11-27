@@ -13,7 +13,7 @@ from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_platforms import NativeSource
 from .native_images import FetchNativeImage
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
-from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput
+from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput, ProjectStorageInput
 from .native_preview import preview_links
 
 mcp = FastMCP('codex-research-local')
@@ -110,6 +110,18 @@ def delete_native_category(category_id: str):
 def create_native_node(node: NodeInput):
     """Save a new root/child and its draft without research dispatch. Open view_url/draft_url for the plan preview and clarify in this Codex conversation; project_url is the separate research map. Confirm the saved version before starting."""
     return request('/api/native/nodes', node.model_dump(exclude_unset=True))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def set_native_project_storage(node_id: str, storage: ProjectStorageInput):
+    """Set the user's explicit absolute local folder on a root project, inherited by its children. May create the folder. Future completed reports are saved there; does not move the database or erase old exports."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/storage', storage.model_dump())
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def export_native_project_storage(node_id: str):
+    """Save completed project reports to its configured local folder. Writes new HTML/Markdown/plan/source snapshots without network requests or overwriting existing files."""
+    return request('/api/native/nodes/' + native_id(node_id) + '/storage/export', {})
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False))

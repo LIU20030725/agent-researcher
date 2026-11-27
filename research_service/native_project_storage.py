@@ -1,0 +1,147 @@
+"""Explicit local report snapshots: no network, no credentials, no overwrites."""
+import base64
+import html
+import json
+import os
+from pathlib import Path
+import re
+import tempfile
+import uuid
+
+from .native_pdf_export import _url
+
+class StorageError(ValueError):
+    pass
+
+
+def directory(value, create=False):
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise StorageError('storage_invalid_path')
+    p = Path(value)
+    if not p.is_absolute() or value.startswith(('\\\\', '//')) or '..' in p.parts:
+        raise StorageError('storage_invalid_path')
+    for part in (p, *p.parents):
+        if part.is_symlink() or (hasattr(part, 'is_junction') and part.is_junction()):
+            raise StorageError('storage_redirected_path')
+    if os.name == 'nt':
+        import ctypes
+        if ctypes.windll.kernel32.GetDriveTypeW(str(p.anchor)) != 3:
+            raise StorageError('storage_local_drive_required')
+    if create and not p.exists():
+        try:
+            p.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            raise StorageError('storage_not_writable') from None
+    if not p.is_dir():
+        raise StorageError('storage_directory_missing')
+    return p.resolve(strict=True)
+
+
+def validate_directory(value):
+    p = directory(value, create=True)
+    try:
+        with tempfile.TemporaryFile(dir=p):
+            pass
+    except OSError:
+        raise StorageError('storage_not_writable') from None
+    return str(p)
+
+
+def render_html(report, title, sources, pictures):
+    import markdown
+    from bs4 import BeautifulSoup
+    from .native_pdf_diagram import parse_diagram, diagram_png
+    diagrams = []
+    def diagram(match):
+        parsed = parse_diagram(match.group(1), sources)
+        if parsed is None or len(diagrams) >= 12:
+            return match.group(0)
+        diagrams.append((diagram_png(parsed), parsed['title']))
+        return '\n\nREPORTDIAGRAM'+str(len(diagrams)-1)+'END\n\n'
+    report = re.sub(r'^```research-diagram[ \t]*\r?\n([\s\S]*?)^```[ \t]*$', diagram, report, flags=re.M)
+    soup = BeautifulSoup(markdown.markdown(report, extensions=['tables', 'fenced_code']), 'html.parser')
+    allowed = {'p','h1','h2','h3','h4','h5','h6','ul','ol','li','table','thead','tbody','tr','th','td','blockquote','pre','code','strong','em','b','i','br','hr','a','del'}
+    nav = []
+    for tag in list(soup.find_all(True)):
+        if tag.parent is None:
+            continue
+        if tag.name in ('script','style','iframe','object','embed','svg','math','img','link','meta','base','form','input'):
+            tag.decompose()
+            continue
+        if tag.name not in allowed:
+            tag.unwrap()
+            continue
+        href = _url(tag.get('href')) if tag.name == 'a' else None
+        tag.attrs = {}
+        if href:
+            tag['href'] = href
+            tag['rel'] = 'noreferrer'
+        if tag.name in ('h1','h2','h3','h4'):
+            anchor = 'section-' + str(len(nav))
+            tag['id'] = anchor
+            nav.append('<a class="level-'+tag.name[1]+'" href="#'+anchor+'">'+html.escape(tag.get_text())+'</a>')
+    def figure(data, caption):
+        return '<figure><img src="data:image/png;base64,'+base64.b64encode(data).decode('ascii')+'"><figcaption>'+html.escape(caption)+'</figcaption></figure>'
+    for index, (data, caption) in enumerate(diagrams):
+        marker = soup.find('p', string='REPORTDIAGRAM'+str(index)+'END')
+        if marker:
+            marker.replace_with(BeautifulSoup(figure(data, caption), 'html.parser'))
+    figures = ''.join(figure(data, caption) for data, caption in pictures)
+    refs = ''.join('<li><a rel="noreferrer" href="'+html.escape(s['url'], quote=True)+'">'+html.escape(str(s.get('title') or s['url']))+'</a></li>' for s in sources if s.get('url'))
+    return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src data:; style-src &#39;unsafe-inline&#39;"><title>'+html.escape(title)+'</title><style>body{margin:0;background:#f6f1e5;color:#29251e;font:16px/1.8 system-ui,sans-serif;display:flex}nav{width:240px;padding:24px;position:sticky;top:0;height:95vh;overflow:auto;flex-shrink:0}nav a{display:block;color:#765d39;text-decoration:none}.level-3,.level-4{padding-left:16px}main{max-width:1040px;min-width:0;padding:32px;flex:1}h1,h2,h3{font-family:serif}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid #cfc3aa;padding:8px;min-width:100px}img{max-width:100%}pre{overflow:auto;background:#eee5d3;padding:16px}a{color:#9b462a}figure{margin:24px 0}@media(max-width:700px){body{display:block}nav{position:static;width:auto;height:auto;max-height:240px}main{padding:18px}}</style><nav>'+''.join(nav)+'</nav><main>'+str(soup)+figures+'<h2>资料来源</h2><ol>'+refs+'</ol></main></html>'
+
+
+def snapshot(native, node, task, destination):
+    parent = directory(destination)
+    report = task.get('report', '')
+    if not report.strip() or task.get('status') != 'completed':
+        raise StorageError('storage_report_unavailable')
+    if len(report.encode('utf-8')) > 2_000_000:
+        raise StorageError('storage_report_too_large')
+    plan_keys = ('query','purpose','region','date_from','date_to','hard_conditions','exclusions','outline','outline_tree','sources','report_type','language')
+    plan = {key: task['plan'][key] for key in plan_keys if key in task['plan']}
+    source_keys = ('title','platform','content','read_depth','published_at','retrieved_at')
+    sources = []
+    for source in task.get('sources', []):
+        item = {key: source[key] for key in source_keys if key in source}
+        item['url'] = _url(source.get('url'))
+        sources.append(item)
+    pictures = []
+    images = getattr(native, 'images', None)
+    if images:
+        rows = native.store.db.execute('SELECT data FROM native_image_requests WHERE task_id=?', (task['task_id'],)).fetchall()
+        for row in rows:
+            item = json.loads(row[0])
+            if item.get('status') != 'cached' or len(pictures) >= 12:
+                continue
+            try:
+                data = images.content(item['image_request_id'])
+                if data.startswith(b'\x89PNG\r\n\x1a\n') and len(data) <= 2 * 1024 * 1024:
+                    pictures.append((data, str(item.get('caption') or '来源配图')))
+            except (KeyError, OSError):
+                continue
+    title = re.sub(r'[^\w\u4e00-\u9fff-]+', '-', node['title'])[:40].strip('-') or 'research'
+    name = title + '-' + node['node_id'][:8] + '-v' + str(task.get('node_version') or 1) + '-' + task['task_id'][:8] + '-' + uuid.uuid4().hex[:12]
+    staging = Path(tempfile.mkdtemp(prefix='.agent-researcher-', dir=parent))
+    try:
+        files = {'report.md': report, 'report.html': render_html(report, node['title'], sources, pictures),
+                 'plan.json': json.dumps(plan, ensure_ascii=False, indent=2),
+                 'sources.json': json.dumps(sources, ensure_ascii=False, indent=2)}
+        for index, (data, _) in enumerate(pictures):
+            with (staging / ('image-'+str(index)+'.png')).open('xb') as handle:
+                handle.write(data)
+        for filename, content in files.items():
+            with (staging / filename).open('x', encoding='utf-8') as handle:
+                handle.write(content)
+                handle.flush()
+                os.fsync(handle.fileno())
+        if directory(destination) != parent:
+            raise StorageError('storage_redirected_path')
+        target = parent / name
+        if target.exists():
+            raise StorageError('storage_destination_exists')
+        os.rename(staging, target)
+        return str(target)
+    except OSError:
+        # Keep an incomplete private staging directory for inspection; never delete user files.
+        raise StorageError('storage_write_failed') from None

@@ -31,6 +31,10 @@ class NodeUpdate(Payload):
     category_id: str | None = None
 
 
+class ProjectStorageInput(Payload):
+    storage_dir: str | None = Field(default=None, max_length=2000)
+
+
 class RedoInput(Payload):
     base_task_id: str | None = None
     patch: dict = Field(default_factory=dict)
@@ -116,6 +120,69 @@ class NativeProjects:
     def _nodes(self):
         return [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_nodes')]
 
+    def storage(self, node_id, request):
+        from .native_project_storage import validate_directory, StorageError
+        with self.store.lock, self.store.db:
+            root = self._read('native_nodes', node_id)
+            if root['parent_id'] is not None:
+                raise NativeConflict('Storage is configured on the root project.')
+            try:
+                value = validate_directory(request.storage_dir) if request.storage_dir is not None else None
+            except StorageError:
+                raise
+            if value != root.get('storage_dir'):
+                root['storage_export'] = None
+            root['storage_dir'] = value
+            self._save_node(root)
+        return self.get(node_id)
+
+    def export_storage(self, node_id, task_id=None):
+        from .native_project_storage import snapshot, StorageError, validate_directory
+        import re
+        from pathlib import Path
+        with self.store.lock:
+            root = self._read('native_nodes', node_id)
+            if root['parent_id'] is not None:
+                raise NativeConflict('Storage is configured on the root project.')
+            if not root.get('storage_dir'):
+                raise NativeConflict('storage_not_configured')
+            result = {'node_id': node_id, 'status': 'empty', 'saved_count': 0, 'failed_count': 0, 'updated_at': now(), 'error': None}
+            try:
+                title = re.sub(r'[^\w\u4e00-\u9fff-]+', '-', root['title'])[:40].strip('-') or 'project'
+                destination = validate_directory(str(Path(root['storage_dir']) / (title + '-' + node_id[:8])))
+                for node in self._nodes():
+                    if node['root_id'] != node_id:
+                        continue
+                    for version in self._versions(node['node_id']):
+                        if not version['has_report'] or version['status'] != 'completed' or (task_id and version['task_id'] != task_id):
+                            continue
+                        try:
+                            task = self.native.get(version['task_id'])
+                            task['node_version'] = version['version']
+                            snapshot(self.native, node, task, destination)
+                            result['saved_count'] += 1
+                        except Exception as exc:
+                            result['failed_count'] += 1
+                            result['error'] = str(exc) if isinstance(exc, StorageError) else 'storage_write_failed'
+            except Exception as exc:
+                result['failed_count'] += 1
+                result['error'] = str(exc) if isinstance(exc, StorageError) else 'storage_write_failed'
+            result['status'] = ('partial' if result['saved_count'] else 'failed') if result['failed_count'] else ('saved' if result['saved_count'] else 'empty')
+            root['storage_export'] = result
+            with self.store.db:
+                self._save_node(root)
+            return result
+
+    def export_completed(self, task_id):
+        for node in self._nodes():
+            if self.deleted(node):
+                continue
+            if any(version['task_id'] == task_id for version in self._versions(node['node_id'])):
+                root = self._read('native_nodes', node['root_id'])
+                if root.get('storage_dir'):
+                    return self.export_storage(root['node_id'], task_id)
+                return
+
     def _save_node(self, node):
         node['updated_at'] = now()
         self.store.db.execute('UPDATE native_nodes SET data=? WHERE id=?', (json.dumps(node, ensure_ascii=False), node['node_id']))
@@ -198,6 +265,7 @@ class NativeProjects:
         pending_draft = max(pending, key=lambda draft: (draft['updated_at'], draft['draft_id'])) if pending else None
         root = self._read('native_nodes', node['root_id'])
         return {**node, 'category_id': root['category_id'], 'path': self._path(node),
+                'storage_dir': root.get('storage_dir'), 'storage_export': root.get('storage_export'),
                 'latest_readable': readable[-1] if readable else None,
                 'latest_task': latest_task,
                 'pending_draft': {key: pending_draft[key] for key in ('draft_id', 'version', 'created_at', 'updated_at')} if pending_draft else None,

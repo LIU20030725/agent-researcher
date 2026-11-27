@@ -20,7 +20,7 @@ from .codex_bridge import connection_status, start_report, CodexError
 from .codex_research import CodexResearchRequest, start_research
 from .native_research import NativeResearch, NativePlan, NativeStart, NativeConflict
 from .native_drafts import NativeDrafts, CreateNativeDraft, UpdateNativeDraft, StartNativeDraft
-from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput
+from .native_projects import NativeProjects, CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput, ProjectStorageInput
 from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .native_report_chat import NativeReportChat, ReportChatRequest
 from .native_platforms import platform_status
@@ -46,6 +46,7 @@ native_projects = NativeProjects(native_drafts)
 native_chat = NativeChat(native_drafts)
 native_report_chat = NativeReportChat(native)
 native_images = NativeImages(native)
+native.images = native_images
 native_patent_imports = NativePatentImports(native_drafts)
 
 
@@ -143,6 +144,20 @@ async def native_node_create(body: NodeInput):
 @app.post('/api/native/nodes/{node_id}/delete')
 async def native_node_delete(node_id: TaskId):
     return native_projects.delete(node_id)
+
+
+@app.post('/api/native/nodes/{node_id}/storage')
+async def native_node_storage(node_id: TaskId, body: ProjectStorageInput):
+    from .native_project_storage import StorageError
+    try:
+        return native_projects.storage(node_id, body)
+    except StorageError as exc:
+        return JSONResponse({'error': str(exc)}, status_code=422)
+
+
+@app.post('/api/native/nodes/{node_id}/storage/export')
+async def native_node_storage_export(node_id: TaskId):
+    return native_projects.export_storage(node_id)
 
 
 @app.get('/api/native/nodes/{node_id}')

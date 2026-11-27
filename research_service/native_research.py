@@ -288,6 +288,12 @@ class NativeResearch:
                 current['status'] = 'failed'
                 current['error'] = current['error'] or 'native_worker_incomplete'
                 self.save(current)
+            if current['status'] == 'completed' and getattr(self, 'projects', None):
+                try:
+                    self.projects.export_completed(task_id)
+                except Exception:
+                    # Local delivery cannot change a successfully generated report.
+                    self.event(task_id, 'storage_export_failed', error='storage_write_failed')
         except asyncio.CancelledError:
             if process and process.returncode is None:
                 try:
