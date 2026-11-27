@@ -33,7 +33,7 @@ export const fixListItemParagraphIssue = (htmlContent: string): string => {
 };
 
 // CommonMark rejects a closing strong delimiter after Chinese punctuation when
-// the next character is Han. Repair only literal text left by the parser;
+// the next character is a letter or number. Repair only literal text left by the parser;
 // escaped Markdown and code retain their original meaning.
 export function remarkChineseStrong() {
   return (tree: any, file: any) => {
@@ -44,7 +44,7 @@ export function remarkChineseStrong() {
         if (node.type !== 'text') { visit(node); return [node]; }
         const start = node.position?.start?.offset, end = node.position?.end?.offset;
         if (start == null || end == null || source.slice(start, end) !== node.value) return [node];
-        const pattern = /\*\*([^*\n]*[。！？；：，、）】》」』])\*\*(?=[\p{Script=Han}])/gu;
+        const pattern = /\*\*([^*\n]*[。！？；：，、）】》」』])\*\*(?=[\p{L}\p{N}])/gu;
         const parts: any[] = []; let cursor = 0;
         for (const match of node.value.matchAll(pattern)) {
           if (!/\p{Script=Han}/u.test(match[1])) continue;
