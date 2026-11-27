@@ -171,12 +171,24 @@ class NativeProjects:
             for category in categories:
                 category['root_count'] = sum(node['parent_id'] is None and node['category_id'] == category['category_id'] for node in nodes)
             selected = []
+            root_matches = {}
+            by_id = {node['node_id']: node for node in nodes}
             for node in nodes:
                 if not (q or favorites or recent) and node['parent_id']:
                     continue
                 if favorites and not node['favorite']:
                     continue
                 if recent and not node.get('last_opened_at'):
+                    continue
+                # The library is a collection of projects. A favorited/opened
+                # child makes its root visible, not a parallel child card.
+                # Search still returns each matching report with its full path.
+                if not q and (favorites or recent):
+                    root = by_id[node['root_id']]
+                    if category_id and root['category_id'] != category_id:
+                        continue
+                    order = (node.get('last_opened_at') or '') if recent else node['updated_at']
+                    root_matches[root['node_id']] = max(root_matches.get(root['node_id'], ''), order)
                     continue
                 summary = self._summary(node)
                 if category_id and summary['category_id'] != category_id:
@@ -191,7 +203,11 @@ class NativeProjects:
                     if q.casefold() not in '\n'.join([node['title'], *queries]).casefold():
                         continue
                 selected.append(summary)
-            selected.sort(key=lambda node: (node.get('last_opened_at') or '') if recent else node['updated_at'], reverse=True)
+            if not q and (favorites or recent):
+                selected = [self._summary(by_id[identity]) for identity in root_matches]
+                selected.sort(key=lambda node: root_matches[node['node_id']], reverse=True)
+            else:
+                selected.sort(key=lambda node: (node.get('last_opened_at') or '') if recent else node['updated_at'], reverse=True)
         return {'categories': categories, 'nodes': selected}
 
     def _base(self, node_id, task_id=None):
