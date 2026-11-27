@@ -36,10 +36,10 @@ def preview_links(result):
         output['report_url'] = origin + '/native?' + urlencode({'task_id': result['task_id'], **context})
     if output.get('report_url'):
         url, kind = output['report_url'], 'report_canvas'
-    elif output.get('project_url'):
-        url, kind = output['project_url'], 'project_canvas'
     elif output.get('draft_url'):
         url, kind = output['draft_url'], 'draft_preview'
+    elif output.get('project_url'):
+        url, kind = output['project_url'], 'project_canvas'
     elif valid(result.get('plan_id')):
         url, kind = origin + '/native/plans/' + result['plan_id'], 'plan_preview'
     elif 'nodes' in result and 'categories' in result:

@@ -102,7 +102,7 @@ def save_native_category(category: CategoryInput, category_id: str | None = None
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def create_native_node(node: NodeInput):
-    """Default entry for a new research: save its project root/child and draft, then open view_url (project canvas). draft_url opens its plan. No research dispatch."""
+    """Save a new root/child and its draft without research dispatch. Open view_url/draft_url for the plan preview and clarify in this Codex conversation; project_url is the separate research map. Confirm the saved version before starting."""
     return request('/api/native/nodes', node.model_dump(exclude_unset=True))
 
 
