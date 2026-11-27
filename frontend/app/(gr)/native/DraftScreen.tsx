@@ -202,13 +202,19 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
     const select = (event: Event) => {const value = (event as CustomEvent).detail; if (value !== 'codex' && value !== 'api') return; if (confirmation || launching || conversationActive) {event.preventDefault(); setError('当前方案正在处理或已确认，暂不能切换入口。'); return;} setProvider(value); try {localStorage.setItem('native-draft-provider:' + draftId, value);} catch {}};
     window.addEventListener('native-entry-select', select); return () => window.removeEventListener('native-entry-select', select);
   }, [confirmation, launching, conversationActive, draftId]);
-  const [hostShell,setHostShell]=useState(false);
+  const [hostShell,setHostShell]=useState(false),[handoffNotice,setHandoffNotice]=useState('');
   useEffect(()=>{setHostShell(window.parent!==window&&new URLSearchParams(window.location.search).get('host_bridge')==='1');},[]);
   useEffect(()=>{if(!hostShell||!draft)return;const notify=()=>window.parent.postMessage({type:'agent-researcher:plan-state',active:true,draftId:draft.draft_id,version:draft.version,hash:draft.plan_hash,dirty,saving:saving||launching||conversationActive||materialsBusy,conflict:conflict||!!saveError},'*');notify();const timer=setInterval(notify,5000);return()=>clearInterval(timer);},[hostShell,draft?.draft_id,draft?.version,draft?.plan_hash,dirty,saving,launching,conversationActive,materialsBusy,conflict,saveError]);
   useEffect(()=>{if(!hostShell)return;const unavailable=()=>window.parent.postMessage({type:'agent-researcher:plan-state',draftId,active:false},'*');window.addEventListener('pagehide',unavailable);return()=>{window.removeEventListener('pagehide',unavailable);unavailable();};},[hostShell,draftId]);
   const Container = embedded ? 'div' : 'main';
   const hostRequest = draft ? `请用 Agent Researcher 继续完善研究方案。草稿 ID：${draft.draft_id}。问题：${draft.plan.query}。先读取最新草稿，与我确认研究方向和层级提纲，再同步到方案预览；保留我手选的平台、深度、时间与地域，不自动开始调研。` : '';
   async function copyRequest() {try {await navigator.clipboard.writeText(hostRequest); setCopied(true); setCopyFailed(false);} catch {setCopyFailed(true);}}
+  function requestHandoff(){
+    if(!draft||dirty||saving||launching||conversationActive||materialsBusy||conflict||saveError||Object.keys(edits.current).length)return;
+    if(!hostShell){setHandoffNotice('当前页面未连接 Codex，请复制请求继续。');return;}
+    window.parent.postMessage({type:'agent-researcher:request-handoff',draftId:draft.draft_id,version:draft.version,hash:draft.plan_hash},'*');
+    setHandoffNotice('请在上方查看宿主发送状态。');
+  }
   function chooseProvider(value: 'codex' | 'api') {if (launching || conversationActive || confirmation) return; setProvider(value); try {localStorage.setItem('native-draft-provider:' + draftId, value); localStorage.setItem('native-entry-provider', value); window.dispatchEvent(new Event('native-entry-change'));} catch {}}
   return <Container className={embedded ? 'min-w-0' : 'mx-auto w-full max-w-[1320px] px-4 py-5 sm:px-7'}>
     <div className="mb-5 flex flex-wrap items-center gap-4 border-b border-ink/20 pb-4">
@@ -228,7 +234,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
       <div className={showConversation ? 'grid min-w-0 items-start gap-7 md:grid-cols-[minmax(250px,.8fr)_minmax(0,1.2fr)]' : 'mx-auto max-w-[900px]'}>
         {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || materialsBusy} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
         <section aria-label="研究方案预览" className="min-w-0 border border-ink/20 bg-paper-hi p-5 sm:p-7">
-          <p className="mb-3 text-[10px] tracking-[.15em] text-ink/45">研究方案</p><h2 className="break-words font-display text-2xl leading-relaxed">{plan.query || '研究问题待补充'}</h2>{plan.purpose && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink/65">{plan.purpose}</p>}
+          <p className="mb-3 text-[10px] tracking-[.15em] text-ink/45">研究方案</p><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="min-w-0 flex-1 basis-60 break-words font-display text-2xl leading-relaxed">{plan.query || '研究问题待补充'}</h2>{!showConversation && <button type="button" onClick={requestHandoff} disabled={dirty||saving||launching||conversationActive||materialsBusy||conflict||!!saveError} className="shrink-0 border border-rubric/40 px-3 py-2 text-xs text-rubric disabled:opacity-40">发送给 Codex</button>}</div>{handoffNotice && <p role="status" className="mt-2 text-xs text-ink/55">{handoffNotice}{!hostShell && <button type="button" onClick={copyRequest} className="ml-3 text-rubric underline underline-offset-4">{copied?'已复制':'复制请求'}</button>}</p>}{plan.purpose && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink/65">{plan.purpose}</p>}
           <div className="my-6" aria-live="polite" key={draft.version}><h3 className="mb-4 font-display text-lg">研究提纲</h3>{plan.outline.length || plan.outline_tree?.length ? <ResearchOutline outline={plan.outline} tree={plan.outline_tree} compact/> : <p className="border border-dashed border-ink/20 px-5 py-10 text-center text-sm text-ink/55">对话确认后，研究提纲同步到这里。</p>}</div>
           {(!!plan.hard_conditions.length || !!plan.exclusions.length) && <details className="mb-6 text-xs text-ink/65"><summary className="cursor-pointer">研究要求与边界</summary>{!!plan.hard_conditions.length && <ul className="mt-3 list-disc space-y-2 pl-4">{plan.hard_conditions.map((s,i) => <li key={i}>{s}</li>)}</ul>}{!!plan.exclusions.length && <p className="mt-3 leading-relaxed">不包含：{plan.exclusions.join('；')}</p>}</details>}
           <div className="space-y-5 border-t border-ink/20 pt-5">
