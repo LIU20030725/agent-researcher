@@ -13,7 +13,7 @@ async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const nativeRead=['/api/native/api-status','/api/native/platforms'].includes(path)||(draftCollection&&req.method==='GET')||/^\/api\/native\/(?:plans|tasks|drafts)\/[a-f0-9]{32}$/.test(path);
  const nativeWrite=path==='/api/native/plans'||(draftCollection&&req.method==='POST')||/^\/api\/native\/(?:plans|drafts)\/[a-f0-9]{32}\/start$/.test(path)||/^\/api\/native\/drafts\/[a-f0-9]{32}\/update$/.test(path)||/^\/api\/native\/tasks\/[a-f0-9]{32}\/(?:cancel|continue|pause|resume)$/.test(path);
  const projectRead=path==='/api/native/library'||/^\/api\/native\/nodes\/[a-f0-9]{32}(?:\/tree)?$/.test(path);
- const projectWrite=/^\/api\/native\/(?:categories|nodes)$/.test(path)||/^\/api\/native\/categories\/[a-f0-9]{32}\/update$/.test(path)||/^\/api\/native\/nodes\/[a-f0-9]{32}\/(?:update|open|drafts|import|summaries)$/.test(path);
+ const projectWrite=/^\/api\/native\/(?:categories|nodes)$/.test(path)||/^\/api\/native\/categories\/[a-f0-9]{32}\/(?:update|delete)$/.test(path)||/^\/api\/native\/nodes\/[a-f0-9]{32}\/(?:update|open|drafts|import|summaries)$/.test(path);
  const reportTurnsCollection=/^\/api\/native\/tasks\/[a-f0-9]{32}\/report-turns$/.test(path);
  const reportChatRead=(reportTurnsCollection&&req.method==='GET')||/^\/api\/native\/report-turns\/[a-f0-9]{32}$/.test(path);
  const reportChatWrite=(reportTurnsCollection&&req.method==='POST')||/^\/api\/native\/report-turns\/[a-f0-9]{32}\/cancel$/.test(path);
