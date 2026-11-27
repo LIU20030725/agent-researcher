@@ -29,9 +29,9 @@ def prepare_payload(draft_id, version, expected_hash):
     return {'draft_id': draft_id, 'version': version, 'hash': expected_hash,
             'message': '请在当前会话继续完善这份研究方案。先读取最新持久化草稿，保留用户手选的平台、深度、时间和地域；版本变更时重新核对，不启动调研。\n草稿：'+draft_id+'\n版本：'+str(version)+'\n方案 hash：'+expected_hash+'\n研究问题：'+str(saved['plan']['query'])}
 
-HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Researcher</title><style>body{margin:0;background:#f6f1e5;color:#29251e;font:14px/1.5 system-ui}.handoff{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;border-bottom:1px solid #d8ccb5}button{font:inherit;background:#f8f3e8;border:1px solid #bdae93;padding:6px 14px;color:#8e4028;cursor:pointer}button:disabled{opacity:.5;cursor:default}iframe{display:block;width:100%;height:85vh;border:0}</style><div class="handoff"><span id="status">正在连接当前会话</span><button id="send" disabled>在 Codex 中完善方案</button></div><iframe id="plan" title="研究方案"></iframe><script>
+HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Researcher</title><style>body{margin:0;background:#f6f1e5;color:#29251e;font:14px/1.5 system-ui}.handoff{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;border-bottom:1px solid #d8ccb5}button{font:inherit;background:#f8f3e8;border:1px solid #bdae93;padding:6px 14px;color:#8e4028;cursor:pointer}button:disabled{opacity:.5;cursor:default}iframe{display:block;width:100%;height:85vh;border:0}</style><div class="handoff"><span id="status">正在连接当前会话</span></div><iframe id="plan" title="研究方案"></iframe><script>
 (()=>{'use strict';
- const ORIGIN='http://127.0.0.1:3100',frame=document.getElementById('plan'),label=document.getElementById('status'),button=document.getElementById('send');
+ const ORIGIN='http://127.0.0.1:3100',frame=document.getElementById('plan'),label=document.getElementById('status');
  const pending=new Map(),attempts=new Map();let hostReady=false,canSend=false,bound=null,hostOrigin=null,state=null,inflight=false,lastState=0;
  const target=()=>hostOrigin&&hostOrigin!=='null'?hostOrigin:'*';
  function rpc(method,params){return new Promise((resolve,reject)=>{const id=crypto.randomUUID();const timer=setTimeout(()=>{pending.delete(id);reject(new Error('timeout'));},12000);pending.set(id,{resolve,reject,timer});window.parent.postMessage({jsonrpc:'2.0',id,method,params},target());});}
@@ -41,7 +41,7 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
  function remember(key,value){if(value)attempts.set(key,value);else attempts.delete(key);try{const k='research-handoff:'+bound.binding_id+':'+key;if(value)sessionStorage.setItem(k,value);else sessionStorage.removeItem(k);}catch{}}
  function ready(){return hostReady&&canSend&&bound&&state&&state.active===true&&state.dirty===false&&state.saving===false&&state.conflict===false&&Date.now()-lastState<12000;}
  function update(){
-  const prior=bound&&state?remembered(keyOf(state)):null;button.disabled=!!inflight||!ready()||!!prior;
+  const prior=bound&&state?remembered(keyOf(state)):null;
   if(inflight){label.textContent='发送中';return;}
   if(!hostReady)return;
   if(!canSend){label.textContent='宿主暂不支持发送消息';return;}
@@ -60,12 +60,14 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
    if(d.id&&pending.has(d.id)){const p=pending.get(d.id);pending.delete(d.id);clearTimeout(p.timer);if(d.error)p.reject(new Error('host_rejected'));else p.resolve({value:d.result,origin:event.origin});return;}
    if(hostReady&&d.method==='ui/notifications/tool-result')bind(result(d.params));return;
   }
-  if(event.source!==frame.contentWindow||event.origin!==ORIGIN||!bound||d.draftId!==bound.draft_id||d.type!=='agent-researcher:plan-state')return;
+  if(event.source!==frame.contentWindow||event.origin!==ORIGIN||!bound||d.draftId!==bound.draft_id)return;
+  if(d.type==='agent-researcher:request-handoff'){if(ready()&&d.version===state.version&&d.hash===state.hash)void sendHandoff();return;}
+  if(d.type!=='agent-researcher:plan-state')return;
   if(d.active===false){state=null;update();return;}
   if(!Number.isSafeInteger(d.version)||d.version<1||!/^[a-f0-9]{64}$/.test(d.hash||''))return;
   state=d;lastState=Date.now();update();
  });
- button.addEventListener('click',async()=>{
+ async function sendHandoff(){
   if(inflight||!ready())return;const ref={version:state.version,hash:state.hash},key=keyOf(ref);if(remembered(key))return;
   inflight=true;remember(key,'sending');label.textContent='发送中';update();let sending=false;
   try{
@@ -80,7 +82,7 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
    if(!sending){remember(key,null);label.textContent='方案未发送，请检查已保存的最新方案后重试';}
    else{remember(key,error.message==='timeout'?'unknown':'failed');label.textContent=error.message==='timeout'?'发送结果未知，请查看当前会话':'宿主未接收，请查看当前会话';}
   }finally{inflight=false;update();}
- });
+ }
  setInterval(update,2000);
  if(window.parent===window){label.textContent='请从 Codex 插件打开此方案';return;}
  rpc('ui/initialize',{appInfo:{name:'Agent Researcher',version:'0.1.0'},appCapabilities:{availableDisplayModes:['inline','fullscreen']},protocolVersion:'2026-01-26'}).then(({value:r,origin})=>{

@@ -1,6 +1,6 @@
 {
   "name": "codex-research-local",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "跨平台调研与可视化报告",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",
