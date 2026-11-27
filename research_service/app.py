@@ -127,6 +127,14 @@ async def native_category_update(category_id: TaskId, body: CategoryInput):
     return native_projects.category(body, category_id)
 
 
+@app.post('/api/native/categories/{category_id}/delete')
+async def native_category_delete(category_id: TaskId):
+    try:
+        return native_projects.delete_category(category_id)
+    except KeyError:
+        return JSONResponse({'error': 'Category not found'}, status_code=404)
+
+
 @app.post('/api/native/nodes', status_code=201)
 async def native_node_create(body: NodeInput):
     return native_projects.create(body)

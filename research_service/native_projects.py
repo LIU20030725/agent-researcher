@@ -105,6 +105,18 @@ class NativeProjects:
             self.store.db.execute('INSERT OR REPLACE INTO native_categories VALUES (?,?)', (row['category_id'], json.dumps(row, ensure_ascii=False)))
         return row
 
+    def delete_category(self, category_id):
+        with self.store.lock, self.store.db:
+            self._read('native_categories', category_id)
+            moved = 0
+            for node in self._nodes():
+                if node['parent_id'] is None and node['category_id'] == category_id:
+                    node['category_id'] = None
+                    self._save_node(node)
+                    moved += 1
+            self.store.db.execute('DELETE FROM native_categories WHERE id=?', (category_id,))
+        return {'category_id': category_id, 'deleted': True, 'moved_root_count': moved}
+
     def _path(self, node):
         path, visited = [], set()
         while node:

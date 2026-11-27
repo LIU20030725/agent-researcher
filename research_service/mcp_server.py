@@ -100,6 +100,12 @@ def save_native_category(category: CategoryInput, category_id: str | None = None
     return request(path, category.model_dump())
 
 
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False))
+def delete_native_category(category_id: str):
+    """Delete only the category; move its root projects to uncategorized and preserve all research, descendants and reports. Missing categories return 404."""
+    return request('/api/native/categories/' + native_id(category_id) + '/delete', {})
+
+
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def create_native_node(node: NodeInput):
     """Save a new root/child and its draft without research dispatch. Open view_url/draft_url for the plan preview and clarify in this Codex conversation; project_url is the separate research map. Confirm the saved version before starting."""
