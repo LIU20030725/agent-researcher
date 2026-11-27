@@ -32,6 +32,36 @@ export const fixListItemParagraphIssue = (htmlContent: string): string => {
   );
 };
 
+// CommonMark rejects a closing strong delimiter after Chinese punctuation when
+// the next character is Han. Repair only literal text left by the parser;
+// escaped Markdown and code retain their original meaning.
+export function remarkChineseStrong() {
+  return (tree: any, file: any) => {
+    const source = String(file);
+    function visit(parent: any) {
+      if (!Array.isArray(parent.children)) return;
+      parent.children = parent.children.flatMap((node: any) => {
+        if (node.type !== 'text') { visit(node); return [node]; }
+        const start = node.position?.start?.offset, end = node.position?.end?.offset;
+        if (start == null || end == null || source.slice(start, end) !== node.value) return [node];
+        const pattern = /\*\*([^*\n]*[。！？；：，、）】》」』])\*\*(?=[\p{Script=Han}])/gu;
+        const parts: any[] = []; let cursor = 0;
+        for (const match of node.value.matchAll(pattern)) {
+          if (!/\p{Script=Han}/u.test(match[1])) continue;
+          const index = match.index!;
+          if (index > cursor) parts.push({type: 'text', value: node.value.slice(cursor, index)});
+          parts.push({type: 'strong', children: [{type: 'text', value: match[1]}]});
+          cursor = index + match[0].length;
+        }
+        if (!parts.length) return [node];
+        if (cursor < node.value.length) parts.push({type: 'text', value: node.value.slice(cursor)});
+        return parts;
+      });
+    }
+    visit(tree);
+  };
+}
+
 /**
  * Converts markdown to HTML with GitHub Flavored Markdown support and adds target="_blank" to links
  * @param markdown - The markdown content to convert
@@ -41,6 +71,7 @@ export const markdownToHtml = async (markdown: Compatible | string, numberFor?: 
   try {
     const result = await remark()
       .use(remarkGfm) // Add GitHub Flavored Markdown support (tables, strikethrough, etc.)
+      .use(remarkChineseStrong)
       .use(html, { sanitize: false })
       .process(markdown);
     
