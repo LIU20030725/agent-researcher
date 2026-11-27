@@ -341,5 +341,9 @@ for _name in ('create_research', 'revise_research', 'resume_research', 'pause_na
 
 
 
+from .native_handoff_bridge import install_bridge
+install_bridge(mcp)
+
+
 if __name__ == '__main__':
     mcp.run(transport='stdio')

@@ -7,6 +7,14 @@ This workflow is bundled inside Agent Researcher alongside its real MCP server a
 
 ## Native GPT Researcher workflow (baseline 044, final interaction 055)
 
+### Continue the current conversation from the plan (PRD 2.1)
+
+- After saving or locating a project draft, prefer `open_research_plan(draft_id)` to render its existing Next plan page inside the MCP App. The trusted App header contains “在 Codex 中完善方案”; opening the tool itself never sends a message or starts research. A normal `draft_url` opened in a browser is a preview, not an authenticated host bridge.
+- `probe_research_host` only checks MCP Apps handshake support. Neither advertised capabilities nor a local mock proves that this desktop can receive the message; verify the actual current chat. If the tools are not loaded, request reloading this chat/plugin without creating a replacement chat or using `codex queue` as a substitute.
+- Handoff is available only after actual host initialization advertises text messages and tool proxy support. The App checks the latest saved draft version/hash before user-triggered `ui/message`. “宿主已接收” means accepted by the host, not processed by the agent. An unknown delivery must not be automatically resent. Unsupported hosts retain ordinary preview/copy fallback and must not be called connected.
+- On receipt, read the named draft again, preserve manual platform/depth/date/region choices, and continue clarification in this same chat. Do not start research merely because the handoff arrived. Research still requires confirmation of the fixed saved version.
+
+
 ### Open the saved plan preview first
 
 - For a new research topic, use `create_native_node(node={title,plan})` to create its root and versioned draft together. For a new direction under an existing report, supply its actual `parent_id` and fixed `base_task_id`. Do not create an unassigned `create_native_draft` as the default entry, and do not present the project-library list as the research canvas.
