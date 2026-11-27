@@ -1,4 +1,4 @@
-﻿﻿param(
+﻿param(
     [switch]$VerifiedBuild,
     [switch]$CanvasBuild,
     [ValidateSet('.next', '.next-verify', '.next-codex027', '.next-native', '.next-canvas045', '.next-agent046', '.next-canvas047', '.next-canvas048', '.next-canvas049', '.next-canvas050', '.next-canvas051', '.next-canvas052', '.next-canvas053', '.next-canvas054', '.next-canvas055')]
@@ -51,14 +51,21 @@ if ($listeners.Count -gt 0) {
         $ownerName = if ($owner) { $owner.ProcessName } else { '进程已退出或不可查询' }
         Write-Host ('占用 PID：' + $ownerId + '；进程名：' + $ownerName)
     }
+    $runningMatches = $false
     try {
         $runningManifest = Invoke-WebRequest -UseBasicParsing -Uri ('http://127.0.0.1:3100/_next/static/' + $selectedBuildId + '/_buildManifest.js') -TimeoutSec 5
         $expectedManifest = Get-Content -LiteralPath $runtimeManifestPath -Raw
         if ($runningManifest.StatusCode -eq 200 -and $runningManifest.Content.Trim() -eq $expectedManifest.Trim()) {
+            $runningMatches = $true
             Write-Host '运行版本检查：当前服务已加载所选构建，无需再次启动。'
         } else { Write-Host '运行版本检查：当前服务与所选构建不一致，请切换旧前端。' }
     } catch { Write-Host '运行版本检查：无法确认当前服务已加载所选构建；可能是旧版本或其他服务。' }
-    Write-Host '请先确认上述 PID 属于你要停止的旧前端，在其终端按 Ctrl+C；确认端口释放后重新运行本脚本。不会自动终止任何进程。'
+    if ($CheckOnly) {
+        Write-Host '只读检查结束；未启动、停止或切换任何服务。'
+        if ($runningMatches) { exit 0 }
+        exit 1
+    }
+    if (-not $runningMatches) { Write-Host '请先确认上述 PID 属于你要停止的旧前端，在其终端按 Ctrl+C；确认端口释放后重新运行本脚本。不会自动终止任何进程。' }
     exit 1
 }
 
