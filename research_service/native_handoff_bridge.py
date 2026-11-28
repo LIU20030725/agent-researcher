@@ -52,7 +52,7 @@ def prepare_payload(draft_id, version, expected_hash):
 def plan_resource():
     if not APP_FILE.is_file():
         raise RuntimeError('Research MCP App has not been built. Run the MCP App frontend build before opening it.')
-    return APP_FILE.read_text(encoding='utf-8')
+    return APP_FILE.read_bytes().decode('utf-8')
 
 
 def annotations(name):
