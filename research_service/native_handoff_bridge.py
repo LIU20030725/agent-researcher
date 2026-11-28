@@ -15,7 +15,7 @@ def request(path, data=None):
     from .mcp_server import request as service_request
     return service_request(path, data)
 
-URI = 'ui://agent-researcher/research-plan-v4'
+URI = 'ui://agent-researcher/research-plan-v5'
 from .native_preview import preview_origin
 ORIGIN = preview_origin()
 
@@ -178,7 +178,7 @@ def read_saved_research_plan(draft_id: str):
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def open_research_home(ctx: Context):
     """Open a current-chat connected entry to the existing project homepage. User clicks Open homepage to pair this tab; no research starts."""
-    return {'home': True}
+    return {'home': True, 'ui_revision': 5}
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
