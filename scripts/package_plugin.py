@@ -22,6 +22,10 @@ def source_snapshot(root):
         files[target]=path.read_bytes()
     if 'source/research_service/mcp_server.py' not in files and not any('mcp' in n for n in files):
         raise ValueError('Missing MCP source')
+    app_html = root / 'frontend/mcp-app/dist/index.html'
+    if not app_html.is_file() or app_html.is_symlink() or not app_html.resolve().is_relative_to(root):
+        raise ValueError('Build the self-contained research MCP App before packaging')
+    files['source/frontend/mcp-app/dist/index.html'] = app_html.read_bytes()
     manifest=json.loads((root/'.codex-plugin/plugin.json').read_text(encoding='utf-8-sig'))
     for key in ('logo', 'logoDark', 'composerIcon', 'composerIconDark'):
         asset=manifest.get('interface', {}).get(key)
