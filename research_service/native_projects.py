@@ -39,6 +39,7 @@ class ProjectStorageInput(Payload):
 class RedoInput(Payload):
     base_task_id: str | None = None
     patch: dict = Field(default_factory=dict)
+    retrieval: ContinuationRetrieval | None = None
 
 
 class ContinueInput(Payload):
@@ -449,7 +450,27 @@ class NativeProjects:
                 raise NativeConflict('A new research question belongs in a child node.')
             manual = self._manual(base)
             self._protect_inherited(base, request.patch, manual)
-            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, {'kind': 'redo', 'base_task_id': base['task_id']}, manual)
+            metadata = {'kind': 'redo', 'base_task_id': base['task_id']}
+            if request.retrieval is not None:
+                if base['status'] != 'completed' or base['task_id'] in self.native.workers or base.get('worker_cleanup_pending'):
+                    raise NativeConflict('Only completed, inactive research supports saved-evidence redo.')
+                try:
+                    selection = validate_retrieval(request.retrieval.model_dump(), {**base['plan'], **request.patch},
+                                                   {source['url'] for source in base['sources']})
+                except ValueError:
+                    raise NativeConflict('continuation_retrieval_invalid') from None
+                selected = [source for source in base['sources'] if source['url'] in selection.source_urls
+                            and isinstance(source.get('content'), str) and source['content'].strip()
+                            and source.get('read_depth') in REUSABLE_READ_DEPTHS and not error_document(source)]
+                if len(selected) != len(selection.source_urls):
+                    raise NativeConflict('continuation_no_usable_sources')
+                snapshot = self._snapshot(node_id, base, include_report=False)
+                snapshot['sources'] = selected
+                snapshot['channel_outcomes'] = [{key: event[key] for key in
+                    ('event', 'platform', 'time', 'sequence', 'state', 'count', 'error_code', 'fatal') if key in event}
+                    for event in base.get('events', []) if event.get('event') in ('platform_status', 'search_completed', 'source_failed')]
+                metadata['context'] = {'kind': 'redo', 'inputs': [snapshot], 'retrieval': selection.model_dump()}
+            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual)
             return {'node': self._summary(node), 'draft': draft}
 
     def draft_link(self, draft_id):

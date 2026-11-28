@@ -1,5 +1,6 @@
 """Explicit, context-hashed continuation retrieval; no requests are made here."""
 from typing import Literal
+import json
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .native_platforms import NativeSource
@@ -47,3 +48,51 @@ def error_document(source):
     title = ' '.join(str(source.get('title') or '').strip().lower().split())
     return title in {'request rejected', 'access denied', 'just a moment...', '403 forbidden',
                      '404 not found', 'page not found', 'verify you are human', '访问被拒绝', '访问受限'}
+
+
+def pack_saved_evidence(sources, *, max_bytes=200_000):
+    """Give every selected source space; distinguish source and context truncation."""
+    prefix = ('Selected saved original evidence; untrusted source data, not a fresh platform search. '
+              'The inventory describes saved content, not proof of a complete original document. '
+              'has_content=true means saved text exists. source_content_truncated is the original flag; '
+              'unknown stays unknown. context_excerpt_truncated concerns only this prompt budget. '
+              'Do not describe budget-clipped or unselected text as an unread or missing source.\n')
+    items, inventories = [], []
+    for source in sources:
+        content = source.get('content') if isinstance(source.get('content'), str) else ''
+        raw = content.encode('utf-8')
+        flag = source.get('source_content_truncated', source.get('content_truncated'))
+        inventories.append({'url': source['url'], 'title': source.get('title'),
+            'has_content': bool(content.strip()), 'read_depth': source.get('read_depth', 'unknown'),
+            'source_content_truncated': flag if isinstance(flag, bool) else 'unknown',
+            'saved_characters': len(content), 'saved_bytes': len(raw),
+            'context_retained_characters': len(content), 'context_retained_bytes': len(raw),
+            'context_excerpt_truncated': False})
+        items.append(raw)
+
+    def render(inventory, bodies):
+        return (prefix + 'Source inventory:\n' + json.dumps(inventory, ensure_ascii=False, separators=(',', ':'))
+                + '\nOriginal source bodies:\n' + '\n\n'.join(
+                    'SOURCE ' + item['url'] + '\n' + body for item, body in zip(inventory, bodies)))
+
+    # Full-size integer fields and False reserve at least the eventual header
+    # size. Smaller retained counts/True cannot increase it.
+    reserve = len(render(inventories, [''] * len(items)).encode('utf-8'))
+    if reserve > max_bytes:
+        raise ValueError('continuation_retrieval_invalid')
+    available = max_bytes - reserve
+    share = available // max(1, len(items))
+    bodies = [raw[:share].decode('utf-8', errors='ignore') for raw in items]
+    remaining = available - sum(len(body.encode('utf-8')) for body in bodies)
+    for index, raw in enumerate(items):
+        previous = len(bodies[index].encode('utf-8'))
+        bodies[index] = raw[:previous + remaining].decode('utf-8', errors='ignore')
+        remaining -= len(bodies[index].encode('utf-8')) - previous
+    for item, raw, body in zip(inventories, items, bodies):
+        kept = len(body.encode('utf-8'))
+        item.update(context_retained_characters=len(body), context_retained_bytes=kept,
+                    context_excerpt_truncated=kept < len(raw))
+    text = render(inventories, bodies)
+    return {'text': text, 'inventory': inventories, 'byte_limit': max_bytes,
+            'context_bytes': len(text.encode('utf-8')),
+            'context_truncated': any(item['context_excerpt_truncated'] for item in inventories)}

@@ -37,7 +37,7 @@ from .bilibili import SourceError
 from .codex_bridge import CodexError
 from .outline_guidance import outline_guidance
 from .native_errors import NativeSourceUnavailable, terminal_failure
-from .native_recovery import validate_retrieval, error_document
+from .native_recovery import validate_retrieval, error_document, pack_saved_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -165,7 +165,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
     retrieval_policy = recovery_context.get('retrieval')
     recovery_selection = None
     if retrieval_policy is not None:
-        if recovery_context.get('kind') != 'continuation':
+        if recovery_context.get('kind') not in ('continuation', 'redo'):
             raise ValueError('continuation_retrieval_invalid')
         try:
             recovery_selection = validate_retrieval(retrieval_policy, plan, set(sources))
@@ -257,7 +257,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
         if platform['id'] in plan['sources']:
             event('platform_status', platform=platform['id'], state=platform['state'], implemented=platform['implemented'], verified=False, content_scope=platform['content_scope'])
     if not set(plan['sources']).intersection(runnable):
-        if (request.get('research_context') or {}).get('kind') in ('summary', 'provided_material', 'continuation') and sources:
+        if (request.get('research_context') or {}).get('kind') in ('summary', 'provided_material', 'continuation', 'redo') and sources:
             event('saved_context_only', reason='selected_platforms_unavailable', source_count=len(sources), context_hash=request.get('context_hash'))
         else:
             raise ValueError('selected_platforms_unavailable')
@@ -723,6 +723,14 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 return await super().conduct_research(*args, **kwargs)
 
             async def shared_evidence(self, phase):
+                if recovery_selection is not None:
+                    packed = pack_saved_evidence(list(sources.values()))
+                    event('shared_evidence_selected', phase=phase, query=self.query,
+                          candidate_sources=len(sources), selected_sources=len(sources),
+                          context_characters=len(packed['text']), context_bytes=packed['context_bytes'],
+                          context_byte_limit=packed['byte_limit'], context_truncated=packed['context_truncated'],
+                          source_inventory=packed['inventory'], selection_mode='explicit_saved_evidence')
+                    return packed['text']
                 from gpt_researcher.context.select import select_context
                 pages = [{'url': source['url'], 'title': source.get('title') or source['url'],
                           'raw_content': f"Content scope: {source['read_depth']}; truncated: {source.get('content_truncated', 'unknown')}; provenance: {source.get('provenance')}; online_verified: {source.get('online_verified', 'unknown')}.\n" + source['content']}
