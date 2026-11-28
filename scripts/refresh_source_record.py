@@ -11,6 +11,10 @@ from pathlib import Path
 import subprocess
 import sys
 
+if not sys.flags.isolated:
+    raise SystemExit('Run the prepared Python with -I to exclude user-site packages and PYTHONPATH.')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from dependency_provenance import environment, pins, sha, source_files, validate_upstream, verify_versions
 
 
