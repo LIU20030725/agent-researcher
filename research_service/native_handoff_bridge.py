@@ -11,11 +11,11 @@ def native_id(value):
     return value
 
 
-def request(path):
+def request(path, data=None):
     from .mcp_server import request as service_request
-    return service_request(path)
+    return service_request(path, data)
 
-URI = 'ui://agent-researcher/research-plan-v2'
+URI = 'ui://agent-researcher/research-plan-v3'
 from .native_preview import preview_origin
 ORIGIN = preview_origin()
 
@@ -36,7 +36,7 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
  const cardTitle=document.createElement('h2'),cardHeader=document.createElement('div'),sendButton=document.createElement('button'),summary=document.createElement('div'),outline=document.createElement('ol'),editButton=document.createElement('button'),retryButton=document.createElement('button');
  cardHeader.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap';cardTitle.style.cssText='font:400 25px/1.5 Georgia,serif;margin:0';sendButton.textContent='发送给 Codex';editButton.textContent='编辑完整方案';cardHeader.append(cardTitle,sendButton);card.append(cardHeader,summary,outline,editButton);
  retryButton.textContent='重试读取';retryButton.hidden=true;card.append(retryButton);
- const pending=new Map(),attempts=new Map();let hostReady=false,canSend=false,bound=null,hostOrigin=null,state=null,inflight=false,lastState=0,everFrame=false,fallbackActive=false,fallbackLoading=false,readError='';
+ const pending=new Map(),attempts=new Map();let hostReady=false,canSend=false,bound=null,hostOrigin=null,state=null,inflight=false,lastState=0,everFrame=false,fallbackActive=false,fallbackLoading=false,readError='',homeMode=false;
  const target=()=>hostOrigin&&hostOrigin!=='null'?hostOrigin:'*';
  function rpc(method,params){return new Promise((resolve,reject)=>{const id=crypto.randomUUID();const timer=setTimeout(()=>{pending.delete(id);reject(new Error('timeout'));},12000);pending.set(id,{resolve,reject,timer});window.parent.postMessage({jsonrpc:'2.0',id,method,params},target());});}
  function notify(method,params){window.parent.postMessage({jsonrpc:'2.0',method,params},target());}
@@ -53,12 +53,13 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
   if(!canSend){label.textContent='宿主暂不支持发送消息';return;}
   if(readError){label.textContent=readError;return;}
   if(prior){label.textContent=prior==='received'?'宿主已接收':prior==='failed'?'宿主未接收，请查看当前会话':'发送结果未知，请查看当前会话';return;}
+  if(homeMode){label.textContent='打开主页后，可将方案发送到当前会话。';return;}
   if(!ready()){label.textContent='等待方案保存或页面连接';return;}
   if(!label.textContent.startsWith('方案未发送'))label.textContent=fallbackActive?'嵌入预览不可用，已显示保存的方案':'在当前会话中继续完善方案';
  }
 
  function result(d){if(d?.structuredContent)return d.structuredContent;for(const item of d?.content||[]){if(item.type==='text'){try{return JSON.parse(item.text);}catch{}}}return null;}
- function bind(data){if(!data||!/^[a-f0-9]{32}$/.test(data.draft_id)||!/^[a-f0-9]{32}$/.test(data.binding_id||'')||bound)return;bound=data;const u=new URL('/native/drafts/'+data.draft_id,ORIGIN);u.searchParams.set('host_bridge','1');if(/^[a-f0-9]{32}$/.test(data.root_id||''))u.searchParams.set('root_id',data.root_id);if(/^[a-f0-9]{32}$/.test(data.node_id||''))u.searchParams.set('node_id',data.node_id);frame.src=u.href;setTimeout(()=>{if(!everFrame)void loadSaved();},12000);}
+ function bind(data){if(data?.home===true){showHome();return;}if(!data||!/^[a-f0-9]{32}$/.test(data.draft_id)||!/^[a-f0-9]{32}$/.test(data.binding_id||'')||bound)return;bound=data;const u=new URL('/native/drafts/'+data.draft_id,ORIGIN);u.searchParams.set('host_bridge','1');if(/^[a-f0-9]{32}$/.test(data.root_id||''))u.searchParams.set('root_id',data.root_id);if(/^[a-f0-9]{32}$/.test(data.node_id||''))u.searchParams.set('node_id',data.node_id);frame.src=u.href;setTimeout(()=>{if(!everFrame)void loadSaved();},12000);}
  async function loadSaved(){
   if(!bound||!hostReady||everFrame||fallbackLoading)return;fallbackLoading=true;readError='';update();
   try{const reply=await rpc('tools/call',{name:'read_saved_research_plan',arguments:{draft_id:bound.draft_id}});if(reply.value?.isError)throw new Error('read_failed');const saved=result(reply.value);
@@ -114,13 +115,16 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
 })();
 </script></html>'''
 
+from .native_relay_app import RELAY_SCRIPT
+HTML = HTML.replace(' setInterval(update,2000);', RELAY_SCRIPT + '\n setInterval(update,2000);')
+
 HTML = HTML.replace("'http://127.0.0.1:3100'", json.dumps(ORIGIN))
 
 class BridgeServer(FastMCP):
     async def list_tools(self):
         items = await super().list_tools()
         for item in items:
-            item.model_extra['_meta'] = {'ui': {'visibility': ['app']}} if item.name in ('prepare_research_handoff', 'read_saved_research_plan') else {'ui': {'resourceUri': URI, 'visibility': ['model', 'app']}}
+            item.model_extra['_meta'] = {'ui': {'visibility': ['app']}} if item.name in ('prepare_research_handoff', 'read_saved_research_plan', 'create_research_home_pair', 'poll_research_home', 'ack_research_home') else {'ui': {'resourceUri': URI, 'visibility': ['model', 'app']}}
         return items
 
     async def list_resources(self):
@@ -171,6 +175,34 @@ def read_saved_research_plan(draft_id: str):
     return {'draft_id': draft_id, 'version': saved['version'], 'hash': saved['plan_hash'],
             'plan': saved['plan'], 'platform_labels': [labels.get(key, key) for key in saved['plan'].get('sources', [])]}
 
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def open_research_home(ctx: Context):
+    """Open a current-chat connected entry to the existing project homepage. User clicks Open homepage to pair this tab; no research starts."""
+    return {'home': True}
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def create_research_home_pair():
+    """Create a single-use, 60-second homepage pairing code. App-only receiver secret stays in this MCP App."""
+    return request('/api/native/relay/create', {})
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def poll_research_home(receiver_token: str):
+    """Refresh this receiver's 20-second lease and claim at most one explicitly queued request. Claimed requests are never replayed."""
+    if not re.fullmatch('[a-f0-9]{64}', receiver_token):
+        raise ValueError('Invalid receiver capability.')
+    return request('/api/native/relay/poll', {'receiver_token': receiver_token})
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def ack_research_home(receiver_token: str, request_id: str, outcome: str):
+    """Record the actual host response for this receiver's claimed request. Unknown is terminal and never replayed."""
+    if not re.fullmatch('[a-f0-9]{64}', receiver_token) or outcome not in ('received', 'failed', 'unknown'):
+        raise ValueError('Invalid acknowledgement.')
+    return request('/api/native/relay/ack', {'receiver_token':receiver_token, 'request_id':native_id(request_id), 'outcome':outcome})
+
+
 for tool in mcp._tool_manager.list_tools():
     tool.fn_metadata.arg_model.model_config['extra'] = 'forbid'
     tool.fn_metadata.arg_model.model_rebuild(force=True)
@@ -179,8 +211,8 @@ for tool in mcp._tool_manager.list_tools():
 def install_bridge(server):
     """Attach the standard resource/tool metadata adapter to the pinned SDK."""
     from .native_ui_probe import URI as probe_uri, host_probe_resource, probe_research_host
-    for fn in (open_research_plan, prepare_research_handoff, read_saved_research_plan, probe_research_host):
-        server.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))(fn)
+    for fn in (open_research_plan, open_research_home, prepare_research_handoff, read_saved_research_plan, create_research_home_pair, poll_research_home, ack_research_home, probe_research_host):
+        server.tool(annotations=ToolAnnotations(readOnlyHint=fn not in (create_research_home_pair, poll_research_home, ack_research_home), destructiveHint=False, idempotentHint=fn not in (create_research_home_pair, poll_research_home), openWorldHint=False))(fn)
         tool = server._tool_manager.get_tool(fn.__name__)
         tool.fn_metadata.arg_model.model_config['extra'] = 'forbid'
         tool.fn_metadata.arg_model.model_rebuild(force=True)
@@ -193,9 +225,9 @@ def install_bridge(server):
     async def tools_with_ui():
         items = await original_tools()
         for item in items:
-            if item.name in ('open_research_plan', 'probe_research_host'):
-                item.model_extra['_meta'] = {'ui': {'resourceUri': URI if item.name == 'open_research_plan' else probe_uri, 'visibility': ['model', 'app']}}
-            elif item.name in ('prepare_research_handoff', 'read_saved_research_plan'):
+            if item.name in ('open_research_plan', 'open_research_home', 'probe_research_host'):
+                item.model_extra['_meta'] = {'ui': {'resourceUri': URI if item.name in ('open_research_plan', 'open_research_home') else probe_uri, 'visibility': ['model', 'app']}}
+            elif item.name in ('prepare_research_handoff', 'read_saved_research_plan', 'create_research_home_pair', 'poll_research_home', 'ack_research_home'):
                 item.model_extra['_meta'] = {'ui': {'visibility': ['app']}}
         return items
     async def resources_with_ui():

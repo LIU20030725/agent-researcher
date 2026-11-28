@@ -75,6 +75,8 @@ async def lifespan(app):
 
 
 app = FastAPI(title='Codex Research local service', lifespan=lifespan)
+from .native_handoff_relay import relay_router
+app.include_router(relay_router(native_drafts.get))
 TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, max_length=32)]
 
 
