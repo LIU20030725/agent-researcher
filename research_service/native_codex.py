@@ -6,6 +6,7 @@ import signal
 import tempfile
 
 from .codex_bridge import AppServer, CodexError, DISABLED_FEATURES, executable, verify_version
+from .native_errors import NativeSourceUnavailable
 
 
 class NativeCodex(AppServer):
@@ -95,6 +96,10 @@ class NativeCodex(AppServer):
                 if gate:
                     return await gate.run('model', lambda: self._turn(model, prompt, search))
                 return await self._turn(model, prompt, search)
+            except NativeSourceUnavailable:
+                # The turn completed; only this source lacks verifiable results.
+                # Later channels/writing may use this same healthy transport.
+                raise
             except BaseException:
                 self.failed = True
                 raise
@@ -155,6 +160,9 @@ class NativeCodex(AppServer):
                         if search and not searches:
                             raise CodexError('native_search_not_observed')
                         if search:
+                            proposed = result.get('sources') if isinstance(result, dict) else None
+                            if not isinstance(proposed, list) or len(proposed) > 20:
+                                raise CodexError('native_invalid_search_output')
                             rows = []
                             seen = set()
                             for item in searches:
@@ -168,10 +176,11 @@ class NativeCodex(AppServer):
                                     seen.add(row['url'])
                                     rows.append({k: row[k] for k in ('url', 'title', 'snippet')})
                             if not rows:
-                                raise CodexError('native_search_results_unavailable')
-                            proposed = result.get('sources') if isinstance(result, dict) else None
-                            if not isinstance(proposed, list) or len(proposed) > 20:
-                                raise CodexError('native_invalid_search_output')
+                                if not proposed and all(item.get('results') == [] for item in searches):
+                                    self.event('native_search_empty', result_count=0)
+                                    self.event('model_completed', purpose='web_search')
+                                    return {'sources': [], 'provenance': 'codex_native_web_search_results'}
+                                raise NativeSourceUnavailable('native_search_results_unavailable')
                             order = [row.get('url') for row in proposed if isinstance(row, dict)]
                             # Keep native tool facts, never model-generated excerpts.
                             # Prefer HTML candidates because phase 1 has no PDF reader.
@@ -179,6 +188,9 @@ class NativeCodex(AppServer):
                             result = {'sources': rows, 'provenance': 'codex_native_web_search_results'}
                         self.event('model_completed', purpose='web_search' if search else 'gptr_completion')
                         return result if search else result['text']
+        except NativeSourceUnavailable:
+            # No active turn remains to interrupt after turn/completed.
+            raise
         except BaseException:
             try:
                 await self.rpc('turn/interrupt', {'threadId': thread_id, 'turnId': turn_id})

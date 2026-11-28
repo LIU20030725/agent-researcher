@@ -7,14 +7,43 @@ export const nativePlatformName=(platform:unknown)=>typeof platform==='string'?(
 const depths:Record<string,string>={data_excerpt:'数据摘录（非报告全文）',claims:'权利要求及摘要',issue_text:'Issue 正文',release_notes:'发布说明',discussion_text:'Discussion 正文',partial_text:'正文节选',post_text:'帖子正文',description:'视频简介',pdf_text_layer:'PDF 文本层',claims_and_abstract:'摘要及权利要求',full_text:'正文',webpage_text:'网页正文',page_text:'网页正文',text_excerpt:'网页正文节选',snippet:'搜索摘要',abstract:'摘要',metadata:'基础信息',search_excerpt:'搜索摘要（未读取正文）',unverified_search_excerpt:'搜索线索（未读取正文）'};
 export function nativeSourceDepth(source:NativeRecord){const depth=depths[source.read_depth]||'内容范围未记录';return depth+(source.content_truncated===true?' · 内容已截断':'')}
 export function nativeFailure(event:NativeRecord){
- const codes:Record<string,string>={not_implemented:'尚未接入原生研究',login_required:'需要登录',access_denied:'访问受限或需要验证',rate_limited:'平台限流',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足'};
- return codes[event.error_code]||(event.http_status===429?'平台限流':event.http_status===403?'访问受限':event.http_status===404?'页面不存在':event.error==='TimeoutError'?'请求超时':'请求未完成');
+ const codes:Record<string,string>={not_implemented:'尚未接入原生研究',login_required:'需要登录',access_denied:'访问受限或需要验证',blocked:'访问受限',rate_limited:'平台限流',quota_exhausted:'该渠道免费额度已用尽',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',no_content:'未取得可读取内容',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效'};
+ const code=typeof event.error_code==='string'?event.error_code:event.error;
+ return codes[code]||(event.http_status===429?'平台限流':event.http_status===403?'访问受限':event.http_status===404?'页面不存在':event.error==='TimeoutError'?'请求超时':'请求未完成，原因未记录');
 }
 export function nativeModelFailure(code:unknown):{message:string;detail?:string}{
- const messages:Record<string,string>={research_no_usable_sources:'未获得可用资料，请查看来源记录',selected_platforms_unavailable:'所选平台均未接入或不可用',api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理',api_unknown_finish_reason:'模型返回了未知结束状态',api_content_filtered:'模型输出被接口过滤',api_unexpected_tool_call:'模型返回了不支持的工具调用'};
+ const messages:Record<string,string>={research_no_usable_sources:'未获得可用资料，请查看来源记录',selected_platforms_unavailable:'所选平台均未接入或不可用',api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',empty_model_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理',api_unknown_finish_reason:'模型返回了未知结束状态',api_content_filtered:'模型输出被接口过滤',api_unexpected_tool_call:'模型返回了不支持的工具调用',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效',native_transport_stopped:'模型连接已停止',native_turn_failed:'Codex 模型执行失败',codex_quota_exhausted:'Codex 额度不足，研究已停止',native_tools_not_isolated:'模型工具隔离检查未通过，研究已停止',native_unexpected_tool_activity:'检测到未授权工具活动，研究已停止',native_input_too_large:'研究输入超过模型处理范围',native_worker_failed:'研究进程执行失败',native_worker_incomplete:'研究进程结束，但未生成完整报告',native_worker_cleanup_failed:'研究进程未能正常结束',outline_guidance_missing:'研究提纲规范文件不可用'};
  if(typeof code==='string'&&messages[code])return {message:messages[code]};
+ const extra:Record<string,string>={native_transport_error:'Codex 连接异常，研究已停止',native_turn_timeout:'Codex 模型响应超时',empty_report:'模型未生成报告正文',report_missing_source_citations:'报告缺少已保存来源的引用，未作为完整报告保存',report_unknown_source_citations:'报告包含未核验的引用，未作为完整报告保存',research_context_hash_mismatch:'已保存资料校验未通过，研究已停止',api_configuration_changed:'模型配置已变化，请核对后继续',continuation_no_usable_sources:'没有可复用的有效资料，需要补充来源',continuation_retrieval_invalid:'继续调研的检索配置无效'};
+ if(typeof code==='string'&&extra[code])return {message:extra[code]};
  if(typeof code==='string'&&/^api_http_\d{3}$/.test(code))return {message:'模型接口请求失败',detail:'HTTP 状态码：'+code.slice(-3)};
  return {message:'模型执行未完成'};
+}
+export function nativeFailureOutcome(event:NativeRecord,status:string){
+ if(event.fatal===true)return '本次研究已停止。';
+ if(event.fatal!==false)return '';
+ if(status==='completed')return '报告已生成，该渠道仍有资料缺口。';
+ if(['queued','running'].includes(status))return '该渠道未完成，调研继续。';
+ if(['paused','pausing'].includes(status))return '该渠道未完成，调研已暂停或正在暂停。';
+ return '该渠道未完成；本次研究已停止。';
+}
+export function nativeTaskFailure(task:NativeRecord):{message:string;detail?:string}{
+ if(task.status==='interrupted')return {message:'服务中断，已保存资料仍可查看。'};
+ const events:Array<NativeRecord>=Array.isArray(task.events)?task.events:[];
+ const terminal=events.filter(event=>event.event==='failed').slice(-1)[0];
+ const code=terminal?.error_code||task.error||terminal?.error;
+ const failure=nativeModelFailure(code);
+ const lastSource=events.filter(event=>['source_failed','source_read_failed'].includes(event.event)).slice(-1)[0];
+ if(failure.message==='模型执行未完成')return {message:'研究未完成，具体失败原因未记录',...(lastSource?{detail:'最后记录的来源问题：'+nativePlatformName(lastSource.platform)+' · '+nativeFailure(lastSource)+'。'}:{})};
+ return failure;
+}
+export function nativeReportPending(status:string){
+ if(status==='failed')return '研究已失败，未生成报告。已保存资料和失败原因可在研究过程中查看。';
+ if(status==='interrupted')return '研究已中断，尚未生成报告；已保存资料仍可查看。';
+ if(status==='cancelled')return '研究已停止，尚未生成报告；已保存资料仍可查看。';
+ if(['paused','pausing'].includes(status))return '研究已暂停或正在暂停，报告尚未生成。';
+ if(status==='completed')return '任务已结束，但没有保存报告正文，请查看研究记录。';
+ return '正文尚未生成，研究进展同步在左侧。';
 }
 export function nativeCoverage(selected:string[],events:NativeRecord[],sources:NativeRecord[],status:string,report?:string){
  const cited=typeof report==='string'&&report.trim()?nativeInlineCitations(report,sources):null;
@@ -24,6 +53,7 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    const failures=records.filter(e=>['source_failed','source_read_failed'].includes(e.event));
    const searches=records.filter(e=>e.event==='search_completed');
    const attempted=records.some(e=>e.event==='source_started');
+   const reusedOnly=records.some(e=>e.event==='source_skipped'&&e.reason==='continuation_reuse_first')&&!attempted&&!searches.length&&!failures.length;
    const availability=records.filter(e=>e.event==='platform_status').slice(-1)[0];
    let label='尚未检索';
    if(count)label=failures.length?'部分资料读取成功':'已读取资料';
@@ -35,6 +65,7 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    else if(searches.length&&searches.every(e=>e.count===0))label='未取得可用资料';
    else if(attempted&&['pausing','paused'].includes(status))label=status==='paused'?'已暂停，保留已有进度':'正在暂停，在途请求可能收尾';
    else if(attempted)label=['queued','running'].includes(status)?'正在检索':'未记录读取结果';
+   if(reusedOnly)label=count?'沿用已存资料，本轮未补查':'本轮未补查';
    const referenced=cited===null?null:sources.filter((source,index)=>cited.has(index)&&(source.platform===platform||(Array.isArray(source.observations)&&source.observations.some((o:NativeRecord)=>o.platform===platform)))).length;
    return {platform,name:nativePlatformName(platform),count,label,failures,referenced,citationStatus:cited!==null?'known':report===undefined?'unknown':'no_report'};
  });

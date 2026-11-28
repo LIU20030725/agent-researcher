@@ -104,11 +104,22 @@ async def fabricated_search_url():
 
 
 async def missing_native_results():
-    c,calls=transport(done({'sources':[{'url':'https://example.org/a','title':'x','snippet':'x'}]},search=True))
+    c,calls=transport(done({'sources':[{'url':'https://example.org/a','title':'x','snippet':'x'}]},search=True)
+                      + done({'text':'subsequent writing'}))
     try:await c.complete('fixture-model','fixture',search=True)
     except CodexError as e:assert str(e)=='native_search_results_unavailable'
     else:raise AssertionError('model-only source accepted')
-    assert c.failed
+    assert not c.failed
+    assert await c.complete('fixture-model','write') == 'subsequent writing'
+    assert not any(method == 'turn/interrupt' for method, _ in calls)
+
+
+async def explicit_empty_native_search():
+    c,calls=transport(done({'sources':[]},search=True,raw_results=[]) + done({'text':'write from other evidence'}))
+    result=await c.complete('fixture-model','empty channel',search=True)
+    assert result == {'sources':[], 'provenance':'codex_native_web_search_results'}
+    assert not c.failed
+    assert await c.complete('fixture-model','write') == 'write from other evidence'
 
 
 async def concurrent_failure_latch():
@@ -134,7 +145,7 @@ async def concurrent_failure_latch():
 
 
 async def main():
-    for fn in (ordinary, native_search, no_search_event, unexpected_tool, concurrent_failure_latch, fabricated_search_url, missing_native_results):
+    for fn in (ordinary, native_search, no_search_event, unexpected_tool, concurrent_failure_latch, fabricated_search_url, missing_native_results, explicit_empty_native_search):
         try:
             await fn()
             checks.append({'name': fn.__name__, 'status':'pass'})

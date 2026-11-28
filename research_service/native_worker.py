@@ -36,6 +36,8 @@ from .storage import now
 from .bilibili import SourceError
 from .codex_bridge import CodexError
 from .outline_guidance import outline_guidance
+from .native_errors import NativeSourceUnavailable, terminal_failure
+from .native_recovery import validate_retrieval, error_document
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -107,7 +109,7 @@ def content_rank(doc):
 
 def source_error_details(exc, adapter=None):
     """Expose controlled adapter diagnostics, never response bodies or credentials."""
-    result = {'error': type(exc).__name__}
+    result = {'error': type(exc).__name__, 'fatal': isinstance(exc, CodexError) and not isinstance(exc, NativeSourceUnavailable)}
     if isinstance(exc, SourceError):
         result['error_code'] = exc.status
         result['error_message'] = re.sub(r'[\x00-\x1f\x7f]', ' ', exc.message)[:300]
@@ -159,6 +161,18 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
     plan = NativePlan.model_validate(request['plan']).model_dump()
     from .native_context import prepare_context
     sources, prior_reports, context_references = prepare_context(request)
+    recovery_context = request.get('research_context') or {}
+    retrieval_policy = recovery_context.get('retrieval')
+    recovery_selection = None
+    if retrieval_policy is not None:
+        if recovery_context.get('kind') != 'continuation':
+            raise ValueError('continuation_retrieval_invalid')
+        try:
+            recovery_selection = validate_retrieval(retrieval_policy, plan, set(sources))
+        except ValueError:
+            raise ValueError('continuation_retrieval_invalid') from None
+        sources = {url: source for url, source in sources.items() if url in recovery_selection.source_urls}
+    sources = {url: source for url, source in sources.items() if not error_document(source)}
     def apply_scope(source):
         checked = evaluate_source_scope(source, plan.get('date_from'), plan.get('date_to'), plan.get('region', ''))
         source['scope'] = checked['scope']
@@ -184,6 +198,17 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
     if plan.get('outline_tree'):
         user_requirements['outline_tree'] = plan['outline_tree']
     user_requirements['selected_sources'] = [platform_label(source) for source in plan['sources']]
+    if recovery_selection is not None:
+        user_requirements['continuation_coverage'] = [
+            {'previous_task_id': item['task_id'], 'previous_status': item.get('status'),
+             'channel_outcomes': item.get('channel_outcomes', [])}
+            for item in recovery_context['inputs']]
+        user_requirements['retrieval_policy'] = recovery_selection.model_dump()
+        user_requirements['continuation_execution'] = {
+            'mode': 'reuse_first', 'configured_report_type': plan['report_type'],
+            'full_deep_research_reexecuted': False,
+            'scope': 'Fault recovery: reuse selected saved evidence and only explicitly listed supplemental searches. '
+                     'Do not claim all selected platforms were searched again or the deep research tree was reexecuted.'}
     report_structure_guidance = outline_guidance(confirmed=True)
     availability = {platform['id']: platform for platform in platform_status()['platforms']}
     for identity in set(plan['sources']).intersection(SITE_DISCOVERY_IDS):
@@ -232,7 +257,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
         if platform['id'] in plan['sources']:
             event('platform_status', platform=platform['id'], state=platform['state'], implemented=platform['implemented'], verified=False, content_scope=platform['content_scope'])
     if not set(plan['sources']).intersection(runnable):
-        if (request.get('research_context') or {}).get('kind') in ('summary', 'provided_material') and sources:
+        if (request.get('research_context') or {}).get('kind') in ('summary', 'provided_material', 'continuation') and sources:
             event('saved_context_only', reason='selected_platforms_unavailable', source_count=len(sources), context_hash=request.get('context_hash'))
         else:
             raise ValueError('selected_platforms_unavailable')
@@ -262,6 +287,10 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
         event('source', source=reused)
     if context_references:
         event('research_context_loaded', kind=request['research_context']['kind'], inputs=context_references, source_count=len(sources), report_context_characters=len(prior_reports))
+    if recovery_selection is not None:
+        for item in recovery_context['inputs']:
+            event('continuation_channels_reused', previous_task_id=item['task_id'], previous_status=item.get('status'),
+                  channel_outcomes=item.get('channel_outcomes', []))
     retrieval_vocabulary = set()
     loop = asyncio.get_running_loop()
     retrieval_lock = asyncio.Lock()
@@ -356,18 +385,20 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 raise ValueError('unexpected_provider_or_model')
             return Provider()
 
-        async def search(query, limit):
+        async def search(query, limit, *, selected_platforms=None):
             retrieval_vocabulary.add(query)
             task = asyncio.current_task()
             search_tasks.add(task)
             task.add_done_callback(search_tasks.discard)
             async with retrieval_lock:
-                key = (query, limit)
+                key = (query, limit, tuple(selected_platforms) if selected_platforms is not None else None)
                 if key in cache:
                     event('search_cache_hit', query=query)
                     return cache[key]
                 results = []
                 for platform in plan['sources']:
+                    if selected_platforms is not None and platform not in selected_platforms:
+                        continue
                     if platform not in runnable:
                         continue
                     if platform in blocked_platforms:
@@ -505,6 +536,9 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                         event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                                         break
                         for doc in docs:
+                            if error_document(doc):
+                                event('source_excluded', platform=platform, url=doc.get('url'), reason='non_content_error_page')
+                                continue
                             if not apply_scope(doc):
                                 continue
                             content = str(doc.get('content') or doc.get('description') or '').strip()
@@ -569,7 +603,11 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                         if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked'):
                             blocked_platforms[platform] = exc.status
                             event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
-                        event('source_failed', platform=platform, query=query, **source_error_details(exc))
+                        if isinstance(exc, NativeSourceUnavailable):
+                            blocked_platforms[platform] = 'native_search_results_unavailable'
+                        diagnostic = source_error_details(exc)
+                        diagnostic['fatal'] = diagnostic['fatal'] or bool(getattr(client, 'failed', False))
+                        event('source_failed', platform=platform, query=query, **diagnostic)
                         if getattr(client, 'failed', False):
                             raise
                 cache[key] = results
@@ -586,6 +624,11 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                         raise RuntimeError('research_closed')
                     async def scoped_search():
                         with branches.scope(self.branch_id):
+                            if recovery_selection is not None:
+                                event('search_reused', query=self.query, source_count=len(sources), reason='continuation_reuse_first')
+                                return [{'url': source['url'], 'href': source['url'], 'title': source.get('title') or source['url'],
+                                         'body': source['content'][:1500], 'raw_content': source['content']}
+                                        for source in sources.values()]
                             return await search(self.query, min(max_results, plan['max_results']))
                     future = asyncio.run_coroutine_threadsafe(scoped_search(), loop)
                     submitted_searches.add(future)
@@ -727,7 +770,24 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 # API-dollar estimator is inapplicable and may download a tokenizer.
                 # No estimated zero-dollar/token claim is exposed to the task.
                 event('gptr_detailed_started' if plan['report_type'] == 'detailed_report' else 'gptr_conduct_started')
-                if plan['report_type'] == 'detailed_report':
+                if recovery_selection is not None:
+                    event('continuation_retrieval_started', reused_source_count=len(sources),
+                          supplemental_query_count=len(recovery_selection.supplemental_queries),
+                          configured_report_type=plan['report_type'], full_deep_research_reexecuted=False)
+                    requested = {item.platform for item in recovery_selection.supplemental_queries}
+                    for platform in plan['sources']:
+                        if platform not in requested:
+                            event('source_skipped', platform=platform, reason='continuation_reuse_first', error_code='not_requested')
+                    for item in recovery_selection.supplemental_queries:
+                        # Match retriever tasks: cleanup must not track/cancel the
+                        # execution task itself when a supplemental search fails.
+                        await asyncio.create_task(search(item.query, plan['max_results'], selected_platforms=[item.platform]))
+                    if not sources:
+                        raise ValueError('continuation_no_usable_sources')
+                    context = await researcher.shared_evidence('continuation_reuse_first')
+                    researcher.context = [context]
+                    event('research_context_consumed', inputs=context_references, context_characters=len(context), phase='continuation_reuse_first')
+                elif plan['report_type'] == 'detailed_report':
                     detailed = branches.detailed_type(detailed_module.DetailedReport, on_fragment=retain_fragment)(query=plan['query'], report_type='detailed_report',
                         report_source='web', config_path=str(path), mcp_strategy='disabled', max_search_results=plan['max_results'])
                     report = await detailed.run()
@@ -740,7 +800,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                 if not context or not sources or getattr(client, 'failed', False):
                     raise ValueError('research_no_usable_sources')
                 event('gptr_detailed_completed' if plan['report_type'] == 'detailed_report' else 'gptr_conduct_completed', source_count=len(sources))
-                if plan['report_type'] != 'detailed_report':
+                if plan['report_type'] != 'detailed_report' or recovery_selection is not None:
                     branches.progress('writing')
                     event('gptr_write_started')
                     report = await researcher.write_report(custom_prompt=(
@@ -800,7 +860,7 @@ async def main():
         try:
             await execution
         except BaseException as exc:
-            event('failed', error=str(exc) if isinstance(exc, ValueError) else type(exc).__name__)
+            event('failed', **terminal_failure(exc))
             raise SystemExit(1)
         finally:
             watcher.cancel()

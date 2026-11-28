@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .native_drafts import DraftPlan, normalize_draft_patch
 from .native_research import NativeConflict, plan_hash
 from .storage import now
+from .native_recovery import ContinuationRetrieval, validate_retrieval, error_document
 
 
 class Payload(BaseModel):
@@ -43,6 +44,7 @@ class RedoInput(Payload):
 class ContinueInput(Payload):
     idempotency_key: str = Field(pattern=r'^[a-f0-9]{32}$')
     patch: dict = Field(default_factory=dict)
+    retrieval: ContinuationRetrieval | None = None
 
 
 class ImportInput(Payload):
@@ -505,7 +507,7 @@ class NativeProjects:
             return self.get(node_id)
 
     def continue_task(self, task_id, request: ContinueInput):
-        signature = {'task_id': task_id, **request.model_dump()}
+        signature = {'task_id': task_id, **request.model_dump(exclude_none=True)}
         with self.store.lock, self.store.db:
             existing = self.store.db.execute('SELECT data FROM native_task_continuations WHERE request_key=?', (request.idempotency_key,)).fetchone()
             if existing:
@@ -530,18 +532,38 @@ class NativeProjects:
                     self._read('native_nodes', node['node_id'])
                     node_id, node_version = node['node_id'], version['version']
                     break
+            selected_sources = base['sources']
+            retrieval = None
+            if request.retrieval is not None:
+                try:
+                    selection = validate_retrieval(request.retrieval.model_dump(), {**base['plan'], **patch},
+                                                   {source['url'] for source in base['sources']})
+                except ValueError:
+                    raise NativeConflict('continuation_retrieval_invalid') from None
+                selected_sources = [source for source in base['sources'] if source['url'] in selection.source_urls
+                                    and source.get('content') and source.get('read_depth') in REUSABLE_READ_DEPTHS
+                                    and not error_document(source)]
+                if len(selected_sources) != len(selection.source_urls):
+                    raise NativeConflict('continuation_no_usable_sources')
+                retrieval = selection.model_dump()
+            coverage = [{key: event[key] for key in ('event', 'platform', 'time', 'sequence', 'state', 'count', 'error_code', 'fatal') if key in event}
+                        for event in base.get('events', []) if event.get('event') in ('platform_status', 'search_completed', 'source_failed')]
             snapshot = {'node_id': node_id, 'node_version': node_version, 'task_id': task_id, 'plan_id': base['plan_id'],
-                        'report': '', 'sources': base['sources'], 'status': base['status']}
+                        'report': '', 'sources': selected_sources, 'status': base['status'], 'channel_outcomes': coverage}
             metadata = {'node_id': node_id, 'kind': 'continuation', 'base_task_id': task_id,
                         'context': {'kind': 'continuation', 'inputs': [snapshot]}}
+            if retrieval is not None:
+                metadata['context']['retrieval'] = retrieval
             draft = self.drafts._row(uuid.uuid4().hex, 1, DraftPlan.model_validate({**base['plan'], **patch}), manual, now())
             self.drafts._insert(draft)
             if node_id:
                 self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata, ensure_ascii=False)))
             record = {'request': signature, 'draft_id': draft['draft_id'], 'metadata': metadata,
                       'continuation': {'previous_task_id': task_id, 'previous_status': base['status'],
-                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in REUSABLE_READ_DEPTHS for source in base['sources']),
+                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in REUSABLE_READ_DEPTHS for source in selected_sources),
                           'unknown_requests_replayed': False, 'provider': base.get('provider', 'codex'), 'model': base['model']}}
+            if retrieval is not None:
+                record['continuation']['retrieval'] = retrieval
             self.store.db.execute('INSERT INTO native_task_continuations VALUES (?,?,?)', (request.idempotency_key, draft['draft_id'], json.dumps(record, ensure_ascii=False)))
             return self._continuation_view(record)
 

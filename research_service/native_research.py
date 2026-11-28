@@ -14,6 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
 
 from .storage import now
+from .native_errors import PUBLIC_CODES, terminal_failure
 from .native_platforms import NativeSource, PLATFORM_IDS
 
 
@@ -280,13 +281,16 @@ class NativeResearch:
                     completed = True
                 if event == 'failed' and current['status'] != 'cancelled':
                     current['status'] = 'failed'
-                    current['error'] = payload.get('error', 'native_worker_failed')
+                    code = payload.get('error_code', payload.get('error'))
+                    code = code if isinstance(code, str) and code in PUBLIC_CODES else 'native_worker_failed'
+                    current.update(error=code, error_code=code, fatal=True)
                 self.save(current)
             code = await process.wait()
             current = self.get(task_id)
             if current['status'] != 'cancelled' and (code != 0 or not completed):
                 current['status'] = 'failed'
                 current['error'] = current['error'] or 'native_worker_incomplete'
+                current.update(error_code=current['error'], fatal=True)
                 self.save(current)
             if current['status'] == 'completed' and getattr(self, 'projects', None):
                 try:
@@ -306,11 +310,12 @@ class NativeResearch:
                 current = self.event(task_id, 'cancelled')
                 current['status'] = 'cancelled'
                 self.save(current)
-        except Exception:
+        except Exception as exc:
             if self.get(task_id)['status'] != 'cancelled':
-                current = self.event(task_id, 'failed', error='native_worker_failed')
+                failure = terminal_failure(exc)
+                current = self.event(task_id, 'failed', **failure)
                 current['status'] = 'failed'
-                current['error'] = 'native_worker_failed'
+                current.update(failure)
                 self.save(current)
         finally:
             try:
