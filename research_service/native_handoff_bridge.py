@@ -121,7 +121,12 @@ async def read_ui_resource(req):
         raise ValueError('Unknown UI resource.')
     return types.ServerResult(types.ReadResourceResult(contents=[types.TextResourceContents(
         uri=URI, mimeType='text/html;profile=mcp-app', text=HTML,
-        _meta={'ui': {'csp': {'connectDomains': [], 'resourceDomains': [], 'frameDomains': [ORIGIN]}, 'prefersBorder': False}})]))
+        _meta={
+            'ui': {'csp': {'connectDomains': [], 'resourceDomains': [], 'frameDomains': [ORIGIN]}, 'prefersBorder': False},
+            # Older ChatGPT hosts consume this compatibility alias. Keep it
+            # identical to the standard policy; never broaden the allowlist.
+            'openai/widgetCSP': {'connect_domains': [], 'resource_domains': [], 'frame_domains': [ORIGIN]},
+        })]))
 mcp._mcp_server.request_handlers[types.ReadResourceRequest] = read_ui_resource
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
