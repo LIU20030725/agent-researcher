@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useBackend } from './backend';
 import { useLinks } from './mode';
 import { SettingsButton } from './Settings';
+import {ResearchRelayBadge} from './ResearchRelay';
 import { openSettings } from './preferences';
 
 export const clock = (seconds: number) => {
@@ -64,7 +65,7 @@ export function TopBar() {
     ...(!native ? [{ href: links.archive, label: "归档", short: "归档" }] : []),
     ...(!native ? [{ href: 'https://docs.gptr.dev', label: "文档", short: "文档" }] : []),
   ];
-  if(native)return <header className="sticky top-0 z-40 flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 border-b border-rule-soft bg-paper/95 px-4 py-3 backdrop-blur sm:px-7"><Link href="/native/projects" className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold"><span className="gr-mark text-[25px]" aria-hidden="true"/>Agent Researcher</Link><nav className="ml-auto flex gap-5 text-xs text-ink/65" aria-label="主导航"><Link href="/native/projects">项目库</Link><Link href="/native/projects?new=1" onClick={event=>{if(current==='/native/projects'){event.preventDefault();window.dispatchEvent(new Event('native-create-research'));}}}>新建研究</Link></nav><select aria-label="使用入口" className="border border-ink/20 bg-transparent px-2 py-1 text-[11px]" value={entry} onChange={event=>chooseEntry(event.target.value as 'codex'|'api')}><option value="codex">Codex 端</option><option value="api">独立网页 / API</option></select><SettingsButton/></header>;
+  if(native)return <header className="sticky top-0 z-40 flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 border-b border-rule-soft bg-paper/95 px-4 py-3 backdrop-blur sm:px-7"><Link href="/native/projects" className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold"><span className="gr-mark text-[25px]" aria-hidden="true"/>Agent Researcher</Link><nav className="ml-auto flex gap-5 text-xs text-ink/65" aria-label="主导航"><Link href="/native/projects">项目库</Link><Link href="/native/projects?new=1" onClick={event=>{if(current==='/native/projects'){event.preventDefault();window.dispatchEvent(new Event('native-create-research'));}}}>新建研究</Link></nav><select aria-label="使用入口" className="border border-ink/20 bg-transparent px-2 py-1 text-[11px]" value={entry} onChange={event=>chooseEntry(event.target.value as 'codex'|'api')}><option value="codex">Codex 端</option><option value="api">独立网页 / API</option></select>{entry==='codex'&&<ResearchRelayBadge/>}<SettingsButton/></header>;
   return (
     <header className="sticky top-0 z-40 grid min-h-16 grid-cols-[1fr_auto] items-center border-b border-rule-soft bg-paper/90 px-5 backdrop-blur md:grid-cols-[1fr_auto_1fr] md:px-8">
       <Link href={native ? '/native/projects' : home} className="inline-flex items-center gap-2.5 whitespace-nowrap text-[16px] font-semibold tracking-[-0.015em]">

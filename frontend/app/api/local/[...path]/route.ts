@@ -6,6 +6,8 @@ async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const path='/'+params.path.join('/');
  const codexResearch=path==='/api/codex/research';
  const draftCollection=path==='/api/native/drafts';
+ const relayWrite=/^\/api\/native\/relay\/(?:exchange|status|enqueue|result)$/.test(path);
+ if(relayWrite&&req.method!=='POST')return NextResponse.json({detail:'Unsupported relay method'},{status:405});
  const patentImportWrite=/^\/api\/native\/drafts\/[a-f0-9]{32}\/patent-imports(?:\/[a-f0-9]{32}\/remove)?$/.test(path);
  if(patentImportWrite&&req.method!=='POST')return NextResponse.json({detail:'Unsupported patent import method'},{status:405});
  const nativePdfWrite=/^\/api\/native\/tasks\/[a-f0-9]{32}\/pdf$/.test(path);
@@ -32,7 +34,7 @@ async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const nativeImageWrite=/^\/api\/native\/tasks\/[a-f0-9]{32}\/images\/[a-f0-9]{64}\/fetch$/.test(path)||/^\/api\/native\/images\/[a-f0-9]{32}\/cancel$/.test(path);
  if((nativeImageRead&&req.method!=='GET')||(nativeImageWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported native image method'},{status:405});
  if((imageRead&&req.method!=='GET')||(imageWrite&&req.method!=='POST'))return NextResponse.json({detail:'Unsupported image method'},{status:405});
- if(!patentImportWrite&&!nativePdfWrite&&!reportChatRead&&!reportChatWrite&&!nativeRead&&!nativeWrite&&!projectRead&&!projectWrite&&!conversationRead&&!conversationWrite&&!nativeImageRead&&!nativeImageWrite&&!codexResearch&&!imageRead&&!imageWrite&&!/^\/(health|api\/(codex\/status|sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export|codex-report))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
+ if(!relayWrite&&!patentImportWrite&&!nativePdfWrite&&!reportChatRead&&!reportChatWrite&&!nativeRead&&!nativeWrite&&!projectRead&&!projectWrite&&!conversationRead&&!conversationWrite&&!nativeImageRead&&!nativeImageWrite&&!codexResearch&&!imageRead&&!imageWrite&&!/^\/(health|api\/(codex\/status|sources|quota|clarification-recovery|research(?:\/[a-f0-9]{32}(?:\/(?:cancel|revise|resume|export|codex-report))?)?|clarifications(?:\/[a-f0-9]{32}(?:\/(?:update|start))?)?))$/.test(path))return NextResponse.json({detail:'Unsupported local API route'},{status:404});
  if(!isLocalSameOrigin(req.headers,req.method))return NextResponse.json({detail:'Same origin required'},{status:403});
  const backend=new URL(process.env.RESEARCH_UI_BACKEND||'http://127.0.0.1:8767');
  if(backend.protocol!=='http:'||!['127.0.0.1','localhost'].includes(backend.hostname)||backend.username||backend.password)return NextResponse.json({detail:'Explicit loopback backend required'},{status:503});
