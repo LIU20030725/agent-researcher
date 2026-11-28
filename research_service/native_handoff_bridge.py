@@ -33,9 +33,10 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
 (()=>{'use strict';
  const ORIGIN='http://127.0.0.1:3100',frame=document.getElementById('plan'),label=document.getElementById('status');
  const card=document.createElement('section');card.hidden=true;card.style.cssText='margin:24px;padding:28px;border:1px solid #d8ccb5;background:#faf6ec';frame.after(card);
- const cardTitle=document.createElement('h2'),cardHeader=document.createElement('div'),sendButton=document.createElement('button'),summary=document.createElement('div'),outline=document.createElement('ol'),editButton=document.createElement('button');
+ const cardTitle=document.createElement('h2'),cardHeader=document.createElement('div'),sendButton=document.createElement('button'),summary=document.createElement('div'),outline=document.createElement('ol'),editButton=document.createElement('button'),retryButton=document.createElement('button');
  cardHeader.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap';cardTitle.style.cssText='font:400 25px/1.5 Georgia,serif;margin:0';sendButton.textContent='发送给 Codex';editButton.textContent='编辑完整方案';cardHeader.append(cardTitle,sendButton);card.append(cardHeader,summary,outline,editButton);
- const pending=new Map(),attempts=new Map();let hostReady=false,canSend=false,bound=null,hostOrigin=null,state=null,inflight=false,lastState=0,everFrame=false,fallbackActive=false,fallbackLoading=false;
+ retryButton.textContent='重试读取';retryButton.hidden=true;card.append(retryButton);
+ const pending=new Map(),attempts=new Map();let hostReady=false,canSend=false,bound=null,hostOrigin=null,state=null,inflight=false,lastState=0,everFrame=false,fallbackActive=false,fallbackLoading=false,readError='';
  const target=()=>hostOrigin&&hostOrigin!=='null'?hostOrigin:'*';
  function rpc(method,params){return new Promise((resolve,reject)=>{const id=crypto.randomUUID();const timer=setTimeout(()=>{pending.delete(id);reject(new Error('timeout'));},12000);pending.set(id,{resolve,reject,timer});window.parent.postMessage({jsonrpc:'2.0',id,method,params},target());});}
  function notify(method,params){window.parent.postMessage({jsonrpc:'2.0',method,params},target());}
@@ -46,9 +47,11 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
  function update(){
   const prior=bound&&state?remembered(keyOf(state)):null;
   sendButton.disabled=!!inflight||!ready()||!!prior||fallbackLoading;
+  retryButton.disabled=fallbackLoading;
   if(inflight){label.textContent='发送中';return;}
   if(!hostReady)return;
   if(!canSend){label.textContent='宿主暂不支持发送消息';return;}
+  if(readError){label.textContent=readError;return;}
   if(prior){label.textContent=prior==='received'?'宿主已接收':prior==='failed'?'宿主未接收，请查看当前会话':'发送结果未知，请查看当前会话';return;}
   if(!ready()){label.textContent='等待方案保存或页面连接';return;}
   if(!label.textContent.startsWith('方案未发送'))label.textContent=fallbackActive?'嵌入预览不可用，已显示保存的方案':'在当前会话中继续完善方案';
@@ -57,16 +60,17 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
  function result(d){if(d?.structuredContent)return d.structuredContent;for(const item of d?.content||[]){if(item.type==='text'){try{return JSON.parse(item.text);}catch{}}}return null;}
  function bind(data){if(!data||!/^[a-f0-9]{32}$/.test(data.draft_id)||!/^[a-f0-9]{32}$/.test(data.binding_id||'')||bound)return;bound=data;const u=new URL('/native/drafts/'+data.draft_id,ORIGIN);u.searchParams.set('host_bridge','1');if(/^[a-f0-9]{32}$/.test(data.root_id||''))u.searchParams.set('root_id',data.root_id);if(/^[a-f0-9]{32}$/.test(data.node_id||''))u.searchParams.set('node_id',data.node_id);frame.src=u.href;setTimeout(()=>{if(!everFrame)void loadSaved();},12000);}
  async function loadSaved(){
-  if(!bound||!hostReady||everFrame||fallbackLoading)return;fallbackLoading=true;update();
+  if(!bound||!hostReady||everFrame||fallbackLoading)return;fallbackLoading=true;readError='';update();
   try{const reply=await rpc('tools/call',{name:'read_saved_research_plan',arguments:{draft_id:bound.draft_id}});if(reply.value?.isError)throw new Error('read_failed');const saved=result(reply.value);
    if(everFrame)return;if(!saved||saved.draft_id!==bound.draft_id||!Number.isSafeInteger(saved.version)||saved.version<1||!/^[a-f0-9]{64}$/.test(saved.hash||'')||!saved.plan)throw new Error('invalid_saved');
-   fallbackActive=true;frame.hidden=true;frame.style.display='none';card.hidden=false;cardTitle.textContent=saved.plan.query||'研究方案';summary.replaceChildren();outline.replaceChildren();
+   fallbackActive=true;retryButton.hidden=true;frame.hidden=true;frame.style.display='none';card.hidden=false;cardTitle.textContent=saved.plan.query||'研究方案';summary.replaceChildren();outline.replaceChildren();
    for(const text of ['已保存方案 · 版本 '+saved.version,'深度：'+({research_report:'标准',detailed_report:'详细',deep:'深入'}[saved.plan.report_type]||saved.plan.report_type),'时间：'+(saved.plan.date_from||'不限')+' — '+(saved.plan.date_to||'不限'),'地域：'+(saved.plan.region||'不限'),'平台：'+(saved.platform_labels||saved.plan.sources||[]).join(' · ')]){const p=document.createElement('p');p.textContent=text;summary.append(p);}
    function add(items,parent){for(const entry of items||[]){const li=document.createElement('li');li.textContent=typeof entry==='string'?entry:String(entry.title||'');parent.append(li);if(entry.children?.length){const ol=document.createElement('ol');li.append(ol);add(entry.children,ol);}}}add(saved.plan.outline_tree?.length?saved.plan.outline_tree:saved.plan.outline,outline);
    state={active:true,dirty:false,saving:false,conflict:false,version:saved.version,hash:saved.hash};lastState=Date.now();label.textContent='嵌入预览不可用，已显示保存的方案';
-  }catch{state=null;label.textContent='未能读取已保存方案，请在完整方案页检查';}finally{fallbackLoading=false;update();}
+  }catch{if(!everFrame){state=null;readError='未能读取已保存方案，请重试或打开完整方案';card.hidden=false;frame.hidden=true;frame.style.display='none';cardTitle.textContent='已保存方案';summary.replaceChildren();outline.replaceChildren();retryButton.hidden=false;}}finally{fallbackLoading=false;update();}
  }
  sendButton.addEventListener('click',()=>{if(fallbackActive&&!everFrame)void sendHandoff();});
+ retryButton.addEventListener('click',()=>{void loadSaved();});
  editButton.addEventListener('click',()=>{if(!bound)return;const url=new URL('/native/drafts/'+bound.draft_id,ORIGIN);void rpc('ui/open-link',{url:url.href}).catch(()=>{label.textContent='未能打开完整方案';});});
  frame.addEventListener('load',()=>{if(!fallbackActive)state=null;update();});
  window.addEventListener('message',event=>{
@@ -79,9 +83,9 @@ HTML = r'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="v
   if(event.source!==frame.contentWindow||event.origin!==ORIGIN||!bound||d.draftId!==bound.draft_id)return;
   if(d.type==='agent-researcher:request-handoff'){if(ready()&&d.version===state.version&&d.hash===state.hash)void sendHandoff();return;}
   if(d.type!=='agent-researcher:plan-state')return;
-  if(d.active===false){everFrame=true;fallbackActive=false;card.hidden=true;frame.style.display='block';frame.hidden=false;state=null;update();return;}
+  if(d.active===false){everFrame=true;fallbackActive=false;readError='';card.hidden=true;frame.style.display='block';frame.hidden=false;state=null;update();return;}
   if(!Number.isSafeInteger(d.version)||d.version<1||!/^[a-f0-9]{64}$/.test(d.hash||''))return;
-  everFrame=true;fallbackActive=false;card.hidden=true;frame.style.display='block';frame.hidden=false;
+  everFrame=true;fallbackActive=false;readError='';card.hidden=true;frame.style.display='block';frame.hidden=false;
   state=d;lastState=Date.now();update();
  });
  async function sendHandoff(){
