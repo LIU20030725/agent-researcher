@@ -15,7 +15,7 @@ def request(path, data=None):
     from .mcp_server import request as service_request
     return service_request(path, data)
 
-URI = 'ui://agent-researcher/research-plan-v3'
+URI = 'ui://agent-researcher/research-plan-v4'
 from .native_preview import preview_origin
 ORIGIN = preview_origin()
 
