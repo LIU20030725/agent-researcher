@@ -35,6 +35,7 @@ from .web import Web, validate_url
 from .storage import now
 from .bilibili import SourceError
 from .codex_bridge import CodexError
+from .outline_guidance import outline_guidance
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -183,6 +184,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
     if plan.get('outline_tree'):
         user_requirements['outline_tree'] = plan['outline_tree']
     user_requirements['selected_sources'] = [platform_label(source) for source in plan['sources']]
+    report_structure_guidance = outline_guidance(confirmed=True)
     availability = {platform['id']: platform for platform in platform_status()['platforms']}
     for identity in set(plan['sources']).intersection(SITE_DISCOVERY_IDS):
         availability[identity].update(site_route_status(identity, (plan.get('source_domains') or {}).get(identity)))
@@ -338,6 +340,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     'Only explicit source_content_truncated=true establishes local truncation; never infer it from an excerpt. '
                     'complete_saved_abstract contains the full saved API abstract, not the paper full text. '
                     'Use author names only from supplied source author metadata; otherwise cite the title or paper ID, never invent author attribution.\n'
+                    + report_structure_guidance +
                     'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(user_requirements, ensure_ascii=False) + '\n'
                     + json.dumps(messages, ensure_ascii=False))
                 if provider_name == 'api':

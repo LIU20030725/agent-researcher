@@ -7,6 +7,10 @@ This workflow is bundled inside Agent Researcher alongside its real MCP server a
 
 ## Native GPT Researcher workflow (baseline 044, final interaction 055)
 
+### Research outline quality
+
+Before generating or revising an outline, read [研究提纲与报告结构规范](references/research-outline.md). Apply its internal self-check in the same response before saving: consistent sibling categories, contained child sections, overview/detail separation, concise headings and writing requirements outside the navigation tree. Adapt the outline to the user's goal rather than imposing a fixed template. Preserve manual choices and the confirmed outline; do not add a model review call, repeated user confirmations or automatic research start. Report writing follows the confirmed hierarchy and this reference's presentation rules without silently restructuring it.
+
 ### Continue the current conversation from the plan (PRD 2.1)
 
 - Use `open_research_home()` for the project homepage in Codex. Project library, project canvas, plan and report navigation stay inside the same MCP App View and reuse the confirmed interface. For an existing draft, `open_research_plan(draft_id)` opens that plan in the App. The App reads the configured local service through app-only tools, checks the saved version/hash, and sends the user-triggered “发送给 Codex” action directly through `ui/message` to its host conversation. Opening either tool only displays the interface.
