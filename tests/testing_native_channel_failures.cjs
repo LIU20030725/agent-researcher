@@ -68,4 +68,3 @@ html=renderToStaticMarkup(React.createElement(Activity,{task:{...task,events:[{e
 const Report=load('app/(gr)/native/NativeReport.tsx').default;
 html=renderToStaticMarkup(React.createElement(Report,{task:failed}));assert.match(html,/研究已失败，未生成报告/);assert.doesNotMatch(html,/研究进展同步在左侧/);
 console.log(JSON.stringify({passed:['safe reason code priority and fallback','nonfatal/fatal/unknown distinction','legacy task cause remains unknown','known terminal codes localized','actual NativeScreen running/completed/failed SSR','actual NativeActivity failure SSR','actual NativeReport failed empty state SSR'],scope:'isolated payloads, real React SSR; no browser, server, source or model requests'}));
-
