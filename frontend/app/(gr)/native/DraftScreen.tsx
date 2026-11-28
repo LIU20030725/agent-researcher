@@ -1,4 +1,5 @@
 'use client';
+import {researchHostApp, useResearchHostApp, navigateResearch} from '@/lib/research/hostApp';
 import Link from 'next/link';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {api} from '@/lib/research/local';
@@ -35,6 +36,8 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const [platformsOpen,setPlatformsOpen]=useState(false), [copied,setCopied]=useState(false), [copyFailed,setCopyFailed]=useState(false);
   const [conversationActive, setConversationActive] = useState(false);
   const relay = useResearchRelay();
+  const hostApp = useResearchHostApp();
+  const mcpApp = researchHostApp();
   const [handoffBusy, setHandoffBusy] = useState(false);
   const current = useRef<NativeDraft | null>(null), edits = useRef<Partial<DraftOptions>>({});
   const busy = useRef(false), paused = useRef(false), launchLock = useRef(false), alive = useRef(true);
@@ -186,7 +189,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
       setAttempt(request!);
       const task = await draftRequest<{task_id: string}>('/' + draftId + '/start', request);
       if (!nativeIdPattern.test(task.task_id)) throw Error('服务返回的任务编号无效。');
-      location.assign(row.node ? taskHref(task.task_id, row.node) : '/native?task_id=' + task.task_id);
+      navigateResearch(row.node ? taskHref(task.task_id, row.node) : '/native?task_id=' + task.task_id);
     } catch (e) {
       setError(errorText(e));
       if (e instanceof DraftRequestError && e.status === 409) {paused.current = true; setConflict(true);}
@@ -213,11 +216,22 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const Container = embedded ? 'div' : 'main';
   const hostRequest = draft ? `请用 Agent Researcher 继续完善研究方案。草稿 ID：${draft.draft_id}。问题：${draft.plan.query}。先读取最新草稿，与我确认研究方向和层级提纲，再同步到方案预览；保留我手选的平台、深度、时间与地域，不自动开始调研。` : '';
   async function copyRequest() {try {await navigator.clipboard.writeText(hostRequest); setCopied(true); setCopyFailed(false);} catch {setCopyFailed(true);}}
+  useEffect(() => {
+    if (!mcpApp || !draft) return;
+    mcpApp.setDraftState({draft_id:draft.draft_id, version:draft.version, expected_hash:draft.plan_hash, available:!dirty&&!saving&&!launching&&!conversationActive&&!materialsBusy&&!conflict&&!saveError});
+    return () => mcpApp.setDraftState(null);
+  }, [mcpApp,draft,dirty,saving,launching,conversationActive,materialsBusy,conflict,saveError]);
   const relayRef = draft ? {draft_id:draft.draft_id,version:draft.version,expected_hash:draft.plan_hash} : null;
   const relaySent = relayRef ? relayAttempt(relayRef) : null;
   const relayRetry = relaySent && ['failed','expired'].includes(relaySent.status);
   async function requestHandoff(){
     if(!draft||dirty||saving||launching||conversationActive||materialsBusy||conflict||saveError||Object.keys(edits.current).length||handoffBusy)return;
+    if(mcpApp){
+      if(!relayRef||!hostApp.connected)return;
+      setHandoffBusy(true);setHandoffNotice('');
+      try{await mcpApp.sendDraft(relayRef);setHandoffNotice('Codex 已接收此版本方案。');}catch(e){setHandoffNotice(errorText(e));}finally{if(alive.current)setHandoffBusy(false);}
+      return;
+    }
     if(!hostShell){
       if(!relayRef||relay.phase!=='connected')return;
       if(relaySent&&!relayRetry)return;
@@ -244,11 +258,11 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
       <button type="button" disabled={saving || launching} className="underline underline-offset-4" onClick={reload}>{dirty ? '载入最新方案并放弃未保存选择' : '载入最新方案'}</button>
     </div></div>}
     {loading ? <p role="status" className="py-12">正在读取研究草稿…</p> : plan && draft ? <>
-      {!showConversation && !hostShell && <div className="mb-5 flex flex-wrap items-center gap-3 border-l-2 border-rubric/60 py-2 pl-4"><p role="status" className="flex-1 text-sm text-ink/65">{relay.phase==='connected'?'已连接当前 Codex 会话':relay.notice||'尚未连接当前会话，请从 Codex 的连接卡打开主页。'}</p>{relay.phase!=='connected'&&<button type="button" onClick={copyRequest} className="text-xs text-rubric underline underline-offset-4">{copied ? '已复制，尚未发送' : '复制请求（备用）'}</button>}{copyFailed && <label className="block w-full text-xs text-ink/60">复制以下内容到当前 Codex 对话<textarea readOnly className="mt-2 min-h-20 w-full border border-ink/20 bg-paper-hi p-2 text-xs" value={hostRequest} onFocus={e => e.currentTarget.select()}/></label>}</div>}
+      {!showConversation && !hostShell && <div className="mb-5 flex flex-wrap items-center gap-3 border-l-2 border-rubric/60 py-2 pl-4"><p role="status" className="flex-1 text-sm text-ink/65">{mcpApp?(hostApp.connected?'已连接当前 Codex 会话':hostApp.notice):relay.phase==='connected'?'已连接当前 Codex 会话':relay.notice||'尚未连接当前会话，请从 Codex 的连接卡打开主页。'}</p>{!mcpApp&&relay.phase!=='connected'&&<button type="button" onClick={copyRequest} className="text-xs text-rubric underline underline-offset-4">{copied ? '已复制，尚未发送' : '复制请求（备用）'}</button>}{copyFailed && <label className="block w-full text-xs text-ink/60">复制以下内容到当前 Codex 对话<textarea readOnly className="mt-2 min-h-20 w-full border border-ink/20 bg-paper-hi p-2 text-xs" value={hostRequest} onFocus={e => e.currentTarget.select()}/></label>}</div>}
       <div className={showConversation ? 'grid min-w-0 items-start gap-7 md:grid-cols-[minmax(250px,.8fr)_minmax(0,1.2fr)]' : 'mx-auto max-w-[900px]'}>
         {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || materialsBusy} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
         <section aria-label="研究方案预览" className="min-w-0 border border-ink/20 bg-paper-hi p-5 sm:p-7">
-          <p className="mb-3 text-[10px] tracking-[.15em] text-ink/45">研究方案</p><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="min-w-0 flex-1 basis-60 break-words font-display text-2xl leading-relaxed">{plan.query || '研究问题待补充'}</h2>{!showConversation && <button type="button" onClick={requestHandoff} disabled={dirty||saving||launching||conversationActive||materialsBusy||conflict||!!saveError||handoffBusy||(!hostShell&&(relay.phase!=='connected'||!!relaySent&&!relayRetry))} className="shrink-0 border border-rubric/40 px-3 py-2 text-xs text-rubric disabled:opacity-40">{!hostShell&&relaySent?.status==='received'?'已发送':handoffBusy?'正在发送…':relayRetry?'重试发送':'发送给 Codex'}</button>}</div>{(handoffNotice||(!hostShell&&relaySent)) && <p role="status" className="mt-2 text-xs text-ink/55">{handoffNotice||(!hostShell&&relaySent?relayResultLabel(relaySent):'')}</p>}{plan.purpose && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink/65">{plan.purpose}</p>}
+          <p className="mb-3 text-[10px] tracking-[.15em] text-ink/45">研究方案</p><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="min-w-0 flex-1 basis-60 break-words font-display text-2xl leading-relaxed">{plan.query || '研究问题待补充'}</h2>{!showConversation && <button type="button" onClick={requestHandoff} disabled={dirty||saving||launching||conversationActive||materialsBusy||conflict||!!saveError||handoffBusy||(mcpApp?!hostApp.connected:!hostShell&&(relay.phase!=='connected'||!!relaySent&&!relayRetry))} className="shrink-0 border border-rubric/40 px-3 py-2 text-xs text-rubric disabled:opacity-40">{!hostShell&&relaySent?.status==='received'?'已发送':handoffBusy?'正在发送…':relayRetry?'重试发送':'发送给 Codex'}</button>}</div>{(handoffNotice||(!hostShell&&relaySent)) && <p role="status" className="mt-2 text-xs text-ink/55">{handoffNotice||(!hostShell&&relaySent?relayResultLabel(relaySent):'')}</p>}{plan.purpose && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink/65">{plan.purpose}</p>}
           <div className="my-6" aria-live="polite" key={draft.version}><h3 className="mb-4 font-display text-lg">研究提纲</h3>{plan.outline.length || plan.outline_tree?.length ? <ResearchOutline outline={plan.outline} tree={plan.outline_tree} compact/> : <p className="border border-dashed border-ink/20 px-5 py-10 text-center text-sm text-ink/55">对话确认后，研究提纲同步到这里。</p>}</div>
           {(!!plan.hard_conditions.length || !!plan.exclusions.length) && <details className="mb-6 text-xs text-ink/65"><summary className="cursor-pointer">研究要求与边界</summary>{!!plan.hard_conditions.length && <ul className="mt-3 list-disc space-y-2 pl-4">{plan.hard_conditions.map((s,i) => <li key={i}>{s}</li>)}</ul>}{!!plan.exclusions.length && <p className="mt-3 leading-relaxed">不包含：{plan.exclusions.join('；')}</p>}</details>}
           <div className="space-y-5 border-t border-ink/20 pt-5">

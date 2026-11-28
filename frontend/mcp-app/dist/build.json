@@ -1,0 +1,19 @@
+{
+  "ui_revision": 6,
+  "sha256": "ff3eae52dd194d4d5d03beed4a5015eb79b0eeb3ff7e9a2c6c1f5e4e004763d4",
+  "bytes": 2276639,
+  "modules": [
+    "./mcp-app/index.tsx + 287 modules",
+    "./node_modules/react/jsx-runtime.js",
+    "./node_modules/react/index.js",
+    "./node_modules/react-dom/client.js",
+    "./node_modules/react/cjs/react-jsx-runtime.production.min.js",
+    "./node_modules/react/cjs/react.production.min.js",
+    "./node_modules/react-dom/index.js",
+    "./node_modules/react-dom/cjs/react-dom.production.min.js",
+    "./node_modules/scheduler/index.js",
+    "./node_modules/scheduler/cjs/scheduler.production.min.js",
+    "./node_modules/extend/index.js",
+    "./node_modules/dompurify/dist/purify.cjs.js"
+  ]
+}

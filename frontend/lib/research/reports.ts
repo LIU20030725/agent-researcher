@@ -1,3 +1,4 @@
+import {researchFetch} from '@/lib/research/hostApp';
 import {uiLabel} from './labels';
 import { reportLabel, type BriefValue } from './brief';
 import { parseEvent, type ResearchEvent } from './events';
@@ -88,8 +89,8 @@ const json = async <T>(res: Response): Promise<T> => {
   return (await res.json()) as T;
 };
 
-export const listReports=async():Promise<StoredReport[]>=>{const value=await json<any>(await fetch('/api/local/api/research',{cache:'no-store'}));return (Array.isArray(value)?value:value.tasks||[]).map((t:any)=>({id:t.task_id,question:t.query,answer:'',timestamp:Date.parse(t.updated_at||t.created_at)||0,brief:{},status:typeof t.status==='string'?t.status:'unknown'}));};
-export async function getReport(id:string):Promise<StoredReport|null>{const r=await fetch('/api/local/api/research/'+encodeURIComponent(id),{cache:'no-store'});if(r.status===404)return null;const t=await json<any>(r);return {id:t.task_id,question:t.brief.query,answer:t.report,timestamp:Date.parse(t.created_at)||0};}
+export const listReports=async():Promise<StoredReport[]>=>{const value=await json<any>(await researchFetch('/api/local/api/research',{cache:'no-store'}));return (Array.isArray(value)?value:value.tasks||[]).map((t:any)=>({id:t.task_id,question:t.query,answer:'',timestamp:Date.parse(t.updated_at||t.created_at)||0,brief:{},status:typeof t.status==='string'?t.status:'unknown'}));};
+export async function getReport(id:string):Promise<StoredReport|null>{const r=await researchFetch('/api/local/api/research/'+encodeURIComponent(id),{cache:'no-store'});if(r.status===404)return null;const t=await json<any>(r);return {id:t.task_id,question:t.brief.query,answer:t.report,timestamp:Date.parse(t.created_at)||0};}
 export const saveReport=async(_r:StoredReport)=>{throw new Error('Reports are owned by the local task store.');};
 export const updateReport=async(_id:string,_p:Partial<StoredReport>)=>{throw new Error('Use explicit revision actions.');};
 export const deleteReport=async(_id:string,_keepalive=false)=>{throw new Error('Task deletion is not supported.');};

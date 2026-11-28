@@ -1,4 +1,5 @@
 'use client';
+import {navigateResearch, replaceResearch} from '@/lib/research/hostApp';
 import Link from 'next/link';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {api} from '@/lib/research/local';
@@ -51,7 +52,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
     if(draftNavigationLocked.current){setError('方案正在保存，请稍后切换节点。');return;}
     setSelectedId(id);
     try {sessionStorage.setItem(storageKey + ':selected', id);} catch { /* Selection still works without storage. */ }
-    history.replaceState(null, '', '/native/projects/' + rootId + '?node_id=' + id);
+    replaceResearch('/native/projects/' + rootId + '?node_id=' + id);
   }, [rootId, storageKey]);
   useEffect(() => {
     if (!nativeIdPattern.test(rootId)) {setError('研究编号无效。'); setLoading(false); return;}
@@ -119,7 +120,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
       const path = action === 'child' ? '/nodes' : '/nodes/' + node.node_id + (action === 'redo' ? '/drafts' : '/summaries');
       const body = action === 'child' ? {title: childTitle.trim(), parent_id: node.node_id, base_task_id: baseTaskId || null, plan: {query: childTitle.trim()}} : action === 'redo' ? {base_task_id: baseTaskId || null} : {children: summaryInputs.map(({node_id, task_id}) => ({node_id, task_id})), confirmed: true};
       const result = await projectRequest<{node: ResearchNode; draft: NativeDraft}>(path, body);
-      location.assign(draftHref(result.draft.draft_id, result.node));
+      navigateResearch(draftHref(result.draft.draft_id, result.node));
     });
   }
   function openNode(id: string) {
@@ -127,7 +128,7 @@ export default function ProjectScreen({rootId, initialNodeId}: {rootId: string; 
     if (!exact || draftNavigationLocked.current) return;
     select(id);
     const href = nodeReadingHref(exact);
-    if (href) location.assign(href); else if (exact.pending_draft) location.assign(draftHref(exact.pending_draft.draft_id, exact));
+    if (href) navigateResearch(href); else if (exact.pending_draft) navigateResearch(draftHref(exact.pending_draft.draft_id, exact));
   }
   const root = nodes.find(n => n.node_id === rootId);
   const node = detail?.node.node_id === selectedId ? detail.node : undefined;

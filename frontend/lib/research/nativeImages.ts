@@ -1,3 +1,4 @@
+import {researchFetch} from '@/lib/research/hostApp';
 import {NativeSource, publicSourceUrl} from './nativeEvidence';
 import {MAX_IMAGE_BYTES} from './imageProxy';
 export type NativeImageCandidate = {asset_id: string; document_id: string; source_url: string; url: string; caption: string; status: string; visual_analysis: false};
@@ -19,7 +20,7 @@ export function cachedNativeImages(taskId: string, sources: NativeSource[], inve
   }).map(record => ({...record, localUrl: '/api/local' + record.content_path, sourceTitle: sources.find(source => source.document_id === record.candidate.document_id)?.title || record.source_url}));
 }
 export async function nativeImageRequest<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch('/api/local/api/native' + path, {method: body === undefined ? 'GET' : 'POST', headers: {'Content-Type': 'application/json'}, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store'});
+  const response = await researchFetch('/api/local/api/native' + path, {method: body === undefined ? 'GET' : 'POST', headers: {'Content-Type': 'application/json'}, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store'});
   if (!response.ok) throw Error(response.status === 409 ? '图片记录已变更或已有请求，请刷新后核对。' : response.status === 404 ? '这张图片没有可用的已保存记录。' : response.status === 403 ? '当前预览不允许读取新图片。' : '图片请求未完成，请检查本机服务。');
   return response.json();
 }
@@ -28,7 +29,7 @@ export async function embedCachedImages(images: CachedNativeImage[]): Promise<{i
   const result: {image: CachedNativeImage; dataUrl: string}[] = [];
   for (const image of images) {
     if (image.localUrl !== '/api/local/api/native/images/' + image.image_request_id + '/content' || !id(image.image_request_id, 32)) throw Error('图片缓存地址无效。');
-    const response = await fetch(image.localUrl, {cache: 'no-store', redirect: 'error'});
+    const response = await researchFetch(image.localUrl, {cache: 'no-store', redirect: 'error'});
     if (!response.ok || response.headers.get('content-type')?.split(';')[0] !== 'image/png') throw Error('图片缓存暂不可读取，请刷新后再导出。');
     const blob = await response.blob(); total += blob.size;
     if (blob.size > MAX_IMAGE_BYTES || total > 32 * 1024 * 1024) throw Error('缓存图片超过本次导出大小范围，未生成不完整文件。');

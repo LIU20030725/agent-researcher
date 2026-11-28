@@ -1,4 +1,5 @@
 'use client';
+import {navigateResearch} from '@/lib/research/hostApp';
 import Link from 'next/link';
 import {useEffect, useState} from 'react';
 import {draftRequest, NativeDraft, nativeIdPattern, nativeModes} from '@/lib/research/nativeDraft';
@@ -31,7 +32,7 @@ export default function DraftLibrary() {
       </Link>
     </li>)}</ul>}
     <details className="mt-10 border-t border-ink/20 pt-5 text-sm text-ink/65"><summary className="cursor-pointer">打开已有固定方案</summary>
-      <form className="mt-4 flex gap-3" onSubmit={e => {e.preventDefault(); if (nativeIdPattern.test(openId.trim())) location.assign('/native/plans/' + openId.trim()); else setError('请输入有效的方案编号。');}}>
+      <form className="mt-4 flex gap-3" onSubmit={e => {e.preventDefault(); if (nativeIdPattern.test(openId.trim())) navigateResearch('/native/plans/' + openId.trim()); else setError('请输入有效的方案编号。');}}>
         <label className="flex-1"><span className="sr-only">固定方案编号</span><input className="w-full border border-ink/25 bg-paper-hi px-3 py-2" placeholder="固定方案编号" value={openId} onChange={e => setOpenId(e.target.value)}/></label><button className="gr-btn" type="submit">打开方案</button>
       </form>
     </details>

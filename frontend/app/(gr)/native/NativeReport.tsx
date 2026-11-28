@@ -1,4 +1,5 @@
 'use client';
+import {researchFetch} from '@/lib/research/hostApp';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {download} from '@/lib/research/local';
 import {NativeHeading, NativeSource, sourceLookup, publicSourceUrl, renderNativeReport, standaloneNativeReport, printNativeHtml} from '@/lib/research/nativeReport';
@@ -75,7 +76,7 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     if(exporting)return;setExporting(true);setError('');
     try {
       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(task.report)))).map(value=>value.toString(16).padStart(2,'0')).join('');
-      const response=await fetch('/api/local/api/native/tasks/'+task.task_id+'/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_report_hash:hash})});
+      const response=await researchFetch('/api/local/api/native/tasks/'+task.task_id+'/pdf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_report_hash:hash})});
       if(!response.ok)throw Error(response.status===409?'报告已更新，请刷新后重新导出。':response.status===503?'PDF 导出组件暂不可用，可使用打印 / 另存为 PDF。':'PDF 生成未完成，可重试或使用打印 / 另存为 PDF。');
       const blob=await response.blob();if(blob.type!=='application/pdf'||blob.size>32*1024*1024)throw Error('服务未返回有效 PDF。');
       const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(task.plan.query.replace(/[<>:"/\\|?*]/g,'_').slice(0,80)||'研究报告')+'.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);

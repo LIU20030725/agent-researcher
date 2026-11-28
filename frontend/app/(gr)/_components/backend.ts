@@ -1,4 +1,5 @@
 'use client';
+import {researchFetch} from '@/lib/research/hostApp';
 
 import { useEffect, useSyncExternalStore } from 'react';
 const getHost=()=>'';
@@ -25,7 +26,7 @@ async function check(host = state.host) {
   set({ host, status: 'checking' });
   try {
     // A backend busy with a run can stall its event loop for seconds; that is not offline.
-    const res = await fetch('/api/local/health', { signal: AbortSignal.timeout(10_000) });
+    const res = await researchFetch('/api/local/health', { signal: AbortSignal.timeout(10_000) });
     if (!res.ok) throw new Error(String(res.status));
     const data: unknown = await res.json();
     const files = (data as { files?: unknown }).files;

@@ -1,3 +1,4 @@
+import {researchFetch} from '@/lib/research/hostApp';
 export type NativeOutlineItem = {title: string; children: NativeOutlineItem[]};
 export type NativeDraftPlan = {
   query: string; purpose: string; outline: string[]; sources: string[];
@@ -28,7 +29,7 @@ export class DraftRequestError extends Error {
   constructor(public status: number, message: string) {super(message);}
 }
 export async function draftRequest<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch('/api/local/api/native/drafts' + path, {
+  const response = await researchFetch('/api/local/api/native/drafts' + path, {
     method: body === undefined ? 'GET' : 'POST', headers: {'Content-Type': 'application/json'},
     body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store',
   });

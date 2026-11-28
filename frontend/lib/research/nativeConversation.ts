@@ -1,3 +1,4 @@
+import {researchFetch} from '@/lib/research/hostApp';
 import type {NativeDraftPlan} from './nativeDraft';
 export type NativeTurnRequest = {expected_version: number; expected_hash: string; idempotency_key: string; message: string};
 export type NativeTurn = {
@@ -11,7 +12,7 @@ export type NativeTurn = {
 export const turnStatuses: Record<string, string> = {queued: '等待处理', running: '正在整理方案', completed: '已保存到方案', conflict: '建议待核对', failed: '未能完成', cancelled: '已取消', interrupted: '处理已中断'};
 export const turnActive = (turn: NativeTurn) => turn.status === 'queued' || turn.status === 'running';
 export async function conversationRequest<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch('/api/local/api/native' + path, {
+  const response = await researchFetch('/api/local/api/native' + path, {
     method: body === undefined ? 'GET' : 'POST', headers: {'Content-Type': 'application/json'},
     body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store',
   });

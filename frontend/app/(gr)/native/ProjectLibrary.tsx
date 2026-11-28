@@ -1,4 +1,5 @@
 'use client';
+import {navigateResearch} from '@/lib/research/hostApp';
 import Link from 'next/link';
 import {FormEvent, useEffect, useRef, useState} from 'react';
 import {NativeDraft, draftRequest} from '@/lib/research/nativeDraft';
@@ -39,7 +40,7 @@ export default function ProjectLibrary({initialCreating = false}: {initialCreati
     event.preventDefault(); if (!title.trim()) return;
     void mutate(async () => {
       const result = await projectRequest<{node: ResearchNode; draft: NativeDraft}>('/nodes', {title: title.trim(), category_id: newCategory || null, plan: {query: title.trim()}});
-      location.assign(draftHref(result.draft.draft_id, result.node));
+      navigateResearch(draftHref(result.draft.draft_id, result.node));
     });
   }
   const selectedCategory = data.categories.find(c => c.category_id === category), latestDraft = drafts[0];
