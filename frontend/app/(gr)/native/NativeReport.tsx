@@ -12,6 +12,7 @@ import NativeActivity from './NativeActivity';
 import ReportStructureMap from './ReportStructureMap';
 import ReportBranches from './ReportBranches';
 import NativeSourceImages from './NativeSourceImages';
+import {NativeVisualSnapshot, embedReportVisuals, insertReportVisuals, loadReportVisuals, reportHash} from '@/lib/research/nativeVisuals';
 
 export default function NativeReport({task}: {task: {task_id: string; plan_hash: string; plan: {query: string;outline?:string[];outline_tree?:any}; events?:any[]; report: string; model: string; status: string; sources: NativeSource[]}}) {
   const [tab,setTab]=useState<'sections'|'plan'|'activity'>('sections'),[split,setSplit]=useState(40),[pendingSelected,setPendingSelected]=useState(''),[mobilePane,setMobilePane]=useState<'map'|'body'>('map'),[navigateTo,setNavigateTo]=useState<string|null>(null);
@@ -22,6 +23,12 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
   const [renderedSources, setRenderedSources] = useState<NativeSource[]>([]);
   const [sourceCard, setSourceCard] = useState<{source: NativeSource; top: number} | null>(null), [error, setError] = useState('');
   const [images, setImages] = useState<CachedNativeImage[]>([]), [exporting, setExporting] = useState(false);
+  const [visuals, setVisuals] = useState<{report: string; snapshot: NativeVisualSnapshot} | null>(null), [visualError, setVisualError] = useState(''), [visualZoom, setVisualZoom] = useState<string | null>(null);
+  const visualOpener = useRef<HTMLElement | null>(null);
+  const currentVisuals = visuals?.report === task.report && visuals.snapshot.manifest.task_id === task.task_id ? visuals.snapshot : null;
+  const renderedHtml = useMemo(() => currentVisuals ? insertReportVisuals(html, currentVisuals.manifest, currentVisuals.dataUrls, task.sources, true) : html, [html, currentVisuals, task.sources]);
+  const inlineImageIds = useMemo(() => currentVisuals?.manifest.items.flatMap(item => item.kind === 'image' && item.image_request_id ? [item.image_request_id] : []) || [], [currentVisuals]);
+  const zoomedVisual = currentVisuals?.manifest.items.find(item => item.visual_id === visualZoom);
   const article = useRef<HTMLElement>(null), sourceClose = useRef<HTMLButtonElement>(null), sourceAnchor = useRef<HTMLElement | null>(null);
   const pendingHeadings=useMemo(()=>pendingReportHeadings(task.task_id,task.plan,task.events||[],task.status),[task.task_id,task.plan,task.events,task.status]);
   const pendingBranch=pendingHeadings.find(item=>item.id===pendingSelected&&item.kind==='branch');
@@ -32,6 +39,28 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     renderNativeReport(task.report, task.sources, task.task_id).then(rendered => {if (!disposed) {setHtml(rendered.html); setHeadings(rendered.headings); setRenderedSources(task.sources); setError('');}}).catch(() => {if (!disposed) setError('报告排版未完成，请刷新后重试。');});
     return () => {disposed = true;};
   }, [task.report, task.sources]);
+  useEffect(() => {
+    setVisuals(null); setVisualError(''); setVisualZoom(null);
+    if (!task.report.trim() || !headings.length || !headings[0].id.startsWith('native-' + task.task_id + '-')) return;
+    let disposed = false, loading = false, revision = -1, timer: ReturnType<typeof setInterval> | undefined;
+    async function start() {
+      const hash = await reportHash(task.report);
+      async function load() {
+        if (disposed || loading) return; loading = true;
+        try {
+          const manifest = await loadReportVisuals(task.task_id, task.plan_hash, hash, task.sources, headings);
+          if (manifest.revision === revision) return;
+          const dataUrls = await embedReportVisuals(manifest);
+          if (!disposed) {revision = manifest.revision; setVisuals({report: task.report, snapshot: {manifest, dataUrls}}); setVisualError('');}
+        } catch (e) {if (!disposed) setVisualError(e instanceof Error ? e.message : '报告配图暂未载入。');}
+        finally {loading = false;}
+      }
+      await load();
+      if (!disposed) timer = setInterval(() => {void load();}, 4000);
+    }
+    void start().catch(() => {if (!disposed) setVisualError('报告配图校验暂未完成，请刷新后重试。');});
+    return () => {disposed = true; if (timer) clearInterval(timer);};
+  }, [task.task_id, task.plan_hash, task.report, task.sources, headings]);
   useEffect(() => {
     const root=reader.current;if(!root||!html||showingBranch)return;
     const update=()=>{
@@ -53,20 +82,24 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     root.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
     root.addEventListener('wheel',release,{passive:true});root.addEventListener('touchmove',release,{passive:true});root.addEventListener('pointerdown',releasePointer);root.addEventListener('keydown',releaseKey);update();
     return()=>{root.removeEventListener('scroll',update);window.removeEventListener('resize',update);root.removeEventListener('wheel',release);root.removeEventListener('touchmove',release);root.removeEventListener('pointerdown',releasePointer);root.removeEventListener('keydown',releaseKey);};
-  },[html,mobilePane,showingBranch]);
+  },[html,currentVisuals,mobilePane,showingBranch]);
   useEffect(()=>{try{const saved=Number(localStorage.getItem('native-report-split:'+task.task_id));if(saved>=25&&saved<=60)setSplit(saved);}catch{}},[task.task_id]);
   function resize(value:number){const next=Math.max(25,Math.min(60,value));setSplit(next);try{localStorage.setItem('native-report-split:'+task.task_id,String(next));}catch{}}
   function navigate(id:string){navigationTarget.current=id;setMobilePane('body');setNavigateTo(id);}
   useEffect(()=>{if(!navigateTo)return;const frame=requestAnimationFrame(()=>{const target=article.current?.querySelector<HTMLElement>('[id="'+navigateTo+'"]');if(target&&reader.current&&reader.current.getClientRects().length){reader.current.scrollTo({top:target.getBoundingClientRect().top-reader.current.getBoundingClientRect().top+reader.current.scrollTop-20,behavior:'smooth'});setSelected(navigateTo);setNavigateTo(null);}});return()=>cancelAnimationFrame(frame);},[navigateTo,mobilePane,html]);
   useEffect(() => {if (sourceCard) sourceClose.current?.focus();}, [sourceCard]);
   const close = () => {setSourceCard(null); sourceAnchor.current?.focus();};
+  const closeVisual = () => {setVisualZoom(null); visualOpener.current?.focus();};
   async function exportReport(print: boolean) {
     if (exporting || !html) return;
     setExporting(true); setError('');
     try {
-      const embedded = await embedCachedImages(images);
+      const manifest = await loadReportVisuals(task.task_id, task.plan_hash, await reportHash(task.report), renderedSources, headings);
+      const visualImages = await embedReportVisuals(manifest);
+      const illustrated = insertReportVisuals(html, manifest, visualImages, renderedSources);
+      const embedded = manifest.items.length ? [] : await embedCachedImages(images);
       const figures = embedded.length ? '<section><h2>来源图片</h2>' + embedded.map(({image, dataUrl}, index) => '<figure><img src="' + dataUrl + '" alt="' + escapeHtml(image.caption || '来源图片') + '"><figcaption>图 ' + (index + 1) + ' · ' + escapeHtml(image.caption || '来源未提供说明') + '<br><a href="' + escapeHtml(image.source_url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(image.sourceTitle) + '</a> · 来源配图，未进行视觉核实</figcaption></figure>').join('') + '</section>' : '';
-      const document = standaloneNativeReport(task.plan.query, html + figures, headings, renderedSources, {model: task.model, status: task.status === 'completed' ? '已完成报告' : '已保存的报告成果'});
+      const document = standaloneNativeReport(task.plan.query, illustrated + figures, headings, renderedSources, {model: task.model, status: task.status === 'completed' ? '已完成报告' : '已保存的报告成果'});
       if (print) printNativeHtml(document, () => setError('未能打开打印窗口，请下载 HTML 后用浏览器打印。'));
       else download((task.plan.query.replace(/[<>:"/\\|?*]/g, '_').slice(0, 80) || '研究报告') + '.html', document, 'text/html;charset=utf-8');
     } catch (e) {setError(e instanceof Error ? e.message : '报告导出未完成。');}
@@ -89,12 +122,15 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     <div className="mb-3 flex flex-wrap items-center justify-end gap-4 text-xs"><button type="button" onClick={()=>setActivityOpen(v=>!v)} aria-expanded={activityOpen} className="border border-ink/25 px-3 py-1.5">研究过程</button><details className="relative"><summary className="cursor-pointer border border-ink/25 px-3 py-1.5">导出报告</summary><div aria-label="导出报告" className="absolute right-0 z-30 mt-2 w-44 space-y-3 border border-ink/20 bg-paper-hi p-4 shadow-md"><button type="button" disabled={!html || exporting} onClick={() => void exportReport(false)} className="block disabled:opacity-40">下载 HTML</button><button type="button" disabled={!html || exporting} onClick={() => void exportPdf()} className="block disabled:opacity-40">下载 PDF</button><button type="button" disabled={!html || exporting} onClick={() => void exportReport(true)} className="block disabled:opacity-40">打印 / 另存为 PDF</button></div></details></div>
     <aside hidden={!activityOpen} aria-label="研究过程" className="fixed right-4 top-32 z-30 max-h-[70dvh] w-[360px] max-w-[calc(100vw-32px)] overflow-y-auto border border-ink/20 bg-paper-hi p-5 shadow-lg"><header className="flex items-center justify-between"><h2 className="font-display text-xl">研究过程</h2><button type="button" aria-label="关闭研究过程" onClick={()=>setActivityOpen(false)} className="px-2 text-xl">×</button></header><ReportBranches task={task}/></aside>
     {error && <p role="alert" className="mb-4 text-sm text-rubric">{error}</p>}
+    {visualError && <p role="alert" className="mb-4 text-sm text-rubric">{visualError}</p>}
     <div className="mb-3 flex gap-5 border-b border-ink/15 pb-2 text-sm sm:hidden"><button type="button" aria-pressed={mobilePane==='map'} onClick={()=>setMobilePane('map')} className={mobilePane==='map'?'text-rubric underline underline-offset-4':''}>章节图</button><button type="button" aria-pressed={mobilePane==='body'} onClick={()=>setMobilePane('body')} className={mobilePane==='body'?'text-rubric underline underline-offset-4':''}>报告正文</button></div>
     <div ref={workspace} className="flex h-[calc(100dvh-245px)] min-h-[360px] sm:h-[calc(100dvh-210px)] flex-col border border-ink/20 sm:flex-row">
       <aside className={(mobilePane==='map'?'flex':'hidden')+' min-h-0 w-full flex-1 shrink-0 flex-col border-ink/20 sm:flex sm:w-[var(--report-left)] sm:flex-none'} style={{'--report-left':split+'%'} as React.CSSProperties}><div className="border-b border-ink/15 bg-paper-hi px-4 py-3 text-xs text-ink/55">{html?'章节结构':'研究提纲与进展'}</div><div className="min-h-0 flex-1"><ReportStructureMap headings={showingReport?headings:pendingHeadings} selected={showingReport?selected:pendingSelected} onSelect={id=>{if(showingReport)navigate(id);else {setPendingSelected(id);if(pendingHeadings.find(item=>item.id===id)?.kind==='branch')setMobilePane('body');}}} taskId={task.task_id}/></div></aside>
       <div role="separator" aria-label="调整章节图与正文宽度" aria-orientation="vertical" aria-valuemin={25} aria-valuemax={60} aria-valuenow={split} tabIndex={0} onKeyDown={event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();resize(event.key==='Home'?25:event.key==='End'?60:split+(event.key==='ArrowRight'?2:-2));}}} onPointerDown={event=>{splitDrag.current=true;event.currentTarget.setPointerCapture(event.pointerId);}} onPointerMove={event=>{if(splitDrag.current&&workspace.current){const bounds=workspace.current.getBoundingClientRect();resize((event.clientX-bounds.left)/bounds.width*100);}}} onPointerUp={()=>{splitDrag.current=false;}} onPointerCancel={()=>{splitDrag.current=false;}} className="hidden w-2 shrink-0 cursor-col-resize touch-none border-x border-ink/15 bg-paper-hi hover:bg-ink/10 sm:block"/>
-      <div ref={reader} className={(mobilePane==='body'?'block':'hidden')+' relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain sm:block'}>{(!html||showingBranch)&&<div className="p-8">{html?<button type="button" className="text-sm text-rubric underline underline-offset-4" onClick={()=>{setPendingSelected('');setMobilePane('body');}}>阅读报告</button>:<p role="status" className="text-sm text-ink/55">{task.report?'正在排版已保存报告…':nativeReportPending(task.status)}</p>}{pendingBranch&&<div className="mt-5"><h3 className="font-display text-xl">{pendingBranch.text}</h3><NativeActivity key={pendingBranch.branchId} task={{...task,events:(task.events||[]).filter((event:any)=>event.branch_id===pendingBranch.branchId),report:''}}/></div>}</div>}<article ref={article} hidden={showingBranch} className="gr-prose min-w-0 break-words bg-paper-hi px-4 py-5 shadow-[0_0_0_1px_rgba(29,25,21,.12)] lg:px-7 [&_h1]:scroll-mt-24 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_h5]:scroll-mt-24 [&_h6]:scroll-mt-24 [&_a[data-native-source]]:decoration-dotted" dangerouslySetInnerHTML={{__html: html}} onClick={event => {
+      <div ref={reader} className={(mobilePane==='body'?'block':'hidden')+' relative min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain sm:block'}>{(!html||showingBranch)&&<div className="p-8">{html?<button type="button" className="text-sm text-rubric underline underline-offset-4" onClick={()=>{setPendingSelected('');setMobilePane('body');}}>阅读报告</button>:<p role="status" className="text-sm text-ink/55">{task.report?'正在排版已保存报告…':nativeReportPending(task.status)}</p>}{pendingBranch&&<div className="mt-5"><h3 className="font-display text-xl">{pendingBranch.text}</h3><NativeActivity key={pendingBranch.branchId} task={{...task,events:(task.events||[]).filter((event:any)=>event.branch_id===pendingBranch.branchId),report:''}}/></div>}</div>}<article ref={article} hidden={showingBranch} className="gr-prose min-w-0 break-words bg-paper-hi px-4 py-5 shadow-[0_0_0_1px_rgba(29,25,21,.12)] lg:px-7 [&_h1]:scroll-mt-24 [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_h4]:scroll-mt-24 [&_h5]:scroll-mt-24 [&_h6]:scroll-mt-24 [&_a[data-native-source]]:decoration-dotted" dangerouslySetInnerHTML={{__html: renderedHtml}} onClick={event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const imageButton = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-native-visual]');
+      if (imageButton && currentVisuals?.manifest.items.some(item => item.visual_id === imageButton.dataset.nativeVisual)) {visualOpener.current = imageButton; setVisualZoom(imageButton.dataset.nativeVisual!); return;}
       const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-native-source]');
       if (!anchor || !article.current) return;
       const index = Number(anchor.dataset.nativeSource);
@@ -105,6 +141,7 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
     }}/>
       {source && sourceCard && <aside role="dialog" aria-modal="false" aria-label="已保存的引用来源" onKeyDown={event => {if (event.key === 'Escape') {event.preventDefault(); close();}}} className="absolute left-3 right-3 z-20 max-w-lg border border-ink/30 bg-paper-hi p-5 shadow-xl sm:left-8" style={{top: sourceCard.top}}><div className="flex items-start justify-between gap-4"><h3 className="font-display text-lg">{source.title || '资料来源'}</h3><button ref={sourceClose} type="button" onClick={close} aria-label="关闭来源说明" className="text-sm text-ink/55">关闭</button></div><p className="mt-2 text-xs text-ink/55">{nativePlatformName(source.platform)} · {nativeSourceDepth(source)} · {citedInBody?'正文已引用':'正文未引用'}</p>{nativeSourceScope(source)&&<p className="mt-2 text-xs text-ink/55">{nativeSourceScope(source)}</p>}{source.platform==='wipo'&&<p className="mt-2 text-xs text-ink/55">WIPO PATENTSCOPE Database · 用户提供的已保存页面，内容完整性与准确性未独立核验；不代表在线认证。<a className="ml-1 underline" href="https://www.wipo.int/en/web/patentscope/data/terms_patentscope" target="_blank" rel="noopener noreferrer">来源使用条款</a></p>}{nativeMetadataNote(source)&&<p className="mt-2 text-xs text-ink/55">{nativeMetadataNote(source)}</p>}{source.content_kind==='sec_xbrl_facts'&&<p className="mt-2 text-xs text-ink/55">申报日期：{typeof source.filing_date==='string'?source.filing_date:'未记录'} · 报告期间：{typeof source.report_period==='string'?source.report_period:'未记录'}；非完整财报。</p>}{typeof source.content === 'string' && source.content ? <><p className="mt-4 text-xs text-ink/45">已保存内容摘录</p><p className="mt-2 max-h-60 overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed text-ink/75">{source.content.slice(0, 1400)}{source.content.length > 1400 ? '…' : ''}</p></> : <p className="mt-4 text-sm text-ink/60">此记录没有可展示的内容摘录。</p>}{publicSourceUrl(source.representative_url || source.url) && <a className="mt-4 inline-block text-sm text-rubric underline underline-offset-4" href={publicSourceUrl(source.representative_url || source.url)!} target="_blank" rel="noopener noreferrer">打开原始来源 ↗</a>}</aside>}
     </div></div>
-    <NativeSourceImages taskId={task.task_id} planHash={task.plan_hash} sources={task.sources} onImages={setImages}/>
+    <NativeSourceImages taskId={task.task_id} planHash={task.plan_hash} sources={task.sources} onImages={setImages} inlineImageIds={inlineImageIds} hideGallery={!!currentVisuals?.manifest.items.length}/>
+    {zoomedVisual && currentVisuals && <div role="dialog" aria-modal="true" aria-label="报告图片预览" className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-ink/90 p-5" onClick={closeVisual} onKeyDown={event => {if(event.key==='Escape')closeVisual();if(event.key==='Tab'){event.preventDefault();event.currentTarget.querySelector('button')?.focus();}}}><button type="button" autoFocus onClick={closeVisual} className="mb-4 self-end text-sm text-white">关闭图片</button><img src={currentVisuals.dataUrls[zoomedVisual.visual_id]} alt={zoomedVisual.title} className="max-h-[78vh] max-w-full object-contain" onClick={event=>event.stopPropagation()}/><p className="mt-3 max-w-4xl text-sm text-white/80">{zoomedVisual.title}</p></div>}
   </section>;
 }
