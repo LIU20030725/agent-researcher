@@ -17,7 +17,7 @@ function Test-Backend {
 }
 function Test-Frontend {
     try {
-        $buildDir = Join-Path $projectRoot 'frontend/.next-canvas069'
+        $buildDir = Join-Path $projectRoot 'frontend/.next-canvas070'
         $buildId = (Get-Content -LiteralPath (Join-Path $buildDir 'BUILD_ID') -Raw).Trim()
         $manifest = 'static/' + $buildId + '/_buildManifest.js'
         $expected = Get-Content -LiteralPath (Join-Path $buildDir $manifest) -Raw

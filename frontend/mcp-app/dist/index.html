@@ -3288,6 +3288,11 @@ body:has(.gr).app-container::after {
   scroll-margin-top: 140px;
 }
 .gr-prose h1 + * { margin-top: 1.4em; }
+.gr-prose .native-heading-depth-1 { font-size: 1.8em; line-height: 1.3; margin-top: 1.8em; }
+.gr-prose .native-heading-depth-2 { font-size: 1.45em; line-height: 1.35; margin-top: 1.7em; }
+.gr-prose .native-heading-depth-3 { font-size: 1.2em; line-height: 1.4; margin-top: 1.5em; }
+.gr-prose .native-heading-depth-4, .gr-prose .native-heading-depth-5, .gr-prose .native-heading-depth-6 { font-size: 1.05em; line-height: 1.4; font-weight: 600; }
+.gr-prose .native-report-title { font-size: 2.1em; }
 .gr-prose strong { font-weight: 600; }
 .gr-prose em { font-style: normal; color: #39332B; }
 .gr-prose ul, .gr-prose ol { padding-left: 1.3em; }
@@ -40799,13 +40804,101 @@ function prepareControlledDiagrams(markdown, sources) {
     return { markdown: processed, figures };
 }
 
+;// CONCATENATED MODULE: ./lib/research/nativeHeadingNumbering.ts
+/** Deterministic display labels only. The raw text and existing anchors remain binding keys. */
+const prefixPattern = /^(?:第[零〇一二三四五六七八九十百千两0-9]+[章节篇部]\s*|[零〇一二三四五六七八九十百千两]+[、．.]\s*|[0-9]{1,3}(?:\.[0-9]{1,3})+(?:[、．.)）]\s*|\s+|(?=[\u3400-\u9fff]))|[0-9]{1,3}[、)）]\s*|[0-9]{1,3}\.\s+)/;
+const appendices = new Set(['资料来源', '资料来源与读取范围']);
+function splitHeadingPrefix(text) {
+    if (/^\s*\d+(?:\.\d+)+(?=伏|毫米|厘米|微米|纳米|米|牛顿|瓦|安培|欧姆|赫兹|摄氏|度|秒|分钟|小时|毫克|千克|克|吨|元|美元|人民币|英寸|比特|字节)/.test(text))
+        return { cleanText: text.trim(), prefixLength: 0 };
+    const leading = text.length - text.trimStart().length, match = prefixPattern.exec(text.slice(leading));
+    const count = match ? leading + match[0].length : 0;
+    return { cleanText: text.slice(count).trim(), prefixLength: count };
+}
+function chineseHeadingNumber(value) {
+    const digits = '零一二三四五六七八九';
+    if (value < 10)
+        return digits[value];
+    if (value < 100)
+        return (value < 20 ? '' : digits[Math.floor(value / 10)]) + '十' + (value % 10 ? digits[value % 10] : '');
+    if (value < 1000) {
+        const rest = value % 100;
+        return digits[Math.floor(value / 100)] + '百' + (rest ? (rest < 10 ? '零' : rest < 20 ? '一' : '') + chineseHeadingNumber(rest) : '');
+    }
+    return String(value);
+}
+function numberedHeadings(items, title = '') {
+    const stack = [];
+    let counters = [];
+    const cleanTitle = splitHeadingPrefix(title).cleanText;
+    return items.map((item, index) => {
+        const { cleanText, prefixLength } = splitHeadingPrefix(item.text);
+        const isTitle = index === 0 && item.level === 1 && !!cleanTitle && cleanText === cleanTitle;
+        let logicalDepth = 0, prefix = '';
+        if (!isTitle && !item.appendix) {
+            while (stack.length && stack[stack.length - 1] >= item.level)
+                stack.pop();
+            stack.push(item.level);
+            logicalDepth = stack.length;
+            counters = counters.slice(0, logicalDepth);
+            while (counters.length < logicalDepth)
+                counters.push(0);
+            counters[logicalDepth - 1] += 1;
+            prefix = logicalDepth === 1 ? chineseHeadingNumber(counters[0]) + '、' : counters.join('.') + ' ';
+        }
+        return { ...item, displayText: prefix + cleanText, logicalDepth, prefix, prefixLength, isTitle };
+    });
+}
+function numberDomHeadings(root, title = '', fresh = false) {
+    const elements = [...root.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(element => !element.closest('pre,code'));
+    const entries = elements.map((element, index) => {
+        const raw = (!fresh && element.getAttribute('data-native-heading-raw')) || element.textContent || '';
+        return { text: raw, level: Number(element.tagName.slice(1)), appendix: element.getAttribute('data-native-appendix') === 'true' || (index === elements.length - 1 && appendices.has(splitHeadingPrefix(raw).cleanText)) };
+    });
+    const labels = numberedHeadings(entries, title);
+    elements.forEach((element, index) => {
+        const label = labels[index], hadRaw = !fresh && element.hasAttribute('data-native-heading-raw');
+        if (!fresh)
+            element.querySelectorAll('[data-native-heading-number]').forEach(node => node.remove());
+        if (!hadRaw && label.prefixLength) {
+            const walker = element.ownerDocument.createTreeWalker(element, 4), nodes = [];
+            while (walker.nextNode())
+                nodes.push(walker.currentNode);
+            let remaining = label.prefixLength;
+            for (const node of nodes) {
+                const count = Math.min(remaining, node.data.length);
+                node.data = node.data.slice(count);
+                remaining -= count;
+                if (!remaining)
+                    break;
+            }
+        }
+        element.setAttribute('data-native-heading-raw', label.text);
+        element.setAttribute('data-native-heading-depth', String(label.logicalDepth));
+        [...element.classList].filter(name => name.startsWith('native-heading-depth-') || name === 'native-report-title').forEach(name => element.classList.remove(name));
+        if (label.isTitle)
+            element.classList.add('native-report-title');
+        else if (label.logicalDepth)
+            element.classList.add('native-heading-depth-' + label.logicalDepth);
+        if (label.prefix) {
+            const span = element.ownerDocument.createElement('span');
+            span.setAttribute('data-native-heading-number', 'true');
+            span.textContent = label.prefix;
+            element.prepend(span);
+        }
+    });
+    return labels;
+}
+const NUMBERED_REPORT_CSS = '.native-heading-depth-1{font-size:1.8em;line-height:1.3;margin-top:1.8em;font-weight:600}.native-heading-depth-2{font-size:1.45em;line-height:1.35;margin-top:1.7em;font-weight:600}.native-heading-depth-3{font-size:1.2em;line-height:1.4;margin-top:1.5em;font-weight:600}.native-heading-depth-4,.native-heading-depth-5,.native-heading-depth-6{font-size:1.05em;line-height:1.4;font-weight:600}.native-report-title{font-size:2.1em}.toc .level-1{font-size:16px;font-weight:600}.toc .level-2{font-size:14px}.toc .level-3{font-size:13px}.toc .level-4,.toc .level-5,.toc .level-6{font-size:12px}';
+
 ;// CONCATENATED MODULE: ./lib/research/nativeReport.ts
 
 
 
 
 
-async function renderNativeReport(markdown, sources, sectionScope = '') {
+
+async function renderNativeReport(markdown, sources, sectionScope = '', reportTitle = '') {
     const diagrams = prepareControlledDiagrams(markdown, sources);
     const rendered = await markdownToHtml(diagrams.markdown);
     const body = rendered.trim() || '<pre>' + escapeHtml(markdown) + '</pre>';
@@ -40824,11 +40917,12 @@ async function renderNativeReport(markdown, sources, sectionScope = '') {
         wrapper.appendChild(table);
     });
     const headings = [], stack = [];
-    document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((element, index) => {
+    const numbered = numberDomHeadings(document.body, reportTitle, true);
+    [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(element => !element.closest('pre,code')).forEach((element, index) => {
         const level = Number(element.tagName.slice(1));
         while (stack.length && stack[stack.length - 1].level >= level)
             stack.pop();
-        const heading = { id: (sectionScope ? 'native-' + sectionScope + '-section-' : 'native-section-') + index, text: element.textContent || '', level, parent: stack[stack.length - 1]?.id || null };
+        const heading = { id: (sectionScope ? 'native-' + sectionScope + '-section-' : 'native-section-') + index, text: numbered[index].text, displayText: numbered[index].displayText, logicalDepth: numbered[index].logicalDepth, level, parent: stack[stack.length - 1]?.id || null };
         element.id = heading.id;
         headings.push(heading);
         stack.push(heading);
@@ -40855,8 +40949,8 @@ function standaloneNativeReport(title, body, headings, sources, metadata) {
         const url = publicSourceUrl(source.representative_url || source.url);
         return `<li id="source-${index + 1}"><p>${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title || url)}</a>` : escapeHtml(source.title || '来源链接不可用')}</p><p class="muted">${escapeHtml(nativePlatformName(source.platform))} · ${escapeHtml(nativeSourceDepth(source))}</p>${source.content ? `<details><summary>已保存内容摘录</summary><p class="excerpt">${escapeHtml(String(source.content).slice(0, 1800))}${String(source.content).length > 1800 ? '…' : ''}</p></details>` : '<p class="muted">未保存可展示的内容摘录。</p>'}</li>`;
     }).join('');
-    const toc = headings.map(heading => `<li style="margin-left:${Math.max(0, heading.level - 1) * 12}px"><a href="#${heading.id}">${escapeHtml(heading.text)}</a></li>`).join('');
-    return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escapeHtml(title)}</title><style>body{margin:0;background:#eee7d8;color:#2c251f;font:16px/1.8 Georgia,'Noto Serif SC',serif}main{max-width:960px;margin:32px auto;padding:32px 44px;background:#fffdf7}a{color:#8b3e2e;overflow-wrap:anywhere}.native-citation,.sources li>p:first-child a{font-size:.875em;color:#6f665d;text-decoration-color:#b1a89b}.native-citation:hover,.native-citation:focus-visible{color:#41392f;text-decoration-color:#6f665d}.native-report-visual{margin:1.5em 0;break-inside:avoid}.native-report-visual img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}.native-report-visual figcaption{font-size:.875em;line-height:1.65;color:#6f665d;margin-top:.65em}.native-report-visual figcaption span{display:block}figcaption .native-citation{font-size:inherit}h1,h2,h3,h4,h5,h6{line-height:1.4;break-after:avoid}h1{font-size:2em}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #cfc5b4;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4efe4;padding:14px}blockquote{border-left:3px solid #b59b7e;padding-left:18px;margin-left:0}.muted{font:12px/1.6 system-ui,sans-serif;color:#6f665d}.excerpt{white-space:pre-wrap;font-size:13px}.toc{list-style:none;padding:0;font:14px/1.8 system-ui,sans-serif}.sources li{padding:12px 0;border-bottom:1px solid #ddd4c6}img,svg{max-width:100%}.native-table-scroll{max-width:100%;overflow-x:auto}.native-table-scroll th,.native-table-scroll td{min-width:140px;overflow-wrap:anywhere}@media(max-width:600px){main{margin:0;padding:22px}table{display:block;overflow-x:auto}}@media print{.native-table-scroll{overflow:visible}.native-table-scroll table{min-width:0!important;width:100%;table-layout:fixed}.native-table-scroll th,.native-table-scroll td{min-width:0;max-width:none;overflow-wrap:anywhere}body,main{background:white}main{margin:0;max-width:none;padding:0}nav{display:none}a{color:inherit}details{display:block}details>*{display:block}table{display:table;overflow:visible}tr{break-inside:avoid}p,li{orphans:3;widows:3}@page{margin:18mm}}</style></head><body><main><header><h1>${escapeHtml(title)}</h1><p class="muted">${escapeHtml(metadata.status)} · ${escapeHtml(metadata.model)} · 根据本任务已保存报告与来源导出</p></header><nav aria-label="目录"><ol class="toc">${toc}</ol></nav><article>${body}</article><section class="sources"><h2>资料来源与读取范围</h2><ol>${sourceRows}</ol></section></main></body></html>`;
+    const toc = headings.map(heading => `<li class="level-${heading.logicalDepth ?? heading.level}" style="margin-left:${Math.max(0, (heading.logicalDepth ?? heading.level) - 1) * 12}px"><a href="#${heading.id}">${escapeHtml(heading.displayText || heading.text)}</a></li>`).join('');
+    return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escapeHtml(title)}</title><style>body{margin:0;background:#eee7d8;color:#2c251f;font:16px/1.8 Georgia,'Noto Serif SC',serif}main{max-width:960px;margin:32px auto;padding:32px 44px;background:#fffdf7}a{color:#8b3e2e;overflow-wrap:anywhere}.native-citation,.sources li>p:first-child a{font-size:.875em;color:#6f665d;text-decoration-color:#b1a89b}.native-citation:hover,.native-citation:focus-visible{color:#41392f;text-decoration-color:#6f665d}.native-report-visual{margin:1.5em 0;break-inside:avoid}.native-report-visual img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}.native-report-visual figcaption{font-size:.875em;line-height:1.65;color:#6f665d;margin-top:.65em}.native-report-visual figcaption span{display:block}figcaption .native-citation{font-size:inherit}h1,h2,h3,h4,h5,h6{line-height:1.4;break-after:avoid}h1{font-size:2em}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #cfc5b4;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4efe4;padding:14px}blockquote{border-left:3px solid #b59b7e;padding-left:18px;margin-left:0}.muted{font:12px/1.6 system-ui,sans-serif;color:#6f665d}.excerpt{white-space:pre-wrap;font-size:13px}.toc{list-style:none;padding:0;font:14px/1.8 system-ui,sans-serif}.sources li{padding:12px 0;border-bottom:1px solid #ddd4c6}img,svg{max-width:100%}.native-table-scroll{max-width:100%;overflow-x:auto}.native-table-scroll th,.native-table-scroll td{min-width:140px;overflow-wrap:anywhere}@media(max-width:600px){main{margin:0;padding:22px}table{display:block;overflow-x:auto}}@media print{.native-table-scroll{overflow:visible}.native-table-scroll table{min-width:0!important;width:100%;table-layout:fixed}.native-table-scroll th,.native-table-scroll td{min-width:0;max-width:none;overflow-wrap:anywhere}body,main{background:white}main{margin:0;max-width:none;padding:0}nav{display:none}a{color:inherit}details{display:block}details>*{display:block}table{display:table;overflow:visible}tr{break-inside:avoid}p,li{orphans:3;widows:3}@page{margin:18mm}}${NUMBERED_REPORT_CSS}</style></head><body><main><header><h1>${escapeHtml(title)}</h1><p class="muted">${escapeHtml(metadata.status)} · ${escapeHtml(metadata.model)} · 根据本任务已保存报告与来源导出</p></header><nav aria-label="目录"><ol class="toc">${toc}</ol></nav><article>${body}</article><section class="sources"><h2>资料来源与读取范围</h2><ol>${sourceRows}</ol></section></main></body></html>`;
 }
 function printNativeHtml(html, onError) {
     const frame = document.createElement('iframe');
@@ -41127,7 +41221,7 @@ function ReportStructureMap({ headings, selected, onSelect, taskId }) {
         }
         else {
             fitted.current = false;
-            setCollapsed(headings.filter(item => item.level >= 2 && headings.some(child => child.parent === item.id)).map(item => item.id));
+            setCollapsed(headings.filter(item => (item.logicalDepth ?? item.level) >= 2 && headings.some(child => child.parent === item.id)).map(item => item.id));
         }
         setInitialized(true);
     }, [key, headings]);
@@ -41189,7 +41283,7 @@ function ReportStructureMap({ headings, selected, onSelect, taskId }) {
             zoom(1 / 1.15);
         } }, onPointerDown: event => { if (event.button !== 0 || event.target.closest('button,a'))
             return; fitted.current = true; drag.current = { x: event.clientX, y: event.clientY, originX: view.x, originY: view.y }; event.currentTarget.setPointerCapture(event.pointerId); }, onPointerMove: event => { if (drag.current)
-            setView(current => ({ ...current, x: drag.current.originX + event.clientX - drag.current.x, y: drag.current.originY + event.clientY - drag.current.y })); }, onPointerUp: () => { drag.current = null; }, onPointerCancel: () => { drag.current = null; }, children: [!headings.length ? (0,jsx_runtime.jsx)("p", { className: "p-6 text-sm text-ink/55", children: "\u7B49\u5F85\u7814\u7A76\u63D0\u7EB2\u3002" }) : (0,jsx_runtime.jsxs)("div", { "data-tree-world": true, className: "absolute origin-top-left", style: { transform: `translate(${view.x}px,${view.y}px) scale(${view.zoom})` }, children: [(0,jsx_runtime.jsx)("svg", { className: "pointer-events-none absolute overflow-visible", width: "1", height: "1", "aria-hidden": "true", children: visible.map(item => { const from = item.parent ? positions.get(item.parent) : null, to = positions.get(item.id); return from && to ? (0,jsx_runtime.jsx)("path", { d: `M ${from.x + nodeWidth} ${from.y + nodeHeight / 2} C ${from.x + nodeWidth + 30} ${from.y + nodeHeight / 2},${to.x - 30} ${to.y + nodeHeight / 2},${to.x} ${to.y + nodeHeight / 2}`, fill: "none", stroke: "#baa88a" }, item.id) : null; }) }), visible.map(item => { const point = positions.get(item.id), children = headings.some(child => child.parent === item.id); return (0,jsx_runtime.jsxs)("div", { "data-chapter-node": item.id, className: "absolute", style: { left: point.x, top: point.y, width: nodeWidth, height: nodeHeight }, children: [(0,jsx_runtime.jsxs)("button", { type: "button", onClick: () => onSelect(item.id), "aria-current": active === item.id ? 'location' : undefined, title: item.text, className: 'h-full w-full rounded border px-3 py-2 text-left font-display text-sm leading-snug ' + (!item.parent ? 'bg-paper-deep ' : 'bg-paper-hi ') + (active === item.id ? 'border-rubric text-rubric shadow-sm' : 'border-ink/25 text-ink/75'), children: [(0,jsx_runtime.jsx)("span", { className: "line-clamp-2", children: item.text }), item.kind && item.kind !== 'group' && (0,jsx_runtime.jsx)("span", { className: "mt-1 block truncate font-body text-[9px] text-ink/50", children: item.kind === 'plan' ? '已确认提纲' : labels[item.phase || ''] || '实际新增问题' })] }), children && (0,jsx_runtime.jsx)("button", { type: "button", "aria-label": (collapsed.includes(item.id) ? '展开' : '折叠') + item.text, "aria-expanded": !collapsed.includes(item.id), onClick: () => setCollapsed(ids => ids.includes(item.id) ? ids.filter(id => id !== item.id) : [...ids, item.id]), className: "absolute -right-2.5 top-[22px] h-5 w-5 rounded-full border border-ink/25 bg-paper-hi text-xs", children: collapsed.includes(item.id) ? '+' : '−' })] }, item.id); })] }), (0,jsx_runtime.jsxs)("div", { className: "absolute bottom-4 right-4 flex items-center border border-ink/25 bg-paper-hi text-xs", children: [(0,jsx_runtime.jsx)("button", { type: "button", "aria-label": "\u7F29\u5C0F\u7AE0\u8282\u56FE", onClick: () => zoom(1 / 1.15), className: "px-3 py-2", children: "\u2212" }), (0,jsx_runtime.jsxs)("output", { className: "min-w-10 text-center", children: [Math.round(view.zoom * 100), "%"] }), (0,jsx_runtime.jsx)("button", { type: "button", "aria-label": "\u653E\u5927\u7AE0\u8282\u56FE", onClick: () => zoom(1.15), className: "px-3 py-2", children: "+" }), (0,jsx_runtime.jsx)("button", { type: "button", onClick: fit, className: "border-l border-ink/20 px-3 py-2", children: "\u9002\u5408\u753B\u5E03" })] })] });
+            setView(current => ({ ...current, x: drag.current.originX + event.clientX - drag.current.x, y: drag.current.originY + event.clientY - drag.current.y })); }, onPointerUp: () => { drag.current = null; }, onPointerCancel: () => { drag.current = null; }, children: [!headings.length ? (0,jsx_runtime.jsx)("p", { className: "p-6 text-sm text-ink/55", children: "\u7B49\u5F85\u7814\u7A76\u63D0\u7EB2\u3002" }) : (0,jsx_runtime.jsxs)("div", { "data-tree-world": true, className: "absolute origin-top-left", style: { transform: `translate(${view.x}px,${view.y}px) scale(${view.zoom})` }, children: [(0,jsx_runtime.jsx)("svg", { className: "pointer-events-none absolute overflow-visible", width: "1", height: "1", "aria-hidden": "true", children: visible.map(item => { const from = item.parent ? positions.get(item.parent) : null, to = positions.get(item.id); return from && to ? (0,jsx_runtime.jsx)("path", { d: `M ${from.x + nodeWidth} ${from.y + nodeHeight / 2} C ${from.x + nodeWidth + 30} ${from.y + nodeHeight / 2},${to.x - 30} ${to.y + nodeHeight / 2},${to.x} ${to.y + nodeHeight / 2}`, fill: "none", stroke: "#baa88a" }, item.id) : null; }) }), visible.map(item => { const point = positions.get(item.id), children = headings.some(child => child.parent === item.id); return (0,jsx_runtime.jsxs)("div", { "data-chapter-node": item.id, className: "absolute", style: { left: point.x, top: point.y, width: nodeWidth, height: nodeHeight }, children: [(0,jsx_runtime.jsxs)("button", { type: "button", onClick: () => onSelect(item.id), "aria-current": active === item.id ? 'location' : undefined, title: item.displayText || item.text, style: { fontSize: item.logicalDepth === 1 ? 15 : item.logicalDepth === 2 ? 14 : item.logicalDepth ? 13 : 14 }, className: 'h-full w-full rounded border px-3 py-2 text-left font-display text-sm leading-snug ' + (!item.parent ? 'bg-paper-deep ' : 'bg-paper-hi ') + (active === item.id ? 'border-rubric text-rubric shadow-sm' : 'border-ink/25 text-ink/75'), children: [(0,jsx_runtime.jsx)("span", { className: "line-clamp-2", children: item.displayText || item.text }), item.kind && item.kind !== 'group' && (0,jsx_runtime.jsx)("span", { className: "mt-1 block truncate font-body text-[9px] text-ink/50", children: item.kind === 'plan' ? '已确认提纲' : labels[item.phase || ''] || '实际新增问题' })] }), children && (0,jsx_runtime.jsx)("button", { type: "button", "aria-label": (collapsed.includes(item.id) ? '展开' : '折叠') + (item.displayText || item.text), "aria-expanded": !collapsed.includes(item.id), onClick: () => setCollapsed(ids => ids.includes(item.id) ? ids.filter(id => id !== item.id) : [...ids, item.id]), className: "absolute -right-2.5 top-[22px] h-5 w-5 rounded-full border border-ink/25 bg-paper-hi text-xs", children: collapsed.includes(item.id) ? '+' : '−' })] }, item.id); })] }), (0,jsx_runtime.jsxs)("div", { className: "absolute bottom-4 right-4 flex items-center border border-ink/25 bg-paper-hi text-xs", children: [(0,jsx_runtime.jsx)("button", { type: "button", "aria-label": "\u7F29\u5C0F\u7AE0\u8282\u56FE", onClick: () => zoom(1 / 1.15), className: "px-3 py-2", children: "\u2212" }), (0,jsx_runtime.jsxs)("output", { className: "min-w-10 text-center", children: [Math.round(view.zoom * 100), "%"] }), (0,jsx_runtime.jsx)("button", { type: "button", "aria-label": "\u653E\u5927\u7AE0\u8282\u56FE", onClick: () => zoom(1.15), className: "px-3 py-2", children: "+" }), (0,jsx_runtime.jsx)("button", { type: "button", onClick: fit, className: "border-l border-ink/20 px-3 py-2", children: "\u9002\u5408\u753B\u5E03" })] })] });
 }
 
 ;// CONCATENATED MODULE: ./app/(gr)/native/ReportBranches.tsx
@@ -41399,7 +41493,7 @@ function insertReportVisuals(html, manifest, dataUrls, sources, interactive = fa
     document.querySelectorAll('[data-report-visual]').forEach(element => element.remove());
     const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')], after = new Map(), lookup = sourceLookup(sources);
     manifest.items.forEach((item, index) => {
-        const matches = headings.filter(heading => normalized(heading.textContent || '') === normalized(item.heading));
+        const matches = headings.filter(heading => normalized(heading.getAttribute('data-native-heading-raw') || heading.textContent || '') === normalized(item.heading));
         if (matches.length !== 1 || !/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(dataUrls[item.visual_id] || ''))
             throw Error('配图位置或本地图片不可用。');
         const heading = matches[0], image = '<img src="' + dataUrls[item.visual_id] + '" alt="' + escapeHtml(item.title) + '" width="' + item.width + '" height="' + item.height + '"' + (interactive ? ' loading="lazy"' : '') + '>';
@@ -41467,7 +41561,7 @@ function NativeReport({ task }) {
             setHeadings([]);
             return;
         }
-        renderNativeReport(task.report, task.sources, task.task_id).then(rendered => { if (!disposed) {
+        renderNativeReport(task.report, task.sources, task.task_id, task.plan.query).then(rendered => { if (!disposed) {
             setHtml(rendered.html);
             setHeadings(rendered.headings);
             setRenderedSources(task.sources);

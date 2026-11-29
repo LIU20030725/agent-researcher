@@ -36,7 +36,7 @@ export default function NativeReport({task}: {task: {task_id: string; plan_hash:
   useEffect(() => {
     let disposed = false;
     if(!task.report.trim()){setHtml('');setHeadings([]);return;}
-    renderNativeReport(task.report, task.sources, task.task_id).then(rendered => {if (!disposed) {setHtml(rendered.html); setHeadings(rendered.headings); setRenderedSources(task.sources); setError('');}}).catch(() => {if (!disposed) setError('报告排版未完成，请刷新后重试。');});
+    renderNativeReport(task.report, task.sources, task.task_id, task.plan.query).then(rendered => {if (!disposed) {setHtml(rendered.html); setHeadings(rendered.headings); setRenderedSources(task.sources); setError('');}}).catch(() => {if (!disposed) setError('报告排版未完成，请刷新后重试。');});
     return () => {disposed = true;};
   }, [task.report, task.sources]);
   useEffect(() => {

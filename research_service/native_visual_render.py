@@ -8,11 +8,11 @@ def insert_visuals(soup, visuals, image_url):
     from bs4 import BeautifulSoup
     anchors = list(soup.find_all(re.compile(r'^h[1-6]$')))
     for item in reversed([item for item in visuals if item['position'] == 'after_heading']):
-        target = next((tag for tag in anchors if tag.get_text().strip() == item['heading']), None)
+        target = next((tag for tag in anchors if tag.get('data-native-heading-raw', tag.get_text()).strip() == item['heading']), None)
         if target:
             target.insert_after(_figure(item, image_url(item), BeautifulSoup))
     for item in (item for item in visuals if item['position'] == 'section_end'):
-        target = next((tag for tag in anchors if tag.get_text().strip() == item['heading']), None)
+        target = next((tag for tag in anchors if tag.get('data-native-heading-raw', tag.get_text()).strip() == item['heading']), None)
         if not target:
             continue
         following = next((tag for tag in target.find_all_next(re.compile(r'^h[1-6]$')) if int(tag.name[1]) <= int(target.name[1])), None)

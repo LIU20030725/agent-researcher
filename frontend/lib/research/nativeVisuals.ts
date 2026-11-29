@@ -73,7 +73,7 @@ export function insertReportVisuals(html: string, manifest: NativeReportVisuals,
   document.querySelectorAll('[data-report-visual]').forEach(element => element.remove());
   const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')], after = new Map<Element, Element>(), lookup = sourceLookup(sources);
   manifest.items.forEach((item, index) => {
-    const matches = headings.filter(heading => normalized(heading.textContent || '') === normalized(item.heading));
+    const matches = headings.filter(heading => normalized(heading.getAttribute('data-native-heading-raw') || heading.textContent || '') === normalized(item.heading));
     if (matches.length !== 1 || !/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(dataUrls[item.visual_id] || '')) throw Error('配图位置或本地图片不可用。');
     const heading = matches[0], image = '<img src="' + dataUrls[item.visual_id] + '" alt="' + escapeHtml(item.title) + '" width="' + item.width + '" height="' + item.height + '"' + (interactive ? ' loading="lazy"' : '') + '>';
     const links = item.source_urls.map(url => {const sourceIndex = lookup(url)!; return '<a class="native-citation" data-native-source="' + sourceIndex + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(sources[sourceIndex].title || '来源 ' + (sourceIndex + 1)) + '</a>';}).join('；');
