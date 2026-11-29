@@ -47,7 +47,7 @@ def validate_directory(value):
     return str(p)
 
 
-def render_html(report, title, sources, pictures):
+def render_html(report, title, sources, pictures, visuals=()):
     import markdown
     from bs4 import BeautifulSoup
     from .native_pdf_diagram import parse_diagram, diagram_png
@@ -62,6 +62,7 @@ def render_html(report, title, sources, pictures):
     soup = BeautifulSoup(markdown.markdown(report, extensions=['tables', 'fenced_code']), 'html.parser')
     allowed = {'p','h1','h2','h3','h4','h5','h6','ul','ol','li','table','thead','tbody','tr','th','td','blockquote','pre','code','strong','em','b','i','br','hr','a','del'}
     nav = []
+    known = {url for source in sources for url in [source.get('url'), source.get('representative_url'), *(source.get('aliases') or [])] if isinstance(url, str)}
     for tag in list(soup.find_all(True)):
         if tag.parent is None:
             continue
@@ -76,6 +77,8 @@ def render_html(report, title, sources, pictures):
         if href:
             tag['href'] = href
             tag['rel'] = 'noreferrer'
+            if href in known:
+                tag['class'] = ['native-citation']
         if tag.name in ('h1','h2','h3','h4'):
             anchor = 'section-' + str(len(nav))
             tag['id'] = anchor
@@ -86,9 +89,12 @@ def render_html(report, title, sources, pictures):
         marker = soup.find('p', string='REPORTDIAGRAM'+str(index)+'END')
         if marker:
             marker.replace_with(BeautifulSoup(figure(data, caption), 'html.parser'))
-    figures = ''.join(figure(data, caption) for data, caption in pictures)
+    if visuals:
+        from .native_visual_render import insert_visuals, data_image
+        insert_visuals(soup, visuals, data_image)
+    figures = ''.join(figure(data, caption) for data, caption in pictures) if not visuals else ''
     refs = ''.join('<li><a rel="noreferrer" href="'+html.escape(s['url'], quote=True)+'">'+html.escape(str(s.get('title') or s['url']))+'</a></li>' for s in sources if s.get('url'))
-    return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src data:; style-src &#39;unsafe-inline&#39;"><title>'+html.escape(title)+'</title><style>body{margin:0;background:#f6f1e5;color:#29251e;font:16px/1.8 system-ui,sans-serif;display:flex}nav{width:240px;padding:24px;position:sticky;top:0;height:95vh;overflow:auto;flex-shrink:0}nav a{display:block;color:#765d39;text-decoration:none}.level-3,.level-4{padding-left:16px}main{max-width:1040px;min-width:0;padding:32px;flex:1}h1,h2,h3{font-family:serif}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid #cfc3aa;padding:8px;min-width:100px}img{max-width:100%}pre{overflow:auto;background:#eee5d3;padding:16px}a{color:#9b462a}figure{margin:24px 0}@media(max-width:700px){body{display:block}nav{position:static;width:auto;height:auto;max-height:240px}main{padding:18px}}</style><nav>'+''.join(nav)+'</nav><main>'+str(soup)+figures+'<h2>资料来源</h2><ol>'+refs+'</ol></main></html>'
+    return '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src data:; style-src &#39;unsafe-inline&#39;"><title>'+html.escape(title)+'</title><style>body{margin:0;background:#f6f1e5;color:#29251e;font:16px/1.8 system-ui,sans-serif;display:flex}nav{width:240px;padding:24px;position:sticky;top:0;height:95vh;overflow:auto;flex-shrink:0}nav a{display:block;color:#765d39;text-decoration:none}.level-3,.level-4{padding-left:16px}main{max-width:1040px;min-width:0;padding:32px;flex:1}h1,h2,h3{font-family:serif}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid #cfc3aa;padding:8px;min-width:100px}img{max-width:100%}pre{overflow:auto;background:#eee5d3;padding:16px}a{color:#9b462a}figure{margin:24px 0}figcaption,.source-list{font-size:.875em;color:#6f665d;line-height:1.6}.native-citation{font-size:.875em;color:#6f665d}figcaption a,.source-list a{font-size:inherit;color:inherit}.native-citation:hover,.native-citation:focus,figcaption a:hover,figcaption a:focus{color:#433b33;text-decoration:underline}@media(max-width:700px){body{display:block}nav{position:static;width:auto;height:auto;max-height:240px}main{padding:18px}}</style><nav>'+''.join(nav)+'</nav><main>'+str(soup)+figures+'<h2>资料来源</h2><ol class="source-list">'+refs+'</ol></main></html>'
 
 
 def snapshot(native, node, task, destination):
@@ -107,8 +113,10 @@ def snapshot(native, node, task, destination):
         item['url'] = _url(source.get('url'))
         sources.append(item)
     pictures = []
+    manager = getattr(native, 'visuals', None)
+    visuals = manager.bundle(task['task_id']) if manager else []
     images = getattr(native, 'images', None)
-    if images:
+    if images and not visuals:
         rows = native.store.db.execute('SELECT data FROM native_image_requests WHERE task_id=?', (task['task_id'],)).fetchall()
         for row in rows:
             item = json.loads(row[0])
@@ -124,9 +132,15 @@ def snapshot(native, node, task, destination):
     name = title + '-' + node['node_id'][:8] + '-v' + str(task.get('node_version') or 1) + '-' + task['task_id'][:8] + '-' + uuid.uuid4().hex[:12]
     staging = Path(tempfile.mkdtemp(prefix='.agent-researcher-', dir=parent))
     try:
-        files = {'report.md': report, 'report.html': render_html(report, node['title'], sources, pictures),
+        from .native_visual_render import markdown_with_visuals
+        export_markdown = markdown_with_visuals(report, visuals, lambda item: 'visual-' + item['visual_id'] + '.png') if visuals else report
+        files = {'report.md': export_markdown, 'report.html': render_html(report, node['title'], sources, pictures, visuals=visuals),
                  'plan.json': json.dumps(plan, ensure_ascii=False, indent=2),
-                 'sources.json': json.dumps(sources, ensure_ascii=False, indent=2)}
+                 'sources.json': json.dumps(sources, ensure_ascii=False, indent=2),
+                 'visuals.json': json.dumps([{key: value for key, value in item.items() if key != 'data'} for item in visuals], ensure_ascii=False, indent=2)}
+        for item in visuals:
+            with (staging / ('visual-' + item['visual_id'] + '.png')).open('xb') as handle:
+                handle.write(item['data'])
         for index, (data, _) in enumerate(pictures):
             with (staging / ('image-'+str(index)+'.png')).open('xb') as handle:
                 handle.write(data)

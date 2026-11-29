@@ -15,14 +15,30 @@ from .storage import now
 
 def candidates(soup, page_url, document_id):
     result, seen = [], set()
-    nodes=soup.select('figure img, main img, article img, meta[property="og:image"]') or soup.select('img[src],img[data-src]')
-    for node in nodes[:30]:
-        raw = node.get('content') if node.name == 'meta' else (node.get('data-src') or node.get('src'))
+    preferred = soup.select('figure img, main img, article img, [class*="content"] img, [class*="detail"] img')
+    nodes = preferred + soup.select('img, meta[property="og:image"]')
+    scored = []
+    for order, node in enumerate(nodes[:200]):
+        if node.find_parent(['nav', 'header', 'footer', 'button']):
+            continue
+        raw = node.get('content') if node.name == 'meta' else (node.get('data-original') or node.get('data-lazy-src') or node.get('data-src') or node.get('src'))
+        srcset = node.get('data-srcset') or node.get('srcset')
+        if isinstance(srcset, str):
+            # Wix/CDN transformation URLs contain commas. Descriptors, rather
+            # than raw commas, delimit usable srcset candidates.
+            choices = re.findall(r'(?:^|,\s*)(\S+)\s+(\d+(?:\.\d+)?[wx])(?=\s*(?:,|$))', srcset)
+            choices = [part for part in choices if len(part[0]) <= 2000]
+            if choices:
+                def resolution(part):
+                    match = re.fullmatch(r'(\d+(?:\.\d+)?)(w|x)', part[1]) if len(part) > 1 else None
+                    return float(match[1]) if match else 0
+                raw = max(choices, key=resolution)[0]
         if not isinstance(raw,str) or len(raw)>2000:
             continue
-        if re.search(r'(?:logo|icon|avatar|tracker|spacer)',raw+' '+str(node.get('alt','')),re.I):
+        description = raw + ' ' + str(node.get('alt','')) + ' ' + ' '.join(node.get('class', []))
+        if re.search(r'(?:logo|icon|avatar|tracker|spacer|wechat|qrcode|二维码|购买样品|在线客服)', description, re.I):
             continue
-        if any(str(node.get(dim,'')).isdigit() and int(node[dim])<32 for dim in ('width','height')):
+        if any(str(node.get(dim,'')).isdigit() and int(node[dim])<80 for dim in ('width','height')):
             continue
         try:
             url = validate_url(urljoin(page_url,raw))
@@ -33,12 +49,14 @@ def candidates(soup, page_url, document_id):
         seen.add(url)
         figure = node.find_parent('figure')
         caption = figure.find('figcaption').get_text(' ',strip=True) if figure and figure.find('figcaption') else node.get('alt','')
-        result.append({'asset_id':hashlib.sha256((document_id+'\n'+url).encode()).hexdigest(),
+        candidate = {'asset_id':hashlib.sha256((document_id+'\n'+url).encode()).hexdigest(),
             'document_id':document_id,'source_url':page_url,'url':url,'kind':'page_figure',
-            'caption':str(caption)[:300],'status':'discovered','visual_analysis':False})
-        if len(result)==3:
-            break
-    return result
+            'caption':str(caption)[:300],'status':'discovered','visual_analysis':False}
+        score = (8 if figure else 0) + (4 if node.find_parent(['main', 'article']) else 0) + (2 if str(caption).strip() else 0)
+        if re.search(r'(?:blur|thumb|thumbnail|w_\d{1,2},|h_\d{1,2},)', raw, re.I):
+            score -= 4
+        scored.append((-score, order, candidate))
+    return [item[2] for item in sorted(scored, key=lambda item: item[:2])[:12]]
 
 
 def raster(body, content_type):
@@ -55,7 +73,8 @@ def raster(body, content_type):
                 raise ValueError('Image dimensions/format not allowed')
             image.load()
             output=io.BytesIO()
-            image.convert('RGB').save(output,format='PNG')
+            mode = 'RGBA' if 'A' in image.getbands() or 'transparency' in image.info else 'RGB'
+            image.convert(mode).save(output,format='PNG')
             clean=output.getvalue()
             if len(clean)>MAX_BYTES:
                 raise ValueError('Reencoded image too large')

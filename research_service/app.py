@@ -25,7 +25,8 @@ from .native_chat import NativeChat, ChatRequest, ApplyChat
 from .native_report_chat import NativeReportChat, ReportChatRequest
 from .native_platforms import platform_status
 from .native_dependencies import dependency_status, upstream_snapshot
-from .native_images import NativeImages, FetchNativeImage
+from .native_images import NativeImages, FetchNativeImage, DiscoverNativeImages
+from .native_report_visuals import NativeReportVisuals, SaveReportVisuals
 from .native_patent_import import NativePatentImports, AddPatentImport, RemovePatentImport
 from .native_patent_routes import PatentPageError
 from .source_images import start_image, start_discovery, cache_dir
@@ -47,6 +48,8 @@ native_chat = NativeChat(native_drafts)
 native_report_chat = NativeReportChat(native)
 native_images = NativeImages(native)
 native.images = native_images
+native_visuals = NativeReportVisuals(native, native_images)
+native.visuals = native_visuals
 native_patent_imports = NativePatentImports(native_drafts)
 
 
@@ -90,6 +93,26 @@ async def native_image_candidates(task_id: TaskId):
     return native_images.list(task_id)
 
 
+@app.post('/api/native/tasks/{task_id}/images/discover')
+async def native_image_discover(task_id: TaskId, body: DiscoverNativeImages):
+    return await native_images.discover(task_id, body)
+
+
+@app.get('/api/native/tasks/{task_id}/visuals')
+async def native_visual_list(task_id: TaskId):
+    return native_visuals.get(task_id)
+
+
+@app.post('/api/native/tasks/{task_id}/visuals')
+async def native_visual_save(task_id: TaskId, body: SaveReportVisuals):
+    return native_visuals.save(task_id, body)
+
+
+@app.get('/api/native/tasks/{task_id}/visuals/{visual_id}/content')
+async def native_visual_content(task_id: TaskId, visual_id: TaskId):
+    return Response(native_visuals.content(task_id, visual_id), media_type='image/png', headers={'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store'})
+
+
 @app.post('/api/native/tasks/{task_id}/images/{asset_id}/fetch', status_code=202)
 async def native_image_fetch(task_id: TaskId, asset_id: Annotated[str, PathParameter(pattern=r'^[a-f0-9]{64}$')], body: FetchNativeImage):
     return native_images.start(task_id, asset_id, body)
@@ -107,7 +130,11 @@ async def native_image_cancel(image_id: TaskId):
 
 @app.get('/api/native/images/{image_id}/content')
 async def native_image_content(image_id: TaskId):
-    return Response(native_images.content(image_id), media_type='image/png', headers={'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=3600'})
+    try:
+        content = native_images.content(image_id)
+    except KeyError:
+        content = native_visuals.content_by_id(image_id)
+    return Response(content, media_type='image/png', headers={'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store'})
 
 
 @app.get('/api/native/platforms')
@@ -597,7 +624,10 @@ async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
         if len(images) == 12:
             break
     try:
-        data = await render_saved_pdf(report, task['plan']['query'], task['sources'], images)
+        visuals = native_visuals.bundle(task_id)
+        if visuals:
+            images = []  # An explicit visual edition selects its figures; do not append a second cache gallery.
+        data = await render_saved_pdf(report, task['plan']['query'], task['sources'], images, visuals=visuals)
     except PDFExportError as exc:
         raise HTTPException(422, str(exc)) from None
     return Response(data, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="research-{task_id}.pdf"',

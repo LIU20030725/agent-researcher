@@ -20,7 +20,7 @@ def _url(value):
   return value if parsed.scheme in ('https','http') and parsed.hostname and not parsed.username and not parsed.password else None
  except (ValueError,TypeError):return None
 
-def render_native_pdf(report, title, sources, images=()):
+def render_native_pdf(report, title, sources, images=(), visuals=()):
  if not isinstance(report,str) or not report.strip() or len(report.encode('utf-8'))>MAX_REPORT:raise PDFExportError('invalid_report_size')
  if not isinstance(title,str) or len(title)>2000 or not isinstance(sources,list) or len(sources)>500:raise PDFExportError('invalid_report_metadata')
  import markdown
@@ -55,7 +55,7 @@ def render_native_pdf(report, title, sources, images=()):
    if checked:known.add(checked)
   source_rows.append('<li><a href="'+html.escape(url,quote=True)+'">'+html.escape(str(source.get('title') or url))+'</a><p>'+html.escape(url)+'</p></li>')
  archive=pymupdf.Archive();figures=[];total=0
- if len(images)>12:raise PDFExportError('too_many_images')
+ if len(images)>12 or len(visuals)>16:raise PDFExportError('too_many_images')
  for index,item in enumerate(images):
   data=item.get('data');source_url=item.get('source_url')
   if source_url not in known or not isinstance(data,bytes) or not data.startswith(b'\x89PNG\r\n\x1a\n') or len(data)>2*1024*1024:raise PDFExportError('invalid_cached_image')
@@ -67,6 +67,21 @@ def render_native_pdf(report, title, sources, images=()):
   if total>16*1024*1024:raise PDFExportError('images_too_large')
   name='saved-image-'+str(index)+'.png';archive.add((data,name))
   figures.append('<p><img src="'+name+'"/></p><p>'+html.escape(str(item.get('caption') or '来源配图，未进行视觉核实'))+' · <a href="'+html.escape(source_url,quote=True)+'">图片出处</a></p>')
+ for index,item in enumerate(visuals):
+  data=item.get('data')
+  if not isinstance(data,bytes) or not data.startswith(b'\x89PNG\r\n\x1a\n') or len(data)>2*1024*1024 or any(url not in known for url in item.get('source_urls',[])):raise PDFExportError('invalid_cached_image')
+  from PIL import Image
+  with Image.open(io.BytesIO(data)) as image:
+   if image.format!='PNG' or image.width*image.height>4_000_000:raise PDFExportError('invalid_cached_image')
+   image.verify()
+  total+=len(data)
+  if total>16*1024*1024:raise PDFExportError('images_too_large')
+  archive.add((data,'visual-'+item['visual_id']+'.png'))
+ if visuals:
+  from .native_visual_render import insert_visuals
+  insert_visuals(soup,visuals,lambda item:'visual-'+item['visual_id']+'.png')
+ for anchor in soup.find_all('a'):
+  if anchor.get('href') in known:anchor['class']=['native-citation']
  diagram_html=str(soup)
  for index,diagram in enumerate(diagrams):
   name='diagram-'+str(index)+'.png';archive.add((diagram_png(diagram),name))
@@ -74,8 +89,8 @@ def render_native_pdf(report, title, sources, images=()):
   labels='<ul>'+''.join('<li>'+html.escape(node['label'])+'</li>' for node in diagram['nodes'])+'</ul>'
   figure='<h3>'+html.escape(diagram['title'])+'</h3><p><img src="'+name+'"/></p><p>根据资料整理 · '+references+'</p>'+labels
   diagram_html=diagram_html.replace('<p>NATIVE_PDF_DIAGRAM_'+str(index)+'</p>',figure)
- body='<h1>' +html.escape(title)+'</h1>'+diagram_html+''.join(figures)+'<h2>资料来源</h2><ol>'+''.join(source_rows)+'</ol>'
- css='body {font-family:sans-serif;font-size:11pt;line-height:1.6;color:#2c251f;background:#fffdf7} h1{font-size:22pt} h2{font-size:17pt} a{color:#8b3e2e} table{border-collapse:collapse;width:100%} th,td{border:1px solid #cfc5b4;padding:5px} pre{white-space:pre-wrap;font-size:9pt} img{max-width:100%} blockquote{border-left:2px solid #b59b7e;padding-left:10px}'
+ body='<h1>' +html.escape(title)+'</h1>'+diagram_html+(''.join(figures) if not visuals else '')+'<h2>资料来源</h2><ol class="source-list">'+''.join(source_rows)+'</ol>'
+ css='body {font-family:sans-serif;font-size:11pt;line-height:1.6;color:#2c251f;background:#fffdf7} h1{font-size:22pt} h2{font-size:17pt} a{color:#8b3e2e} table{border-collapse:collapse;width:100%} th,td{border:1px solid #cfc5b4;padding:5px} pre{white-space:pre-wrap;font-size:9pt} img{max-width:100%} blockquote{border-left:2px solid #b59b7e;padding-left:10px} .native-citation,figcaption,.source-list{font-size:9.5pt;color:#6f665d} figcaption a,.source-list a{font-size:9.5pt;color:#6f665d} figure{margin:14pt 0}'
  story=pymupdf.Story(html=body,user_css=css,archive=archive)
  def rect(number,filled):
   if number>=MAX_PAGES:raise PDFExportError('pdf_page_limit')

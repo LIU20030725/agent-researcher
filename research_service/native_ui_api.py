@@ -21,7 +21,8 @@ GET_ROUTES = (
     rf'/api/native/(?:plans|tasks|drafts|turns|report-turns|images)/{IDENTITY}',
     rf'/api/native/nodes/{IDENTITY}(?:/tree)?',
     rf'/api/native/drafts/{IDENTITY}/turns',
-    rf'/api/native/tasks/{IDENTITY}/(?:images|report-turns)',
+    rf'/api/native/tasks/{IDENTITY}/(?:images|report-turns|visuals)',
+    rf'/api/native/tasks/{IDENTITY}/visuals/{IDENTITY}/content',
     rf'/api/native/images/{IDENTITY}/content',
     rf'/api/research(?:/{IDENTITY}(?:/export|/images/{ASSET})?)?',
     rf'/api/clarifications/{IDENTITY}',
@@ -36,6 +37,7 @@ POST_ROUTES = (
     rf'/api/native/report-turns/{IDENTITY}/cancel',
     rf'/api/native/tasks/{IDENTITY}/(?:cancel|continue|pause|resume|pdf|report-turns)',
     rf'/api/native/tasks/{IDENTITY}/images/{ASSET}/fetch',
+    rf'/api/native/tasks/{IDENTITY}/(?:visuals|images/discover)',
     rf'/api/native/images/{IDENTITY}/cancel',
     rf'/api/native/categories/{IDENTITY}/(?:update|delete)',
     rf'/api/native/nodes/{IDENTITY}/(?:update|open|drafts|import|summaries|delete|storage(?:/export)?)',
@@ -96,7 +98,7 @@ def ui_request(method, path, body=None):
     from .mcp_server import service_base
 
     route, payload = validate_ui_request(method, path, body)
-    timeout = 35 if route.endswith('/pdf') else 15
+    timeout = 35 if route.endswith(('/pdf', '/images/discover')) else 15
     request = Request(service_base() + path, data=payload, method=method, headers={
         'Content-Type': 'application/json', 'Accept': 'application/json, image/png, application/pdf',
     })

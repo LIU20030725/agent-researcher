@@ -10,9 +10,10 @@ from .native_pdf_export import MAX_PDF, PDFExportError
 ROOT=Path(__file__).resolve().parents[1]
 MAX_INPUT=24*1024*1024
 
-async def render_saved_pdf(report,title,sources,images=(),*,timeout=30,spawn=None):
+async def render_saved_pdf(report,title,sources,images=(),*,visuals=(),timeout=30,spawn=None):
     payload={'report':report,'title':title,'sources':[{'url':s.get('url'),'title':s.get('title',''),'aliases':s.get('aliases',[]),'representative_url':s.get('representative_url')} for s in sources],
-             'images':[{**image,'data':base64.b64encode(image['data']).decode('ascii')} for image in images]}
+             'images':[{**image,'data':base64.b64encode(image['data']).decode('ascii')} for image in images],
+             'visuals':[{**item,'data':base64.b64encode(item['data']).decode('ascii')} for item in visuals]}
     encoded=json.dumps(payload,ensure_ascii=False).encode('utf-8')
     if len(encoded)>MAX_INPUT: raise PDFExportError('pdf_input_too_large')
     process=job=None
@@ -48,6 +49,7 @@ if __name__=='__main__':
         if len(raw)>MAX_INPUT:raise PDFExportError('pdf_input_too_large')
         data=json.loads(raw)
         for image in data.get('images',[]):image['data']=base64.b64decode(image['data'],validate=True)
+        for item in data.get('visuals',[]):item['data']=base64.b64decode(item['data'],validate=True)
         from .native_pdf_export import render_native_pdf
         pdf=render_native_pdf(**data)
         sys.stdout.buffer.write(pdf);sys.stdout.buffer.flush()

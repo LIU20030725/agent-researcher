@@ -11,7 +11,8 @@ from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_platforms import NativeSource
-from .native_images import FetchNativeImage
+from .native_images import FetchNativeImage, DiscoverNativeImages
+from .native_report_visuals import SaveReportVisuals
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
 from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput, ProjectStorageInput
 from .native_preview import preview_links
@@ -35,9 +36,9 @@ def task_path(task_id):
     return '/api/research/' + task_id
 
 
-def request(path, data=None):
+def request(path, data=None, timeout=10):
     payload = json.dumps(data).encode() if data is not None else None
-    with build_opener(ProxyHandler({})).open(Request(service_base() + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=10) as response:
+    with build_opener(ProxyHandler({})).open(Request(service_base() + path, data=payload, headers={'Content-Type': 'application/json'}), timeout=timeout) as response:
         content = response.read().decode('utf-8')
         result = json.loads(content) if 'application/json' in response.headers.get('Content-Type', '') else content
         return preview_links(result) if path.startswith('/api/native/') else result
@@ -53,6 +54,24 @@ def native_id(value):
 def list_native_images(task_id: str):
     """List only saved source-bound image candidates and previous cache attempts; this never downloads images."""
     return request('/api/native/tasks/' + native_id(task_id) + '/images')
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
+def discover_native_images(task_id: str, discovery: DiscoverNativeImages):
+    """After user authorization, refresh image candidates from one exact saved source URL with one bounded GET. No model, retry, image download or report rewrite."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/images/discover', discovery.model_dump(), timeout=35)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_visuals(task_id: str):
+    """Read report-bound visual supplements. This never downloads images or calls a model."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/visuals')
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def save_native_visuals(task_id: str, visuals: SaveReportVisuals):
+    """Attach explicitly authorized cached images and literal-evidence charts to report headings. No report rewrite, search, model or remote image hotlink."""
+    return request('/api/native/tasks/' + native_id(task_id) + '/visuals', visuals.model_dump())
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))

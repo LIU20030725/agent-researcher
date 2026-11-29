@@ -22,6 +22,10 @@ class FetchNativeImage(BaseModel):
     confirmed: Literal[True]
 
 
+class DiscoverNativeImages(FetchNativeImage):
+    source_url: str = Field(min_length=1, max_length=2000)
+
+
 class NativeImages:
     def __init__(self, native, web_factory=None):
         self.native, self.store = native, native.store
@@ -30,6 +34,7 @@ class NativeImages:
         self.slots = asyncio.Semaphore(2)
         with self.store.lock:
             self.store.db.execute('CREATE TABLE IF NOT EXISTS native_image_requests (id TEXT PRIMARY KEY, request_key TEXT UNIQUE NOT NULL, task_id TEXT NOT NULL, asset_id TEXT NOT NULL, data TEXT NOT NULL)')
+            self.store.db.execute('CREATE TABLE IF NOT EXISTS native_image_discoveries (id TEXT PRIMARY KEY, request_key TEXT UNIQUE NOT NULL, task_id TEXT NOT NULL, data TEXT NOT NULL)')
             self.store.db.commit()
 
     @staticmethod
@@ -71,7 +76,66 @@ class NativeImages:
         task = self.native.get(task_id)
         with self.store.lock:
             rows = self.store.db.execute('SELECT data FROM native_image_requests WHERE task_id=?', (task_id,)).fetchall()
-        return {'candidates': self.candidates(task), 'requests': sorted((json.loads(row[0]) for row in rows), key=lambda record: record['created_at'])}
+            discoveries = [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_image_discoveries WHERE task_id=?', (task_id,))]
+        original = self.candidates(task)
+        # Reuse the same source/document/asset validation for refreshed candidates.
+        for discovery in discoveries:
+            if discovery.get('status') != 'completed' or discovery['request']['expected_plan_hash'] != task['plan_hash']:
+                continue
+            source = next((source for source in task['sources'] if source['url'] == discovery['source_url']), None)
+            if source:
+                merged = dict(source, image_candidates=discovery['candidates'])
+                original.extend(self.candidates({'sources': [merged]}))
+        combined = {candidate['asset_id']: candidate for candidate in original}
+        result = {'candidates': list(combined.values()), 'requests': sorted((json.loads(row[0]) for row in rows), key=lambda record: record['created_at']), 'discoveries': discoveries}
+        visuals = getattr(self.native, 'visuals', None)
+        if visuals is not None:
+            result['report_visuals'] = visuals.get(task_id)
+        return result
+
+    async def discover(self, task_id, request: DiscoverNativeImages):
+        signature = {'task_id': task_id, **request.model_dump()}
+        with self.store.lock, self.store.db:
+            prior = self.store.db.execute('SELECT data FROM native_image_discoveries WHERE request_key=?', (request.idempotency_key,)).fetchone()
+            if prior:
+                saved = json.loads(prior[0])
+                if saved['request'] != signature:
+                    raise NativeConflict('Image discovery key belongs to another request.')
+                return saved
+            task = self.native.get(task_id)
+            if task['plan_hash'] != request.expected_plan_hash:
+                raise NativeConflict('Research plan changed; reload before image discovery.')
+            source = next((source for source in task['sources'] if source['url'] == request.source_url and source.get('content')), None)
+            if not source or (source.get('platform') != 'web' and source.get('extraction_backend') != 'web'):
+                raise NativeConflict('Image discovery requires an existing saved web source.')
+            identity = uuid.uuid4().hex
+            saved = {'discovery_id': identity, 'task_id': task_id, 'source_url': request.source_url,
+                     'request': signature, 'status': 'running', 'created_at': now(), 'request_attempts': 1,
+                     'request_accounting': 'one_explicit_GET_attempt_no_redirect_no_retry', 'candidates': [], 'error': None,
+                     'outcome_unknown': False}
+            self.store.db.execute('INSERT INTO native_image_discoveries VALUES (?,?,?,?)', (identity, request.idempotency_key, task_id, json.dumps(saved, ensure_ascii=False)))
+        received = False
+        try:
+            from bs4 import BeautifulSoup
+            from .source_images import candidates
+            async with asyncio.timeout(25):
+                status, headers, body = await (self.web_factory or Web)()._single(validate_url(request.source_url))
+            received = True
+            if status != 200 or 'html' not in headers.get('content-type', '').lower() or len(body) > MAX_BYTES:
+                raise SourceError('image_discovery_unavailable', 'Source page was not accepted; no redirect or retry.')
+            document_id = 'web:' + hashlib.sha256(request.source_url.encode()).hexdigest()
+            saved.update(status='completed', candidates=candidates(BeautifulSoup(body, 'html.parser'), request.source_url, document_id),
+                         source_html_sha256=hashlib.sha256(body).hexdigest(), fetched_at=now())
+        except asyncio.CancelledError:
+            saved.update(status='cancelled', error='cancelled', outcome_unknown=not received)
+            raise
+        except Exception as exc:
+            saved.update(status='failed', error=exc.status if isinstance(exc, SourceError) else 'image_discovery_failed', outcome_unknown=not received)
+        finally:
+            saved['updated_at'] = now()
+            with self.store.lock, self.store.db:
+                self.store.db.execute('UPDATE native_image_discoveries SET data=? WHERE id=?', (json.dumps(saved, ensure_ascii=False), identity))
+        return saved
 
     def start(self, task_id, asset_id, request: FetchNativeImage):
         signature = {'task_id': task_id, 'asset_id': asset_id, **request.model_dump()}
@@ -85,7 +149,7 @@ class NativeImages:
             task = self.native.get(task_id)
             if task['plan_hash'] != request.expected_plan_hash:
                 raise NativeConflict('Research plan changed; reload before reading an image.')
-            candidate = next((candidate for candidate in self.candidates(task) if candidate['asset_id'] == asset_id), None)
+            candidate = next((candidate for candidate in self.list(task_id)['candidates'] if candidate['asset_id'] == asset_id), None)
             if not candidate:
                 raise KeyError(asset_id)
             prior = [json.loads(row[0]) for row in self.store.db.execute('SELECT data FROM native_image_requests WHERE task_id=? AND asset_id=?', (task_id, asset_id))]
@@ -187,3 +251,9 @@ class NativeImages:
                 if record['status'] in ('queued', 'running'):
                     record.update(status='interrupted', error='service_restarted', outcome_unknown=record['request_attempts'] > 0)
                     self.save(record)
+            for identity, data in self.store.db.execute('SELECT id,data FROM native_image_discoveries').fetchall():
+                record = json.loads(data)
+                if record['status'] == 'running':
+                    record.update(status='interrupted', error='service_restarted', outcome_unknown=True, updated_at=now())
+                    self.store.db.execute('UPDATE native_image_discoveries SET data=? WHERE id=?', (json.dumps(record, ensure_ascii=False), identity))
+            self.store.db.commit()
