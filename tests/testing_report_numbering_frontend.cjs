@@ -36,6 +36,7 @@ async function main(){
  const old=new DOMParser().parseFromString(fs.readFileSync(path.join(root,'work/joint-motor-v3-before-numbering.html'),'utf8'),'text/html');
  const urls=Object.fromEntries(manifest.items.map(item=>[item.visual_id,old.querySelector('[data-report-visual="'+item.visual_id+'"] img').src]));
  const final=visuals.insertReportVisuals(rendered.html,manifest,urls,task.sources),doc=new DOMParser().parseFromString(final,'text/html');
+ assert.equal(doc.querySelectorAll('.native-report-note').length,1);assert.ok(doc.querySelector('.native-report-note').textContent.startsWith('研究时间窗口为'));
  assert.equal(doc.querySelectorAll('figure[data-report-visual]').length,7);assert.equal(doc.querySelectorAll('table').length,13);
  assert.deepEqual([...doc.querySelectorAll('figure[data-report-visual] img')].map(i=>i.src),Object.values(urls));
  assert.deepEqual([...doc.querySelectorAll('[data-native-heading-raw]')].map(h=>h.id),rendered.headings.map(h=>h.id));
@@ -49,6 +50,8 @@ async function main(){
  assert.equal(edge.querySelector('#a').textContent,'一、调研范围');assert.equal(edge.querySelector('#b').textContent,'1.1 材料');assert.ok(edge.querySelector('#b em'));
  assert.equal(edge.querySelector('#c').textContent,'二、1.5mm 公差');assert.equal(edge.querySelector('pre h2').textContent,'代码');
  for(const text of ['3D 结构','1.5mm 公差','3.3V 电源','3.3伏供电','1.5毫米材料'])assert.equal(numbering.splitHeadingPrefix(text).prefixLength,0);
+ const notes=load('lib/research/nativeReportNotes'),noteDoc=new DOMParser().parseFromString('<blockquote>备注：日期口径<a href="https://example.org">出处</a></blockquote><blockquote>扭矩不能满足要求</blockquote><p>以下为保存页面中的价格与规格，不是当前有效报价。</p><p>需要保留四种区别</p><p>文献元数据校注：作者</p><table><tr><td><p>研究时间窗口为近五年，关键限制</p></td></tr></table>','text/html');
+ assert.equal(notes.markReportNotes(noteDoc.body),2);const noteOnce=noteDoc.body.innerHTML;notes.markReportNotes(noteDoc.body);assert.equal(noteDoc.body.innerHTML,noteOnce);assert.equal(noteDoc.querySelector('a').href,'https://example.org/');assert.equal(noteDoc.querySelectorAll('table .native-report-note').length,0);assert.match(notes.REPORT_NOTE_CSS,/native-report-note a\.native-citation\{font-size:inherit/);
  console.log(JSON.stringify({passed:['actual remark24 labels and stable IDs','numbered render -> validate -> hydrate7 images','13 tables preserved','TOC labels and gray citations','title/appendix/inline/idempotence/code','technical no-space prefixes']}));
 }
 main().catch(error=>{console.error(error.stack?.split("\n").slice(0,3).join("\n"));process.exitCode=1});

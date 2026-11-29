@@ -297,3 +297,9 @@ body:has(.gr).app-container::after {
 .gr-prose .native-table-scroll { width:100%; max-width:100%; overflow-x:auto; margin:1.25em 0; overscroll-behavior-x:contain; }
 .gr-prose .native-table-scroll table { table-layout:auto; margin:0; }
 .gr-prose .native-table-scroll th, .gr-prose .native-table-scroll td { min-width:140px; max-width:360px; padding:10px 12px; overflow-wrap:anywhere; }
+
+/* Only explicit remarks and the two legacy metadata paragraph prefixes. */
+.gr-prose .native-report-note { font-size:.9em; line-height:1.7; color:#6f665d; border-left:1px solid #c9beaa; padding:4px 0 4px 12px; margin:1.2em 0; box-shadow:none; font-style:normal; }
+.gr-prose .native-report-note p { font-size:inherit; color:inherit; margin:.35em 0; }
+.gr-prose .native-report-note a, .gr-prose .native-report-note a.native-citation { font-size:inherit; color:inherit; }
+.gr-prose .native-report-note a:hover, .gr-prose .native-report-note a:focus-visible { color:#433b33; text-decoration:underline; }

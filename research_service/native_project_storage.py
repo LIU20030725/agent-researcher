@@ -52,6 +52,7 @@ def render_html(report, title, sources, pictures, visuals=()):
     from bs4 import BeautifulSoup
     from .native_pdf_diagram import parse_diagram, diagram_png
     from .native_report_numbering import number_soup_headings, NUMBERED_REPORT_CSS
+    from .native_report_notes import mark_report_notes, REPORT_NOTE_CSS
     diagrams = []
     def diagram(match):
         parsed = parse_diagram(match.group(1), sources)
@@ -87,6 +88,7 @@ def render_html(report, title, sources, pictures, visuals=()):
                 heading_index += 1
             else:
                 deep_heading_index += 1
+    mark_report_notes(soup)
     for entry in number_soup_headings(soup, title):
         if entry.get('id') and not entry['is_appendix']:
             nav.append('<a class="level-'+str(entry['logical_depth'])+'" href="#'+entry['id']+'">'+html.escape(entry['display_text'])+'</a>')
@@ -102,7 +104,7 @@ def render_html(report, title, sources, pictures, visuals=()):
     figures = ''.join(figure(data, caption) for data, caption in pictures) if not visuals else ''
     refs = ''.join('<li><a rel="noreferrer" href="'+html.escape(s['url'], quote=True)+'">'+html.escape(str(s.get('title') or s['url']))+'</a></li>' for s in sources if s.get('url'))
     document = '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src data:; style-src &#39;unsafe-inline&#39;"><title>'+html.escape(title)+'</title><style>body{margin:0;background:#f6f1e5;color:#29251e;font:16px/1.8 system-ui,sans-serif;display:flex}nav{width:240px;padding:24px;position:sticky;top:0;height:95vh;overflow:auto;flex-shrink:0}nav a{display:block;color:#765d39;text-decoration:none}.level-3,.level-4{padding-left:16px}main{max-width:1040px;min-width:0;padding:32px;flex:1}h1,h2,h3{font-family:serif}table{border-collapse:collapse;display:block;overflow:auto;max-width:100%}th,td{border:1px solid #cfc3aa;padding:8px;min-width:100px}img{max-width:100%}pre{overflow:auto;background:#eee5d3;padding:16px}a{color:#9b462a}figure{margin:24px 0}figcaption,.source-list{font-size:.875em;color:#6f665d;line-height:1.6}.native-citation{font-size:.875em;color:#6f665d}figcaption a,.source-list a{font-size:inherit;color:inherit}.native-citation:hover,.native-citation:focus,figcaption a:hover,figcaption a:focus{color:#433b33;text-decoration:underline}@media(max-width:700px){body{display:block}nav{position:static;width:auto;height:auto;max-height:240px}main{padding:18px}}</style><nav>'+''.join(nav)+'</nav><main>'+str(soup)+figures+'<h2>资料来源</h2><ol class="source-list">'+refs+'</ol></main></html>'
-    return document.replace('</style>', NUMBERED_REPORT_CSS+'</style>', 1)
+    return document.replace('</style>', NUMBERED_REPORT_CSS+REPORT_NOTE_CSS+'</style>', 1)
 
 
 def snapshot(native, node, task, destination):
