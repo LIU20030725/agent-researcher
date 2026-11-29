@@ -5,6 +5,7 @@ import json
 import os
 import re
 import uuid
+from urllib.parse import quote, urlsplit, urlunsplit
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
@@ -13,6 +14,14 @@ from .native_research import NativeConflict
 from .source_images import raster, cache_dir
 from .storage import now
 from .web import Web, validate_url, MAX_BYTES
+
+
+def image_wire_url(value):
+    """Encode a validated URL for httpcore without changing its asset identity."""
+    checked = urlsplit(validate_url(value))
+    path = quote(checked.path, safe="/%:@!$&'()*+,;=-._~")
+    query = quote(checked.query, safe="/?%:@!$&'()*+,;=-._~")
+    return validate_url(urlunsplit((checked.scheme, checked.netloc, path, query, '')))
 
 
 class FetchNativeImage(BaseModel):
@@ -119,7 +128,7 @@ class NativeImages:
             from bs4 import BeautifulSoup
             from .source_images import candidates
             async with asyncio.timeout(25):
-                status, headers, body = await (self.web_factory or Web)()._single(validate_url(request.source_url))
+                status, headers, body = await (self.web_factory or Web)()._single(image_wire_url(request.source_url))
             received = True
             if status != 200 or 'html' not in headers.get('content-type', '').lower() or len(body) > MAX_BYTES:
                 raise SourceError('image_discovery_unavailable', 'Source page was not accepted; no redirect or retry.')
@@ -179,7 +188,7 @@ class NativeImages:
                 record = self.get(identity)
                 if record['status'] != 'queued':
                     return
-                url = validate_url(record['candidate']['url'])
+                url = image_wire_url(record['candidate']['url'])
                 record.update(status='running', request_attempts=1)
                 self.save(record)
                 client = (self.web_factory or Web)()
