@@ -99,10 +99,10 @@
     "url": "http://127.0.0.1:8773",
     "session_id": 41454,
     "pid": 28840,
-    "ready": true,
+    "ready": false,
     "chinese_UI_freeze": "awaiting",
     "model": "off; saved synthetic model fixtures available",
-    "stopped": false
+    "stopped": true
   },
   "nextjs_interim_075": {
     "report": "reports/testing-nextjs-interim-075.html",
@@ -130,5 +130,98 @@
     "finding": "UI077-P1-01",
     "new_task_or_draft": null,
     "real_source_model_calls": 0
+  },
+  "nextjs_interim_079": {
+    "iteration": "079",
+    "origin_freeze": "2b4b41c",
+    "origin_pure_pass": 13,
+    "browser": "extension UI interrupted; no retry",
+    "draft_id": "2fc6edfc2b1a4c688fa132bc32029b15",
+    "draft_status": "ready",
+    "draft_version": 1,
+    "draft_check": "SQLite mode=ro, exact079 prefix, only id/status/version; DB instance hash matches live health",
+    "service8773": "PID28840 stopped; listener absent; fixtures retained",
+    "matrix": [
+      {
+        "id": "U01",
+        "status": "部分",
+        "evidence_limits": "真实中文主页/设置已观察；英文语气漏项仍见于运行版本"
+      },
+      {
+        "id": "U02",
+        "status": "部分",
+        "evidence_limits": "实际填写目的、语言、硬条件与排除；完整持久化字段未读验"
+      },
+      {
+        "id": "U03",
+        "status": "部分",
+        "evidence_limits": "真实设置仅网页；能力拒绝仅纯函数"
+      },
+      {
+        "id": "U04",
+        "status": "部分",
+        "evidence_limits": "真实预算0、模型关闭、无本地文件已确认"
+      },
+      {
+        "id": "U05",
+        "status": "部分",
+        "evidence_limits": "079保存已落库ready/v1；浏览器成功页面未观察，打开未测"
+      },
+      {
+        "id": "U06",
+        "status": "待测",
+        "evidence_limits": "答案与条件编辑仅后端旧隔离证据"
+      },
+      {
+        "id": "U07",
+        "status": "待测",
+        "evidence_limits": "版本hash/幂等隔离072通过，真实启动未执行"
+      },
+      {
+        "id": "U08",
+        "status": "待测",
+        "evidence_limits": "轮询取消真实UI未执行；隔离073通过"
+      },
+      {
+        "id": "U09",
+        "status": "部分",
+        "evidence_limits": "历史过滤源码及纯函数通过，真实交互未执行"
+      },
+      {
+        "id": "U10",
+        "status": "部分",
+        "evidence_limits": "评估叠加纯函数通过，实际证据UI由leader另测"
+      },
+      {
+        "id": "U11",
+        "status": "部分",
+        "evidence_limits": "provenance纯函数通过；真实UI未执行"
+      },
+      {
+        "id": "U12",
+        "status": "待测",
+        "evidence_limits": "URL恢复隔离073通过，真实UI未执行"
+      },
+      {
+        "id": "U13",
+        "status": "隔离通过",
+        "evidence_limits": "mock模型恢复/取消通过；本轮禁止真实模型操作"
+      },
+      {
+        "id": "U14",
+        "status": "受限",
+        "evidence_limits": "隔离JSON及Markdown纯函数通过；用户拒绝下载，未重试"
+      },
+      {
+        "id": "U15",
+        "status": "部分",
+        "evidence_limits": "新origin纯函数13/13；实际127旧版本403，新服务集成待测"
+      },
+      {
+        "id": "U16",
+        "status": "部分",
+        "evidence_limits": "localhost保存实际落库；后续启动/恢复未验"
+      }
+    ]
   }
 }

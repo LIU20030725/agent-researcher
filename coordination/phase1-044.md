@@ -37,3 +37,7 @@
 2026-11-25 当前运行更新：隔离后端8774 PID33788/session76556，native_worker SHA256 fc063c5ebd21da18d08b0f868722904011e2c297549293ca438ed8e27d1ea19b。008深入研究 task f8180ce55c4e427085b3463e4f6c27e9，独立MCP观察session46175，真实GET确认running；不重派发。3100无监听，桌面MCP激活与浏览器验收仍待；007b旧报告不覆盖。audit负责008终态语义，tests负责第一阶段必要验收证据矩阵，均不得新调用模型/来源。
 
 最新隔离8774 PID36440/session45602，008已完成并只读语义核对。旧PID33788任务全终态后停止。新部署含b5605af取消修复；前端3100/桌面插件仍未激活。
+
+045实际交付更新：新8774 PID27596/session96263，数据库state/canvas-045-live.sqlite3为原隔离DB的SQLite备份；原DB未修改。明确整理category748d9eeaf24443d7ac777d51fa65ee9a，root7cdbf14d86284b198083ffad37aa2357导入007b，child7558484ba4da44b09e4ce24daa372cd7导入008，无新研究派发。前端ab1735e/.next-native/U89VqsEEkB4LJRnMfJuX8构建通过；root本次npm run start再次blocked by policy，已发用户手动启动问题，浏览器实际交互待Ready后验证。不重复构建或研究。
+
+用户手动启动3100成功；root CUA已实际验证项目双击child→008独立报告、点击章节定位、正文滚动反向高亮、返回保留子节点选中并再次进入。截图canvas-045-live-reading.jpg。未验证窄屏/分栏拖动/在途分支/导出全项；未新调用模型或资料。实际页面已保留给用户。

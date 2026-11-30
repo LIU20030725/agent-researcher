@@ -1,0 +1,390 @@
+{
+  "task_id": "16f724ca13794c6ca319d4ff418e8f2a",
+  "plan_hash": "5f8da0db50492bbedea345a01bc38b8dd95a9c134fdf9cff546dcdff611a3028",
+  "report_hash": "938eb2f906145398a1cc5a31ee067eacc24fd9834caedb7668701dc29794398f",
+  "revision": 1,
+  "created_at": "2026-11-29T01:59:49.901767+00:00",
+  "request": {
+    "task_id": "16f724ca13794c6ca319d4ff418e8f2a",
+    "expected_plan_hash": "5f8da0db50492bbedea345a01bc38b8dd95a9c134fdf9cff546dcdff611a3028",
+    "expected_report_hash": "938eb2f906145398a1cc5a31ee067eacc24fd9834caedb7668701dc29794398f",
+    "expected_revision": 0,
+    "idempotency_key": "0ba2d50e94ce4c9f8b447e38c0e20a3b",
+    "confirmed": true,
+    "items": [
+      {
+        "kind": "image",
+        "heading": "主要厂商与产品布局",
+        "position": "after_heading",
+        "title": "HEBI T 系列执行器外观",
+        "caption": "厂商原图，图示 T5-4、T8-3+ 与 T25。",
+        "source_urls": [
+          "https://docs.hebi.us/hardware.html"
+        ],
+        "image_request_id": "5cb187df3ece443f9f5a14f3cdc30d37",
+        "crop": null,
+        "measure": null,
+        "unit": null,
+        "comparability_note": null,
+        "rows": null
+      },
+      {
+        "kind": "bar",
+        "heading": "商用产品价格与核心性能总览",
+        "position": "section_end",
+        "title": "三款产品的官网页面标价",
+        "caption": "按官网展示价整理。",
+        "source_urls": [
+          "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+          "https://www.cubemars.com/goods-1031-AK7010.html",
+          "https://shop.unitree.com/products/go1-motor"
+        ],
+        "image_request_id": null,
+        "crop": null,
+        "measure": "价格",
+        "unit": "$",
+        "comparability_note": "按页面展示的美元符号标价；驱动选项、税运及库存状态未统一，不代表成交价或性能排名。",
+        "rows": [
+          {
+            "label": "AK80-9 V3.0",
+            "series": "",
+            "value": 479.9,
+            "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+            "evidence_text": "ic Actuator / AK80-9 V3.0 KV100\nAK80-9 V3.0 KV100\n$479.90\nAvailable points：600 Points ▏ Points reward：479 Points\n?\nPoints Rules\nSpend $1 = 1point , 100 points can be redeemed for $1\nPoints will be deducted directly at checkout. Available"
+          },
+          {
+            "label": "AK70-10",
+            "series": "",
+            "value": 398.9,
+            "source_url": "https://www.cubemars.com/goods-1031-AK7010.html",
+            "evidence_text": "es Robotic Actuator / AK70-10 KV100\nAK70-10 KV100\n$398.90\nAvailable points：400 Points ▏ Points reward：398 Points\n?\nPoints Rules\nSpend $1 = 1point , 100 points can be redeemed for $1\nPoints will be deducted directly at checkout. Available"
+          },
+          {
+            "label": "GO-M8010-6",
+            "series": "",
+            "value": 369.0,
+            "source_url": "https://shop.unitree.com/products/go1-motor",
+            "evidence_text": "ee SV1-25\nContact\nDisclaimer\nUni\nGO-M8010-6 Motor\n$369.00 USD\nReady to ship\nFree Shipping\nDescription\nThe GO-M8010-6 permanent magnet synchronous motor is designed for high-performance robots and provides a strong driving force with a high l"
+          }
+        ]
+      },
+      {
+        "kind": "image",
+        "heading": "电机、减速器、驱动、编码器与热管理",
+        "position": "after_heading",
+        "title": "N32H785 双核任务分工架构",
+        "caption": "国民技术参考方案原图：M7 实时控制、M4 通信与共享内存。",
+        "source_urls": [
+          "https://www.nationstech.com/about/news/product/7885.html"
+        ],
+        "image_request_id": "0f4f5c763f624edea1b22896eed1227b",
+        "crop": null,
+        "measure": null,
+        "unit": null,
+        "comparability_note": null,
+        "rows": null
+      },
+      {
+        "kind": "image",
+        "heading": "厂商、型号与供货情况",
+        "position": "after_heading",
+        "title": "CubeMars AK80-9 V3.0 产品外观",
+        "caption": "厂商产品页原图，标示 AK80-9 V3.0 KV100。",
+        "source_urls": [
+          "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+        ],
+        "image_request_id": "2f96aad6ffe54a5f8daac5a806d2bb2d",
+        "crop": null,
+        "measure": null,
+        "unit": null,
+        "comparability_note": null,
+        "rows": null
+      },
+      {
+        "kind": "image",
+        "heading": "价格与配置对比",
+        "position": "section_end",
+        "title": "Unitree GO-M8010-6 商品页配图",
+        "caption": "原商品页的外观示意，配置与供货状态以原页面为准。",
+        "source_urls": [
+          "https://shop.unitree.com/products/go1-motor"
+        ],
+        "image_request_id": "616fed2d54f441f8be8ad3f7c267c0e4",
+        "crop": null,
+        "measure": null,
+        "unit": null,
+        "comparability_note": null,
+        "rows": null
+      },
+      {
+        "kind": "bar",
+        "heading": "性能与结构参数对比",
+        "position": "after_heading",
+        "title": "两款 CubeMars 执行器的额定与峰值扭矩",
+        "caption": "额定和峰值分别分组展示。",
+        "source_urls": [
+          "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+          "https://www.cubemars.com/goods-1031-AK7010.html"
+        ],
+        "image_request_id": null,
+        "crop": null,
+        "measure": "扭矩",
+        "unit": "N·m",
+        "comparability_note": "厂商标称值；峰值持续时间和统一测试工况未取得，额定与峰值不可当作相同工况。",
+        "rows": [
+          {
+            "label": "AK70-10",
+            "series": "额定",
+            "value": 8.3,
+            "source_url": "https://www.cubemars.com/goods-1031-AK7010.html",
+            "evidence_text": "Rated torque (Nm)\n8.3"
+          },
+          {
+            "label": "AK70-10",
+            "series": "峰值",
+            "value": 24.8,
+            "source_url": "https://www.cubemars.com/goods-1031-AK7010.html",
+            "evidence_text": "Peak torque (Nm)\n24.8\nDriving way\nFOC\nPeak current (ADC)\n23.2\nOperation ambient temperature\n-20℃~50℃\nKv (rpm/V)\n100\nWinding type\nDelta\nKt (Nm/A)\n0.123\nInsulation class\nH\nKe (V/krpm)\n11.2\nInsulation High-voltage\n1000V 5mA/2s\nPhase to Phase resistance (mΩ)\n272\nInsulation resistance\n1000V10MΩ\nPhase to Phase inductance (μH)\n113\nPhase\nThree Phase\nInertia (gcm²)\n753.4788\nPole pairs\n21\nKm (Nm/√W)\n0.24\nReduction ratio\n10:01\nMechanical time constant (ms)\n0.74\nBack drive(Nm)\n0.48\nElectrical time constant (ms)\n0.42\nBacklash (°)\n0.2\nWeight (g)\n621\nTemperature sensor\nNTC MF51B 1"
+          },
+          {
+            "label": "AK80-9 V3.0",
+            "series": "额定",
+            "value": 9.0,
+            "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+            "evidence_text": "Peak torque (Nm)\n22\nDriving way\nFOC\nPeak current (ADC)\n28\nOperation ambient temperature\n-20℃~50℃\nNo-load speed (rpm)\n570\nWinding Type\nDelta\nKV (rpm/V)\n100\nInsulation Level\nC\nKT (Nm/A)\n0.095\nInsulation High-voltage\n1000V 5mA/2s\nKE (V/krpm)\n10\nInsulation resistance\n1000V 10MΩ\nPhase to phase resistance (mΩ)\n160\nNumber of Slots\n36\nPhase to phase Inductance\n(μH)\n116\nPole Pairs\n21\nRotor Inertia (gcm²)\n1118.3238\nReduction Ratio\n9:1\nMotor constant(Nm/√W)\n0.2387\nBack drive (Nm)\n0.51\nMechanical Time Constant (ms)\n0.725\nBacklash (arcmin)\n15\nMaximum Torque Density(Nm/kg)\n44.9\nTemperature sensor\nNTC MF51B 103F3950\nCAN connector\n/\nNoise dB\n(65CM away the motor)\n60\nUART connector\nA1257WR-S-3P\nBasic dynamic\nload rating Cr(N)\n2760\nPower connector\nXT30PW-M\nBasic static\nload rating Cor(N)\n2810\nInner loop encoder type\nMagnetic\nRated voltage (V)\n48\nInner ring encoder resolution\n16bit\nRated torque (Nm)\n9\nOuter ring encoder type\n/\nRated speed (rpm)\n390\nOuter ring encoder resolution\n/\nRated current (ADC)\n12\nNumber of encoder\n1\nWeight (g)\n490\nAnalysis Chart\nPacking List\n13"
+          },
+          {
+            "label": "AK80-9 V3.0",
+            "series": "峰值",
+            "value": 22.0,
+            "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+            "evidence_text": "Peak torque (Nm)\n22\nDriving way\nFOC\nPeak current (ADC)\n28\nOperation ambient temperature\n-20℃~50℃\nNo-load speed (rpm)\n570\nWinding Type\nDelta\nKV (rpm/V)\n100\nInsulation Level\nC\nKT (Nm/A)\n0.095\nInsulation High-voltage\n1000V 5mA/2s\nKE (V/krpm)\n10\nInsulation resistance\n1000V 10MΩ\nPhase to phase resistance (mΩ)\n160\nNumber of Slots\n36\nPhase to phase Inductance\n(μH)\n116\nPole Pairs\n21\nRotor Inertia (gcm²)\n1118.3238\nReduction Ratio\n9:1\nMotor constant(Nm/√W)\n0.2387\nBack drive (Nm)\n0.51\nMechanical Time Constant (ms)\n0.725\nBacklash (arcmin)\n15\nMaximum Torque Density(Nm/kg)\n44.9\nTemperature sensor\nNTC MF51B 103F3950\nCAN connector\n/\nNoise dB\n(65CM away the motor)\n60\nUART connector\nA1257WR-S-3P\nBasic dynamic\nload rating Cr(N)\n2760\nPower connector\nXT30PW-M\nBasic static\nload rating Cor(N)\n2810\nInner loop encoder type\nMagnetic\nRated voltage (V)\n48\nInner ring encoder resolution\n16bit\nRated torque (Nm)\n9\nOuter ring encoder type\n/\nRated speed (rpm)\n390\nOuter ring encoder resolution\n/\nRated current (ADC)\n12\nNumber of encoder\n1\nWeight (g)\n490\nAnalysis Chart\nPacking List\n13"
+          }
+        ]
+      },
+      {
+        "kind": "image",
+        "heading": "不同场景下的选型差异",
+        "position": "section_end",
+        "title": "HEBI T/R 执行器性能范围",
+        "caption": "厂商原图。横轴最大转速、纵轴堵转扭矩；范围上限不代表同一可持续工作点，不据图估读比较表中的数值。",
+        "source_urls": [
+          "https://docs.hebi.us/hardware.html"
+        ],
+        "image_request_id": "7bd82193b39247e4a694bee51f4fa57f",
+        "crop": null,
+        "measure": null,
+        "unit": null,
+        "comparability_note": null,
+        "rows": null
+      }
+    ]
+  },
+  "items": [
+    {
+      "kind": "image",
+      "heading": "主要厂商与产品布局",
+      "position": "after_heading",
+      "title": "HEBI T 系列执行器外观",
+      "caption": "厂商原图，图示 T5-4、T8-3+ 与 T25。",
+      "source_urls": [
+        "https://docs.hebi.us/hardware.html"
+      ],
+      "image_request_id": "5cb187df3ece443f9f5a14f3cdc30d37",
+      "original_image_sha256": "9fcc6a2d318fed8e42c238d9ae1d4b9311c282dad8b5e6de97aa63068f10e908",
+      "original_image_url": "https://docs.hebi.us/_images/resources/t-series/images/T5_T8_T25_family.jpg",
+      "visual_id": "a31ac67bf5314357a3ed4fba3a8b5e99",
+      "sha256": "9fcc6a2d318fed8e42c238d9ae1d4b9311c282dad8b5e6de97aa63068f10e908",
+      "width": 1500,
+      "height": 906,
+      "bytes": 798578,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/a31ac67bf5314357a3ed4fba3a8b5e99/content",
+      "compat_content_path": "/api/native/images/a31ac67bf5314357a3ed4fba3a8b5e99/content"
+    },
+    {
+      "kind": "bar",
+      "heading": "商用产品价格与核心性能总览",
+      "position": "section_end",
+      "title": "三款产品的官网页面标价",
+      "caption": "按官网展示价整理。",
+      "source_urls": [
+        "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+        "https://www.cubemars.com/goods-1031-AK7010.html",
+        "https://shop.unitree.com/products/go1-motor"
+      ],
+      "measure": "价格",
+      "unit": "$",
+      "comparability_note": "按页面展示的美元符号标价；驱动选项、税运及库存状态未统一，不代表成交价或性能排名。",
+      "rows": [
+        {
+          "label": "AK80-9 V3.0",
+          "series": "",
+          "value": 479.9,
+          "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+          "evidence_text": "ic Actuator / AK80-9 V3.0 KV100\nAK80-9 V3.0 KV100\n$479.90\nAvailable points：600 Points ▏ Points reward：479 Points\n?\nPoints Rules\nSpend $1 = 1point , 100 points can be redeemed for $1\nPoints will be deducted directly at checkout. Available"
+        },
+        {
+          "label": "AK70-10",
+          "series": "",
+          "value": 398.9,
+          "source_url": "https://www.cubemars.com/goods-1031-AK7010.html",
+          "evidence_text": "es Robotic Actuator / AK70-10 KV100\nAK70-10 KV100\n$398.90\nAvailable points：400 Points ▏ Points reward：398 Points\n?\nPoints Rules\nSpend $1 = 1point , 100 points can be redeemed for $1\nPoints will be deducted directly at checkout. Available"
+        },
+        {
+          "label": "GO-M8010-6",
+          "series": "",
+          "value": 369.0,
+          "source_url": "https://shop.unitree.com/products/go1-motor",
+          "evidence_text": "ee SV1-25\nContact\nDisclaimer\nUni\nGO-M8010-6 Motor\n$369.00 USD\nReady to ship\nFree Shipping\nDescription\nThe GO-M8010-6 permanent magnet synchronous motor is designed for high-performance robots and provides a strong driving force with a high l"
+        }
+      ],
+      "data_basis": "literal_saved_evidence_client_selected_not_independent_verification",
+      "visual_id": "c07c88a9c000461b9cb93afb9a34902c",
+      "sha256": "b72d8b5167332ea3eb0e923fccf5ad118c4c07ed582d74274b7f083bd1253eeb",
+      "width": 1058,
+      "height": 339,
+      "bytes": 21059,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/c07c88a9c000461b9cb93afb9a34902c/content",
+      "compat_content_path": "/api/native/images/c07c88a9c000461b9cb93afb9a34902c/content"
+    },
+    {
+      "kind": "image",
+      "heading": "电机、减速器、驱动、编码器与热管理",
+      "position": "after_heading",
+      "title": "N32H785 双核任务分工架构",
+      "caption": "国民技术参考方案原图：M7 实时控制、M4 通信与共享内存。",
+      "source_urls": [
+        "https://www.nationstech.com/about/news/product/7885.html"
+      ],
+      "image_request_id": "0f4f5c763f624edea1b22896eed1227b",
+      "original_image_sha256": "a61939f371819d0ca2fd3c768295aaab2ab67027eb44a191b1dab1d958ee4157",
+      "original_image_url": "https://www.nationstech.com/uploads/News/2026/guanjie/双核任务分工架构.jpg",
+      "visual_id": "6059a15b614841ef82d5c9cf79c8931f",
+      "sha256": "a61939f371819d0ca2fd3c768295aaab2ab67027eb44a191b1dab1d958ee4157",
+      "width": 1080,
+      "height": 608,
+      "bytes": 591268,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/6059a15b614841ef82d5c9cf79c8931f/content",
+      "compat_content_path": "/api/native/images/6059a15b614841ef82d5c9cf79c8931f/content"
+    },
+    {
+      "kind": "image",
+      "heading": "厂商、型号与供货情况",
+      "position": "after_heading",
+      "title": "CubeMars AK80-9 V3.0 产品外观",
+      "caption": "厂商产品页原图，标示 AK80-9 V3.0 KV100。",
+      "source_urls": [
+        "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html"
+      ],
+      "image_request_id": "2f96aad6ffe54a5f8daac5a806d2bb2d",
+      "original_image_sha256": "9785553d8ec3c3b218e403b52e593345f0fa6978d0117ea399fe1cb6977778a8",
+      "original_image_url": "https://www.cubemars.com/images/202504/1745216270468948639.jpg",
+      "visual_id": "703b87ccb99d411bb72913cdf53de7a5",
+      "sha256": "9785553d8ec3c3b218e403b52e593345f0fa6978d0117ea399fe1cb6977778a8",
+      "width": 1000,
+      "height": 780,
+      "bytes": 259844,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/703b87ccb99d411bb72913cdf53de7a5/content",
+      "compat_content_path": "/api/native/images/703b87ccb99d411bb72913cdf53de7a5/content"
+    },
+    {
+      "kind": "image",
+      "heading": "价格与配置对比",
+      "position": "section_end",
+      "title": "Unitree GO-M8010-6 商品页配图",
+      "caption": "原商品页的外观示意，配置与供货状态以原页面为准。",
+      "source_urls": [
+        "https://shop.unitree.com/products/go1-motor"
+      ],
+      "image_request_id": "616fed2d54f441f8be8ad3f7c267c0e4",
+      "original_image_sha256": "143b195c08f28a0bfd91036b7a844a0708675ec3736186b56ea25a334292e85c",
+      "original_image_url": "https://cdn.shopify.com/s/files/1/0620/4932/1193/products/169_1024x1024.jpg?v=1668073892",
+      "visual_id": "869f875c783b48aeaf9a03d4c4bd0e67",
+      "sha256": "143b195c08f28a0bfd91036b7a844a0708675ec3736186b56ea25a334292e85c",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 271714,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/869f875c783b48aeaf9a03d4c4bd0e67/content",
+      "compat_content_path": "/api/native/images/869f875c783b48aeaf9a03d4c4bd0e67/content"
+    },
+    {
+      "kind": "bar",
+      "heading": "性能与结构参数对比",
+      "position": "after_heading",
+      "title": "两款 CubeMars 执行器的额定与峰值扭矩",
+      "caption": "额定和峰值分别分组展示。",
+      "source_urls": [
+        "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+        "https://www.cubemars.com/goods-1031-AK7010.html"
+      ],
+      "measure": "扭矩",
+      "unit": "N·m",
+      "comparability_note": "厂商标称值；峰值持续时间和统一测试工况未取得，额定与峰值不可当作相同工况。",
+      "rows": [
+        {
+          "label": "AK70-10",
+          "series": "额定",
+          "value": 8.3,
+          "source_url": "https://www.cubemars.com/goods-1031-AK7010.html",
+          "evidence_text": "Rated torque (Nm)\n8.3"
+        },
+        {
+          "label": "AK70-10",
+          "series": "峰值",
+          "value": 24.8,
+          "source_url": "https://www.cubemars.com/goods-1031-AK7010.html",
+          "evidence_text": "Peak torque (Nm)\n24.8\nDriving way\nFOC\nPeak current (ADC)\n23.2\nOperation ambient temperature\n-20℃~50℃\nKv (rpm/V)\n100\nWinding type\nDelta\nKt (Nm/A)\n0.123\nInsulation class\nH\nKe (V/krpm)\n11.2\nInsulation High-voltage\n1000V 5mA/2s\nPhase to Phase resistance (mΩ)\n272\nInsulation resistance\n1000V10MΩ\nPhase to Phase inductance (μH)\n113\nPhase\nThree Phase\nInertia (gcm²)\n753.4788\nPole pairs\n21\nKm (Nm/√W)\n0.24\nReduction ratio\n10:01\nMechanical time constant (ms)\n0.74\nBack drive(Nm)\n0.48\nElectrical time constant (ms)\n0.42\nBacklash (°)\n0.2\nWeight (g)\n621\nTemperature sensor\nNTC MF51B 1"
+        },
+        {
+          "label": "AK80-9 V3.0",
+          "series": "额定",
+          "value": 9.0,
+          "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+          "evidence_text": "Peak torque (Nm)\n22\nDriving way\nFOC\nPeak current (ADC)\n28\nOperation ambient temperature\n-20℃~50℃\nNo-load speed (rpm)\n570\nWinding Type\nDelta\nKV (rpm/V)\n100\nInsulation Level\nC\nKT (Nm/A)\n0.095\nInsulation High-voltage\n1000V 5mA/2s\nKE (V/krpm)\n10\nInsulation resistance\n1000V 10MΩ\nPhase to phase resistance (mΩ)\n160\nNumber of Slots\n36\nPhase to phase Inductance\n(μH)\n116\nPole Pairs\n21\nRotor Inertia (gcm²)\n1118.3238\nReduction Ratio\n9:1\nMotor constant(Nm/√W)\n0.2387\nBack drive (Nm)\n0.51\nMechanical Time Constant (ms)\n0.725\nBacklash (arcmin)\n15\nMaximum Torque Density(Nm/kg)\n44.9\nTemperature sensor\nNTC MF51B 103F3950\nCAN connector\n/\nNoise dB\n(65CM away the motor)\n60\nUART connector\nA1257WR-S-3P\nBasic dynamic\nload rating Cr(N)\n2760\nPower connector\nXT30PW-M\nBasic static\nload rating Cor(N)\n2810\nInner loop encoder type\nMagnetic\nRated voltage (V)\n48\nInner ring encoder resolution\n16bit\nRated torque (Nm)\n9\nOuter ring encoder type\n/\nRated speed (rpm)\n390\nOuter ring encoder resolution\n/\nRated current (ADC)\n12\nNumber of encoder\n1\nWeight (g)\n490\nAnalysis Chart\nPacking List\n13"
+        },
+        {
+          "label": "AK80-9 V3.0",
+          "series": "峰值",
+          "value": 22.0,
+          "source_url": "https://www.cubemars.com/product/ak80-9-v3-0-robotic-actuator.html",
+          "evidence_text": "Peak torque (Nm)\n22\nDriving way\nFOC\nPeak current (ADC)\n28\nOperation ambient temperature\n-20℃~50℃\nNo-load speed (rpm)\n570\nWinding Type\nDelta\nKV (rpm/V)\n100\nInsulation Level\nC\nKT (Nm/A)\n0.095\nInsulation High-voltage\n1000V 5mA/2s\nKE (V/krpm)\n10\nInsulation resistance\n1000V 10MΩ\nPhase to phase resistance (mΩ)\n160\nNumber of Slots\n36\nPhase to phase Inductance\n(μH)\n116\nPole Pairs\n21\nRotor Inertia (gcm²)\n1118.3238\nReduction Ratio\n9:1\nMotor constant(Nm/√W)\n0.2387\nBack drive (Nm)\n0.51\nMechanical Time Constant (ms)\n0.725\nBacklash (arcmin)\n15\nMaximum Torque Density(Nm/kg)\n44.9\nTemperature sensor\nNTC MF51B 103F3950\nCAN connector\n/\nNoise dB\n(65CM away the motor)\n60\nUART connector\nA1257WR-S-3P\nBasic dynamic\nload rating Cr(N)\n2760\nPower connector\nXT30PW-M\nBasic static\nload rating Cor(N)\n2810\nInner loop encoder type\nMagnetic\nRated voltage (V)\n48\nInner ring encoder resolution\n16bit\nRated torque (Nm)\n9\nOuter ring encoder type\n/\nRated speed (rpm)\n390\nOuter ring encoder resolution\n/\nRated current (ADC)\n12\nNumber of encoder\n1\nWeight (g)\n490\nAnalysis Chart\nPacking List\n13"
+        }
+      ],
+      "data_basis": "literal_saved_evidence_client_selected_not_independent_verification",
+      "visual_id": "3ba9a50e5f4148ae89558724810ca89f",
+      "sha256": "2b8c6640b05796af7f2d5657475fd5fe3d76854bae8865782b92d862337316f2",
+      "width": 1058,
+      "height": 288,
+      "bytes": 23745,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/3ba9a50e5f4148ae89558724810ca89f/content",
+      "compat_content_path": "/api/native/images/3ba9a50e5f4148ae89558724810ca89f/content"
+    },
+    {
+      "kind": "image",
+      "heading": "不同场景下的选型差异",
+      "position": "section_end",
+      "title": "HEBI T/R 执行器性能范围",
+      "caption": "厂商原图。横轴最大转速、纵轴堵转扭矩；范围上限不代表同一可持续工作点，不据图估读比较表中的数值。",
+      "source_urls": [
+        "https://docs.hebi.us/hardware.html"
+      ],
+      "image_request_id": "7bd82193b39247e4a694bee51f4fa57f",
+      "original_image_sha256": "ca75b98e7dddd2482bf30b220f3849702bfd5d6010f463f001249b7aa390e877",
+      "original_image_url": "https://docs.hebi.us/_images/resources/t-series/performance_range/Actuator_Performance_Range.png",
+      "visual_id": "b465233c467940f7ad312922c45874a4",
+      "sha256": "ca75b98e7dddd2482bf30b220f3849702bfd5d6010f463f001249b7aa390e877",
+      "width": 776,
+      "height": 393,
+      "bytes": 29053,
+      "mime_type": "image/png",
+      "content_path": "/api/native/tasks/16f724ca13794c6ca319d4ff418e8f2a/visuals/b465233c467940f7ad312922c45874a4/content",
+      "compat_content_path": "/api/native/images/b465233c467940f7ad312922c45874a4/content"
+    }
+  ]
+}
