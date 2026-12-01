@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Researcher 双模型用户验收汇总</title>
+<style>
+  :root {color-scheme:light dark; font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+  body {width:min(74ch,100%); margin:16px auto; color:var(--foreground,CanvasText)}
+  h1,h2,h3,p {margin:0}
+  h1 {font-size:clamp(24px,5vw,36px); line-height:1.2}
+  h2 {font-size:21px; margin-bottom:10px}
+  h3 {font-size:16px}
+  header p {margin-top:10px}
+  section {border-top:1px solid var(--border,GrayText); padding-top:16px; margin-top:22px}
+  article {margin:12px 0; padding:10px 14px; border-inline-start:2px solid var(--primary,GrayText)}
+  article p {margin-top:4px}
+  ul {margin:8px 0; padding-inline-start:22px}
+  ol {margin:8px 0; padding-inline-start:22px}
+  li + li {margin-top:5px}
+  a {color:var(--primary,LinkText); text-underline-offset:3px}
+  code {overflow-wrap:anywhere}
+  summary {cursor:pointer; font-weight:600}
+  @media print {body {max-width:none; padding:0}}
+</style>
+<header>
+  <h1>Agent Researcher 双模型用户验收汇总</h1>
+  <p>两位试用者均走通了新建研究、平台选择、报告阅读和 HTML 导出。当前优先修正同题切换角色时提纲和平台推荐趋同的问题，并让报告里的证据缺口能直接进入补资料流程。</p>
+  <p>试用候选 <code>187a348</code> · 角色关注点保留修订 <code>bb87bdf</code></p>
+</header>
+<main>
+  <section aria-labelledby="reviews">
+    <h2 id="reviews">独立用户复测</h2>
+    <p>两边分别操作实际浏览器、候选应用和独立数据库，研究来源与模型回包采用模拟数据。以下用例数量按各自报告统计。</p>
+    <article>
+      <h3>混元 · 采购与市场</h3>
+      <p><strong>19 项中 16 项通过、1 项待改进、2 项未测，0 项失败。</strong> 同题从采购转市场时新增市场机会与定位，保留供应商替换、验收和总成本。清空、恢复推荐及刷新后的选择均符合预期。报告标出了遗漏的采购和市场要求，尚缺逐项补证动作和通用资料导入入口。 <a href="hunyuan-post-implementation-20261201.html">试用报告与截图</a></p>
+      <p>研究任务 <code>afb100740cd1409a85efeb9a44525b74</code></p>
+    </article>
+    <article>
+      <h3>DeepSeek · 工程与专利</h3>
+      <p><strong>22 项中 18 项通过、1 项失败、3 项未测。</strong> GitHub 模拟能力检测、未配置平台阻断、390 px 平台确认和来源覆盖均走通。角色差异用例失败，研发和专利预览的 8 个章节完全一致，研发、产品经理和专利的平台初选均为公开网页与 OpenAlex。 <a href="deepseek-post-implementation-20261201.html">试用报告与截图</a></p>
+      <p>研究任务 <code>8283b7fe477741d281a24efc9332c0fe</code></p>
+    </article>
+    <p>两个实际任务都只确认公开网页与 arXiv。来源覆盖显示网页有正文引用，arXiv 有读取记录但正文未引用，通用搜索返回的 YouTube 候选按范围过滤。报告质量检查都标出了模拟正文的已知漏答。</p>
+  </section>
+  <section aria-labelledby="priority">
+    <h2 id="priority">待审查的修改优先级</h2>
+    <ol>
+      <li><strong>P1 · 同题切换能改变决策结构。</strong> 共同保留技术与价格，研发前置工况、集成和验证，专利前置权利要求、同族和目标法域。采购替换前置技术适配、验收和迁移成本；市场获客贯通触达、线索、成交归因与满意度。验收对比五角色的前三章、所需证据和平台理由，并核对手选与明确清空仍有效。</li>
+      <li><strong>P1 · 证据缺口对应准备动作。</strong> 配置型证据直达 Google Patents、EPO OPS 等平台详情，手动型证据直达 Espacenet 或 WIPO 导入。给样机记录、成本台账、CRM、问卷等资料提供通用入口，从每条未回答的要求直接查看缺哪份证据以及如何补齐。</li>
+      <li><strong>P2 · 一眼看懂平台能力和来源覆盖。</strong> GitHub 列表同时显示匿名搜索和 README 的样本结果、授权状态以及 Discussion 的能力状态。范围外候选按链接和原因归并，保留尝试次数，从报告首页区分未执行、已读未引用和已引用。</li>
+      <li><strong>P2 · 收紧窄屏报告布局。</strong> 保留平台选择固定页脚、表格滑动提示与键盘操作。减少章节图画布留白，给截断的长标题和缩小后的节点提供可读的展开方式。</li>
+    </ol>
+  </section>
+  <section aria-labelledby="changes">
+    <h2 id="changes">本次修改</h2>
+    <article>
+      <h3>报告要求与来源覆盖</h3>
+      <p>报告逐条展示确认的问题与硬要求是否有对应段落和原始引用。窄屏可直接跳到来源覆盖，查看已读未引用、已采纳、失败或范围外的资料。宽表首列可固定，并支持横向滑动和键盘操作。 <a href="next-feedback-implementation.html">实现与验证</a></p>
+    </article>
+    <article>
+      <h3>一个主角色与多项关注</h3>
+      <p>角色随决策调整章节、证据和平台初选。采购保留技术适配、验收、总成本与合规。市场覆盖销售转化、用户增长、社媒传播和满意度。切换先看差异，手动增删或清空的平台选择继续生效，确认过的任务保留原版本。 <a href="next-role-implementation.html">实现与验证</a></p>
+    </article>
+    <article>
+      <h3>调研平台配置与检测</h3>
+      <p>设置分别展示配置、授权、连接响应与内容能力。GitHub Discussions、EPO OPS 和抖音开放平台提供官方授权引导，凭据由本机服务引用。Google Patents 公开路线可单独启用。关闭设置后返回同一个平台选择器。 <a href="next-platform-implementation.html">实现与验证</a></p>
+    </article>
+  </section>
+  <section aria-labelledby="checks">
+    <h2 id="checks">集成验证</h2>
+    <ul>
+      <li>维护回归 10 组全通过。Next.js 与 MCP App 构建成功。MCP stdio 实际读取角色目录、平台详情和匹配构建哈希的应用资源。</li>
+      <li>关注点保留修订已分别通过 ASGI 版本测试、桌面与 390 px Chrome 以及双端构建。跨角色已填关注点可由用户在预览中编辑。</li>
+      <li>390 px Chrome 从新建调研起操作。对话补充三年总成本、迁移和样机验收要求，切换采购角色，从小红书配置返回原平台筛选与选择，随后仅使用公开网页和 arXiv 生成报告。</li>
+      <li>报告标记夹具正文遗漏的要求。通用搜索返回未选的 YouTube 候选，任务按确认范围拦截并保留排除记录，无正文读取。已验证来源面板聚焦、HTML 下载和刷新复原。任务 <code>e89f6e10cf664f568d2d043f5b3d3b72</code> 使用 5 次模拟来源操作与 5 次模拟模型调用。</li>
+      <li>模拟 GitHub 用 2 次操作验证搜索和 README，Discussion 保持待配置，官方授权引导仍为等待用户。真实 GitHub 匿名探针在修正搜索条件后收到平台响应，样本无结果，未验证 README。</li>
+    </ul>
+  </section>
+  <section aria-labelledby="pending">
+    <h2 id="pending">待现场验收</h2>
+    <ul>
+      <li>真实账号授权、接入凭据与样本覆盖。B站、小红书、知乎、X 仍依赖支持的后台配置，各自缺少应用内直接登录验收。 <a href="../docs/native-platforms.md">原生来源配置</a></li>
+      <li>所需原图、截图、字幕和视频画面需逐平台验证。当前能力矩阵会明确显示未支持或待验证。</li>
+      <li>报告质量检查依据已确认要求、正文位置和引用。真实模型对同义表述的承接、报告决策价值及 PDF 成品仍需现场核查。</li>
+    </ul>
+  </section>
+</main>
+</html>
