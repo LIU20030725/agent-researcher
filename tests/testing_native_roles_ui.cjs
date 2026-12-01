@@ -80,6 +80,7 @@ async function verify() {
     await page.setViewportSize({width: 390, height: 760});
     await role.selectOption('patent');
     await dialog.getByText('你已明确清空平台。').waitFor();
+    assert.equal(await dialog.getByRole('textbox', {name: /其他关注/}).inputValue(), '样机验收与二供');
     await dialog.getByText('平台准备与资料缺口', {exact: true}).click();
     await dialog.getByText('WIPO PATENTSCOPE', {exact: true}).waitFor();
     const rect = await dialog.getByRole('button', {name: '接受修订'}).boundingBox();
@@ -89,6 +90,7 @@ async function verify() {
     const patent = await (await patentSaved).json();
     assert.deepEqual(patent.plan.sources, []);
     assert.equal(patent.plan.research_role, 'patent');
+    assert.deepEqual(patent.plan.role_focus, ['样机验收与二供']);
     assert.equal(patent.launch, null);
     await page.reload();
     await page.getByText('已清空平台', {exact: true}).waitFor();

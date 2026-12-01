@@ -131,7 +131,7 @@ export default function RoleOptions({draft, disabled, onActive, onReload, onAppl
     <label htmlFor={id} className="w-10 pt-2 text-xs text-ink/65">角色</label>
     <div className="min-w-0 flex-1 text-xs">
       <div className="flex flex-wrap items-center gap-2">
-        <select id={id} value={role} disabled={disabled || busy} onChange={event => open({role: event.target.value as ResearchRole, focus: []})}
+        <select id={id} value={role} disabled={disabled || busy} onChange={event => open({role: event.target.value as ResearchRole, focus: previousFocus})}
           className="max-w-full border border-ink/25 bg-paper-hi px-2 py-1.5 disabled:opacity-40">
           {catalog.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
         </select>

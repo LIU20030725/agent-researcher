@@ -275,9 +275,7 @@ class NativeDrafts:
         current = draft['plan']
         role = request.research_role
         previous = draft.get('role_planning', {})
-        focus = request.role_focus
-        if focus is None and role == (current.get('research_role') or 'general'):
-            focus = current.get('role_focus')
+        focus = request.role_focus if request.role_focus is not None else current.get('role_focus')
         preferences = (_source_preferences(draft) if not request.restore_recommendations else
                        {'added': [], 'removed': [], 'explicit_empty': False})
         topics = decision_topics(current, role, focus or [])
