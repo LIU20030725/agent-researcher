@@ -2,13 +2,25 @@
 import copy
 import json
 from .native_research import plan_hash
+from .native_recovery import error_document
+from .native_source_scope import evaluate_source_scope, saved_platform_allows
 from .web import validate_url
 
 
 REUSABLE_READ_DEPTHS = ('abstract', 'full_text', 'text_excerpt', 'partial_text', 'pdf_text_layer', 'page_text', 'claims', 'post_text', 'description', 'issue_text', 'release_notes', 'discussion_text', 'data_excerpt')
 
 
-def prepare_context(request):
+def has_saved_body(source):
+    return (isinstance(source.get('content'), str) and bool(source['content'].strip())
+            and source.get('read_depth') in REUSABLE_READ_DEPTHS)
+
+
+def eligible_saved_source(source, plan):
+    return (has_saved_body(source) and not error_document(source) and saved_platform_allows(source, plan)
+            and evaluate_source_scope(source, plan.get('date_from'), plan.get('date_to'), plan.get('region', ''))['include'])
+
+
+def prepare_context(request, *, source_allowed=None):
     context = request.get('research_context')
     if not context:
         return {}, '', []
@@ -20,10 +32,12 @@ def prepare_context(request):
     for item in inputs:
         ref = {key: item[key] for key in ('node_id', 'node_version', 'task_id', 'plan_id')}
         references.append(ref)
+        all_sources_allowed = True
         for original in item['sources']:
-            if not isinstance(original.get('content'), str) or not original['content'].strip():
+            if not has_saved_body(original):
                 continue
-            if original.get('read_depth') not in REUSABLE_READ_DEPTHS:
+            if source_allowed is not None and not source_allowed(original):
+                all_sources_allowed = False
                 continue
             url = validate_url(original['url'])
             saved = copy.deepcopy(original)
@@ -36,7 +50,7 @@ def prepare_context(request):
                 continue
             saved['reused_from'] = [origin]
             sources[url] = saved
-        if context['kind'] == 'summary' and item.get('report'):
+        if context['kind'] == 'summary' and all_sources_allowed and item.get('report'):
             report = item['report']
             reports.append('Prior report context (not an original evidence source): ' + json.dumps({**ref, 'report_truncated_for_context': len(report) > excerpt_limit}, ensure_ascii=False) + '\n' + report[:excerpt_limit])
     return sources, '\n\n'.join(reports), references

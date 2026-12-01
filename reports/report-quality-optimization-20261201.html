@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native 调研报告质量实施与验证</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, "Microsoft YaHei", sans-serif; color: #182a28; background: #f5f7f3; }
+    body { margin: 0; }
+    main { max-width: 66rem; padding: clamp(1.15rem, 5vw, 3.5rem); margin: auto; }
+    header, section { margin: 0 0 1.6rem; }
+    header { border-bottom: 3px solid #226a56; padding-bottom: 1rem; }
+    h1 { margin: .35rem 0 .6rem; font-size: clamp(1.65rem, 5vw, 2.7rem); line-height: 1.2; }
+    h2 { color: #174f43; margin: 0 0 .65rem; font-size: 1.3rem; }
+    p, li { line-height: 1.65; }
+    p { margin: .65rem 0; }
+    ul { margin: .35rem 0; padding-left: 1.35rem; }
+    a { color: #155b88; text-underline-offset: .18em; }
+    .meta { color: #52675d; font-size: .93rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+    article { background: #fff; border: 1px solid #d5dfd7; border-radius: .5rem; padding: .8rem 1rem; }
+    article h3 { margin: 0; font-size: 1.05rem; }
+    code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; color: #2c5041; }
+    pre { background: #e7efe9; border-radius: .5rem; padding: .85rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .89rem; line-height: 1.5; }
+    summary { cursor: pointer; color: #174f43; font-weight: 650; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">2026-12-01 · Codex 实施 · 基线 <code>826f198</code></p>
+    <h1>Native 调研报告质量实施与验证</h1>
+    <p>Native 新报告优先给出判断、适用条件或缺口和下一步。写作结束后，Worker 检查可点击的正文引用及已确认提纲，在报告事件中记录通过项与待复核项。证据只支撑部分问题时可带状态交付。</p>
+  </header>
+
+  <section>
+    <h2>验收范围与结果</h2>
+    <div class="grid">
+      <article>
+        <h3>选型</h3>
+        <p><strong>预期</strong> 开头回答怎么选，给出适用工况和影响决策的复测，正文遵循确认提纲。</p>
+        <p><strong>实测</strong> 中文测试报告保留主选与备选、额定工况和复测动作。引用别名归一到原始来源，子节移到其他标题下时记录提纲不符。</p>
+      </article>
+      <article>
+        <h3>技术专题</h3>
+        <p><strong>预期</strong> 比较口径和结果可追溯，正文重复、冲突线索和引用拥挤可定位检查。</p>
+        <p><strong>实测</strong> 已检出重复章节段落、表格同名列、同单位可疑数值冲突及局部密集引用。明确披露分歧或改变工况后，对应用例不再触发冲突提示。</p>
+      </article>
+      <article>
+        <h3>证据稀少的开放问题</h3>
+        <p><strong>预期</strong> 保留已确定范围、待补资料和验证动作，使用已有证据可以直接交付部分结果。</p>
+        <p><strong>实测</strong> 一份保存的摘要驱动真实 Native 复用路径，返回 <code>partial</code> 和原始引用。模型写作调用一次，来源检索与读取零次。</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>交付行为与严重程度</h2>
+    <ul>
+      <li><strong>阻断</strong> 空报告、未知来源 URL 或全文缺已读来源引用沿用失败语义。明确使用首屏格式但回答为空或只是占位符时，发出 <code>report_missing_core_answer</code>。明确使用首屏格式但只有附录、代码或图片里的来源 URL 时，发出缺引用错误。Worker 记录失败原因后结束交付。</li>
+      <li><strong>需修正</strong> 新写作产出缺首屏要点、开头缺引用、章节标题或父子关系不匹配等情况保留诊断。旧格式产出仍可打开查看。历史已存报告继续走原来的读取路径。</li>
+      <li><strong>提示</strong> 达到规则的跨章重复段落、重复表列、单个段落或单元中的引用密度及可能的表格冲突进入 <code>quality.warnings</code>。报告保留原文以便复核。</li>
+      <li><strong>来源</strong> <code>quality.cited_source_urls</code> 保存从正文的 Markdown 链接解析出的唯一原始 URL，支持引用式链接和来源别名。参考文献附录、图片、代码中的 URL 保留各自语义。</li>
+      <li><strong>详细模式</strong> 继续运行上游 <code>DetailedReport.run</code> 和原有子题流程，完成各章后使用同一次原导语模型调用写开头。导语能看到各章草稿，可能使用更多输入词元。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>本地复现</h2>
+    <p>在 <code>research-codex</code> 目录用项目 Python 3.12 虚拟环境执行。真实 Native 或上游 GPTR 运行配合合成来源和模型响应，网络与额外子进程受测试拦截。Linux 或 macOS 将 Python 路径改为 <code>.venv/bin/python</code>。</p>
+    <pre><code>.venv/Scripts/python.exe tests/testing_native_report_quality.py
+.venv/Scripts/python.exe tests/testing_outline_guidance.py
+.venv/Scripts/python.exe tests/testing_native_context_worker.py
+.venv/Scripts/python.exe tests/testing_saved_evidence_redo.py
+.venv/Scripts/python.exe -m py_compile research_service/native_report_quality.py research_service/native_worker.py research_service/native_errors.py tests/testing_native_report_quality.py</code></pre>
+    <ul>
+      <li>报告质量脚本 <strong>9/9</strong>，包含标准写作成功、确定性失败、详细模式导语移位和一次调用的部分交付。</li>
+      <li>Native 生命周期 <strong>16/16</strong>，覆盖普通、详细、深度、API、引用失败和来源升级。运行时调用原测试函数，避免覆盖既有结果文件。</li>
+      <li>提纲规范的普通、详细和深度写作共 <strong>6 种模式</strong>，覆盖 Codex 与 API，验证共享规范进入生产提示，确认字段和打包资源可用。</li>
+      <li>跨语言证据完整性 <strong>2/2</strong>。两章详细报告把原始摘要传给后续章节和结论，保持 11 次原有的研究和写作调用。登记的平台翻译调用单独计数，外部网络尝试为零。</li>
+      <li>保存上下文与纯复用原始证据回归通过。12 份原始来源场景仍只执行一个模型写作调用，零远程检索，零外部网络尝试。</li>
+    </ul>
+    <details>
+      <summary>生命周期复现命令</summary>
+      <pre><code>@'
+import asyncio, json, sys
+from unittest.mock import patch
+sys.path.insert(0, 'tests')
+import testing_phase1_worker as suite
+with suite.deny_external_network(suite.network), patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process prohibited')):
+    sys.setprofile(suite.profile)
+    try:
+        asyncio.run(suite.main())
+    finally:
+        sys.setprofile(None)
+print(json.dumps({'checks': suite.checks, 'network_attempts': suite.network}, ensure_ascii=False))
+raise SystemExit(int(bool(suite.network) or any(c['status'] != 'pass' for c in suite.checks)))
+'@ | .venv/Scripts/python.exe -</code></pre>
+    </details>
+    <details>
+      <summary>跨语言证据复现命令</summary>
+      <pre><code>@'
+import asyncio, json, sys
+from pathlib import Path
+sys.path.insert(0, 'tests')
+path = Path('tests/testing_phase1_report_integrity.py')
+code = path.read_text(encoding='utf-8').split('\nwith deny_external_network(network)', 1)[0]
+scope = {'__name__': '__offline_integrity_check__', '__file__': str(path.resolve())}
+exec(compile(code, str(path), 'exec'), scope)
+with scope['deny_external_network'](scope['network']), scope['patch']('asyncio.create_subprocess_exec', side_effect=AssertionError('process prohibited')):
+    sys.setprofile(scope['profile'])
+    try:
+        asyncio.run(scope['main']())
+    finally:
+        sys.setprofile(None)
+print(json.dumps({'checks': scope['checks'], 'network_attempts': scope['network']}, ensure_ascii=False))
+raise SystemExit(int(bool(scope['network']) or any(c['status'] != 'pass' for c in scope['checks'])))
+'@ | .venv/Scripts/python.exe -</code></pre>
+    </details>
+  </section>
+
+  <section>
+    <h2>实现文件</h2>
+    <ul>
+      <li>首屏格式、提纲层级、正文引用、重复和表格诊断。<a href="../research_service/native_report_quality.py">native_report_quality.py</a></li>
+      <li>Native 写作入口、详细模式原导语调度及最终结果事件。<a href="../research_service/native_worker.py">native_worker.py</a></li>
+      <li>对外失败码白名单。<a href="../research_service/native_errors.py">native_errors.py</a></li>
+      <li>打包共用的提纲和报告写作参考。<a href="../skills/research/references/research-outline.md">research-outline.md</a></li>
+      <li>三类写作用例和 Native 生产路径离线回归。<a href="../tests/testing_native_report_quality.py">testing_native_report_quality.py</a></li>
+      <li>已有跨章节证据用例显式选中 arXiv，保持原有摘要来源与写作阶段断言。<a href="../tests/testing_phase1_report_integrity.py">testing_phase1_report_integrity.py</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>验证边界</h2>
+    <p>离线证据验证调用顺序、引用身份和结构校验。真实报告的选型质量、每条事实是否被原文支持、复杂单位转换、同义段落和局部冲突解释仍需语义复核。表格冲突规则只比较同一张表中其余单元保持相同、单元写明相同单位的数字。真实模型的遵循率、长详细报告的输入长度和终端阅读体验留待集成验收。</p>
+    <p>外部引用硬门与兼容性诊断只在生产新报告时运行。详细模式保留根据原计划提示生成子题的流程，章节偏离已确认提纲时记录待修正。完全没有可用来源时保留现有失败语义。</p>
+    <p>需求依据与本次迭代范围。<a href="../../agent-research-optimization-plan.html">调研工具优化方案</a></p>
+  </section>
+</main>
+</body>
+</html>

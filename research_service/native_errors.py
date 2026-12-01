@@ -14,7 +14,7 @@ PUBLIC_CODES = frozenset({
     'native_unexpected_tool_activity', 'native_input_too_large', 'codex_quota_exhausted',
     'native_worker_failed', 'native_worker_incomplete', 'native_worker_cancelled',
     'research_no_usable_sources', 'selected_platforms_unavailable', 'empty_model_response', 'empty_report',
-    'report_missing_source_citations', 'report_unknown_source_citations', 'research_context_hash_mismatch',
+    'report_missing_source_citations', 'report_unknown_source_citations', 'report_missing_core_answer', 'research_context_hash_mismatch',
     'api_configuration_changed', 'continuation_no_usable_sources', 'continuation_retrieval_invalid',
     'api_quota_exhausted', 'api_request_failed', 'api_invalid_response', 'api_timeout',
     'api_empty_response', 'api_credential_echo', 'api_output_limit', 'api_content_filtered',

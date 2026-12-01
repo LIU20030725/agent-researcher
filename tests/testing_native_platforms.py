@@ -193,7 +193,10 @@ async def verify():
         assert str(error) == 'selected_platforms_unavailable'
     else:
         raise AssertionError('unsupported-only selection was dispatched')
-    assert len(unsupported_events) == 2 and all(item['event'] == 'platform_status' for item in unsupported_events)
+    assert {item['platform']: item['state'] for item in unsupported_events if item['event'] == 'platform_status'} == {
+        'cnipa': 'not_implemented', 'wipo': 'unconfigured',
+    }
+    assert not any(item['event'] in ('model_started', 'source_started') for item in unsupported_events)
     checks.append('unsupported-only selection fails before any model or source dispatch')
     return checks
 

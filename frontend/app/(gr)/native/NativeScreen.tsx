@@ -10,11 +10,12 @@ import type {NativeOutlineItem} from '@/lib/research/nativeDraft';
 import ConfirmedDomains from './ConfirmedDomains';
 import ResearchOutline from './ResearchOutline';
 import NativeReport from './NativeReport';
+import NativeReportCoverage from './NativeReportCoverage';
 import ReportConversation from './ReportConversation';
 import PlatformPicker from './PlatformPicker';
-import {loadNativePlatforms} from '@/lib/research/nativePlatforms';
+import {platformLaunchReadiness, useNativePlatformInventory} from '@/lib/research/nativePlatforms';
 import {ErrorNotice} from '../_components/SystemNotice';
-import {nativeCoverage,nativeTaskFailure,nativePlatformName,nativeSourceDepth} from '@/lib/research/nativePresentation';
+import {nativeCoverage,nativeTaskFailure,nativePlatformName} from '@/lib/research/nativePresentation';
 
 type Plan={source_domains?:Record<string,string[]>|null;query:string;purpose:string;outline:string[];outline_tree?:NativeOutlineItem[]|null;sources:string[];report_type:string;language:string;max_results:number;region?:string;date_from?:string|null;date_to?:string|null;hard_conditions?:string[];exclusions?:string[]};
 type SavedPlan={plan_id:string;plan_hash:string;plan:Plan};
@@ -33,23 +34,32 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  const [provider,setProvider]=useState<'codex'|'api'>('codex'),[apiStatus,setApiStatus]=useState<Record<string,any>|null>(null),[reportType,setReportType]=useState('research_report');
  const [authenticated,setAuthenticated]=useState(false),[connectionLoaded,setConnectionLoaded]=useState(false);
  const [sources,setSources]=useState<string[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
+ const [domains,setDomains]=useState<Record<string,string[]>>({});
+ const [attemptedKey,setAttemptedKey]=useState('');
  const [openId,setOpenId]=useState('');
  const [versions,setVersions]=useState<ResearchTaskVersion[]>([]);
- const [,setPlatformRevision]=useState(0);
- useEffect(()=>{let disposed=false;loadNativePlatforms().then(()=>{if(!disposed)setPlatformRevision(v=>v+1)}).catch(()=>{});return()=>{disposed=true}},[]);
+ const platformState = useNativePlatformInventory();
+ const coverageDisclosure = useRef<HTMLDetailsElement>(null);
  const lock=useRef(false);
  useEffect(()=>{let disposed=false;setLoading(true);setError('');setPlan(null);setTask(null);
-   const load=async()=>{try{if(taskId){if(!idPattern.test(taskId))throw Error('任务编号无效。');const row=await api('/api/native/tasks/'+taskId);if(!disposed)setTask(current=>acceptNativeTask(current,row))}else if(planId){if(!idPattern.test(planId))throw Error('方案编号无效。');const row=await api('/api/native/plans/'+planId);if(!disposed){setPlan(row);setSources(row.plan.sources);setReportType(row.plan.report_type)}}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)setLoading(false)}};
+   const load=async()=>{try{if(taskId){if(!idPattern.test(taskId))throw Error('任务编号无效。');const row=await api('/api/native/tasks/'+taskId);if(!disposed)setTask(current=>acceptNativeTask(current,row))}else if(planId){if(!idPattern.test(planId))throw Error('方案编号无效。');const row=await api('/api/native/plans/'+planId);if(!disposed){setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});setReportType(row.plan.report_type)}}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)setLoading(false)}};
    void load();return()=>{disposed=true};
  },[planId,taskId]);
  useEffect(()=>{let disposed=false;api('/api/native/api-status').then(s=>{if(!disposed)setApiStatus(typeof s.model==='string'&&s.model.trim()?s:{credential_present:false})}).catch(()=>{if(!disposed)setApiStatus({credential_present:false})});return()=>{disposed=true}},[]);
  useEffect(()=>{let disposed=false;api('/api/codex/status').then(s=>{if(disposed)return;setAuthenticated(s.authenticated===true&&s.auth_mode==='chatgpt');setModels(Array.isArray(s.models)?s.models:[]);setModel(s.models?.[0]?.id||'')}).catch(()=>{if(!disposed)setAuthenticated(false)}).finally(()=>{if(!disposed)setConnectionLoaded(true)});return()=>{disposed=true}},[]);
  useEffect(()=>{if(!task||!liveNativeTask(task.status))return;let disposed=false;let timer:ReturnType<typeof setTimeout>;const poll=async()=>{try{const row=await api('/api/native/tasks/'+task.task_id);if(!disposed){setTask(current=>acceptNativeTask(current,row));setError('')}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)timer=setTimeout(poll,2000)}};timer=setTimeout(poll,1200);return()=>{disposed=true;clearTimeout(timer)}},[task?.task_id,task?.status]);
- const changed=!!plan&&(JSON.stringify([...sources].sort())!==JSON.stringify([...plan.plan.sources].sort())||reportType!==plan.plan.report_type);
+ const selectedDomains = Object.fromEntries(Object.entries(domains).filter(([id]) => sources.includes(id)));
+ const domainsChanged = sources.some(id => JSON.stringify(selectedDomains[id] || []) !== JSON.stringify(plan?.plan.source_domains?.[id] || []));
+ const changed=!!plan&&(JSON.stringify([...sources].sort())!==JSON.stringify([...plan.plan.sources].sort())||reportType!==plan.plan.report_type||domainsChanged);
  const selectedModel=provider==='api'?(apiStatus?.model||''):model;
  const ready=provider==='api'?apiStatus?.credential_present===true&&!!selectedModel:authenticated&&!!selectedModel;
- async function saveSources(){if(!plan||lock.current||!sources.length)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/plans',{...plan.plan,sources,...(plan.plan.source_domains?{source_domains:Object.fromEntries(Object.entries(plan.plan.source_domains).filter(([id])=>sources.includes(id)))}:{}),report_type:reportType});setPlan(row);replaceResearch('/native?plan_id='+row.plan_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
- async function start(){if(!plan||lock.current||changed||!ready)return;lock.current=true;setBusy(true);setError('');try{const storageKey='native-launch:'+plan.plan_id+':'+plan.plan_hash+':'+provider+':'+selectedModel;let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}const row=await api('/api/native/plans/'+plan.plan_id+'/start',{expected_hash:plan.plan_hash,idempotency_key:key,provider,model:selectedModel,confirmed:true});setTask(current=>acceptNativeTask(current,row));replaceResearch('/native?task_id='+row.task_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
+ const storageKey=plan&&selectedModel?'native-launch:'+plan.plan_id+':'+plan.plan_hash+':'+provider+':'+selectedModel:'';
+ useEffect(()=>{try{setAttemptedKey(storageKey&&localStorage.getItem(storageKey)?storageKey:'')}catch{setAttemptedKey('')}},[storageKey]);
+ const retry = !!storageKey && storageKey === attemptedKey;
+ const platformPreflight = platformLaunchReadiness(sources, selectedDomains, platformState);
+ const cannotStart = busy || changed || !ready || !sources.length || (!retry && (platformPreflight.blocked || platformPreflight.pending));
+ async function saveSources(){if(!plan||lock.current)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/plans',{...plan.plan,sources,source_domains:selectedDomains,report_type:reportType});setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});replaceResearch('/native?plan_id='+row.plan_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
+ async function start(){if(!plan||lock.current||cannotStart)return;lock.current=true;setBusy(true);setError('');try{let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}setAttemptedKey(storageKey);const row=await api('/api/native/plans/'+plan.plan_id+'/start',{expected_hash:plan.plan_hash,idempotency_key:key,provider,model:selectedModel,confirmed:true});setTask(current=>acceptNativeTask(current,row));replaceResearch('/native?task_id='+row.task_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function control(action:'pause'|'resume'){if(!task||lock.current)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/tasks/'+task.task_id+'/'+action,{});setTask(current=>acceptNativeTask(current,row))}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function cancel(){if(!task||lock.current)return;lock.current=true;setBusy(true);try{const row=await api('/api/native/tasks/'+task.task_id+'/cancel',{});setTask(current=>acceptNativeTask(current,row))}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function continueResearch(){if(!task||lock.current||!['failed','interrupted','cancelled'].includes(task.status))return;lock.current=true;setBusy(true);setError('');try{const storageKey='native-continue:'+task.task_id;let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}const result=await api('/api/native/tasks/'+task.task_id+'/continue',{idempotency_key:key});if(!idPattern.test(result.draft?.draft_id))throw Error('服务没有返回有效草稿。');if(result.continuation?.provider)localStorage.setItem('native-draft-provider:'+result.draft.draft_id,result.continuation.provider);navigateResearch('/native/drafts/'+result.draft.draft_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
@@ -59,14 +69,47 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  const coverage=task?nativeCoverage(task.plan.sources,task.events,task.sources,task.status,task.report):[];
  const failure=task&&(task.error||['failed','interrupted'].includes(task.status))?nativeTaskFailure(task):null;
  const incompleteChannels=coverage.filter(row=>row.failures.some(event=>event.fatal===false)).length;
+ const latestReportEvent = task?.events.filter(event => event.event === 'report').at(-1);
+ function showCoverage() {
+   const details = coverageDisclosure.current;
+   if (!details) return;
+   details.open = true;
+   const summary = details.querySelector('summary');
+   summary?.focus({preventScroll: true});
+   summary?.scrollIntoView({block: 'nearest'});
+ }
  if(task)return <main className="mx-auto w-full max-w-[1800px] px-3 py-3 sm:px-5">
    <header className="mb-3 flex min-w-0 flex-wrap items-center gap-3 border-b border-ink/20 pb-3"><Link href={taskNode?nodeHref(taskNode):'/native/projects'} className="shrink-0 text-xs text-ink/60">← 项目画布</Link><h1 title={task.plan.query} className="min-w-0 flex-1 truncate font-display text-xl">{nativeReportTitle(task.report,task.plan.query,task.node?.title)}</h1><span role="status" className="text-xs text-ink/55">{statusNames[task.status]||'状态待确认'}</span>{taskNode&&versions.length>0&&<select aria-label="报告版本" className="max-w-40 border border-ink/20 bg-transparent px-2 py-1 text-xs" value={task.task_id} onChange={e=>navigateResearch(taskHref(e.target.value,taskNode))}>{versions.map(v=><option key={v.task_id} value={v.task_id}>版本 {v.version}{v.has_report?'':' · '+(statusNames[v.status]||'未成文')}</option>)}</select>}{canPauseNativeTask(task.status)&&<button disabled={busy} onClick={()=>void control('pause')} className="border border-ink/25 px-3 py-1.5 text-xs">暂停</button>}{canResumeNativeTask(task.status)&&<button disabled={busy} onClick={()=>void control('resume')} className="border border-ink/25 px-3 py-1.5 text-xs">继续</button>}{liveNativeTask(task.status)&&<button disabled={busy} onClick={cancel} className="border border-ink/25 px-3 py-1.5 text-xs">停止</button>}</header>
    <ErrorNotice issue={error}/>{failure&&<><ErrorNotice issue={{message:failure.message}}/>{failure.detail&&<p className="mt-2 text-xs text-ink/60">{failure.detail}</p>}</>}
+   {task.report && latestReportEvent?.quality?.status === 'needs_revision' && <p role="status" className="mb-3 border-l-2 border-rubric/60 py-1.5 pl-3 text-sm text-rubric">报告需要复核。请在采用结论前核对正文引用和来源覆盖。</p>}
    {!!incompleteChannels&&['queued','running','completed'].includes(task.status)&&<p role="status" className="mb-3 text-xs text-ink/60">{task.status==='completed'?'报告已生成，'+incompleteChannels+' 个渠道仍有资料缺口。':incompleteChannels+' 个渠道未完成，调研继续。'}详情见研究过程与来源覆盖。</p>}
    {['failed','interrupted','cancelled'].includes(task.status)&&<button className="mb-3 text-xs text-rubric underline underline-offset-4" disabled={busy} onClick={continueResearch}>保留资料并准备继续</button>}
-   <NativeReport key={task.task_id} task={task}/>
-   <div className="mt-5 flex flex-wrap items-start gap-6 text-xs text-ink/60"><details><summary className="cursor-pointer">来源覆盖 · {task.sources.length} 条资料</summary><ul className="mt-3 space-y-2">{coverage.map(c=><li key={c.platform}>{c.name}：{c.label} · 已存 {c.count} / {c.referenced===null?'尚无引用记录':'报告引用 '+c.referenced}</li>)}</ul></details><details><summary className="cursor-pointer">已确认方案</summary><p className="mt-3 max-w-3xl whitespace-pre-wrap leading-relaxed">{task.plan.query}</p><Constraints plan={task.plan}/><div className="mt-4"><ResearchOutline outline={task.plan.outline} tree={task.plan.outline_tree} compact/></div><p className="mt-3">{task.plan.sources.map(nativePlatformName).join(' · ')} · {modes[task.plan.report_type]} · {task.model}</p><ConfirmedDomains domains={task.plan.source_domains}/></details></div>
+   <NativeReport key={task.task_id} task={task} onCoverage={showCoverage}/>
+   <div className="mt-5 flex flex-wrap items-start gap-6 text-xs text-ink/70"><NativeReportCoverage key={task.task_id} disclosure={coverageDisclosure} rows={coverage} inventory={platformState.inventory} sourceCount={task.sources.length}/><details className="min-w-0 flex-1 basis-64"><summary className="cursor-pointer font-medium text-ink">已确认方案</summary><p className="mt-3 max-w-3xl whitespace-pre-wrap leading-relaxed">{task.plan.query}</p><Constraints plan={task.plan}/><div className="mt-4"><ResearchOutline outline={task.plan.outline} tree={task.plan.outline_tree} compact/></div><p className="mt-3">{task.plan.sources.length ? task.plan.sources.map(nativePlatformName).join(' · ') : '未选择在线检索平台'} · {modes[task.plan.report_type]} · {task.model}</p><ConfirmedDomains domains={task.plan.source_domains}/></details></div>
    {task.report&&task.provider==='api'&&<details className="mt-5 border-t border-ink/15 pt-4 text-sm"><summary className="cursor-pointer">继续讨论报告</summary><ReportConversation key={'chat-'+task.task_id} taskId={task.task_id}/></details>}
  </main>;
- return <main className="mx-auto max-w-[1100px] px-5 py-7 sm:px-8"><Link href="/native/projects" className="text-xs text-ink/60">← 项目库</Link><ErrorNotice issue={error}/>{loading?<p role="status" className="py-12">正在读取研究记录…</p>:!current?<section className="mx-auto max-w-xl py-12"><h1 className="font-display text-3xl">研究方案</h1><p className="mt-5 text-sm text-ink/65">在 Agent 对话中确定问题与提纲。</p><form className="mt-7 flex gap-3" onSubmit={e=>{e.preventDefault();if(idPattern.test(openId.trim()))navigateResearch('/native?plan_id='+openId.trim());else setError('请输入有效的方案编号。')}}><input aria-label="固定方案编号" className={input} placeholder="固定方案编号" value={openId} onChange={e=>setOpenId(e.target.value)}/><button className="gr-btn">打开</button></form></section>:plan&&<><h1 className="my-7 font-display text-2xl">{current.query}</h1><ResearchOutline outline={current.outline} tree={current.outline_tree}/><Constraints plan={current}/><details className="my-7 border-t border-ink/20 pt-4 text-sm"><summary className="cursor-pointer">范围与模型</summary><div className="mt-5 space-y-5"><PlatformPicker value={sources} disabled={busy} onChange={setSources}/><label className="block">深度<select className={input} value={reportType} onChange={e=>setReportType(e.target.value)}>{Object.entries(modes).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>{changed&&<button onClick={saveSources} disabled={busy||!sources.length} className="gr-btn">保存选项</button>}<label className="block">模型来源<select className={input} value={provider} onChange={e=>setProvider(e.target.value as 'codex'|'api')}><option value="codex">Codex</option><option value="api">已配置 API</option></select></label>{provider==='codex'?<select aria-label="Codex 模型" className={input} value={model} disabled={!authenticated} onChange={e=>setModel(e.target.value)}>{models.map(m=><option key={m.id} value={m.id}>{m.display_name}</option>)}</select>:<p>{apiStatus?.model||'API 未配置'}</p>}</div></details><button className="gr-btn disabled:opacity-40" disabled={busy||changed||!ready||!sources.length} onClick={start}>确认开始</button></>}</main>;
+ return <main className="mx-auto max-w-[1100px] px-5 py-7 sm:px-8">
+   <Link href="/native/projects" className="text-xs text-ink/60">← 项目库</Link>
+   <ErrorNotice issue={error}/>
+   {loading ? <p role="status" className="py-12">正在读取研究记录…</p> : !current ? <section className="mx-auto max-w-xl py-12">
+     <h1 className="font-display text-3xl">研究方案</h1><p className="mt-5 text-sm text-ink/65">在 Agent 对话中确定问题与提纲。</p>
+     <form className="mt-7 flex gap-3" onSubmit={e=>{e.preventDefault();if(idPattern.test(openId.trim()))navigateResearch('/native?plan_id='+openId.trim());else setError('请输入有效的方案编号。')}}><input aria-label="固定方案编号" className={input} placeholder="固定方案编号" value={openId} onChange={e=>setOpenId(e.target.value)}/><button className="gr-btn">打开</button></form>
+   </section> : plan && <>
+     <h1 className="my-7 font-display text-2xl">{current.query}</h1>
+     <ResearchOutline outline={current.outline} tree={current.outline_tree}/><Constraints plan={current}/>
+     <details className="my-7 border-t border-ink/20 pt-4 text-sm">
+       <summary className="cursor-pointer">范围与模型</summary>
+       <div className="mt-5 space-y-5">
+         <PlatformPicker state={platformState} value={sources} disabled={busy} onChange={setSources} domains={domains} onDomainsChange={setDomains}/>
+         <label className="block">深度<select className={input} value={reportType} onChange={e=>setReportType(e.target.value)}>{Object.entries(modes).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+         {changed && <button onClick={saveSources} disabled={busy} className="gr-btn">保存选项</button>}
+         <label className="block">模型来源<select className={input} value={provider} onChange={e=>setProvider(e.target.value as 'codex'|'api')}><option value="codex">Codex</option><option value="api">已配置 API</option></select></label>
+         {provider==='codex'?<select aria-label="Codex 模型" className={input} value={model} disabled={!authenticated} onChange={e=>setModel(e.target.value)}>{models.map(m=><option key={m.id} value={m.id}>{m.display_name}</option>)}</select>:<p>{apiStatus?.model||'API 未配置'}</p>}
+       </div>
+     </details>
+     {!sources.length && <p className="mb-3 text-xs text-ink/70">选择至少一个平台后可开始调研</p>}
+     {!retry && platformPreflight.message && <p role="status" className="mb-3 text-xs text-ink/70">{platformPreflight.message}</p>}
+     <button className="gr-btn disabled:opacity-40" disabled={cannotStart} onClick={start}>{retry ? '重试原确认请求' : platformPreflight.buttonLabel}</button>
+   </>}
+ </main>;
 }

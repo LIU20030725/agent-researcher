@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Researcher 平台选择与覆盖修复 · 2026-12-01</title>
+  <style>
+    :root { color-scheme: light; --ink: #162f31; --muted: #496568; --line: #cfddda; --accent: #0b685b; --paper: #f6f9f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.65 "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { max-width: 1090px; margin: 0 auto; padding: 3.4rem 1.5rem; }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(1.9rem, 4vw, 3rem); margin: .3rem 0 .85rem; }
+    h2 { font-size: 1.35rem; margin-top: 2.4rem; }
+    .date { color: var(--accent); font-weight: 650; }
+    .summary { border-left: .28rem solid var(--accent); padding: .55rem 1rem; background: #e8f2ef; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 725px; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid var(--line); text-align: left; vertical-align: top; padding: .75rem; }
+    th { background: #e8f2ef; }
+    ul { padding-left: 1.3rem; }
+    li + li { margin-top: .4rem; }
+    code { padding: .08em .28em; color: #284747; background: #ebf1ef; overflow-wrap: anywhere; font-size: .91em; }
+    pre { overflow: auto; padding: .8rem 1rem; background: #e8f2ef; }
+    pre code { padding: 0; background: none; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="date">2026-12-01 · 基线 <code>826f198</code> · 后端第一轮</p>
+  <h1>平台选择与来源覆盖修复</h1>
+  <p class="summary">已确认的平台清单现在约束通用网页读取、指定补查和旧资料复用。任务记录分别保存本地接入条件、检索命中、同路线复用和实际入库情况。实现已通过离线验证。</p>
+
+  <h2>复现与结果</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>优先级与场景</th><th>复现方法</th><th>预期</th><th>基线表现与修复结果</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>P0 · 明确取消全选</td>
+          <td>先保存省略 <code>sources</code> 的草稿，再用用户编辑写入 <code>sources: []</code>。另用显式空清单调用工作进程。</td>
+          <td>记录已明确清空，不补默认渠道。缺少原始证据时停止。</td>
+          <td>基线把空清单列为草稿缺项并拒绝生成最终方案。现在明确空清单可保存，直接执行会返回 <code>selected_platforms_unavailable</code>，模型与来源均无派发。省略字段的旧草稿仍显示缺项，直接确认仍返回 422。</td>
+        </tr>
+        <tr>
+          <td>P0 · 通用网页间接纳入未选平台</td>
+          <td>只选其他公开网页，让搜索夹具返回 B 站、中国政府网及普通网页。</td>
+          <td>仅读取并纳入符合所选范围的网页。要求限定到未选域的补查保持跳过。</td>
+          <td>基线读取三个域并挂在通用网页路线。现在仅读取普通网页，另外两个候选记录排除原因。指定 <code>site:bilibili.com</code> 的通用网页补查在发出搜索前停止。</td>
+        </tr>
+        <tr>
+          <td>P0 · 多路线共用 URL</td>
+          <td>同时选择通用网页与中国政府网，两条路线均返回同一政策页。续跑时只补通用网页。</td>
+          <td>按各自路线确认读取记录，同一原始资料合并保存。指定补查服从本次子集。</td>
+          <td>基线可用通用网页缓存直接改标指定站点。现在缓存按平台和 URL 隔离，站点路线执行独立读取。两条真实路线观察共用一条证据。只补通用网页的子查询不读取政府网。</td>
+        </tr>
+        <tr>
+          <td>P0 · 续跑、分支以及重做旧资料</td>
+          <td>旧任务在同一 URL 保存不同平台的正文。新方案只选通用网页，旧快照还含有被改标成通用网页的 B 站链接。</td>
+          <td>去重前按新方案筛选来源及正文平台，不以旧观察覆盖当前范围。明确点选的旧资料越界时提示调整。</td>
+          <td>基线先按 URL 合并旧资料，再检查日期，旧正文可能覆盖新方案所选的平台正文。现在越界正文和观察不会进入新任务的可复用证据，原快照保留原样。手动指定的越界资料在续跑或重做准备阶段返回现有错误码，已冻结方案经后续编辑发生冲突时由工作进程拦下。</td>
+        </tr>
+        <tr>
+          <td>P1 · 配置、命中与采纳</td>
+          <td>使用返回三条候选的夹具，令两条越界，剩一条可读。下一轮命中同一条已缓存记录。</td>
+          <td>分别记录配置状态、授权判断、候选数、实际纳入和复用。</td>
+          <td>基线只有 <code>search_completed.count</code> 等过程项。现在可观察三个有效候选、两个越界候选以及一条新增证据。后续同路线缓存可能记录一次复用，新增仍为零。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>现有接口的新增记录</h2>
+  <ul>
+    <li>方案仍以 <code>plan.sources</code> 作为唯一的平台清单。直接方案接口仍要求提供字段。草稿省略时 <code>missing_fields</code> 包含 <code>sources</code>。显式传入空清单后该缺项消失，由用户编辑时还会锁定 <code>manual_fields</code> 中的 <code>sources</code>。</li>
+    <li><code>GET /api/native/platforms</code> 和任务初始 <code>platform_status</code> 可带 <code>configuration_state</code>（<code>ready</code>、<code>unconfigured</code>、<code>not_implemented</code>、<code>unknown</code>）及 <code>authorization_state</code>（<code>not_required</code>、<code>unverified</code>、<code>missing</code>、<code>unknown</code>）。本地检查含显式配置或依赖检查，<code>verified</code> 保持为假。单项需要授权的公开渠道仍可查看原来的 <code>components</code>。</li>
+    <li>当运行记录明确显示登录必需或 HTTP 401 时，<code>source_failed</code> 或 <code>source_read_failed</code> 的 <code>authorization_state</code> 分别记录 <code>missing</code> 或 <code>rejected</code>。限流、不可用和未读取等结果继续按原事件解释。</li>
+    <li><code>search_completed.count</code> 保留原义。<code>candidate_count</code> 为本次返回的有效候选数，<code>scope_rejected_count</code> 为范围规则排除的网页候选数，<code>adopted_count</code> 为本次新增或升级的去重证据数，<code>reused_count</code> 为本次采用的同路线缓存证据数。跨轮汇总时，以最终 <code>task.sources</code> 计算资料去重总数。</li>
+    <li>保存来源的 <code>reused_from</code> 保留快照出处，报告引用以报告正文及当次保存的来源定位。草稿 <code>context.inputs[*].source_count</code> 保留快照总数，新增 <code>eligible_source_count</code> 按当前草稿范围及可用正文计算。</li>
+  </ul>
+
+  <h2>实现位置</h2>
+  <ul>
+    <li>域和缓存正文范围检查，以及快照去重前的筛选。<a href="../research_service/native_source_scope.py">native_source_scope.py</a>、<a href="../research_service/native_context.py">native_context.py</a></li>
+    <li>显式空清单、版本确认、续跑与重做的范围验证。<a href="../research_service/native_research.py">native_research.py</a>、<a href="../research_service/native_drafts.py">native_drafts.py</a>、<a href="../research_service/native_projects.py">native_projects.py</a></li>
+    <li>配置与授权信号、逐查询候选过滤、路线缓存和覆盖事件。<a href="../research_service/native_platforms.py">native_platforms.py</a>、<a href="../research_service/native_worker.py">native_worker.py</a></li>
+  </ul>
+
+  <h2>离线验证</h2>
+  <pre><code>.venv/Scripts/python.exe tests/testing_native_platform_selection.py
+.venv/Scripts/python.exe tests/testing_native_drafts.py
+.venv/Scripts/python.exe tests/testing_native_continue.py</code></pre>
+  <p>平台选择的 9 项回归通过，日期范围的 6 项通过，草稿与续跑接口的 12 组断言通过。夹具使用固定来源与模型响应、临时 SQLite、真实工作进程函数和上游研究生命周期。网络守卫记录到 0 次外部 DNS 或 socket 尝试。</p>
+  <p>兼容性检查还覆盖发布日期范围、作用域内的站点发现、用户提供专利、社交元数据、GitHub/OpenAlex 读取、故障续跑、基于已存证据的重做、跨渠道去重及不降级合并。原有 arXiv 网页正文等级夹具改为明确同时勾选 arXiv，并让该模式的接口模拟返回空，以保留原始等级断言。<a href="../tests/testing_native_platform_selection.py">平台选择回归</a>、<a href="../tests/testing_native_platforms.py">平台接口测试</a>、<a href="../tests/testing_phase1_worker.py">上游生命周期夹具</a></p>
+
+  <h2>适用边界</h2>
+  <p class="muted">通用检索服务可能返回未选平台的候选，工作进程会在原页面读取前排除已识别的专属域和路径。独立镜像、未知别名和没有明确域配置的泛类仍由实际 URL 和路线证据决定。缺少平台标记的旧记录只在勾选通用网页且 URL 符合当前平台范围时可复用。已允许的网页路线要求零跳转。</p>
+  <p class="muted">Crossref 继续按已确认基线提供 DOI 书目辅助核对。辅助核对只附着在本次新增或升级的可用证据上，不计平台检索命中。跨平台重复记录只保留可溯源到当前允许路线的代表正文。总结输入中如有因平台范围排除的原始正文，对应旧报告正文不进入新写作上下文。</p>
+  <p class="muted">本次没有真实平台或模型调用，未验证登录可用性、收费账户状态、检索质量或浏览器交互。候选与采纳记录只反映当次运行，历史任务中缺少这些字段时应显示记录未知。</p>
+</main>
+</body>
+</html>

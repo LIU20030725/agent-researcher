@@ -9,9 +9,11 @@ export function nativeSourceDepth(source:NativeRecord){const depth=depths[source
 export function nativeFailure(event:NativeRecord){
  const codes:Record<string,string>={not_implemented:'尚未接入原生研究',login_required:'需要登录',access_denied:'访问受限或需要验证',blocked:'访问受限',rate_limited:'平台限流',quota_exhausted:'该渠道免费额度已用尽',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',no_content:'未取得可读取内容',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效'};
  const code=typeof event.error_code==='string'?event.error_code:event.error;
+ if(event.authorization_state==='rejected') return '平台拒绝授权';
  return codes[code]||(event.http_status===429?'平台限流':event.http_status===403?'访问受限':event.http_status===404?'页面不存在':event.error==='TimeoutError'?'请求超时':'请求未完成，原因未记录');
 }
 export function nativeModelFailure(code:unknown):{message:string;detail?:string}{
+ if(code==='report_missing_core_answer')return {message:'报告缺少对核心问题的回答，未保存为完整报告'};
  const messages:Record<string,string>={research_no_usable_sources:'未获得可用资料，请查看来源记录',selected_platforms_unavailable:'所选平台均未接入或不可用',api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',empty_model_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理',api_unknown_finish_reason:'模型返回了未知结束状态',api_content_filtered:'模型输出被接口过滤',api_unexpected_tool_call:'模型返回了不支持的工具调用',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效',native_transport_stopped:'模型连接已停止',native_turn_failed:'Codex 模型执行失败',codex_quota_exhausted:'Codex 额度不足，研究已停止',native_tools_not_isolated:'模型工具隔离检查未通过，研究已停止',native_unexpected_tool_activity:'检测到未授权工具活动，研究已停止',native_input_too_large:'研究输入超过模型处理范围',native_worker_failed:'研究进程执行失败',native_worker_incomplete:'研究进程结束，但未生成完整报告',native_worker_cleanup_failed:'研究进程未能正常结束',outline_guidance_missing:'研究提纲规范文件不可用'};
  if(typeof code==='string'&&messages[code])return {message:messages[code]};
  const extra:Record<string,string>={native_transport_error:'Codex 连接异常，研究已停止',native_turn_timeout:'Codex 模型响应超时',empty_report:'模型未生成报告正文',report_missing_source_citations:'报告缺少已保存来源的引用，未作为完整报告保存',report_unknown_source_citations:'报告包含未核验的引用，未作为完整报告保存',research_context_hash_mismatch:'已保存资料校验未通过，研究已停止',api_configuration_changed:'模型配置已变化，请核对后继续',continuation_no_usable_sources:'没有可复用的有效资料，需要补充来源',continuation_retrieval_invalid:'继续调研的检索配置无效'};
@@ -47,16 +49,33 @@ export function nativeReportPending(status:string){
 }
 export function nativeCoverage(selected:string[],events:NativeRecord[],sources:NativeRecord[],status:string,report?:string){
  const cited=typeof report==='string'&&report.trim()?nativeInlineCitations(report,sources):null;
- return selected.map(platform=>{
+ const contextSources = new Set<number>();
+ const sourceIndices = new Map(sources.map((source, index) => [source.url, index]));
+ for (const event of events) {
+   if (event.event !== 'shared_evidence_selected' || event.selection_mode !== 'explicit_saved_evidence' || !Array.isArray(event.source_inventory)) continue;
+   for (const item of event.source_inventory) {
+     if (!item || typeof item.url !== 'string' || typeof item.context_retained_bytes !== 'number' || item.context_retained_bytes <= 0) continue;
+     const index = sourceIndices.get(item.url);
+     if (index !== undefined) contextSources.add(index);
+   }
+ }
+ const sourcePlatforms = sources.map(source => new Set([
+   source.platform,
+   ...(Array.isArray(source.observations) ? source.observations.map((item: NativeRecord) => item?.platform) : []),
+ ].filter((id): id is string => typeof id === 'string' && !!id)));
+ const observedPlatforms = events.filter(event => event.evidence_role !== 'metadata_check_only' &&
+   ['source_started','source_failed','source_read_failed','search_completed'].includes(event.event)).map(event => event.platform);
+ const platforms = [...new Set([...selected, ...sourcePlatforms.flatMap(ids => [...ids]), ...observedPlatforms.filter(id => typeof id === 'string' && id)])];
+ return platforms.map(platform=>{
    const records=events.filter(e=>e.platform===platform);
-   const count=sources.filter(s=>s.platform===platform||(Array.isArray(s.observations)&&s.observations.some((o:NativeRecord)=>o.platform===platform))).length;
+   const count=sourcePlatforms.filter(ids=>ids.has(platform)).length;
    const failures=records.filter(e=>['source_failed','source_read_failed'].includes(e.event));
    const searches=records.filter(e=>e.event==='search_completed');
    const attempted=records.some(e=>e.event==='source_started');
    const reusedOnly=records.some(e=>e.event==='source_skipped'&&e.reason==='continuation_reuse_first')&&!attempted&&!searches.length&&!failures.length;
    const availability=records.filter(e=>e.event==='platform_status').slice(-1)[0];
-   let label='尚未检索';
-   if(count)label=failures.length?'部分资料读取成功':'已读取资料';
+   let label='未记录平台结果';
+   if(count)label=failures.length?'有已存资料，另有处理受限':attempted?'已读取资料':'有已存资料';
    else if(failures.length)label='检索或读取受限';
    else if(availability?.state==='not_implemented')label='尚未接入，未执行检索';
    else if(availability?.state==='unconfigured')label='未配置，未执行检索';
@@ -66,8 +85,13 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    else if(attempted&&['pausing','paused'].includes(status))label=status==='paused'?'已暂停，保留已有进度':'正在暂停，在途请求可能收尾';
    else if(attempted)label=['queued','running'].includes(status)?'正在检索':'未记录读取结果';
    if(reusedOnly)label=count?'沿用已存资料，本轮未补查':'本轮未补查';
-   const referenced=cited===null?null:sources.filter((source,index)=>cited.has(index)&&(source.platform===platform||(Array.isArray(source.observations)&&source.observations.some((o:NativeRecord)=>o.platform===platform)))).length;
-   return {platform,name:nativePlatformName(platform),count,label,failures,referenced,citationStatus:cited!==null?'known':report===undefined?'unknown':'no_report'};
+   const matchesPrimary = (indices: Set<number>) => sources.filter((source, index) => source.platform === platform && indices.has(index)).length;
+   const referenced = cited === null ? null : matchesPrimary(cited);
+   const includedContext = matchesPrimary(contextSources);
+   const searched = searches.length > 0 || records.some(event => event.event === 'source_started' && event.operation === 'search');
+   const searchState: 'completed' | 'attempted' | 'unrecorded' = searches.length > 0 ? 'completed' : searched ? 'attempted' : 'unrecorded';
+   return {platform,name:nativePlatformName(platform),selected:selected.includes(platform),count,label,failures,referenced,includedContext,searchState,latestSearch:searches.at(-1),
+     citationStatus:cited!==null?'known':report===undefined?'unknown':'no_report'};
  });
 }
 

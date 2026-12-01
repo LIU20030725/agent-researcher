@@ -15,7 +15,8 @@ def profile(frame,event,arg):
         trace.append(frame.f_code.co_name)
 class Client(f.Client):
     async def complete(self,model,prompt,search=False):
-        captured.setdefault('calls',[]).append('search' if search else 'model')
+        stage = 'search' if search else 'source_translation' if prompt.startswith('Convert this research question') else 'model'
+        captured.setdefault('calls',[]).append(stage)
         if search:
             ctx['searches'].append(prompt)
             return {'sources':[{'url':A if '凝胶制造优化' in prompt else B,'title':'HySenSe tactile sensor' if '凝胶制造优化' in prompt else 'Engineering reliability','snippet':'fixture metadata'}]}
@@ -31,6 +32,9 @@ class Web:
     async def fetch(self,url,query):
         ctx['read_urls'].append(url);ctx['successful_urls'].append(url)
         return {'url':url,'title':'HySenSe: A Hyper-Sensitive and High-Fidelity Vision-Based Tactile Sensor' if url==A else 'Engineering reliability','platform':'web','read_depth':'abstract','content':ABSTRACT if url==A else 'Engineering note: assembly dimensions and integration interface only. No material wear measurements are given.'}
+class ArxivNoHits:
+    async def request(self, params):
+        return []
 def labels():
     text='## Table of Contents\r\n## Conclusion\r\n## References\r\n'
     assert localize_report_framework(text,'chinese')=='## 目录\r\n## 结论\r\n## 参考文献\r\n'
@@ -44,9 +48,11 @@ def labels():
     checks.append({'name':'framework_labels','status':'pass','variants':['chinese','english','CRLF','source_originals','nested_long_fence','unclosed_fence','indented_and_quoted']})
 async def cross_evidence():
     ctx.clear();ctx.update(mode='detailed',prompts=[],searches=[],read_urls=[],successful_urls=[],arxiv=[],unhandled=[],events=[])
-    plan={'query':'机器人触觉器件技术调研','outline':['技术方案','工程限制'],'sources':['web'],'report_type':'detailed_report','language':'chinese'}
+    # Platform isolation requires explicit arXiv selection for the known arXiv
+    # URL returned by the general web fixture. The arXiv search itself has no hits.
+    plan={'query':'机器人触觉器件技术调研','outline':['技术方案','工程限制'],'sources':['web','arxiv'],'report_type':'detailed_report','language':'chinese'}
     def event(name,**fields):ctx['events'].append({'event':name,**fields})
-    result=await f.execute({'plan':plan,'model':'fixture-model'},event,client_factory=Client,web_factory=Web)
+    result=await f.execute({'plan':plan,'model':'fixture-model'},event,client_factory=Client,web_factory=Web,arxiv_factory=ArxivNoHits)
     assert ABSTRACT not in captured['second_original_context'],'fixture not dispersed: local B already held A'
     assert len(captured['chapters'])==2
     assert ABSTRACT in captured['chapters'][1] and ABSTRACT in captured['conclusion']

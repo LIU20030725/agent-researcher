@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Researcher · 计划和报告交互验收</title>
+  <style>
+    :root {color-scheme: light; --paper: #f8f4e9; --ink: #29231e; --rule: #dcd2c0; --accent: #843f31}
+    * {box-sizing: border-box}
+    body {margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.75 system-ui, sans-serif}
+    main {max-width: 960px; margin: auto; padding: clamp(1.25rem, 5vw, 3rem)}
+    header {border-bottom: 2px solid var(--accent); padding-bottom: 1.2rem}
+    h1, h2 {font-family: Georgia, "宋体", serif; line-height: 1.35}
+    h1 {font-size: clamp(1.7rem, 5vw, 2.5rem); margin: 0}
+    h2 {margin-top: 2rem; font-size: 1.35rem}
+    p {margin: .6rem 0}
+    a {color: var(--accent)}
+    code {overflow-wrap: anywhere}
+    ol, ul {padding-left: 1.45rem}
+    li {margin: .4rem 0}
+    .finding {border-top: 1px solid var(--rule); padding: .85rem 0}
+    .finding h3 {margin: 0; font-size: 1rem}
+    strong {color: var(--accent)}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>计划和报告交互验收</h1>
+      <p>Agent Researcher · 2026 年 12 月 1 日 · 基线 <code>826f198</code></p>
+      <p>针对确认的 055 原生交互，在计划预览、平台弹窗和独立报告阅读页补充可操作的范围与覆盖信息。<a href="confirmed-interactions-055.html">055 交互规范</a></p>
+    </header>
+    <section>
+      <h2>预期、基线和验收结果</h2>
+      <article class="finding">
+        <h3>计划平台与执行前确认</h3>
+        <p><strong>预期</strong>　预览区直接显示选中平台的接入状态。选择弹窗支持已选和未选筛选。仅有明确不可执行的平台且无可用材料时阻止首次开始，具备可用渠道时明确提示部分覆盖。</p>
+        <p><strong>基线</strong>　预览区只列出平台名称。弹窗需要逐组寻找状态，提交按钮对部分接入不可用仍显示“确认开始”。</p>
+        <p><strong>当前</strong>　平台状态来自本机目录。授权和联网待验证分别显示。可手动导入的专利平台可打开当前草稿的实际导入表单。要求官网域名的平台在本卡片填写。状态读取失败保留选择并提供刷新。显式清空后可以保存，选择平台后才可开始。</p>
+      </article>
+      <article class="finding">
+        <h3>报告来源覆盖</h3>
+        <p><strong>预期</strong>　从报告工具栏直接查看正文引用、写作上下文、仅有检索记录和未见执行的渠道。历史报告按当时的记录解读。</p>
+        <p><strong>基线</strong>　信息集中在正文下方的折叠短列表中。只呈现方案所选平台，继承进来的平台和平台检索尝试不易查找。</p>
+        <p><strong>当前</strong>　工具栏“来源覆盖”打开明细并聚焦摘要。正文引用按原有解析器匹配已存材料，参考资料章节内的链接不增加正文引用数。明确保留正文片段的上下文事件单独计数。可用时显示最近一次检索的候选数和新增或升级证据数。最新报告事件有 <code>needs_revision</code> 时，报告顶部显示复核提示。核心问题未回答而成文失败时，失败横幅说明原因。</p>
+      </article>
+      <article class="finding">
+        <h3>窄屏键盘读报告</h3>
+        <p><strong>预期</strong>　在章节图按 Enter 后，目标标题获得焦点。正文滚动区域可聚焦并用 Page Down 继续阅读。</p>
+        <p><strong>基线</strong>　窄屏会切换到正文，但焦点没有到达章节，正文缺少 055 规定的可聚焦区域。</p>
+        <p><strong>当前</strong>　键盘选择跳转到目标标题。正文未改变时，章节高亮的更新保留现有标题元素及其焦点。浏览器设置减少动态效果时，章节跳转使用即时滚动。</p>
+      </article>
+    </section>
+    <section>
+      <h2>复现步骤</h2>
+      <ol>
+        <li>用本地桩打开原生草稿。选中网页、未配置授权的 YouTube 和需要域名的产品文档。在计划预览读状态，在“选择平台”切换已选与未选，刷新一次失败再恢复。</li>
+        <li>仅选一个明确不可用的平台。检查首次确认被禁用，并检查既有确认记录可以重试。将平台清空，检查草稿预览及开始提示。</li>
+        <li>以 390 像素宽度进入草稿，在平台卡片填写域名，等待草稿保存。从 WIPO 接入帮助打开现有专利页面导入。</li>
+        <li>打开含网页正文引用、arXiv 参考资料链接、GitHub 沿用材料和 WIPO 读取尝试的离线报告。通过工具栏进入覆盖明细，对照各行。切换到缺少质量字段的历史报告。</li>
+        <li>在 390 像素视口用键盘选择“进一步查证”章节，确认焦点落在正文标题。聚焦正文区域，按 Page Down 检查滚动。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>变更文件</h2>
+      <ul>
+        <li>原生计划与报告入口、选择器和覆盖视图。<a href="../frontend/app/(gr)/native/DraftScreen.tsx">DraftScreen</a> · <a href="../frontend/app/(gr)/native/NativeScreen.tsx">NativeScreen</a> · <a href="../frontend/app/(gr)/native/PlatformPicker.tsx">PlatformPicker</a> · <a href="../frontend/app/(gr)/native/NativeReportCoverage.tsx">NativeReportCoverage</a></li>
+        <li>报告正文与章节图的焦点行为。<a href="../frontend/app/(gr)/native/NativeReport.tsx">NativeReport</a> · <a href="../frontend/app/(gr)/native/ReportStructureMap.tsx">ReportStructureMap</a></li>
+        <li>平台目录、需求预检、上下文契约与覆盖统计。<a href="../frontend/lib/research/nativePlatforms.ts">nativePlatforms</a> · <a href="../frontend/lib/research/nativeDraft.ts">nativeDraft</a> · <a href="../frontend/lib/research/nativePresentation.ts">nativePresentation</a></li>
+        <li>拦截原生接口的离线浏览器回归。<a href="../tests/testing_native_platform_ux.cjs">testing_native_platform_ux.cjs</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>验证与边界</h2>
+      <p id="verification"><strong>通过</strong>　Edge 离线浏览器 6 项、TypeScript 类型检查、Next 生产构建和 4 个原有原生前端测试脚本。浏览器检查包含桌面、390 像素窄屏和历史报告。所有原生接口由测试脚本拦截。唯一写入为测试桩以内的域名草稿保存。</p>
+      <ul>
+        <li>在隔离目录启动 Next 门户，绑定 <code>127.0.0.1:3185</code>。若使用其他端口，设置 <code>RESEARCH_UX_TEST_URL</code>。通过 <code>RESEARCH_TEST_PLAYWRIGHT</code> 和 <code>RESEARCH_TEST_BROWSER</code> 指定现有 Playwright 与浏览器，然后运行 <code>node tests/testing_native_platform_ux.cjs</code>。</li>
+        <li>在 <code>frontend</code> 内运行 <code>npm run typecheck -- --incremental false</code>。生产构建在隔离副本执行 <code>npm run build</code>。</li>
+        <li>在仓库根目录分别运行原有离线检查。<a href="../tests/testing_native_coverage.cjs">正文引用覆盖</a> · <a href="../tests/testing_native_channel_failures.cjs">来源失败渲染</a> · <a href="../tests/testing_channel_failure_ui_independent.cjs">失败与沿用区分</a> · <a href="../tests/testing_native_report_map.cjs">报告与章节关系</a></li>
+      </ul>
+      <p>接入状态表示本机配置观测。正文引用和上下文收录只证明记录中的使用方式，完整阅读与独立核验仍需另行确认。目录之外或历史数据缺失的情况保持未知。平台登录和官方接口的实际成功率仍待独立联机验收。</p>
+    </section>
+  </main>
+</body>
+</html>

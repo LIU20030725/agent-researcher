@@ -1,14 +1,14 @@
-from .native_context import REUSABLE_READ_DEPTHS
 """Project paths and immutable research-version associations for native tasks."""
 import json
 import uuid
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from .native_context import eligible_saved_source
 from .native_drafts import DraftPlan, normalize_draft_patch
 from .native_research import NativeConflict, plan_hash
 from .storage import now
-from .native_recovery import ContinuationRetrieval, validate_retrieval, error_document
+from .native_recovery import ContinuationRetrieval, validate_retrieval
 
 
 class Payload(BaseModel):
@@ -450,27 +450,30 @@ class NativeProjects:
                 raise NativeConflict('A new research question belongs in a child node.')
             manual = self._manual(base)
             self._protect_inherited(base, request.patch, manual)
+            plan = DraftPlan.model_validate({**base['plan'], **request.patch})
+            candidate_plan = plan.model_dump()
             metadata = {'kind': 'redo', 'base_task_id': base['task_id']}
             if request.retrieval is not None:
                 if base['status'] != 'completed' or base['task_id'] in self.native.workers or base.get('worker_cleanup_pending'):
                     raise NativeConflict('Only completed, inactive research supports saved-evidence redo.')
                 try:
-                    selection = validate_retrieval(request.retrieval.model_dump(), {**base['plan'], **request.patch},
+                    selection = validate_retrieval(request.retrieval.model_dump(), candidate_plan,
                                                    {source['url'] for source in base['sources']})
                 except ValueError:
                     raise NativeConflict('continuation_retrieval_invalid') from None
                 selected = [source for source in base['sources'] if source['url'] in selection.source_urls
-                            and isinstance(source.get('content'), str) and source['content'].strip()
-                            and source.get('read_depth') in REUSABLE_READ_DEPTHS and not error_document(source)]
+                            and eligible_saved_source(source, candidate_plan)]
                 if len(selected) != len(selection.source_urls):
                     raise NativeConflict('continuation_no_usable_sources')
                 snapshot = self._snapshot(node_id, base, include_report=False)
                 snapshot['sources'] = selected
                 snapshot['channel_outcomes'] = [{key: event[key] for key in
-                    ('event', 'platform', 'time', 'sequence', 'state', 'count', 'error_code', 'fatal') if key in event}
+                    ('event', 'platform', 'time', 'sequence', 'state', 'count', 'candidate_count', 'adopted_count',
+                     'reused_count', 'scope_rejected_count', 'configuration_state', 'authorization_state',
+                     'error_code', 'fatal') if key in event}
                     for event in base.get('events', []) if event.get('event') in ('platform_status', 'search_completed', 'source_failed')]
                 metadata['context'] = {'kind': 'redo', 'inputs': [snapshot], 'retrieval': selection.model_dump()}
-            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual)
+            draft = self._new_draft(node_id, candidate_plan, metadata, manual)
             return {'node': self._summary(node), 'draft': draft}
 
     def draft_link(self, draft_id):
@@ -546,6 +549,8 @@ class NativeProjects:
                 raise NativeConflict('A new research question requires a new direction.')
             manual = self._manual(base)
             self._protect_inherited(base, patch, manual)
+            plan = DraftPlan.model_validate({**base['plan'], **patch})
+            candidate_plan = plan.model_dump()
             node_id, node_version = None, None
             for node in self._nodes():
                 version = next((version for version in self._versions(node['node_id']) if version['task_id'] == task_id), None)
@@ -557,17 +562,19 @@ class NativeProjects:
             retrieval = None
             if request.retrieval is not None:
                 try:
-                    selection = validate_retrieval(request.retrieval.model_dump(), {**base['plan'], **patch},
+                    selection = validate_retrieval(request.retrieval.model_dump(), candidate_plan,
                                                    {source['url'] for source in base['sources']})
                 except ValueError:
                     raise NativeConflict('continuation_retrieval_invalid') from None
                 selected_sources = [source for source in base['sources'] if source['url'] in selection.source_urls
-                                    and source.get('content') and source.get('read_depth') in REUSABLE_READ_DEPTHS
-                                    and not error_document(source)]
+                                    and eligible_saved_source(source, candidate_plan)]
                 if len(selected_sources) != len(selection.source_urls):
                     raise NativeConflict('continuation_no_usable_sources')
                 retrieval = selection.model_dump()
-            coverage = [{key: event[key] for key in ('event', 'platform', 'time', 'sequence', 'state', 'count', 'error_code', 'fatal') if key in event}
+            coverage = [{key: event[key] for key in
+                         ('event', 'platform', 'time', 'sequence', 'state', 'count', 'candidate_count', 'adopted_count',
+                          'reused_count', 'scope_rejected_count', 'configuration_state', 'authorization_state',
+                          'error_code', 'fatal') if key in event}
                         for event in base.get('events', []) if event.get('event') in ('platform_status', 'search_completed', 'source_failed')]
             snapshot = {'node_id': node_id, 'node_version': node_version, 'task_id': task_id, 'plan_id': base['plan_id'],
                         'report': '', 'sources': selected_sources, 'status': base['status'], 'channel_outcomes': coverage}
@@ -575,13 +582,13 @@ class NativeProjects:
                         'context': {'kind': 'continuation', 'inputs': [snapshot]}}
             if retrieval is not None:
                 metadata['context']['retrieval'] = retrieval
-            draft = self.drafts._row(uuid.uuid4().hex, 1, DraftPlan.model_validate({**base['plan'], **patch}), manual, now())
+            draft = self.drafts._row(uuid.uuid4().hex, 1, plan, manual, now())
             self.drafts._insert(draft)
             if node_id:
                 self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata, ensure_ascii=False)))
             record = {'request': signature, 'draft_id': draft['draft_id'], 'metadata': metadata,
                       'continuation': {'previous_task_id': task_id, 'previous_status': base['status'],
-                          'reused_source_count': sum(bool(source.get('content')) and source.get('read_depth') in REUSABLE_READ_DEPTHS for source in selected_sources),
+                          'reused_source_count': sum(eligible_saved_source(source, candidate_plan) for source in selected_sources),
                           'unknown_requests_replayed': False, 'provider': base.get('provider', 'codex'), 'model': base['model']}}
             if retrieval is not None:
                 record['continuation']['retrieval'] = retrieval

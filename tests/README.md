@@ -1,5 +1,11 @@
 # Independent acceptance tests
 
+Run the maintained offline regression set with `python scripts/verify.py` from
+the repository root after preparing the pinned upstream checkout, Python 3.12
+dependencies, and `npm ci --prefix frontend`. Use `--output verification.json`
+to save structured results. CI runs the same entry point. Live platform and host
+acceptance are separate from this set.
+
 These scripts record **iteration-specific snapshots**, including historical failures. They are not one current-green suite. Read each matching `reports/testing-*.html` and JSON for the tested source hashes, assumptions, and limitations. Plans explicitly marked `prepared_not_executed` are not execution evidence.
 
 Run Python scripts with the prepared project Python 3.12 environment from the repository root, for example:

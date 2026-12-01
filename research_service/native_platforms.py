@@ -64,9 +64,32 @@ NativeSource = Literal[PLATFORM_IDS]
 IMPLEMENTED = frozenset(('web', 'arxiv', 'github', 'openalex', 'google_patents', 'epo_ops', 'x', 'youtube', 'bilibili', 'douyin', 'xiaohongshu', 'zhihu')) | frozenset(SITE_DISCOVERY_IDS) | frozenset(PAPER_DISCOVERY_IDS)
 
 
-def platform_status():
+_AUTH_REQUIRED = frozenset(('bilibili', 'douyin', 'xiaohongshu', 'zhihu', 'x', 'epo_ops'))
+
+
+def platform_readiness(identity, state):
+    configuration = {'ready_unverified': 'ready', 'unconfigured': 'unconfigured',
+                     'not_implemented': 'not_implemented'}.get(state, 'unknown')
+    if state == 'not_implemented':
+        authorization = 'unknown'
+    elif identity not in _AUTH_REQUIRED:
+        authorization = 'not_required'
+    elif state == 'ready_unverified':
+        authorization = 'unverified'
+    elif state == 'login_required':
+        authorization = 'missing'
+    else:
+        authorization = 'unknown'
+    return {'configuration_state': configuration, 'authorization_state': authorization}
+
+
+def platform_status(identities=None, source_domains=None):
     rows = []
+    selected = set(identities) if identities is not None else set(PLATFORM_IDS)
+    source_domains = source_domains or {}
     for identity, label, category, route in _ENTRIES:
+        if identity not in selected:
+            continue
         implemented = identity in IMPLEMENTED
         row = dict(id=identity, label=label, category=category, route=route,
                    state='ready_unverified' if implemented else 'not_implemented', implemented=implemented, verified=False,
@@ -111,7 +134,7 @@ def platform_status():
                        capabilities={'search': True, 'abstract': True, 'claims': True, 'description': identity == 'epo_ops', 'fulltext_availability': identity == 'epo_ops', 'legal_status': False},
                        note='需显式启用既有公开专利适配器；不购买代理、不走付费搜索。' if identity == 'google_patents' else '需明确配置免费非付费 OPS 账号；缺配置不派发，认证/查询/读取分别计数，不自动刷新令牌。')
         if identity in SITE_DISCOVERY_IDS:
-            row.update(site_route_status(identity))
+            row.update(site_route_status(identity, source_domains.get(identity)))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'official_data_api': False}
         if identity == 'sec':
             from .native_sec import configuration_status
@@ -123,7 +146,7 @@ def platform_status():
             row.update(content_scope='公开文章页面中实际可读的标题、作者和正文；不包括评论',
                        note='仅通用搜索发现 mp.weixin.qq.com 公开文章并专门读取文章正文，不是微信原生搜索或全站覆盖。验证码/登录/删除页保留真实失败，不绕过。')
         if identity in PAPER_DISCOVERY_IDS:
-            row.update(paper_route_status(identity))
+            row.update(paper_route_status(identity, source_domains.get(identity)))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'explicit_abstract': True, 'full_text': False}
         if identity == 'douyin':
             from .native_douyin_official import configuration_status
@@ -140,6 +163,7 @@ def platform_status():
             row['manual_import_implemented'] = True
             row['note'] += ' 用户主动提供的已保存公开HTML可作为固定草稿资料；不验证其官方联机真实性。'
             row['capabilities'] = {'official_domain_query_builder': True, 'automatic_fetch': False, 'manual_import': True, 'native_search': False}
+        row.update(platform_readiness(identity, row['state']))
         rows.append(row)
     return {'platforms': rows, 'checked_at': now(), 'network_checked': False}
 

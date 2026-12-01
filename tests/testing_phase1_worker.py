@@ -86,6 +86,8 @@ class Web:
 class Arxiv:
     async def request(self,params):
         ctx['arxiv'].append(params)
+        if ctx['mode'] in ('upgrade_content','no_downgrade'):
+            return []  # Test the ranking of two public-web reads with arXiv also selected.
         url='https://arxiv.org/abs/2601.00001';ctx['read_urls'].append(url)
         ctx['successful_urls'].append(url)
         return [{'url':url,'title':'Tactile research','platform':'arxiv','read_depth':'abstract','description':'Tactile sensor fixture abstract compares sensor materials.'}]
@@ -94,7 +96,7 @@ async def case(mode):
     api=mode.startswith('api_')
     if api:mode=mode[4:]
     ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],successful_urls=[],arxiv=[],unhandled=[],events=[])
-    plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['web','arxiv'] if mode=='cross_channel' else ['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
+    plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['web','arxiv'] if mode in ('cross_channel','upgrade_content','no_downgrade') else ['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
     if mode in ('detailed','deep'):plan['report_type']='detailed_report' if mode=='detailed' else 'deep'
     def event(name,**fields):ctx['events'].append({'event':name,**fields})
     try:

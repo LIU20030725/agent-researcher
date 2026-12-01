@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator, TypeAdapter
 
 from .native_research import NativePlan, NativeStart, NativeConflict, OutlineNode, plan_hash
+from .native_context import eligible_saved_source
 from .storage import now
 from .native_platforms import NativeSource, PLATFORM_IDS
 
@@ -22,7 +23,6 @@ class DraftPlan(NativePlan):
         data = self.model_dump()
         data['query'] = self.query if self.query.strip() else 'Draft'
         data['outline'] = self.outline or ['Draft']
-        data['sources'] = self.sources or ['web']
         NativePlan.model_validate(data)
         return self
 
@@ -78,9 +78,13 @@ class NativeDrafts:
         if len(fields) != len(set(fields)) or set(fields) - set(DraftPlan.model_fields):
             raise NativeConflict('Unknown or duplicate draft fields.')
 
-    def _row(self, draft_id, version, plan, manual_fields, created_at):
+    def _row(self, draft_id, version, plan, manual_fields, created_at, *, sources_explicit=None):
         data = plan.model_dump()
-        missing = [key for key in ('query', 'outline', 'sources') if not data[key] or (key == 'query' and not data[key].strip())]
+        if sources_explicit is None:
+            sources_explicit = 'sources' in plan.model_fields_set
+        missing = [key for key, value in (('query', data['query'].strip()), ('outline', data['outline'])) if not value]
+        if not data['sources'] and not sources_explicit:
+            missing.append('sources')
         return dict(draft_id=draft_id, version=version, plan=data, plan_hash=plan_hash(data),
                     manual_fields=sorted(manual_fields), provided_materials=[], created_at=created_at, updated_at=now(),
                     ready=not missing, missing_fields=missing, view_path='/native/drafts/' + draft_id)
@@ -155,7 +159,11 @@ class NativeDrafts:
         if context:
             result['context_hash'] = plan_hash(context)
             result['plan_hash'] = plan_hash({'plan': result['plan'], 'context_hash': result['context_hash']})
-            result['context'] = {'kind': context['kind'], 'inputs': [{key: value for key, value in item.items() if key not in ('report', 'sources')} | {'source_count': len(item['sources'])} for item in context['inputs']]}
+            result['context'] = {'kind': context['kind'], 'inputs': [
+                {key: value for key, value in item.items() if key not in ('report', 'sources')} | {
+                    'source_count': len(item['sources']),
+                    'eligible_source_count': sum(eligible_saved_source(source, result['plan']) for source in item['sources']),
+                } for item in context['inputs']]}
         return result
 
     def list(self):
@@ -190,7 +198,9 @@ class NativeDrafts:
             if request.actor == 'user':
                 manual.update(patch)
                 manual.difference_update(request.release_fields)
-            row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'])
+            sources_explicit = 'sources' in patch or 'sources' not in prior['missing_fields']
+            row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'],
+                            sources_explicit=sources_explicit)
             materials = self.material_sources(draft_id, prior['version'])
             if materials:
                 if any(item['platform'] not in row['plan']['sources'] for item in materials):
@@ -218,7 +228,10 @@ class NativeDrafts:
                     draft = self.get(draft_id)
                     if draft['version'] != request.expected_version or draft['plan_hash'] != request.expected_hash:
                         raise NativeConflict('Draft changed; confirm its current version.')
-                    plan = NativePlan.model_validate(draft['plan'])
+                    candidate_plan = dict(draft['plan'])
+                    if 'sources' in draft['missing_fields']:
+                        candidate_plan.pop('sources', None)
+                    plan = NativePlan.model_validate(candidate_plan)
                     data = plan.model_dump()
                     frozen = dict(plan_id=uuid.uuid4().hex, plan=data, plan_hash=plan_hash(data), created_at=now(), draft_id=draft_id, draft_version=draft['version'])
                     if self.projects:

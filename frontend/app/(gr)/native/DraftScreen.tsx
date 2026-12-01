@@ -12,6 +12,7 @@ import PlatformPicker from './PlatformPicker';
 import ResearchDialog from './ResearchDialog';
 import ScopeOptions from './ScopeOptions';
 import {nativePlatformName} from '@/lib/research/nativePresentation';
+import {platformLaunchReadiness, platformPlanReadiness, useNativePlatformInventory} from '@/lib/research/nativePlatforms';
 import {useResearchRelay} from '../_components/ResearchRelay';
 import {relayAttempt, relayResultLabel, retryRelayDraft, sendRelayDraft} from '@/lib/research/relay';
 
@@ -34,6 +35,17 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const [attempt, setAttempt] = useState<NonNullable<NativeDraft['launch']>['request'] | null>(null);
   const [materialsBusy,setMaterialsBusy]=useState(false);
   const [platformsOpen,setPlatformsOpen]=useState(false), [copied,setCopied]=useState(false), [copyFailed,setCopyFailed]=useState(false);
+  const platformState = useNativePlatformInventory();
+  const importTarget = useRef<HTMLDivElement>(null), jumpToImport = useRef(false);
+  useEffect(() => {
+    if (platformsOpen || !jumpToImport.current) return;
+    jumpToImport.current = false;
+    const details = importTarget.current?.querySelector('details');
+    if (details) {
+      details.open = true;
+      details.querySelector('summary')?.focus();
+    }
+  }, [platformsOpen]);
   const [conversationActive, setConversationActive] = useState(false);
   const relay = useResearchRelay();
   const hostApp = useResearchHostApp();
@@ -170,7 +182,8 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const connected = provider === 'api' ? apiStatus?.credential_present === true && !!selectedModel : authenticated && !!selectedModel;
   async function start() {
     const row = current.current;
-    if (!row || !row.ready || row.launch?.task_id || conversationActive || materialsBusy || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
+    if (!row || !row.ready || !row.plan.sources.length || row.launch?.task_id || conversationActive || materialsBusy || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
+    if (!confirmation && (platformPreflight.blocked || platformPreflight.pending)) return;
     launchLock.current = true; setLaunching(true); setError('');
     try {
       const storageKey = 'native-draft-launch:' + draftId + ':' + row.version + ':' + row.plan_hash;
@@ -203,7 +216,10 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const locked = draft?.manual_fields.filter(f => optionFields.includes(f)) || [];
   const confirmation = draft?.launch?.request || attempt;
   const showConversation = (confirmation?.provider || provider) === 'api';
-  const cannotStart = !draft?.ready || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || materialsBusy || !!saveError || conflict || (!confirmation && !connected);
+  const reusable = draft?.context?.inputs.some(item => (item.eligible_source_count ?? item.source_count) > 0);
+  const manualPlatforms = draft?.provided_materials?.filter(item => item.usable_body).map(item => item.platform);
+  const platformPreflight = platformLaunchReadiness(plan?.sources || [], plan?.source_domains, platformState, reusable, manualPlatforms);
+  const cannotStart = !draft?.ready || !plan?.sources.length || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || materialsBusy || !!saveError || conflict || (!confirmation && (!connected || platformPreflight.blocked || platformPreflight.pending));
   useEffect(() => {try {localStorage.setItem('native-entry-provider', provider); window.dispatchEvent(new Event('native-entry-change'));} catch {}}, [provider]);
   useEffect(() => {
     const select = (event: Event) => {const value = (event as CustomEvent).detail; if (value !== 'codex' && value !== 'api') return; if (confirmation || launching || conversationActive) {event.preventDefault(); setError('当前方案正在处理或已确认，暂不能切换入口。'); return;} setProvider(value); try {localStorage.setItem('native-draft-provider:' + draftId, value);} catch {}};
@@ -267,16 +283,27 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
           {(!!plan.hard_conditions.length || !!plan.exclusions.length) && <details className="mb-6 text-xs text-ink/65"><summary className="cursor-pointer">研究要求与边界</summary>{!!plan.hard_conditions.length && <ul className="mt-3 list-disc space-y-2 pl-4">{plan.hard_conditions.map((s,i) => <li key={i}>{s}</li>)}</ul>}{!!plan.exclusions.length && <p className="mt-3 leading-relaxed">不包含：{plan.exclusions.join('；')}</p>}</details>}
           <div className="space-y-5 border-t border-ink/20 pt-5">
             <div className="flex flex-wrap items-center gap-3"><span className="w-10 text-xs text-ink/55">深度</span><div className="flex flex-wrap gap-2">{Object.entries(nativeModes).map(([value,label]) => <button key={value} type="button" disabled={launching} aria-pressed={plan.report_type === value} onClick={() => change('report_type', value)} className={'rounded-sm border px-3 py-1.5 text-xs disabled:opacity-40 ' + (plan.report_type === value ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20')}>{label}</button>)}</div></div>
-            <div className="flex flex-wrap items-start gap-3"><span className="w-10 pt-2 text-xs text-ink/55">平台</span><p className="min-w-0 flex-1 break-words pt-1 text-xs leading-relaxed text-ink/70">{plan.sources.length ? plan.sources.map(nativePlatformName).join(' · ') : '尚未选择'}</p><button type="button" disabled={launching} onClick={() => setPlatformsOpen(true)} className="border border-ink/25 px-3 py-1.5 text-xs">选择平台</button></div>
+            <div className="flex flex-wrap items-start gap-3">
+              <span className="w-10 pt-2 text-xs text-ink/65">平台</span>
+              <div className="min-w-0 flex-1 pt-1 text-xs leading-relaxed text-ink/75">
+                <p>{plan.sources.length ? '已选 ' + plan.sources.length + ' 个平台' : draft.missing_fields.includes('sources') ? '尚未选择平台' : '未选择在线检索平台'}</p>
+                {plan.sources.length > 0 && <ul className="mt-2 space-y-1" aria-label="已选平台及接入状态">{plan.sources.map(id => {
+                  const platform = platformState.inventory?.platforms.find(item => item.id === id);
+                  return <li key={id} className="break-words"><span className="font-medium">{platform?.label || nativePlatformName(id)}</span><span className="ml-2 text-ink/65">{platformState.loading && !platform ? '正在读取状态' : platformPlanReadiness(platform, plan.source_domains?.[id])}</span></li>;
+                })}</ul>}
+                {platformState.error && <p className="mt-2 text-rubric">{platformState.inventory ? '状态刷新失败，显示上次结果。' : '接入状态未读取。'}</p>}
+              </div>
+              <button type="button" aria-haspopup="dialog" disabled={launching} onClick={() => setPlatformsOpen(true)} className="border border-ink/25 px-3 py-2 text-xs">选择平台</button>
+            </div>
             <ScopeOptions value={plan} disabled={launching} onChange={changeOptions}/>
           </div>
           <details className="mt-6 border-t border-ink/15 pt-4 text-xs text-ink/60"><summary className="cursor-pointer">{(confirmation?.provider || provider) === 'api' ? 'API' : 'Codex'} · {confirmation?.model || selectedModel || '模型待配置'}</summary><div className="mt-4">{confirmation ? <p>已确认模型：{confirmation.model}</p> : provider === 'codex' ? <label className="block">Codex 模型<select className={input} value={model} disabled={launching || !authenticated} onChange={e => setModel(e.target.value)}><option value="">{connectionLoaded ? '请选择模型' : '正在检查连接…'}</option>{models.map(m => <option key={m.id} value={m.id}>{m.display_name}</option>)}</select>{connectionLoaded && !authenticated && <span className="mt-2 block text-rubric">请先在本机登录 Codex 的 ChatGPT 授权。</span>}</label> : <p>{apiStatus?.credential_present ? '使用本机已配置 API，产生模型 token 费用。' : '本机 API 配置或凭据不可用。'}</p>}{locked.length > 0 && <button type="button" disabled={saving || dirty || launching || conflict || !!saveError} onClick={releaseOptions} className="mt-4 underline underline-offset-4 disabled:opacity-40">允许对话调整手动选项</button>}</div></details>
           {!!draft.context?.inputs.length && <details className="mt-4 text-xs text-ink/60"><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '采用的子报告' : '沿用的资料'}</summary><ul className="mt-3 space-y-2">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node && item.node_id ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>{item.node_version ? '报告版本 ' + item.node_version : '先前研究'}</Link> · {item.source_count} 条来源</li>)}</ul></details>}
-          <PatentMaterials draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || conversationActive} onApplied={syncConversation} onBusy={setMaterialsBusy}/>
-          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-ink/20 pt-5"><p className="min-w-0 flex-1 text-xs text-ink/55">{conversationActive ? '正在整理方案…' : !plan.outline.length ? '待对话形成提纲' : !plan.sources.length ? '选择平台后即可确认' : !connected && !confirmation ? '请配置模型连接' : nativeModes[plan.report_type] + '调研 · ' + plan.sources.length + ' 个来源'}</p>{draft.launch?.task_id && !dirty ? <Link className="gr-btn" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看研究</Link> : <button type="button" className="gr-btn disabled:opacity-40" disabled={cannotStart} onClick={start}>{launching ? '正在开始…' : confirmation ? '重试原确认请求' : '确认开始'}</button>}</div>
+          <div ref={importTarget}><PatentMaterials draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || conversationActive} onApplied={syncConversation} onBusy={setMaterialsBusy}/></div>
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-ink/20 pt-5"><p className="min-w-0 flex-1 text-xs text-ink/55">{conversationActive ? '正在整理方案…' : !plan.outline.length ? '待对话形成提纲' : !plan.sources.length ? '选择至少一个平台后可开始调研' : !connected && !confirmation ? '请配置模型连接' : nativeModes[plan.report_type] + '调研 · ' + plan.sources.length + ' 个平台'}</p>{draft.launch?.task_id && !dirty ? <Link className="gr-btn" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看研究</Link> : <button type="button" className="gr-btn disabled:opacity-40" disabled={cannotStart} onClick={start}>{launching ? '正在开始…' : confirmation ? '重试原确认请求' : platformPreflight.buttonLabel}</button>}{!confirmation && platformPreflight.message && <p role="status" className="basis-full text-xs leading-relaxed text-ink/70">{platformPreflight.message}</p>}</div>
         </section>
       </div>
-      <ResearchDialog open={platformsOpen} title="选择平台" onClose={() => setPlatformsOpen(false)}><PlatformPicker domains={plan.source_domains} onDomainsChange={value => change('source_domains', value)} value={plan.sources} disabled={launching} onChange={value => change('sources', value)} expanded/><div className="mt-6 flex items-center justify-between border-t border-ink/20 pt-5"><span className="text-xs text-ink/55">已选 {plan.sources.length} 个来源</span><button type="button" className="gr-btn" onClick={() => setPlatformsOpen(false)}>完成选择</button></div></ResearchDialog>
+      <ResearchDialog open={platformsOpen} title="选择平台" onClose={() => setPlatformsOpen(false)}><PlatformPicker state={platformState} domains={plan.source_domains} onDomainsChange={value => change('source_domains', value)} value={plan.sources} disabled={launching} onChange={value => change('sources', value)} onManualImport={() => {jumpToImport.current = true; setPlatformsOpen(false);}} expanded/><div className="mt-6 flex items-center justify-end border-t border-ink/20 pt-5"><button type="button" className="gr-btn" onClick={() => setPlatformsOpen(false)}>完成选择</button></div></ResearchDialog>
     </> : null}
   </Container>;
 }
