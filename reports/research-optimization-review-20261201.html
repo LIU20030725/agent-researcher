@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Researcher 修复与用户测试审查</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--foreground, CanvasText); font: 15px/1.65 var(--font-sans, "Microsoft YaHei", system-ui, sans-serif); overflow-wrap: anywhere; }
+    main { max-width: 900px; margin: 20px auto 32px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(25px, 4.5vw, 36px); line-height: 1.2; }
+    h2 { font-size: 21px; margin-bottom: 8px; }
+    h3 { font-size: 16px; margin-bottom: 4px; }
+    section { margin-top: 22px; }
+    p + p { margin-top: 7px; }
+    a { color: var(--info, LinkText); text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--ring, Highlight); outline-offset: 3px; }
+    .lead { margin-top: 12px; border-left: 3px solid var(--info, LinkText); padding-left: 11px; }
+    .note { font-size: 13px; color: var(--muted-foreground, CanvasText); }
+    ul, ol { margin: 6px 0 0; padding-left: 22px; }
+    li + li { margin-top: 5px; }
+    .checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 10px 0; }
+    .checks div { padding: 12px 16px; border: 1px solid var(--border, color-mix(in srgb, CanvasText 22%, Canvas)); border-radius: var(--radius, 8px); background: var(--card, color-mix(in srgb, CanvasText 4%, Canvas)); }
+    .checks strong { display: block; font-size: 18px; line-height: 1.24; }
+    .checks span { display: block; margin-top: 5px; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 15px; }
+    .review-block { border-top: 1px solid var(--border, color-mix(in srgb, CanvasText 22%, Canvas)); padding-top: 8px; }
+    .source-line { margin-top: 6px; font-size: 13px; }
+    .trail { margin-bottom: 7px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 13px; }
+    details { margin-top: 13px; }
+    details summary { cursor: pointer; font-weight: 650; }
+    .roles { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 7px; margin: 7px 0 0; }
+    .roles dt { font-weight: 650; }
+    .roles dd { margin: 0; }
+    @media (max-width: 520px) { .checks, .grid { grid-template-columns: 1fr; } .checks div { display: flex; align-items: baseline; gap: 10px; padding-block: 7px; } }
+    @media (min-width: 960px) { body { margin-inline: 17px; } }
+    @media print { main { margin: 0; color: #000; } .checks div, .review-block { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Agent Researcher 修复与用户测试审查</h1>
+    <p class="lead">三路修复已集成，两份独立评审已回传。推荐先检查报告是否回答用户明确提出的问题，再修复移动端关键列和来源追溯入口。</p>
+    <nav aria-label="审查导航"><a href="#priority">建议优先级</a><a href="#reviewers">两份评审</a><a href="#roles">工种交付物</a><a href="#verification">集成验证</a></nav>
+  </header>
+
+  <section aria-labelledby="priority">
+    <h2 id="priority">下一轮优先审查</h2>
+    <ol>
+      <li><strong>P1 · 报告逐条承接研究要求</strong> 把用户确认的比较对象、必答维度和行动要求对应到正文小节。每项显示已回答、部分回答或资料不足，并可定位原文与证据。用采购口径和「边缘自建／云托管」两类夹具复现偏题，质量状态要提示复核。再用同题真实模型验证写作表现。</li>
+      <li><strong>P1 · 移动端把关键证据带到读者面前</strong> 点击「来源覆盖」后立即定位面板并转移键盘焦点。每条资料可打开标题、URL、内容范围和采纳理由。通用搜索范围拒绝记录可在详情查看，检索但未引用的渠道标明原因。</li>
+      <li><strong>P1 · 390 px 可读完比较表</strong> 关键列直接显示，或提供可见滑动提示与保留行标识的方式。验收逐列检查可见性和触控、键盘访问，覆盖阅读器和导出文件。</li>
+      <li><strong>P2 · 让选择和保存状态更清楚</strong> 平台选择器在 360 和 390 px 首屏提供可见的「完成选择」。分开提示正在保存的选项与上一版对话状态。新浏览器上下文明确展示可用入口，导出默认文件名使用简短标题和日期。</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="changes">
+    <h2 id="changes">本轮已修复</h2>
+    <ul>
+      <li><strong>平台执行</strong> 按确认范围检索和复用。通用网页检索返回已识别的未选平台链接时，在读取前排除。平台预检区分明确未就绪与待验证。</li>
+      <li><strong>交互与证据</strong> 草稿显示选择和接入状态，全部未就绪时先处理，有其他途径时可明确继续。报告可从工具栏打开来源覆盖，区别候选、已存内容、写作上下文记录和实际正文引用。</li>
+      <li><strong>结构与交付</strong> 新报告开头给判断、适用条件或缺口、下一步。报告校验给出复核提示，拦截无效引用及符合识别条件的缺失核心回答。保持经确认的章节结构和历史报告的读取兼容。</li>
+      <li><strong>工程回归</strong> 新增一条离线命令和 GitHub Actions 配置，覆盖平台和报告关键场景。CI 尚未在远端运行。</li>
+    </ul>
+    <p class="note">本地代码提交 <code>ce98451</code>。两个模型的独立试用采用同一集成版本，最终提交另外通过了移动端章节键盘焦点和错误提示的专项检查。</p>
+    <p class="source-line"><a href="platform-optimization-20261201.html">平台修复报告</a> · <a href="ux-optimization-20261201.html">交互修复报告</a> · <a href="report-quality-optimization-20261201.html">报告质量修复报告</a></p>
+  </section>
+
+  <section aria-labelledby="verification">
+    <h2 id="verification">集成验证</h2>
+    <div class="checks">
+      <div><strong>8 / 8</strong><span>维护中的离线回归组</span></div>
+      <div><strong>16 / 16</strong><span>Native 研究生命周期夹具</span></div>
+      <div><strong>1280 与 390 px</strong><span>真实浏览器中的任务闭环</span></div>
+    </div>
+    <p>Next.js 生产构建通过。桌面验证仅选未配置 B 站时阻止启动，增加可用路线并确认后完成，B 站请求为零。移动端验证未选 YouTube 的间接命中被排除，报告正文、来源覆盖、HTML 下载和刷新恢复可用。</p>
+    <p class="note">桌面和窄屏验证使用真实浏览器、应用、API 与隔离 SQLite。写作模型与平台响应由离线夹具替换。实际运行的 Codex 桌面会话交接、多平台真实登录和连通性尚未验收。</p>
+    <p class="source-line"><a href="../work/optimization-20261201/verification.json">离线结果</a> · <a href="../work/optimization-20261201/lead-preflight/journey.json">桌面记录</a> · <a href="../work/optimization-20261201/lead-mobile/journey.json">窄屏记录</a></p>
+    <h3 style="margin-top:12px">一次真实公开来源调研</h3>
+    <p>隔离使用插件校验通过的 Codex CLI 0.153.4，走真实应用 API 和 arXiv 搜索。四次来源请求后仅获得一份邻近主题摘要。报告首屏给出暂定判断、证据边界与补查动作，质量标记为 <code>partial</code>。这个样本说明来源可访问时仍要检查内容是否能回答用户问题。</p>
+    <p>同一报告生成 HTML 和三页 PDF，两种导出均保留实际引用。导出前后的来源和模型调用数一致。</p>
+    <p class="source-line"><a href="../work/optimization-20261201/live-study.json">真实任务记录</a> · <a href="../work/optimization-20261201/live-report.html">真实报告 HTML</a> · <a href="../work/optimization-20261201/live-report.pdf">真实报告 PDF</a> · <a href="https://arxiv.org/abs/1905.06809">实际引用的 arXiv 摘要</a></p>
+  </section>
+
+  <!-- INDEPENDENT_REVIEW_RESULTS -->
+  <section aria-labelledby="reviewers">
+    <h2 id="reviewers">独立使用测试</h2>
+    <div class="grid">
+      <article class="review-block">
+        <h3>混元 · 采购与产品</h3>
+        <p>手动走通桌面新建、对话、平台选择、报告、导出与刷新，再在 1280 和 390 px 各自动复现一次。仅选未配置小红书时启动被阻止，改选公开网页和 arXiv 后完成。记录可区分已接入、已检索、资料采纳和正文引用。</p>
+        <ul>
+          <li><strong>已复现的界面问题</strong> 390 px 下报告表格可视宽度 332 px，内容宽度 480 px，「需要补核」列大半在可视区外，缺少可见的滑动提示。</li>
+          <li><strong>需真实模型复验</strong> 固定夹具回复称已写入提纲，但报告没有按要求逐条交代 12 个月成本、告警覆盖率定义和试点阈值。</li>
+          <li><strong>角色需求</strong> 采购需要统一成本口径、询价清单和可量化的试点门槛。产品需要一眼看懂的保存状态和来源采纳提示，以及便于共享的简短导出文件名。</li>
+        </ul>
+        <p class="source-line"><a href="hunyuan-user-review-20261201.html">混元独立评审</a> · <a href="../work/optimization-20261201/hunyuan-review-mobile/report.png">窄屏截图</a> · <a href="../work/optimization-20261201/hunyuan-table-geometry.json">尺寸复核</a></p>
+      </article>
+      <article class="review-block">
+        <h3>DeepSeek · 研发与政策分析</h3>
+        <p>在 390 px 从新建研究走到 HTML 导出与刷新，在 1280 px 复看三列对比表。公开网页正文引用 1 条，arXiv 已读摘要 1 条、正文引用 0 条。未选的 YouTube 候选在读取前被拦截。</p>
+        <ul>
+          <li><strong>质量门缺口</strong> 夹具交付「小范围试点／正式推广」，遗漏用户确认的「边缘自建／云托管」，仍通过现有格式和引用检查。</li>
+          <li><strong>证据入口</strong> 390 px 点击「来源覆盖」后首屏没有反馈，滚动后才能看到计数。面板缺少逐条来源链接和被拒候选明细。</li>
+          <li><strong>操作可见性</strong> 52 项列表末尾才出现「完成选择」。同标签刷新能恢复任务，独立的新浏览器上下文默认为 Codex 入口。</li>
+        </ul>
+        <p class="source-line"><a href="deepseek-user-review-20261201.html">DeepSeek 独立评审</a> · <a href="../work/optimization-20261201/deepseek-review/inspection.json">界面记录</a></p>
+      </article>
+    </div>
+    <p class="note" style="margin-top:9px">两份测试使用真实本地浏览器和应用，模型写作与外部来源由离线夹具提供。两份报告中的偏题都说明现有检查未能提示缺口。真实 arXiv 个案验证了证据不足时可交付暂定结论，真实模型在这两道选型题上的表现仍需复验。</p>
+    <details>
+      <summary>测试环境与覆盖边界</summary>
+      <p class="note">模拟用户覆盖独立网页入口、桌面与窄屏、HTML 导出和刷新。实体手机、读屏、真实平台登录、多轮报告修订和 Codex 桌面会话交接仍需实测。DeepSeek 记录了 Windows 权限故障和一次有备份的文件夹权限处理，汇总未独立核实改动路径。</p>
+    </details>
+  </section>
+  <!-- END_INDEPENDENT_REVIEW_RESULTS -->
+  <section aria-labelledby="roles">
+    <h2 id="roles">不同工种需要的最小交付物</h2>
+    <dl class="roles">
+      <dt>采购</dt><dd>同口径总成本与配置表、报价有效期与待询价清单、可量化的试点验收门槛。</dd>
+      <dt>产品</dt><dd>一页决策摘要、方案对比与取舍、试点指标和负责人、适合转发的报告版本。</dd>
+      <dt>研发工程</dt><dd>带单位与工况的架构选型表、试点测试协议、风险与缺口表。</dd>
+      <dt>政策／市场</dt><dd>政策简报与合规清单、带假设和适用范围的成本模型、采用障碍与利益相关者表。</dd>
+    </dl>
+    <p class="note" style="margin-top:7px">各工种共用「判断、依据、限制、行动」结构、来源追溯字段和缺口状态。表格与行动产物按决策用途增减。</p>
+  </section>
+  <section aria-labelledby="remaining">
+    <h2 id="remaining">项目层后续验收</h2>
+    <ul>
+      <li><strong>按研究问题衡量覆盖</strong> 同时显示搜到多少、采纳多少和关键问题获得多少有效证据。只有边缘相关来源时，按原平台和预算提出定向补查，明确报告是部分完成。</li>
+      <li><strong>让任务完成与报告结论状态同时可见</strong> 在阅读器顶部、项目卡和导出首页显示完全交付、部分证据或待复核，让转发后的读者保留同一判断边界。</li>
+      <li><strong>验收发布和真实平台接入</strong> 用两种版本的 Codex CLI 验证清晰的连接提示，实测桌面会话交接、典型平台真实登录与来源覆盖。之后再决定执行路线迁移和数据库升级的排期。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

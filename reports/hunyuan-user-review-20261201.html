@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>混元模拟用户评审 · Agent Researcher（2026-12-01）</title>
+<style>
+  :root{--bg:#f4efe4;--paper:#fffdf7;--ink:#2c251f;--muted:#6d6459;--line:#d8cdb8;--accent:#8b3a2f;--accent2:#3f5d6b;--ok:#3d6b4a;--warn:#9a6a1f;--high:#a32d2d;--code:#f0e9d9;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:32px 22px 80px}
+  h1,h2,h3,h4{font-family:Georgia,"Noto Serif SC","Songti SC",serif;line-height:1.35;margin:0 0 12px}
+  h1{font-size:34px;letter-spacing:.2px;border-bottom:3px solid var(--accent);padding-bottom:14px}
+  h2{font-size:25px;margin-top:42px;padding-left:12px;border-left:6px solid var(--accent)}
+  h3{font-size:19px;margin-top:26px;color:var(--accent2)}
+  h4{font-size:16px;margin-top:18px}
+  p{margin:8px 0}
+  .meta{color:var(--muted);font-size:13px;margin:8px 0 26px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px;vertical-align:middle}
+  .t-high{background:#f6dcdc;color:var(--high)} .t-mid{background:#f7e7c6;color:var(--warn)} .t-low{background:#dfe8e2;color:var(--ok)} .t-plus{background:#dfe8f0;color:var(--accent2)}
+  .badge{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 7px}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:var(--code);padding:1px 5px;border-radius:4px;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;background:var(--paper)}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#eee5d2;font-weight:700}
+  tr:nth-child(even) td{background:#fbf8f1}
+  .lead{font-size:16px}
+  .quotes{border-left:4px solid var(--accent2);padding-left:14px;color:#413a32;margin:10px 0}
+  .small{font-size:12.5px;color:var(--muted)}
+  ol,ul{padding-left:22px;margin:8px 0}
+  li{margin:5px 0}
+  .fact{background:#eef4ee;border-left:4px solid var(--ok);padding:10px 14px;margin:10px 0}
+  .opinion{background:#f4eef6;border-left:4px solid #7b5a8c;padding:10px 14px;margin:10px 0}
+  .limit{background:#f7e7c6;border-left:4px solid var(--warn);padding:10px 14px;margin:10px 0}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:var(--accent2)}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+  .kicker{font-size:12px;letter-spacing:1px;color:var(--accent);font-weight:700;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+
+<h1>混元模拟用户评审：Agent Researcher 首次使用全流程</h1>
+<p class="meta">评审日期 2026-12-01 · 角色：采购负责人（主）+ 产品经理（补）· 入口 <code>http://127.0.0.1:3191/native/projects</code> → 「独立网页 / API」· 隔离数据库 + 离线夹具 · 报告自包含，未改应用、未提交</p>
+
+<div class="card toc">
+<strong>目录</strong>
+<p><a href="#summary">一、结论与前三发现</a> · <a href="#scope">二、范围、方法与边界</a> · <a href="#record">三、真实操作记录</a> · <a href="#auto">四、自动化复现证据</a> · <a href="#platform">五、平台配置 / 检索 / 采纳的区别</a> · <a href="#issues">六、问题清单（可复现）</a> · <a href="#deliver">七、两类角色的可迁移交付物</a> · <a href="#history">八、历史真实样本与夹具限制</a> · <a href="#uncovered">九、未覆盖与阻塞</a> · <a href="#evidence">十、证据文件</a></p>
+</div>
+
+<h2 id="summary">一、结论与前三发现</h2>
+<p class="lead">首次使用可以完整走通「新建 → 对话成提纲 → 选平台 → 确认 → 读报告 → 验证引用与平台覆盖 → 导出 HTML → 刷新找回任务」，交互链路与状态提示总体清楚；但<strong>本次夹具写出的报告没有承接采购问题的具体口径</strong>，作为采购负责人不可直接用于决策。平台状态机是本系统最值得保留的能力：配置、连通、检索、采纳、引用被分层记录，且未被选中的平台命中会被明确拒绝。</p>
+
+<div class="card">
+<h3>前三发现</h3>
+<ol>
+<li><span class="tag t-high">高 · 直接影响可用性</span><strong>报告未承接采购问题的具体口径，缺成本数字、覆盖率定义与试点阈值。</strong>我明确要求「12 个月运维总成本 / 告警覆盖率统计口径 / 通过·扩大·放弃的量化阈值」，Agent 回复「已把对比、证据边界和后续验证写入提纲」，但提纲与正文只给出通用的「小范围试点 vs 正式推广」和「达到门槛后再扩大」，没有任何门槛数值、供应商或成本口径。<strong>归因：</strong>离线夹具对草稿与报告 prompt 返回固定文本（见 <code>work/optimization-20261201/reviewer_app.py:63-97</code>），属夹具限制，不能直接判为应用缺陷；但对首次用户而言，「声称已写入」与「实际未体现」的落差是真实存在的体验风险，必须用真实模型复验。</li>
+<li><span class="tag t-mid">中高 · 真实 UI 问题</span><strong>390px 窄屏下比较表第三列「需要补核」被裁切且无可见滚动提示。</strong>该列恰好是采购判断的关键信息（如「关键失败率」「长期成本」）。DOM 有无障碍标签「报告表格，可横向滚动」，但视觉上没有滚动条或渐隐提示，首次用户会以为表格只有两列；章节图 / 正文还存在嵌套滚动。</li>
+<li><span class="tag t-plus">高价值 · 正面发现</span><strong>平台「配置 → 检索 → 采纳 → 引用」四层可追溯，且未配置平台会被阻断。</strong>勾选「小红书（未配置）」后「确认开始」立即禁用并提示「所选平台均未就绪」；改用「其他公开网页 + arXiv」后，事件记录显示 <code>ready_unverified</code>、<code>outside_confirmed_platform_scope</code> 拒绝、候选/采纳/复用计数，来源覆盖面板把「正文引用 1 条」与「正文引用 0 条」分开显示。这是可迁移到采购与产品评审的核心治理能力。</li>
+</ol>
+</div>
+
+<h2 id="scope">二、范围、方法与边界</h2>
+<div class="grid">
+<div class="card">
+<h4>实际做了什么（真实操作）</h4>
+<ul>
+<li>在共享浏览器（我自己的 tab）用桌面 1280×800 走完全流程；额外勾选并取消一个未配置平台「小红书」。</li>
+<li>阅读报告正文、打开「研究过程」「来源覆盖」、导出 HTML、刷新页面并确认任务仍为「已完成 / 版本 1」。</li>
+<li>用本地 Chrome 辅助脚本在 1280 与 390 两种宽度各跑一次完整 journey，检查截图、可见文本、下载文件与任务 API 结果。</li>
+<li>抽查历史真实报告 <code>reports/joint-motor-report-v3-20261129.html</code> 作为「合格输出」参照。</li>
+</ul>
+</div>
+<div class="card">
+<h4>明确没有做什么</h4>
+<ul>
+<li>未登录、未使用生产服务、未发真实外部请求；模型写作与平台响应均由离线夹具替换。</li>
+<li>未验证真实模型写作质量、真实平台连通性、真实成本数值。</li>
+<li>未改应用代码、未改主数据库、未提交；所有新增材料只在 <code>work/optimization-20261201/</code> 自己的目录与本报告。</li>
+<li>390 只做关键节点检查（平台选择、报告正文、来源覆盖），不是全量移动端回归。</li>
+</ul>
+</div>
+</div>
+
+<div class="limit"><strong>证据口径：</strong>下文用「实测」标注我在浏览器或脚本输出中直接看到的内容；用「判断 / 建议」标注我的意见。夹具生成的文字（模拟资料、模拟摘要、固定提纲）是测试替身，不能当成应用真实写作能力。历史报告是另一个时间点的真实样本，不属于本次夹具产物。</div>
+
+<h2 id="record">三、真实操作记录（桌面 1280×800）</h2>
+<table>
+<thead><tr><th style="width:34px">#</th><th>操作</th><th>实测结果</th><th>版本 / 状态</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>打开 <code>/native/projects</code>，确认「使用入口 = 独立网页 / API」</td><td>项目库已有 4 张卡片；标题使用衬线体，米色背景，层级清楚；「新建研究」按钮在右上</td><td>—</td></tr>
+<tr><td>2</td><td>点「＋ 新建研究」，输入采购问题</td><td>弹窗含「研究问题」输入框与「分类」下拉（未分类）；输入后「开始对话」由禁用变可用</td><td>草稿创建前</td></tr>
+<tr><td>3</td><td>「开始对话」</td><td>进入 <code>/native/drafts/…</code>；左侧「Agent 对话」，右侧「研究方案预览」；提纲区显示「对话确认后，研究提纲同步到这里」，「确认开始」禁用</td><td>已保存 · 版本 1</td></tr>
+<tr><td>4</td><td>发送追加要求：12 个月运维总成本 / 告警覆盖率口径 / 量化阈值</td><td>Agent 回「已把对比、证据边界和后续验证写入提纲。请确认平台和范围。已保存到方案版本 2」；提纲变成「备选方案与取舍 / 证据与适用条件 / 验证计划」，并出现「研究要求与边界」折叠区；底部提示「选择至少一个平台后可开始调研」</td><td>已保存 · 版本 2</td></tr>
+<tr><td>5</td><td>「选择平台」→ 搜索「小红书」→ 勾选</td><td>状态为「未配置」；弹窗提示「可将接入受限的平台保留在方案内。执行情况会记录在报告的来源覆盖中」；方案区显示「已选 1 个平台 / 小红书未配置」，「确认开始」禁用，提示「所选平台均未就绪。请配置接入，或选择其他平台后开始」</td><td>已保存 · 版本 3</td></tr>
+<tr><td>6</td><td>取消「小红书」，改选「其他公开网页」与「arXiv」</td><td>取消后提示回到「未选择在线检索平台」；勾选两项后显示「已选 2 个平台 / 其他公开网页已接入，连通待验证 / arXiv已接入，连通待验证」，「标准调研 · 2 个平台」，「确认开始」可用</td><td>已保存 · 版本 6</td></tr>
+<tr><td>7</td><td>「完成选择」→「确认开始」</td><td>跳转 <code>/native?task_id=3f5fea68…</code>，约数秒内显示「已完成 / 版本 1」</td><td>任务完成</td></tr>
+<tr><td>8</td><td>阅读「报告正文」</td><td>左为可缩放「章节结构」图（100% / 适合画布），右为正文；结论为「优先执行小范围验证，达到门槛后再扩大」+「依据」链接；1.1 为三列比较表，1.2 说明「模拟资料，观察与建议需区分」，1.3「先制定门槛……」</td><td>无门槛数值</td></tr>
+<tr><td>9</td><td>打开「研究过程」</td><td>显示「研究过程 · 52 条真实记录」，按确认 1 / 搜索 29 / 读取 12 / 分析 8 / 报告 2 分组；含「记录平台接入状态 其他公开网页 / arXiv」「检索资料」「调用模型」「保存报告」等节点</td><td>可追溯</td></tr>
+<tr><td>10</td><td>打开「来源覆盖」</td><td>「其他公开网页」：方案已选、有已完成检索、已读取资料、关联 1 条、候选 2 条、正文引用 1 条；「arXiv」：方案已选、有检索与读取、候选 1 条、<strong>正文引用 0 条</strong>，归入「有检索记录，未见分析记录 · 1 个平台」；另有「未选且未见执行记录 · 50 个平台」</td><td>2 条资料</td></tr>
+<tr><td>11</td><td>「导出报告」→「下载 HTML」</td><td>下载成功，7,875 字节；文件名为完整研究问题 + <code>.html</code>；导出内容自包含（内联样式、CSP、目录锚点、引用链接、资料来源与读取范围，含两个平台来源摘录）</td><td>下载完成</td></tr>
+<tr><td>12</td><td>刷新同一任务 URL</td><td>标题、已完成、版本 1、章节图、正文、来源覆盖折叠区均恢复；任务 API 可读</td><td>找回成功</td></tr>
+</tbody>
+</table>
+
+<div class="fact"><strong>实测与归因区分：</strong>第 4、8 步的「内容通用、无数值」是夹具固定输出造成的（脚本中 <code>FixtureModel.complete</code> 对草稿、检索词、报告分别返回固定字符串）。第 5、6、9、10、11、12 步的交互、状态、事件与下载是真实应用行为。</div>
+
+<h2 id="auto">四、自动化复现证据</h2>
+<p>辅助脚本：<code>work/optimization-20261201/review-journey.cjs</code>（本地 Chrome，真实点击 / 输入 / 下载，外部响应与模型写作由夹具替换）。我自编了两份 scenario，均使用采购问题与 <code>['其他公开网页','arXiv']</code>。</p>
+<table>
+<thead><tr><th>场景</th><th>任务 ID</th><th>结果</th><th>关键测量</th></tr></thead>
+<tbody>
+<tr><td>桌面 <code>hunyuan-review</code>（1280）</td><td><code>338f60f884524772ad4aa49fdafef9b3</code></td><td>无失败、无页面错误；status completed；selected <code>web, arxiv</code>；sourceCalls 5、modelCalls 5；2 条来源</td><td>platforms/plan/report-entry/report/coverage 五个观察点 <code>scrollWidth = viewport = 1280</code>，无横向溢出</td></tr>
+<tr><td>窄屏 <code>hunyuan-review-mobile</code>（390）</td><td><code>e25a3286b8f14460b6d00094000e49d9</code></td><td>无失败、无页面错误；与桌面同口径完成；导出 HTML 同为 7,875 字节</td><td>五个观察点 <code>scrollWidth = viewport = 390</code>，页面级不横向溢出（但表格内部列被裁切，见问题 F2）</td></tr>
+</tbody>
+</table>
+<p class="small">自动化执行范围说明：脚本覆盖了从新建到刷新找回的机械步骤与证据采集，<strong>不覆盖</strong>判断质量、真实平台连通、真实模型写作、PDF 导出、其他窄屏尺寸与无障碍读屏全程。平台选择弹窗中的「先勾未配置平台再移除」是在我的桌面交互走查中手动完成的，脚本未包含该步。</p>
+
+<h2 id="platform">五、平台配置 / 检索 / 采纳的区别（实测）</h2>
+<div class="card">
+<h4>1) 配置层：状态来自本机配置，联网情况待验证</h4>
+<p>弹窗列出 52 个平台，状态文案分为「已接入，连通待验证」「未配置」「可手动导入公开页面」「尚未接入」「待填写官网域名」。顶部明示「状态来自本机配置，联网情况待验证」。勾选「小红书（未配置）」会立即阻断开始；勾选两个「已接入」平台后才能开始。方案区同时保留状态标签，不会把「已接入」误写成「已连通」。</p>
+<h4>2) 检索层：事件显式记录 ready_unverified 与内容范围</h4>
+<p>两次自动化的 <code>platform_status</code> 事件均为 <code>state=ready_unverified, implemented=true, verified=false</code>，并记录内容范围：网页为「公开页面正文或截断文本」，arXiv 为「题录和摘要，不代表论文全文」。这说明 UI 的「已接入，连通待验证」有对应的机器可读语义，而不是营销文案。</p>
+<h4>3) 采纳层：未选平台的命中会被拒绝并计数</h4>
+<p>夹具的网页检索返回一个 YouTube 链接（<code>https://www.youtube.com/watch?v=offlineTest</code>），两次自动化都出现 <code>source_candidate_rejected / reason=outside_confirmed_platform_scope</code>；同时 <code>search_completed</code> 记录 <code>candidate_count=2, adopted_count=1, scope_rejected_count=1</code>（arXiv 为 1 / 1 / 0）。<strong>「平台已接入」不等于「允许被采纳」</strong>：只有被选中且在确认范围内的候选才进入材料池。</p>
+<h4>4) 引用层：采纳也不等于被写进正文</h4>
+<p>来源覆盖面板把 arXiv 归为「有检索记录，未见分析记录」「正文引用 0 条」；<code>quality.cited_source_urls</code> 仅含网页 URL。导出的 HTML 仍在「资料来源与读取范围」中列出 arXiv 摘要，因此平台覆盖可追溯，但正文引用与来源收录是两件事。</p>
+</div>
+
+<h2 id="issues">六、问题清单（可复现）</h2>
+
+<table>
+<thead><tr><th style="width:52px">ID</th><th style="width:70px">严重度</th><th>问题 / 预期 / 实际 / 建议</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>F1</strong></td><td><span class="tag t-high">高</span></td>
+<td>
+<strong>报告不承接用户明确提出的决策口径。</strong><br>
+<strong>复现：</strong>桌面新建研究，输入采购问题；对话追加「重点比较上线一次性投入与 12 个月运维总成本，明确告警覆盖率统计口径，给出通过/扩大/放弃量化阈值」；确认开始。<br>
+<strong>预期：</strong>提纲与正文至少逐条对应三个要求，成本有口径、覆盖率有定义、阈值有数值或明确标为待定。<br>
+<strong>实际：</strong>正文为「优先执行小范围验证，达到门槛后再扩大」「长期成本和稳定性待核」「记录两周试点的用量、错误和人工维护时间」；无数值、无供应商、无覆盖率定义；Agent 却回复「已把……写入提纲」。<br>
+<strong>归因与建议：</strong>夹具固定输出所致，须以真实模型同题 A/B 复验；产品侧建议在「研究要求与边界」并排显示用户原话与模型落点，并在报告前生成「要求覆盖度自检」（逐条标注已覆盖 / 未覆盖 / 需外部数据）。<br>
+<span class="small">证据：手动任务 <code>3f5fea68…</code>；<code>reviewer_app.py:63-97</code></span>
+</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td><td><span class="tag t-mid">中高</span></td>
+<td>
+<strong>窄屏比较表关键列被裁切，无可见滚动提示。</strong><br>
+<strong>复现：</strong>宽度 390 跑 <code>hunyuan-review-mobile-scenario.json</code>，打开报告正文，看 1.1「备选方案与取舍」。<br>
+<strong>预期：</strong>采购关键列「需要补核」在窄屏仍可见，或有明确横向滚动提示 / 固定首列 / 转卡片布局。<br>
+<strong>实际：</strong>截图只显示「选项 / 当前用途」两列，第三列「需要补核」被切在可视区外；a11y 树有「报告表格，可横向滚动」标签，但视觉无滚动条或渐隐；章节图与正文还形成嵌套滚动。<br>
+<strong>建议：</strong>窄屏将三列比较表转为「选项 + 键值块」卡片，或固定首列并加「→ 左右滑动查看第 3 列」提示；同时减少章节图默认高度，避免正文需二次滚动。<br>
+<span class="small">证据：<code>work/optimization-20261201/hunyuan-review-mobile/report.png</code>、<code>journey.json</code> 的 <code>measuredLayout</code></span>
+</td>
+</tr>
+<tr>
+<td><strong>F3</strong></td><td><span class="tag t-plus">正面 / 建议保留</span></td>
+<td>
+<strong>未配置平台阻断 + 来源覆盖分层，避免「以为搜到就是用了」。</strong><br>
+<strong>实测：</strong>勾选「小红书（未配置）」→「确认开始」禁用并给出原因；改用两平台后，研究过程记录 <code>ready_unverified</code> 与 <code>outside_confirmed_platform_scope</code>，来源覆盖区分「正文引用 1 条」「正文引用 0 条」「未选且未见执行记录 50 个平台」。<br>
+<strong>建议：</strong>保留该状态机，并在报告正文的「依据」旁加一个轻量角标（如「另有 1 平台仅检索未引用」），让不打开来源覆盖的用户也能看到采纳差异。<br>
+<span class="small">证据：手动实测 + 两次 <code>journey.json</code> 的 <code>task.events</code></span>
+</td>
+</tr>
+<tr>
+<td><strong>F4</strong></td><td><span class="tag t-mid">中</span></td>
+<td>
+<strong>「已保存版本 N」与「待保存」在快速操作时可能让用户误判。</strong><br>
+<strong>复现：</strong>390 场景勾选平台后立即观察；桌面手动勾选后观察。<br>
+<strong>预期：</strong>状态提示一致，或明确显示「正在保存…」。<br>
+<strong>实际：</strong>自动化在勾选后立即截图显示「待保存」，而对话区同时显示「已保存到方案版本 2」，方案区已列出 2 个平台；桌面手动在相同操作后看到「已保存 · 版本 6」。判断为防抖保存的瞬态，不作为功能缺陷，但首次用户可能在「待保存」时犹豫是否继续。<br>
+<strong>建议：</strong>把「待保存」改为「正在保存…」并配合保存完成提示；或禁用依赖保存的按钮直到落库。<br>
+<span class="small">证据：<code>hunyuan-review-mobile/journey.json</code> 的 <code>platforms/plan</code> 观察点</span>
+</td>
+</tr>
+<tr>
+<td><strong>F5</strong></td><td><span class="tag t-mid">中</span></td>
+<td>
+<strong>导出文件名等于完整研究问题，过长。</strong><br>
+<strong>复现：</strong>导出 HTML。<br>
+<strong>预期：</strong>短文件名 + 元信息写在文件内，或可自定义名称。<br>
+<strong>实际：</strong>下载文件名为「为工厂预测性维护选型：对比两套监测方案的上线成本、告警覆盖率与长期运维投入，给出试点验证门槛和采购决策建议。.html」，约 50 个汉字；在部分系统 / 邮件附件中可能被截断。<br>
+<strong>建议：</strong>默认截为前 20–30 字 + 日期，标题完整保留在 <code>&lt;title&gt;</code> 与正文。<br>
+<span class="small">证据：浏览器下载记录；导出的 <code>exported-report.html</code></span>
+</td>
+</tr>
+<tr>
+<td><strong>F6</strong></td><td><span class="tag t-low">低</span></td>
+<td>
+<strong>52 个平台默认全量展开，首次选择负担偏大。</strong><br>
+<strong>实测：</strong>弹窗默认「全部」，列表很长；搜索与「已选 / 未选」筛选可用，因此效率尚可。<br>
+<strong>建议：</strong>首次进入默认展示「推荐（公开网页 / arXiv）」或最近使用，并提供「按任务类型推荐」。<br>
+<span class="small">证据：手动实测 platforms 弹窗</span>
+</td>
+</tr>
+<tr>
+<td><strong>F7</strong></td><td><span class="tag t-low">低</span></td>
+<td>
+<strong>390 宽下粘性头部滚动时压住报告标题。</strong><br>
+<strong>实测：</strong>来源覆盖展开后，「Agent Researcher / 项目库 / 新建研究」头部以半透明态浮在标题行上，标题文字被部分遮挡。<br>
+<strong>建议：</strong>滚动时为粘性头部加实底与阴影，或为标题预留 sticky offset。<br>
+<span class="small">证据：<code>hunyuan-review-mobile/coverage.png</code></span>
+</td>
+</tr>
+<tr>
+<td><strong>F8</strong></td><td><span class="tag t-low">低 · 需真实复验</span></td>
+<td>
+<strong>选平台前即出现「用户提供的专利页面 / Espacenet」默认项。</strong><br>
+<strong>实测：</strong>草稿页下方在尚未选平台时就显示「用户提供的专利页面」折叠区，且原生 select 中 Espacenet 为 selected。<br>
+<strong>判断：</strong>可能是夹具预置来源组；首次用户容易误以为已选中专利渠道。建议明确标注「用户自行提供的页面，不计入在线检索平台」或在未上传时隐藏。<br>
+<span class="small">证据：草稿页 a11y 树与可见文本</span>
+</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="deliver">七、两类角色的可迁移交付物</h2>
+<div class="grid">
+<div class="card">
+<h3>采购负责人（主任务）</h3>
+<ul>
+<li><strong>可直接迁移：</strong>「判断 / 适用条件或缺口 / 下一步」三段式结论骨架；三列比较表（选项 / 当前用途 / 需要补核）；研究过程 52 条事件与来源覆盖台账；HTML 导出（自包含、引用可点、来源摘录齐全）。</li>
+<li><strong>必须补齐才能用于决策：</strong>正式报价与有效期、批量折扣、税运、BOM 总成本口径、交期、量化试点阈值；本次夹具报告一项都没有。</li>
+<li><strong>建议工作流：</strong>把本工具定位为「短名单与验证计划生成器」，不替代询价与合同评审；对「仅检索未引用」的平台要求人工复核后再采信。</li>
+<li><strong>可复用模板：</strong>来自历史真实样本的「验证项目 → 对应资料缺口」表，可改成供应商试点验收清单。</li>
+</ul>
+</div>
+<div class="card">
+<h3>产品经理（补充视角）</h3>
+<ul>
+<li><strong>可迁移的信息架构：</strong>对话 / 方案预览双栏 → 报告「章节图 + 正文」双栏；研究过程与来源覆盖用抽屉而非弹窗，避免遮挡正文。</li>
+<li><strong>可迁移的状态机：</strong>未配置 → 阻断；已接入/连通待验证 → 可开始但不宣称已验证；检索 → 采纳 → 引用分层计数。</li>
+<li><strong>可迁移的导出规范：</strong>自包含 HTML、CSP、zh-CN、目录锚点、编号章节、引用 aria-label、来源摘录与内容范围；PDF / 打印备选路径已提供。</li>
+<li><strong>优先改进项：</strong>F1 要求覆盖度自检、F2 窄屏表格、F3 正文角标、F4 保存中状态、F5 文件名。</li>
+</ul>
+</div>
+</div>
+
+<h2 id="history">八、历史真实样本与夹具限制</h2>
+<div class="card">
+<p><strong>样本：</strong><code>reports/joint-motor-report-v3-20261129.html</code>（2.7 MB，标题「关节电机调研 · 第 3 版图文报告」，2026-11-29）。<strong>性质：历史真实报告，不是本次夹具产物</strong>；仅用于说明「合格输出应达到的样貌」，不能反推本次夹具写作能力。</p>
+<div class="quotes">
+<p><strong>成本口径：</strong>「以下为保存页面中的价格与规格，不是 2026 年 11 月 29 日重新确认的有效报价」「AK80-9 V3.0 KV100 …… USD 479.90」「研究原型成本与商用价格必须分开……每台低于 USD 200 是原型制作成本」。</p>
+<p><strong>比较口径：</strong>「不要先按峰值扭矩/价格排序」「额定、峰值及最大值保持原文口径」「将执行器、驱动、转换器、线缆、安装件、税运、备件及调试工时列成同一 BOM 后比较」。</p>
+<p><strong>决策需求：</strong>「建议先定义关节轨迹、负载、持续时间和环境，再建立候选清单」；5.2「验证项目与资料缺口」以表格列出优先事项、建议验证项目、对应资料缺口；6.1「真实来源、访问情况与尚未核实的信息」声明「本报告使用提供的 12 项保存来源」。</p>
+</div>
+<p><strong>对照结论：</strong>历史样本具备数值、口径警示、缺口表与来源分级；本次夹具报告只有骨架和通用建议。两者差距主要来自夹具替身，不是产品能力证明；真实模型、真实平台下的输出质量仍属未覆盖项。</p>
+</div>
+
+<h2 id="uncovered">九、未覆盖与阻塞</h2>
+<ul>
+<li><strong>无阻塞：</strong>所有计划内的桌面步骤、两次自动化、导出与刷新均成功，无页面错误、无失败断言。</li>
+<li>未覆盖：真实模型写作与真实外部平台响应（被夹具替换）；PDF 下载与打印；Codex 端入口；分类 / 收藏 / 搜索 / 删除；「继续讨论报告」多轮修订；除 390 外的窄屏尺寸；完整读屏无障碍；中文问句在真实检索词转换下的表现。</li>
+<li>自动化只采集到 5 个观察点，平台弹窗的「未配置平台检查 → 移除」是手动完成；不要把脚本未覆盖的步骤写成已验证。</li>
+</ul>
+
+<h2 id="evidence">十、证据文件</h2>
+<table>
+<thead><tr><th>用途</th><th>绝对路径</th></tr></thead>
+<tbody>
+<tr><td>本报告（唯一交付 HTML）</td><td><code>H:/codex/skill插件安装/research-codex/reports/hunyuan-user-review-20261201.html</code></td></tr>
+<tr><td>桌面自动化输出（截图 / 可见文本 / 下载 / journey.json）</td><td><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/hunyuan-review/</code></td></tr>
+<tr><td>窄屏 390 自动化输出</td><td><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/hunyuan-review-mobile/</code></td></tr>
+<tr><td>桌面场景 / 窄屏场景 JSON</td><td><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/hunyuan-review-scenario.json</code><br><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/hunyuan-review-mobile-scenario.json</code></td></tr>
+<tr><td>辅助脚本与夹具边界</td><td><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/review-journey.cjs</code><br><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/reviewer_app.py</code></td></tr>
+<tr><td>手动走查导出的 HTML 副本</td><td><code>H:/codex/skill插件安装/research-codex/work/optimization-20261201/hunyuan-review-desktop/exported-report.html</code></td></tr>
+<tr><td>历史真实报告（参照样本）</td><td><code>H:/codex/skill插件安装/research-codex/reports/joint-motor-report-v3-20261129.html</code></td></tr>
+</tbody>
+</table>
+<hr>
+<p class="small">评审人：混元模拟用户（采购负责人主视角 + 产品经理补充视角）。所有结论基于上述实际记录；意见部分已明确标注，不代替真实模型或真实平台验证。</p>
+
+</main>
+</body>
+</html>
