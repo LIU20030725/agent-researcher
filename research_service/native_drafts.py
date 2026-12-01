@@ -11,6 +11,7 @@ from .native_research import NativePlan, NativeStart, NativeConflict, OutlineNod
 from .native_context import eligible_saved_source
 from .storage import now
 from .native_platforms import NativeSource, PLATFORM_IDS
+from .native_roles import RoleApplyRequest, RolePreviewRequest, decision_topics, suggest_sources, suggested_outline
 
 
 class DraftPlan(NativePlan):
@@ -37,6 +38,7 @@ class CreateNativeDraft(BaseModel):
 class UpdateNativeDraft(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     expected_version: int = Field(ge=1)
+    expected_hash: str | None = Field(default=None, pattern=r'^[a-f0-9]{64}$')
     patch: dict = Field(default_factory=dict)
     actor: Literal['agent', 'user']
     release_fields: list[str] = Field(default_factory=list, max_length=20)
@@ -60,6 +62,45 @@ def normalize_draft_patch(values):
     elif 'outline' in patch and 'outline_tree' not in patch:
         patch['outline_tree'] = None
     return patch
+
+
+def _outline_nodes(plan):
+    return plan.get('outline_tree') or [{'title': title, 'children': []} for title in plan['outline']]
+
+
+def _outline_count(nodes):
+    return sum(1 + _outline_count(node['children']) for node in nodes)
+
+
+def _source_preferences(draft):
+    if 'role_source_preferences' in draft:
+        return copy.deepcopy(draft['role_source_preferences'])
+    selected = draft['plan']['sources']
+    return {'added': selected.copy(), 'removed': [],
+            'explicit_empty': not selected and 'sources' not in draft['missing_fields']}
+
+
+def _edit_sources(preferences, before, after):
+    if not after:
+        return {'added': [], 'removed': sorted(set(preferences['removed']) | set(before)), 'explicit_empty': True}
+    additions, deletions = set(after) - set(before), set(before) - set(after)
+    return {'added': [item for item in after if item in set(preferences['added']) | additions],
+            'removed': sorted((set(preferences['removed']) | deletions) - additions), 'explicit_empty': False}
+
+
+def carry_role_metadata(row, prior):
+    """Keep intent/history metadata when another draft workflow clones this plan."""
+    if 'role_planning' in prior:
+        row['role_planning'] = copy.deepcopy(prior['role_planning'])
+    if 'role_source_preferences' in prior:
+        row['role_source_preferences'] = copy.deepcopy(prior['role_source_preferences'])
+    return row
+
+
+def _role_basis(plan):
+    return plan_hash({field: plan.get(field) for field in (
+        'query', 'purpose', 'hard_conditions', 'exclusions', 'region', 'date_from', 'date_to', 'language', 'source_domains'
+    )})
 
 
 class NativeDrafts:
@@ -164,6 +205,8 @@ class NativeDrafts:
                     'source_count': len(item['sources']),
                     'eligible_source_count': sum(eligible_saved_source(source, result['plan']) for source in item['sources']),
                 } for item in context['inputs']]}
+        if 'role_planning' in result:
+            result['role_planning']['stale'] = result['role_planning']['basis_hash'] != _role_basis(result['plan'])
         return result
 
     def list(self):
@@ -188,10 +231,12 @@ class NativeDrafts:
             raise NativeConflict('Only the user can release manual choices.')
         with self.store.lock, self.store.db:
             prior = self.get(draft_id)
-            if prior['version'] != request.expected_version:
+            if prior['version'] != request.expected_version or (request.expected_hash is not None and prior['plan_hash'] != request.expected_hash):
                 raise NativeConflict('Draft changed; reload before saving.')
             manual = set(prior['manual_fields'])
             patch = normalize_draft_patch(request.patch)
+            if any(field in patch and patch[field] != prior['plan'].get(field) for field in ('research_role', 'role_focus')):
+                raise NativeConflict('Preview and accept the role changes before saving.')
             if request.actor == 'agent' and any(key in manual and key not in accepted_constraint_fields and value != prior['plan'].get(key) for key, value in patch.items()):
                 raise NativeConflict('Manual choices are protected; reload and preserve them.')
             plan = DraftPlan.model_validate({**prior['plan'], **patch})
@@ -201,11 +246,113 @@ class NativeDrafts:
             sources_explicit = 'sources' in patch or 'sources' not in prior['missing_fields']
             row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'],
                             sources_explicit=sources_explicit)
-            materials = self.material_sources(draft_id, prior['version'])
-            if materials:
-                if any(item['platform'] not in row['plan']['sources'] for item in materials):
-                    raise NativeConflict('Remove attached patent materials before deselecting their platform.')
-                row['provided_sources'] = materials
+            carry_role_metadata(row, prior)
+            if 'sources' in request.release_fields:
+                row['role_source_preferences'] = {'added': [], 'removed': [], 'explicit_empty': False}
+            elif 'sources' in patch:
+                preferences = _source_preferences(prior)
+                if request.actor == 'user':
+                    row['role_source_preferences'] = _edit_sources(preferences, prior['plan']['sources'], plan.sources)
+                elif 'role_planning' in prior or 'role_source_preferences' in prior:
+                    if ((preferences['explicit_empty'] and plan.sources)
+                            or set(preferences['added']) - set(plan.sources)
+                            or set(preferences['removed']) & set(plan.sources)):
+                        raise NativeConflict('Manual platform choices are protected.')
+            self._retain_materials(row, prior)
+            self._insert(row)
+        return self.get(draft_id)
+
+    def _retain_materials(self, row, prior):
+        materials = self.material_sources(prior['draft_id'], prior['version'])
+        if any(item['platform'] not in row['plan']['sources'] for item in materials):
+            raise NativeConflict('Remove attached patent materials before deselecting their platform.')
+        if materials:
+            row['provided_sources'] = materials
+
+    def _role_preview(self, draft, request):
+        if draft['version'] != request.expected_version or draft['plan_hash'] != request.expected_hash:
+            raise NativeConflict('Draft changed; recalculate the role proposal.')
+        current = draft['plan']
+        role = request.research_role
+        previous = draft.get('role_planning', {})
+        focus = request.role_focus
+        if focus is None and role == (current.get('research_role') or 'general'):
+            focus = current.get('role_focus')
+        preferences = (_source_preferences(draft) if not request.restore_recommendations else
+                       {'added': [], 'removed': [], 'explicit_empty': False})
+        topics = decision_topics(current, role, focus or [])
+        generated = suggested_outline(current, role, topics, focus or [])
+        recommendations, preparation, gaps = suggest_sources(current, role, topics) if current['query'].strip() else ([], [], [])
+
+        before = _outline_nodes(current)
+        previously_generated = set(previous.get('generated_outline', []))
+        preserved = [node for node in before if plan_hash(node) not in previously_generated]
+        existing_titles = {node['title'] for node in preserved}
+        room = 100 - _outline_count(preserved)
+        new_nodes = []
+        preserve_outline = (request.restore_recommendations and role == (current.get('research_role') or 'general')
+                            and (focus or []) == (current.get('role_focus') or []))
+        if preserve_outline:
+            outline = before
+        else:
+            for node in generated:
+                size = _outline_count([node])
+                if node['title'] not in existing_titles and len(new_nodes) + len(preserved) < 20 and size <= room:
+                    new_nodes.append(node)
+                    room -= size
+            outline = new_nodes + preserved
+
+        attached = {item['platform'] for item in draft.get('provided_materials', [])}
+        selected = [] if preferences['explicit_empty'] else [
+            item['id'] for item in recommendations if item['id'] not in preferences['removed']
+        ]
+        selected = list(dict.fromkeys([*selected, *preferences['added'], *(sorted(attached))]))
+        scoped = {identity: domains for identity, domains in (current.get('source_domains') or {}).items() if identity in selected}
+        result = DraftPlan.model_validate({
+            **current, 'research_role': role if role != 'general' or current.get('research_role') else None,
+            'role_focus': focus, 'outline': [node['title'] for node in outline], 'outline_tree': outline or None,
+            'sources': selected, 'source_domains': scoped or None,
+        })
+        if current.get('outline_tree') is None and outline == before:
+            result = result.model_copy(update={'outline_tree': None})
+        planning = {
+            'basis_hash': _role_basis(result.model_dump()),
+            'generated_outline': previous.get('generated_outline', []) if preserve_outline else [plan_hash(node) for node in new_nodes],
+            'recommendations': recommendations, 'preparation': preparation, 'gaps': gaps,
+        }
+        sources_before = current['sources']
+        preview = {
+            'expected_version': draft['version'], 'expected_hash': draft['plan_hash'],
+            'research_role': role, 'role_focus': focus, 'restore_recommendations': request.restore_recommendations,
+            'outline': {'before': before, 'after': outline, 'added': [node['title'] for node in new_nodes if node not in before],
+                        'removed': [node['title'] for node in before if node not in outline]},
+            'platforms': {'before': sources_before, 'after': selected, 'added': [item for item in selected if item not in sources_before],
+                          'removed': [item for item in sources_before if item not in selected]},
+            'recommendations': recommendations, 'preparation': preparation, 'gaps': gaps,
+            'explicit_empty': preferences['explicit_empty'], 'already_confirmed': bool(draft.get('launch')),
+        }
+        preview['preview_hash'] = plan_hash({'draft_id': draft['draft_id'], 'preview': preview, 'plan': result.model_dump(),
+                                             'preferences': preferences, 'planning': planning})
+        return preview, result, preferences, planning
+
+    def preview_role(self, draft_id, request: RolePreviewRequest):
+        with self.store.lock:
+            return self._role_preview(self.get(draft_id), request)[0]
+
+    def apply_role(self, draft_id, request: RoleApplyRequest):
+        with self.store.lock, self.store.db:
+            prior = self.get(draft_id)
+            preview, plan, preferences, planning = self._role_preview(prior, request)
+            if request.preview_hash != preview['preview_hash']:
+                raise NativeConflict('Role proposal changed; review the new differences.')
+            manual = set(prior['manual_fields'])
+            manual.update(('research_role', 'role_focus'))
+            if request.restore_recommendations:
+                manual.discard('sources')
+            row = self._row(draft_id, prior['version'] + 1, plan, manual, prior['created_at'],
+                            sources_explicit=bool(preferences['explicit_empty'] or plan.sources))
+            row.update(role_source_preferences=preferences, role_planning=planning)
+            self._retain_materials(row, prior)
             self._insert(row)
         return self.get(draft_id)
 

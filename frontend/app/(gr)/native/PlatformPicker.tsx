@@ -9,11 +9,12 @@ type Props = {
   domains?: Record<string, string[]> | null;
   onDomainsChange?: (value: Record<string, string[]>) => void;
   onManualImport?: () => void;
+  onConfigure?: (platformId: string) => void;
 };
 const filters = {all: '全部', selected: '已选', unselected: '未选'};
 type Filter = keyof typeof filters;
 
-export default function PlatformPicker({state, value, onChange, disabled, domains, onDomainsChange, onManualImport, expanded = false}: Props) {
+export default function PlatformPicker({state, value, onChange, disabled, domains, onDomainsChange, onManualImport, onConfigure, expanded = false}: Props) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const {inventory, error, loading, refresh} = state;
@@ -65,6 +66,9 @@ export default function PlatformPicker({state, value, onChange, disabled, domain
                 <input type="checkbox" aria-describedby={statusId} className="mt-1" checked={selected} onChange={event => onChange(event.target.checked ? [...value, platform.id] : value.filter(id => id !== platform.id))}/>{platform.label}
               </label>
               <p id={statusId} className="mt-2 text-xs text-ink/75">{platformPlanReadiness(platform, domains?.[platform.id])}</p>
+              {onConfigure && platform.implemented && !platform.explicit_domains_required && !platform.manual_import_implemented &&
+                ['unconfigured', 'login_required', 'unavailable', 'authorization_expired'].includes(platform.state) &&
+                <button type="button" onClick={() => onConfigure(platform.id)} className="mt-1 inline-flex min-h-8 items-center text-xs text-rubric underline underline-offset-4">配置 {platform.label}</button>}
               <details className="mt-2 text-xs text-ink/65"><summary className="cursor-pointer underline-offset-4 hover:underline">内容范围与接入帮助</summary>
                 <p className="mt-2 leading-relaxed">{platform.content_scope}</p>
                 <p className="mt-1 leading-relaxed">{platform.note}</p>

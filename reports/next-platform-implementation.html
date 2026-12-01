@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调研平台配置与检测验收</title>
+<style>
+  body { max-width: 66rem; margin: 3rem auto; padding: 0 1rem; font: 16px/1.65 system-ui, sans-serif; color: #243132; background: #fbfaf7; }
+  h1, h2 { line-height: 1.25; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { padding: .55rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d9ddda; }
+  th { color: #174e48; }
+  pre { overflow: auto; padding: .8rem; background: #edf0eb; }
+  a { color: #17574e; }
+  .table { overflow-x: auto; }
+</style>
+<main>
+  <h1>调研平台配置与检测验收</h1>
+  <p>配置中心沿用原生来源目录。保存、授权引导和采样检测有独立状态。连接记录绑定本地配置版本，公开接口和数据库记录不包含密钥或令牌。已固定研究任务的连接版本和适配器配置在工作进程启动时传入，重连与检查均由用户发起。</p>
+
+  <h2>渠道与读取能力</h2>
+  <div class="table"><table>
+    <thead><tr><th>渠道</th><th>配置与授权</th><th>检测范围及操作上限</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub</td><td>匿名 REST。GraphQL Discussion 可启用、断开，授权由 GitHub 官方页面及本机 <code>RESEARCH_GITHUB_TOKEN_FILE</code> 提供。</td><td>公开仓库搜索、README，凭据可用时另测 Discussion 搜索与正文。最多 4 次 HTTP。</td></tr>
+      <tr><td>Google Patents</td><td>在设置启用公开路线，可沿用后台显式配置的代理。</td><td>搜索、摘要、权利要求分别记录。最多 2 次 HTTP。</td></tr>
+      <tr><td>EPO OPS</td><td>官方免费账号、免费确认及后台 <code>RESEARCH_EPO_OPS_CONFIG</code> 引用。</td><td>官方鉴权、搜索、摘要以及同公开号可用的权利要求和说明书。最多 6 次 HTTP。</td></tr>
+      <tr><td>抖音</td><td>官方开放平台应用，需要获批视频垂搜权限、有效凭据和免费确认。后台 <code>RESEARCH_DOUYIN_OFFICIAL_CONFIG</code> 引用保持独立。</td><td>搜索和基础信息。最多 1 次 HTTP。正文、字幕和媒体均无自动检测路径。</td></tr>
+      <tr><td>OpenAlex</td><td>匿名官方接口。</td><td>搜索和可用摘要。最多 2 次 HTTP。</td></tr>
+      <tr><td>YouTube</td><td>固定 yt-dlp 本机依赖，匿名读取。</td><td>搜索与简介，最多 2 次工具操作。工具内部 HTTP 次数不详，字幕和视频媒体未接入。</td></tr>
+      <tr><td>B站、小红书、知乎、X</td><td>展示多个现有适配器的本机依赖、配置引用和内容范围。</td><td>本轮没有可核实的官方会话交接或设置内样本检测。需现有后台配置及独立渠道验收。</td></tr>
+      <tr><td>普通网页、微信公众号</td><td>原有网页检索、公开文章发现及读取。</td><td>保留现有读取范围。普通网页的检索方式仍随已有 Codex/API 执行入口变化，没有单独的设置页探针。</td></tr>
+      <tr><td>Espacenet、WIPO、国家知识产权局</td><td>前两者保留已有的公开 HTML 手动导入。国家知识产权局没有专用接口。</td><td>按人工提供资料标记出处，平台端检索、账户及可读性需另行验收。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>预期与结果</h2>
+  <div class="table"><table>
+    <thead><tr><th>场景</th><th>预期</th><th>离线结果</th></tr></thead>
+    <tbody>
+      <tr><td>持久化与授权</td><td>保存维持待验证，打开官网仍等待用户操作。</td><td>通过。重读数据库保留配置和历史检查，具备有效响应的官方探针才完成授权验证。</td></tr>
+      <tr><td>失败与预算</td><td>按能力反馈结果，拒绝重复运行，支持取消。</td><td>通过。模拟 Google Patents、GitHub、OPS、抖音、OpenAlex 和 YouTube 响应保留范围和计数。模拟拒绝、过期、重置和取消。</td></tr>
+      <tr><td>运行保护</td><td>断开只对后续任务生效，活动任务应受到保护。</td><td>通过。模拟活跃任务拒绝断开。任务完成后可断开。GitHub 匿名 REST 仍可使用。</td></tr>
+      <tr><td>凭据边界</td><td>设置请求走版本和确认字段，状态不返回凭据或完整的本机路径。</td><td>通过。验证拒绝包含未知密钥字段的请求，检查返回和 SQL 数据，以及工作进程输入与公开任务快照的边界。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>复现与证据</h2>
+  <p>6 项平台连接回归通过，既有平台、选择、专利、GitHub 和抖音测试通过。在项目根运行下列命令复现。连接测试使用临时 SQLite、ASGI 和模拟 HTTP，防护器拒绝真实网络。</p>
+  <pre>.venv/Scripts/python.exe tests/testing_native_platform_connections.py -v</pre>
+  <p>在设置打开「调研平台」，选择 Google Patents，保存后确认加载待验证状态。点击检测后核对样本、次数和历史。授权渠道可先保存配置并查看官方步骤，回到设置页发起检测。涉及真实平台的验证须由已知免费范围和授权账户执行。<a href="../tests/testing_native_platform_connections.py">离线回归源码</a> · <a href="../docs/native-platforms.md">本机配置说明</a></p>
+
+  <h2>剩余验收</h2>
+  <p><strong>未完成 · 影响真实连通性验收</strong> 本轮验证使用模拟响应。实际平台授权、限流、样本访问及浏览器侧验收需在真实用户许可和配额下完成。现有后台凭据引用仍由部署方管理，系统没有保存新令牌的表单。B站、小红书、知乎和 X 尚需官方会话交接及独立探针。图片、截图、字幕和视频画面分别由对应证据能力验收。</p>
+</main>
+</html>

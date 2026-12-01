@@ -217,6 +217,9 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                                    'hard_conditions', 'exclusions', 'language')}
     if plan.get('outline_tree'):
         user_requirements['outline_tree'] = plan['outline_tree']
+    for field in ('research_role', 'role_focus'):
+        if field in plan:
+            user_requirements[field] = plan[field]
     user_requirements['selected_sources'] = [platform_label(source) for source in plan['sources']]
     if recovery_selection is not None:
         user_requirements['continuation_coverage'] = [
@@ -932,13 +935,15 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
 
 async def execute(request, event, **factories):
     from .native_dispatch import DispatchGate
+    from .native_platform_config import use_platform_configurations
     from .native_report_branches import ReportBranches
     plan = NativePlan.model_validate(request['plan'])
     branches = ReportBranches(event)
     root = branches.add(plan.query, 'root')
     async with DispatchGate(os.environ.get('RESEARCH_NATIVE_CONTROL_FILE'), event) as gate:
-        with branches.scope(root):
-            return await _execute(request, branches.event, gate=gate, branches=branches, **factories)
+        with branches.scope(root), use_platform_configurations(request.get('platform_configurations', {})):
+            public_request = {key: value for key, value in request.items() if key != 'platform_configurations'}
+            return await _execute(public_request, branches.event, gate=gate, branches=branches, **factories)
 
 
 async def main():

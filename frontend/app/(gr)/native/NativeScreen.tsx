@@ -40,6 +40,7 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  const [versions,setVersions]=useState<ResearchTaskVersion[]>([]);
  const platformState = useNativePlatformInventory();
  const coverageDisclosure = useRef<HTMLDetailsElement>(null);
+ const [coverageOpen, setCoverageOpen] = useState(false);
  const lock=useRef(false);
  useEffect(()=>{let disposed=false;setLoading(true);setError('');setPlan(null);setTask(null);
    const load=async()=>{try{if(taskId){if(!idPattern.test(taskId))throw Error('任务编号无效。');const row=await api('/api/native/tasks/'+taskId);if(!disposed)setTask(current=>acceptNativeTask(current,row))}else if(planId){if(!idPattern.test(planId))throw Error('方案编号无效。');const row=await api('/api/native/plans/'+planId);if(!disposed){setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});setReportType(row.plan.report_type)}}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)setLoading(false)}};
@@ -69,23 +70,23 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  const coverage=task?nativeCoverage(task.plan.sources,task.events,task.sources,task.status,task.report):[];
  const failure=task&&(task.error||['failed','interrupted'].includes(task.status))?nativeTaskFailure(task):null;
  const incompleteChannels=coverage.filter(row=>row.failures.some(event=>event.fatal===false)).length;
- const latestReportEvent = task?.events.filter(event => event.event === 'report').at(-1);
  function showCoverage() {
    const details = coverageDisclosure.current;
    if (!details) return;
    details.open = true;
+   setCoverageOpen(true);
    const summary = details.querySelector('summary');
    summary?.focus({preventScroll: true});
-   summary?.scrollIntoView({block: 'nearest'});
+   summary?.scrollIntoView({block: 'nearest', behavior: 'instant'});
  }
  if(task)return <main className="mx-auto w-full max-w-[1800px] px-3 py-3 sm:px-5">
    <header className="mb-3 flex min-w-0 flex-wrap items-center gap-3 border-b border-ink/20 pb-3"><Link href={taskNode?nodeHref(taskNode):'/native/projects'} className="shrink-0 text-xs text-ink/60">← 项目画布</Link><h1 title={task.plan.query} className="min-w-0 flex-1 truncate font-display text-xl">{nativeReportTitle(task.report,task.plan.query,task.node?.title)}</h1><span role="status" className="text-xs text-ink/55">{statusNames[task.status]||'状态待确认'}</span>{taskNode&&versions.length>0&&<select aria-label="报告版本" className="max-w-40 border border-ink/20 bg-transparent px-2 py-1 text-xs" value={task.task_id} onChange={e=>navigateResearch(taskHref(e.target.value,taskNode))}>{versions.map(v=><option key={v.task_id} value={v.task_id}>版本 {v.version}{v.has_report?'':' · '+(statusNames[v.status]||'未成文')}</option>)}</select>}{canPauseNativeTask(task.status)&&<button disabled={busy} onClick={()=>void control('pause')} className="border border-ink/25 px-3 py-1.5 text-xs">暂停</button>}{canResumeNativeTask(task.status)&&<button disabled={busy} onClick={()=>void control('resume')} className="border border-ink/25 px-3 py-1.5 text-xs">继续</button>}{liveNativeTask(task.status)&&<button disabled={busy} onClick={cancel} className="border border-ink/25 px-3 py-1.5 text-xs">停止</button>}</header>
    <ErrorNotice issue={error}/>{failure&&<><ErrorNotice issue={{message:failure.message}}/>{failure.detail&&<p className="mt-2 text-xs text-ink/60">{failure.detail}</p>}</>}
-   {task.report && latestReportEvent?.quality?.status === 'needs_revision' && <p role="status" className="mb-3 border-l-2 border-rubric/60 py-1.5 pl-3 text-sm text-rubric">报告需要复核。请在采用结论前核对正文引用和来源覆盖。</p>}
    {!!incompleteChannels&&['queued','running','completed'].includes(task.status)&&<p role="status" className="mb-3 text-xs text-ink/60">{task.status==='completed'?'报告已生成，'+incompleteChannels+' 个渠道仍有资料缺口。':incompleteChannels+' 个渠道未完成，调研继续。'}详情见研究过程与来源覆盖。</p>}
    {['failed','interrupted','cancelled'].includes(task.status)&&<button className="mb-3 text-xs text-rubric underline underline-offset-4" disabled={busy} onClick={continueResearch}>保留资料并准备继续</button>}
-   <NativeReport key={task.task_id} task={task} onCoverage={showCoverage}/>
-   <div className="mt-5 flex flex-wrap items-start gap-6 text-xs text-ink/70"><NativeReportCoverage key={task.task_id} disclosure={coverageDisclosure} rows={coverage} inventory={platformState.inventory} sourceCount={task.sources.length}/><details className="min-w-0 flex-1 basis-64"><summary className="cursor-pointer font-medium text-ink">已确认方案</summary><p className="mt-3 max-w-3xl whitespace-pre-wrap leading-relaxed">{task.plan.query}</p><Constraints plan={task.plan}/><div className="mt-4"><ResearchOutline outline={task.plan.outline} tree={task.plan.outline_tree} compact/></div><p className="mt-3">{task.plan.sources.length ? task.plan.sources.map(nativePlatformName).join(' · ') : '未选择在线检索平台'} · {modes[task.plan.report_type]} · {task.model}</p><ConfirmedDomains domains={task.plan.source_domains}/></details></div>
+   <NativeReport key={task.task_id} task={task} onCoverage={showCoverage} coverageOpen={coverageOpen}
+     coverage={<NativeReportCoverage disclosure={coverageDisclosure} rows={coverage} inventory={platformState.inventory} sourceCount={task.sources.length} onToggle={setCoverageOpen}/>}/>
+   <details className="mt-5 min-w-0 text-xs text-ink/70"><summary className="cursor-pointer font-medium text-ink">已确认方案</summary><p className="mt-3 max-w-3xl whitespace-pre-wrap leading-relaxed">{task.plan.query}</p><Constraints plan={task.plan}/><div className="mt-4"><ResearchOutline outline={task.plan.outline} tree={task.plan.outline_tree} compact/></div><p className="mt-3">{task.plan.sources.length ? task.plan.sources.map(nativePlatformName).join(' · ') : '未选择在线检索平台'} · {modes[task.plan.report_type]} · {task.model}</p><ConfirmedDomains domains={task.plan.source_domains}/></details>
    {task.report&&task.provider==='api'&&<details className="mt-5 border-t border-ink/15 pt-4 text-sm"><summary className="cursor-pointer">继续讨论报告</summary><ReportConversation key={'chat-'+task.task_id} taskId={task.task_id}/></details>}
  </main>;
  return <main className="mx-auto max-w-[1100px] px-5 py-7 sm:px-8">

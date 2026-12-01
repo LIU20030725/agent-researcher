@@ -18,7 +18,7 @@ function load(file) {
 }
 
 (async () => {
-  const {renderNativeReport, standaloneNativeReport, sourceLookup, publicSourceUrl} = load('lib/research/nativeReport.ts');
+  const {renderNativeReport, standaloneNativeReport, sourceLookup, publicSourceUrl, nativeReportFilename} = load('lib/research/nativeReport.ts');
   const sources = [{url: 'https://example.org/original', aliases: ['https://example.org/alias'], observations: [{url: 'https://example.org/read-version'}],
     title: '<img src=x onerror=alert(1)> Original', platform: 'web', read_depth: 'partial_text', content: '</p><script>alert(1)</script> original evidence'},
     {url: 'javascript:alert(1)', title: '<script>bad</script>', content: '<iframe src="https://evil.invalid"></iframe>'}];
@@ -45,6 +45,18 @@ function load(file) {
   assert(exported.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("default-src 'none'"));
   assert.equal(exported.querySelectorAll('article h1,article h2,article h3,article h4').length, 5);
   assert(exported.querySelector('.sources').textContent.includes('original evidence'));
+  const table = await renderNativeReport('# 设备选型\n\n## 成本\n\n| 方案 | 一次投入 | 长期成本 | 依据 |\n| --- | --- | --- | --- |\n| 边缘 | 100 | 200 | [测量](https://example.org/alias) |', sources, '', '设备选型');
+  const quality = {status: 'needs_revision', requirement_coverage: [{kind:'requirement', text:'成本 <script>alert(1)</script>', status:'partial',
+    reason:'incomplete_or_uncited', locations:[{heading_index:1,heading:'成本',excerpt:'<img src=x> 200',source_urls:['https://example.org/alias','javascript:alert(1)']}]}]};
+  const withTable = new DOMParser().parseFromString(standaloneNativeReport('设备选型', table.html, table.headings, sources, {model:'fixture',status:'已完成',quality}), 'text/html');
+  assert.match(withTable.querySelector('.native-table-hint').textContent, /横向滑动/);
+  assert.equal(withTable.querySelector('.native-table-scroll').tabIndex, 0);
+  assert.equal(withTable.querySelectorAll('thead th[scope="col"]').length, 4);
+  assert.equal(withTable.querySelector('.report-requirements a[href="#native-section-1"]').textContent, '一、成本');
+  assert.equal(withTable.querySelectorAll('.report-requirements a[href="#source-1"]').length, 1);
+  assert.equal(withTable.querySelectorAll('.report-requirements script,.report-requirements img,.report-requirements [href^="javascript:"]').length, 0);
+  assert.equal(nativeReportFilename('# 设备:选型 / 验证建议', '详尽的完整问题', '完整的项目名', '2026-12-01T06:00:00Z', 'html'), '设备 选型 验证建议-2026-12-01.html');
+  assert.equal(nativeReportFilename('', '长'.repeat(100), undefined, '2026-12-01', 'pdf'), '长'.repeat(32) + '-2026-12-01.pdf');
   const {renderControlledDiagram, prepareControlledDiagrams} = load('lib/research/nativeDiagram.ts');
   const graph = {kind: 'flow', title: '根据资料整理', nodes: [{id: 'a', label: '<script>alert(1)</script>'}, {id: 'b', label: '结果'}], edges: [{from: 'a', to: 'b', label: '</svg><img src=x onerror=alert(1)>'}], source_urls: ['https://example.org/alias']};
   for (const kind of ['flow', 'mindmap', 'architecture']) {

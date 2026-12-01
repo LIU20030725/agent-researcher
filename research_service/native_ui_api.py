@@ -13,11 +13,13 @@ MAX_BODY_BYTES = 8 * 1024 * 1024
 MAX_RESPONSE_BYTES = 32 * 1024 * 1024
 IDENTITY = r'[a-f0-9]{32}'
 ASSET = r'[a-f0-9]{64}'
+PLATFORM = r'[a-z][a-z0-9_]{0,63}'
 
 GET_ROUTES = (
     r'/health',
     r'/api/(?:codex/status|sources|quota|clarification-recovery)',
-    r'/api/native/(?:api-status|platforms|dependencies|library|drafts)',
+    r'/api/native/(?:api-status|platforms|dependencies|library|drafts|research-roles)',
+    rf'/api/native/platforms/{PLATFORM}/(?:connection|(?:login|checks)/{IDENTITY})',
     rf'/api/native/(?:plans|tasks|drafts|turns|report-turns|images)/{IDENTITY}',
     rf'/api/native/nodes/{IDENTITY}(?:/tree)?',
     rf'/api/native/drafts/{IDENTITY}/turns',
@@ -31,7 +33,8 @@ POST_ROUTES = (
     r'/api/(?:codex/research|research|clarifications)',
     r'/api/native/(?:plans|drafts|categories|nodes)',
     rf'/api/native/(?:plans|drafts)/{IDENTITY}/start',
-    rf'/api/native/drafts/{IDENTITY}/(?:update|project|turns|patent-imports)',
+    rf'/api/native/drafts/{IDENTITY}/(?:update|project|turns|patent-imports|role-preview|role-apply)',
+    rf'/api/native/platforms/{PLATFORM}/(?:connection|login|checks|disconnect|checks/{IDENTITY}/cancel)',
     rf'/api/native/drafts/{IDENTITY}/patent-imports/{IDENTITY}/remove',
     rf'/api/native/turns/{IDENTITY}/(?:cancel|apply)',
     rf'/api/native/report-turns/{IDENTITY}/cancel',

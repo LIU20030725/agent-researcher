@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 from .native_context import eligible_saved_source
-from .native_drafts import DraftPlan, normalize_draft_patch
+from .native_drafts import DraftPlan, carry_role_metadata, normalize_draft_patch
 from .native_research import NativeConflict, plan_hash
 from .storage import now
 from .native_recovery import ContinuationRetrieval, validate_retrieval
@@ -333,13 +333,14 @@ class NativeProjects:
             raise NativeConflict('Select a fixed task belonging to this node first.')
         return self.native.get(candidates[-1]['task_id'])
 
-    def _manual(self, task, only=None):
+    def _draft_for_task(self, task):
         frozen = self.native.get_plan(task['plan_id'])
         draft_id = task.get('draft_id') or frozen.get('draft_id')
         version = task.get('draft_version') or frozen.get('draft_version')
-        if not draft_id:
-            return []
-        fields = self.drafts.get(draft_id, version)['manual_fields']
+        return self.drafts.get(draft_id, version) if draft_id else {}
+
+    def _manual(self, task, only=None):
+        fields = self._draft_for_task(task).get('manual_fields', [])
         return [field for field in fields if only is None or field in only]
 
     @staticmethod
@@ -347,9 +348,11 @@ class NativeProjects:
         if any(field in patch and patch[field] != base['plan'].get(field) for field in manual):
             raise NativeConflict('Inherited manual choices are protected; change them in the user preview.')
 
-    def _new_draft(self, node_id, plan, metadata=None, manual_fields=None):
+    def _new_draft(self, node_id, plan, metadata=None, manual_fields=None, based_on=None):
         self._read('native_nodes', node_id)
         draft = self.drafts._row(uuid.uuid4().hex, 1, DraftPlan.model_validate(plan), manual_fields or [], now())
+        if based_on:
+            carry_role_metadata(draft, based_on)
         self.drafts._insert(draft)
         self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata or {}, ensure_ascii=False)))
         return self.drafts.get(draft['draft_id'])
@@ -473,7 +476,7 @@ class NativeProjects:
                      'error_code', 'fatal') if key in event}
                     for event in base.get('events', []) if event.get('event') in ('platform_status', 'search_completed', 'source_failed')]
                 metadata['context'] = {'kind': 'redo', 'inputs': [snapshot], 'retrieval': selection.model_dump()}
-            draft = self._new_draft(node_id, candidate_plan, metadata, manual)
+            draft = self._new_draft(node_id, candidate_plan, metadata, manual, based_on=self._draft_for_task(base))
             return {'node': self._summary(node), 'draft': draft}
 
     def draft_link(self, draft_id):
@@ -583,6 +586,7 @@ class NativeProjects:
             if retrieval is not None:
                 metadata['context']['retrieval'] = retrieval
             draft = self.drafts._row(uuid.uuid4().hex, 1, plan, manual, now())
+            carry_role_metadata(draft, self._draft_for_task(base))
             self.drafts._insert(draft)
             if node_id:
                 self.store.db.execute('INSERT INTO native_node_drafts VALUES (?,?,?)', (draft['draft_id'], node_id, json.dumps(metadata, ensure_ascii=False)))
@@ -623,7 +627,8 @@ class NativeProjects:
             metadata = {'kind': 'summary', 'base_task_id': base['task_id'], 'status': 'ready_for_confirmation', 'context': {'kind': 'summary', 'inputs': snapshots}}
             if 'query' in request.patch and request.patch['query'] != base['plan']['query']:
                 raise NativeConflict('A summary is a new version of the same research question.')
-            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains', 'hard_conditions', 'exclusions'})
+            manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language',
+                                         'source_domains', 'hard_conditions', 'exclusions', 'research_role', 'role_focus'})
             self._protect_inherited(base, request.patch, manual)
-            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual)
+            draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual, based_on=self._draft_for_task(base))
             return {'node': self._summary(node), 'draft': draft, 'summary': metadata}

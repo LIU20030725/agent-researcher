@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>调研角色实施与验证</title>
+  <style>
+    :root { color-scheme: light dark }
+    body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; font: 15px/1.65 system-ui, sans-serif }
+    table { border-collapse: collapse; width: 100% }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, CanvasText 22%, Canvas); padding: .55rem }
+    code { overflow-wrap: anywhere }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>调研角色实施与验证</h1>
+    <p>方案预览把角色放在深度上方。用户可选择一个主角色，调整本次关注，检查层级提纲、平台初选理由和准备项。明确的研究目的和要求决定重心。已有提纲的章节保留，已生成章节随角色重算。接受修订时校验草稿版本、计划指纹及差异指纹，新增一个草稿版本。开始研究仍需要单独确认固定方案。</p>
+    <table>
+      <thead><tr><th scope="col">检查</th><th scope="col">已观察到的结果</th></tr></thead>
+      <tbody>
+        <tr><td>五角色、同角色不同决定</td><td>同题各角色的首要章节不同，技术、价格与已有章节仍在。采购比价先核对同配置与总成本，替换先核对接口、迁移与验收。市场社媒题记录从触达至成交的证据缺口。</td></tr>
+        <tr><td>平台与资料准备</td><td>保留手动加选、移除及明确清空。恢复推荐经过差异预览。专利账号配置、手动导入、法律状态等分别给出准备动作或缺口。首轮预选依据现有离线能力，联网覆盖由每次实际运行记录确认。</td></tr>
+        <tr><td>版本和入口</td><td>真实 ASGI、隔离 SQLite 和实际 MCP 工具参数验证通过。旧方案缺省字段及指纹保持原样。错误或过期差异被拒绝，原启动任务和固定方案保持历史关联。测试只在最后显式启动步骤进入一次挂起的模拟工作器。旧草稿与 Web 对话的专项回归通过。</td></tr>
+        <tr><td>桌面与窄屏</td><td>在独立服务上用 Edge 从「新建研究」开始，验证桌面角色位置、取消保留原版本、关注项接受。在 390px 宽度验证专利准备、固定确认按钮及清空后切换刷新。浏览器记录没有启动、对话派发、探测、外网请求或 JavaScript 错误。TypeScript 检查通过。</td></tr>
+      </tbody>
+    </table>
+    <h2>复现与边界</h2>
+    <ul>
+      <li>运行 <code>.venv\Scripts\python.exe tests/testing_native_roles.py</code>、<code>tests/testing_native_drafts.py</code> 和 <code>tests/testing_native_chat.py</code>。</li>
+      <li>启动隔离版 Web 与 API 后运行 <code>node tests/testing_native_roles_ui.cjs</code>。浏览器脚本支持 <code>RESEARCH_ROLE_TEST_URL</code>、<code>RESEARCH_TEST_PLAYWRIGHT</code> 和 <code>RESEARCH_TEST_BROWSER</code>。</li>
+      <li>角色选项和首轮平台预览使用规则生成。复杂课题的具体章节与补证路线可继续由现有规划对话细化。本轮覆盖 MCP 工具传输和独立 Web 交互，真实 Codex 桌面宿主、平台连通性和生效后研究质量留在各自的运行验收。</li>
+    </ul>
+  </main>
+</body>
+</html>

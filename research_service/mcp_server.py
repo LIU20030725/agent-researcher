@@ -14,6 +14,7 @@ from .native_platforms import NativeSource
 from .native_images import FetchNativeImage, DiscoverNativeImages
 from .native_report_visuals import SaveReportVisuals
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
+from .native_roles import RolePreviewRequest
 from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput, ProjectStorageInput
 from .native_preview import preview_links
 
@@ -98,6 +99,18 @@ def cancel_native_image(image_request_id: str):
 def get_native_platforms():
     """Read the full native platform inventory and implemented scope. This never probes connectivity or claims live availability."""
     return request('/api/native/platforms')
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def get_native_research_roles():
+    """Read available planning roles and focus options without changing a plan or querying sources."""
+    return request('/api/native/research-roles')
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def preview_native_draft_role(draft_id: str, preview: RolePreviewRequest):
+    """Show a proposed role change for the current saved draft. Use the plan UI to accept it."""
+    return request('/api/native/drafts/' + native_id(draft_id) + '/role-preview', preview.model_dump(exclude_unset=True))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False))

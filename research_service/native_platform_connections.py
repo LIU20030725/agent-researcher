@@ -1,0 +1,451 @@
+"""Service-owned platform settings and redacted connection, login and check records."""
+import asyncio
+from dataclasses import asdict, dataclass
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+from uuid import uuid4
+
+from .bilibili import SourceError
+from .native_douyin_official import external_configuration
+from .native_github_content import external_token
+from .native_patents import OPSConfig
+from .native_platform_checks import PROBES, PlatformProbe
+from .native_platform_config import use_platform_configurations
+from .patents_public import PublicPatentConfig
+from .storage import now
+
+
+@dataclass(frozen=True)
+class ConnectionRoute:
+    kind: str
+    title: str
+    reference: str | None = None
+    official_url: str | None = None
+    free_confirmation: bool = False
+
+
+MANAGED = {
+    'github': ConnectionRoute('official_api', 'GitHub Discussions 官方 GraphQL', 'RESEARCH_GITHUB_TOKEN_FILE',
+                             'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens'),
+    'google_patents': ConnectionRoute('public_web', 'Google Patents 公开检索'),
+    'epo_ops': ConnectionRoute('official_api', 'EPO OPS 官方免费账号接口', 'RESEARCH_EPO_OPS_CONFIG',
+                              'https://developers.epo.org/', True),
+    'douyin': ConnectionRoute('official_api', '抖音开放平台视频垂搜', 'RESEARCH_DOUYIN_OFFICIAL_CONFIG',
+                             'https://developer.open-douyin.com/', True),
+}
+
+SETUP = {
+    'web': '公开网页使用当前模型入口支持的检索方式。平台页无法独立测试模型侧搜索。',
+    'bilibili': '原生研究当前使用已固定版本的 MediaCrawler 和平台专用授权会话。由后台部署配置 RESEARCH_MEDIACRAWLER_CONFIG；应用尚无官方会话接管。',
+    'xiaohongshu': '由后台通过 RESEARCH_MEDIACRAWLER_CONFIG 配置固定版本的 MediaCrawler 与平台专用授权会话。应用尚无可验证的网页登录交接。可在方案中提供公开资料。',
+    'zhihu': '由后台通过 RESEARCH_MEDIACRAWLER_CONFIG 配置固定版本的 MediaCrawler 与平台专用授权会话。应用尚无可验证的网页登录交接。可在方案中提供公开资料。',
+    'x': '当前适配器需要后台明确配置 RESEARCH_X_ACCOUNTS_DB 指向已有授权账号库；应用尚无官方授权交接。可在方案中提供公开资料。',
+    'youtube': '安装项目固定的 yt-dlp 可选依赖。匿名路线可检测公开搜索和简介，视频、字幕、评论与媒体下载均未接入。',
+    'github': '公开仓库、Issue 和 Release 使用匿名 REST。Discussion 使用已配置的最小权限令牌，从后台文件引用读取。',
+    'google_patents': '公开搜索与单篇摘要、权利要求，不需要账号。后台已有的可选代理仍由部署方维护。',
+    'epo_ops': '在 EPO 官方门户注册免费账号并准备已授权的应用凭据，由后台配置文件引用指定。接口验证消耗免费请求额度。',
+    'douyin': '在抖音开放平台确认应用获批 aweme.dy.video_search，后台提供有效 client token、设备标识和配额确认。只读搜索与基础信息。',
+    'espacenet': '可从方案导入用户保存的公开 HTML，记录用户提供的出处。',
+    'wipo': '可从方案导入用户保存的公开 HTML，记录用户提供的出处。',
+    'cnipa': '当前没有可执行的站内查询或账号接入。可在方案中提供允许读取的资料。',
+}
+
+PROBE_LIFETIME = timedelta(hours=24)
+LOGIN_LIFETIME = timedelta(minutes=30)
+class ConnectionError(ValueError):
+    def __init__(self, code, status=409):
+        super().__init__(code)
+        self.code = code
+        self.status = status
+
+
+def _read_legacy(platform):
+    if platform == 'github':
+        return external_token(), None
+    if platform == 'google_patents':
+        try:
+            return asdict(PublicPatentConfig.from_env()), None
+        except ValueError:
+            return {'enabled': False, 'proxy': None}, 'invalid_local_configuration'
+    if platform == 'epo_ops':
+        config = OPSConfig.from_env()
+        return asdict(config) if config.ready() else {}, None
+    try:
+        config = external_configuration()
+        config.pop('client_token_file', None)
+        return config, None
+    except SourceError as exc:
+        return None, 'token_expired' if exc.status == 'expired' else None
+
+
+def _stamp(path):
+    try:
+        if path and Path(path).is_absolute():
+            info = Path(path).stat()
+            return (info.st_ino, info.st_size, info.st_mtime_ns)
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def _reference_revision(platform):
+    if platform == 'google_patents':
+        return hashlib.sha256(json.dumps([os.getenv('PATENTS_PUBLIC_ENABLED'), os.getenv('PATENTS_PUBLIC_PROXY')]).encode()).hexdigest()
+    route = MANAGED.get(platform)
+    if not route or not route.reference:
+        return None
+    path = os.getenv(route.reference)
+    stamp = [_stamp(path)]
+    if platform == 'douyin' and stamp[0] and stamp[0][1] <= 16384:
+        try:
+            data = json.loads(Path(path).read_text(encoding='utf-8-sig'))
+            stamp.append(_stamp(data['client_token_file']))
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return hashlib.sha256(json.dumps(stamp).encode()).hexdigest() if stamp[0] else None
+
+
+class PlatformConnections:
+    def __init__(self, store, transport=None, youtube_runner=None, timeout=45, active_workers=None):
+        self.store = store
+        self.workers = {}
+        self.transport = transport
+        self.youtube_runner = youtube_runner
+        self.timeout = timeout
+        self.active_workers = active_workers if active_workers is not None else {}
+        with store.lock:
+            store.db.executescript('''
+                CREATE TABLE IF NOT EXISTS native_platform_connections (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS native_platform_jobs (
+                    id TEXT PRIMARY KEY, platform TEXT NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS native_platform_job_lookup ON native_platform_jobs (platform, kind);
+            ''')
+
+    def _record(self, platform):
+        found = self.store.db.execute('SELECT data FROM native_platform_connections WHERE id=?', (platform,)).fetchone()
+        return json.loads(found[0]) if found else {'version': 0, 'enabled': None, 'updated_at': None}
+
+    def _effective(self, platform, record):
+        enabled = record['enabled']
+        if enabled is False:
+            if platform == 'google_patents':
+                return {'enabled': False, 'proxy': None}, None
+            return ({} if platform == 'epo_ops' else None), None
+        config, reason = _read_legacy(platform)
+        if platform == 'google_patents':
+            if enabled is not None and not reason:
+                config = {**config, 'enabled': enabled}
+        return config, reason
+
+    def runtimes(self, platforms):
+        """Resolve referenced secrets in memory only; SQLite stores selection/version only."""
+        with self.store.lock:
+            result = {}
+            for platform in set(platforms) & MANAGED.keys():
+                record = self._record(platform)
+                config, reason = self._effective(platform, record)
+                revision = _reference_revision(platform) if record['enabled'] is not False else None
+                result[platform] = (record, config, reason, revision)
+            return result
+
+    def launch(self, platforms):
+        runtime = self.runtimes(platforms)
+        bindings, configurations = {}, {}
+        with self.store.lock:
+            for platform, (record, config, _, reference_revision) in runtime.items():
+                check = self._latest(platform, 'check')
+                if self._current(check, record, reference_revision) and self._fresh(check) and check['state'] == 'completed':
+                    if check['authorization_state'] in ('denied', 'expired'):
+                        config = {} if platform == 'epo_ops' else None
+                route = MANAGED[platform].kind
+                if platform == 'github':
+                    route = 'anonymous_rest_and_official_graphql' if config else 'anonymous_rest'
+                bindings[platform] = {'version': record['version'], 'route': route}
+                configurations[platform] = config
+        return bindings, configurations
+
+    @staticmethod
+    def _require_platform(platform):
+        from .native_platforms import PLATFORM_IDS
+        if platform not in PLATFORM_IDS:
+            raise ConnectionError('unknown_platform', 404)
+
+    def _latest(self, platform, kind):
+        row = self.store.db.execute('''SELECT data FROM native_platform_jobs WHERE platform=? AND kind=?
+                                      ORDER BY rowid DESC LIMIT 1''', (platform, kind)).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def _job(self, platform, kind, identity):
+        row = self.store.db.execute('SELECT data FROM native_platform_jobs WHERE platform=? AND kind=? AND id=?',
+                                    (platform, kind, identity)).fetchone()
+        if not row:
+            raise ConnectionError('platform_job_not_found', 404)
+        return json.loads(row[0])
+
+    def _write_job(self, job, create=False):
+        with self.store.lock:
+            content = json.dumps(job, ensure_ascii=False)
+            if create:
+                self.store.db.execute('INSERT INTO native_platform_jobs VALUES (?,?,?,?)',
+                                      (job['id'], job['platform'], job['kind'], content))
+                self.store.db.execute('''DELETE FROM native_platform_jobs WHERE platform=? AND kind=? AND id NOT IN
+                                         (SELECT id FROM native_platform_jobs WHERE platform=? AND kind=? ORDER BY rowid DESC LIMIT 20)''',
+                                      (job['platform'], job['kind'], job['platform'], job['kind']))
+            else:
+                self.store.db.execute('UPDATE native_platform_jobs SET data=? WHERE id=?', (content, job['id']))
+            self.store.db.commit()
+
+    @staticmethod
+    def _public(job):
+        return {key: value for key, value in job.items() if key not in ('reference_revision', 'kind')}
+
+    @staticmethod
+    def _current(job, record, reference_revision):
+        return job and job['version'] == record['version'] and job.get('reference_revision') == reference_revision
+
+    @staticmethod
+    def _fresh(check):
+        return check and check.get('finished_at') and datetime.fromisoformat(check['finished_at']) + PROBE_LIFETIME > datetime.now(timezone.utc)
+
+    def decorate(self, row, runtime=None):
+        platform = row['id']
+        route = MANAGED.get(platform)
+        probe = PROBES.get(platform)
+        record, config, reason, reference_revision = runtime or ({'version': 0, 'enabled': None, 'updated_at': None}, None, None, None)
+        authorization = row['authorization_state']
+        if route and route.reference:
+            authorization = 'unverified' if config else 'missing'
+        if reason == 'token_expired':
+            authorization = 'expired'
+        if record['enabled'] is False and platform != 'github':
+            row.update(state='unconfigured', configuration_state='disabled')
+        with self.store.lock:
+            check = self._latest(platform, 'check') if probe else None
+            login = self._latest(platform, 'login') if route and route.official_url else None
+            if not self._current(check, record, reference_revision):
+                check = None
+            active = check and check['state'] == 'checking'
+            fresh = check and check['state'] == 'completed' and self._fresh(check)
+            if login and login['version'] == record['version'] and \
+               self._login_status(login)['state'] == 'waiting_user' and authorization in ('missing', 'unverified'):
+                authorization = 'waiting_user'
+        if fresh and row['state'] == 'ready_unverified':
+            authorization = check['authorization_state'] if check['authorization_state'] != 'unverified' else authorization
+            if authorization == 'denied' and platform != 'github':
+                row['state'] = 'login_required'
+        availability = self._capabilities(row, probe, check if fresh or active else None)
+        row.update(authorization_state=authorization, capability_states=availability,
+                   configuration_reason=reason,
+                   checked_at=check.get('finished_at') if check else None,
+                   check_state='checking' if active else 'completed' if fresh else 'stale' if check and check['state'] == 'completed' else 'unverified',
+                   network_state=check['network_state'] if fresh else 'unverified',
+                   verified=bool(fresh and any(item['state'] == 'available' for item in check['capabilities'].values())))
+        return row
+
+    @staticmethod
+    def _capabilities(row, probe, check):
+        declared = {k: {'state': 'unverified' if val is True else 'unsupported'} for k, val in row['capabilities'].items() if type(val) is bool}
+        declared.setdefault('original_images', {'state': 'unverified' if row['id'] == 'web' else 'unsupported'})
+        for key in ('screenshots', 'subtitles', 'video_frames'):
+            declared.setdefault(key, {'state': 'unsupported'})
+        if probe:
+            declared.update({key: {'state': 'unverified'} for key in probe.capabilities})
+        if check and check['state'] == 'checking':
+            declared.update({key: {'state': 'checking'} for key in probe.capabilities})
+        elif check:
+            declared.update(check['capabilities'])
+        return declared
+
+    def detail(self, platform):
+        from .native_platforms import platform_status
+        self._require_platform(platform)
+        row = platform_status([platform], connections=self)['platforms'][0]
+        route = MANAGED.get(platform)
+        probe = PROBES.get(platform)
+        with self.store.lock:
+            record = self._record(platform)
+            login = self._latest(platform, 'login') if route and route.official_url else None
+            recent = self.store.db.execute('SELECT data FROM native_platform_jobs WHERE platform=? AND kind=? ORDER BY rowid DESC LIMIT 5',
+                                          (platform, 'check')).fetchall() if probe else []
+        return {
+            'platform': row,
+            'connection': {**record, 'configurable': route is not None, 'route': route.kind if route else row.get('access_mode', 'managed_elsewhere'),
+                           'route_label': route.title if route else row['route'], 'reference_name': route.reference if route else None,
+                           'free_confirmation_required': route.free_confirmation if route else False,
+                           'login_available': bool(route and route.official_url),
+                           'setup': SETUP.get(platform, '按照该渠道的读取范围使用；连接状态仅反映本地配置。')},
+            'login': self._login_status(login) if login else None,
+            'probe': {'sample': probe.query, 'accounting': probe.accounting, 'max_operations': probe.maximum,
+                      'adapter_version': probe.adapter_version} if probe else None,
+            'recent_checks': [self._public(json.loads(result[0])) for result in recent],
+        }
+
+    def _ensure_mutable(self, platform, version, *, protect_work=False):
+        record = self._record(platform)
+        if version != record['version']:
+            raise ConnectionError('platform_configuration_changed')
+        if any(not task.done() and identity[0] == platform for identity, task in self.workers.items()):
+            raise ConnectionError('platform_check_running')
+        if protect_work:
+            rows = self.store.db.execute('''SELECT task.id, task.data FROM native_tasks AS task
+                WHERE (json_extract(task.data, '$.status') IN ('queued','running','pausing','paused')
+                       OR json_extract(task.data, '$.worker_cleanup_pending') = 1)
+                AND EXISTS (SELECT 1 FROM json_each(task.data, '$.plan.sources') WHERE value=?)''', (platform,)).fetchall()
+            ids = [row[0] for row in rows]
+            for task_id, worker in self.active_workers.items():
+                if task_id in ids or worker.done():
+                    continue
+                row = self.store.db.execute('SELECT data FROM native_tasks WHERE id=?', (task_id,)).fetchone()
+                if row and platform in json.loads(row[0]).get('plan', {}).get('sources', []):
+                    ids.append(task_id)
+            if ids:
+                raise ConnectionError('platform_in_use')
+        return record
+
+    def _save(self, platform, version, enabled, *, protect_work=False):
+        with self.store.lock:
+            record = self._ensure_mutable(platform, version, protect_work=protect_work)
+            if record['enabled'] is not enabled:
+                record = {'version': version + 1, 'enabled': enabled, 'updated_at': now()}
+                self.store.db.execute('INSERT OR REPLACE INTO native_platform_connections VALUES (?,?)', (platform, json.dumps(record)))
+                self.store.db.commit()
+        return self.detail(platform)
+
+    def configure(self, platform, version, free_only):
+        self._require_platform(platform)
+        route = MANAGED.get(platform)
+        if not route:
+            raise ConnectionError('platform_configuration_unsupported', 400)
+        if route.free_confirmation and not free_only:
+            raise ConnectionError('platform_free_quota_confirmation_required', 400)
+        return self._save(platform, version, True)
+
+    def disconnect(self, platform, version):
+        self._require_platform(platform)
+        if platform not in MANAGED:
+            raise ConnectionError('platform_disconnect_unsupported', 400)
+        return self._save(platform, version, False, protect_work=True)
+
+    def _login_status(self, job):
+        result = self._public(job)
+        if job['version'] != self._record(job['platform'])['version']:
+            result['state'] = 'superseded'
+        elif datetime.fromisoformat(job['expires_at']) <= datetime.now(timezone.utc):
+            result['state'] = 'expired'
+        else:
+            check = self._latest(job['platform'], 'check')
+            if check and check['version'] == job['version'] and check['started_at'] >= job['started_at'] and self._fresh(check) and \
+               check['authorization_state'] == 'authorized' and self._current(check, job, _reference_revision(job['platform'])):
+                result['state'] = 'verified'
+        return result
+
+    def begin_login(self, platform, version):
+        self._require_platform(platform)
+        route = MANAGED.get(platform)
+        if not route or not route.official_url:
+            raise ConnectionError('platform_login_unsupported', 400)
+        with self.store.lock:
+            record = self._ensure_mutable(platform, version)
+            if record['enabled'] is False:
+                raise ConnectionError('platform_reconnect_first')
+            existing = self._latest(platform, 'login')
+            if existing and self._login_status(existing)['state'] == 'waiting_user':
+                return self._login_status(existing)
+            job = {'id': uuid4().hex, 'platform': platform, 'kind': 'login', 'version': version,
+                   'state': 'waiting_user', 'started_at': now(), 'official_url': route.official_url,
+                   'expires_at': (datetime.now(timezone.utc) + LOGIN_LIFETIME).isoformat()}
+            self._write_job(job, create=True)
+            return self._public(job)
+
+    def login(self, platform, identity):
+        with self.store.lock:
+            return self._login_status(self._job(platform, 'login', identity))
+
+    def start_check(self, platform, version):
+        from .native_platforms import platform_status
+        self._require_platform(platform)
+        definition = PROBES.get(platform)
+        if not definition:
+            raise ConnectionError('platform_check_unsupported', 400)
+        with self.store.lock:
+            record = self._ensure_mutable(platform, version)
+            config, _ = self._effective(platform, record) if platform in MANAGED else (None, None)
+            configurations = {platform: config} if platform in MANAGED else {}
+            with use_platform_configurations(configurations):
+                row = platform_status([platform])['platforms'][0]
+            if row['state'] != 'ready_unverified':
+                raise ConnectionError('platform_local_configuration_incomplete', 400)
+            if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
+                raise ConnectionError('platform_check_daily_limit', 429)
+            job = {'id': uuid4().hex, 'platform': platform, 'kind': 'check', 'version': version,
+                   'reference_revision': _reference_revision(platform) if record['enabled'] is not False else None,
+                   'state': 'checking', 'started_at': now(),
+                   'finished_at': None, 'sample_ref': definition.query, 'adapter_version': definition.adapter_version,
+                   'budget': {'accounting': definition.accounting, 'limit': definition.maximum, 'used': 0, 'operations': []},
+                   'authorization_state': 'unverified', 'network_state': 'unverified', 'capabilities': {}}
+            self._write_job(job, create=True)
+            key = (platform, job['id'])
+            task = asyncio.create_task(self._run_check(job, configurations))
+            self.workers[key] = task
+            task.add_done_callback(lambda _: self.workers.pop(key, None))
+            return self._public(job)
+
+    async def _run_check(self, job, configurations):
+        def reserve(operation):
+            if job['budget']['used'] >= job['budget']['limit']:
+                raise SourceError('budget_exhausted', 'Platform check budget exceeded.')
+            job['budget']['used'] += 1
+            job['budget']['operations'].append(operation)
+            self._write_job(job)
+
+        probe = PlatformProbe(job['platform'], reserve, transport=self.transport, youtube_runner=self.youtube_runner)
+        state, reason = 'completed', None
+        try:
+            with use_platform_configurations(configurations):
+                async with asyncio.timeout(self.timeout):
+                    await probe.run()
+        except TimeoutError:
+            state, reason = 'failed', 'check_timeout'
+        except asyncio.CancelledError:
+            state, reason = 'cancelled', 'cancelled_by_user'
+        except Exception:
+            state, reason = 'failed', 'check_failed'
+        job.update(state=state, reason=reason, finished_at=now(), authorization_state=probe.authorization,
+                   network_state=probe.network, capabilities=probe.results)
+        self._write_job(job)
+
+    def check(self, platform, identity):
+        with self.store.lock:
+            return self._public(self._job(platform, 'check', identity))
+
+    async def cancel_check(self, platform, identity):
+        with self.store.lock:
+            job = self._job(platform, 'check', identity)
+            task = self.workers.get((platform, identity))
+        if job['state'] == 'checking' and task and not task.done():
+            if not task.cancelling():
+                task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+        with self.store.lock:
+            job = self._job(platform, 'check', identity)
+            if job['state'] == 'checking':
+                job.update(state='cancelled', reason='cancelled_by_user', finished_at=now())
+                self._write_job(job)
+        return self._public(job)
+
+    def recover(self):
+        with self.store.lock:
+            rows = self.store.db.execute('''SELECT data FROM native_platform_jobs WHERE kind='check'
+                                           AND json_extract(data, '$.state')='checking' ''').fetchall()
+            for (encoded,) in rows:
+                job = json.loads(encoded)
+                job.update(state='interrupted', reason='service_restarted', finished_at=now())
+                self._write_job(job)
+
+    async def close(self):
+        for platform, identity in list(self.workers):
+            await self.cancel_check(platform, identity)

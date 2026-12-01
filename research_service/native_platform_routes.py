@@ -1,0 +1,106 @@
+"""Loopback-only platform settings API mounted under the service origin guard."""
+import json
+from typing import Annotated
+
+from fastapi import APIRouter, Path, Request
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from .native_platform_connections import ConnectionError
+
+
+PlatformId = Annotated[str, Path(pattern=r'^[a-z][a-z0-9_]{0,40}$')]
+JobId = Annotated[str, Path(pattern=r'^[a-f0-9]{32}$')]
+
+
+class Revision(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    version: int = Field(ge=0)
+
+
+class Configuration(Revision):
+    free_only_confirmed: bool = False
+
+
+class CheckRequest(Revision):
+    confirmed: bool
+
+
+class CancelRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+
+async def _body(request, model):
+    if request.headers.get('content-type', '').partition(';')[0].strip().lower() != 'application/json':
+        raise ConnectionError('invalid_platform_request', 400)
+    raw = bytearray()
+    async for part in request.stream():
+        raw.extend(part)
+        if len(raw) > 2048:
+            raise ConnectionError('platform_request_too_large', 413)
+    try:
+        return model.model_validate(json.loads(raw))
+    except (ValidationError, ValueError, UnicodeError):
+        raise ConnectionError('invalid_platform_request', 400) from None
+
+
+def platform_router(native):
+    manager = native.platform_connections
+    router = APIRouter(prefix='/api/native/platforms')
+
+    def respond(callback, status=200):
+        try:
+            data = callback()
+        except ConnectionError as exc:
+            data, status = {'error': exc.code}, exc.status
+        return JSONResponse(data, status_code=status, headers={'Cache-Control': 'no-store'})
+
+    async def change(request, model, callback, status=200):
+        try:
+            value = await _body(request, model)
+        except ConnectionError as exc:
+            return JSONResponse({'error': exc.code}, status_code=exc.status, headers={'Cache-Control': 'no-store'})
+        return respond(lambda: callback(value), status)
+
+    @router.get('/{platform}/connection')
+    async def get_connection(platform: PlatformId):
+        return respond(lambda: manager.detail(platform))
+
+    @router.post('/{platform}/connection')
+    async def save_connection(platform: PlatformId, request: Request):
+        return await change(request, Configuration, lambda value: manager.configure(platform, value.version, value.free_only_confirmed))
+
+    @router.post('/{platform}/login')
+    async def begin_login(platform: PlatformId, request: Request):
+        return await change(request, Revision, lambda value: manager.begin_login(platform, value.version), 202)
+
+    @router.get('/{platform}/login/{login_id}')
+    async def get_login(platform: PlatformId, login_id: JobId):
+        return respond(lambda: manager.login(platform, login_id))
+
+    @router.post('/{platform}/checks')
+    async def begin_check(platform: PlatformId, request: Request):
+        def check(value):
+            if not value.confirmed:
+                raise ConnectionError('platform_check_confirmation_required', 400)
+            return manager.start_check(platform, value.version)
+        return await change(request, CheckRequest, check, 202)
+
+    @router.get('/{platform}/checks/{check_id}')
+    async def get_check(platform: PlatformId, check_id: JobId):
+        return respond(lambda: manager.check(platform, check_id))
+
+    @router.post('/{platform}/checks/{check_id}/cancel')
+    async def cancel_check(platform: PlatformId, check_id: JobId, request: Request):
+        try:
+            await _body(request, CancelRequest)
+            data = await manager.cancel_check(platform, check_id)
+            return respond(lambda: data)
+        except ConnectionError as exc:
+            return JSONResponse({'error': exc.code}, status_code=exc.status, headers={'Cache-Control': 'no-store'})
+
+    @router.post('/{platform}/disconnect')
+    async def disconnect(platform: PlatformId, request: Request):
+        return await change(request, Revision, lambda value: manager.disconnect(platform, value.version))
+
+    return router

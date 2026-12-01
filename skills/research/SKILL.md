@@ -11,6 +11,10 @@ This workflow is bundled inside Agent Researcher alongside its real MCP server a
 
 Before generating or revising an outline, read [研究提纲与报告结构规范](references/research-outline.md). Apply its internal self-check in the same response before saving: consistent sibling categories, contained child sections, overview/detail separation, concise headings and writing requirements outside the navigation tree. Adapt the outline to the user's goal rather than imposing a fixed template. Preserve manual choices and the confirmed outline; do not add a model review call, repeated user confirmations or automatic research start. Report writing follows the confirmed hierarchy and this reference's presentation rules without silently restructuring it.
 
+### Research roles and initial platforms
+
+Read [调研角色与首轮平台](references/research-roles.md) when forming or revising a plan. Use the user's decision and explicit requirements before role defaults. Read the current saved draft first. Use `get_native_research_roles` and `preview_native_draft_role(draft_id,preview={expected_version,expected_hash,research_role,role_focus?})` to offer a proposed role or focus change using the same rules as the Web plan. Open or keep the current plan preview for the user to accept the difference. Respect manual platform additions, removals and an explicitly empty selection. Saving or accepting the role proposal leaves research dispatch to the distinct exact-version confirmation.
+
 ### Illustrated report completion
 
 Apply the same reference's 图文交付 section when planning and delivering the report. Select relevant figures from saved sources, cache and actually inspect them, then bind captions and source-backed data charts to the intended report sections through persisted visual records. Verify that the reader and exports retain those records before calling an illustrated report complete. A bottom-of-page gallery or model-generated image links do not fulfill this requirement. Reuse current evidence and the normal writing response; do not start a new research run or an extra model review merely to add visuals.

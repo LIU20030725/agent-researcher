@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serial
 from .storage import now
 from .native_errors import PUBLIC_CODES, terminal_failure
 from .native_platforms import NativeSource, PLATFORM_IDS
+from .native_roles import Focus, ResearchRole
 
 
 class OutlineNode(BaseModel):
@@ -53,6 +54,8 @@ class NativePlan(BaseModel):
     date_to: str | None = None
     hard_conditions: list[str] = Field(default_factory=list, max_length=20)
     exclusions: list[str] = Field(default_factory=list, max_length=20)
+    research_role: ResearchRole | None = None
+    role_focus: Focus | None = None
     outline: list[str] = Field(min_length=1, max_length=20)
     outline_tree: list[OutlineNode] | None = Field(default=None, min_length=1, max_length=20)
     sources: list[NativeSource] = Field(max_length=len(PLATFORM_IDS))
@@ -70,12 +73,11 @@ class NativePlan(BaseModel):
         return data
 
     @model_serializer(mode='wrap')
-    def omit_legacy_tree_default(self, handler):
+    def omit_optional_defaults(self, handler):
         data = handler(self)
-        if data.get('outline_tree') is None:
-            data.pop('outline_tree', None)
-        if data.get('source_domains') is None:
-            data.pop('source_domains', None)
+        for field in ('outline_tree', 'source_domains', 'research_role', 'role_focus'):
+            if data.get(field) is None:
+                data.pop(field, None)
         return data
 
     @model_validator(mode='after')
@@ -127,14 +129,17 @@ class NativeConflict(ValueError):
 
 class NativeResearch:
     def __init__(self, store, spawn=None):
+        from .native_platform_connections import PlatformConnections
         self.store = store
         self.workers = {}
         self.controls = {}
+        self._platform_configurations = {}
         self.spawn = spawn or asyncio.create_subprocess_exec
         with store.lock:
             store.db.execute('CREATE TABLE IF NOT EXISTS native_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
             store.db.execute('CREATE TABLE IF NOT EXISTS native_tasks (id TEXT PRIMARY KEY, launch_key TEXT UNIQUE NOT NULL, data TEXT NOT NULL)')
             store.db.commit()
+        self.platform_connections = PlatformConnections(store, active_workers=self.workers)
 
     def create_plan(self, plan: NativePlan):
         data = plan.model_dump()
@@ -199,18 +204,23 @@ class NativeResearch:
                 if prior['launch_fingerprint'] != fingerprint and not legacy_match:
                     raise NativeConflict('Idempotency key belongs to another confirmed launch.')
                 return prior
+            source_bindings, platform_configurations = self.platform_connections.launch(plan['plan']['sources'])
             task = {'task_id': uuid.uuid4().hex, 'plan_id': plan_id, 'plan_hash': plan['plan_hash'],
                 'plan': plan['plan'], 'model': request.model, 'provider': request.provider,
                 'api_config': config_snapshot, 'engine': 'gpt_researcher_native_' + request.provider,
                 'billing': 'existing_codex_chatgpt_authorization' if request.provider == 'codex' else 'configured_model_api_tokens', 'launch_fingerprint': fingerprint,
                 'status': 'queued', 'created_at': now(), 'updated_at': now(), 'events': [], 'sources': [],
                 'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None}
+            if source_bindings:
+                task['source_bindings'] = source_bindings
             for key in ('node_id', 'node_version', 'research_context', 'context_hash', 'previous_task_id'):
                 if key in plan:
                     task[key] = plan[key]
             self.store.db.execute('INSERT INTO native_tasks VALUES (?,?,?)', (task['task_id'], request.idempotency_key, json.dumps(task, ensure_ascii=False)))
             self.store.db.commit()
+            self._platform_configurations[task['task_id']] = platform_configurations
         self.workers[task['task_id']] = asyncio.create_task(self.run(task['task_id']))
+        self.workers[task['task_id']].add_done_callback(lambda _: self._platform_configurations.pop(task['task_id'], None))
         return task
 
     async def run(self, task_id):
@@ -225,6 +235,9 @@ class NativeResearch:
             task['status'] = 'pausing' if task.get('pause_requested') else 'running'
             self.save(task)
             worker_request = {'plan': task['plan'], 'model': task['model'], 'provider': task.get('provider', 'codex')}
+            platform_configurations = self._platform_configurations.pop(task_id, None)
+            if platform_configurations:
+                worker_request['platform_configurations'] = platform_configurations
             if task.get('research_context'):
                 worker_request.update(research_context=task['research_context'], context_hash=task['context_hash'])
             if worker_request['provider'] == 'api':
@@ -242,6 +255,8 @@ class NativeResearch:
                 stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, limit=2_000_000)
             process.stdin.write((json.dumps(worker_request, ensure_ascii=False) + '\n').encode())
             worker_request.pop('api_secret', None)
+            worker_request.pop('platform_configurations', None)
+            platform_configurations = None
             await process.stdin.drain()
             process.stdin.close()
             completed = False

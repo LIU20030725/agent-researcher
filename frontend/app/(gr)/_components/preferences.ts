@@ -3,13 +3,14 @@
 import { useSyncExternalStore } from 'react';
 import { DEFAULT_BRIEF, parseBrief, type BriefValue } from '@/lib/research/brief';
 
-export type SettingsTab = 'research' | 'mcp' | 'documents' | 'backend' | 'codex';
+export type SettingsTab = 'research' | 'mcp' | 'documents' | 'backend' | 'codex' | 'platforms';
 
 const BRIEF_KEY = 'codex-research-next-brief-v1';
 
 let brief = DEFAULT_BRIEF;
 let loaded = false;
 let tab: SettingsTab | null = null;
+let settingsPlatformId: string | undefined;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
@@ -67,8 +68,17 @@ export function openSettings(next: SettingsTab = 'research') {
   emit();
 }
 
+export function openPlatformSettings(platformId: string) {
+  settingsPlatformId = platformId;
+  openSettings('platforms');
+}
+
+export const useSettingsPlatform = () =>
+  useSyncExternalStore(subscribe, () => settingsPlatformId, () => undefined);
+
 export function closeSettings() {
   tab = null;
+  settingsPlatformId = undefined;
   emit();
 }
 

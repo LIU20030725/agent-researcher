@@ -1,7 +1,22 @@
 import {researchFetch} from '@/lib/research/hostApp';
 export type NativeOutlineItem = {title: string; children: NativeOutlineItem[]};
+export type ResearchRole = 'general' | 'rd' | 'procurement' | 'product' | 'market' | 'patent';
+export type ResearchRoleOption = {id: ResearchRole; label: string; focus: string[]};
+export type RolePlatform = {id: string; label: string; reason: string; action?: string};
+export type RolePlanning = {recommendations: RolePlatform[]; preparation: RolePlatform[]; gaps: string[]; stale?: boolean};
+export type RolePreviewRequest = {
+  expected_version: number; expected_hash: string; research_role: ResearchRole;
+  role_focus?: string[] | null; restore_recommendations?: boolean;
+};
+type RoleDifference<T> = {before: T[]; after: T[]; added: string[]; removed: string[]};
+export type RolePreview = RolePreviewRequest & RolePlanning & {
+  preview_hash: string; already_confirmed: boolean; explicit_empty: boolean;
+  outline: RoleDifference<NativeOutlineItem>; platforms: RoleDifference<string>;
+};
 export type NativeDraftPlan = {
   query: string; purpose: string; outline: string[]; sources: string[];
+  research_role?: ResearchRole;
+  role_focus?: string[];
   source_domains?: Record<string, string[]> | null;
   outline_tree?: NativeOutlineItem[] | null;
   report_type: string; language: string; max_results: number;
@@ -11,6 +26,8 @@ export type NativeDraftPlan = {
 export type NativeDraft = {
   draft_id: string; version: number; plan: NativeDraftPlan; plan_hash: string;
   manual_fields: string[]; ready: boolean; missing_fields: string[];
+  role_planning?: RolePlanning;
+  role_source_preferences?: {added: string[]; removed: string[]; explicit_empty: boolean};
   created_at: string; updated_at: string; view_path: string;
   provided_materials?: {import_id:string;platform:string;title:string;publication_number:string;source_url:string;read_depth:string;usable_body:boolean;html_sha256:string;extracted_sha256:string;created_at:string;online_verified:false}[];
   node?: {node_id: string; root_id: string; title: string; path: {node_id: string; title: string}[]; view_path: string} | null;

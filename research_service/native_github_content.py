@@ -10,10 +10,18 @@ from urllib.parse import urlsplit
 import httpx
 from .github_public import GitHubPublic
 from .bilibili import SourceError
+from .native_platform_config import bound_configuration, UNBOUND
 from .storage import now
 
 
 def _token():
+    bound = bound_configuration('github')
+    if bound is not UNBOUND:
+        return bound
+    return external_token()
+
+
+def external_token():
     value = os.environ.get('RESEARCH_GITHUB_TOKEN_FILE', '')
     try:
         path = Path(value)
@@ -25,9 +33,11 @@ def _token():
         return None
 
 
-def configuration_status():
+def configuration_status(token=UNBOUND):
+    if token is UNBOUND:
+        token = _token()
     return {'status': 'unverified', 'network_checked': False, 'capabilities': ['repository_readme', 'issue_text', 'release_notes', 'discussion_text'],
-            'components': {'repositories': 'unverified', 'issues': 'unverified', 'releases': 'unverified', 'discussions': 'unverified' if _token() else 'unconfigured'}}
+            'components': {'repositories': 'unverified', 'issues': 'unverified', 'releases': 'unverified', 'discussions': 'unverified' if token else 'unconfigured'}}
 
 
 class NativeGitHub:
@@ -36,6 +46,7 @@ class NativeGitHub:
 
     def __init__(self, transport=None, request_event=None):
         self.transport, self.request_event = transport, request_event
+        self.token = _token()
         self.repo = GitHubPublic(transport, request_event=self._event)
         self.candidates = {}
         self.last_component_states = {}
@@ -71,6 +82,8 @@ class NativeGitHub:
                         raw.extend(chunk)
                         if len(raw) > 2_000_000:
                             raise SourceError('failed', 'GitHub response exceeds size limit.')
+                    if token and token.encode() in raw:
+                        raise SourceError('failed', 'Sensitive response was withheld.')
                     try:
                         data = json.loads(raw)
                     except (ValueError, UnicodeError):
@@ -118,10 +131,18 @@ class NativeGitHub:
         self.candidates[(oid, query)] = (row, kind, repo, identity)
         return row
 
+    async def search_discussions(self, query):
+        if not self.token:
+            raise SourceError('unconfigured', 'Discussion requires the explicitly configured token file.')
+        data = await self._request('/graphql', query, token=self.token, payload={'query': 'query($q:String!){search(query:$q,type:DISCUSSION,first:1){nodes{... on Discussion{id title url createdAt author{login} repository{nameWithOwner isPrivate}}}}}', 'variables': {'q': query + ' is:public'}})
+        if not isinstance(data, dict) or not isinstance(data.get('search'), dict) or not isinstance(data['search'].get('nodes'), list):
+            raise SourceError('failed', 'Malformed discussion search.')
+        return [self._row(item, 'discussion', query) for item in data['search']['nodes'][:1]]
+
     async def search(self, query, limit=3):
         if not isinstance(query, str) or not query.strip() or len(query) > 256 or type(limit) is not int or not 1 <= limit <= 5:
             raise SourceError('failed', 'GitHub requires a concise query and 1–5 results.')
-        self.last_component_states = dict(configuration_status()['components'])
+        self.last_component_states = dict(configuration_status(self.token)['components'])
         if 'rest' in self.blocked:
             raise SourceError(self.blocked['rest'], 'GitHub REST channel stopped.')
         try:
@@ -154,14 +175,7 @@ class NativeGitHub:
                         raise SourceError('failed', 'Malformed releases list.')
                     rows = [self._row(i, 'release', query, repo) for i in data[:1] if isinstance(i, dict) and not i.get('draft')]
                 elif lane == 'discussions':
-                    token = _token()
-                    if not token:
-                        self.last_component_states[lane] = 'unconfigured'
-                        continue
-                    data = await self._request('/graphql', query, token=token, payload={'query': 'query($q:String!){search(query:$q,type:DISCUSSION,first:1){nodes{... on Discussion{id title url createdAt author{login} repository{nameWithOwner isPrivate}}}}}', 'variables': {'q': query + ' is:public'}})
-                    if not isinstance(data, dict) or not isinstance(data.get('search'), dict) or not isinstance(data['search'].get('nodes'), list):
-                        raise SourceError('failed', 'Malformed discussion search.')
-                    rows = [self._row(i, 'discussion', query) for i in data['search']['nodes'][:1]]
+                    rows = await self.search_discussions(query)
                 self.last_component_states[lane] = 'ok' if rows else 'no_content'
                 results.extend(rows[:limit - len(results)] if lane == 'repositories' else rows[:1])
             except SourceError as exc:
@@ -184,10 +198,9 @@ class NativeGitHub:
                 raise
         prior, kind, repo, identity = self.candidates[(original_id, query)]
         if kind == 'discussion':
-            token = _token()
-            if not token:
+            if not self.token:
                 raise SourceError('unconfigured', 'Discussion requires the explicitly configured token file.')
-            data = await self._request('/graphql', query, token=token, operation='read', payload={'query': 'query($id:ID!){node(id:$id){... on Discussion{id title url body createdAt author{login} repository{nameWithOwner isPrivate}}}}', 'variables': {'id': identity}})
+            data = await self._request('/graphql', query, token=self.token, operation='read', payload={'query': 'query($id:ID!){node(id:$id){... on Discussion{id title url body createdAt author{login} repository{nameWithOwner isPrivate}}}}', 'variables': {'id': identity}})
             item = data.get('node') if isinstance(data, dict) else None
         else:
             item = await self._request('/repos/' + repo + '/' + ('issues' if kind == 'issue' else 'releases') + '/' + str(identity), query, operation='read')

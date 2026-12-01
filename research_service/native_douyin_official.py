@@ -8,12 +8,20 @@ from datetime import datetime,timezone
 from pathlib import Path
 import httpx
 from .bilibili import SourceError
+from .native_platform_config import bound_configuration, UNBOUND
 from .storage import now
 
 SCOPE='aweme.dy.video_search'
 ENDPOINT='https://open.douyin.com/dy_open_api/v1/search/video/'
 
 def configuration():
+ bound=bound_configuration('douyin')
+ if bound is not UNBOUND:
+  if not bound:raise SourceError('unconfigured','Official Douyin configuration is unavailable.')
+  return bound
+ return external_configuration()
+
+def external_configuration():
  try:
   path=Path(os.environ.get('RESEARCH_DOUYIN_OFFICIAL_CONFIG',''))
   if not path.is_absolute() or not path.is_file() or path.stat().st_size>16384:raise ValueError()
@@ -25,7 +33,8 @@ def configuration():
   device=data['device_id']
   if not isinstance(device,str) or not re.fullmatch(r'[1-9]\d{0,18}',device) or int(device)>2**63-1:raise ValueError()
   expiry=datetime.fromisoformat(data['expires_at'].replace('Z','+00:00'))
-  if expiry.tzinfo is None or expiry<=datetime.now(timezone.utc):raise ValueError()
+  if expiry.tzinfo is None:raise ValueError()
+  if expiry<=datetime.now(timezone.utc):raise SourceError('expired','Douyin client token expired; replace the server-side reference.')
   token_path=Path(data['client_token_file'])
   if not token_path.is_absolute() or not token_path.is_file() or token_path.stat().st_size>4096:raise ValueError()
   token=token_path.read_text(encoding='utf-8').strip()
@@ -51,7 +60,7 @@ class NativeDouyinOfficial:
  async def search(self,query,limit=3):
   if not isinstance(query,str) or not query.strip() or len(query)>300 or any(ord(c)<32 for c in query) or type(limit) is not int or not 1<=limit<=5:raise ValueError('Invalid Douyin search query')
   if self.blocked:raise SourceError(self.blocked,'Douyin channel stopped; no retry or token refresh.')
-  if datetime.fromisoformat(self.config['expires_at'].replace('Z','+00:00'))<=datetime.now(timezone.utc):raise SourceError('unconfigured','Douyin client token expired; no automatic refresh.')
+  if datetime.fromisoformat(self.config['expires_at'].replace('Z','+00:00'))<=datetime.now(timezone.utc):raise SourceError('expired','Douyin client token expired; no automatic refresh.')
   if self.request_event:
    pending=self.request_event(operation='search',query=query,url=ENDPOINT)
    if inspect.isawaitable(pending):await pending

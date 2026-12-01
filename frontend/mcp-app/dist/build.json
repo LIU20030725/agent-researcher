@@ -1,19 +1,19 @@
 {
   "ui_revision": 6,
-  "sha256": "85063528522f24a040a60ae155b5af4e54a80854a2838bcdac804b341c9ae447",
-  "bytes": 2308699,
+  "sha256": "31d341d041e33b49135297dcbdf0508f2be9b1e3cbd13ae8c12dbae2cf07aed4",
+  "bytes": 2384632,
   "modules": [
-    "./mcp-app/index.tsx + 290 modules",
-    "./node_modules/react/jsx-runtime.js",
-    "./node_modules/react/index.js",
-    "./node_modules/react-dom/client.js",
-    "./node_modules/react/cjs/react-jsx-runtime.production.min.js",
-    "./node_modules/react/cjs/react.production.min.js",
-    "./node_modules/react-dom/index.js",
-    "./node_modules/react-dom/cjs/react-dom.production.min.js",
-    "./node_modules/scheduler/index.js",
-    "./node_modules/scheduler/cjs/scheduler.production.min.js",
-    "./node_modules/extend/index.js",
-    "./node_modules/dompurify/dist/purify.cjs.js"
+    "./mcp-app/index.tsx + 293 modules",
+    "../../../frontend/node_modules/react/jsx-runtime.js",
+    "../../../frontend/node_modules/react/index.js",
+    "../../../frontend/node_modules/react-dom/client.js",
+    "../../../frontend/node_modules/react/cjs/react-jsx-runtime.production.min.js",
+    "../../../frontend/node_modules/react/cjs/react.production.min.js",
+    "../../../frontend/node_modules/react-dom/index.js",
+    "../../../frontend/node_modules/react-dom/cjs/react-dom.production.min.js",
+    "../../../frontend/node_modules/scheduler/index.js",
+    "../../../frontend/node_modules/scheduler/cjs/scheduler.production.min.js",
+    "../../../frontend/node_modules/extend/index.js",
+    "../../../frontend/node_modules/dompurify/dist/purify.cjs.js"
   ]
 }

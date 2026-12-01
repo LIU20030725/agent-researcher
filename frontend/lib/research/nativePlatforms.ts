@@ -5,9 +5,12 @@ export type NativePlatform = {
   id: string; label: string; category: string; route: string; state: string;
   explicit_domains_required?: boolean; domain_example?: string;
   configuration_state?: string; authorization_state?: string; manual_import_implemented?: boolean;
+  capability_states?: Record<string, {state: string; reason?: string}>; checked_at?: string | null;
+  check_state?: string; network_state?: string; configuration_reason?: string | null;
   implemented: boolean; verified: boolean; content_scope: string; capabilities: Record<string, unknown>; note: string;
 };
 export type NativePlatformInventory = {platforms: NativePlatform[]; checked_at: string; network_checked: boolean};
+export const nativePlatformsChangedEvent = 'native-platforms-changed';
 export const platformStateLabel = (state: string) => ({ready_unverified: '已接入，连通待验证', not_implemented: '尚未接入', unconfigured: '未配置', rate_limited: '当前限流', login_required: '需要登录或授权', unavailable: '暂不可用', blocked: '访问受限', quota_exhausted: '免费额度用尽'}[state] || '状态待确认');
 export function platformPlanReadiness(platform: NativePlatform | undefined, domains: string[] = []) {
   if (!platform) return '接入状态未记录';
@@ -15,6 +18,14 @@ export function platformPlanReadiness(platform: NativePlatform | undefined, doma
     return domains.length ? '已指定域名，连通待验证' : '待填写官网域名';
   }
   if (platform.manual_import_implemented && platform.state === 'unconfigured') return '可手动导入公开页面';
+  if (platform.authorization_state === 'expired') return '授权已过期';
+  if (platform.authorization_state === 'waiting_user') return '等待用户完成授权';
+  if (platform.configuration_state === 'disabled') return '已断开';
+  if (platform.check_state === 'checking') return '正在检测，执行状态待确认';
+  if (platform.verified) {
+    const limited = Object.values(platform.capability_states || {}).some(capability => capability.state === 'limited');
+    return limited ? '已检测，部分样本受限' : '部分能力已通过样本检测';
+  }
   if (platform.state === 'ready_unverified' && platform.authorization_state === 'unverified') return '已配置，授权与连通待验证';
   if (platform.state === 'unconfigured' && platform.authorization_state === 'missing') return '缺少授权配置';
   return platformStateLabel(platform.state);
@@ -30,16 +41,21 @@ export function platformLaunchReadiness(
     const platform = platforms.find(row => row.id === id);
     if (!platform || usableManualPlatforms.includes(id)) return [];
     if (platform.explicit_domains_required && platform.state === 'unconfigured' && domains?.[id]?.length) return [];
-    return ['unconfigured', 'not_implemented', 'login_required', 'unavailable'].includes(platform.state) ? [platform.label] : [];
+    return ['unconfigured', 'not_implemented', 'login_required', 'unavailable', 'blocked', 'quota_exhausted', 'rate_limited'].includes(platform.state)
+      || platform.authorization_state === 'expired' ? [platform.label] : [];
   });
   const blocked = selected.length > 0 && unavailable.length === selected.length && !reusable;
   const partial = unavailable.length > 0 && !blocked;
   const unknown = selected.length > 0 && !pending && selected.some(id => !platforms.some(platform => platform.id === id));
+  const metadataOnly = platforms.filter(row => selected.includes(row.id) && row.state === 'ready_unverified' &&
+    row.capabilities.full_text === false && row.capabilities.abstract !== true && row.capabilities.explicit_abstract !== true);
+  const limited = metadataOnly.length > 0;
   const message = pending ? '正在读取平台接入状态…'
     : blocked ? '所选平台均未就绪。请配置接入，或选择其他平台后开始。'
     : partial ? unavailable.join('、') + '未就绪。继续后可使用其他可用平台或已存资料。'
-    : unknown ? '部分平台接入状态未能读取。继续后以执行记录为准。' : '';
-  return {blocked, pending, message, buttonLabel: partial ? '继续（有平台未就绪）' : unknown ? '继续（接入状态未知）' : '确认开始'};
+    : unknown ? '部分平台接入状态未能读取。继续后以执行记录为准。'
+    : limited ? metadataOnly.map(row => row.label + '：' + row.content_scope).join('。') + '。建议保留能够读取正文或摘要的资料来源。' : '';
+  return {blocked, pending, message, buttonLabel: partial ? '继续（有平台未就绪）' : unknown ? '继续（接入状态未知）' : limited ? '继续（有平台能力受限）' : '确认开始'};
 }
 export async function loadNativePlatforms(): Promise<NativePlatformInventory> {
   const response = await researchFetch('/api/local/api/native/platforms', {cache: 'no-store'});
@@ -61,6 +77,10 @@ export function useNativePlatformInventory() {
       .finally(() => {if (active) setLoading(false);});
     return () => {active = false;};
   }, [attempt]);
+  useEffect(() => {
+    window.addEventListener(nativePlatformsChangedEvent, refresh);
+    return () => window.removeEventListener(nativePlatformsChangedEvent, refresh);
+  }, []);
   function refresh() {
     setError('');
     setLoading(true);

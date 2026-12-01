@@ -1,0 +1,240 @@
+'use client';
+
+import {useEffect, useRef, useState} from 'react';
+import {researchFetch} from '@/lib/research/hostApp';
+import {nativePlatformsChangedEvent, platformPlanReadiness, useNativePlatformInventory, type NativePlatform} from '@/lib/research/nativePlatforms';
+
+type Login = {id: string; state: string; official_url: string; expires_at: string};
+type Check = {
+  id: string; version: number; state: string; started_at: string; finished_at: string | null; reason?: string;
+  sample_ref: string; adapter_version: string; budget: {used: number; limit: number; accounting: string};
+  capabilities: Record<string, {state: string; reason?: string}>;
+};
+type ConnectionDetail = {
+  platform: NativePlatform;
+  connection: {
+    version: number; enabled: boolean | null; updated_at: string | null; configurable: boolean;
+    route_label: string; reference_name: string | null; free_confirmation_required: boolean;
+    login_available: boolean; setup: string;
+  };
+  login: Login | null;
+  probe: {sample: string; accounting: string; max_operations: number; adapter_version: string} | null;
+  recent_checks: Check[];
+};
+
+const configurationText: Record<string, string> = {ready: '配置可用', unconfigured: '未配置', disabled: '已断开', not_implemented: '尚未接入'};
+const authorizationText: Record<string, string> = {not_required: '无需账号', missing: '待提供授权配置', waiting_user: '等待用户操作', unverified: '已配置，待验证', authorized: '已通过授权检测', denied: '授权或权限受限', expired: '令牌已过期'};
+const networkText: Record<string, string> = {unverified: '待检测', responded: '平台已响应', failed: '连接失败'};
+const capabilityText: Record<string, string> = {unverified: '待验证', checking: '检测中', available: '样本通过', limited: '本次样本受限', unsupported: '未支持'};
+const checkText: Record<string, string> = {checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断'};
+const labels: Record<string, string> = {
+  search: '搜索', read: '正文读取', full_text: '全文', abstract: '摘要', claims: '权利要求', description: '简介或说明书',
+  metadata: '基础信息', video_metadata: '视频基础信息', readme: 'README 正文', issues: 'Issue 正文', releases: 'Release 说明',
+  repositories: '仓库', discussions: 'Discussion', discussion_search: 'Discussion 搜索', discussion_text: 'Discussion 正文',
+  post_text: '帖子正文', comments: '评论', video_download: '视频下载', media_download: '媒体下载', subtitles: '字幕',
+  original_images: '来源原图', screenshots: '页面截图', video_frames: '视频画面', site_discovery: '按站点发现',
+  native_search: '站内检索', official_data_api: '官方数据 API', explicit_abstract: '可识别的摘要',
+  official_domain_query_builder: '官方页面查询入口', automatic_fetch: '自动读取原文', manual_import: '手动导入',
+  fulltext_availability: '全文目录查询', legal_status: '法律状态', cursor_paging: '游标分页',
+};
+const reasons: Record<string, string> = {
+  platform_configuration_changed: '配置已在其他窗口更新，请刷新后重试。', platform_check_running: '已有检测正在进行。',
+  platform_in_use: '仍有研究任务正在使用此平台。请在对应任务中明确停止，或等待完成后再断开。',
+  platform_reconnect_first: '请先恢复连接配置。', platform_check_confirmation_required: '请先确认检测可能消耗平台请求额度。',
+  platform_local_configuration_incomplete: '本机配置尚不可用，请按照配置说明检查后刷新。',
+  platform_free_quota_confirmation_required: '请确认只使用免费额度。', platform_check_daily_limit: '今天的本机检测次数已用完。',
+  authorization_or_permission_denied: '授权无效或权限不足', token_expired: '令牌已过期，请更新后台引用',
+  rate_limited: '平台限流', quota_exhausted: '额度用尽', access_restricted: '访问受限', network_failed: '网络请求失败',
+  sample_content_missing: '本次样本没有可读内容', unrecognized_response: '响应格式或平台结构异常',
+  credential_reference_unavailable: '凭据引用未就绪或已断开', check_budget_exhausted: '达到检测预算',
+  invalid_local_configuration: '现有后台配置无效，请核对配置引用及格式。',
+  response_too_large: '响应超出大小限制', check_timeout: '超出检测时间', check_failed: '适配器未能完成检测',
+  service_restarted: '本地服务已重启', cancelled_by_user: '用户已取消',
+};
+const preferred = ['github', 'web', 'bilibili', 'douyin', 'xiaohongshu', 'zhihu', 'wechat', 'youtube', 'x', 'google_patents', 'epo_ops', 'openalex', 'espacenet', 'wipo', 'cnipa'];
+
+function formatTime(value: string | null | undefined) {
+  return value ? new Date(value).toLocaleString('zh-CN', {hour12: false}) : '暂无';
+}
+
+function budgetUnit(accounting: string) {
+  return accounting === 'tool_operations' ? '次工具操作' : '次 HTTP 请求';
+}
+
+async function platformRequest<T>(platform: string, path: string, body?: object, signal?: AbortSignal): Promise<T> {
+  const response = await researchFetch(`/api/local/api/native/platforms/${platform}/${path}`, {
+    cache: 'no-store', signal,
+    ...(body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(reasons[result.error] || '平台操作未完成，请检查本地服务及当前配置。');
+  return result as T;
+}
+
+const control = 'rounded-sm border border-ink/20 px-3 py-2 text-sm hover:bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric disabled:cursor-not-allowed disabled:opacity-50';
+
+export default function NativePlatformSettings({platformId}: {platformId?: string}) {
+  const [selected, setSelected] = useState(platformId || 'github');
+  const current = useRef(selected);
+  const {inventory, error: inventoryError, loading: inventoryLoading, refresh} = useNativePlatformInventory();
+  const [detail, setDetail] = useState<ConnectionDetail | null>(null);
+  const [filter, setFilter] = useState('');
+  const [freeOnly, setFreeOnly] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [notice, setNotice] = useState('');
+  const [error, setError] = useState('');
+  const [check, setCheck] = useState<Check | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+
+  function choose(platform: string) {
+    if (current.current === platform) return;
+    current.current = platform;
+    setSelected(platform);
+    setDetail(null);
+    setCheck(null);
+    setFreeOnly(false);
+    setError('');
+    setNotice('');
+    setBusy('');
+  }
+
+  useEffect(() => { if (platformId) choose(platformId); }, [platformId]);
+  useEffect(() => {
+    const controller = new AbortController();
+    platformRequest<ConnectionDetail>(selected, 'connection', undefined, controller.signal).then(result => {
+      if (controller.signal.aborted) return;
+      setDetail(result);
+      const latest = result.recent_checks[0];
+      if (latest?.version === result.connection.version && latest.state === 'checking') setCheck(latest);
+    }).catch((failure: Error) => { if (!controller.signal.aborted) setError(failure.message); });
+    return () => controller.abort();
+  }, [selected, loadAttempt]);
+
+  const checkId = check?.state === 'checking' ? check.id : undefined;
+  useEffect(() => {
+    if (!checkId) return;
+    const controller = new AbortController();
+    let timer: number;
+    async function poll() {
+      try {
+        const result = await platformRequest<Check>(selected, `checks/${checkId}`, undefined, controller.signal);
+        if (controller.signal.aborted) return;
+        setCheck(result);
+        if (result.state === 'checking') timer = window.setTimeout(poll, 900);
+        else reloadAfterChange();
+      } catch (failure) {
+        if (controller.signal.aborted) return;
+        setError((failure as Error).message);
+        setCheck(null);
+      }
+    }
+    timer = window.setTimeout(poll, 450);
+    return () => { controller.abort(); window.clearTimeout(timer); };
+  }, [selected, checkId]);
+
+  function reloadAfterChange() {
+    setLoadAttempt(value => value + 1);
+    window.dispatchEvent(new Event(nativePlatformsChangedEvent));
+  }
+
+  async function change<T>(action: string, path: string, body: object, receive: (result: T) => void) {
+    const platform = selected;
+    setError('');
+    setNotice('');
+    setBusy(action);
+    try {
+      const result = await platformRequest<T>(platform, path, body);
+      if (current.current !== platform) return;
+      receive(result);
+      reloadAfterChange();
+    } catch (failure) {
+      if (current.current === platform) setError((failure as Error).message);
+    } finally {
+      if (current.current === platform) setBusy('');
+    }
+  }
+
+  const matching = (inventory?.platforms || []).filter(row =>
+    `${row.label} ${row.id} ${row.category}`.toLowerCase().includes(filter.trim().toLowerCase()));
+  const ordered = [...preferred.flatMap(id => matching.filter(row => row.id === id)), ...matching.filter(row => !preferred.includes(row.id))];
+  const connection = detail?.connection;
+  const platform = detail?.platform;
+  const actionsDisabled = !!busy || !!checkId;
+
+  return <div className="grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]">
+    <div className="min-w-0">
+      <label htmlFor="native-platform-filter" className="block text-sm font-medium">筛选平台</label>
+      <input id="native-platform-filter" type="search" value={filter} onChange={event => setFilter(event.target.value)} className="mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm" placeholder="平台或类别" />
+      {inventoryError && <p role="alert" className="text-sm">{inventoryError}</p>}
+      {!inventory && inventoryLoading && <p role="status" className="text-sm">正在读取平台列表…</p>}
+      {inventory && !ordered.length && <p className="text-sm">没有匹配的平台。</p>}
+      <ul aria-label="调研平台" className="max-h-[21rem] space-y-1 overflow-auto pr-1 lg:max-h-[33rem]">
+        {ordered.map(row => <li key={row.id}><button type="button" aria-current={selected === row.id ? 'true' : undefined} onClick={() => choose(row.id)} className={`w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`}>
+          <span className="block text-sm font-medium">{row.label}</span>
+          <span className="block text-xs text-ink/70">{platformPlanReadiness(row)}</span>
+        </button></li>)}
+      </ul>
+    </div>
+
+    <div className="min-w-0 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-lg font-semibold">{platform?.label || '平台连接'}</h3>
+        <button type="button" className={control} onClick={() => {setError(''); refresh(); setLoadAttempt(value => value + 1);}}>刷新状态</button>
+      </div>
+      {error && <p role="alert" className="rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink">{error}</p>}
+      {notice && <p role="status" className="text-sm">{notice}</p>}
+      {!platform && !error && <p role="status" className="text-sm">正在读取平台详情…</p>}
+      {platform && connection && detail && <>
+        <p className="text-sm text-ink/80">{connection.route_label}</p>
+        <dl className="grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3">
+          <div><dt className="text-xs text-ink/70">本机配置</dt><dd>{configurationText[platform.configuration_state || ''] || '待确认'}</dd></div>
+          <div><dt className="text-xs text-ink/70">账号授权</dt><dd>{authorizationText[platform.authorization_state || ''] || '待确认'}</dd></div>
+          <div><dt className="text-xs text-ink/70">连接检测</dt><dd>{networkText[platform.network_state || ''] || '待检测'}</dd></div>
+        </dl>
+        <p className="text-sm leading-relaxed">{platform.content_scope}</p>
+        <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>
+        {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
+        {connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
+        {connection.configurable && <div className="space-y-2 rounded-sm border border-ink/15 p-3">
+          {connection.free_confirmation_required && connection.enabled !== true && <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={freeOnly} onChange={event => setFreeOnly(event.target.checked)} />我已确认该项目使用免费配额，且不会自动计费。</label>}
+          <div className="flex flex-wrap gap-2">
+            {connection.enabled !== true && <button type="button" className={control} disabled={actionsDisabled || (connection.free_confirmation_required && !freeOnly)} onClick={() => void change<ConnectionDetail>('save', 'connection', {
+              version: connection.version, free_only_confirmed: freeOnly,
+            }, result => {setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。');})}>保存连接配置</button>}
+            {connection.login_available && connection.enabled === true && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<Login>('login', 'login', {version: connection.version}, login => setDetail({...detail, login}))}>查看官方授权步骤</button>}
+            {connection.enabled !== false && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<ConnectionDetail>('disconnect', 'disconnect', {version: connection.version}, result => {setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。');})}>断开本项目连接</button>}
+          </div>
+          {detail.login?.state === 'waiting_user' && <div className="text-sm leading-relaxed">
+            <p>请在官方页面完成登录或准备授权，再按上方说明配置后台引用。返回后点击检测。</p>
+            <a target="_blank" rel="noreferrer noopener" href={detail.login.official_url} className="font-medium underline underline-offset-4">在新窗口打开官方页面</a>
+            <p className="text-xs text-ink/70">等待至 {formatTime(detail.login.expires_at)}</p>
+          </div>}
+          {detail.login?.state === 'verified' && <p className="text-sm">本次授权检测已通过。</p>}
+          {detail.login?.state === 'expired' && <p className="text-sm">本次授权引导已超时，请重新打开步骤。</p>}
+        </div>}
+
+        <div className="space-y-2 rounded-sm border border-ink/15 p-3">
+          <h4 className="text-sm font-semibold">能力检测</h4>
+          {detail.probe ? <>
+            <p className="text-xs leading-relaxed text-ink/80">样本 {detail.probe.sample}，最多 {detail.probe.max_operations} {budgetUnit(detail.probe.accounting)}。检测会访问平台，可能占用免费请求额度。</p>
+            <p className="text-xs text-ink/70">最近检测 {formatTime(platform.checked_at)}{platform.check_state === 'stale' ? '（已过期）' : ''}。检测只覆盖本次样本。</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>检测平台能力</button>
+              {checkId && <button type="button" className={control} disabled={!!busy} onClick={() => void change<Check>('cancel', `checks/${checkId}/cancel`, {}, setCheck)}>取消检测</button>}
+            </div>
+            {check && <p role="status" className="text-xs">{checkText[check.state]}，已用 {check.budget.used}/{check.budget.limit} {budgetUnit(check.budget.accounting)}{check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''}</p>}
+          </> : <p className="text-xs text-ink/75">此路线尚无独立样本检测。下方列出接入范围。</p>}
+          <ul className="grid gap-1 text-sm sm:grid-cols-2">
+            {Object.entries(platform.capability_states || {}).map(([key, item]) => <li key={key} className="rounded-sm bg-ink/5 px-2 py-1">
+              {labels[key] || key} · {capabilityText[item.state] || '待验证'}{item.reason && reasons[item.reason] && <span className="block text-xs text-ink/70">{reasons[item.reason]}</span>}
+            </li>)}
+          </ul>
+          {!!detail.recent_checks.length && <details className="text-xs text-ink/75">
+            <summary className="cursor-pointer py-1">最近检测记录</summary>
+            <ul className="space-y-1 pl-3">{detail.recent_checks.map(result => <li key={result.id}>{formatTime(result.finished_at || result.started_at)} · {checkText[result.state]} · {result.budget.used}/{result.budget.limit} {budgetUnit(result.budget.accounting)} · {result.adapter_version}</li>)}</ul>
+          </details>}
+        </div>
+      </>}
+    </div>
+  </div>;
+}

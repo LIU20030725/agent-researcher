@@ -294,9 +294,16 @@ body:has(.gr).app-container::after {
 }
 
 /* Native report tables scroll inside the reading pane, never the page. */
-.gr-prose .native-table-scroll { width:100%; max-width:100%; overflow-x:auto; margin:1.25em 0; overscroll-behavior-x:contain; }
+.gr-prose .native-table { container:native-table / inline-size; margin:1.25em 0; }
+.gr-prose .native-table-hint { margin-bottom:.4em; color:#51483d; font:13px/1.5 var(--font-body); }
+.gr-prose .native-table-scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+.gr-prose .native-table-scroll:focus-visible { outline:2px solid #8b3e2e; outline-offset:2px; }
 .gr-prose .native-table-scroll table { table-layout:auto; margin:0; }
 .gr-prose .native-table-scroll th, .gr-prose .native-table-scroll td { min-width:140px; max-width:360px; padding:10px 12px; overflow-wrap:anywhere; }
+.gr-prose .native-table-sticky { border-collapse:separate; border-spacing:0; }
+.gr-prose .native-table-sticky tr > :first-child { position:sticky; inset-inline-start:0; z-index:1; min-width:105px; max-width:145px; background:#fffaf0; box-shadow:1px 0 #ddd4c6; }
+@container native-table (min-width:520px) { .gr-prose .native-table-hint-short { display:none; } }
+@container native-table (min-width:1200px) { .gr-prose .native-table-hint { display:none; } }
 
 /* Only explicit remarks and the two legacy metadata paragraph prefixes. */
 .gr-prose .native-report-note { font-size:.9em; line-height:1.7; color:#6f665d; border-left:1px solid #c9beaa; padding:4px 0 4px 12px; margin:1.2em 0; box-shadow:none; font-style:normal; }

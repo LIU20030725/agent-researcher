@@ -1,6 +1,7 @@
-"""Honest native source inventory. Availability never performs a network probe."""
+"""Native source inventory. Reading it never dispatches a network probe."""
 from typing import Literal
 from .storage import now
+from .native_platform_config import use_platform_configurations
 from .native_paper_routes import PAPER_DISCOVERY_IDS, paper_route_status
 from .native_site_routes import SITE_DISCOVERY_IDS, site_route_status
 
@@ -76,14 +77,21 @@ def platform_readiness(identity, state):
         authorization = 'not_required'
     elif state == 'ready_unverified':
         authorization = 'unverified'
-    elif state == 'login_required':
+    elif state in ('login_required', 'unconfigured'):
         authorization = 'missing'
     else:
         authorization = 'unknown'
     return {'configuration_state': configuration, 'authorization_state': authorization}
 
 
-def platform_status(identities=None, source_domains=None):
+def platform_status(identities=None, source_domains=None, *, connections=None):
+    if connections is not None:
+        selected = tuple(identities) if identities is not None else PLATFORM_IDS
+        runtimes = connections.runtimes(selected)
+        with use_platform_configurations({key: value[1] for key, value in runtimes.items()}):
+            inventory = platform_status(selected, source_domains)
+        inventory['platforms'] = [connections.decorate(row, runtimes.get(row['id'])) for row in inventory['platforms']]
+        return inventory
     rows = []
     selected = set(identities) if identities is not None else set(PLATFORM_IDS)
     source_domains = source_domains or {}
@@ -153,7 +161,7 @@ def platform_status(identities=None, source_domains=None):
             official = configuration_status()
             row['components'] = {'mediacrawler': row['state'], 'official_api': official['status']}
             if official['status'] == 'unverified':
-                row.update(state='ready_unverified', capabilities=official['capabilities'], content_scope=official['content_scope'],
+                row.update(state='ready_unverified', route='抖音开放平台视频垂搜', capabilities=official['capabilities'], content_scope=official['content_scope'],
                            access_mode='official_api', native_search=True, request_accounting='per_http_request', reason=None, note=official['note'])
             else:
                 row['note'] += ' 官方视频垂搜是独立显式应用授权路线；未配置不切换，且仅基础信息不能冒充已读正文。'

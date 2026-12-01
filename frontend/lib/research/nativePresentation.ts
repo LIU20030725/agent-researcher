@@ -1,4 +1,5 @@
 import {nativeInlineCitations} from './nativeCitations';
+import {sourceLookup} from './nativeEvidence';
 /** Presentation of recorded facts only; source failures never imply no results. */
 export type NativeRecord=Record<string,any>;
 const platformNames:Record<string,string>={web:'公开网页',arxiv:'arXiv 论文',openalex:'OpenAlex',github:'GitHub'};
@@ -49,6 +50,7 @@ export function nativeReportPending(status:string){
 }
 export function nativeCoverage(selected:string[],events:NativeRecord[],sources:NativeRecord[],status:string,report?:string){
  const cited=typeof report==='string'&&report.trim()?nativeInlineCitations(report,sources):null;
+ const findSource = sourceLookup(sources);
  const contextSources = new Set<number>();
  const sourceIndices = new Map(sources.map((source, index) => [source.url, index]));
  for (const event of events) {
@@ -64,13 +66,19 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    ...(Array.isArray(source.observations) ? source.observations.map((item: NativeRecord) => item?.platform) : []),
  ].filter((id): id is string => typeof id === 'string' && !!id)));
  const observedPlatforms = events.filter(event => event.evidence_role !== 'metadata_check_only' &&
-   ['source_started','source_failed','source_read_failed','search_completed'].includes(event.event)).map(event => event.platform);
+   ['source_started','source_failed','source_read_failed','search_completed','source_candidate_rejected','source_excluded'].includes(event.event)).map(event => event.platform);
  const platforms = [...new Set([...selected, ...sourcePlatforms.flatMap(ids => [...ids]), ...observedPlatforms.filter(id => typeof id === 'string' && id)])];
  return platforms.map(platform=>{
    const records=events.filter(e=>e.platform===platform);
    const count=sourcePlatforms.filter(ids=>ids.has(platform)).length;
    const failures=records.filter(e=>['source_failed','source_read_failed'].includes(e.event));
    const searches=records.filter(e=>e.event==='search_completed');
+   const rejected = records.filter(e => ['source_candidate_rejected','source_excluded'].includes(e.event));
+   const candidateOnly = [...new Map(records.filter(e => e.event === 'source_candidate' && typeof e.url === 'string' && findSource(e.url) === undefined)
+     .map(e => [e.url, {event: e, failure: failures.findLast(failure => failure.url === e.url)}])).values()];
+   const evidence = sources.flatMap((source, index) => sourcePlatforms[index].has(platform) ? [{
+     source, index, cited: cited?.has(index) ?? null, inContext: contextSources.has(index),
+   }] : []);
    const attempted=records.some(e=>e.event==='source_started');
    const reusedOnly=records.some(e=>e.event==='source_skipped'&&e.reason==='continuation_reuse_first')&&!attempted&&!searches.length&&!failures.length;
    const availability=records.filter(e=>e.event==='platform_status').slice(-1)[0];
@@ -90,7 +98,10 @@ export function nativeCoverage(selected:string[],events:NativeRecord[],sources:N
    const includedContext = matchesPrimary(contextSources);
    const searched = searches.length > 0 || records.some(event => event.event === 'source_started' && event.operation === 'search');
    const searchState: 'completed' | 'attempted' | 'unrecorded' = searches.length > 0 ? 'completed' : searched ? 'attempted' : 'unrecorded';
+   const scopeRejected = searches.reduce((count, event) => count + (Number.isSafeInteger(event.scope_rejected_count) ? event.scope_rejected_count : 0), 0);
+   const recordedScopeRejected = rejected.filter(event => event.event === 'source_candidate_rejected').length;
    return {platform,name:nativePlatformName(platform),selected:selected.includes(platform),count,label,failures,referenced,includedContext,searchState,latestSearch:searches.at(-1),
+     evidence, rejected, additionalRejections: Math.max(0, scopeRejected - recordedScopeRejected), candidateOnly,
      citationStatus:cited!==null?'known':report===undefined?'unknown':'no_report'};
  });
 }

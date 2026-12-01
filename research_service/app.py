@@ -59,12 +59,14 @@ async def lifespan(app):
         service.recover_prepared_launches()
         store.recover()
         native.recover()
+        native.platform_connections.recover()
         native_chat.recover()
         native_report_chat.recover()
         native_images.recover()
         try:
             yield
         finally:
+            await native.platform_connections.close()
             for turn_id in list(native_report_chat.workers):
                 await native_report_chat.cancel(turn_id)
             for image_id in list(native_images.workers):
@@ -80,6 +82,10 @@ async def lifespan(app):
 app = FastAPI(title='Codex Research local service', lifespan=lifespan)
 from .native_handoff_relay import relay_router
 app.include_router(relay_router(native_drafts.get))
+from .native_platform_routes import platform_router
+from .native_role_routes import create_router as research_role_router
+app.include_router(platform_router(native))
+app.include_router(research_role_router(native_drafts))
 TaskId = Annotated[str, PathParameter(pattern=r'^[0-9a-f]{32}$', min_length=32, max_length=32)]
 
 
@@ -139,7 +145,7 @@ async def native_image_content(image_id: TaskId):
 
 @app.get('/api/native/platforms')
 async def native_platform_registry():
-    return platform_status()
+    return platform_status(connections=native.platform_connections)
 
 
 @app.get('/api/native/library')

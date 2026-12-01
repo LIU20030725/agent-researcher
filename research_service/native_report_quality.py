@@ -15,6 +15,13 @@ FRAMEWORK_HEADINGS = REFERENCE_HEADINGS | {'table of contents', '目录', 'concl
 PLACEHOLDERS = {'todo', 'tbd', 'n/a', 'placeholder', '待填写', '待补充', '待定', '—', '-'}
 MEASUREMENT = re.compile(r'([+-]?\d+(?:\.\d+)?)\s*([%°\w/·µμ]+)')
 CONFLICT_DISCLOSURE = re.compile(r'冲突|矛盾|有分歧|\bconflict(?:ing)?\b|\bdisagree\b', re.IGNORECASE)
+REQUIREMENT_CLAUSES = re.compile(r'[，,；;。！？!?\n]+')
+REQUIREMENT_ACTION = re.compile(r'^(?:请(?:重点)?\s*)?(?:给出|明确|列出|说明|量化|提供|比较|对比|include\b|specify\b|define\b|estimate\b)\s*', re.I)
+SELECTION_QUESTION = re.compile(r'(?:怎么选|如何选择|如何取舍|哪个好)$')
+QUANTITATIVE_THRESHOLD = re.compile(r'(?:定量|量化)阈值|quantitative threshold', re.I)
+QUANTITATIVE_VALUE = re.compile(r'(?:达到|超过|低于|高于|不少于|不超过|至少|最多|[≥≤<>]=?|at least|at most)\s*\d|\d\s*%', re.I)
+EVIDENCE_GAP = re.compile(r'资料不足|证据不足|暂无|尚无|待核|待定|待验证|待补|未(?:记录|披露|取得|给出)|'
+                          r'无法(?:确认|判断|比较|估计)|\b(?:unknown|unavailable|insufficient|not (?:reported|disclosed)|tbd)\b', re.I)
 
 
 def brief_instructions(language):
@@ -27,7 +34,9 @@ def brief_instructions(language):
         'State the direct answer to the confirmed question in the first bullet. Include a short, clickable '
         'Markdown citation to a supplied original in the answer or conditions bullet. The second bullet '
         'identifies the most important conditions or evidence gaps. The last bullet names the next concrete '
-        'decision or verification and what its result would resolve. Do not use placeholders.\n'
+        'decision or verification and what its result would resolve. In the confirmed chapters, directly address '
+        'each named comparison option and explicit deliverable. Cite the supporting original in the relevant '
+        'paragraph or table row. State evidence gaps at the specific requirement they affect. Do not use placeholders.\n'
     )
 
 
@@ -124,6 +133,124 @@ def _table_warnings(tokens):
     return warnings
 
 
+def _comparison_terms(query):
+    for clause in re.split(r'[：:，,。！？!?；;\n]+', query):
+        clause = clause.strip()
+        comparison = re.match(r'^(?:请\s*)?(?:比较|对比|compare\b)\s*', clause, flags=re.I)
+        subject = SELECTION_QUESTION.sub('', clause[comparison.end():] if comparison else clause).strip()
+        pair = re.split(r'\s+(?:vs\.?|versus)\s+', subject, maxsplit=1, flags=re.I)
+        if len(pair) == 1 and (SELECTION_QUESTION.search(clause) or comparison and '的' not in subject and '、' not in subject):
+            pair = re.split(r'与|和|还是|[/／]|\s+and\s+', subject, maxsplit=1, flags=re.I)
+        terms = [part.strip(' \t“”"‘’「」.') for part in pair]
+        if len(terms) == 2 and all(2 <= len(term) <= 65 and '、' not in term for term in terms):
+            return terms
+    return []
+
+
+def _requirement_terms(value):
+    terms = [REQUIREMENT_ACTION.sub('', clause.strip()).strip('。“”"「」') for clause in REQUIREMENT_CLAUSES.split(value)]
+    expanded = []
+    for term in terms:
+        if '、' in term and (threshold := QUANTITATIVE_THRESHOLD.search(term)):
+            outcomes = term[:threshold.start()].removesuffix('的')
+            expanded.extend(re.split(r'、|或', outcomes))
+        else:
+            expanded.append(term)
+    return list(dict.fromkeys(term.strip() for term in expanded if len(term.strip()) >= 2))
+
+
+def _question_dimensions(query):
+    for clause in re.split(r'[：:]|[，,；;。]', query):
+        clause = clause.strip(' ？?！!')
+        if not REQUIREMENT_ACTION.match(clause):
+            continue
+        if _comparison_terms(clause):
+            continue
+        term_list = REQUIREMENT_ACTION.sub('', clause)
+        if '、' in term_list and '的' in term_list:
+            term_list = term_list.split('的', 1)[-1]
+        if QUANTITATIVE_THRESHOLD.search(term_list):
+            yield clause
+            continue
+        for value in re.split(r'、|与|和', term_list):
+            yield from _requirement_terms(value.strip('？?！!'))
+
+
+def _match_text(value):
+    value = unicodedata.normalize('NFKC', value).casefold()
+    value = re.sub(r'(?<=[\u3400-\u9fff])\s+|\s+(?=[\u3400-\u9fff])', '', value)
+    return ' '.join(value.split())
+
+
+def _requirement_coverage(query, conditions, passages):
+    # Evidence of textual coverage only. Unknown phrasing remains reviewable
+    # without pretending a lexical check verified the research conclusion.
+    def assess(kind, label, terms):
+        if not terms:
+            return {'kind': kind, 'text': label, 'status': 'unassessed', 'reason': 'no_checkable_terms', 'locations': []}
+        normalized = [_match_text(term) for term in terms]
+        patterns = []
+        for term in normalized:
+            # Preserve boundaries of Latin words and model identifiers.
+            prefix = r'(?<![a-z0-9])' if term[0].isascii() and term[0].isalnum() else ''
+            suffix = r'(?![a-z0-9])' if term[-1].isascii() and term[-1].isalnum() else ''
+            patterns.append(re.compile(prefix + re.escape(term) + suffix))
+        matches = []
+        for passage in passages:
+            hits = {index for index, pattern in enumerate(patterns) if pattern.search(passage['match_text'])}
+            if hits:
+                matches.append((passage, hits))
+        quantitative = kind == 'requirement' and QUANTITATIVE_THRESHOLD.search(label)
+        substantive = []
+        for passage, hits in matches:
+            answering = passage['answering_text']
+            hits = {index for index in hits if patterns[index].search(answering)}
+            remainder = answering
+            for index in hits:
+                remainder = patterns[index].sub('', remainder)
+            if hits and len(re.sub(r'[\W_]+', '', remainder)) >= 4 and (not quantitative or QUANTITATIVE_VALUE.search(remainder)):
+                substantive.append((passage, hits))
+        supported = [(p, flags) for p, flags in substantive if p['source_urls']]
+        full = set(range(len(normalized)))
+        located = supported
+        if kind == 'question' and len(full) > 1:
+            # Do not combine unrelated mentions from different chapters into a comparison.
+            sections = {}
+            for passage, hits in supported:
+                sections.setdefault(passage['heading_index'], []).append((passage, hits))
+            compared = next((group for group in sections.values() if set().union(*(hits for _, hits in group)) == full), [])
+            linked = bool(compared)
+            located = compared or supported
+        else:
+            linked = set().union(*(flags for _, flags in supported)) == full
+        if linked:
+            status, reason = 'addressed', 'linked_passage'
+        elif substantive:
+            status, reason = 'partial', 'incomplete_or_uncited'
+        elif matches:
+            status, reason = 'unsupported', 'gap_or_mention_only'
+        else:
+            status, reason = 'unsupported', 'no_matching_passage'
+        locations = []
+        for passage, flags in sorted(located or substantive or matches, key=lambda item: -len(item[1])):
+            location = {key: passage[key] for key in ('heading_index', 'heading', 'excerpt', 'source_urls')}
+            if location not in locations:
+                locations.append(location)
+            if len(locations) == 2:
+                break
+        return {'kind': kind, 'text': label, 'status': status, 'reason': reason, 'locations': locations}
+
+    rows = []
+    explicit_terms = _comparison_terms(query)
+    dimensions = list(dict.fromkeys(_question_dimensions(query)))[:12]
+    dimension_terms = list(dict.fromkeys(term for dimension in dimensions for term in _requirement_terms(dimension)))
+    if query:
+        rows.append(assess('question', query, explicit_terms or dimension_terms))
+    rows.extend(assess('requirement', value, _requirement_terms(value)) for value in dimensions)
+    rows.extend(assess('requirement', value, _requirement_terms(value)) for value in conditions if value not in dimensions)
+    return rows
+
+
 def assess_report_quality(report, plan, sources):
     """Return bounded diagnostics and a blocker only for provable contract defects."""
     parser = MarkdownIt('commonmark', {'html': False}).enable('table')
@@ -134,10 +261,25 @@ def assess_report_quality(report, plan, sources):
     expected_titles = {path[-1] for path in expected}
     headings, active_path, paragraphs = [], [], {}
     appendix, body_citations, warnings = None, [], set()
+    passages, heading_index, passage_heading = [], -1, (-1, '')
+    table_header, row_cells, row_citations, quote_depth = [], [], [], 0
+
+    def record_passage(text, citations):
+        text = _normalized(text)
+        if text:
+            answering = ' '.join(clause for clause in re.split(r'[。！？!?；;｜]|(?<=\.)\s+', text)
+                                 if not EVIDENCE_GAP.search(clause))
+            passages.append({'heading_index': passage_heading[0], 'heading': passage_heading[1], 'excerpt': text[:240],
+                             'match_text': _match_text(text), 'answering_text': _match_text(answering),
+                             'source_urls': list(dict.fromkeys(citations))[:5]})
+
     for index, token in enumerate(tokens):
+        if token.type == 'heading_open':
+            heading_index += 1
         if token.type == 'heading_open' and token.level == 0:
             title = _normalized(_text(tokens[index + 1]))
             level = int(token.tag[1])
+            passage_heading = (heading_index, title)
             if level >= 2 and title.casefold() in REFERENCE_HEADINGS and title not in expected_titles:
                 appendix = level
             elif appendix is not None and level <= appendix:
@@ -148,9 +290,37 @@ def assess_report_quality(report, plan, sources):
                 active_path.append((level, title))
                 if title in expected_titles or (level == 2 and title.casefold() not in FRAMEWORK_HEADINGS):
                     headings.append(tuple(active_path))
-        if appendix is not None or token.type != 'inline' or tokens[index - 1].type == 'heading_open':
+        if token.type == 'blockquote_open':
+            quote_depth += 1
+        elif token.type == 'blockquote_close':
+            quote_depth -= 1
+        if appendix is not None:
             continue
+        if token.type == 'table_open':
+            table_header = []
+        if token.type == 'tr_open':
+            row_cells, row_citations = [], []
+        elif token.type == 'tr_close' and row_cells and not quote_depth:
+            if not table_header:
+                table_header = row_cells
+            else:
+                record_passage(' ｜ '.join(f'{column}：{cell}' if column else cell
+                                         for column, cell in zip(table_header, row_cells) if cell), row_citations)
+        if token.type != 'inline' or tokens[index - 1].type == 'heading_open':
+            continue
+        previous = tokens[index - 1].type
         citations = _citations(token, canonical)
+        content = _text(token, omit_links=True)
+        if not quote_depth:
+            if previous in ('th_open', 'td_open'):
+                row_cells.append(content)
+                row_citations.extend(citations)
+            else:
+                for label in BRIEF_LABELS[plan['language']]:
+                    if token.content.startswith(f'**{label}**'):
+                        content = content.removeprefix(label).lstrip('：: ')
+                        break
+                record_passage(content, citations)
         body_citations.extend(citations)
         if len(citations) > 4:
             warnings.add('report_dense_citations')
@@ -176,6 +346,9 @@ def assess_report_quality(report, plan, sources):
         issues.append('report_inline_evidence_missing')
     if headings != [tuple(enumerate(path, 2)) for path in expected]:
         issues.append('report_confirmed_outline_mismatch')
+    coverage = _requirement_coverage(plan.get('query', ''), plan.get('hard_conditions', []), passages)
+    if any(row['status'] in ('partial', 'unsupported') for row in coverage):
+        issues.append('report_confirmed_requirements_need_review')
     # Earlier Markdown responses have no explicit brief. Record the problems
     # without changing their worker protocol or the historical report read path.
     if rows and not body_citations:
@@ -183,6 +356,9 @@ def assess_report_quality(report, plan, sources):
     elif rows and not has_answer and not other_bullets:
         blocker = 'report_missing_core_answer'
 
-    return {'status': 'needs_revision' if issues else 'partial' if rows[0] == labels[1] else 'checked',
-            'issues': issues, 'warnings': sorted(warnings),
-            'cited_source_urls': list(dict.fromkeys(body_citations))}, blocker
+    quality = {'status': 'needs_revision' if issues else 'partial' if rows[0] == labels[1] else 'checked',
+               'issues': issues, 'warnings': sorted(warnings),
+               'cited_source_urls': list(dict.fromkeys(body_citations))}
+    if coverage:
+        quality['requirement_coverage'] = coverage
+    return quality, blocker

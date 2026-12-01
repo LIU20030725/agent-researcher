@@ -1,0 +1,284 @@
+"""Offline platform route, lifecycle and worker-binding regression tests."""
+import asyncio
+import base64
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from fastapi import FastAPI
+import httpx
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from offline_transport_guard import deny_external_network
+from research_service.native_platform_connections import ConnectionError
+from research_service.native_platform_config import use_platform_configurations
+from research_service.native_platform_routes import platform_router
+from research_service.native_platforms import platform_status
+from research_service.native_patents import NativeGooglePatents
+from research_service.native_github_content import configuration_status as github_status
+from research_service.native_research import NativePlan, NativeResearch, NativeStart
+from research_service.storage import Store
+from testing_native_patents import HTML, SEARCH, XML
+
+
+class Connections(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.env = patch.dict(os.environ, {key: '' for key in (
+            'RESEARCH_GITHUB_TOKEN_FILE', 'RESEARCH_DOUYIN_OFFICIAL_CONFIG', 'RESEARCH_EPO_OPS_CONFIG',
+            'RESEARCH_MEDIACRAWLER_CONFIG', 'RESEARCH_X_ACCOUNTS_DB', 'PATENTS_PUBLIC_ENABLED', 'PATENTS_PUBLIC_PROXY',
+        )})
+        self.env.start()
+        self.addCleanup(self.env.stop)
+        self.attempts = []
+        guard = deny_external_network(self.attempts)
+        guard.__enter__()
+        self.addCleanup(guard.__exit__, None, None, None)
+        self.native = NativeResearch(Store(str(self.root / 'native.sqlite')))
+        self.manager = self.native.platform_connections
+        app = FastAPI()
+        app.include_router(platform_router(self.native))
+        self.client = httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='http://testserver/api/native/platforms/')
+
+    async def asyncTearDown(self):
+        await self.manager.close()
+        await self.client.aclose()
+        self.native.store.db.close()
+        self.assertFalse(self.attempts)
+
+    async def _run_check(self, platform, version):
+        response = await self.client.post(f'{platform}/checks', json={'version': version, 'confirmed': True})
+        self.assertEqual(response.status_code, 202, response.text)
+        check_id = response.json()['id']
+        worker = self.manager.workers.get((platform, check_id))
+        if worker:
+            await worker
+        return (await self.client.get(f'{platform}/checks/{check_id}')).json()
+
+    async def test_public_settings_and_probe_persist_without_secrets(self):
+        calls = []
+
+        def handler(request):
+            calls.append(request.url.host)
+            self.assertNotIn('authorization', request.headers)
+            return httpx.Response(200, json=SEARCH) if request.url.path == '/xhr/query' else httpx.Response(200, content=HTML)
+
+        self.manager.transport = httpx.MockTransport(handler)
+        self.assertEqual(self.manager.detail('google_patents')['platform']['configuration_state'], 'unconfigured')
+        refused = await self.client.post('google_patents/checks', json={'version': 0, 'confirmed': False})
+        self.assertEqual(refused.status_code, 400)
+        rejected = await self.client.post('google_patents/connection', json={'version': 0, 'token': 'sensitive-request-sentinel'})
+        self.assertEqual(rejected.status_code, 400)
+        self.assertNotIn('sensitive-request-sentinel', rejected.text)
+        saved = (await self.client.post('google_patents/connection', json={'version': 0})).json()
+        self.assertEqual(saved['connection']['version'], 1)
+        self.assertEqual(saved['platform']['check_state'], 'unverified')
+        self.assertFalse(calls)
+        check = await self._run_check('google_patents', 1)
+        self.assertEqual(calls, ['patents.google.com'] * 2)
+        self.assertEqual(check['budget']['operations'], ['search', 'read'])
+        self.assertEqual({item['state'] for item in check['capabilities'].values()}, {'available'})
+        inventory = platform_status(connections=self.manager)
+        self.assertFalse(inventory['network_checked'])
+        self.assertTrue(next(row for row in inventory['platforms'] if row['id'] == 'google_patents')['verified'])
+        self.assertFalse(next(row for row in inventory['platforms'] if row['id'] == 'bilibili')['verified'])
+        persisted = NativeResearch(self.native.store).platform_connections.detail('google_patents')
+        self.assertEqual(persisted['recent_checks'][0]['id'], check['id'])
+        hidden = await self.client.get(f'x/checks/{check["id"]}')
+        self.assertEqual(hidden.status_code, 404)
+        self.assertEqual((await self.client.post('google_patents/connection', json={'version': 0})).status_code, 409)
+
+    async def test_official_guidance_and_fixed_authenticated_probe(self):
+        secret = 'fixture-only-github-token'
+        passphrase = 'second-fixture-only-github-token'
+        token_path = self.root / 'platform-token.txt'
+        token_path.write_text(secret, encoding='utf-8')
+        os.environ['RESEARCH_GITHUB_TOKEN_FILE'] = str(token_path)
+        config = self.manager.configure('github', 0, False)
+        version = config['connection']['version']
+        login = (await self.client.post('github/login', json={'version': version})).json()
+        self.assertTrue(login['official_url'].startswith('https://docs.github.com/'))
+        self.assertEqual(login['state'], 'waiting_user')
+        self.assertEqual(self.manager.login('github', login['id'])['state'], 'waiting_user')
+        self.assertFalse(self.manager.detail('github')['platform']['verified'])
+        self.assertEqual((await self.client.post('bilibili/login', json={'version': 0})).status_code, 400)
+        discussion = {'id': 'D_fixture', 'url': 'https://github.com/vercel/next.js/discussions/12', 'title': 'Public test fixture',
+                      'repository': {'nameWithOwner': 'vercel/next.js', 'isPrivate': False}}
+        requests = []
+
+        def handler(request):
+            requests.append((request.method, request.url.path))
+            self.assertEqual(request.url.host, 'api.github.com')
+            if request.url.path == '/search/repositories':
+                self.assertNotIn('authorization', request.headers)
+                return httpx.Response(200, json={'items': [{'full_name': 'facebook/react', 'html_url': 'https://github.com/facebook/react'}]})
+            if request.url.path.endswith('/readme'):
+                return httpx.Response(200, json={'encoding': 'base64', 'content': base64.b64encode(b'Synthetic README').decode(),
+                                                'html_url': 'https://github.com/facebook/react/blob/main/README.md'})
+            self.assertEqual(request.headers['authorization'], 'Bearer ' + secret)
+            variables = json.loads(request.content)['variables']
+            if 'q' in variables:
+                self.assertIn('is:public', variables['q'])
+                return httpx.Response(200, json={'data': {'search': {'nodes': [discussion]}}})
+            return httpx.Response(200, json={'data': {'node': {**discussion, 'body': 'Synthetic Discussion evidence'}}})
+
+        self.manager.transport = httpx.MockTransport(handler)
+        check = await self._run_check('github', version)
+        self.assertEqual(check['authorization_state'], 'authorized')
+        self.assertEqual(check['capabilities']['discussion_text']['state'], 'available')
+        self.assertEqual(len(requests), 4)
+        self.assertEqual(self.manager.login('github', login['id'])['state'], 'verified')
+        self.assertEqual(self.manager.detail('github')['platform']['authorization_state'], 'authorized')
+        self.assertNotIn(secret, json.dumps(check))
+        self.assertNotIn(str(token_path), json.dumps(self.manager.detail('github')))
+        self.assertNotIn(secret, '\n'.join(self.native.store.db.iterdump()))
+        token_path.write_text(passphrase, encoding='utf-8')
+        self.assertEqual(self.manager.detail('github')['platform']['check_state'], 'unverified')
+        self.assertEqual(self.manager.login('github', login['id'])['state'], 'waiting_user')
+        disconnected = self.manager.disconnect('github', version)
+        self.assertEqual(disconnected['connection']['enabled'], False)
+        bindings, frozen = self.manager.launch(['github'])
+        self.assertEqual(bindings['github']['route'], 'anonymous_rest')
+        self.assertIsNone(frozen['github'])
+        self.assertEqual(token_path.read_text(), passphrase)
+        with use_platform_configurations(frozen):
+            self.assertEqual(github_status()['components']['discussions'], 'unconfigured')
+
+    async def test_denial_expiry_and_auth_only_capability(self):
+        ops_config = self.root / 'ops.json'
+        ops_config.write_text(json.dumps({'enabled': True, 'free_only': True, 'free_account_confirmed': True,
+                                         'consumer_key': 'fixture-only-consumer-key', 'consumer_secret': 'fixture-only-consumer-secret'}))
+        os.environ['RESEARCH_EPO_OPS_CONFIG'] = str(ops_config)
+        self.assertEqual((await self.client.post('epo_ops/connection', json={'version': 0})).status_code, 400)
+        self.manager.configure('epo_ops', 0, True)
+        self.manager.transport = httpx.MockTransport(lambda service_request: httpx.Response(403))
+        failed = await self._run_check('epo_ops', 1)
+        self.assertEqual(failed['authorization_state'], 'denied')
+        self.assertEqual(failed['budget']['used'], 1)
+        self.assertEqual(self.manager.detail('epo_ops')['platform']['state'], 'login_required')
+        self.assertEqual(self.manager.launch(['epo_ops'])[1]['epo_ops'], {})
+
+        def reply(request):
+            if request.url.path.endswith('/accesstoken'):
+                return httpx.Response(200, json={'access_token': 'fixture-only-epo-access-token', 'expires_in': 1000})
+            return httpx.Response(200, content=XML)
+
+        self.manager.transport = httpx.MockTransport(reply)
+        passed = await self._run_check('epo_ops', 1)
+        self.assertEqual(passed['budget']['used'], 4)
+        self.assertEqual(passed['capabilities']['abstract']['state'], 'available')
+        self.assertEqual(passed['capabilities']['claims']['state'], 'limited')
+        self.assertEqual(self.manager.detail('epo_ops')['platform']['authorization_state'], 'authorized')
+        self.assertTrue(self.manager.launch(['epo_ops'])[1]['epo_ops']['enabled'])
+
+        douyin = self.root / 'douyin.json'
+        token = self.root / 'douyin-token.txt'
+        token.write_text('fixture-only-douyin-token')
+        os.environ['RESEARCH_DOUYIN_OFFICIAL_CONFIG'] = str(douyin)
+        document = {'enabled': True, 'app_id': 'fixture-app', 'approved_scopes': ['aweme.dy.video_search'],
+                    'client_token_file': str(token), 'device_id': '123456789', 'free_quota_confirmed': True, 'no_automatic_billing': True}
+        douyin.write_text(json.dumps({**document, 'expires_at': (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()}))
+        self.manager.configure('douyin', 0, True)
+        self.assertEqual(self.manager.detail('douyin')['platform']['authorization_state'], 'expired')
+        douyin.write_text(json.dumps({**document, 'expires_at': (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()}))
+        self.manager.transport = httpx.MockTransport(lambda service_request: httpx.Response(200, json={
+            'err_no': 0, 'data': {'data': {'video_list': [{'item_id': '123456789', 'title': 'Fixture title'}]}},
+        }))
+        verified = await self._run_check('douyin', 1)
+        self.assertEqual(verified['budget']['used'], 1)
+        self.assertEqual(verified['capabilities']['metadata']['state'], 'available')
+        scope = self.manager.detail('douyin')['platform']['capability_states']
+        self.assertEqual(scope['original_images']['state'], 'unsupported')
+        self.assertEqual(scope['subtitles']['state'], 'unsupported')
+        self.assertEqual(scope['full_text']['state'], 'unsupported')
+
+    async def test_active_research_binding_and_disconnect(self):
+        self.manager.configure('google_patents', 0, False)
+        plan = self.native.create_plan(NativePlan(query='Robotics', outline=['Coverage'], sources=['google_patents']))
+        started = asyncio.Event()
+        release = asyncio.Event()
+        observed = []
+
+        async def fake_run(task_id):
+            started.set()
+            await release.wait()
+            task = self.native.get(task_id)
+            with use_platform_configurations(self.native._platform_configurations[task_id]):
+                observed.append(NativeGooglePatents().configuration_status()['status'])
+            task['status'] = 'completed'
+            self.native.save(task)
+
+        request = NativeStart(expected_hash=plan['plan_hash'], idempotency_key='a' * 32, model='fixture', confirmed=True)
+        with patch.object(self.native, 'run', fake_run):
+            task = await self.native.start(plan['plan_id'], request)
+            await started.wait()
+            with self.assertRaisesRegex(ConnectionError, 'platform_in_use'):
+                self.manager.disconnect('google_patents', 1)
+            worker = self.native.workers[task['task_id']]
+            release.set()
+            await worker
+        self.assertEqual(observed, ['unverified'])
+        self.assertEqual(task['source_bindings']['google_patents']['version'], 1)
+        self.assertNotIn('platform_configurations', task)
+        self.manager.disconnect('google_patents', 1)
+        _, frozen = self.manager.launch(['google_patents'])
+        with use_platform_configurations(frozen):
+            self.assertEqual(NativeGooglePatents().configuration_status()['status'], 'unconfigured')
+
+    async def test_cancel_and_duplicate_budget(self):
+        self.manager.configure('google_patents', 0, False)
+        working = asyncio.Event()
+
+        async def pause(request):
+            working.set()
+            await asyncio.Event().wait()
+
+        self.manager.transport = httpx.MockTransport(pause)
+        job = self.manager.start_check('google_patents', 1)
+        await working.wait()
+        duplicate = await self.client.post('google_patents/checks', json={'version': 1, 'confirmed': True})
+        self.assertEqual(duplicate.status_code, 409)
+        result = await self.client.post(f'google_patents/checks/{job["id"]}/cancel', json={})
+        self.assertEqual(result.json()['state'], 'cancelled')
+        self.assertEqual(result.json()['budget']['used'], 1)
+        self.assertFalse(self.manager.detail('google_patents')['platform']['verified'])
+
+    async def test_anonymous_abstract_and_tool_operation_accounting(self):
+        def openalex(request):
+            self.assertEqual(request.url.host, 'api.openalex.org')
+            self.assertNotIn('authorization', request.headers)
+            if request.url.path == '/works':
+                return httpx.Response(200, json={'results': [{'id': 'https://openalex.org/W123'}]})
+            return httpx.Response(200, json={'id': 'https://openalex.org/W123', 'abstract_inverted_index': {'Synthetic': [0], 'abstract': [1]}})
+
+        self.manager.transport = httpx.MockTransport(openalex)
+        abstract = await self._run_check('openalex', 0)
+        self.assertEqual(abstract['budget']['used'], 2)
+        self.assertEqual(abstract['capabilities']['abstract']['state'], 'available')
+        self.assertEqual(self.manager.detail('openalex')['platform']['capability_states']['full_text']['state'], 'unsupported')
+
+        calls = []
+        row = {'id': 'abcdefghijk', 'url': 'https://www.youtube.com/watch?v=abcdefghijk', 'title': 'Fixture video'}
+        async def youtube(payload):
+            calls.append(payload['operation'])
+            return [row] if payload['operation'] == 'search' else {**row, 'description': 'Fixture video description.'}
+
+        self.manager.youtube_runner = youtube
+        with patch('research_service.native_youtube.dependency_ready', return_value=True):
+            video = await self._run_check('youtube', 0)
+            self.assertEqual(self.manager.detail('youtube')['platform']['capability_states']['subtitles']['state'], 'unsupported')
+        self.assertEqual(video['budget']['accounting'], 'tool_operations')
+        self.assertEqual(video['budget']['used'], 2)
+        self.assertEqual(calls, ['search', 'fetch'])
+        self.assertEqual(video['capabilities']['description']['state'], 'available')
+
+
+if __name__ == '__main__':
+    unittest.main()

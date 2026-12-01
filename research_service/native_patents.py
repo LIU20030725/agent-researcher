@@ -15,12 +15,16 @@ import xml.etree.ElementTree as ET
 
 import httpx
 from .bilibili import SourceError
+from .native_platform_config import bound_configuration, UNBOUND
 from .patents_public import PublicPatents, PublicPatentConfig
 from .storage import now
 
 
 class NativeGooglePatents:
     def __init__(self, config=None, transport=None):
+        bound = bound_configuration('google_patents')
+        if config is None and bound is not UNBOUND:
+            config = PublicPatentConfig(**bound)
         self.adapter = PublicPatents(config, transport=transport)
         self.candidates = {}
 
@@ -114,6 +118,9 @@ class NativeOPS:
     search_interval = 6.0
 
     def __init__(self, config=None, transport=None):
+        bound = bound_configuration('epo_ops')
+        if config is None and bound is not UNBOUND:
+            config = OPSConfig(**bound)
         self.config = config or OPSConfig.from_env()
         self.transport = transport
         self.token = None
@@ -161,6 +168,10 @@ class NativeOPS:
                             raise SourceError('failed', 'OPS response exceeds size limit.')
                     if response.headers.get('x-registeredquotaperweek-used', '').isdigit() and int(response.headers['x-registeredquotaperweek-used']) >= 4_000_000_000:
                         self.stopped = 'rate_limited'
+                    if operation != 'authorize' and any(secret.encode() in body for secret in (
+                        self.config.consumer_key, self.config.consumer_secret, self.token,
+                    ) if secret and len(secret) >= 8):
+                        raise SourceError('failed', 'Sensitive response was withheld.')
                     return bytes(body)
         except httpx.RequestError:
             raise SourceError('network_error', 'OPS request failed; details withheld and no retry.') from None

@@ -3,6 +3,7 @@ import {uiLabel,uiDate} from '@/lib/research/labels';
 import {EnhancedSettings} from './Enhanced';
 import {CodexConnection} from './Codex';
 import NativeModelSettings from './NativeModelSettings';
+import NativePlatformSettings from './NativePlatformSettings';
 import {usePathname} from 'next/navigation';
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -10,7 +11,7 @@ import { reportLabel, type BriefValue } from '@/lib/research/brief';
 import { MCP_PRESETS, checkMcp, formatMcp, mcpPlaceholders, togglePreset } from '@/lib/research/mcp';
 import { MCP_STRATEGIES, REPORT_TYPES, SOURCES, SitesEditor, TONES, type Option } from './Brief';
 import { useBackend, type BackendStatus } from './backend';
-import { closeSettings, openSettings, useBrief, useSettingsTab, type SettingsTab } from './preferences';
+import { closeSettings, openSettings, useBrief, useSettingsPlatform, useSettingsTab, type SettingsTab } from './preferences';
 
 const MCP_DOCS = 'https://docs.gptr.dev/docs/gpt-researcher/retrievers/mcp-configs';
 
@@ -399,7 +400,12 @@ function Dialog({ tab, native = false }: { tab: SettingsTab; native?: boolean })
   const [brief, setBrief] = useBrief();
   const backend = useBackend();
   const mcp = checkMcp(brief.mcp_configs);
-  const tabs = native ? [{id:'codex' as const,label:'模型连接'}, {id:'backend' as const,label:'后端'}] : TABS;
+  const platformId = useSettingsPlatform();
+  const tabs = native ? [
+    {id:'codex' as const,label:'模型连接'},
+    {id:'platforms' as const,label:'调研平台'},
+    {id:'backend' as const,label:'后端'},
+  ] : TABS;
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -438,6 +444,7 @@ function Dialog({ tab, native = false }: { tab: SettingsTab; native?: boolean })
     documents: backend.status === 'online' ? String(backend.documents.length) : '–',
     backend: STATUS_WORD[backend.status],
     codex: '本地',
+    platforms: '',
   };
 
   const move = (by: number) => {
@@ -502,6 +509,7 @@ function Dialog({ tab, native = false }: { tab: SettingsTab; native?: boolean })
             {tab === 'documents' && <><p className="mb-5">请在研究设置中填写明确的本地路径。上传、删除、文件夹扫描和远程 OCR 均已禁用。</p><EnhancedSettings brief={brief} onChange={setBrief}/></>}
             {tab === 'backend' && <><h3 className="font-display text-xl">本地研究后端</h3><p className="mt-4">状态： {uiLabel(backend.status)}。{native ? '当前页面通过同源代理连接本机研究服务。' : '同源代理连接明确指定的本地后端。默认只读，打开页面不会调用模型或来源。'}</p><button className="gr-btn-line mt-4" onClick={()=>backend.check()}>检查连接</button></>}
             {tab === 'codex' && (native ? <NativeModelSettings/> : <CodexConnection/>)}
+            {tab === 'platforms' && native && <NativePlatformSettings platformId={platformId}/>}
           </div>
         </div>
         <footer className="flex flex-none items-center justify-between gap-4 border-t border-rule-soft px-5 py-3 sm:px-7">
@@ -518,5 +526,7 @@ function Dialog({ tab, native = false }: { tab: SettingsTab; native?: boolean })
 export function SettingsDialog() {
   const tab = useSettingsTab();
   const native = /^\/native(?:\/|$)/.test(usePathname() || '');
-  return tab === null ? null : <Dialog key={native ? 'native' : 'legacy'} native={native} tab={native && tab !== 'backend' ? 'codex' : tab} />;
+  if (tab === null) return null;
+  const activeTab = native && tab !== 'backend' && tab !== 'platforms' ? 'codex' : tab;
+  return <Dialog key={native ? 'native' : 'legacy'} native={native} tab={!native && activeTab === 'platforms' ? 'research' : activeTab} />;
 }

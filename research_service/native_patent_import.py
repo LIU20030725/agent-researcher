@@ -8,7 +8,7 @@ import hashlib
 import uuid
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from .native_drafts import DraftPlan
+from .native_drafts import DraftPlan, carry_role_metadata
 from .native_patent_routes import parse_patent_page, PatentPageError
 from .native_research import NativeConflict, plan_hash
 from .storage import now
@@ -108,6 +108,7 @@ class NativePatentImports:
                 raise NativeConflict('This exact saved patent document is already attached.')
             source.update(import_id=uuid.uuid4().hex, created_at=now())
             row = self.drafts._row(draft_id, prior['version'] + 1, DraftPlan.model_validate(prior['plan']), prior['manual_fields'], prior['created_at'])
+            carry_role_metadata(row, prior)
             row['provided_sources'] = materials + [source]
             self.drafts._insert(row)
             self.store.db.execute('INSERT INTO native_patent_import_requests VALUES (?,?,?,?)', (request.idempotency_key, draft_id, digest, row['version']))
@@ -123,6 +124,7 @@ class NativePatentImports:
             if len(kept) == len(materials):
                 raise KeyError(import_id)
             row = self.drafts._row(draft_id, prior['version'] + 1, DraftPlan.model_validate(prior['plan']), prior['manual_fields'], prior['created_at'])
+            carry_role_metadata(row, prior)
             row['provided_sources'] = kept
             self.drafts._insert(row)
         return self.drafts.get(draft_id)

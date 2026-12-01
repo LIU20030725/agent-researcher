@@ -14,7 +14,9 @@ PYTHON_CHECKS = (
     "testing_native_drafts.py",
     "testing_native_continue.py",
     "testing_native_platforms.py",
+    "testing_native_platform_connections.py",
     "testing_native_platform_selection.py",
+    "testing_native_roles.py",
     "testing_native_report_quality.py",
 )
 FRONTEND_CHECKS = (

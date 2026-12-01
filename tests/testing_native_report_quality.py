@@ -100,6 +100,52 @@ The result is limited to this experiment [1][ref].
         self.assertEqual(quality['status'], 'needs_revision')
         self.assertIn('report_opening_answer_missing_or_incomplete', quality['issues'])
 
+    def test_confirmed_comparison_flags_a_different_question_even_with_citations(self):
+        plan = {**OUTLINE, 'query': '中小制造企业设备状态监测：边缘自建与云托管怎么选？',
+                'hard_conditions': ['给出成本口径', '说明数据合规']}
+        report = LEAD.replace('当前配置优先考虑甲，乙可作为备选。', '先做小范围试点，正式推广可等待复盘。') + BODY
+        report += f'\n## 参考文献\n\n边缘自建与云托管的成本口径及数据合规 [附录]({APPENDIX_ONLY})\n'
+        quality, blocker = assess_report_quality(report, plan, RETAINED)
+        self.assertIsNone(blocker)
+        self.assertEqual(quality['status'], 'needs_revision')
+        self.assertEqual(quality['issues'], ['report_confirmed_requirements_need_review'])
+        self.assertEqual([row['status'] for row in quality['requirement_coverage']], ['unsupported'] * 3)
+        self.assertTrue(all(not row['locations'] for row in quality['requirement_coverage']))
+
+        addressed = report.replace('记录使用标称负载，未测峰值负载。',
+                                   f'边缘自建只需内部网络，云托管需要稳定的上行网络。[实测条件]({ALIAS})')
+        quality, _ = assess_report_quality(addressed, plan, RETAINED)
+        question = quality['requirement_coverage'][0]
+        self.assertEqual(question['status'], 'addressed')
+        self.assertEqual(question['locations'][0]['heading'], '测量条件')
+        self.assertEqual(question['locations'][0]['heading_index'], 2)
+        self.assertEqual(question['locations'][0]['source_urls'], [SOURCE])
+
+    def test_procurement_distinguishes_cited_answer_uncited_answer_and_gap(self):
+        plan = {**OUTLINE,
+                'query': '为工厂预测性维护选型：对比两套监测方案的上线成本、告警覆盖率与长期运维投入，给出试点验证门槛和采购决策建议。',
+                'hard_conditions': ['给出12个月运维总成本', '明确告警覆盖率统计口径', '给出试点通过、扩大或放弃的量化阈值']}
+        comparison = f'''| 口径 | 结果 | 原文 |
+| --- | --- | --- |
+| 12 个月运维总成本 | 人工、订阅与备件合计 4200 元 | [成本表]({ALIAS}) |
+'''
+        article = LEAD + BODY + '\n' + comparison + '\n告警覆盖率统计口径按所有故障中正确告警的占比。\n\n试点通过、扩大或放弃的量化阈值资料不足。\n'
+        quality, blocker = assess_report_quality(article, plan, RETAINED)
+        self.assertIsNone(blocker)
+        self.assertEqual(quality['status'], 'needs_revision')
+        records = {row['text']: row for row in quality['requirement_coverage']}
+        self.assertEqual(records['上线成本']['status'], 'unsupported')
+        self.assertEqual(records['给出12个月运维总成本']['status'], 'addressed')
+        self.assertEqual(records['给出12个月运维总成本']['locations'][0]['source_urls'], [SOURCE])
+        self.assertEqual(records['明确告警覆盖率统计口径']['status'], 'partial')
+        self.assertEqual(records['给出试点通过、扩大或放弃的量化阈值']['status'], 'unsupported')
+        self.assertEqual(records['给出试点通过、扩大或放弃的量化阈值']['reason'], 'gap_or_mention_only')
+
+        article = article.replace('试点通过、扩大或放弃的量化阈值资料不足。',
+                                  f'告警正确率达到 90% 时试点通过，95% 时扩大，低于 80% 则放弃。[试点记录]({SOURCE})')
+        quality, _ = assess_report_quality(article, plan, RETAINED)
+        self.assertEqual(quality['requirement_coverage'][-1]['status'], 'addressed')
+
 
 class NativeWorkerReportQualityChecks(unittest.IsolatedAsyncioTestCase):
     async def _run_worker(self, mode, model, **request_fields):

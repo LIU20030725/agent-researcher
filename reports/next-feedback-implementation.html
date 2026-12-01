@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Researcher 报告反馈修复</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: CanvasText; background: Canvas; font: 15px/1.65 system-ui, "Microsoft YaHei", sans-serif; overflow-wrap: anywhere; }
+    main { max-width: 850px; margin: 24px auto 40px; padding: 0 20px; }
+    h1 { font-size: clamp(25px, 5vw, 36px); line-height: 1.25; }
+    h2 { margin-top: 24px; font-size: 20px; }
+    h3 { font-size: 16px; margin-bottom: 5px; }
+    p { margin: 6px 0 10px; }
+    article { border-top: 1px solid color-mix(in srgb, CanvasText 20%, Canvas); padding: 4px 0 12px; }
+    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 13px; margin: 8px 0; }
+    dt { font-weight: 650; }
+    dd { margin: 0; }
+    ul { padding-left: 21px; }
+    li + li { margin-top: 5px; }
+    a { text-underline-offset: 3px; }
+    @media (max-width: 490px) { main { padding-inline: 15px; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 3px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>报告反馈修复</h1>
+  <p>报告增加研究要求对照，来源覆盖移至工具栏下方。390 px 的阅读器和独立 HTML 保留表格首列，导出文件名使用报告短标题与任务日期。</p>
+  <p><a href="research-optimization-review-20261201.html">上一轮评审与优先级</a></p>
+
+  <h2>实现和验证</h2>
+  <article>
+    <h3>P1 · 研究问题和明确要求</h3>
+    <dl>
+      <dt>预期</dt><dd>比较对象或采购要求缺少对应答案时显示复核提示，能从对照记录打开相应章节和引用来源。</dd>
+      <dt>结果</dt><dd>只讨论「小范围试点／正式推广」的夹具对「边缘自建／云托管」标记缺口。采购夹具能区分有原文引用的 12 个月成本、提及但缺引用的告警覆盖率，以及明确缺少量化阈值的处置条件。浏览器确认点选诊断记录会打开正文并聚焦章节。</dd>
+      <dt>状态</dt><dd>离线通过。现有报告事件保存覆盖记录，出现对应缺口时提示复核。</dd>
+    </dl>
+    <p><a href="../tests/testing_native_report_quality.py">质量回归及复现夹具</a> · <a href="../research_service/native_report_quality.py">诊断实现</a></p>
+  </article>
+  <article>
+    <h3>P1 · 移动端来源证据</h3>
+    <dl>
+      <dt>预期</dt><dd>点击「来源覆盖」即打开面板、转移焦点，逐条说明已保存范围和引用状态。</dd>
+      <dt>结果</dt><dd>390 px Chrome 在首屏打开并聚焦面板。可展开原始链接和正文深度，看到超出确认平台范围的候选，以及已保存但未被引用的摘要。缺少逐条原因时显示记录缺口。</dd>
+      <dt>状态</dt><dd>离线通过。逐条列明已保存、已引用、仅有候选记录和已排除。</dd>
+    </dl>
+    <p><a href="../tests/testing_native_coverage.cjs">来源记录回归</a> · <a href="../tests/testing_native_report_mobile.cjs">390 px 浏览器脚本</a></p>
+  </article>
+  <article>
+    <h3>P1 / P2 · 比较表与导出</h3>
+    <dl>
+      <dt>预期</dt><dd>390 px 有可见横滑提示，读者能使用触控和键盘访问表格末列，横向移动时仍可识别当前行。</dd>
+      <dt>结果</dt><dd>实测阅读器横滑并以键盘访问最末列，左右滚动保持首列定位。下载的 HTML 在 390 px 使用同样的提示和固定首列，通过键盘到达末列并保留复核提示。夹具实际下载名为 <code>设备选型-2026-12-01.html</code>。</dd>
+      <dt>状态</dt><dd>离线通过。HTML 和 PDF 下载使用同一个默认文件名规则。</dd>
+    </dl>
+    <p><a href="../tests/testing_native_report.cjs">报告和导出回归</a> · <a href="../tests/testing_native_report_mobile.cjs">390 px 浏览器脚本</a></p>
+  </article>
+
+  <h2>复现范围</h2>
+  <ul>
+    <li>运行 <code>python tests/testing_native_report_quality.py</code>，11 项通过。报告渲染、来源覆盖和已有故障呈现的 Node 回归也通过。</li>
+    <li>使用本地隔离 Next.js 启动报告页面，在 <code>REPORT_UI_TEST_URL</code> 指定地址后执行 <code>node tests/testing_native_report_mobile.cjs</code>。脚本使用已安装的 Playwright Core 和 Chrome，可通过 <code>REPORT_PLAYWRIGHT_CORE</code> 与 <code>REPORT_CHROME_PATH</code> 指定路径。全部任务 API 由内存夹具响应，外部请求记录为零。</li>
+    <li>诊断按已确认方案的词语和就近引用定位，用于人工复核。自由措辞、同义表达和未保存到方案中的对话要求仍需人工检查。真实模型的回答质量和独立 PDF 成品尚待复验。</li>
+  </ul>
+</main>
+</body>
+</html>
