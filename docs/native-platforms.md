@@ -23,13 +23,17 @@
 
 ## MediaCrawler 四平台
 
+在「设置 → 调研平台」选择 B 站或小红书，进入「MediaCrawler 授权」。选择对应平台的专用会话 JSON，点击「导入并检测」。文件可保存在本机任意位置，应用使用 Windows 当前账号加密保存会话，只向界面返回状态。检测对平台发出一次会话验证请求。失效后可导入新文件或重新检测，断开会删除通过此表单保存的会话。
+
+手动配置仍可用于已有部署或其他支持的 MediaCrawler 平台：
+
 `RESEARCH_MEDIACRAWLER_CONFIG` 指向绝对 JSON 文件。示例：
 
 ```json
 {"enabled":false,"checkout":"H:/tools/MediaCrawler","python":"H:/tools/MediaCrawler/.venv/Scripts/python.exe","commit":"用户核实的40位提交SHA","sessions":{"bilibili":"H:/private/bilibili-session.json","douyin":"H:/private/douyin-session.json","xiaohongshu":"H:/private/xhs-session.json","zhihu":"H:/private/zhihu-session.json"}}
 ```
 
-会话文件由用户自行准备，schema 为 `{"cookies":{},"local_storage":{},"user_agent":""}`。不会提取浏览器凭据，也不会自动登录或打开浏览器。配置检查要求显式源码 checkout 的 Git HEAD 与 commit 一致、已跟踪代码无修改；客户端依赖实际导入、签名能力及登录仅在显式执行时确认，配置通过不等于运行成功。缺某平台 session 只停该平台。
+可导入用户主动提供的 MediaCrawler 专用会话，结构为 `{"cookies":{},"local_storage":{},"user_agent":""}`，其中 `cookies` 存放对应平台的会话，另两项可选。官网扫码后，需要从已有接入环境取得专用文件再导入。配置检查要求源码 checkout 的 Git HEAD 与 commit 一致、已跟踪代码无修改。客户端依赖和平台登录状态通过实际检测确认。每个平台独立管理会话。
 
 隔离子进程只调用所选 MediaCrawler 客户端搜索首屏/单条详情方法，替换请求层以限定元数据路径、响应大小、请求数量并禁重试/代理轮换。不调用 bulk crawler main，不取视频/字幕/评论。抖音当前运行器不具备浏览器签名，配置预检固定为 unconfigured（browser_signing_unavailable），不伪造浏览器签名或回退旧适配器。本轮仅离线接口与控制边界验证，未安装/探测 MediaCrawler 平台会话。
 

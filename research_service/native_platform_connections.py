@@ -11,6 +11,7 @@ from uuid import uuid4
 from .bilibili import SourceError
 from .native_douyin_official import external_configuration
 from .native_github_content import external_token
+from . import native_mediacrawler as media
 from .native_patents import OPSConfig
 from . import native_platform_credentials as credentials
 from .native_platform_checks import PROBES, PlatformProbe
@@ -29,6 +30,8 @@ class ConnectionRoute:
 
 
 MANAGED = {
+    'bilibili': ConnectionRoute('mediacrawler_session', 'MediaCrawler · B 站', 'RESEARCH_MEDIACRAWLER_CONFIG'),
+    'xiaohongshu': ConnectionRoute('mediacrawler_session', 'MediaCrawler · 小红书', 'RESEARCH_MEDIACRAWLER_CONFIG'),
     'github': ConnectionRoute('official_api', 'GitHub Discussions 官方 GraphQL', 'RESEARCH_GITHUB_TOKEN_FILE',
                              'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens'),
     'google_patents': ConnectionRoute('public_web', 'Google Patents 公开检索'),
@@ -64,6 +67,11 @@ class ConnectionError(ValueError):
 
 
 def _read_legacy(platform):
+    if platform in media.SESSION_IMPORTS:
+        try:
+            return media.external_configuration(platform), None
+        except SourceError:
+            return None, None
     if platform == 'github':
         return external_token(), None
     if platform == 'google_patents':
@@ -100,10 +108,11 @@ def _reference_revision(platform):
         return None
     path = os.getenv(route.reference)
     stamp = [_stamp(path)]
-    if platform == 'douyin' and stamp[0] and stamp[0][1] <= 16384:
+    if platform in {'douyin', *media.SESSION_IMPORTS} and stamp[0] and stamp[0][1] <= 32768:
         try:
             data = json.loads(Path(path).read_text(encoding='utf-8-sig'))
-            stamp.append(_stamp(data['client_token_file']))
+            reference = data['client_token_file'] if platform == 'douyin' else data['sessions'][platform]
+            stamp.append(_stamp(reference))
         except (OSError, ValueError, KeyError, TypeError):
             pass
     return hashlib.sha256(json.dumps(stamp).encode()).hexdigest() if stamp[0] else None
@@ -145,6 +154,12 @@ class PlatformConnections:
                 config = json.loads(credentials.unprotect(platform, row[0]))
                 if platform == 'douyin' and datetime.fromisoformat(config['expires_at']) <= datetime.now(timezone.utc):
                     return None, 'token_expired'
+                if platform in media.SESSION_IMPORTS:
+                    try:
+                        runtime, _ = media.runtime_configuration(platform)
+                    except SourceError:
+                        return None, 'mediacrawler_runtime_unavailable'
+                    return {**runtime, 'session_state': config}, None
                 return config, None
             except (OSError, ValueError, KeyError, TypeError):
                 return ({} if platform == 'epo_ops' else None), 'platform_credentials_unreadable'
@@ -159,6 +174,8 @@ class PlatformConnections:
         if record['enabled'] is False:
             return None
         if record.get('credential_source') == 'local_form':
+            if platform in media.SESSION_IMPORTS:
+                return f"local:{record['version']}:{_stamp(os.getenv('RESEARCH_MEDIACRAWLER_CONFIG'))}"
             return f"local:{record['version']}"
         return _reference_revision(platform)
 
@@ -287,6 +304,15 @@ class PlatformConnections:
         row = platform_status([platform], connections=self)['platforms'][0]
         route = MANAGED.get(platform)
         probe = PROBES.get(platform)
+        session_import = None
+        if platform in media.SESSION_IMPORTS:
+            try:
+                media.runtime_configuration(platform)
+                ready = True
+            except SourceError:
+                ready = False
+            session_import = {'runtime_ready': ready, 'available': credentials.available(),
+                              'official_url': media.SESSION_IMPORTS[platform][1]}
         with self.store.lock:
             record = self._record(platform)
             login = self._latest(platform, 'login') if route and route.official_url else None
@@ -299,7 +325,7 @@ class PlatformConnections:
                            'free_confirmation_required': route.free_confirmation if route else False,
                            'login_available': bool(route and route.official_url),
                            'credential_form_available': platform in credentials.OFFICIAL_PORTALS and credentials.available(),
-                           'authorization_portal': credentials.OFFICIAL_PORTALS.get(platform),
+                           'authorization_portal': credentials.OFFICIAL_PORTALS.get(platform), 'session_import': session_import,
                            'setup': SETUP.get(platform, '按照该渠道的读取范围使用；连接状态仅反映本地配置。')},
             'login': self._login_status(login) if login else None,
             'probe': {'sample': probe.query, 'accounting': probe.accounting, 'max_operations': probe.maximum,
@@ -357,6 +383,24 @@ class PlatformConnections:
             config = credentials.adapter_configuration(platform, fields)
         except ValueError:
             raise ConnectionError('invalid_platform_credentials', 400) from None
+        return self._save_protected(platform, version, config)
+
+    def import_session(self, platform, version, state):
+        if platform not in media.SESSION_IMPORTS or not credentials.available():
+            raise ConnectionError('platform_credentials_unsupported', 400)
+        try:
+            state = media.validate_session(state, platform)
+            if len(json.dumps(state, ensure_ascii=False, separators=(',', ':')).encode()) > media.MAX_SESSION_BYTES:
+                raise ValueError('session too large')
+        except (ValueError, RecursionError):
+            raise ConnectionError('invalid_media_session', 400) from None
+        try:
+            media.runtime_configuration(platform)
+        except SourceError:
+            raise ConnectionError('mediacrawler_runtime_unavailable', 400) from None
+        return self._save_protected(platform, version, state)
+
+    def _save_protected(self, platform, version, config):
         with self.store.lock, self.store.db:
             self._ensure_mutable(platform, version)
             try:

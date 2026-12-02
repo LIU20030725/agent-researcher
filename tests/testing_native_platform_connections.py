@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from offline_transport_guard import deny_external_network
 from research_service.native_platform_connections import ConnectionError
 from research_service.native_platform_config import use_platform_configurations
+from research_service.native_mediacrawler import configuration as media_configuration
 from research_service.native_platform_routes import platform_router
 from research_service.native_platforms import platform_status
 from research_service.native_patents import NativeGooglePatents
@@ -135,6 +136,45 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.manager.disconnect('github', 1)
         self.assertIsNone(self.native.store.db.execute('SELECT protected FROM native_platform_credentials').fetchone())
         self.assertIsNone(self.manager.launch(['github'])[1]['github'])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows DPAPI')
+    async def test_mediacrawler_session_import_and_check(self):
+        runtime = {'python': 'fixture-python', 'checkout': 'fixture-checkout', 'commit': 'a' * 40}
+        session = {'cookies': {'SESSDATA': 'fixture-only-media-session'}}
+        body = {'version': 0, 'session': session}
+        headers = {'X-Research-Local-Authorization': '1'}
+        path = 'bilibili/session-import'
+        with self.assertRaises(ValueError):
+            validate_ui_request('POST', '/api/native/platforms/' + path, body)
+        self.assertEqual((await self.client.post(path, json=body)).status_code, 403)
+        wrong_site = await self.client.post('xiaohongshu/session-import', json=body, headers=headers)
+        self.assertEqual(wrong_site.status_code, 400)
+        self.assertNotIn('fixture-only-media-session', wrong_site.text)
+
+        async def probe(payload):
+            self.assertEqual(payload['operation'], 'authorize')
+            self.assertEqual(payload['configuration']['session_state']['cookies'], session['cookies'])
+            return True
+
+        with patch('research_service.native_mediacrawler.runtime_configuration', return_value=(runtime, None)), \
+             patch('research_service.native_mediacrawler.run_mediacrawler', side_effect=probe):
+            result = await self.client.post(path, json=body, headers=headers)
+            self.assertEqual(result.status_code, 200, result.text)
+            self.assertNotIn('fixture-only-media-session', result.text)
+            saved = result.json()
+            self.assertTrue(saved['connection']['session_import']['runtime_ready'])
+            self.assertEqual(saved['platform']['authorization_state'], 'unverified')
+            self.assertEqual((await self.client.post(path, json=body, headers=headers)).status_code, 409)
+            result = await self._run_check('bilibili', 1)
+            self.assertEqual(result['authorization_state'], 'authorized')
+            self.assertEqual(result['budget']['used'], 1)
+            binding, configs = self.manager.launch(['bilibili'])
+            self.assertEqual(binding['bilibili']['route'], 'mediacrawler_session')
+            with use_platform_configurations(configs):
+                self.assertEqual(media_configuration('bilibili')['session_state']['cookies'], session['cookies'])
+            self.assertNotIn('fixture-only-media-session', '\n'.join(self.native.store.db.iterdump()))
+            self.manager.disconnect('bilibili', 1)
+            self.assertIsNone(self.manager.launch(['bilibili'])[1]['bilibili'])
 
     async def test_official_guidance_and_fixed_authenticated_probe(self):
         secret = 'fixture-only-github-token'

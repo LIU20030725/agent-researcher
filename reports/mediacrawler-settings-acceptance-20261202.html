@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaCrawler 设置入口验收</title>
+<style>
+  body{max-width:70ch;margin:2rem auto;padding:0 1rem;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+  h1,h2{line-height:1.25}h2{font-size:1.2rem}code{overflow-wrap:anywhere}
+</style>
+<h1>MediaCrawler 设置入口验收</h1>
+<p>B 站和小红书的配置入口已部署到本机 Agent Researcher。选取专用会话 JSON 后，应用加密保存并自动检测会话状态。</p>
+<h2>预期与实测</h2>
+<ul>
+  <li><strong>设置入口可达｜通过。</strong>在已部署网页打开 <a href="http://127.0.0.1:3100/native/projects?authorize=bilibili">B 站配置</a>和<a href="http://127.0.0.1:3100/native/projects?authorize=xiaohongshu">小红书配置</a>。390 和 1280 像素视口均显示可操作的文件表单，页面无横向溢出。已安装 Codex 插件的 MCP 资源哈希与本次构建一致，两个平台均返回导入配置状态。</li>
+  <li><strong>导入和会话状态｜模拟通过。</strong>隔离浏览器分别为两站提交错站文件、模拟失效文件和模拟有效文件。依次显示导入失败、授权受限和验证通过。刷新后保留验证结果，断开后回到待授权。连接详情没有返回会话值。</li>
+  <li><strong>会话请求与权限｜离线通过。</strong>固定版本 MediaCrawler 客户端在模拟 HTTP 响应下分别验证两站接受及拒绝的会话，每次仅发送一个只读 GET。<code>scripts/verify.py</code> 的 10 组回归和 MediaCrawler 适配器测试通过，Next.js 与 MCP App 均构建成功。</li>
+</ul>
+<h2>使用限制</h2>
+<p><strong>影响实际授权。</strong>本机运行环境已就绪，两站均缺真实会话。当前首版依赖已有 MediaCrawler 接入环境提供的专用 JSON。官网扫码后的自动会话交接尚未接入，真实账号授权、搜索和内容读取均待验证。</p>
+</html>

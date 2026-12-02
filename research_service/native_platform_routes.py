@@ -26,6 +26,10 @@ class Credentials(Configuration):
     fields: dict[str, str] = Field(min_length=1, max_length=4, repr=False)
 
 
+class SessionImport(Revision):
+    session: dict = Field(repr=False)
+
+
 class CheckRequest(Revision):
     confirmed: bool
 
@@ -34,17 +38,17 @@ class CancelRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
 
-async def _body(request, model):
+async def _body(request, model, maximum=2048):
     if request.headers.get('content-type', '').partition(';')[0].strip().lower() != 'application/json':
         raise ConnectionError('invalid_platform_request', 400)
     raw = bytearray()
     async for part in request.stream():
         raw.extend(part)
-        if len(raw) > 2048:
+        if len(raw) > maximum:
             raise ConnectionError('platform_request_too_large', 413)
     try:
         return model.model_validate(json.loads(raw))
-    except (ValidationError, ValueError, UnicodeError):
+    except (ValidationError, ValueError, UnicodeError, RecursionError):
         raise ConnectionError('invalid_platform_request', 400) from None
 
 
@@ -59,9 +63,9 @@ def platform_router(native):
             data, status = {'error': exc.code}, exc.status
         return JSONResponse(data, status_code=status, headers={'Cache-Control': 'no-store'})
 
-    async def change(request, model, callback, status=200):
+    async def change(request, model, callback, status=200, maximum=2048):
         try:
-            value = await _body(request, model)
+            value = await _body(request, model, maximum)
         except ConnectionError as exc:
             return JSONResponse({'error': exc.code}, status_code=exc.status, headers={'Cache-Control': 'no-store'})
         return respond(lambda: callback(value), status)
@@ -80,6 +84,13 @@ def platform_router(native):
             return respond(lambda: {'error': 'platform_credentials_require_local_ui'}, 403)
         return await change(request, Credentials, lambda value: manager.save_credentials(
             platform, value.version, value.fields, value.free_only_confirmed))
+
+    @router.post('/{platform}/session-import')
+    async def import_session(platform: PlatformId, request: Request):
+        if request.headers.get('x-research-local-authorization') != '1':
+            return respond(lambda: {'error': 'platform_credentials_require_local_ui'}, 403)
+        return await change(request, SessionImport, lambda value: manager.import_session(
+            platform, value.version, value.session), maximum=70 * 1024)
 
     @router.post('/{platform}/login')
     async def begin_login(platform: PlatformId, request: Request):

@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {researchFetch} from '@/lib/research/hostApp';
 import {nativePlatformsChangedEvent, platformPlanReadiness, useNativePlatformInventory, type NativePlatform} from '@/lib/research/nativePlatforms';
 import PlatformAuthorization from './PlatformAuthorization';
+import PlatformSessionImport, {type SessionImport} from './PlatformSessionImport';
 
 type Login = {id: string; state: string; official_url: string; expires_at: string};
 type Check = {
@@ -18,6 +19,7 @@ type ConnectionDetail = {
     route_label: string; reference_name: string | null; free_confirmation_required: boolean;
     login_available: boolean; setup: string;
     authorization_portal?: string | null; credential_form_available?: boolean;
+    session_import?: SessionImport | null;
   };
   login: Login | null;
   probe: {sample: string; accounting: string; max_operations: number; adapter_version: string} | null;
@@ -30,6 +32,7 @@ const networkText: Record<string, string> = {unverified: '待检测', responded:
 const capabilityText: Record<string, string> = {unverified: '待验证', checking: '检测中', available: '样本通过', limited: '本次样本受限', unsupported: '未支持'};
 const checkText: Record<string, string> = {checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断'};
 const labels: Record<string, string> = {
+  session: '账号会话',
   search: '搜索', read: '正文读取', full_text: '全文', abstract: '摘要', claims: '权利要求', description: '简介或说明书',
   metadata: '基础信息', video_metadata: '视频基础信息', readme: 'README 正文', issues: 'Issue 正文', releases: 'Release 说明',
   repositories: '仓库', discussions: 'Discussion', discussion_search: 'Discussion 搜索', discussion_text: 'Discussion 正文',
@@ -50,6 +53,8 @@ const reasons: Record<string, string> = {
   platform_credential_storage_failed: 'Windows 无法加密保存授权信息，请确认本机用户配置可用。',
   platform_credentials_unreadable: '当前 Windows 账户无法读取已保存的授权信息，请重新授权。',
   platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
+  invalid_media_session: '无法导入。请选择当前平台的 MediaCrawler 会话 JSON，核对格式和文件大小。',
+  mediacrawler_runtime_unavailable: '本机 MediaCrawler 尚未就绪。请检查后台运行环境，然后刷新状态。',
   rate_limited: '平台限流', quota_exhausted: '额度用尽', access_restricted: '访问受限', network_failed: '网络请求失败',
   sample_content_missing: '本次样本没有可读内容', unrecognized_response: '响应格式或平台结构异常',
   credential_reference_unavailable: '凭据引用未就绪或已断开', check_budget_exhausted: '达到检测预算',
@@ -167,22 +172,41 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
   const platform = detail?.platform;
   const actionsDisabled = !!busy || !!checkId;
   const portal = connection?.credential_form_available ? connection.authorization_portal : null;
+  const sessionImport = connection?.session_import;
+
+  async function verifySaved(result: ConnectionDetail, notice: string) {
+    setDetail(result);
+    setCheck(null);
+    setNotice(notice + '，正在检测。');
+    try {
+      const started = await platformRequest<Check>(selected, 'checks', {version: result.connection.version, confirmed: true});
+      if (current.current === selected) setCheck(started);
+    } finally {
+      if (current.current === selected) setNotice(notice + '。');
+    }
+  }
 
   function saveAuthorization(fields: Record<string, string>, freeOnlyConfirmed: boolean) {
     if (!connection) return;
     void change<ConnectionDetail>('authorize', 'credentials', {
       version: connection.version, fields, free_only_confirmed: freeOnlyConfirmed,
-    }, async result => {
-      setDetail(result);
-      setCheck(null);
-      setNotice('授权信息已保存，正在验证。');
-      try {
-        const started = await platformRequest<Check>(selected, 'checks', {version: result.connection.version, confirmed: true});
-        if (current.current === selected) setCheck(started);
-      } finally {
-        if (current.current === selected) setNotice('授权信息已保存。');
-      }
-    });
+    }, result => verifySaved(result, '授权信息已保存'));
+  }
+
+  async function importSession(file: File) {
+    if (!connection) return;
+    let session: unknown;
+    try {
+      if (file.size > 64 * 1024) throw new Error('file too large');
+      session = JSON.parse(await file.text());
+      if (!session || typeof session !== 'object' || Array.isArray(session)) throw new Error('invalid file');
+    } catch {
+      if (current.current === selected) setError(reasons.invalid_media_session);
+      return;
+    }
+    if (current.current !== selected) return;
+    await change<ConnectionDetail>('import', 'session-import', {version: connection.version, session},
+      result => verifySaved(result, '会话文件已导入'));
   }
 
   return <div className="grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]">
@@ -218,18 +242,20 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
         <p className="text-sm leading-relaxed">{platform.content_scope}</p>
         {portal ? <PlatformAuthorization key={selected} platform={selected} portal={portal}
           freeOnly={connection.free_confirmation_required} disabled={actionsDisabled} verified={platform.authorization_state === 'authorized'}
-          initiallyOpen={platformId === selected} onSave={saveAuthorization}/> :
+          initiallyOpen={platformId === selected} onSave={saveAuthorization}/> : sessionImport ?
+          <PlatformSessionImport key={selected} platform={selected} label={platform.label} setup={sessionImport}
+            disabled={actionsDisabled} onImport={file => void importSession(file)}/> :
           <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
-        {!portal && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
+        {!portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
         {connection.configurable && <div className="space-y-2 rounded-sm border border-ink/15 p-3">
           {!portal && connection.free_confirmation_required && connection.enabled !== true && <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={freeOnly} onChange={event => setFreeOnly(event.target.checked)} />我已确认该项目使用免费配额，且不会自动计费。</label>}
           <div className="flex flex-wrap gap-2">
-            {!portal && connection.enabled !== true && <button type="button" className={control} disabled={actionsDisabled || (connection.free_confirmation_required && !freeOnly)} onClick={() => void change<ConnectionDetail>('save', 'connection', {
+            {!portal && !sessionImport && connection.enabled !== true && <button type="button" className={control} disabled={actionsDisabled || (connection.free_confirmation_required && !freeOnly)} onClick={() => void change<ConnectionDetail>('save', 'connection', {
               version: connection.version, free_only_confirmed: freeOnly,
             }, result => {setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。');})}>保存连接配置</button>}
             {!portal && connection.login_available && connection.enabled === true && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<Login>('login', 'login', {version: connection.version}, login => setDetail({...detail, login}))}>查看官方授权步骤</button>}
-            {connection.enabled !== false && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<ConnectionDetail>('disconnect', 'disconnect', {version: connection.version}, result => {setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。');})}>断开本项目连接</button>}
+            {connection.enabled !== false && (!sessionImport || connection.enabled === true || platform.configuration_state === 'ready') && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<ConnectionDetail>('disconnect', 'disconnect', {version: connection.version}, result => {setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。');})}>断开本项目连接</button>}
           </div>
           {!portal && detail.login?.state === 'waiting_user' && <div className="text-sm leading-relaxed">
             <p>请在官方页面完成登录或准备授权，再按上方说明配置后台引用。返回后点击检测。</p>
@@ -246,7 +272,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
             <p className="text-xs leading-relaxed text-ink/80">样本 {detail.probe.sample}，最多 {detail.probe.max_operations} {budgetUnit(detail.probe.accounting)}。检测会访问平台，可能占用免费请求额度。</p>
             <p className="text-xs text-ink/70">最近检测 {formatTime(platform.checked_at)}{platform.check_state === 'stale' ? '（已过期）' : ''}。检测只覆盖本次样本。</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>检测平台能力</button>
+              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>{sessionImport ? '重新检测登录' : '检测平台能力'}</button>
               {checkId && <button type="button" className={control} disabled={!!busy} onClick={() => void change<Check>('cancel', `checks/${checkId}/cancel`, {}, setCheck)}>取消检测</button>}
             </div>
             {check && <p role="status" className="text-xs">{checkText[check.state]}，已用 {check.budget.used}/{check.budget.limit} {budgetUnit(check.budget.accounting)}{check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''}</p>}

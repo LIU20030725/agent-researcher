@@ -5,6 +5,7 @@ from .bilibili import SourceError
 from .github_public import GitHubPublic
 from .native_douyin_official import NativeDouyinOfficial
 from .native_github_content import NativeGitHub, _token
+from .native_mediacrawler import NativeMediaCrawler, SESSION_IMPORTS
 from .native_patents import NativeGooglePatents, NativeOPS
 from .native_youtube import NativeYouTube
 from .openalex_public import OpenAlexPublic
@@ -20,6 +21,7 @@ class ProbeDefinition:
 
 
 PROBES = {
+    **{platform: ProbeDefinition('账号会话', 'mediacrawler-client-v1', 1, ('session',)) for platform in SESSION_IMPORTS},
     'github': ProbeDefinition('agent researcher sample: react; Next.js discussions', 'github-rest-2026-03-10+graphql', 4,
                               ('search', 'readme', 'discussion_search', 'discussion_text')),
     'openalex': ProbeDefinition('Attention is All You Need', 'openalex-basic-anonymous-v1', 2, ('search', 'abstract')),
@@ -34,6 +36,7 @@ REASON = {
     'quota_exhausted': 'quota_exhausted', 'blocked': 'access_restricted', 'login_required': 'authorization_or_permission_denied',
     'network_error': 'network_failed', 'no_content': 'sample_content_missing', 'not_found': 'sample_content_missing',
     'failed': 'unrecognized_response', 'too_large': 'response_too_large', 'budget_exhausted': 'check_budget_exhausted',
+    'runtime_unavailable': 'mediacrawler_runtime_unavailable',
 }
 
 
@@ -63,9 +66,9 @@ class PlatformProbe:
         except SourceError as exc:
             reason = REASON.get(exc.status, 'unrecognized_response')
             self.results[key] = {'state': 'limited', 'reason': reason}
-            if reason not in ('network_failed', 'check_budget_exhausted'):
+            if reason not in ('network_failed', 'check_budget_exhausted', 'mediacrawler_runtime_unavailable'):
                 self.network = 'responded'
-            elif self.network != 'responded':
+            elif reason == 'network_failed' and self.network != 'responded':
                 self.network = 'failed'
             if authorized:
                 if reason == 'authorization_or_permission_denied':
@@ -134,7 +137,10 @@ class PlatformProbe:
                 self.authorization = 'authorized'
 
     async def run(self):
-        if self.platform == 'github':
+        if self.platform in SESSION_IMPORTS:
+            adapter = NativeMediaCrawler(self.platform)
+            await self.attempt('session', lambda: self.single('authorize', adapter.verify_session), authorized=True)
+        elif self.platform == 'github':
             await self.github()
         elif self.platform == 'openalex':
             # This adapter returns abstract text as the content field.

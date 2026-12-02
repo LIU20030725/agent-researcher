@@ -9,22 +9,26 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from .bilibili import SourceError
+from .native_platform_config import UNBOUND, bound_configuration
 from .storage import now
 from .native_social_tools import ACCOUNTING, safe_text, failure_status
 
 PLATFORMS={'bilibili':('bilibili','BilibiliClient'),'douyin':('douyin','DouYinClient'),'xiaohongshu':('xhs','XiaoHongShuClient'),'zhihu':('zhihu','ZhiHuClient')}
 ROOT=Path(__file__).resolve().parents[1]
+SESSION_IMPORTS = {'bilibili': ('SESSDATA', 'https://passport.bilibili.com/login'),
+                   'xiaohongshu': ('web_session', 'https://www.xiaohongshu.com/explore')}
+MAX_SESSION_BYTES = 65536
 
-def configuration(platform):
+
+def runtime_configuration(platform):
     try:
         path=Path(os.environ.get('RESEARCH_MEDIACRAWLER_CONFIG',''))
         if not path.is_absolute() or not path.is_file() or path.stat().st_size>32768: raise ValueError()
         data=json.loads(path.read_text(encoding='utf-8'))
         if not isinstance(data,dict) or not isinstance(data.get('sessions'),dict): raise ValueError()
         if set(data)-{'enabled','checkout','python','commit','sessions'} or data.get('enabled') is not True: raise ValueError()
-        checkout,python,session=map(Path,(data['checkout'],data['python'],data['sessions'][platform]))
-        if not all(p.is_absolute() and p.exists() for p in (checkout,python,session)): raise ValueError()
-        if not python.is_file() or not session.is_file() or session.stat().st_size>65536: raise ValueError()
+        checkout,python=map(Path,(data['checkout'],data['python']))
+        if not checkout.is_absolute() or not python.is_absolute() or not python.is_file(): raise ValueError()
         if not re.fullmatch('[0-9a-f]{40}',data['commit']): raise ValueError()
         code=checkout/'media_platform'/PLATFORMS[platform][0]/'client.py'
         if not code.is_file(): raise ValueError()
@@ -32,14 +36,48 @@ def configuration(platform):
         head=subprocess.run(['git','-C',str(checkout),'rev-parse','HEAD'],capture_output=True,text=True,timeout=3,**flags)
         dirty=subprocess.run(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],capture_output=True,text=True,timeout=3,**flags)
         if head.returncode or head.stdout.strip()!=data['commit'] or dirty.returncode or dirty.stdout.strip(): raise ValueError()
-        state=json.loads(session.read_text(encoding='utf-8'))
-        if not isinstance(state,dict) or not isinstance(state.get('local_storage',{}),dict) or not isinstance(state.get('user_agent',''),str): raise ValueError()
-        if len(state.get('user_agent',''))>1000 or any(c in state.get('user_agent','') for c in '\r\n'): raise ValueError()
-        if set(state)-{'cookies','local_storage','user_agent'} or not isinstance(state.get('cookies'),dict) or not state['cookies']: raise ValueError()
-        if any(not isinstance(k,str) or not isinstance(v,str) or any(c in k+v for c in '\r\n;') for k,v in state['cookies'].items()): raise ValueError()
-        return {'checkout':str(checkout),'python':str(python),'session':str(session),'commit':data['commit']}
+        return {'checkout':str(checkout),'python':str(python),'commit':data['commit']}, data['sessions'].get(platform)
     except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
-        raise SourceError('unconfigured','Explicit clean MediaCrawler checkout, interpreter and authorized session file are required.') from None
+        raise SourceError('unconfigured','Explicit clean MediaCrawler checkout and interpreter are required.') from None
+
+
+def validate_session(state, platform=None):
+    if not isinstance(state, dict) or set(state) - {'cookies', 'local_storage', 'user_agent'}:
+        raise ValueError('invalid session fields')
+    cookies, storage, agent = state.get('cookies'), state.get('local_storage', {}), state.get('user_agent', '')
+    if not isinstance(cookies, dict) or not cookies or not isinstance(storage, dict) or not isinstance(agent, str):
+        raise ValueError('invalid session types')
+    if len(agent) > 1000 or any(c in agent for c in '\r\n'):
+        raise ValueError('invalid user agent')
+    if any(not isinstance(k, str) or not isinstance(v, str) or any(c in k + v for c in '\r\n;') for k, v in cookies.items()):
+        raise ValueError('invalid session cookie')
+    if platform and not cookies.get(SESSION_IMPORTS[platform][0], '').strip():
+        raise ValueError('missing session for this platform')
+    if platform and any(not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name)
+                        or any(ord(c) < 32 or ord(c) > 126 for c in value) for name, value in cookies.items()):
+        raise ValueError('invalid HTTP cookie')
+    return {'cookies': cookies, 'local_storage': storage, 'user_agent': agent}
+
+
+def external_configuration(platform):
+    runtime, reference = runtime_configuration(platform)
+    try:
+        session = Path(reference)
+        if not session.is_absolute() or not session.is_file() or session.stat().st_size > MAX_SESSION_BYTES:
+            raise ValueError('invalid session reference')
+        state = validate_session(json.loads(session.read_text(encoding='utf-8-sig')))
+        return {**runtime, 'session_state': state}
+    except (OSError, ValueError, TypeError):
+        raise SourceError('unconfigured', 'An explicit authorized MediaCrawler session file is required.') from None
+
+
+def configuration(platform):
+    bound = bound_configuration(platform)
+    if bound is UNBOUND:
+        return external_configuration(platform)
+    if not bound:
+        raise SourceError('unconfigured', 'The configured MediaCrawler session is unavailable.')
+    return bound
 
 def configuration_status(platform):
     if platform == 'douyin':
@@ -65,7 +103,7 @@ async def run_mediacrawler(payload):
             from .owned_job import OwnedJob
             job=OwnedJob();job.attach(process)
         async with asyncio.timeout(60):
-            process.stdin.write(json.dumps(payload).encode()+b'\n');await process.stdin.drain();process.stdin.close()
+            process.stdin.write(json.dumps(payload, ensure_ascii=False, separators=(',', ':')).encode()+b'\n');await process.stdin.drain();process.stdin.close()
             body=bytearray()
             while chunk:=await process.stdout.read(65536):
                 body.extend(chunk)
@@ -77,7 +115,9 @@ async def run_mediacrawler(payload):
     except asyncio.CancelledError: raise
     except SourceError: raise
     except TimeoutError: raise SourceError('network_error','MediaCrawler operation timed out; no automatic replay.') from None
-    except Exception: raise SourceError('unconfigured','MediaCrawler runtime could not execute the configured client.') from None
+    except Exception:
+        status = 'runtime_unavailable' if payload.get('operation') == 'authorize' else 'unconfigured'
+        raise SourceError(status, 'MediaCrawler runtime could not execute the configured client.') from None
     finally:
         if job: job.close()
         if process and process.returncode is None:
@@ -94,6 +134,11 @@ class NativeMediaCrawler:
         if self.platform == 'douyin' and self.runner is run_mediacrawler:
             raise SourceError('unconfigured','Douyin browser signing is unavailable in this metadata-only runtime.')
         return await self.runner({'platform':self.platform,'operation':operation,'configuration':configuration(self.platform),**fields})
+    async def verify_session(self):
+        result = await self._run('authorize')
+        if result is not True:
+            raise SourceError('login_required', 'MediaCrawler session was not accepted.')
+        return True
     async def search(self,query,limit=3):
         if not isinstance(query,str) or not query.strip() or len(query)>300 or type(limit) is not int or not 1<=limit<=5: raise ValueError('Invalid MediaCrawler query')
         rows=await self._run('search',query=query,limit=limit)
@@ -137,7 +182,9 @@ async def _client_operation(payload):
     if platform=='douyin':raise SourceError('unconfigured','Douyin web-client signing is not an authorized runtime path; use an explicitly configured official search adapter.')
     sys.path.insert(0,configured['checkout'])
     os.chdir(configured['checkout'])
-    state=json.loads(Path(configured['session']).read_text(encoding='utf-8'))
+    state = configured.get('session_state')
+    if state is None:
+        state = json.loads(Path(configured['session']).read_text(encoding='utf-8'))
     cookies=state['cookies'];storage=state.get('local_storage',{})
     class SessionValues:
         async def evaluate(self,script,*args):
@@ -145,7 +192,9 @@ async def _client_operation(payload):
             raise SourceError('unconfigured','This client requires browser signing not configured for the metadata-only runner.')
     module,cls=PLATFORMS[platform]
     try: client_type=getattr(importlib.import_module('media_platform.'+module+'.client'),cls)
-    except (ImportError,AttributeError): raise SourceError('unconfigured','Configured MediaCrawler checkout dependencies/API are unavailable.') from None
+    except (ImportError,AttributeError):
+        status = 'runtime_unavailable' if payload['operation'] == 'authorize' else 'unconfigured'
+        raise SourceError(status, 'Configured MediaCrawler checkout dependencies/API are unavailable.') from None
     origin={'bilibili':'https://www.bilibili.com','douyin':'https://www.douyin.com','xiaohongshu':'https://www.xiaohongshu.com','zhihu':'https://www.zhihu.com'}[platform]
     cookie='; '.join(k+'='+v for k,v in cookies.items())
     headers={'User-Agent':state.get('user_agent') or 'Mozilla/5.0','Cookie':cookie,'cookie':cookie,'Origin':origin,'Referer':origin+'/'}
@@ -156,12 +205,21 @@ async def _client_operation(payload):
       'xiaohongshu':{'edith.xiaohongshu.com':('/api/sns/web/v1/search/notes','/api/sns/web/v1/feed')},
       'zhihu':{'www.zhihu.com':('/api/v4/search_v3','/question/'),'zhuanlan.zhihu.com':('/p/',)},
     }[platform]
+    authorization = payload['operation'] == 'authorize'
+    if authorization:
+        if platform == 'bilibili':
+            allowed = {'api.bilibili.com': ('/x/web-interface/nav',)}
+        elif platform == 'xiaohongshu':
+            allowed = {'edith.xiaohongshu.com': ('/api/sns/web/v1/user/selfinfo',)}
+        else:
+            raise SourceError('blocked', 'This MediaCrawler route has no session probe.')
+    allowed_method = 'POST' if platform == 'xiaohongshu' and not authorization else 'GET'
     seen=set()
     async def request(_self,method,url,**kwargs):
         parsed=urlsplit(url);path=parsed.path
         matches=any(path==prefix or (prefix in ('/question/','/p/') and path.startswith(prefix)) for prefix in allowed.get(parsed.hostname,()))
         if parsed.scheme!='https' or parsed.username or parsed.password or parsed.port not in (None,443) or not matches: raise SourceError('blocked','MediaCrawler request outside metadata endpoint allowlist.')
-        if method.upper() not in (('POST',) if platform=='xiaohongshu' else ('GET',)): raise SourceError('blocked','MediaCrawler write operation is not allowed.')
+        if method.upper() != allowed_method: raise SourceError('blocked','MediaCrawler write operation is not allowed.')
         if path in seen or len(seen)>=3: raise SourceError('blocked','MediaCrawler retry or operation budget exceeded.')
         seen.add(path);return_response=kwargs.pop('return_response',False)
         kwargs={k:v for k,v in kwargs.items() if k in ('params','data','json','headers')}
@@ -181,6 +239,17 @@ async def _client_operation(payload):
         if code not in (0,None) or data.get('success') is False or data.get('error'): raise SourceError('unconfigured','MediaCrawler platform rejected the authorized request.')
         return data.get('data',{}) if platform in ('bilibili','xiaohongshu') else data
     client.request=types.MethodType(request,client)
+    if authorization:
+        if platform == 'bilibili':
+            data = await client.get('/x/web-interface/nav', enable_params_sign=False)
+            authenticated = data.get('isLogin') if isinstance(data, dict) else None
+        else:
+            data = await client.get('/api/sns/web/v1/user/selfinfo', params={})
+            result = data.get('result') if isinstance(data, dict) else None
+            authenticated = result.get('success') if isinstance(result, dict) else None
+        if type(authenticated) is not bool:
+            raise SourceError('failed', 'Unexpected MediaCrawler session response.')
+        return authenticated
     def plain(value,limit=30000): return BeautifulSoup(value,'html.parser').get_text(' ',strip=True)[:limit] if isinstance(value,str) else ''
     def row(value):
         if hasattr(value,'model_dump'): value=value.model_dump()
