@@ -75,7 +75,7 @@ def pins(root):
  return result
 
 def source_files(root):
- files=set(LOCKS)|{'requirements.build.artifacts.lock.txt'}|{'pyproject.toml','upstream.lock.json','.codex-plugin/plugin.json','scripts/install_local.py','scripts/rebuild_local.py','scripts/dependency_provenance.py','scripts/package_plugin.py','patches/gpt-researcher-native-provider-retry.patch'}
+ files=set(LOCKS)|{'requirements.build.artifacts.lock.txt'}|{'pyproject.toml','upstream.lock.json','.codex-plugin/plugin.json','scripts/install_local.py','scripts/rebuild_local.py','scripts/dependency_provenance.py','scripts/package_plugin.py','scripts/prepare-media-runtime.ps1','patches/gpt-researcher-native-provider-retry.patch'}
  for folder in ('research_service','skills','assets'):
   files.update(p.relative_to(root).as_posix() for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
  tracked=subprocess.check_output(['git','-C',str(root/'upstream'),'ls-files','-z']).decode().split('\0')

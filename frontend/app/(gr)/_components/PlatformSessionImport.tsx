@@ -46,7 +46,7 @@ export default function PlatformSessionImport({platform, label, setup, configure
   }
 
   const independentLogin = <div className="space-y-2">
-      <p className="leading-relaxed">在独立窗口点击官网的「登录」。登录后保持窗口打开，回到这里点「完成登录并检测」。验证通过后自动加密保存。</p>
+      <p className="leading-relaxed">在独立窗口完成官网登录，保留该窗口，再回到这里点「完成登录并检测」。会话验证通过后会加密保存，随后检测搜索能力。</p>
       {login ? <div className="flex flex-wrap gap-2">
         <button type="button" className="gr-btn disabled:opacity-50" disabled={disabled} onClick={() => onFinish(login.id)}>{busy === 'browser-finish' ? '正在验证登录…' : '完成登录并检测'}</button>
         <button type="button" className="px-2 underline disabled:opacity-50" disabled={disabled} onClick={() => onCancel(login.id)}>取消登录</button>
@@ -65,10 +65,11 @@ export default function PlatformSessionImport({platform, label, setup, configure
 
   return <section aria-label="MediaCrawler 授权" className="space-y-3 rounded-sm border border-ink/20 px-3 py-3 text-sm">
     <h4 className="font-semibold">MediaCrawler 授权</h4>
-    {!ready && <p role="status">{setup.available ? '本机 MediaCrawler 运行环境尚未就绪。' : '当前环境暂时无法保存登录会话。'}</p>}
+    {!ready && <p role="status">{setup.available ? '本机 MediaCrawler 运行环境尚未就绪。按插件的「平台连接指南」准备独立 Python 环境并配置 RESEARCH_MEDIACRAWLER_CONFIG，再重启本地后端。' : '在支持本机加密保存的 Windows 环境中打开设置，再连接账号。'}</p>}
     {ready && (hosted ? <a className={link} href={`http://127.0.0.1:3100/native/projects?authorize=${platform}`} target="_blank" rel="noreferrer noopener">在本机网页连接 {label}</a> : <>
-      {session && <details open={bilibili && !configured ? true : undefined} className="space-y-2">
-        <summary className="cursor-pointer font-medium">使用常用浏览器登录</summary>
+      {independentLogin}
+      {session && <details className="space-y-2 border-t border-ink/15 pt-3">
+        <summary className="cursor-pointer font-medium">备用：使用已登录的常用浏览器</summary>
         <ol className="list-decimal space-y-1 pl-5 leading-relaxed">
           <li>在常用 Chrome 或 Edge 打开 <a className={link} href={`https://${session.host}/`} target="_blank" rel="noreferrer noopener">{label}官网</a>，确认已经登录。</li>
           <li>在官网页面按 F12。点开发者工具顶部的「+」或「»」，选「应用程序（Application）」。打开左侧「存储 → Cookie → https://{session.host}」。</li>
@@ -90,10 +91,6 @@ export default function PlatformSessionImport({platform, label, setup, configure
           </div>
         </form>
       </details>}
-      {bilibili ? <details open={login ? true : undefined} className="space-y-2 border-t border-ink/15 pt-3">
-        <summary className="cursor-pointer font-medium">使用独立登录窗口</summary>
-        {independentLogin}
-      </details> : independentLogin}
     </>)}
     {ready && <p className="text-xs leading-relaxed text-ink/75">会话在本机加密保存。平台撤销授权或会话到期后，可在这里重新连接。</p>}
     {ready && <details className="border-t border-ink/15 pt-3">

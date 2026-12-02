@@ -5,6 +5,8 @@ description: Agent Researcher — 跨平台调研与可视化报告，保存草�
 
 This workflow is bundled inside Agent Researcher alongside its real MCP server and two-level research canvas. Use the codex-research-local MCP tools. The launcher connects to the configured local service; an explicit unavailable backend is an error, not permission to start a different service. Do not replace the plugin task store with a chat-only answer.
 
+For first-time setup, platform connectivity checks or troubleshooting, read [平台连接指南](references/platform-setup.md). Distinguish configured runtime, saved authorization, live search sample and readable evidence. Unselected channels and other model providers stay outside the task scope.
+
 ## Native GPT Researcher workflow (baseline 044, final interaction 055)
 
 ### Research outline quality

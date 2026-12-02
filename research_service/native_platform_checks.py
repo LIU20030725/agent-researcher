@@ -23,8 +23,8 @@ class ProbeDefinition:
 
 
 PROBES = {
-    **{platform: ProbeDefinition('账号会话', 'mediacrawler-client-v1', 1, ('session',)) for platform in SESSION_IMPORTS},
-    'github': ProbeDefinition('agent researcher sample: react; Next.js discussions', 'github-rest-2026-03-10+graphql', 4,
+    **{platform: ProbeDefinition('机器人', 'mediacrawler-client-v2-search-check', 2, ('session', 'search'), 'tool_operations') for platform in SESSION_IMPORTS},
+    'github': ProbeDefinition('gpt-researcher in:name org:assafelovic; Next.js discussions', 'github-rest-2026-03-10+graphql', 4,
                               ('search', 'readme', 'discussion_search', 'discussion_text')),
     'openalex': ProbeDefinition('Attention is All You Need', 'openalex-basic-anonymous-v1', 2, ('search', 'abstract')),
     'google_patents': ProbeDefinition('robot gripper', 'google-patents-public-v1', 2, ('search', 'abstract', 'claims')),
@@ -50,6 +50,7 @@ REASON = {
     'network_error': 'network_failed', 'no_content': 'sample_content_missing', 'not_found': 'sample_content_missing',
     'failed': 'unrecognized_response', 'too_large': 'response_too_large', 'budget_exhausted': 'check_budget_exhausted',
     'runtime_unavailable': 'mediacrawler_runtime_unavailable',
+    'access_denied': 'access_restricted',
     'browser_bridge_unavailable': 'browser_bridge_unavailable',
     'browser_tab_unavailable': 'browser_tab_unavailable',
     'browser_results_unavailable': 'browser_results_unavailable',
@@ -104,7 +105,7 @@ class PlatformProbe:
         return await callback()
 
     async def github(self):
-        query = 'react in:name org:facebook'
+        query = 'gpt-researcher in:name org:assafelovic'
         adapter = GitHubPublic(self.transport, request_event=self.github_event)
         rows = await self.attempt('search', lambda: adapter.search(query, limit=1))
         if rows:
@@ -155,7 +156,10 @@ class PlatformProbe:
     async def run(self):
         if self.platform in SESSION_IMPORTS:
             adapter = NativeMediaCrawler(self.platform)
-            await self.attempt('session', lambda: self.single('authorize', adapter.verify_session), authorized=True)
+            session = await self.attempt('session', lambda: self.single('authorize', adapter.verify_session), authorized=True)
+            if session and 'search' in self.definition.capabilities:
+                # A valid session does not prove search permission or nonempty results.
+                await self.attempt('search', lambda: self.single('search', lambda: adapter.search(self.definition.query, limit=1)))
         elif self.platform == 'github':
             await self.github()
         elif self.platform == 'openalex':

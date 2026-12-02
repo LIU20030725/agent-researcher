@@ -322,8 +322,10 @@ class Web:
                 continue
             if status in (401, 403):
                 raise SourceError('access_denied', 'Public web destination denied access; no bypass.')
-            if status in (202, 429):
-                raise SourceError('rate_limited', 'Public web destination throttled or challenged the request; no retry.')
+            if status == 202:
+                raise SourceError('access_denied', 'Public search returned a verification/challenge response instead of results; no bypass or retry.')
+            if status == 429:
+                raise SourceError('rate_limited', 'Public web destination throttled the request; no retry.')
             if status != 200:
                 raise SourceError('failed', f'Public web HTTP {status}; no retry.')
             content_type = headers.get('content-type', '').lower()
@@ -332,9 +334,9 @@ class Web:
             return Page(url, status, content_type, body, hop + 1)
 
     @staticmethod
-    def _soup(page):
+    def _soup(page, markup_parser='lxml'):
         charset = re.search(r'charset\s*=\s*[\"\']?([\w-]+)', page.content_type)
-        soup = BeautifulSoup(page.body, 'lxml', from_encoding=charset.group(1) if charset else None)
+        soup = BeautifulSoup(page.body, markup_parser, from_encoding=charset.group(1) if charset else None)
         if soup.select_one('.anomaly-modal, #challenge-form, form[action*="anomaly.js"]'):
             raise SourceError('access_denied', 'Search/page challenge detected; no bypass.')
         title = soup.title.get_text(' ', strip=True).lower() if soup.title else ''
@@ -429,10 +431,24 @@ class Web:
             content, title = page.body.decode('utf-8', errors='replace'), ''
         else:
             soup = self._soup(page)
+            document = soup
+            destination = urlsplit(page.url)
+            if (destination.hostname in ('www.gov.cn', 'big5.www.gov.cn')
+                    and '/zhengce/' in destination.path
+                    and re.search(r'/content_\d+\.s?html?$', destination.path)):
+                selector = '#UCAP-CONTENT, #ucap-content, .pages_content'
+                document = soup.select_one(selector)
+                if document is None:
+                    # Some official templates contain a stray script end tag
+                    # that causes libxml to drop the article later in the HTML.
+                    soup = self._soup(page, 'html.parser')
+                    document = soup.select_one(selector)
+                if document is None:
+                    raise SourceError('no_content', 'The policy page did not expose its article body.')
             from .source_images import candidates
-            image_candidates=candidates(soup,page.url,'web:'+hashlib.sha256(page.url.encode()).hexdigest())
+            image_candidates=candidates(document,page.url,'web:'+hashlib.sha256(page.url.encode()).hexdigest())
             title = parser.extract_title(soup)
-            content = parser.get_text_from_soup(parser.clean_soup(soup))
+            content = parser.get_text_from_soup(parser.clean_soup(document))
         if not content.strip():
             raise SourceError('empty_content', 'Public page yielded no readable text.')
         extracted_characters = len(content)

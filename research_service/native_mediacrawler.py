@@ -97,7 +97,7 @@ def configuration_status(platform):
 
 async def run_mediacrawler(payload):
     process=job=None
-    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','TEMP','TMP','PATH','USERPROFILE','LOCALAPPDATA','APPDATA','SYSTEMDRIVE','USERNAME')}
+    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','TEMP','TMP','PATH','USERPROFILE','LOCALAPPDATA','APPDATA','SYSTEMDRIVE','USERNAME','PATHEXT')}
     env.update(PYTHONUTF8='1',PYTHONIOENCODING='utf-8')
     try:
         kwargs={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
@@ -201,6 +201,12 @@ async def _client_operation(payload):
     origin={'bilibili':'https://www.bilibili.com','douyin':'https://www.douyin.com','xiaohongshu':'https://www.xiaohongshu.com','zhihu':'https://www.zhihu.com'}[platform]
     cookie='; '.join(k+'='+v for k,v in cookies.items())
     headers={'User-Agent':state.get('user_agent') or 'Mozilla/5.0','Cookie':cookie,'cookie':cookie,'Origin':origin,'Referer':origin+'/'}
+    if platform == 'xiaohongshu':
+        headers['Content-Type'] = 'application/json;charset=UTF-8'
+    elif platform == 'zhihu':
+        # Required API context used by the pinned upstream client constructor.
+        headers.update({'x-api-version':'3.0.91','x-app-za':'OS=Web',
+                        'x-requested-with':'fetch','x-zse-93':'101_3_3.0'})
     client=client_type(headers=headers,playwright_page=SessionValues(),cookie_dict=cookies,proxy=None,proxy_ip_pool=None)
     allowed={
       'bilibili':{'api.bilibili.com':('/x/web-interface/nav','/x/web-interface/wbi/search/type','/x/web-interface/view/detail')},
@@ -228,10 +234,18 @@ async def _client_operation(payload):
         if path in seen or len(seen)>=3: raise SourceError('blocked','MediaCrawler retry or operation budget exceeded.')
         seen.add(path);return_response=kwargs.pop('return_response',False)
         kwargs={k:v for k,v in kwargs.items() if k in ('params','data','json','headers')}
+        if 'headers' in kwargs:
+            # Client helpers use both Cookie and cookie; HTTP treats them alike.
+            # Send one field instead of duplicating the entire session header.
+            kwargs['headers']={key.lower():value for key,value in kwargs['headers'].items()}
         async with httpx.AsyncClient(trust_env=False,follow_redirects=False,timeout=20) as http:
             async with http.stream(method,url,**kwargs) as response:
                 if response.status_code==429: raise SourceError('rate_limited','MediaCrawler platform throttled the request.')
-                if response.status_code in (401,403): raise SourceError('unconfigured','MediaCrawler authorization was rejected.')
+                if response.status_code==401: raise SourceError('unconfigured','MediaCrawler session was rejected.')
+                if response.status_code==403:
+                    # Login can remain valid while a search endpoint denies access.
+                    raise SourceError('unconfigured' if authorization else 'blocked',
+                                      'MediaCrawler authorization was rejected.' if authorization else 'MediaCrawler content access was denied; no fallback or retry.')
                 if response.status_code!=200: raise SourceError('failed','MediaCrawler endpoint did not return success.')
                 body=bytearray()
                 async for chunk in response.aiter_bytes():
@@ -286,7 +300,13 @@ async def _client_operation(payload):
         query=payload['query'];limit=payload['limit']
         if platform=='bilibili': rows=(await client.search_video_by_keyword(query,page=1,page_size=limit)).get('result',[])
         elif platform=='douyin': rows=(await client.search_info_by_keyword(query,offset=0)).get('data',[])
-        elif platform=='xiaohongshu': rows=(await client.get_note_by_keyword(query,page=1,page_size=limit)).get('items',[])
+        elif platform=='xiaohongshu':
+            # Upstream's supported first-page size is 20. Result limit is local;
+            # sending page_size=1 can produce a successful but empty response.
+            response = await client.get_note_by_keyword(query,page=1,page_size=20)
+            if not isinstance(response,dict) or not isinstance(response.get('items'),list):
+                raise SourceError('failed','Unexpected MediaCrawler search envelope.')
+            rows=response['items']
         else: rows=await client.get_note_by_keyword(query,page=1,page_size=limit)
         if not isinstance(rows,list): raise SourceError('failed','Unexpected MediaCrawler search list.')
         selected=[]
@@ -297,6 +317,8 @@ async def _client_operation(payload):
             if not re.fullmatch(patterns[platform],candidate['id']): continue
             selected.append(candidate)
             if len(selected)==limit: break
+        if rows and not selected:
+            raise SourceError('no_content','Search returned no supported content cards; not an empty platform search.')
         return selected
     candidate=payload['candidate'];identity=candidate['id']
     if platform=='bilibili': value=await client.get_video_info(bvid=identity)
@@ -317,5 +339,6 @@ if __name__=='__main__':
         payload=json.loads(line)
         with redirect_stdout(sys.stderr): result={'ok':True,'result':asyncio.run(_client_operation(payload))}
     except BaseException as exc:
-        result={'ok':False,'status':failure_status(exc)}
+        runtime_missing = type(exc).__name__ == 'RuntimeUnavailableError' and type(exc).__module__.startswith('execjs.')
+        result={'ok':False,'status':'runtime_unavailable' if runtime_missing else failure_status(exc)}
     print(json.dumps(result,ensure_ascii=False))

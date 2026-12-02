@@ -48,6 +48,10 @@ class Arxiv:
             raise SourceError('network_error', 'arXiv network request failed; no retry.') from None
         if response.status_code == 429:
             raise SourceError('rate_limited', 'arXiv rate limited; no retry.')
+        if response.status_code in (401, 403):
+            error = SourceError('access_denied', 'arXiv public API denied this request; this does not establish an account or query problem.')
+            error.http_status = response.status_code
+            raise error
         if response.status_code != 200:
             raise SourceError('failed', f'arXiv HTTP {response.status_code}; no retry.')
         if len(response.content) > 2_000_000:

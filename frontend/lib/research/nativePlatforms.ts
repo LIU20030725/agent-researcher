@@ -23,6 +23,7 @@ export function platformPlanReadiness(platform: NativePlatform | undefined, doma
   if (platform.authorization_state === 'waiting_user') return '等待用户完成授权';
   if (platform.configuration_state === 'disabled') return '已断开';
   if (platform.check_state === 'checking') return '正在检测，执行状态待确认';
+  const search = platform.capability_states?.search;
   if (platform.id === 'douyin' && platform.access_mode === 'browser_search') {
     if (platform.state === 'unconfigured') return '网页自动搜索需要本机 OpenCLI';
     if (platform.state === 'login_required') return '请在已连接的浏览器登录抖音';
@@ -31,6 +32,10 @@ export function platformPlanReadiness(platform: NativePlatform | undefined, doma
     if (platform.capability_states?.search?.reason === 'browser_results_unavailable') return '抖音搜索页未加载视频卡片';
     return platform.verified ? '网页自动搜索样本已通过' : '网页自动搜索待检测';
   }
+  if (platform.state === 'ready_unverified' && search?.state === 'limited') {
+    return platform.authorization_state === 'authorized' ? '授权已通过，搜索样本受限' : '搜索样本受限';
+  }
+  if (search?.state === 'available' && platform.verified) return '搜索样本通过';
   if (platform.verified) {
     const limited = Object.values(platform.capability_states || {}).some(capability => capability.state === 'limited');
     return limited ? '已检测，部分样本受限' : '部分能力已通过样本检测';
@@ -58,12 +63,18 @@ export function platformLaunchReadiness(
   const unknown = selected.length > 0 && !pending && selected.some(id => !platforms.some(platform => platform.id === id));
   const metadataOnly = platforms.filter(row => selected.includes(row.id) && row.state === 'ready_unverified' &&
     row.capabilities.full_text === false && row.capabilities.abstract !== true && row.capabilities.explicit_abstract !== true);
-  const limited = metadataOnly.length > 0;
+  const searchLimited = platforms.filter(row => selected.includes(row.id) && row.state === 'ready_unverified' &&
+    row.capability_states?.search?.state === 'limited');
+  const limited = metadataOnly.length > 0 || searchLimited.length > 0;
+  const limits = [
+    searchLimited.length > 0 ? searchLimited.map(row => row.label).join('、') + '的近期搜索样本受限，可在设置页查看原因。' : '',
+    metadataOnly.length > 0 ? metadataOnly.map(row => row.label + '：' + row.content_scope).join('。') + '。建议保留能够读取正文或摘要的资料来源。' : '',
+  ].filter(Boolean).join(' ');
   const message = pending ? '正在读取平台接入状态…'
     : blocked ? '所选平台均未就绪。请配置接入，或选择其他平台后开始。'
     : partial ? unavailable.join('、') + '未就绪。继续后可使用其他可用平台或已存资料。'
     : unknown ? '部分平台接入状态未能读取。继续后以执行记录为准。'
-    : limited ? metadataOnly.map(row => row.label + '：' + row.content_scope).join('。') + '。建议保留能够读取正文或摘要的资料来源。' : '';
+    : limits;
   return {blocked, pending, message, buttonLabel: partial ? '继续（有平台未就绪）' : unknown ? '继续（接入状态未知）' : limited ? '继续（有平台能力受限）' : '确认开始'};
 }
 export async function loadNativePlatforms(): Promise<NativePlatformInventory> {

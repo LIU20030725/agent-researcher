@@ -221,10 +221,13 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       result => verifySaved(result, '会话文件已导入'));
   }
 
-  function receiveVerifiedLogin(result: ConnectionDetail) {
-    setDetail(result);
-    setCheck(null);
-    setNotice('登录已验证并保存。');
+  async function receiveVerifiedLogin(result: ConnectionDetail) {
+    const id = result.platform.id;
+    try {
+      await verifySaved(result, '登录已验证并保存');
+    } catch (failure) {
+      if (current.current === id) setError((failure as Error).message);
+    }
   }
 
   async function connectMediaSession(cookies: Record<string, string>) {
@@ -297,6 +300,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
               <li>下载并解压 <a className="underline" href="https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip" target="_blank" rel="noopener noreferrer">OpenCLI 浏览器扩展</a>。</li>
               <li>在 Chrome 打开 <code>chrome://extensions</code>，启用「开发者模式」，点击「加载已解压的扩展程序」，选择解压后的目录。</li>
               <li>在同一个 Chrome 登录抖音，保持浏览器运行，再回这里检测。</li>
+              <li>如果连接了多个浏览器，运行 <code>opencli profile list</code>，用 <code>opencli profile use &lt;配置 ID&gt;</code> 选择已登录抖音的 Chrome。</li>
             </ol>
           </details>
         </div>}
@@ -313,6 +317,10 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
         {!portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
+        {platform.access_mode === 'site_discovery' && !platform.manual_import_implemented && <p className="text-sm leading-relaxed text-ink/75">
+          {platform.explicit_domains_required ? '在调研方案填写该机构的官网域名，并勾选此来源。' : '在调研方案勾选此来源，Agent 会按限定站点查找公开页面。'}
+          搜索与正文读取取决于当前模型入口和站点响应。
+        </p>}
         {connection.configurable && <div className="space-y-2 rounded-sm border border-ink/15 p-3">
           {!portal && connection.free_confirmation_required && connection.enabled !== true && <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={freeOnly} onChange={event => setFreeOnly(event.target.checked)} />我已确认该项目使用免费配额，且不会自动计费。</label>}
           <div className="flex flex-wrap gap-2">
@@ -337,7 +345,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
             <p className="text-xs leading-relaxed text-ink/80">样本 {detail.probe.sample}，最多 {detail.probe.max_operations} {budgetUnit(detail.probe.accounting)}。检测会访问平台，可能占用免费请求额度。</p>
             <p className="text-xs text-ink/70">最近检测 {formatTime(platform.checked_at)}{platform.check_state === 'stale' ? '（已过期）' : ''}。检测只覆盖本次样本。</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>{sessionImport ? '重新检测登录' : '检测平台能力'}</button>
+              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>{sessionImport ? '检测登录与搜索' : '检测平台能力'}</button>
               {checkId && <button type="button" className={control} disabled={!!busy} onClick={() => void change<Check>('cancel', `checks/${checkId}/cancel`, {}, setCheck)}>取消检测</button>}
             </div>
             {check && <p role="status" className="text-xs">{checkText[check.state]}，已用 {check.budget.used}/{check.budget.limit} {budgetUnit(check.budget.accounting)}{check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''}</p>}

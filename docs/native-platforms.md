@@ -2,6 +2,8 @@
 
 打开平台目录时读取本地配置与已保存的检查结果。`ready_unverified` 表示本机具备运行条件，授权与连通状态仍待验证。缺配置、权限拒绝和限流时停止对应路线，不会付费回退。
 
+首次安装、各平台连接入口和复检操作见插件附带的[平台连接指南](../skills/research/references/platform-setup.md)。已配置的 Windows 用户可以直接复用现有运行配置和数据库。
+
 在「设置 → 调研平台」选平台。若当前是 Codex 内嵌页，先点「在本机浏览器登录并授权」或「在本机网页连接」。在本机表单填写凭据后，查看「账号授权」和「能力检测」两栏。B 站、小红书和知乎的「检测并连接」先检查会话，通过后才保存。
 
 ## 使用常用浏览器连接
@@ -47,11 +49,11 @@
 
 视频简介不等于看过视频；帖子仅是作者陈述。工具操作可能内部多次 HTTP，事件会标 `tool_operation_internal_http_unknown`，不伪称一次网络请求。PDF 只提取有文本层的有界页数，保留页码、遗漏与截断，不进行 OCR。
 
-## MediaCrawler 四平台
+## MediaCrawler 登录与搜索
 
 B 站、小红书和知乎可通过独立窗口登录。选择本机安装的 Edge 或 Chrome，再点击「登录」。B 站默认用 Edge 打开官网首页，请在页面右上角点击「登录」。在官网完成登录后保留窗口，回到设置点击「完成登录并检测」。服务只在用户点完成后验证该次独立窗口的站点会话，通过后加密保存。成功、取消、超时或服务退出会关闭独立窗口。官网在独立窗口要求额外验证时，可打开常用浏览器登录入口，按上表提交已登录会话。
 
-已有专用会话 JSON 的用户可以展开导入选项，选择文件并点击「导入并检测」。界面只接收状态。登录检测对平台发出一次会话验证请求，不能证明搜索或读取已成功。失效后可重新登录或检测。断开会删除本机加密保存的会话。
+已有专用会话 JSON 的用户可以展开导入选项，选择文件并点击「导入并检测」。会话验证成功后先保存，再单独启动平台能力检测。后者使用一个会话检查和一个搜索样本。设置页「检测登录与搜索」可以复检。知乎已实测会话有效但搜索仍受限，重新登录只在会话失效时有帮助。断开会删除本机加密保存的会话。
 
 手动配置仍可用于已有部署或其他支持的 MediaCrawler 平台：
 
@@ -106,7 +108,7 @@ B 站、小红书和知乎可通过独立窗口登录。选择本机安装的 Ed
 
 官方适配器只取首屏最多 5 条；请求前记一次真实 HTTP 操作。后续读取仅复用该查询已返回的标题、作者和时间等基础信息；`high_quality_text` 的公开契约未明确是作者简介，因此默认忽略该字段，不下载视频、字幕、评论。标题保持 `metadata` 线索，`content` 为空、`usable_body=false`，不能当作已读正文或作者简介。本批只有离线协议测试，实际应用权限和可用性未验证。
 
-MediaCrawler 仓库的抖音客户端包含页面签名/网页网关参数逻辑；本机未发现 `RESEARCH_MEDIACRAWLER_CONFIG` 指定的已固定 checkout，故本次核对的是[项目当前公开源码](https://github.com/NanmiCoder/MediaCrawler/blob/main/media_platform/douyin/client.py)，不能称本机已安装版本验证。网页客户端保持 `browser_signing_unavailable`，直接子进程入口同样拒绝抖音网页执行；不会复刻签名、填充虚假网关签名头、导出浏览器状态或处理验证码。官方路由的显式配置独立于 MediaCrawler Cookie 文件。
+抖音网页版使用 OpenCLI，开放平台使用显式应用授权。MediaCrawler 当前仅用于 B 站、小红书和知乎的专用接入；无需为抖音准备 MediaCrawler 会话。
 
 
 OPS 专利读取先取摘要，再调用官方 `fulltext` availability；只对同一 docdb 公开号（包括 kind）明确声明可用的 `claims` / `description` 发起读取，每层最多一次。不同 A1/B1 或同族不替换。每层保留请求 URL、语言、claim/段落定位与截断、失败状态；缺一层不会伪称完整专利，图纸和法律状态仍未读取。401/429/免费额度耗尽停止后续请求，已读文本保留。正文说明依据 [OPS 3.2 官方参考指南 §3.1.2](https://link.epo.org/web/searching-for-patents/data/en-ops-v3.2-documentation-version-1.3.20.pdf) 和 [官方覆盖说明](https://www.epo.org/en/service-support/faq/searching-patents/open-patent-services/coverage/what-coverage-full-text)；availability 不等于取得正文，官方覆盖不代表每篇均可读。本批仅离线协议验证，无真实专利请求。

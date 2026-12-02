@@ -3513,7 +3513,7 @@ body:has(.gr).app-container::after {
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 482:
+/***/ 46:
 /***/ ((module) => {
 
 /*! @license DOMPurify 3.4.18 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.18/LICENSE */
@@ -5974,7 +5974,7 @@ module.exports = purify_default;
 
 /***/ }),
 
-/***/ 628:
+/***/ 161:
 /***/ ((module) => {
 
 
@@ -6098,7 +6098,7 @@ module.exports = function extend() {
 
 /***/ }),
 
-/***/ 874:
+/***/ 888:
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 /**
@@ -6113,7 +6113,7 @@ module.exports = function extend() {
 /*
  Modernizr 3.0.0pre (Custom Build) | MIT
 */
-var aa=__webpack_require__(210),ca=__webpack_require__(250);function p(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var da=new Set,ea={};function fa(a,b){ha(a,b);ha(a+"Capture",b)}
+var aa=__webpack_require__(819),ca=__webpack_require__(458);function p(a){for(var b="https://reactjs.org/docs/error-decoder.html?invariant="+a,c=1;c<arguments.length;c++)b+="&args[]="+encodeURIComponent(arguments[c]);return"Minified React error #"+a+"; visit "+b+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var da=new Set,ea={};function fa(a,b){ha(a,b);ha(a+"Capture",b)}
 function ha(a,b){ea[a]=b;for(a=0;a<b.length;a++)da.add(b[a])}
 var ia=!("undefined"===typeof window||"undefined"===typeof window.document||"undefined"===typeof window.document.createElement),ja=Object.prototype.hasOwnProperty,ka=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,la=
 {},ma={};function oa(a){if(ja.call(ma,a))return!0;if(ja.call(la,a))return!1;if(ka.test(a))return ma[a]=!0;la[a]=!0;return!1}function pa(a,b,c,d){if(null!==c&&0===c.type)return!1;switch(typeof b){case "function":case "symbol":return!0;case "boolean":if(d)return!1;if(null!==c)return!c.acceptsBooleans;a=a.toLowerCase().slice(0,5);return"data-"!==a&&"aria-"!==a;default:return!1}}
@@ -6427,13 +6427,13 @@ exports.unstable_renderSubtreeIntoContainer=function(a,b,c,d){if(!ol(c))throw Er
 
 /***/ }),
 
-/***/ 474:
+/***/ 613:
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 var __webpack_unused_export__;
 
 
-var m = __webpack_require__(858);
+var m = __webpack_require__(457);
 if (true) {
   exports.s = m.createRoot;
   __webpack_unused_export__ = m.hydrateRoot;
@@ -6442,7 +6442,7 @@ if (true) {
 
 /***/ }),
 
-/***/ 858:
+/***/ 457:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
@@ -6470,13 +6470,13 @@ if (true) {
   // DCE check should happen before ReactDOM bundle executes so that
   // DevTools can report bad minification during injection.
   checkDCE();
-  module.exports = __webpack_require__(874);
+  module.exports = __webpack_require__(888);
 } else {}
 
 
 /***/ }),
 
-/***/ 600:
+/***/ 255:
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 /**
@@ -6488,13 +6488,13 @@ if (true) {
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var f=__webpack_require__(210),k=Symbol.for("react.element"),l=Symbol.for("react.fragment"),m=Object.prototype.hasOwnProperty,n=f.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,p={key:!0,ref:!0,__self:!0,__source:!0};
+var f=__webpack_require__(819),k=Symbol.for("react.element"),l=Symbol.for("react.fragment"),m=Object.prototype.hasOwnProperty,n=f.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,p={key:!0,ref:!0,__self:!0,__source:!0};
 function q(c,a,g){var b,d={},e=null,h=null;void 0!==g&&(e=""+g);void 0!==a.key&&(e=""+a.key);void 0!==a.ref&&(h=a.ref);for(b in a)m.call(a,b)&&!p.hasOwnProperty(b)&&(d[b]=a[b]);if(c&&c.defaultProps)for(b in a=c.defaultProps,a)void 0===d[b]&&(d[b]=a[b]);return{$$typeof:k,type:c,key:e,ref:h,props:d,_owner:n.current}}exports.Fragment=l;exports.jsx=q;exports.jsxs=q;
 
 
 /***/ }),
 
-/***/ 71:
+/***/ 967:
 /***/ ((__unused_webpack_module, exports) => {
 
 /**
@@ -6527,31 +6527,31 @@ exports.useMemo=function(a,b){return U.current.useMemo(a,b)};exports.useReducer=
 
 /***/ }),
 
-/***/ 210:
+/***/ 819:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(71);
+  module.exports = __webpack_require__(967);
 } else {}
 
 
 /***/ }),
 
-/***/ 808:
+/***/ 18:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(600);
+  module.exports = __webpack_require__(255);
 } else {}
 
 
 /***/ }),
 
-/***/ 69:
+/***/ 977:
 /***/ ((__unused_webpack_module, exports) => {
 
 /**
@@ -6577,13 +6577,13 @@ exports.unstable_shouldYield=M;exports.unstable_wrapCallback=function(a){var b=y
 
 /***/ }),
 
-/***/ 250:
+/***/ 458:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 
 
 if (true) {
-  module.exports = __webpack_require__(69);
+  module.exports = __webpack_require__(977);
 } else {}
 
 
@@ -6661,7 +6661,7 @@ var __webpack_exports__ = {};
 // This entry need to be wrapped in an IIFE because it need to be isolated against other modules in the chunk.
 (() => {
 
-// NAMESPACE OBJECT: ../../../frontend/node_modules/micromark/lib/constructs.js
+// NAMESPACE OBJECT: ../../frontend/node_modules/micromark/lib/constructs.js
 var constructs_namespaceObject = {};
 __webpack_require__.r(constructs_namespaceObject);
 __webpack_require__.d(constructs_namespaceObject, {
@@ -6676,7 +6676,7 @@ __webpack_require__.d(constructs_namespaceObject, {
   text: () => (constructs_text)
 });
 
-// NAMESPACE OBJECT: ../../../frontend/node_modules/property-information/lib/util/types.js
+// NAMESPACE OBJECT: ../../frontend/node_modules/property-information/lib/util/types.js
 var util_types_namespaceObject = {};
 __webpack_require__.r(util_types_namespaceObject);
 __webpack_require__.d(util_types_namespaceObject, {
@@ -6689,12 +6689,12 @@ __webpack_require__.d(util_types_namespaceObject, {
   spaceSeparated: () => (spaceSeparated)
 });
 
-// EXTERNAL MODULE: ../../../frontend/node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(808);
-// EXTERNAL MODULE: ../../../frontend/node_modules/react/index.js
-var react = __webpack_require__(210);
-// EXTERNAL MODULE: ../../../frontend/node_modules/react-dom/client.js
-var client = __webpack_require__(474);
+// EXTERNAL MODULE: ../../frontend/node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__(18);
+// EXTERNAL MODULE: ../../frontend/node_modules/react/index.js
+var react = __webpack_require__(819);
+// EXTERNAL MODULE: ../../frontend/node_modules/react-dom/client.js
+var client = __webpack_require__(613);
 ;// CONCATENATED MODULE: ./lib/research/hostApp.ts
 
 function hostApp_researchHostApp() {
@@ -8354,7 +8354,7 @@ function DraftConversation({ draft, disabled, apiReady, onApplied, onActive }) {
     return (0,jsx_runtime.jsxs)("section", { "aria-label": "API \u65B9\u6848\u5BF9\u8BDD", className: "flex min-w-0 flex-col border border-ink/20 bg-paper-hi md:sticky md:top-20 md:max-h-[calc(100dvh-180px)]", children: [(0,jsx_runtime.jsxs)("header", { className: "border-b border-ink/15 p-5", children: [(0,jsx_runtime.jsx)("h2", { className: "font-display text-xl", children: "Agent \u5BF9\u8BDD" }), (0,jsx_runtime.jsx)("p", { className: "mt-2 text-xs leading-relaxed text-ink/55", children: "\u4F7F\u7528\u5DF2\u914D\u7F6E API \u00B7 \u786E\u8BA4\u540E\u5F00\u59CB\u8C03\u7814" })] }), (0,jsx_runtime.jsx)("div", { className: "max-h-[450px] min-h-40 flex-1 space-y-6 overflow-y-auto p-5", "aria-live": "polite", children: loading ? (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm text-ink/55", children: "\u6B63\u5728\u8BFB\u53D6\u5BF9\u8BDD\u2026" }) : !turns.length ? (0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/55", children: "\u8BF4\u8BF4\u7814\u7A76\u5BF9\u8C61\u3001\u76EE\u7684\uFF0C\u6216\u5E0C\u671B\u8C03\u6574\u7684\u63D0\u7EB2\u3002" }) : turns.map(turn => (0,jsx_runtime.jsxs)("article", { className: "space-y-4 border-b border-ink/10 pb-6 last:border-0", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("p", { className: "mb-2 text-[11px] text-ink/45", children: "\u4F60" }), (0,jsx_runtime.jsx)("p", { className: "whitespace-pre-wrap break-words text-sm leading-relaxed", children: turn.request.message })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsxs)("p", { className: "mb-2 text-[11px] text-ink/45", children: [turn.model || '模型', " \u00B7 ", turnStatuses[turn.status] || turn.status] }), turn.proposal?.reply && (0,jsx_runtime.jsx)("p", { className: "whitespace-pre-wrap break-words text-sm leading-relaxed text-ink/75", children: turn.proposal.reply }), !!turn.proposal?.questions.length && (0,jsx_runtime.jsx)("ul", { className: "mt-3 list-disc space-y-2 pl-4 text-sm text-ink/75", children: turn.proposal.questions.map((question, i) => (0,jsx_runtime.jsx)("li", { children: question }, i)) }), turn.status === 'failed' && (0,jsx_runtime.jsx)("p", { className: "text-sm text-rubric", children: failureMessage(turn.error) }), turn.outcome_unknown && (0,jsx_runtime.jsx)("p", { className: "mt-2 text-xs text-ink/55", children: "\u6A21\u578B\u8BF7\u6C42\u53EF\u80FD\u5DF2\u53D1\u9001\uFF0C\u7ED3\u679C\u672A\u786E\u8BA4\u3002" }), failures[turn.status] && (0,jsx_runtime.jsx)("p", { className: "mt-3 text-xs leading-relaxed text-ink/60", children: failures[turn.status] }), turn.applied_version && Object.keys(turn.proposal?.patch || {}).length > 0 && (0,jsx_runtime.jsxs)("p", { className: "mt-3 text-xs text-ink/50", children: ["\u8BE5\u56DE\u590D\u7684\u4FEE\u6539\u5DF2\u4FDD\u5B58\u5230\u65B9\u6848\u7248\u672C ", turn.applied_version] }), turn.status === 'conflict' && turn.proposal && (0,jsx_runtime.jsxs)("details", { className: "mt-4 text-xs", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer", children: "\u6838\u5BF9\u5EFA\u8BAE\u4FEE\u6539" }), (0,jsx_runtime.jsxs)("div", { className: "mt-3 space-y-3", children: [turn.proposal.patch.query !== undefined && (0,jsx_runtime.jsxs)("p", { children: ["\u7814\u7A76\u95EE\u9898\uFF1A", turn.proposal.patch.query] }), turn.proposal.patch.purpose !== undefined && (0,jsx_runtime.jsxs)("p", { children: ["\u76EE\u7684\uFF1A", turn.proposal.patch.purpose || '不另设目的'] }), (turn.proposal.patch.outline || turn.proposal.patch.outline_tree) && (0,jsx_runtime.jsx)(ResearchOutline, { outline: turn.proposal.patch.outline || [], tree: turn.proposal.patch.outline_tree, compact: true }), turn.proposal.patch.hard_conditions && (0,jsx_runtime.jsxs)("p", { children: ["\u8C03\u6574\u540E\u7684\u7814\u7A76\u8981\u6C42\uFF1A", turn.proposal.patch.hard_conditions.join('；') || '无'] }), turn.proposal.patch.exclusions && (0,jsx_runtime.jsxs)("p", { children: ["\u8C03\u6574\u540E\u7684\u6392\u9664\u9879\uFF1A", turn.proposal.patch.exclusions.join('；') || '无'] }), removals(turn).length > 0 && (0,jsx_runtime.jsxs)("div", { className: "border-l-2 border-rubric/30 pl-3", children: [(0,jsx_runtime.jsx)("p", { className: "text-rubric", children: "\u8FD9\u9879\u5EFA\u8BAE\u5C06\u5220\u9664\uFF1A" }), (0,jsx_runtime.jsx)("ul", { className: "mt-2 list-disc space-y-1 pl-4", children: removals(turn).map((text, i) => (0,jsx_runtime.jsx)("li", { children: text }, i)) })] }), (0,jsx_runtime.jsx)("button", { type: "button", disabled: busy || disabled, onClick: () => void act(turn, 'apply', removals(turn).length > 0), className: "border border-ink/25 px-3 py-2 disabled:opacity-40", children: removals(turn).length > 0 ? '接受以上删除并应用建议' : '将建议应用到当前方案' })] })] }), turnActive(turn) && (0,jsx_runtime.jsx)("button", { type: "button", disabled: busy, onClick: () => void act(turn, 'cancel'), className: "mt-3 text-xs text-rubric underline underline-offset-4 disabled:opacity-40", children: "\u53D6\u6D88\u672C\u6B21\u6574\u7406" })] })] }, turn.turn_id)) }), (0,jsx_runtime.jsxs)("div", { className: "border-t border-ink/15 p-5", children: [syncError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "mb-3 text-xs text-rubric", children: syncError }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "mb-3 text-xs text-rubric", children: error }), pending && (0,jsx_runtime.jsxs)("div", { className: "mb-4 text-xs text-ink/65", children: [(0,jsx_runtime.jsx)("p", { children: "\u4E0A\u6B21\u53D1\u9001\u7684\u7ED3\u679C\u5C1A\u672A\u786E\u8BA4\u3002\u91CD\u65B0\u53D1\u9001\u4F1A\u6CBF\u7528\u540C\u4E00\u8BF7\u6C42\u3002" }), (0,jsx_runtime.jsxs)("details", { className: "mt-2", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer", children: "\u67E5\u770B\u5F85\u786E\u8BA4\u539F\u6D88\u606F" }), (0,jsx_runtime.jsx)("p", { className: "mt-2 whitespace-pre-wrap break-words", children: pending.message })] }), (0,jsx_runtime.jsx)("button", { type: "button", disabled: busy || disabled || active, onClick: () => void send(pending), className: "mt-2 underline underline-offset-4 disabled:opacity-40", children: "\u91CD\u8BD5\u539F\u6D88\u606F" })] }), (0,jsx_runtime.jsxs)("form", { onSubmit: event => { event.preventDefault(); void send(); }, children: [(0,jsx_runtime.jsx)("label", { className: "sr-only", htmlFor: "native-conversation-message", children: "\u7814\u7A76\u8981\u6C42\u6216\u8C03\u6574" }), (0,jsx_runtime.jsx)("textarea", { id: "native-conversation-message", className: "min-h-28 w-full resize-y border border-ink/25 bg-paper px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50", maxLength: 8000, value: message, onChange: event => setMessage(event.target.value), disabled: busy || active || !!pending, placeholder: "\u60F3\u91CD\u70B9\u4E86\u89E3\u4EC0\u4E48\uFF1F" }), (0,jsx_runtime.jsxs)("div", { className: "mt-3 flex items-center justify-between gap-3", children: [(0,jsx_runtime.jsx)("p", { className: "text-[11px] text-ink/50", children: disabled ? '请先保存并核对当前方案' : !apiReady ? '需要可用的本机 API 配置' : active ? '正在整理，稍后可继续' : '手动选项优先保留' }), (0,jsx_runtime.jsx)("button", { type: "submit", className: "gr-btn disabled:opacity-40", disabled: busy || disabled || active || !!pending || !apiReady || !message.trim(), children: busy ? '正在提交…' : '发送' })] })] })] })] });
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-string/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-string/lib/index.js
 /**
  * @typedef {import('mdast').Nodes} Nodes
  *
@@ -8464,7 +8464,7 @@ function node(value) {
   return Boolean(value && typeof value === 'object')
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-chunked/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-chunked/index.js
 /**
  * Like `Array#splice`, but smarter for giant arrays.
  *
@@ -8546,7 +8546,7 @@ function push(list, items) {
   }
   return items;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-subtokenize/lib/splice-buffer.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-subtokenize/lib/splice-buffer.js
 /**
  * Some of the internal operations of micromark do lots of editing
  * operations on very large arrays. This runs into problems with two
@@ -8798,7 +8798,7 @@ function chunkedPush(list, right) {
     }
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-subtokenize/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-subtokenize/index.js
 /**
  * @import {Chunk, Event, Token} from 'micromark-util-types'
  */
@@ -9027,7 +9027,7 @@ function subcontent(events, eventIndex) {
   }
   return gaps;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/postprocess.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/postprocess.js
 /**
  * @import {Event} from 'micromark-util-types'
  */
@@ -9046,7 +9046,7 @@ function postprocess(events) {
   }
   return events;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-combine-extensions/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-combine-extensions/index.js
 /**
  * @import {
  *   Extension,
@@ -9191,7 +9191,7 @@ function htmlExtension(all, extension) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-character/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-character/index.js
 /**
  * @import {Code} from 'micromark-util-types'
  */
@@ -9438,7 +9438,7 @@ function regexCheck(regex) {
     return code !== null && code > -1 && regex.test(String.fromCharCode(code));
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-factory-space/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-factory-space/index.js
 /**
  * @import {Effects, State, TokenType} from 'micromark-util-types'
  */
@@ -9555,7 +9555,7 @@ function factorySpaceMinMax(effects, ok, nok, type, min, max) {
     return size >= min ? ok(code) : nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/initialize/content.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/initialize/content.js
 /**
  * @import {
  *   InitialConstruct,
@@ -9635,7 +9635,7 @@ function initializeContent(effects) {
     return data;
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-edit-map/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-edit-map/index.js
 /**
  * @import {Event} from 'micromark-util-types'
  */
@@ -9861,7 +9861,7 @@ function addImplementation(editMap, at, remove, add, before) {
 //     }
 //   }
 // }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/initialize/document.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/initialize/document.js
 /**
  * @import {
  *   Construct,
@@ -10232,7 +10232,7 @@ function tokenizeContainer(effects, ok, nok) {
 
   return factorySpace(effects, effects.attempt(this.parser.constructs.document, ok, nok), "linePrefix", this.parser.constructs.disable.null.includes('codeIndented') ? undefined : 4);
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/blank-line.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/blank-line.js
 /**
  * @import {
  *   Construct,
@@ -10294,7 +10294,7 @@ function tokenizeBlankLine(effects, ok, nok) {
     return code === null || markdownLineEnding(code) ? ok(code) : nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/content.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/content.js
 /**
  * @import {
  *   Construct,
@@ -10458,7 +10458,7 @@ function tokenizeContinuation(effects, ok, nok) {
     return effects.interrupt(self.parser.constructs.flow, nok, ok)(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/initialize/flow.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/initialize/flow.js
 /**
  * @import {
  *   InitialConstruct,
@@ -10517,7 +10517,7 @@ function initializeFlow(effects) {
     return initial;
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/initialize/text.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/initialize/text.js
 /**
  * @import {
  *   Code,
@@ -10734,7 +10734,7 @@ function resolveAllLineSuffixes(events, context) {
   editMap.consume(events);
   return events;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/thematic-break.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/thematic-break.js
 /**
  * @import {
  *   Code,
@@ -10837,7 +10837,7 @@ function tokenizeThematicBreak(effects, ok, nok) {
     return markdownSpace(code) ? factorySpace(effects, atBreak, "whitespace")(code) : atBreak(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/list.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/list.js
 /**
  * @import {
  *   Code,
@@ -11051,7 +11051,7 @@ function tokenizeListItemPrefixWhitespace(effects, ok, nok) {
     return !markdownSpace(code) && tail && tail[1].type === "listItemPrefixWhitespace" ? ok(code) : nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/block-quote.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/block-quote.js
 /**
  * @import {
  *   Construct,
@@ -11195,7 +11195,7 @@ function tokenizeBlockQuoteContinuation(effects, ok, nok) {
 function exit(effects) {
   effects.exit("blockQuote");
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-factory-destination/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-factory-destination/index.js
 /**
  * @import {Effects, State, TokenType} from 'micromark-util-types'
  */
@@ -11402,7 +11402,7 @@ function factoryDestination(effects, ok, nok, type, literalType, literalMarkerTy
     return raw(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-factory-label/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-factory-label/index.js
 /**
  * @import {
  *   Effects,
@@ -11551,7 +11551,7 @@ function factoryLabel(effects, ok, nok, type, markerType, stringType) {
     return labelInside(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-factory-title/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-factory-title/index.js
 /**
  * @import {
  *   Code,
@@ -11710,7 +11710,7 @@ function factoryTitle(effects, ok, nok, type, markerType, stringType) {
     return inside(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-factory-whitespace/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-factory-whitespace/index.js
 /**
  * @import {Effects, State} from 'micromark-util-types'
  */
@@ -11755,7 +11755,7 @@ function factoryWhitespace(effects, ok) {
     return ok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-normalize-identifier/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-normalize-identifier/index.js
 /**
  * Normalize an identifier (as found in references, definitions).
  *
@@ -11789,7 +11789,7 @@ function normalizeIdentifier(value) {
   // methods: no method is uppercase.
   .toLowerCase().toUpperCase();
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/definition.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/definition.js
 /**
  * @import {
  *   Construct,
@@ -12044,7 +12044,7 @@ function tokenizeTitleBefore(effects, ok, nok) {
     return code === null || markdownLineEnding(code) ? ok(code) : nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/code-indented.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/code-indented.js
 /**
  * @import {
  *   Construct,
@@ -12204,7 +12204,7 @@ function tokenizeFurtherStart(effects, ok, nok) {
     return markdownLineEnding(code) ? furtherStart(code) : nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/heading-atx.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/heading-atx.js
 /**
  * @import {
  *   Construct,
@@ -12396,7 +12396,7 @@ function tokenizeHeadingAtx(effects, ok, nok) {
     return data;
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/setext-underline.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/setext-underline.js
 /**
  * @import {
  *   Code,
@@ -12584,7 +12584,7 @@ function tokenizeSetextUnderline(effects, ok, nok) {
     return nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-html-tag-name/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-html-tag-name/index.js
 /**
  * List of lowercase HTML “block” tag names.
  *
@@ -12679,7 +12679,7 @@ const htmlBlockNames = [
  */
 const htmlRawNames = ['pre', 'script', 'style', 'textarea']
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/partial-non-lazy-continuation.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/partial-non-lazy-continuation.js
 /**
  * @import {
  *   Construct,
@@ -12741,7 +12741,7 @@ function tokenizeNonLazyContinuation(effects, ok, nok) {
     return self.parser.lazy[self.now().line] ? nok(code) : ok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/html-flow.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/html-flow.js
 /**
  * @import {
  *   Code,
@@ -13569,7 +13569,7 @@ function tokenizeBlankLineBefore(effects, ok, nok) {
     return effects.attempt(blankLine, ok, nok);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/code-fenced.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/code-fenced.js
 /**
  * @import {
  *   Code,
@@ -13992,7 +13992,7 @@ function tokenizeCodeFenced(effects, ok, nok) {
     }
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/decode-named-character-reference/index.dom.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/decode-named-character-reference/index.dom.js
 /// <reference lib="dom" />
 
 /* global document */
@@ -14026,7 +14026,7 @@ function decodeNamedCharacterReference(value) {
   return character === characterReference ? false : character
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/character-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/character-reference.js
 /**
  * @import {
  *   Code,
@@ -14176,7 +14176,7 @@ function tokenizeCharacterReference(effects, ok, nok) {
     return nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/character-escape.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/character-escape.js
 /**
  * @import {
  *   Construct,
@@ -14241,7 +14241,7 @@ function tokenizeCharacterEscape(effects, ok, nok) {
     return nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/line-ending.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/line-ending.js
 /**
  * @import {
  *   Construct,
@@ -14275,7 +14275,7 @@ function tokenizeLineEnding(effects, ok) {
     return factorySpace(effects, ok, "linePrefix");
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-resolve-all/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-resolve-all/index.js
 /**
  * @import {Event, Resolver, TokenizeContext} from 'micromark-util-types'
  */
@@ -14309,7 +14309,7 @@ function resolveAll(constructs, events, context) {
   return events
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/label-end.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/label-end.js
 /**
  * @import {
  *   Construct,
@@ -14871,7 +14871,7 @@ function tokenizeReferenceCollapsed(effects, ok, nok) {
     return nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/label-start-image.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/label-start-image.js
 /**
  * @import {
  *   Construct,
@@ -14982,7 +14982,7 @@ function tokenizeLabelStartImage(effects, ok, nok) {
     return ok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-classify-character/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-classify-character/index.js
 /**
  * @import {Code} from 'micromark-util-types'
  */
@@ -15010,7 +15010,7 @@ function classifyCharacter(code) {
     return 2;
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/attention.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/attention.js
 /**
  * @import {
  *   Code,
@@ -15242,7 +15242,7 @@ function movePoint(point, offset) {
   point.offset += offset;
   point._bufferIndex += offset;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/autolink.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/autolink.js
 /**
  * @import {
  *   Construct,
@@ -15476,7 +15476,7 @@ function tokenizeAutolink(effects, ok, nok) {
     return nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/html-text.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/html-text.js
 /**
  * @import {
  *   Code,
@@ -16155,7 +16155,7 @@ function tokenizeHtmlText(effects, ok, nok) {
     return returnState(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/label-start-link.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/label-start-link.js
 /**
  * @import {
  *   Construct,
@@ -16219,7 +16219,7 @@ function tokenizeLabelStartLink(effects, ok, nok) {
     return ok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/hard-break-escape.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/hard-break-escape.js
 /**
  * @import {
  *   Construct,
@@ -16280,7 +16280,7 @@ function tokenizeHardBreakEscape(effects, ok, nok) {
     return nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-core-commonmark/lib/code-text.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-core-commonmark/lib/code-text.js
 /**
  * @import {
  *   Construct,
@@ -16506,7 +16506,7 @@ function tokenizeCodeText(effects, ok, nok) {
     return data(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/constructs.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/constructs.js
 /**
  * @import {Extension} from 'micromark-util-types'
  */
@@ -16592,7 +16592,7 @@ const attentionMarkers = {
 const disable = {
   null: []
 };
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/create-tokenizer.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/create-tokenizer.js
 /**
  * @import {
  *   Chunk,
@@ -17206,7 +17206,7 @@ function serializeChunks(chunks, expandTabs) {
   }
   return result.join('');
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/parse.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/parse.js
 /**
  * @import {
  *   Create,
@@ -17263,7 +17263,7 @@ function parse(options) {
     }
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark/lib/preprocess.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark/lib/preprocess.js
 /**
  * @import {Chunk, Code, Encoding, Value} from 'micromark-util-types'
  */
@@ -17376,7 +17376,7 @@ function preprocess() {
     return chunks;
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-decode-numeric-character-reference/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-decode-numeric-character-reference/index.js
 /**
  * Turn the number (in string form as either hexa- or plain decimal) coming from
  * a numeric character reference into a character.
@@ -17409,7 +17409,7 @@ function decodeNumericCharacterReference(value, base) {
   }
   return String.fromCodePoint(code);
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-decode-string/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-decode-string/index.js
 
 
 const characterEscapeOrReference = /\\([!-/:-@[-`{-~])|&(#(?:\d{1,7}|x[\da-f]{1,6})|[\da-z]{1,31});/gi;
@@ -17455,7 +17455,7 @@ function decode($0, $1, $2) {
   }
   return decodeNamedCharacterReference($2) || $0;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unist-util-stringify-position/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unist-util-stringify-position/lib/index.js
 /**
  * @typedef {import('unist').Node} Node
  * @typedef {import('unist').Point} Point
@@ -17541,7 +17541,7 @@ function index(value) {
   return value && typeof value === 'number' ? value : 1
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-from-markdown/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-from-markdown/lib/index.js
 /**
  * @import {
  *   Break,
@@ -18812,7 +18812,7 @@ function defaultOnError(left, right) {
     end: right.end
   }) + ') is still open');
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/remark-parse/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/remark-parse/lib/index.js
 /**
  * @typedef {import('mdast').Root} Root
  * @typedef {import('mdast-util-from-markdown').Options} FromMarkdownOptions
@@ -18857,7 +18857,7 @@ function remarkParse(options) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unist-util-is/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unist-util-is/lib/index.js
 /**
  * @import {Node, Parent} from 'unist'
  */
@@ -19155,7 +19155,7 @@ function looksLikeANode(value) {
   return value !== null && typeof value === 'object' && 'type' in value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-phrasing/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-phrasing/lib/index.js
 /**
  * @typedef {import('mdast').Html} Html
  * @typedef {import('mdast').PhrasingContent} PhrasingContent
@@ -19202,7 +19202,7 @@ const phrasing =
     ])
   )
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/zwitch/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/zwitch/index.js
 /**
  * @callback Handler
  *   Handle a value, with a certain ID field set to a certain value.
@@ -19322,7 +19322,7 @@ function zwitch(key, options) {
   return one
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/configure.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/configure.js
 /**
  * @import {Options, State} from './types.js'
  */
@@ -19422,7 +19422,7 @@ function map(left, right) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/blockquote.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/blockquote.js
 /**
  * @import {Blockquote, Parents} from 'mdast'
  * @import {Info, Map, State} from 'mdast-util-to-markdown'
@@ -19464,7 +19464,7 @@ function blockquote_map(line, _, blank) {
   return '>' + (blank ? '' : ' ') + line
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/pattern-in-scope.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/pattern-in-scope.js
 /**
  * @import {ConstructName, Unsafe} from 'mdast-util-to-markdown'
  */
@@ -19518,7 +19518,7 @@ function listInScope(stack, list, none) {
   return false
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/break.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/break.js
 /**
  * @import {Break, Parents} from 'mdast'
  * @import {Info, State} from 'mdast-util-to-markdown'
@@ -19561,7 +19561,7 @@ function hardBreak(_, _1, state, info) {
   return '\\\n'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/longest-streak/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/longest-streak/index.js
 /**
  * Get the count of the longest repeating streak of `substring` in `value`.
  *
@@ -19599,7 +19599,7 @@ function longestStreak(value, substring) {
   return max
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/format-code-as-indented.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/format-code-as-indented.js
 /**
  * @import {State} from 'mdast-util-to-markdown'
  * @import {Code} from 'mdast'
@@ -19628,7 +19628,7 @@ function formatCodeAsIndented(node, state) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-fence.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-fence.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -19655,7 +19655,7 @@ function checkFence(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/code.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/code.js
 /**
  * @import {Info, Map, State} from 'mdast-util-to-markdown'
  * @import {Code, Parents} from 'mdast'
@@ -19743,7 +19743,7 @@ function code_map(line, _, blank) {
   return (blank ? '' : '    ') + line
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-quote.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-quote.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -19770,7 +19770,7 @@ function checkQuote(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/definition.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/definition.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Definition, Parents} from 'mdast'
@@ -19855,7 +19855,7 @@ function definition_definition(node, _, state, info) {
   return value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-emphasis.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-emphasis.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -19882,7 +19882,7 @@ function checkEmphasis(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/character.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/character.js
 /**
  * Get the first character of a value.
  *
@@ -19916,7 +19916,7 @@ function lastCharacter(value) {
     : value.slice(-1)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/encode-character-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/encode-character-reference.js
 /**
  * Encode a code point as a character reference.
  *
@@ -19929,7 +19929,7 @@ function encodeCharacterReference(code) {
   return '&#x' + code.toString(16).toUpperCase() + ';'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/encode-info.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/encode-info.js
 /**
  * @import {EncodeSides} from '../types.js'
  */
@@ -20013,7 +20013,7 @@ function encodeInfo(outside, inside, marker) {
         {inside: false, outside: false}
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/html-kind.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/html-kind.js
 
 
 
@@ -20078,7 +20078,7 @@ function htmlKind(value) {
   return htmlBlockNames.includes(name) ? 6 : 7
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/container-phrasing.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/container-phrasing.js
 /**
  * @import {Attention, Handle, Info, State, Tracker} from 'mdast-util-to-markdown'
  * @import {PhrasingParents} from '../types.js'
@@ -20906,7 +20906,7 @@ function serialize(items, before, after) {
   return result
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/emphasis.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/emphasis.js
 /**
  * @import {AttentionInfo, Info, State} from 'mdast-util-to-markdown'
  * @import {Emphasis, Parents} from 'mdast'
@@ -20977,7 +20977,7 @@ function peek(_, _1, state) {
   return state.options.emphasis || '*'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unist-util-visit-parents/lib/color.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unist-util-visit-parents/lib/color.js
 /**
  * Color a string.
  *
@@ -20990,7 +20990,7 @@ function color(d) {
   return d
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unist-util-visit-parents/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unist-util-visit-parents/lib/index.js
 /**
  * @import {Node as UnistNode, Parent as UnistParent} from 'unist'
  */
@@ -21574,7 +21574,7 @@ function toResult(value) {
   return value === null || value === undefined ? empty : [value]
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unist-util-visit/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unist-util-visit/lib/index.js
 /**
  * @import {Node as UnistNode, Parent as UnistParent} from 'unist'
  * @import {
@@ -21900,7 +21900,7 @@ function wrap(visitor) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/format-heading-as-setext.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/format-heading-as-setext.js
 /**
  * @import {State} from 'mdast-util-to-markdown'
  * @import {Heading} from 'mdast'
@@ -21941,7 +21941,7 @@ function formatHeadingAsSetext(node, state) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/heading.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/heading.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Heading, Parents} from 'mdast'
@@ -22027,7 +22027,7 @@ function heading(node, _, state, info) {
   return value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/html.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/html.js
 /**
  * @import {Html} from 'mdast'
  */
@@ -22056,7 +22056,7 @@ function htmlPeek() {
   return '<'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/image.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/image.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Image, Parents} from 'mdast'
@@ -22150,7 +22150,7 @@ function imagePeek() {
   return '!'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/image-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/image-reference.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {ImageReference, Parents} from 'mdast'
@@ -22230,7 +22230,7 @@ function imageReferencePeek() {
   return '!'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/inline-code.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/inline-code.js
 /**
  * @import {State} from 'mdast-util-to-markdown'
  * @import {InlineCode, Parents} from 'mdast'
@@ -22318,7 +22318,7 @@ function inlineCodePeek() {
   return '`'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/format-link-as-autolink.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/format-link-as-autolink.js
 /**
  * @import {State} from 'mdast-util-to-markdown'
  * @import {Link} from 'mdast'
@@ -22359,7 +22359,7 @@ function formatLinkAsAutolink(node, state) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/link.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/link.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Link, Parents} from 'mdast'
@@ -22525,7 +22525,7 @@ function linkPeek(node, _, state) {
   return formatLinkAsAutolink(node, state) ? '<' : '['
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/link-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/link-reference.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {LinkReference, Parents} from 'mdast'
@@ -22605,7 +22605,7 @@ function linkReferencePeek() {
   return '['
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-bullet.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-bullet.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -22632,7 +22632,7 @@ function checkBullet(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-bullet-other.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-bullet-other.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -22676,7 +22676,7 @@ function checkBulletOther(state) {
   return bulletOther
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-bullet-ordered.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-bullet-ordered.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -22703,7 +22703,7 @@ function checkBulletOrdered(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-rule.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-rule.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -22730,7 +22730,7 @@ function checkRule(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/list.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/list.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {List, Parents} from 'mdast'
@@ -22839,7 +22839,7 @@ function list_list(node, parent, state, info) {
   return value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-list-item-indent.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-list-item-indent.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -22866,7 +22866,7 @@ function checkListItemIndent(state) {
   return style
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/list-item.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/list-item.js
 /**
  * @import {Info, Map, State} from 'mdast-util-to-markdown'
  * @import {ListItem, Parents} from 'mdast'
@@ -22941,7 +22941,7 @@ function listItem(node, parent, state, info) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/paragraph.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/paragraph.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Paragraph, Parents} from 'mdast'
@@ -22970,7 +22970,7 @@ function paragraph(node, _, state, info) {
   return value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/root.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/root.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Parents, Root} from 'mdast'
@@ -23006,7 +23006,7 @@ function root(node, _, state, info) {
   return value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-strong.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-strong.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -23033,7 +23033,7 @@ function checkStrong(state) {
   return marker
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/strong.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/strong.js
 /**
  * @import {AttentionInfo, Info, State} from 'mdast-util-to-markdown'
  * @import {Parents, Strong} from 'mdast'
@@ -23104,7 +23104,7 @@ function strong_peek(_, _1, state) {
   return state.options.strong || '*'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/text.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/text.js
 /**
  * @import {Info, State} from 'mdast-util-to-markdown'
  * @import {Parents, Text} from 'mdast'
@@ -23136,7 +23136,7 @@ function handle_text_text(node, parent, state, info) {
   })
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-rule-repetition.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/check-rule-repetition.js
 /**
  * @import {Options, State} from 'mdast-util-to-markdown'
  */
@@ -23163,7 +23163,7 @@ function checkRuleRepetition(state) {
   return repetition
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/thematic-break.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/thematic-break.js
 /**
  * @import {State} from 'mdast-util-to-markdown'
  * @import {Parents, ThematicBreak} from 'mdast'
@@ -23192,7 +23192,7 @@ function thematic_break_thematicBreak(_, _1, state) {
   return state.options.ruleSpaces ? value.slice(0, -1) : value
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/handle/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/handle/index.js
 
 
 
@@ -23239,7 +23239,7 @@ const handle = {
   thematicBreak: thematic_break_thematicBreak
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/join.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/join.js
 /**
  * @import {Join} from 'mdast-util-to-markdown'
  */
@@ -23342,7 +23342,7 @@ function joinDefaults(left, right, parent, state) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/unsafe.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/unsafe.js
 /**
  * @import {ConstructName, Unsafe} from 'mdast-util-to-markdown'
  */
@@ -23521,7 +23521,7 @@ while (++unsafe_code < 33) {
   unsafe.push({character: String.fromCharCode(unsafe_code), inConstruct: 'autolink'})
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/association.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/association.js
 /**
  * @import {AssociationId} from '../types.js'
  */
@@ -23556,7 +23556,7 @@ function association(node) {
   return decodeString(node.identifier)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/compile-pattern.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/compile-pattern.js
 /**
  * @import {CompilePattern} from '../types.js'
  */
@@ -23588,7 +23588,7 @@ function compilePattern(pattern) {
   return pattern._compiled
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/container-flow.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/container-flow.js
 /**
  * @import {State} from 'mdast-util-to-markdown'
  * @import {FlowChildren, FlowParents, TrackFields} from '../types.js'
@@ -23683,7 +23683,7 @@ function between(left, right, parent, state) {
   return '\n\n'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/indent-lines.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/indent-lines.js
 /**
  * @import {IndentLines} from '../types.js'
  */
@@ -23725,7 +23725,7 @@ function indentLines(value, map) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/safe.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/safe.js
 /**
  * @import {Nodes} from 'mdast'
  * @import {SafeConfig, State, Unsafe} from 'mdast-util-to-markdown'
@@ -23989,7 +23989,7 @@ function escapeBackslashes(value, after) {
   return results.join('')
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/util/track.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/util/track.js
 /**
  * @import {CreateTracker, TrackCurrent, TrackMove, TrackShift} from '../types.js'
  */
@@ -24046,7 +24046,7 @@ function track(config) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-markdown/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-markdown/lib/index.js
 /**
  * @import {Info, Join, Options, SafeConfig, State} from 'mdast-util-to-markdown'
  * @import {Nodes} from 'mdast'
@@ -24261,7 +24261,7 @@ function safeBound(value, config) {
   return safe(this, value, config)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/remark-stringify/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/remark-stringify/lib/index.js
 /**
  * @typedef {import('mdast').Root} Root
  * @typedef {import('mdast-util-to-markdown').Options} ToMarkdownOptions
@@ -24305,7 +24305,7 @@ function remarkStringify(options) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/bail/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/bail/index.js
 /**
  * Throw a given error.
  *
@@ -24319,9 +24319,9 @@ function bail(error) {
   }
 }
 
-// EXTERNAL MODULE: ../../../frontend/node_modules/extend/index.js
-var extend = __webpack_require__(628);
-;// CONCATENATED MODULE: ../../../frontend/node_modules/devlop/lib/default.js
+// EXTERNAL MODULE: ../../frontend/node_modules/extend/index.js
+var extend = __webpack_require__(161);
+;// CONCATENATED MODULE: ../../frontend/node_modules/devlop/lib/default.js
 function deprecate(fn) {
   return fn
 }
@@ -24332,7 +24332,7 @@ function default_ok() {}
 
 function unreachable() {}
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/is-plain-obj/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/is-plain-obj/index.js
 function isPlainObject(value) {
 	if (typeof value !== 'object' || value === null) {
 		return false;
@@ -24342,7 +24342,7 @@ function isPlainObject(value) {
 	return (prototype === null || prototype === Object.prototype || Object.getPrototypeOf(prototype) === null) && !(Symbol.toStringTag in value) && !(Symbol.iterator in value);
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/trough/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/trough/lib/index.js
 // To do: remove `void`s
 // To do: remove `null` from output of our APIs, allow it as user APIs.
 
@@ -24550,7 +24550,7 @@ function lib_wrap(middleware, callback) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/vfile-message/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/vfile-message/lib/index.js
 /**
  * @import {Node, Point, Position} from 'unist'
  */
@@ -24896,7 +24896,7 @@ Object.defineProperties(VFileMessage.prototype, {
   source: {configurable: true, enumerable: true, writable: true}
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/vfile/lib/minpath.browser.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/vfile/lib/minpath.browser.js
 // A derivative work based on:
 // <https://github.com/browserify/path-browserify>.
 // Which is licensed:
@@ -25324,7 +25324,7 @@ function assertPath(path) {
 
 /* eslint-enable max-depth, complexity */
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/vfile/lib/minproc.browser.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/vfile/lib/minproc.browser.js
 // Somewhat based on:
 // <https://github.com/defunctzombie/node-process/blob/master/browser.js>.
 // But I don’t think one tiny line of code can be copyrighted. 😅
@@ -25334,7 +25334,7 @@ function cwd() {
   return '/'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/vfile/lib/minurl.shared.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/vfile/lib/minurl.shared.js
 /**
  * Checks if a value has the shape of a WHATWG URL object.
  *
@@ -25367,7 +25367,7 @@ function isUrl(fileUrlOrPath) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/vfile/lib/minurl.browser.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/vfile/lib/minurl.browser.js
 
 
 
@@ -25445,7 +25445,7 @@ function getPathFromURLPosix(url) {
   return decodeURIComponent(pathname)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/vfile/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/vfile/lib/index.js
 /**
  * @import {Node, Point, Position} from 'unist'
  * @import {Options as MessageOptions} from 'vfile-message'
@@ -26090,7 +26090,7 @@ function isUint8Array(value) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unified/lib/callable-instance.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unified/lib/callable-instance.js
 const CallableInstance =
   /**
    * @type {new <Parameters extends Array<unknown>, Result>(property: string | symbol) => (...parameters: Parameters) => Result}
@@ -26136,7 +26136,7 @@ const CallableInstance =
     )
   )
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unified/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unified/lib/index.js
 /**
  * @typedef {import('trough').Pipeline} Pipeline
  *
@@ -27461,7 +27461,7 @@ function lib_isUint8Array(value) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/remark/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/remark/index.js
 // Note: types exposed from `index.d.ts`
 
 
@@ -27473,7 +27473,7 @@ function lib_isUint8Array(value) {
  */
 const remark = unified().use(remarkParse).use(remarkStringify).freeze()
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/ccount/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/ccount/index.js
 /**
  * Count how often a character (or substring) is used in a string.
  *
@@ -27502,7 +27502,7 @@ function ccount(value, character) {
   return count
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/escape-string-regexp/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/escape-string-regexp/index.js
 function escapeStringRegexp(string) {
 	if (typeof string !== 'string') {
 		throw new TypeError('Expected a string');
@@ -27515,7 +27515,7 @@ function escapeStringRegexp(string) {
 		.replace(/-/g, '\\x2d');
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-find-and-replace/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-find-and-replace/lib/index.js
 /**
  * @import {Nodes, Parents, PhrasingContent, Root, Text} from 'mdast'
  * @import {BuildVisitor, Test, VisitorResult} from 'unist-util-visit-parents'
@@ -27774,7 +27774,7 @@ function toFunction(replace) {
       }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-gfm-autolink-literal/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-gfm-autolink-literal/lib/index.js
 /**
  * @import {RegExpMatchObject, ReplaceFunction} from 'mdast-util-find-and-replace'
  * @import {CompileContext, Extension as FromMarkdownExtension, Handle as FromMarkdownHandle, Transform as FromMarkdownTransform} from 'mdast-util-from-markdown'
@@ -28190,7 +28190,7 @@ function lib_previous(match) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-gfm-footnote/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-gfm-footnote/lib/index.js
 /**
  * @import {
  *   CompileContext,
@@ -28404,7 +28404,7 @@ function mapAll(line, index, blank) {
   return (blank ? '' : '    ') + line
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-gfm-strikethrough/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-gfm-strikethrough/lib/index.js
 /**
  * @import {Delete} from 'mdast'
  * @import {
@@ -28539,7 +28539,7 @@ function peekDelete() {
   return '~'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/markdown-table/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/markdown-table/index.js
 // To do: next major: remove.
 /**
  * @typedef {Options} MarkdownTableOptions
@@ -28966,7 +28966,7 @@ function toAlignment(value) {
         : 0
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-gfm-table/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-gfm-table/lib/index.js
 /**
  * @import {Heading, InlineCode, Table, TableCell, TableRow} from 'mdast'
  * @import {Options as MarkdownTableOptions} from 'markdown-table'
@@ -29416,7 +29416,7 @@ function lib_formatHeadingAsSetext(node, state) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-gfm-task-list-item/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-gfm-task-list-item/lib/index.js
 /**
  * @import {ListItem, Paragraph, Parents} from 'mdast'
  * @import {
@@ -29614,7 +29614,7 @@ function taskListItemParagraph(node) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-gfm/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-gfm/lib/index.js
 /**
  * @import {Extension as FromMarkdownExtension} from 'mdast-util-from-markdown'
  * @import {Options} from 'mdast-util-gfm'
@@ -29667,7 +29667,7 @@ function gfmToMarkdown(options) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-autolink-literal/lib/syntax.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-autolink-literal/lib/syntax.js
 /**
  * @import {Code, ConstructRecord, Event, Extension, Previous, State, TokenizeContext, Tokenizer} from 'micromark-util-types'
  */
@@ -30522,7 +30522,7 @@ function previousUnbalanced(events) {
   }
   return result;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-footnote/lib/syntax.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-footnote/lib/syntax.js
 /**
  * @import {Event, Exiter, Extension, Resolver, State, Token, TokenizeContext, Tokenizer} from 'micromark-util-types'
  */
@@ -31008,7 +31008,7 @@ function syntax_tokenizeIndent(effects, ok, nok) {
     return tail && tail[1].type === 'gfmFootnoteDefinitionIndent' && tail[2].sliceSerialize(tail[1], true).length === 4 ? ok(code) : nok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-strikethrough/lib/syntax.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-strikethrough/lib/syntax.js
 /**
  * @import {Options} from 'micromark-extension-gfm-strikethrough'
  * @import {Event, Extension, Resolver, State, Token, TokenizeContext, Tokenizer} from 'micromark-util-types'
@@ -31151,7 +31151,7 @@ function gfmStrikethrough(options) {
     }
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-table/lib/edit-map.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-table/lib/edit-map.js
 /**
  * @import {Event} from 'micromark-util-types'
  */
@@ -31374,7 +31374,7 @@ function edit_map_addImplementation(editMap, at, remove, add) {
 //     }
 //   }
 // }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-table/lib/infer.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-table/lib/infer.js
 /**
  * @import {Event} from 'micromark-util-types'
  */
@@ -31427,7 +31427,7 @@ function gfmTableAlign(events, index) {
   }
   return align;
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-table/lib/syntax.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-table/lib/syntax.js
 /**
  * @import {Event, Extension, Point, Resolver, State, Token, TokenizeContext, Tokenizer} from 'micromark-util-types'
  */
@@ -32274,7 +32274,7 @@ function getPoint(events, index) {
   const side = event[0] === 'enter' ? 'start' : 'end';
   return event[1][side];
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm-task-list-item/lib/syntax.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm-task-list-item/lib/syntax.js
 /**
  * @import {Extension, State, TokenizeContext, Tokenizer} from 'micromark-util-types'
  */
@@ -32433,7 +32433,7 @@ function spaceThenNonSpace(effects, ok, nok) {
     return code === null ? nok(code) : ok(code);
   }
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-extension-gfm/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-extension-gfm/index.js
 /**
  * @typedef {import('micromark-extension-gfm-footnote').HtmlOptions} HtmlOptions
  * @typedef {import('micromark-extension-gfm-strikethrough').Options} Options
@@ -32492,7 +32492,7 @@ function gfmHtml(options) {
   ])
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/remark-gfm/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/remark-gfm/lib/index.js
 /**
  * @import {Root} from 'mdast'
  * @import {Options} from 'remark-gfm'
@@ -32610,8 +32610,14 @@ function registerNativePlatformLabels(rows) { for (const row of rows)
         platformNames[row.id] = row.label; }
 const nativePlatformName = (platform) => typeof platform === 'string' ? (platformNames[platform] || platform) : '来源未记录';
 const depths = { data_excerpt: '数据摘录（非报告全文）', claims: '权利要求及摘要', issue_text: 'Issue 正文', release_notes: '发布说明', discussion_text: 'Discussion 正文', partial_text: '正文节选', post_text: '帖子正文', description: '视频简介', pdf_text_layer: 'PDF 文本层', claims_and_abstract: '摘要及权利要求', full_text: '正文', webpage_text: '网页正文', page_text: '网页正文', text_excerpt: '网页正文节选', snippet: '搜索摘要', abstract: '摘要', metadata: '基础信息', search_excerpt: '搜索摘要（未读取正文）', unverified_search_excerpt: '搜索线索（未读取正文）' };
-function nativeSourceDepth(source) { const depth = depths[source.read_depth] || '内容范围未记录'; return depth + (source.content_truncated === true ? ' · 内容已截断' : ''); }
+function nativeSourceDepth(source) { const depth = source.content_kind === 'douyin_index_excerpt' ? '抖音公开索引摘要 · 原页未核验' : depths[source.read_depth] || '内容范围未记录'; return depth + (source.content_truncated === true ? ' · 内容已截断' : ''); }
 function nativeFailure(event) {
+    if (event.error_code === 'browser_bridge_unavailable')
+        return 'OpenCLI 浏览器扩展未连接';
+    if (event.error_code === 'browser_tab_unavailable')
+        return 'OpenCLI 未能打开或接管抖音搜索页';
+    if (event.error_code === 'browser_results_unavailable')
+        return '抖音搜索页未加载可读的视频卡片';
     const codes = { not_implemented: '尚未接入原生研究', login_required: '需要登录', access_denied: '访问受限或需要验证', blocked: '访问受限', rate_limited: '平台限流', quota_exhausted: '该渠道免费额度已用尽', network_error: '网络连接失败', timeout: '请求超时', unconfigured: '接入尚未配置', no_content: '未取得可读取内容', unsupported_content: '暂不支持此内容格式', content_too_large: '内容超过读取范围', blocked_url: '链接不可读取', redirect_required: '页面跳转未完成', codex_quota_exhausted: 'Codex 额度不足', native_search_results_unavailable: '未取得可核验的原生搜索结果', native_search_not_observed: '未观察到原生搜索执行记录', native_invalid_search_output: '搜索返回格式无效' };
     const code = typeof event.error_code === 'string' ? event.error_code : event.error;
     if (event.authorization_state === 'rejected')
@@ -32842,6 +32848,25 @@ function platformPlanReadiness(platform, domains = []) {
         return '已断开';
     if (platform.check_state === 'checking')
         return '正在检测，执行状态待确认';
+    const search = platform.capability_states?.search;
+    if (platform.id === 'douyin' && platform.access_mode === 'browser_search') {
+        if (platform.state === 'unconfigured')
+            return '网页自动搜索需要本机 OpenCLI';
+        if (platform.state === 'login_required')
+            return '请在已连接的浏览器登录抖音';
+        if (platform.capability_states?.search?.reason === 'browser_bridge_unavailable')
+            return '请连接 OpenCLI 浏览器扩展';
+        if (platform.capability_states?.search?.reason === 'browser_tab_unavailable')
+            return '浏览器搜索页无法接管';
+        if (platform.capability_states?.search?.reason === 'browser_results_unavailable')
+            return '抖音搜索页未加载视频卡片';
+        return platform.verified ? '网页自动搜索样本已通过' : '网页自动搜索待检测';
+    }
+    if (platform.state === 'ready_unverified' && search?.state === 'limited') {
+        return platform.authorization_state === 'authorized' ? '授权已通过，搜索样本受限' : '搜索样本受限';
+    }
+    if (search?.state === 'available' && platform.verified)
+        return '搜索样本通过';
     if (platform.verified) {
         const limited = Object.values(platform.capability_states || {}).some(capability => capability.state === 'limited');
         return limited ? '已检测，部分样本受限' : '部分能力已通过样本检测';
@@ -32869,12 +32894,18 @@ function platformLaunchReadiness(selected, domains, state, reusable = false, usa
     const unknown = selected.length > 0 && !pending && selected.some(id => !platforms.some(platform => platform.id === id));
     const metadataOnly = platforms.filter(row => selected.includes(row.id) && row.state === 'ready_unverified' &&
         row.capabilities.full_text === false && row.capabilities.abstract !== true && row.capabilities.explicit_abstract !== true);
-    const limited = metadataOnly.length > 0;
+    const searchLimited = platforms.filter(row => selected.includes(row.id) && row.state === 'ready_unverified' &&
+        row.capability_states?.search?.state === 'limited');
+    const limited = metadataOnly.length > 0 || searchLimited.length > 0;
+    const limits = [
+        searchLimited.length > 0 ? searchLimited.map(row => row.label).join('、') + '的近期搜索样本受限，可在设置页查看原因。' : '',
+        metadataOnly.length > 0 ? metadataOnly.map(row => row.label + '：' + row.content_scope).join('。') + '。建议保留能够读取正文或摘要的资料来源。' : '',
+    ].filter(Boolean).join(' ');
     const message = pending ? '正在读取平台接入状态…'
         : blocked ? '所选平台均未就绪。请配置接入，或选择其他平台后开始。'
             : partial ? unavailable.join('、') + '未就绪。继续后可使用其他可用平台或已存资料。'
                 : unknown ? '部分平台接入状态未能读取。继续后以执行记录为准。'
-                    : limited ? metadataOnly.map(row => row.label + '：' + row.content_scope).join('。') + '。建议保留能够读取正文或摘要的资料来源。' : '';
+                    : limits;
     return { blocked, pending, message, buttonLabel: partial ? '继续（有平台未就绪）' : unknown ? '继续（接入状态未知）' : limited ? '继续（有平台能力受限）' : '确认开始' };
 }
 async function loadNativePlatforms() {
@@ -33946,7 +33977,7 @@ function ConfirmedDomains({ domains }) {
     return (0,jsx_runtime.jsx)("ul", { className: "mt-3 space-y-1 text-xs text-ink/55", children: Object.entries(domains).map(([id, hosts]) => (0,jsx_runtime.jsxs)("li", { children: [nativePlatformName(id), " \u00B7 \u6307\u5B9A\u5B98\u7F51\uFF1A", hosts.join('、')] }, id)) });
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/@ungap/structured-clone/esm/types.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/@ungap/structured-clone/esm/types.js
 const VOID       = -1;
 const PRIMITIVE  = 0;
 const ARRAY      = 1;
@@ -33959,7 +33990,7 @@ const ERROR      = 7;
 const BIGINT     = 8;
 // export const SYMBOL = 9;
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/@ungap/structured-clone/esm/deserialize.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/@ungap/structured-clone/esm/deserialize.js
 
 
 const { defineProperty } = Object;
@@ -34069,7 +34100,7 @@ const deserializer = ($, _) => {
  */
 const deserialize = serialized => deserializer(new Map, serialized)(0);
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/@ungap/structured-clone/esm/serialize.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/@ungap/structured-clone/esm/serialize.js
 
 
 const EMPTY = '';
@@ -34241,7 +34272,7 @@ const serializer = (strict, json, $, _) => {
   return serializer(!(json || lossy), !!json, new Map, _)(value), _;
 };
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/@ungap/structured-clone/esm/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/@ungap/structured-clone/esm/index.js
 
 
 
@@ -34268,7 +34299,7 @@ const serializer = (strict, json, $, _) => {
 
 
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/unist-util-position/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/unist-util-position/lib/index.js
 /**
  * @typedef {import('unist').Node} Node
  * @typedef {import('unist').Point} Point
@@ -34365,7 +34396,7 @@ function lib_position(node) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-sanitize/lib/schema.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-sanitize/lib/schema.js
 /**
  * @import {Schema} from 'hast-util-sanitize'
  */
@@ -34576,7 +34607,7 @@ const defaultSchema = {
   ]
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-sanitize/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-sanitize/lib/index.js
 /**
  * @import {
  *   Comment,
@@ -35343,7 +35374,7 @@ function findDefinition(definitions, key) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/micromark-util-sanitize-uri/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/micromark-util-sanitize-uri/index.js
 
 
 /**
@@ -35451,7 +35482,7 @@ function normalizeUri(value) {
   }
   return result.join('') + value.slice(start);
 }
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/footer.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/footer.js
 /**
  * @import {ElementContent, Element} from 'hast'
  * @import {State} from './state.js'
@@ -35716,7 +35747,7 @@ function footer(state) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/blockquote.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/blockquote.js
 /**
  * @import {Element} from 'hast'
  * @import {Blockquote} from 'mdast'
@@ -35745,7 +35776,7 @@ function blockquote_blockquote(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/break.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/break.js
 /**
  * @import {Element, Text} from 'hast'
  * @import {Break} from 'mdast'
@@ -35769,7 +35800,7 @@ function break_hardBreak(state, node) {
   return [state.applyData(node, result), {type: 'text', value: '\n'}]
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/code.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/code.js
 /**
  * @import {Element, Properties} from 'hast'
  * @import {Code} from 'mdast'
@@ -35820,7 +35851,7 @@ function code_code(state, node) {
   return result
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/delete.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/delete.js
 /**
  * @import {Element} from 'hast'
  * @import {Delete} from 'mdast'
@@ -35849,7 +35880,7 @@ function strikethrough(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/emphasis.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/emphasis.js
 /**
  * @import {Element} from 'hast'
  * @import {Emphasis} from 'mdast'
@@ -35878,7 +35909,7 @@ function emphasis_emphasis(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/footnote-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/footnote-reference.js
 /**
  * @import {Element} from 'hast'
  * @import {FootnoteReference} from 'mdast'
@@ -35950,7 +35981,7 @@ function footnote_reference_footnoteReference(state, node) {
   return state.applyData(node, sup)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/heading.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/heading.js
 /**
  * @import {Element} from 'hast'
  * @import {Heading} from 'mdast'
@@ -35979,7 +36010,7 @@ function heading_heading(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/html.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/html.js
 /**
  * @import {Element} from 'hast'
  * @import {Html} from 'mdast'
@@ -36009,7 +36040,7 @@ function html_html(state, node) {
   return undefined
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/revert.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/revert.js
 /**
  * @import {ElementContent} from 'hast'
  * @import {Reference, Nodes} from 'mdast'
@@ -36060,7 +36091,7 @@ function revert(state, node) {
   return contents
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/image-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/image-reference.js
 /**
  * @import {ElementContent, Element, Properties} from 'hast'
  * @import {ImageReference} from 'mdast'
@@ -36105,7 +36136,7 @@ function image_reference_imageReference(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/image.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/image.js
 /**
  * @import {Element, Properties} from 'hast'
  * @import {Image} from 'mdast'
@@ -36142,7 +36173,7 @@ function handlers_image_image(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/inline-code.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/inline-code.js
 /**
  * @import {Element, Text} from 'hast'
  * @import {InlineCode} from 'mdast'
@@ -36175,7 +36206,7 @@ function inline_code_inlineCode(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/link-reference.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/link-reference.js
 /**
  * @import {ElementContent, Element, Properties} from 'hast'
  * @import {LinkReference} from 'mdast'
@@ -36221,7 +36252,7 @@ function link_reference_linkReference(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/link.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/link.js
 /**
  * @import {Element, Properties} from 'hast'
  * @import {Link} from 'mdast'
@@ -36259,7 +36290,7 @@ function handlers_link_link(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/list-item.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/list-item.js
 /**
  * @import {ElementContent, Element, Properties} from 'hast'
  * @import {ListItem, Parents} from 'mdast'
@@ -36388,7 +36419,7 @@ function listItemLoose(node) {
     : spread
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/list.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/list.js
 /**
  * @import {Element, Properties} from 'hast'
  * @import {List} from 'mdast'
@@ -36442,7 +36473,7 @@ function handlers_list_list(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/paragraph.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/paragraph.js
 /**
  * @import {Element} from 'hast'
  * @import {Paragraph} from 'mdast'
@@ -36471,7 +36502,7 @@ function paragraph_paragraph(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/root.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/root.js
 /**
  * @import {Parents as HastParents, Root as HastRoot} from 'hast'
  * @import {Root as MdastRoot} from 'mdast'
@@ -36495,7 +36526,7 @@ function root_root(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/strong.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/strong.js
 /**
  * @import {Element} from 'hast'
  * @import {Strong} from 'mdast'
@@ -36524,7 +36555,7 @@ function strong_strong(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/table.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/table.js
 /**
  * @import {Table} from 'mdast'
  * @import {Element} from 'hast'
@@ -36587,7 +36618,7 @@ function table(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/table-row.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/table-row.js
 /**
  * @import {Element, ElementContent, Properties} from 'hast'
  * @import {Parents, TableRow} from 'mdast'
@@ -36652,7 +36683,7 @@ function tableRow(state, node, parent) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/table-cell.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/table-cell.js
 /**
  * @import {Element} from 'hast'
  * @import {TableCell} from 'mdast'
@@ -36683,7 +36714,7 @@ function tableCell(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/trim-lines/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/trim-lines/index.js
 const trim_lines_tab = 9 /* `\t` */
 const space = 32 /* ` ` */
 
@@ -36754,7 +36785,7 @@ function trimLine(value, start, end) {
   return endIndex > startIndex ? value.slice(startIndex, endIndex) : ''
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/text.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/text.js
 /**
  * @import {Element as HastElement, Text as HastText} from 'hast'
  * @import {Text as MdastText} from 'mdast'
@@ -36780,7 +36811,7 @@ function handlers_text_text(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/thematic-break.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/thematic-break.js
 /**
  * @import {Element} from 'hast'
  * @import {ThematicBreak} from 'mdast'
@@ -36809,7 +36840,7 @@ function handlers_thematic_break_thematicBreak(state, node) {
   return state.applyData(node, result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/handlers/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/handlers/index.js
 /**
  * @import {Handlers} from '../state.js'
  */
@@ -36879,7 +36910,7 @@ function ignore() {
   return undefined
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/state.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/state.js
 /**
  * @import {
  *   ElementContent as HastElementContent,
@@ -37354,7 +37385,7 @@ function trimMarkdownSpaceStart(value) {
   return value.slice(index)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/mdast-util-to-hast/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/mdast-util-to-hast/lib/index.js
 /**
  * @import {Nodes as HastNodes} from 'hast'
  * @import {Nodes as MdastNodes} from 'mdast'
@@ -37462,7 +37493,7 @@ function toHast(tree, options) {
   return result
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/html-void-elements/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/html-void-elements/index.js
 /**
  * List of HTML void tag names.
  *
@@ -37491,7 +37522,7 @@ const htmlVoidElements = [
   'wbr'
 ]
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/schema.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/schema.js
 /**
  * @import {Schema as SchemaType, Space} from 'property-information'
  */
@@ -37522,7 +37553,7 @@ Schema.prototype.normal = {}
 Schema.prototype.property = {}
 Schema.prototype.space = undefined
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/merge.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/merge.js
 /**
  * @import {Info, Space} from 'property-information'
  */
@@ -37551,7 +37582,7 @@ function merge(definitions, space) {
   return new Schema(property, normal, space)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/normalize.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/normalize.js
 /**
  * Get the cleaned case insensitive form of an attribute or property.
  *
@@ -37565,7 +37596,7 @@ function normalize_normalize(value) {
   return value.toLowerCase()
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/info.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/info.js
 /**
  * @import {Info as InfoType} from 'property-information'
  */
@@ -37599,7 +37630,7 @@ Info.prototype.property = ''
 Info.prototype.spaceSeparated = false
 Info.prototype.space = undefined
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/types.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/types.js
 let powers = 0
 
 const types_boolean = increment()
@@ -37614,7 +37645,7 @@ function increment() {
   return 2 ** ++powers
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/defined-info.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/defined-info.js
 /**
  * @import {Space} from 'property-information'
  */
@@ -37676,7 +37707,7 @@ function mark(values, key, value) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/create.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/create.js
 /**
  * @import {Info, Space} from 'property-information'
  */
@@ -37747,7 +37778,7 @@ function create(definition) {
   return new Schema(properties, normals, definition.space)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/aria.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/aria.js
 
 
 
@@ -37810,7 +37841,7 @@ const aria_aria = create({
   }
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/case-sensitive-transform.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/case-sensitive-transform.js
 /**
  * @param {Record<string, string>} attributes
  *   Attributes.
@@ -37823,7 +37854,7 @@ function caseSensitiveTransform(attributes, attribute) {
   return attribute in attributes ? attributes[attribute] : attribute
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/util/case-insensitive-transform.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/util/case-insensitive-transform.js
 
 
 /**
@@ -37838,7 +37869,7 @@ function caseInsensitiveTransform(attributes, property) {
   return caseSensitiveTransform(attributes, property.toLowerCase())
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/html.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/html.js
 
 
 
@@ -38165,7 +38196,7 @@ const lib_html_html = create({
   transform: caseInsensitiveTransform
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/svg.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/svg.js
 
 
 
@@ -38730,7 +38761,7 @@ const svg = create({
   transform: caseSensitiveTransform
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/xlink.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/xlink.js
 
 
 const xlink = create({
@@ -38749,7 +38780,7 @@ const xlink = create({
   }
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/xmlns.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/xmlns.js
 
 
 
@@ -38760,7 +38791,7 @@ const xmlns = create({
   transform: caseInsensitiveTransform
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/xml.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/xml.js
 
 
 const xml = create({
@@ -38771,7 +38802,7 @@ const xml = create({
   }
 })
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/index.js
 // Note: types exposed from `index.d.ts`.
 
 
@@ -38790,7 +38821,7 @@ const property_information_html = merge([aria_aria, lib_html_html, xlink, xmlns,
 
 const property_information_svg = merge([aria_aria, svg, xlink, xmlns, xml], 'svg')
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/core.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/core.js
 /**
  * @import {FormatSmartOptions} from './util/format-smart.js'
  */
@@ -38943,7 +38974,7 @@ function charactersToExpression(subset) {
   return new RegExp('(?:' + groups.join('|') + ')', 'g')
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/util/to-hexadecimal.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/util/to-hexadecimal.js
 const hexadecimalRegex = /[\dA-Fa-f]/
 
 /**
@@ -38965,7 +38996,7 @@ function toHexadecimal(code, next, omit) {
     : value + ';'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/util/to-decimal.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/util/to-decimal.js
 const decimalRegex = /\d/
 
 /**
@@ -38987,7 +39018,7 @@ function toDecimal(code, next, omit) {
     : value + ';'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/character-entities-legacy/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/character-entities-legacy/index.js
 /**
  * List of legacy HTML named character references that don’t need a trailing semicolon.
  *
@@ -39102,7 +39133,7 @@ const characterEntitiesLegacy = [
   'yuml'
 ]
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/character-entities-html4/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/character-entities-html4/index.js
 /**
  * Map of named character references from HTML 4.
  *
@@ -39363,7 +39394,7 @@ const characterEntitiesHtml4 = {
   euro: '€'
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/constant/dangerous.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/constant/dangerous.js
 /**
  * List of legacy (that don’t need a trailing `;`) named references which could,
  * depending on what follows them, turn into a different meaning
@@ -39381,7 +39412,7 @@ const dangerous = [
   'times'
 ]
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/util/to-named.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/util/to-named.js
 
 
 
@@ -39445,7 +39476,7 @@ function toNamed(code, next, omit, attribute) {
   return ''
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/util/format-smart.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/util/format-smart.js
 /**
  * @typedef FormatSmartOptions
  *   Configuration for `stringifyEntities` that is not in `LightOptions`.
@@ -39523,7 +39554,7 @@ function formatSmart(code, next, options) {
     : numeric
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/stringify-entities/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/stringify-entities/lib/index.js
 /**
  * @import {LightOptions} from './core.js'
  * @import {FormatSmartOptions} from './util/format-smart.js'
@@ -39568,7 +39599,7 @@ function stringifyEntitiesLight(value, options) {
   return core(value, Object.assign({format: formatBasic}, options))
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/comment.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/comment.js
 /**
  * @import {Comment, Parents} from 'hast'
  * @import {State} from '../index.js'
@@ -39627,7 +39658,7 @@ function comment_comment(node, _1, _2, state) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/doctype.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/doctype.js
 /**
  * @import {Doctype, Parents} from 'hast'
  * @import {State} from '../index.js'
@@ -39656,7 +39687,7 @@ function doctype_doctype(_1, _2, _3, state) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/comma-separated-tokens/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/comma-separated-tokens/index.js
 /**
  * @typedef Options
  *   Configuration for `stringify`.
@@ -39732,7 +39763,7 @@ function stringify(values, options) {
     .trim()
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/property-information/lib/find.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/property-information/lib/find.js
 /**
  * @import {Schema} from 'property-information'
  */
@@ -39831,7 +39862,7 @@ function camelcase($0) {
   return $0.charAt(1).toUpperCase()
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/space-separated-tokens/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/space-separated-tokens/index.js
 /**
  * Parse space-separated tokens to an array of strings.
  *
@@ -39857,7 +39888,7 @@ function space_separated_tokens_stringify(values) {
   return values.join(' ').trim()
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-whitespace/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-whitespace/lib/index.js
 /**
  * @typedef {import('hast').Nodes} Nodes
  */
@@ -39893,7 +39924,7 @@ function lib_empty(value) {
   return value.replace(re, '') === ''
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/omission/util/siblings.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/omission/util/siblings.js
 /**
  * @import {Parents, RootContent} from 'hast'
  */
@@ -39948,7 +39979,7 @@ function siblings(increment) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/omission/omission.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/omission/omission.js
 /**
  * @import {Element, Parents} from 'hast'
  */
@@ -39993,7 +40024,7 @@ function omission(handlers) {
   }
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/omission/closing.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/omission/closing.js
 /**
  * @import {Element, Parents} from 'hast'
  */
@@ -40355,7 +40386,7 @@ function cells(_, index, parent) {
   )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/omission/opening.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/omission/opening.js
 /**
  * @import {Element, Parents} from 'hast'
  */
@@ -40507,7 +40538,7 @@ function opening_tbody(node, index, parent) {
   return Boolean(head && head.type === 'element' && head.tagName === 'tr')
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/element.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/element.js
 /**
  * @import {Element, Parents, Properties} from 'hast'
  * @import {State} from '../index.js'
@@ -40798,7 +40829,7 @@ function serializeAttribute(state, key, value) {
   return name + (result ? '=' + result : result)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/text.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/text.js
 /**
  * @import {Parents, Text} from 'hast'
  * @import {Raw} from 'mdast-util-to-hast'
@@ -40851,7 +40882,7 @@ function lib_handle_text_text(node, _, parent, state) {
       )
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/raw.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/raw.js
 /**
  * @import {Parents} from 'hast'
  * @import {Raw} from 'mdast-util-to-hast'
@@ -40880,7 +40911,7 @@ function raw_raw(node, index, parent, state) {
     : lib_handle_text_text(node, index, parent, state)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/root.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/root.js
 /**
  * @import {Parents, Root} from 'hast'
  * @import {State} from '../index.js'
@@ -40904,7 +40935,7 @@ function handle_root_root(node, _1, _2, state) {
   return state.all(node)
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/handle/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/handle/index.js
 /**
  * @import {Nodes, Parents} from 'hast'
  * @import {State} from '../index.js'
@@ -40953,7 +40984,7 @@ function handle_unknown(node_) {
   throw new Error('Cannot compile unknown node `' + node.type + '`')
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/hast-util-to-html/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/hast-util-to-html/lib/index.js
 /**
  * @import {Nodes, Parents, RootContent} from 'hast'
  * @import {Schema} from 'property-information'
@@ -41217,7 +41248,7 @@ function hast_util_to_html_lib_all(parent) {
   return results.join('')
 }
 
-;// CONCATENATED MODULE: ../../../frontend/node_modules/remark-html/lib/index.js
+;// CONCATENATED MODULE: ../../frontend/node_modules/remark-html/lib/index.js
 /**
  * @typedef {import('hast-util-sanitize').Schema} Schema
  * @typedef {import('hast-util-to-html').Options} ToHtmlOptions
@@ -41300,8 +41331,8 @@ function remarkHtml(options) {
   }
 }
 
-// EXTERNAL MODULE: ../../../frontend/node_modules/dompurify/dist/purify.cjs.js
-var purify_cjs = __webpack_require__(482);
+// EXTERNAL MODULE: ../../frontend/node_modules/dompurify/dist/purify.cjs.js
+var purify_cjs = __webpack_require__(46);
 var purify_cjs_default = /*#__PURE__*/__webpack_require__.n(purify_cjs);
 ;// CONCATENATED MODULE: ./helpers/markdownHelper.ts
 
@@ -43471,8 +43502,8 @@ function PlatformSessionImport({ platform, label, setup, configured, disabled, b
         if (Object.values(cookies).every(Boolean) && await onSession(cookies))
             form.reset();
     }
-    const independentLogin = (0,jsx_runtime.jsxs)("div", { className: "space-y-2", children: [(0,jsx_runtime.jsx)("p", { className: "leading-relaxed", children: "\u5728\u72EC\u7ACB\u7A97\u53E3\u70B9\u51FB\u5B98\u7F51\u7684\u300C\u767B\u5F55\u300D\u3002\u767B\u5F55\u540E\u4FDD\u6301\u7A97\u53E3\u6253\u5F00\uFF0C\u56DE\u5230\u8FD9\u91CC\u70B9\u300C\u5B8C\u6210\u767B\u5F55\u5E76\u68C0\u6D4B\u300D\u3002\u9A8C\u8BC1\u901A\u8FC7\u540E\u81EA\u52A8\u52A0\u5BC6\u4FDD\u5B58\u3002" }), login ? (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: "gr-btn disabled:opacity-50", disabled: disabled, onClick: () => onFinish(login.id), children: busy === 'browser-finish' ? '正在验证登录…' : '完成登录并检测' }), (0,jsx_runtime.jsx)("button", { type: "button", className: "px-2 underline disabled:opacity-50", disabled: disabled, onClick: () => onCancel(login.id), children: "\u53D6\u6D88\u767B\u5F55" })] }) : (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-end gap-2", children: [(0,jsx_runtime.jsxs)("label", { className: "flex flex-col gap-1", children: ["\u767B\u5F55\u6D4F\u89C8\u5668", (0,jsx_runtime.jsxs)("select", { className: "rounded-sm border border-ink/20 bg-paper-hi px-2 py-1", value: browser, disabled: disabled, onChange: event => setBrowser(event.target.value === 'msedge' ? 'msedge' : 'chrome'), children: [(0,jsx_runtime.jsx)("option", { value: "msedge", children: "Microsoft Edge" }), (0,jsx_runtime.jsx)("option", { value: "chrome", children: "Google Chrome" })] })] }), (0,jsx_runtime.jsx)("button", { type: "button", className: "gr-btn disabled:opacity-50", disabled: disabled, onClick: () => onOpen(browser), children: busy === 'browser-open' ? '正在打开…' : configured ? `重新登录 ${label}` : `登录 ${label}` })] })] });
-    return (0,jsx_runtime.jsxs)("section", { "aria-label": "MediaCrawler \u6388\u6743", className: "space-y-3 rounded-sm border border-ink/20 px-3 py-3 text-sm", children: [(0,jsx_runtime.jsx)("h4", { className: "font-semibold", children: "MediaCrawler \u6388\u6743" }), !ready && (0,jsx_runtime.jsx)("p", { role: "status", children: setup.available ? '本机 MediaCrawler 运行环境尚未就绪。' : '当前环境暂时无法保存登录会话。' }), ready && (hosted ? (0,jsx_runtime.jsxs)("a", { className: link, href: `http://127.0.0.1:3100/native/projects?authorize=${platform}`, target: "_blank", rel: "noreferrer noopener", children: ["\u5728\u672C\u673A\u7F51\u9875\u8FDE\u63A5 ", label] }) : (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [session && (0,jsx_runtime.jsxs)("details", { open: bilibili && !configured ? true : undefined, className: "space-y-2", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer font-medium", children: "\u4F7F\u7528\u5E38\u7528\u6D4F\u89C8\u5668\u767B\u5F55" }), (0,jsx_runtime.jsxs)("ol", { className: "list-decimal space-y-1 pl-5 leading-relaxed", children: [(0,jsx_runtime.jsxs)("li", { children: ["\u5728\u5E38\u7528 Chrome \u6216 Edge \u6253\u5F00 ", (0,jsx_runtime.jsxs)("a", { className: link, href: `https://${session.host}/`, target: "_blank", rel: "noreferrer noopener", children: [label, "\u5B98\u7F51"] }), "\uFF0C\u786E\u8BA4\u5DF2\u7ECF\u767B\u5F55\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u5728\u5B98\u7F51\u9875\u9762\u6309 F12\u3002\u70B9\u5F00\u53D1\u8005\u5DE5\u5177\u9876\u90E8\u7684\u300C+\u300D\u6216\u300C\u00BB\u300D\uFF0C\u9009\u300C\u5E94\u7528\u7A0B\u5E8F\uFF08Application\uFF09\u300D\u3002\u6253\u5F00\u5DE6\u4FA7\u300C\u5B58\u50A8 \u2192 Cookie \u2192 https://", session.host, "\u300D\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u5728 Cookie \u8868\u683C\u7684\u300C\u540D\u79F0\u300D\u5217\u627E\u5230 ", (0,jsx_runtime.jsx)("code", { children: session.cookies.join('、') }), "\uFF0C\u53CC\u51FB\u5BF9\u5E94\u884C\u7684\u300C\u503C\uFF08Value\uFF09\u300D\u5355\u5143\u683C\uFF0C\u590D\u5236\u5230\u540C\u540D\u8F93\u5165\u6846\u3002\u4E0D\u540C\u5E73\u53F0\u7684\u503C\u5206\u522B\u586B\u5199\u3002"] }), (0,jsx_runtime.jsx)("li", { children: "\u70B9\u300C\u68C0\u6D4B\u5E76\u8FDE\u63A5\u300D\u3002\u6210\u529F\u540E\u53EF\u5173\u95ED\u5F00\u53D1\u8005\u5DE5\u5177\u3002\u4EE5\u540E\u7528\u540C\u4E00 Windows \u8D26\u53F7\u6253\u5F00\u672C\u9879\u76EE\u4F1A\u81EA\u52A8\u8BFB\u53D6\u5DF2\u4FDD\u5B58\u7684\u4F1A\u8BDD\u3002" })] }), (0,jsx_runtime.jsxs)("form", { "aria-label": "\u8FDE\u63A5\u5E38\u7528\u6D4F\u89C8\u5668\u4F1A\u8BDD", method: "post", action: "#", onSubmit: submitSession, children: [(0,jsx_runtime.jsxs)("fieldset", { disabled: disabled, className: "space-y-2", children: [session.cookies.map(name => (0,jsx_runtime.jsxs)("label", { className: "block text-xs font-medium", children: [name, " \u503C", (0,jsx_runtime.jsx)("input", { type: "password", name: name, autoComplete: "off", spellCheck: false, required: true, className: "mt-1 block w-full min-w-0 rounded-sm border border-ink/20 bg-paper-hi px-2 py-2 text-sm" })] }, name)), (0,jsx_runtime.jsx)("button", { type: "submit", className: "gr-btn disabled:opacity-50", children: busy === 'session-paste' ? '正在检测…' : '检测并连接' })] }), (0,jsx_runtime.jsxs)("div", { "aria-live": "polite", className: "mt-2 text-xs leading-relaxed", children: [busy === 'session-paste' && (0,jsx_runtime.jsxs)("p", { role: "status", children: ["\u6B63\u5728\u9A8C\u8BC1 ", label, " \u767B\u5F55\u72B6\u6001\uFF0C\u8BF7\u7A0D\u5019\u3002\u9A8C\u8BC1\u6210\u529F\u540E\u624D\u4F1A\u6E05\u7A7A\u8F93\u5165\u3002"] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-rubric", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", children: notice })] })] })] }), bilibili ? (0,jsx_runtime.jsxs)("details", { open: login ? true : undefined, className: "space-y-2 border-t border-ink/15 pt-3", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer font-medium", children: "\u4F7F\u7528\u72EC\u7ACB\u767B\u5F55\u7A97\u53E3" }), independentLogin] }) : independentLogin] })), ready && (0,jsx_runtime.jsx)("p", { className: "text-xs leading-relaxed text-ink/75", children: "\u4F1A\u8BDD\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\u3002\u5E73\u53F0\u64A4\u9500\u6388\u6743\u6216\u4F1A\u8BDD\u5230\u671F\u540E\uFF0C\u53EF\u5728\u8FD9\u91CC\u91CD\u65B0\u8FDE\u63A5\u3002" }), ready && (0,jsx_runtime.jsxs)("details", { className: "border-t border-ink/15 pt-3", children: [(0,jsx_runtime.jsxs)("summary", { className: "cursor-pointer font-medium", children: [configured ? '更换' : '已有', " ", label, " \u4F1A\u8BDD JSON"] }), (0,jsx_runtime.jsxs)("p", { className: "my-2 text-xs leading-relaxed text-ink/75", children: ["\u9009\u62E9\u5DF2\u6709\u7684 ", label, " \u4E13\u7528\u4F1A\u8BDD\u6587\u4EF6\u3002\u6587\u4EF6\u5305\u542B\u767B\u5F55\u4FE1\u606F\uFF0C\u8BF7\u5728\u672C\u673A\u5BFC\u5165\u3002"] }), hosted ? (0,jsx_runtime.jsx)("a", { className: link, href: `http://127.0.0.1:3100/native/projects?authorize=${platform}`, target: "_blank", rel: "noreferrer noopener", children: "\u5728\u672C\u673A\u7F51\u9875\u5BFC\u5165" }) :
+    const independentLogin = (0,jsx_runtime.jsxs)("div", { className: "space-y-2", children: [(0,jsx_runtime.jsx)("p", { className: "leading-relaxed", children: "\u5728\u72EC\u7ACB\u7A97\u53E3\u5B8C\u6210\u5B98\u7F51\u767B\u5F55\uFF0C\u4FDD\u7559\u8BE5\u7A97\u53E3\uFF0C\u518D\u56DE\u5230\u8FD9\u91CC\u70B9\u300C\u5B8C\u6210\u767B\u5F55\u5E76\u68C0\u6D4B\u300D\u3002\u4F1A\u8BDD\u9A8C\u8BC1\u901A\u8FC7\u540E\u4F1A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u968F\u540E\u68C0\u6D4B\u641C\u7D22\u80FD\u529B\u3002" }), login ? (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: "gr-btn disabled:opacity-50", disabled: disabled, onClick: () => onFinish(login.id), children: busy === 'browser-finish' ? '正在验证登录…' : '完成登录并检测' }), (0,jsx_runtime.jsx)("button", { type: "button", className: "px-2 underline disabled:opacity-50", disabled: disabled, onClick: () => onCancel(login.id), children: "\u53D6\u6D88\u767B\u5F55" })] }) : (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-end gap-2", children: [(0,jsx_runtime.jsxs)("label", { className: "flex flex-col gap-1", children: ["\u767B\u5F55\u6D4F\u89C8\u5668", (0,jsx_runtime.jsxs)("select", { className: "rounded-sm border border-ink/20 bg-paper-hi px-2 py-1", value: browser, disabled: disabled, onChange: event => setBrowser(event.target.value === 'msedge' ? 'msedge' : 'chrome'), children: [(0,jsx_runtime.jsx)("option", { value: "msedge", children: "Microsoft Edge" }), (0,jsx_runtime.jsx)("option", { value: "chrome", children: "Google Chrome" })] })] }), (0,jsx_runtime.jsx)("button", { type: "button", className: "gr-btn disabled:opacity-50", disabled: disabled, onClick: () => onOpen(browser), children: busy === 'browser-open' ? '正在打开…' : configured ? `重新登录 ${label}` : `登录 ${label}` })] })] });
+    return (0,jsx_runtime.jsxs)("section", { "aria-label": "MediaCrawler \u6388\u6743", className: "space-y-3 rounded-sm border border-ink/20 px-3 py-3 text-sm", children: [(0,jsx_runtime.jsx)("h4", { className: "font-semibold", children: "MediaCrawler \u6388\u6743" }), !ready && (0,jsx_runtime.jsx)("p", { role: "status", children: setup.available ? '本机 MediaCrawler 运行环境尚未就绪。按插件的「平台连接指南」准备独立 Python 环境并配置 RESEARCH_MEDIACRAWLER_CONFIG，再重启本地后端。' : '在支持本机加密保存的 Windows 环境中打开设置，再连接账号。' }), ready && (hosted ? (0,jsx_runtime.jsxs)("a", { className: link, href: `http://127.0.0.1:3100/native/projects?authorize=${platform}`, target: "_blank", rel: "noreferrer noopener", children: ["\u5728\u672C\u673A\u7F51\u9875\u8FDE\u63A5 ", label] }) : (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [independentLogin, session && (0,jsx_runtime.jsxs)("details", { className: "space-y-2 border-t border-ink/15 pt-3", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer font-medium", children: "\u5907\u7528\uFF1A\u4F7F\u7528\u5DF2\u767B\u5F55\u7684\u5E38\u7528\u6D4F\u89C8\u5668" }), (0,jsx_runtime.jsxs)("ol", { className: "list-decimal space-y-1 pl-5 leading-relaxed", children: [(0,jsx_runtime.jsxs)("li", { children: ["\u5728\u5E38\u7528 Chrome \u6216 Edge \u6253\u5F00 ", (0,jsx_runtime.jsxs)("a", { className: link, href: `https://${session.host}/`, target: "_blank", rel: "noreferrer noopener", children: [label, "\u5B98\u7F51"] }), "\uFF0C\u786E\u8BA4\u5DF2\u7ECF\u767B\u5F55\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u5728\u5B98\u7F51\u9875\u9762\u6309 F12\u3002\u70B9\u5F00\u53D1\u8005\u5DE5\u5177\u9876\u90E8\u7684\u300C+\u300D\u6216\u300C\u00BB\u300D\uFF0C\u9009\u300C\u5E94\u7528\u7A0B\u5E8F\uFF08Application\uFF09\u300D\u3002\u6253\u5F00\u5DE6\u4FA7\u300C\u5B58\u50A8 \u2192 Cookie \u2192 https://", session.host, "\u300D\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u5728 Cookie \u8868\u683C\u7684\u300C\u540D\u79F0\u300D\u5217\u627E\u5230 ", (0,jsx_runtime.jsx)("code", { children: session.cookies.join('、') }), "\uFF0C\u53CC\u51FB\u5BF9\u5E94\u884C\u7684\u300C\u503C\uFF08Value\uFF09\u300D\u5355\u5143\u683C\uFF0C\u590D\u5236\u5230\u540C\u540D\u8F93\u5165\u6846\u3002\u4E0D\u540C\u5E73\u53F0\u7684\u503C\u5206\u522B\u586B\u5199\u3002"] }), (0,jsx_runtime.jsx)("li", { children: "\u70B9\u300C\u68C0\u6D4B\u5E76\u8FDE\u63A5\u300D\u3002\u6210\u529F\u540E\u53EF\u5173\u95ED\u5F00\u53D1\u8005\u5DE5\u5177\u3002\u4EE5\u540E\u7528\u540C\u4E00 Windows \u8D26\u53F7\u6253\u5F00\u672C\u9879\u76EE\u4F1A\u81EA\u52A8\u8BFB\u53D6\u5DF2\u4FDD\u5B58\u7684\u4F1A\u8BDD\u3002" })] }), (0,jsx_runtime.jsxs)("form", { "aria-label": "\u8FDE\u63A5\u5E38\u7528\u6D4F\u89C8\u5668\u4F1A\u8BDD", method: "post", action: "#", onSubmit: submitSession, children: [(0,jsx_runtime.jsxs)("fieldset", { disabled: disabled, className: "space-y-2", children: [session.cookies.map(name => (0,jsx_runtime.jsxs)("label", { className: "block text-xs font-medium", children: [name, " \u503C", (0,jsx_runtime.jsx)("input", { type: "password", name: name, autoComplete: "off", spellCheck: false, required: true, className: "mt-1 block w-full min-w-0 rounded-sm border border-ink/20 bg-paper-hi px-2 py-2 text-sm" })] }, name)), (0,jsx_runtime.jsx)("button", { type: "submit", className: "gr-btn disabled:opacity-50", children: busy === 'session-paste' ? '正在检测…' : '检测并连接' })] }), (0,jsx_runtime.jsxs)("div", { "aria-live": "polite", className: "mt-2 text-xs leading-relaxed", children: [busy === 'session-paste' && (0,jsx_runtime.jsxs)("p", { role: "status", children: ["\u6B63\u5728\u9A8C\u8BC1 ", label, " \u767B\u5F55\u72B6\u6001\uFF0C\u8BF7\u7A0D\u5019\u3002\u9A8C\u8BC1\u6210\u529F\u540E\u624D\u4F1A\u6E05\u7A7A\u8F93\u5165\u3002"] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-rubric", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", children: notice })] })] })] })] })), ready && (0,jsx_runtime.jsx)("p", { className: "text-xs leading-relaxed text-ink/75", children: "\u4F1A\u8BDD\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\u3002\u5E73\u53F0\u64A4\u9500\u6388\u6743\u6216\u4F1A\u8BDD\u5230\u671F\u540E\uFF0C\u53EF\u5728\u8FD9\u91CC\u91CD\u65B0\u8FDE\u63A5\u3002" }), ready && (0,jsx_runtime.jsxs)("details", { className: "border-t border-ink/15 pt-3", children: [(0,jsx_runtime.jsxs)("summary", { className: "cursor-pointer font-medium", children: [configured ? '更换' : '已有', " ", label, " \u4F1A\u8BDD JSON"] }), (0,jsx_runtime.jsxs)("p", { className: "my-2 text-xs leading-relaxed text-ink/75", children: ["\u9009\u62E9\u5DF2\u6709\u7684 ", label, " \u4E13\u7528\u4F1A\u8BDD\u6587\u4EF6\u3002\u6587\u4EF6\u5305\u542B\u767B\u5F55\u4FE1\u606F\uFF0C\u8BF7\u5728\u672C\u673A\u5BFC\u5165\u3002"] }), hosted ? (0,jsx_runtime.jsx)("a", { className: link, href: `http://127.0.0.1:3100/native/projects?authorize=${platform}`, target: "_blank", rel: "noreferrer noopener", children: "\u5728\u672C\u673A\u7F51\u9875\u5BFC\u5165" }) :
                         (0,jsx_runtime.jsx)("form", { "aria-label": "\u5BFC\u5165\u5E73\u53F0\u4F1A\u8BDD", method: "post", action: "#", onSubmit: submit, children: (0,jsx_runtime.jsxs)("fieldset", { disabled: disabled, className: "space-y-3", children: [(0,jsx_runtime.jsxs)("label", { className: "block text-xs font-medium", children: ["\u4F1A\u8BDD\u6587\u4EF6\uFF08JSON\uFF0C\u6700\u591A 64 KB\uFF09", (0,jsx_runtime.jsx)("input", { type: "file", name: "session", accept: ".json,application/json", required: true, className: "mt-1 block w-full min-w-0 text-sm" })] }), (0,jsx_runtime.jsx)("button", { type: "submit", className: "gr-btn disabled:opacity-50", children: "\u5BFC\u5165\u5E76\u68C0\u6D4B" })] }) })] })] });
 }
 
@@ -43491,6 +43522,7 @@ const capabilityText = { unverified: '待验证', checking: '检测中', availab
 const checkText = { checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断' };
 const NativePlatformSettings_labels = {
     session: '账号会话',
+    search_excerpt: '搜索卡片文字',
     search: '搜索', read: '正文读取', full_text: '全文', abstract: '摘要', claims: '权利要求', description: '简介或说明书',
     metadata: '基础信息', video_metadata: '视频基础信息', readme: 'README 正文', issues: 'Issue 正文', releases: 'Release 说明',
     repositories: '仓库', discussions: 'Discussion', discussion_search: 'Discussion 搜索', discussion_text: 'Discussion 正文',
@@ -43513,6 +43545,9 @@ const reasons = {
     platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
     invalid_media_session: '无法导入。请选择当前平台的 MediaCrawler 会话 JSON，核对格式和文件大小。',
     mediacrawler_runtime_unavailable: '本机 MediaCrawler 尚未就绪。请检查后台运行环境，然后刷新状态。',
+    browser_bridge_unavailable: '请打开 Chrome，并确认 OpenCLI 扩展已连接。',
+    browser_tab_unavailable: 'OpenCLI 已连接，但未能打开或接管抖音搜索页。此次未检测到登录状态。',
+    browser_results_unavailable: '已打开抖音搜索页，但未加载可读的视频卡片。',
     media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
     media_login_not_finished: '还未读取到登录状态。请先在独立窗口完成登录，再点「完成登录并检测」。',
     media_login_expired: '登录窗口已关闭或超时。请重新打开登录窗口。',
@@ -43685,10 +43720,15 @@ function NativePlatformSettings({ platformId }) {
             return;
         await change('import', 'session-import', { version: connection.version, session }, result => verifySaved(result, '会话文件已导入'));
     }
-    function receiveVerifiedLogin(result) {
-        setDetail(result);
-        setCheck(null);
-        setNotice('登录已验证并保存。');
+    async function receiveVerifiedLogin(result) {
+        const id = result.platform.id;
+        try {
+            await verifySaved(result, '登录已验证并保存');
+        }
+        catch (failure) {
+            if (current.current === id)
+                setError(failure.message);
+        }
     }
     async function connectMediaSession(cookies) {
         if (!connection || !sessionImport)
@@ -43716,11 +43756,11 @@ function NativePlatformSettings({ platformId }) {
             setDetail({ ...detail, connection: { ...detail.connection, session_import: { ...sessionImport, browser_login: null } } });
         });
     }
-    return (0,jsx_runtime.jsxs)("div", { className: "grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]", children: [(0,jsx_runtime.jsxs)("div", { className: "min-w-0", children: [(0,jsx_runtime.jsx)("label", { htmlFor: "native-platform-filter", className: "block text-sm font-medium", children: "\u7B5B\u9009\u5E73\u53F0" }), (0,jsx_runtime.jsx)("input", { id: "native-platform-filter", type: "search", value: filter, onChange: event => setFilter(event.target.value), className: "mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm", placeholder: "\u5E73\u53F0\u6216\u7C7B\u522B" }), inventoryError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-sm", children: inventoryError }), !inventory && inventoryLoading && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u5217\u8868\u2026" }), inventory && !ordered.length && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u6CA1\u6709\u5339\u914D\u7684\u5E73\u53F0\u3002" }), (0,jsx_runtime.jsx)("ul", { "aria-label": "\u8C03\u7814\u5E73\u53F0", className: "max-h-[21rem] space-y-1 overflow-auto pr-1 lg:max-h-[33rem]", children: ordered.map(row => (0,jsx_runtime.jsx)("li", { children: (0,jsx_runtime.jsxs)("button", { type: "button", "aria-current": selected === row.id ? 'true' : undefined, onClick: () => choose(row.id), className: `w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`, children: [(0,jsx_runtime.jsx)("span", { className: "block text-sm font-medium", children: row.label }), (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: platformPlanReadiness(row) })] }) }, row.id)) })] }), (0,jsx_runtime.jsxs)("div", { className: "min-w-0 space-y-4", children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [(0,jsx_runtime.jsx)("h3", { className: "text-lg font-semibold", children: platform?.label || '平台连接' }), (0,jsx_runtime.jsx)("button", { type: "button", className: control, onClick: () => { setError(''); refresh(); setLoadAttempt(value => value + 1); }, children: "\u5237\u65B0\u72B6\u6001" })] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: notice }), !platform && !error && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u8BE6\u60C5\u2026" }), platform && connection && detail && (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/80", children: connection.route_label }), (0,jsx_runtime.jsxs)("dl", { className: "grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: sessionImport ? '运行环境' : '本机配置' }), (0,jsx_runtime.jsx)("dd", { children: sessionImport ? (sessionImport.runtime_ready ? '已就绪' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认') })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8D26\u53F7\u6388\u6743" }), (0,jsx_runtime.jsx)("dd", { children: authorizationText[platform.authorization_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8FDE\u63A5\u68C0\u6D4B" }), (0,jsx_runtime.jsx)("dd", { children: networkText[platform.network_state || ''] || '待检测' })] })] }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed", children: platform.content_scope }), portal ? (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: platform.authorization_state === 'authorized', initiallyOpen: platformId === selected, onSave: saveAuthorization }, selected) : sessionImport ?
+    return (0,jsx_runtime.jsxs)("div", { className: "grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]", children: [(0,jsx_runtime.jsxs)("div", { className: "min-w-0", children: [(0,jsx_runtime.jsx)("label", { htmlFor: "native-platform-filter", className: "block text-sm font-medium", children: "\u7B5B\u9009\u5E73\u53F0" }), (0,jsx_runtime.jsx)("input", { id: "native-platform-filter", type: "search", value: filter, onChange: event => setFilter(event.target.value), className: "mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm", placeholder: "\u5E73\u53F0\u6216\u7C7B\u522B" }), inventoryError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-sm", children: inventoryError }), !inventory && inventoryLoading && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u5217\u8868\u2026" }), inventory && !ordered.length && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u6CA1\u6709\u5339\u914D\u7684\u5E73\u53F0\u3002" }), (0,jsx_runtime.jsx)("ul", { "aria-label": "\u8C03\u7814\u5E73\u53F0", className: "max-h-[21rem] space-y-1 overflow-auto pr-1 lg:max-h-[33rem]", children: ordered.map(row => (0,jsx_runtime.jsx)("li", { children: (0,jsx_runtime.jsxs)("button", { type: "button", "aria-current": selected === row.id ? 'true' : undefined, onClick: () => choose(row.id), className: `w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`, children: [(0,jsx_runtime.jsx)("span", { className: "block text-sm font-medium", children: row.label }), (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: platformPlanReadiness(row) })] }) }, row.id)) })] }), (0,jsx_runtime.jsxs)("div", { className: "min-w-0 space-y-4", children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [(0,jsx_runtime.jsx)("h3", { className: "text-lg font-semibold", children: platform?.label || '平台连接' }), (0,jsx_runtime.jsx)("button", { type: "button", className: control, onClick: () => { setError(''); refresh(); setLoadAttempt(value => value + 1); }, children: "\u5237\u65B0\u72B6\u6001" })] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: notice }), !platform && !error && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u8BE6\u60C5\u2026" }), platform && connection && detail && (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/80", children: connection.route_label }), (0,jsx_runtime.jsxs)("dl", { className: "grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: sessionImport ? '运行环境' : '本机配置' }), (0,jsx_runtime.jsx)("dd", { children: sessionImport ? (sessionImport.runtime_ready ? '已就绪' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认') })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8D26\u53F7\u6388\u6743" }), (0,jsx_runtime.jsx)("dd", { children: authorizationText[platform.authorization_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8FDE\u63A5\u68C0\u6D4B" }), (0,jsx_runtime.jsx)("dd", { children: networkText[platform.network_state || ''] || '待检测' })] })] }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed", children: platform.content_scope }), selected === 'douyin' && platform.access_mode === 'browser_search' && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3 text-sm", children: [(0,jsx_runtime.jsx)("p", { className: "font-semibold", children: "\u4F7F\u7528\u6296\u97F3\u7F51\u9875\u7248\u81EA\u52A8\u641C\u7D22" }), (0,jsx_runtime.jsx)("p", { children: "\u6253\u5F00\u88C5\u6709 OpenCLI \u6269\u5C55\u7684 Chrome\uFF0C\u5728\u6296\u97F3\u767B\u5F55\u4E00\u6B21\uFF0C\u518D\u70B9\u51FB\u4E0B\u65B9\u300C\u68C0\u6D4B\u5E73\u53F0\u80FD\u529B\u300D\u3002\u4E4B\u540E\u5728\u8C03\u7814\u65B9\u6848\u52FE\u9009\u6296\u97F3\uFF0CAgent \u4F1A\u81EA\u52A8\u641C\u7D22\u3002" }), (0,jsx_runtime.jsx)("div", { className: "flex flex-wrap gap-3", children: (0,jsx_runtime.jsx)("a", { className: "underline", href: "https://www.douyin.com/", target: "_blank", rel: "noopener noreferrer", children: "\u6253\u5F00\u6296\u97F3" }) }), (0,jsx_runtime.jsxs)("details", { children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer", children: "\u9996\u6B21\u8FDE\u63A5 Chrome" }), (0,jsx_runtime.jsxs)("ol", { className: "mt-2 list-decimal space-y-1 pl-5", children: [platform.state === 'unconfigured' && (0,jsx_runtime.jsxs)("li", { children: ["\u672C\u673A\u5B89\u88C5 Node.js \u540E\uFF0C\u8FD0\u884C ", (0,jsx_runtime.jsx)("code", { children: "npm install -g @jackwener/opencli@1.8.6" }), "\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u4E0B\u8F7D\u5E76\u89E3\u538B ", (0,jsx_runtime.jsx)("a", { className: "underline", href: "https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip", target: "_blank", rel: "noopener noreferrer", children: "OpenCLI \u6D4F\u89C8\u5668\u6269\u5C55" }), "\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u5728 Chrome \u6253\u5F00 ", (0,jsx_runtime.jsx)("code", { children: "chrome://extensions" }), "\uFF0C\u542F\u7528\u300C\u5F00\u53D1\u8005\u6A21\u5F0F\u300D\uFF0C\u70B9\u51FB\u300C\u52A0\u8F7D\u5DF2\u89E3\u538B\u7684\u6269\u5C55\u7A0B\u5E8F\u300D\uFF0C\u9009\u62E9\u89E3\u538B\u540E\u7684\u76EE\u5F55\u3002"] }), (0,jsx_runtime.jsx)("li", { children: "\u5728\u540C\u4E00\u4E2A Chrome \u767B\u5F55\u6296\u97F3\uFF0C\u4FDD\u6301\u6D4F\u89C8\u5668\u8FD0\u884C\uFF0C\u518D\u56DE\u8FD9\u91CC\u68C0\u6D4B\u3002" }), (0,jsx_runtime.jsxs)("li", { children: ["\u5982\u679C\u8FDE\u63A5\u4E86\u591A\u4E2A\u6D4F\u89C8\u5668\uFF0C\u8FD0\u884C ", (0,jsx_runtime.jsx)("code", { children: "opencli profile list" }), "\uFF0C\u7528 ", (0,jsx_runtime.jsx)("code", { children: "opencli profile use <\u914D\u7F6E ID>" }), " \u9009\u62E9\u5DF2\u767B\u5F55\u6296\u97F3\u7684 Chrome\u3002"] })] })] })] }), portal && selected === 'douyin' && platform.access_mode === 'browser_search' ? (0,jsx_runtime.jsxs)("details", { children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer text-sm", children: "\u5DF2\u6709\u5F00\u653E\u5E73\u53F0\u6388\u6743" }), (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: false, initiallyOpen: false, onSave: saveAuthorization }, selected)] }) : portal ? (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: platform.authorization_state === 'authorized', initiallyOpen: platformId === selected, onSave: saveAuthorization }, selected) : sessionImport ?
                                 (0,jsx_runtime.jsx)(PlatformSessionImport, { platform: selected, label: platform.label, setup: sessionImport, configured: platform.configuration_state === 'ready', disabled: actionsDisabled, busy: busy, onImport: file => void importSession(file), error: error, notice: notice, onSession: connectMediaSession, onOpen: openBrowserLogin, onFinish: finishBrowserLogin, onCancel: cancelBrowserLogin }, selected) :
-                                (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed text-ink/75", children: connection.setup }), platform.configuration_reason && reasons[platform.configuration_reason] && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: reasons[platform.configuration_reason] }), !portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && (0,jsx_runtime.jsxs)("p", { className: "break-words text-xs text-ink/75", children: ["\u540E\u53F0\u914D\u7F6E\u5F15\u7528 ", (0,jsx_runtime.jsx)("code", { children: connection.reference_name })] }), connection.configurable && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [!portal && connection.free_confirmation_required && connection.enabled !== true && (0,jsx_runtime.jsxs)("label", { className: "flex items-start gap-2 text-sm", children: [(0,jsx_runtime.jsx)("input", { className: "mt-1", type: "checkbox", checked: freeOnly, onChange: event => setFreeOnly(event.target.checked) }), "\u6211\u5DF2\u786E\u8BA4\u8BE5\u9879\u76EE\u4F7F\u7528\u514D\u8D39\u914D\u989D\uFF0C\u4E14\u4E0D\u4F1A\u81EA\u52A8\u8BA1\u8D39\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [!portal && !sessionImport && connection.enabled !== true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || (connection.free_confirmation_required && !freeOnly), onClick: () => void change('save', 'connection', {
+                                (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed text-ink/75", children: connection.setup }), platform.configuration_reason && reasons[platform.configuration_reason] && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: reasons[platform.configuration_reason] }), !portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && (0,jsx_runtime.jsxs)("p", { className: "break-words text-xs text-ink/75", children: ["\u540E\u53F0\u914D\u7F6E\u5F15\u7528 ", (0,jsx_runtime.jsx)("code", { children: connection.reference_name })] }), platform.access_mode === 'site_discovery' && !platform.manual_import_implemented && (0,jsx_runtime.jsxs)("p", { className: "text-sm leading-relaxed text-ink/75", children: [platform.explicit_domains_required ? '在调研方案填写该机构的官网域名，并勾选此来源。' : '在调研方案勾选此来源，Agent 会按限定站点查找公开页面。', "\u641C\u7D22\u4E0E\u6B63\u6587\u8BFB\u53D6\u53D6\u51B3\u4E8E\u5F53\u524D\u6A21\u578B\u5165\u53E3\u548C\u7AD9\u70B9\u54CD\u5E94\u3002"] }), connection.configurable && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [!portal && connection.free_confirmation_required && connection.enabled !== true && (0,jsx_runtime.jsxs)("label", { className: "flex items-start gap-2 text-sm", children: [(0,jsx_runtime.jsx)("input", { className: "mt-1", type: "checkbox", checked: freeOnly, onChange: event => setFreeOnly(event.target.checked) }), "\u6211\u5DF2\u786E\u8BA4\u8BE5\u9879\u76EE\u4F7F\u7528\u514D\u8D39\u914D\u989D\uFF0C\u4E14\u4E0D\u4F1A\u81EA\u52A8\u8BA1\u8D39\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [!portal && !sessionImport && connection.enabled !== true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || (connection.free_confirmation_required && !freeOnly), onClick: () => void change('save', 'connection', {
                                                     version: connection.version, free_only_confirmed: freeOnly,
-                                                }, result => { setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。'); }), children: "\u4FDD\u5B58\u8FDE\u63A5\u914D\u7F6E" }), !portal && connection.login_available && connection.enabled === true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('login', 'login', { version: connection.version }, login => setDetail({ ...detail, login })), children: "\u67E5\u770B\u5B98\u65B9\u6388\u6743\u6B65\u9AA4" }), connection.enabled !== false && (!sessionImport || connection.enabled === true || platform.configuration_state === 'ready') && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('disconnect', 'disconnect', { version: connection.version }, result => { setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。'); }), children: "\u65AD\u5F00\u672C\u9879\u76EE\u8FDE\u63A5" })] }), !portal && detail.login?.state === 'waiting_user' && (0,jsx_runtime.jsxs)("div", { className: "text-sm leading-relaxed", children: [(0,jsx_runtime.jsx)("p", { children: "\u8BF7\u5728\u5B98\u65B9\u9875\u9762\u5B8C\u6210\u767B\u5F55\u6216\u51C6\u5907\u6388\u6743\uFF0C\u518D\u6309\u4E0A\u65B9\u8BF4\u660E\u914D\u7F6E\u540E\u53F0\u5F15\u7528\u3002\u8FD4\u56DE\u540E\u70B9\u51FB\u68C0\u6D4B\u3002" }), (0,jsx_runtime.jsx)("a", { target: "_blank", rel: "noreferrer noopener", href: detail.login.official_url, className: "font-medium underline underline-offset-4", children: "\u5728\u65B0\u7A97\u53E3\u6253\u5F00\u5B98\u65B9\u9875\u9762" }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u7B49\u5F85\u81F3 ", formatTime(detail.login.expires_at)] })] }), !portal && detail.login?.state === 'verified' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u68C0\u6D4B\u5DF2\u901A\u8FC7\u3002" }), !portal && detail.login?.state === 'expired' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u5F15\u5BFC\u5DF2\u8D85\u65F6\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u6B65\u9AA4\u3002" })] }), (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [(0,jsx_runtime.jsx)("h4", { className: "text-sm font-semibold", children: "\u80FD\u529B\u68C0\u6D4B" }), detail.probe ? (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("p", { className: "text-xs leading-relaxed text-ink/80", children: ["\u6837\u672C ", detail.probe.sample, "\uFF0C\u6700\u591A ", detail.probe.max_operations, " ", budgetUnit(detail.probe.accounting), "\u3002\u68C0\u6D4B\u4F1A\u8BBF\u95EE\u5E73\u53F0\uFF0C\u53EF\u80FD\u5360\u7528\u514D\u8D39\u8BF7\u6C42\u989D\u5EA6\u3002"] }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u6700\u8FD1\u68C0\u6D4B ", formatTime(platform.checked_at), platform.check_state === 'stale' ? '（已过期）' : '', "\u3002\u68C0\u6D4B\u53EA\u8986\u76D6\u672C\u6B21\u6837\u672C\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || platform.configuration_state !== 'ready', onClick: () => void change('check', 'checks', { version: connection.version, confirmed: true }, setCheck), children: sessionImport ? '重新检测登录' : '检测平台能力' }), checkId && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: !!busy, onClick: () => void change('cancel', `checks/${checkId}/cancel`, {}, setCheck), children: "\u53D6\u6D88\u68C0\u6D4B" })] }), check && (0,jsx_runtime.jsxs)("p", { role: "status", className: "text-xs", children: [checkText[check.state], "\uFF0C\u5DF2\u7528 ", check.budget.used, "/", check.budget.limit, " ", budgetUnit(check.budget.accounting), check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''] })] }) : (0,jsx_runtime.jsx)("p", { className: "text-xs text-ink/75", children: "\u6B64\u8DEF\u7EBF\u5C1A\u65E0\u72EC\u7ACB\u6837\u672C\u68C0\u6D4B\u3002\u4E0B\u65B9\u5217\u51FA\u63A5\u5165\u8303\u56F4\u3002" }), (0,jsx_runtime.jsx)("ul", { className: "grid gap-1 text-sm sm:grid-cols-2", children: Object.entries(platform.capability_states || {}).map(([key, item]) => (0,jsx_runtime.jsxs)("li", { className: "rounded-sm bg-ink/5 px-2 py-1", children: [NativePlatformSettings_labels[key] || key, " \u00B7 ", capabilityText[item.state] || '待验证', item.reason && reasons[item.reason] && (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: reasons[item.reason] })] }, key)) }), !!detail.recent_checks.length && (0,jsx_runtime.jsxs)("details", { className: "text-xs text-ink/75", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer py-1", children: "\u6700\u8FD1\u68C0\u6D4B\u8BB0\u5F55" }), (0,jsx_runtime.jsx)("ul", { className: "space-y-1 pl-3", children: detail.recent_checks.map(result => (0,jsx_runtime.jsxs)("li", { children: [formatTime(result.finished_at || result.started_at), " \u00B7 ", checkText[result.state], " \u00B7 ", result.budget.used, "/", result.budget.limit, " ", budgetUnit(result.budget.accounting), " \u00B7 ", result.adapter_version] }, result.id)) })] })] })] })] })] });
+                                                }, result => { setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。'); }), children: "\u4FDD\u5B58\u8FDE\u63A5\u914D\u7F6E" }), !portal && connection.login_available && connection.enabled === true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('login', 'login', { version: connection.version }, login => setDetail({ ...detail, login })), children: "\u67E5\u770B\u5B98\u65B9\u6388\u6743\u6B65\u9AA4" }), connection.enabled !== false && !(selected === 'douyin' && platform.access_mode === 'browser_search') && (!sessionImport || connection.enabled === true || platform.configuration_state === 'ready') && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('disconnect', 'disconnect', { version: connection.version }, result => { setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。'); }), children: selected === 'douyin' ? '断开开放平台授权' : '断开本项目连接' })] }), !portal && detail.login?.state === 'waiting_user' && (0,jsx_runtime.jsxs)("div", { className: "text-sm leading-relaxed", children: [(0,jsx_runtime.jsx)("p", { children: "\u8BF7\u5728\u5B98\u65B9\u9875\u9762\u5B8C\u6210\u767B\u5F55\u6216\u51C6\u5907\u6388\u6743\uFF0C\u518D\u6309\u4E0A\u65B9\u8BF4\u660E\u914D\u7F6E\u540E\u53F0\u5F15\u7528\u3002\u8FD4\u56DE\u540E\u70B9\u51FB\u68C0\u6D4B\u3002" }), (0,jsx_runtime.jsx)("a", { target: "_blank", rel: "noreferrer noopener", href: detail.login.official_url, className: "font-medium underline underline-offset-4", children: "\u5728\u65B0\u7A97\u53E3\u6253\u5F00\u5B98\u65B9\u9875\u9762" }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u7B49\u5F85\u81F3 ", formatTime(detail.login.expires_at)] })] }), !portal && detail.login?.state === 'verified' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u68C0\u6D4B\u5DF2\u901A\u8FC7\u3002" }), !portal && detail.login?.state === 'expired' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u5F15\u5BFC\u5DF2\u8D85\u65F6\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u6B65\u9AA4\u3002" })] }), (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [(0,jsx_runtime.jsx)("h4", { className: "text-sm font-semibold", children: "\u80FD\u529B\u68C0\u6D4B" }), detail.probe ? (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("p", { className: "text-xs leading-relaxed text-ink/80", children: ["\u6837\u672C ", detail.probe.sample, "\uFF0C\u6700\u591A ", detail.probe.max_operations, " ", budgetUnit(detail.probe.accounting), "\u3002\u68C0\u6D4B\u4F1A\u8BBF\u95EE\u5E73\u53F0\uFF0C\u53EF\u80FD\u5360\u7528\u514D\u8D39\u8BF7\u6C42\u989D\u5EA6\u3002"] }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u6700\u8FD1\u68C0\u6D4B ", formatTime(platform.checked_at), platform.check_state === 'stale' ? '（已过期）' : '', "\u3002\u68C0\u6D4B\u53EA\u8986\u76D6\u672C\u6B21\u6837\u672C\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || platform.configuration_state !== 'ready', onClick: () => void change('check', 'checks', { version: connection.version, confirmed: true }, setCheck), children: sessionImport ? '检测登录与搜索' : '检测平台能力' }), checkId && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: !!busy, onClick: () => void change('cancel', `checks/${checkId}/cancel`, {}, setCheck), children: "\u53D6\u6D88\u68C0\u6D4B" })] }), check && (0,jsx_runtime.jsxs)("p", { role: "status", className: "text-xs", children: [checkText[check.state], "\uFF0C\u5DF2\u7528 ", check.budget.used, "/", check.budget.limit, " ", budgetUnit(check.budget.accounting), check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''] })] }) : (0,jsx_runtime.jsx)("p", { className: "text-xs text-ink/75", children: "\u6B64\u8DEF\u7EBF\u5C1A\u65E0\u72EC\u7ACB\u6837\u672C\u68C0\u6D4B\u3002\u4E0B\u65B9\u5217\u51FA\u63A5\u5165\u8303\u56F4\u3002" }), (0,jsx_runtime.jsx)("ul", { className: "grid gap-1 text-sm sm:grid-cols-2", children: Object.entries(platform.capability_states || {}).map(([key, item]) => (0,jsx_runtime.jsxs)("li", { className: "rounded-sm bg-ink/5 px-2 py-1", children: [NativePlatformSettings_labels[key] || key, " \u00B7 ", capabilityText[item.state] || '待验证', item.reason && reasons[item.reason] && (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: reasons[item.reason] })] }, key)) }), !!detail.recent_checks.length && (0,jsx_runtime.jsxs)("details", { className: "text-xs text-ink/75", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer py-1", children: "\u6700\u8FD1\u68C0\u6D4B\u8BB0\u5F55" }), (0,jsx_runtime.jsx)("ul", { className: "space-y-1 pl-3", children: detail.recent_checks.map(result => (0,jsx_runtime.jsxs)("li", { children: [formatTime(result.finished_at || result.started_at), " \u00B7 ", checkText[result.state], " \u00B7 ", result.budget.used, "/", result.budget.limit, " ", budgetUnit(result.budget.accounting), " \u00B7 ", result.adapter_version] }, result.id)) })] })] })] })] })] });
 }
 
 ;// CONCATENATED MODULE: ./app/(gr)/_components/popover.ts

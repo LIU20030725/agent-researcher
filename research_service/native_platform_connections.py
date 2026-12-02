@@ -15,7 +15,7 @@ from . import native_mediacrawler as media
 from .native_media_login import BrowserLoginError, MediaLoginWindows
 from .native_patents import OPSConfig
 from . import native_platform_credentials as credentials
-from .native_platform_checks import PROBES, PlatformProbe, probe_definition
+from .native_platform_checks import PROBES, PlatformProbe, ProbeDefinition, probe_definition
 from . import native_douyin_browser
 from .native_platform_config import use_platform_configurations
 from .patents_public import PublicPatentConfig
@@ -47,12 +47,12 @@ MANAGED = {
 
 SETUP = {
     'web': '公开网页使用当前模型入口支持的检索方式。平台页无法独立测试模型侧搜索。',
-    'bilibili': '原生研究当前使用已固定版本的 MediaCrawler 和平台专用授权会话。由后台部署配置 RESEARCH_MEDIACRAWLER_CONFIG；应用尚无官方会话接管。',
-    'xiaohongshu': '由后台通过 RESEARCH_MEDIACRAWLER_CONFIG 配置固定版本的 MediaCrawler 与平台专用授权会话。应用尚无可验证的网页登录交接。可在方案中提供公开资料。',
+    'bilibili': '准备 MediaCrawler 运行环境后，在设置打开独立登录窗口，完成网页登录，再分别核对会话和搜索检测。',
+    'xiaohongshu': '准备 MediaCrawler 运行环境后，在设置打开独立登录窗口，完成网页登录，再分别核对会话和搜索检测。',
     'zhihu': '在调研平台登录知乎并检测账号会话，或手动导入自己的会话。',
     'x': '在常用浏览器登录 X，再按表单说明提交当前会话。',
-    'youtube': 'YouTube 使用匿名路线。可点击「检测平台能力」测试公开搜索和简介。',
-    'github': '公开仓库、Issue 和 Release 使用匿名 REST。Discussion 使用已配置的最小权限令牌，从后台文件引用读取。',
+    'youtube': '安装固定版 yt-dlp 后即可匿名连接。点击「检测平台能力」分别核对搜索和公开视频简介。如果已有可用的本机 HTTP 代理，可通过 RESEARCH_YOUTUBE_PROXY 指定。',
+    'github': '公开仓库、README、Issue 和 Release 可匿名使用。需要搜索或读取 Discussions 时，再填写有权访问目标仓库的 GitHub 令牌。',
     'google_patents': '公开搜索与单篇摘要、权利要求，不需要账号。后台已有的可选代理仍由部署方维护。',
     'epo_ops': '在 EPO 官方门户注册免费账号并准备已授权的应用凭据，由后台配置文件引用指定。接口验证消耗免费请求额度。',
     'douyin': '在抖音开放平台确认应用获批 aweme.dy.video_search，后台提供有效 client token、设备标识和配额确认。只读搜索与基础信息。',
@@ -278,7 +278,10 @@ class PlatformConnections:
         with self.store.lock:
             check = self._latest(platform, 'check') if probe else None
             login = self._latest(platform, 'login') if route and route.official_url else None
-            if not self._current(check, record, reference_revision) or check['adapter_version'] != probe.adapter_version:
+            session_check = (platform in media.SESSION_IMPORTS and check
+                             and check['adapter_version'] == 'mediacrawler-session-v1'
+                             and set(check.get('capabilities', {})) == {'session'})
+            if not self._current(check, record, reference_revision) or (check['adapter_version'] != probe.adapter_version and not session_check):
                 check = None
             active = check and check['state'] == 'checking'
             fresh = check and check['state'] == 'completed' and self._fresh(check)
@@ -310,6 +313,10 @@ class PlatformConnections:
             declared.update({key: {'state': 'checking'} for key in probe.capabilities})
         elif check:
             declared.update(check['capabilities'])
+            search = check['capabilities'].get('search')
+            checked_by_search = {'github': 'repositories', 'youtube': 'video_metadata'}.get(row['id'])
+            if search and checked_by_search and checked_by_search in declared:
+                declared[checked_by_search] = search
         return declared
 
     def detail(self, platform):
@@ -469,9 +476,9 @@ class PlatformConnections:
     async def _verify_media_session(self, platform, runtime, session):
         if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
             raise ConnectionError('platform_check_daily_limit', 429)
-        definition = PROBES[platform]
+        definition = ProbeDefinition('账号会话', 'mediacrawler-session-v1', 1, ('session',), 'tool_operations')
         operations = []
-        probe = PlatformProbe(platform, operations.append)
+        probe = PlatformProbe(platform, operations.append, definition=definition)
         started = now()
         try:
             with use_platform_configurations({platform: {**runtime, 'session_state': session}}):

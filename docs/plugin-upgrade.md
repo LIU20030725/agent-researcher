@@ -1,6 +1,6 @@
 # 本地原生插件升级准备
 
-插件版本 0.2.3，显示名 Agent Researcher，简介「跨平台调研与可视化报告」；生成的 marketplace 名为 `research-codex-prepared`，与仓库旧 `research-codex-local` 区分。内部 ID 仍为 `codex-research-local`。不要同时启用旧、新两个实例。
+插件版本 0.2.22，显示名 Agent Researcher，生成的本地 marketplace 名为 `research-codex-prepared`。内部 ID 为 `codex-research-local`。新包内置[平台连接指南](../skills/research/references/platform-setup.md)和一次性 MediaCrawler 准备脚本；已有配置可以复用。
 
 `scripts/package_plugin.py` 只生成源码审阅快照，**不是已验证安装包**。MCP 实际运行所选 checkout 的 Python，不运行包内 `source/` 快照。已安装 cache 0.1.0 不会因为仓库源码或版本号变化自动更新。
 

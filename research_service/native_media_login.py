@@ -18,7 +18,7 @@ COOKIE_SCOPE = {
 REQUIRED_COOKIES = {
     'bilibili': {'SESSDATA'}, 'xiaohongshu': {'web_session', 'a1'}, 'zhihu': {'z_c0', 'd_c0'},
 }
-LIFETIME = timedelta(minutes=5)
+LIFETIME = timedelta(minutes=15)
 
 
 class BrowserLoginError(ValueError):
@@ -73,6 +73,7 @@ class MediaLoginWindows:
                 env = {key: value for key, value in os.environ.items() if key.upper() in {
                     'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'PATH', 'USERPROFILE', 'LOCALAPPDATA',
                     'APPDATA', 'SYSTEMDRIVE', 'PROGRAMFILES', 'PROGRAMFILES(X86)', 'PROGRAMW6432',
+                    'USERNAME', 'PATHEXT',
                 }}
                 process = await asyncio.create_subprocess_exec(
                     python, '-m', 'research_service.native_media_login', platform, *([browser] if browser else []),
@@ -148,15 +149,22 @@ async def _browser_main(platform, channel=None):
 
     url, names = COOKIE_SCOPE[platform]
     async with async_playwright() as playwright:
+        async def launch(selected):
+            # Dedicated application profile, never the user's daily browser profile.
+            profile = ROOT / 'state' / 'platform-browser-profiles' / platform / selected
+            profile.mkdir(parents=True, exist_ok=True)
+            return await playwright.chromium.launch_persistent_context(
+                str(profile), channel=selected, headless=False, timeout=15000,
+                accept_downloads=False, no_viewport=True, locale='zh-CN',
+                timezone_id='Asia/Shanghai')
         try:
-            browser = await playwright.chromium.launch(channel=channel or 'chrome', headless=False, timeout=8000)
+            context = await launch(channel or 'chrome')
         except Error:
             if channel is not None:
                 raise
-            browser = await playwright.chromium.launch(channel='msedge', headless=False, timeout=8000)
+            context = await launch('msedge')
         try:
-            context = await browser.new_context(accept_downloads=False)
-            page = await context.new_page()
+            page = context.pages[0] if context.pages else await context.new_page()
             # Announce the window before waiting on the site's network.
             _send({'ready': True})
             try:
@@ -167,9 +175,10 @@ async def _browser_main(platform, channel=None):
                 cookies = {row['name']: row['value'] for row in await context.cookies([url])
                            if row['name'] in names and row['value']}
                 required = REQUIRED_COOKIES[platform]
-                _send({'session': validate_session({'cookies': cookies}, platform) if required <= cookies.keys() else None})
+                user_agent = await page.evaluate('navigator.userAgent')
+                _send({'session': validate_session({'cookies': cookies, 'user_agent': user_agent}, platform) if required <= cookies.keys() else None})
         finally:
-            await browser.close()
+            await context.close()
 
 
 if __name__ == '__main__':

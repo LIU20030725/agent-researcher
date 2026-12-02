@@ -261,7 +261,10 @@ class _XHTTP:
                     self.bytes += len(chunk)
                     if len(body) > 2_000_000 or self.bytes > 8_000_000:
                         raise SourceError('blocked', 'X response size bound reached.')
-                return Response(httpx.Response(raw.status_code, headers=raw.headers, content=bytes(body), request=raw.request))
+                # aiter_bytes already decoded Content-Encoding; do not decode twice.
+                decoded_headers = {key: value for key, value in raw.headers.items()
+                                   if key.lower() not in ('content-encoding', 'content-length')}
+                return Response(httpx.Response(raw.status_code, headers=decoded_headers, content=bytes(body), request=raw.request))
         except httpx.RequestError:
             self.failure = SourceError('network_error', 'X request failed; no retry.')
             raise self.failure from None
