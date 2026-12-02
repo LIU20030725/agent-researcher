@@ -633,7 +633,8 @@ async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
         visuals = native_visuals.bundle(task_id)
         if visuals:
             images = []  # An explicit visual edition selects its figures; do not append a second cache gallery.
-        data = await render_saved_pdf(report, task['plan']['query'], task['sources'], images, visuals=visuals)
+        data = await render_saved_pdf(report, task['plan']['query'], task['sources'], images, visuals=visuals,
+                                      language=task['plan'].get('language', 'chinese'))
     except PDFExportError as exc:
         raise HTTPException(422, str(exc)) from None
     return Response(data, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="research-{task_id}.pdf"',

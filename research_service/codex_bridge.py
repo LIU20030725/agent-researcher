@@ -36,7 +36,7 @@ async def verify_version(binary):
         if process.returncode is None:
             process.kill()
             await process.wait()
-    if process.returncode != 0 or version.decode().strip() not in ('codex-cli 0.153.4', 'codex-cli 0.172.0'):
+    if process.returncode != 0 or version.decode().strip() not in ('codex-cli 0.153.4', 'codex-cli 0.172.0', 'codex-cli 0.173.0'):
         raise CodexError('codex_version_unverified')
 
 

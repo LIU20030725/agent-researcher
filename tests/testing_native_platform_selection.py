@@ -14,6 +14,7 @@ from research_service.native_drafts import CreateNativeDraft, NativeDrafts, Upda
 from research_service.native_platforms import platform_status
 from research_service.native_research import NativePlan, NativeResearch, plan_hash
 from research_service.native_worker import execute
+from research_service.bilibili import SourceError
 from research_service.storage import Store
 
 
@@ -110,6 +111,23 @@ class PlatformSelection(unittest.TestCase):
             self.run_worker([], context=context_request([[saved(WEB_URL, 'web', 'Excluded evidence')]]),
                             client=no_dispatch, web=no_dispatch)
         self.assertFalse(any(event['event'] in ('source_started', 'model_started', 'source') for event in ctx['events']))
+
+    def test_repeated_url_gets_one_accounted_retry_for_temporary_network_failure(self):
+        read_attempts = []
+
+        class IntermittentWeb(Web):
+            async def fetch(self, url, query):
+                read_attempts.append(url)
+                if len(read_attempts) == 1:
+                    raise SourceError('network_error', 'Temporary fixture network failure.')
+                return await super().fetch(url, query)
+
+        result = self.run_worker(['web'], web=IntermittentWeb)
+        self.assertEqual(read_attempts, [WEB_URL, WEB_URL])
+        self.assertEqual([source['url'] for source in result['sources']], [WEB_URL])
+        self.assertEqual(sum(event['event'] == 'source_read_retry' for event in ctx['events']), 1)
+        self.assertEqual(sum(event['event'] == 'source_started' and event.get('operation') == 'read'
+                             for event in ctx['events']), 2)
 
     def test_general_web_ignores_named_unselected_domains_and_counts_hits(self):
         result = self.run_worker(['web'])

@@ -11,6 +11,8 @@ class VersionCompatibility(unittest.TestCase):
         for version, accepted in [
             ('codex-cli 0.153.4', True),
             ('codex-cli 0.172.0', True),
+            ('codex-cli 0.173.0', True),
+            ('codex-cli 0.173.1', False),
             ('codex-cli 0.172.0-alpha.1', False),
             ('codex-cli 0.172.1', False),
             ('codex-cli 0.153.40', False),

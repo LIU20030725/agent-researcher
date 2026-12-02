@@ -14,7 +14,7 @@ const emptyId = '6'.repeat(32);
 const planHash = 'a'.repeat(64);
 const platform = (id, label, state, extra = {}) => ({
   id, label, category: '离线平台', state, implemented: true, verified: false,
-  content_scope: '离线样例材料', note: '由本机配置维护。', ...extra,
+  capabilities: {}, content_scope: '离线样例材料', note: '由本机配置维护。', ...extra,
 });
 const platforms = [
   platform('web', '公开网页', 'ready_unverified'),
@@ -91,6 +91,7 @@ async function main() {
         return badInventory ? reply({}, 503) : reply({platforms, network_checked: false, checked_at: ''});
       }
       if (path === '/api/native/drafts/' + draftId && method === 'GET') return reply(draft);
+      if (path.endsWith('/turns') && method === 'GET') return reply({turns: []});
       if (path === '/api/native/drafts/' + blockedId) return reply({...draft, draft_id: blockedId, plan: {...draft.plan, sources: ['youtube']}});
       if (path === '/api/native/drafts/' + emptyId) return reply({...draft, draft_id: emptyId, plan: {...draft.plan, sources: []}, manual_fields: ['sources']});
       if (path === '/api/native/drafts/' + draftId + '/update' && method === 'POST') {
@@ -199,7 +200,7 @@ async function main() {
         const details = page.locator('#native-report-coverage');
         assert.equal(await details.evaluate(element => element.open), true);
         assert.match(await page.evaluate(() => document.activeElement.textContent), /来源覆盖/);
-        const text = label => details.getByRole('listitem').filter({hasText: label}).textContent();
+        const text = label => details.getByRole('listitem').filter({has: page.getByText(label, {exact: true})}).textContent();
         assert.match(await text('公开网页'), /正文引用 1 条/);
         assert.match(await text('公开网页'), /候选 2 条 · 新增或升级证据 1 条/);
         assert.match(await text('arXiv'), /有已完成的检索.*正文引用 0 条/);

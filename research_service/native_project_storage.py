@@ -114,7 +114,8 @@ def snapshot(native, node, task, destination):
         raise StorageError('storage_report_unavailable')
     if len(report.encode('utf-8')) > 2_000_000:
         raise StorageError('storage_report_too_large')
-    plan_keys = ('query','purpose','region','date_from','date_to','hard_conditions','exclusions','outline','outline_tree','sources','report_type','language')
+    plan_keys = ('query','purpose','region','date_from','date_to','hard_conditions','exclusions','outline','outline_tree',
+                 'sources','report_type','language','research_role','role_focus')
     plan = {key: task['plan'][key] for key in plan_keys if key in task['plan']}
     source_keys = ('title','platform','content','read_depth','published_at','retrieved_at')
     sources = []

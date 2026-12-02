@@ -9,6 +9,8 @@ class NativeSourceUnavailable(CodexError):
 
 
 PUBLIC_CODES = frozenset({
+    'codex_version_unverified', 'codex_not_installed', 'native_config_unverified',
+    'native_tools_unverified', 'chatgpt_login_required',
     'native_search_results_unavailable', 'native_search_not_observed', 'native_invalid_search_output',
     'native_transport_stopped', 'native_turn_failed', 'native_turn_timeout', 'native_tools_not_isolated',
     'native_unexpected_tool_activity', 'native_input_too_large', 'codex_quota_exhausted',

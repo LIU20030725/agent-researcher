@@ -7,7 +7,13 @@ export type NativeImageInventory = {candidates: NativeImageCandidate[]; requests
 export type CachedNativeImage = NativeImageRequest & {localUrl: string; sourceTitle: string};
 const id = (value: unknown, length: number) => typeof value === 'string' && new RegExp('^[a-f0-9]{' + length + '}$').test(value);
 export function boundImageCandidates(sources: NativeSource[], inventory: NativeImageInventory): NativeImageCandidate[] {
-  return inventory.candidates.filter(candidate => id(candidate.asset_id, 64) && publicSourceUrl(candidate.url) && publicSourceUrl(candidate.source_url) && sources.some(source => source.platform === 'web' && typeof source.content === 'string' && !!source.content && source.document_id === candidate.document_id && [source.url, source.representative_url, ...(Array.isArray(source.aliases) ? source.aliases : [])].includes(candidate.source_url)));
+  return inventory.candidates.filter(candidate =>
+    id(candidate.asset_id, 64) && publicSourceUrl(candidate.url) && publicSourceUrl(candidate.source_url) &&
+    sources.some(source =>
+      (source.platform === 'web' || source.extraction_backend === 'web') &&
+      typeof source.content === 'string' && !!source.content &&
+      source.document_id === candidate.document_id &&
+      [source.url, source.representative_url, ...(Array.isArray(source.aliases) ? source.aliases : [])].includes(candidate.source_url)));
 }
 export function cachedNativeImages(taskId: string, sources: NativeSource[], inventory: NativeImageInventory): CachedNativeImage[] {
   if (!id(taskId, 32)) return [];

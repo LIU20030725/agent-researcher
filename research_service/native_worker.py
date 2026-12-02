@@ -116,7 +116,10 @@ def source_error_details(exc, adapter=None):
         result['error_code'] = exc.status
         result['error_message'] = re.sub(r'[\x00-\x1f\x7f]', ' ', exc.message)[:300]
         match = re.search(r'HTTP (\d{3})', exc.message)
-        if match:
+        status = getattr(exc, 'http_status', None)
+        if type(status) is int and 100 <= status <= 599:
+            result['http_status'] = status
+        elif match:
             result['http_status'] = int(match.group(1))
         if getattr(exc, 'phase', None):
             result['failure_phase'] = exc.phase
@@ -302,6 +305,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
 
 
     cache, page_cache, adapter_cache = {}, {}, {}
+    transient_page_failures = set()
     blocked_platforms = {}
     publication_identities = {source['publication_number']: source['url'] for source in sources.values() if source.get('publication_number')}
     for reused in sources.values():
@@ -530,6 +534,8 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                         cached_urls.add(cached_page['url'])
                                     continue
                                 await gate.wait()
+                                if page_key in transient_page_failures:
+                                    event('source_read_retry', platform=platform, url=url, reason='previous_network_error')
                                 event('source_started', platform=platform, query=query, operation='read', url=url)
                                 adapter = None
                                 try:
@@ -548,7 +554,10 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                         else 'codex_search_suggested_url_verified_by_public_http')
                                 except Exception as exc:
                                     # An excerpt remains an excerpt, never claim fetched full text.
-                                    page_cache[page_key] = None
+                                    if isinstance(exc, SourceError) and exc.status == 'network_error' and page_key not in transient_page_failures:
+                                        transient_page_failures.add(page_key)
+                                    else:
+                                        page_cache[page_key] = None
                                     event('source_read_failed', platform=platform, url=url, **source_error_details(exc, adapter))
                                     event('source_candidate', platform=platform, url=url, title=row['title'],
                                           read_depth='unverified_search_excerpt', excerpt=row['snippet'])
@@ -764,6 +773,10 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
 
             def generate_report_introduction(self, *args, **kwargs):
                 return self.original.generate_report_introduction(*args, **kwargs) + '\n' + report_brief_guidance
+
+            def generate_subtopic_report_prompt(self, *args, **kwargs):
+                from .native_report_quality import presentation_instructions
+                return self.original.generate_subtopic_report_prompt(*args, **kwargs) + '\n' + presentation_instructions()
 
             def pretty_print_docs(self, docs, top_n=None):
                 prepared, restored = [], set()

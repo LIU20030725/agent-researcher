@@ -17,6 +17,10 @@ export function nativeFailure(event:NativeRecord){
  return codes[code]||(event.http_status===429?'平台限流':event.http_status===403?'访问受限':event.http_status===404?'页面不存在':event.error==='TimeoutError'?'请求超时':'请求未完成，原因未记录');
 }
 export function nativeModelFailure(code:unknown):{message:string;detail?:string}{
+ if(code==='codex_version_unverified')return {message:'本机 Codex CLI 版本尚未通过研究兼容校验'};
+ if(code==='codex_not_installed')return {message:'未找到本机 Codex CLI'};
+ if(code==='chatgpt_login_required')return {message:'需要先连接已登录 ChatGPT 的 Codex'};
+ if(code==='native_config_unverified'||code==='native_tools_unverified')return {message:'Codex 研究配置或工具隔离校验未通过'};
  if(code==='report_missing_core_answer')return {message:'报告缺少对核心问题的回答，未保存为完整报告'};
  const messages:Record<string,string>={research_no_usable_sources:'未获得可用资料，请查看来源记录',selected_platforms_unavailable:'所选平台均未接入或不可用',api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',empty_model_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理',api_unknown_finish_reason:'模型返回了未知结束状态',api_content_filtered:'模型输出被接口过滤',api_unexpected_tool_call:'模型返回了不支持的工具调用',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效',native_transport_stopped:'模型连接已停止',native_turn_failed:'Codex 模型执行失败',codex_quota_exhausted:'Codex 额度不足，研究已停止',native_tools_not_isolated:'模型工具隔离检查未通过，研究已停止',native_unexpected_tool_activity:'检测到未授权工具活动，研究已停止',native_input_too_large:'研究输入超过模型处理范围',native_worker_failed:'研究进程执行失败',native_worker_incomplete:'研究进程结束，但未生成完整报告',native_worker_cleanup_failed:'研究进程未能正常结束',outline_guidance_missing:'研究提纲规范文件不可用'};
  if(typeof code==='string'&&messages[code])return {message:messages[code]};

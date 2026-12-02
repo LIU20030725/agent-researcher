@@ -22,6 +22,18 @@ QUANTITATIVE_THRESHOLD = re.compile(r'(?:定量|量化)阈值|quantitative thres
 QUANTITATIVE_VALUE = re.compile(r'(?:达到|超过|低于|高于|不少于|不超过|至少|最多|[≥≤<>]=?|at least|at most)\s*\d|\d\s*%', re.I)
 EVIDENCE_GAP = re.compile(r'资料不足|证据不足|暂无|尚无|待核|待定|待验证|待补|未(?:记录|披露|取得|给出)|'
                           r'无法(?:确认|判断|比较|估计)|\b(?:unknown|unavailable|insufficient|not (?:reported|disclosed)|tbd)\b', re.I)
+TABLE_REQUEST = re.compile(r'用.{0,16}表格|提供.{0,16}表格|表格呈现|\b(?:use|include|provide)\b.{0,32}\btable\b', re.I)
+
+
+def presentation_instructions():
+    return (
+        'Use distinct prose paragraphs separated by a blank Markdown line, one main idea per paragraph. '
+        'Put substantive side-by-side comparisons in a Markdown table inside the matching confirmed chapter. '
+        'Use short column headings and cite original evidence beside the relevant rows. For missing values '
+        'identify the exact evidence gap. Do not invent numbers or substitute a table of links for a decision table. '
+        'Use a source-linked research-diagram only when the available evidence supports the relationships. '
+        'Do not invent or hotlink Markdown images. Verified source images are attached separately.\n'
+    )
 
 
 def brief_instructions(language):
@@ -37,6 +49,7 @@ def brief_instructions(language):
         'decision or verification and what its result would resolve. In the confirmed chapters, directly address '
         'each named comparison option and explicit deliverable. Cite the supporting original in the relevant '
         'paragraph or table row. State evidence gaps at the specific requirement they affect. Do not use placeholders.\n'
+        + presentation_instructions()
     )
 
 
@@ -263,6 +276,7 @@ def assess_report_quality(report, plan, sources):
     appendix, body_citations, warnings = None, [], set()
     passages, heading_index, passage_heading = [], -1, (-1, '')
     table_header, row_cells, row_citations, quote_depth = [], [], [], 0
+    has_body_table = False
 
     def record_passage(text, citations):
         text = _normalized(text)
@@ -304,6 +318,7 @@ def assess_report_quality(report, plan, sources):
             if not table_header:
                 table_header = row_cells
             else:
+                has_body_table = True
                 record_passage(' ｜ '.join(f'{column}：{cell}' if column else cell
                                          for column, cell in zip(table_header, row_cells) if cell), row_citations)
         if token.type != 'inline' or tokens[index - 1].type == 'heading_open':
@@ -335,6 +350,9 @@ def assess_report_quality(report, plan, sources):
     labels = BRIEF_LABELS[plan['language']]
     rows, placeholders, brief_cited, other_bullets = _opening_brief(tokens, canonical, labels)
     issues, blocker = [], None
+    requests = [plan.get('query', ''), plan.get('purpose', ''), *plan.get('hard_conditions', [])]
+    if any(TABLE_REQUEST.search(value) for value in requests) and not has_body_table:
+        issues.append('report_requested_table_missing')
     if not tokens or tokens[0].type != 'heading_open' or tokens[0].tag != 'h1':
         issues.append('report_title_missing')
     has_answer = any(label in labels[:2] and label not in placeholders for label in rows)

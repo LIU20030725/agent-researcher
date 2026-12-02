@@ -39,6 +39,17 @@ BODY = '''
 
 
 class ReportQualityChecks(unittest.TestCase):
+    def test_confirmation_with_table_requirement_needs_review_when_table_is_missing(self):
+        plan = {**OUTLINE, 'purpose': '使用有来源的表格呈现选型比较'}
+        quality, blocker = assess_report_quality(LEAD + BODY, plan, RETAINED)
+        self.assertIsNone(blocker)
+        self.assertIn('report_requested_table_missing', quality['issues'])
+        table = f'\n\n| 选项 | 证据 |\n| --- | --- |\n| 型号甲 | [原文]({SOURCE}) |\n'
+        quality, _ = assess_report_quality(LEAD + BODY + '\n## 参考文献\n' + table, plan, RETAINED)
+        self.assertIn('report_requested_table_missing', quality['issues'])
+        quality, _ = assess_report_quality(LEAD + BODY + table, plan, RETAINED)
+        self.assertNotIn('report_requested_table_missing', quality['issues'])
+
     def test_procurement_brief_exact_outline_and_alias(self):
         report = LEAD + BODY + f'\n## 参考文献\n\n[附录]({APPENDIX_ONLY})\n'
         quality, blocker = assess_report_quality(report, OUTLINE, RETAINED)

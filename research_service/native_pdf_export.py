@@ -20,7 +20,7 @@ def _url(value):
   return value if parsed.scheme in ('https','http') and parsed.hostname and not parsed.username and not parsed.password else None
  except (ValueError,TypeError):return None
 
-def render_native_pdf(report, title, sources, images=(), visuals=()):
+def render_native_pdf(report, title, sources, images=(), visuals=(), language='chinese'):
  if not isinstance(report,str) or not report.strip() or len(report.encode('utf-8'))>MAX_REPORT:raise PDFExportError('invalid_report_size')
  if not isinstance(title,str) or len(title)>2000 or not isinstance(sources,list) or len(sources)>500:raise PDFExportError('invalid_report_metadata')
  import markdown
@@ -47,6 +47,10 @@ def render_native_pdf(report, title, sources, images=(), visuals=()):
   tag.attrs={}
   if href:tag['href']=href
  mark_report_notes(soup)
+ diagram_placeholders={f'NATIVE_PDF_DIAGRAM_{index}' for index in range(len(diagrams))}
+ for paragraph in soup.find_all('p', recursive=False):
+  if paragraph.get_text() not in diagram_placeholders and 'native-report-note' not in paragraph.get('class', []):
+   paragraph['class']=['native-report-paragraph']
  number_soup_headings(soup,title)
  source_rows=[];known=set()
  for source in sources:
@@ -95,7 +99,8 @@ def render_native_pdf(report, title, sources, images=(), visuals=()):
   diagram_html=diagram_html.replace('<p>NATIVE_PDF_DIAGRAM_'+str(index)+'</p>',figure)
  body='<h1>' +html.escape(title)+'</h1>'+diagram_html+(''.join(figures) if not visuals else '')+'<h2>资料来源</h2><ol class="source-list">'+''.join(source_rows)+'</ol>'
  css='body {font-family:sans-serif;font-size:11pt;line-height:1.6;color:#2c251f;background:#fffdf7} h1{font-size:22pt} h2{font-size:17pt} a{color:#8b3e2e} table{border-collapse:collapse;width:100%} th,td{border:1px solid #cfc5b4;padding:5px} pre{white-space:pre-wrap;font-size:9pt} img{max-width:100%} blockquote{border-left:2px solid #b59b7e;padding-left:10px} .native-citation,figcaption,.source-list{font-size:9.5pt;color:#6f665d} figcaption a,.source-list a{font-size:9.5pt;color:#6f665d} figure{margin:14pt 0}'
- story=pymupdf.Story(html=body,user_css=css+NUMBERED_REPORT_CSS+REPORT_NOTE_CSS,archive=archive)
+ paragraphs='.native-report-paragraph{margin:9pt 0 11pt}' + ('.native-report-paragraph{text-indent:2em}' if language == 'chinese' else '')
+ story=pymupdf.Story(html=body,user_css=css+paragraphs+NUMBERED_REPORT_CSS+REPORT_NOTE_CSS,archive=archive)
  def rect(number,filled):
   if number>=MAX_PAGES:raise PDFExportError('pdf_page_limit')
   return pymupdf.Rect(0,0,595,842),pymupdf.Rect(48,48,547,794),None

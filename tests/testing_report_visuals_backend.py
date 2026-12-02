@@ -99,8 +99,8 @@ async def verify():
             html = render_html(report, 'Report', task['sources'], [], visuals=bundle)
             soup = BeautifulSoup(html, 'html.parser')
             assert len(soup.select('figure[data-report-visual]')) == 2
-            assert soup.select('figure')[0].find_previous('h1').text == 'Overview'
-            assert soup.select('figure')[1].find_previous('h1').text == 'Comparison'
+            assert soup.select('figure')[0].find_previous('h1')['data-native-heading-raw'] == 'Overview'
+            assert soup.select('figure')[1].find_previous('h1')['data-native-heading-raw'] == 'Comparison'
             assert not soup.select('script') and '.native-citation' in html and soup.select('a.native-citation')
             assert all(img['src'].startswith('data:image/png;base64,') for img in soup.select('img'))
             pdf = render_native_pdf(report, 'Report', task['sources'], visuals=bundle)

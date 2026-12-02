@@ -166,7 +166,8 @@ async def verify(a):
         figures = soup.select('figure[data-report-visual]')
         assert len(figures) == 2
         assert soup.find('h1').find_next_sibling()['data-report-visual'] == saved['items'][0]['visual_id']
-        detail = next(h for h in soup.find_all('h2') if h.get_text() == 'Detail')
+        detail = soup.find('h2', attrs={'data-native-heading-raw': 'Detail'})
+        assert detail is not None
         assert detail.find_next('figure')['data-report-visual'] == saved['items'][1]['visual_id']
         assert all(img['src'].startswith('data:image/png;base64,') for img in soup.select('img'))
         assert all(a.get('href') == source_url for f in figures for a in f.select('figcaption a'))
