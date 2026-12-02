@@ -104,7 +104,10 @@ async def verify(database):
 
         class Pool:
             def __init__(self, path, **kwargs):
-                assert path == str(database) and kwargs == {'raise_when_no_account': True, 'wait_timeout': 0}
+                if path == ':memory:':
+                    assert not kwargs
+                else:
+                    assert path == str(database) and kwargs == {'raise_when_no_account': True, 'wait_timeout': 0}
 
             async def get_for_queue(self, queue):
                 pool_calls.append(('acquire', queue))
@@ -135,11 +138,14 @@ async def verify(database):
         with patch.object(twscrape, 'AccountsPool', Pool), patch.object(tools, '_XHTTP', XHTTP), patch.object(twscrape.xclid, 'load_keys', signing), patch('twscrape.telemetry.capture', side_effect=AssertionError('telemetry forbidden')):
             search = await tools.run_x({'operation': 'search', 'query': 'fixture', 'limit': 1, 'accounts_db': str(database)})
             detail = await tools.run_x({'operation': 'fetch', 'id': '12345', 'accounts_db': str(database)})
+            pasted = await tools.run_x({'operation': 'search', 'query': 'fixture', 'limit': 1,
+                                        'cookies': {'auth_token': 'AUTH_SECRET_SENTINEL', 'ct0': 'CSRF_SECRET_SENTINEL'}})
         assert search[0]['text'] == detail['text'] == 'Synthetic parsed post'
         assert search[0]['url'] == tweet['url'] and detail['author'] == 'fixture'
-        assert len(x_http_calls) == 4 and sum('/i/api/graphql/' in url for url, _ in x_http_calls) == 2
+        assert pasted == search
+        assert len(x_http_calls) == 6 and sum('/i/api/graphql/' in url for url, _ in x_http_calls) == 3
         assert sum(item[0] == 'acquire' for item in pool_calls) == 2
-        assert 'SECRET_SENTINEL' not in json.dumps([search, detail])
+        assert 'SECRET_SENTINEL' not in json.dumps([search, detail, pasted])
         checks.append('real twscrape raw query/parser follows one GQL page without login rotation or leaked session data')
 
         network_requests = []

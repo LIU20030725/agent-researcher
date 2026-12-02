@@ -13,6 +13,10 @@ from .native_mediacrawler import ROOT, MAX_SESSION_BYTES, SESSION_IMPORTS, valid
 COOKIE_SCOPE = {
     'bilibili': ('https://www.bilibili.com/', {'SESSDATA', 'buvid3', 'buvid4'}),
     'xiaohongshu': ('https://www.xiaohongshu.com/', {'web_session', 'a1'}),
+    'zhihu': ('https://www.zhihu.com/', {'z_c0', 'd_c0'}),
+}
+REQUIRED_COOKIES = {
+    'bilibili': {'SESSDATA'}, 'xiaohongshu': {'web_session', 'a1'}, 'zhihu': {'z_c0', 'd_c0'},
 }
 LIFETIME = timedelta(minutes=5)
 
@@ -162,7 +166,7 @@ async def _browser_main(platform, channel=None):
             while await asyncio.to_thread(sys.stdin.buffer.readline) == b'capture\n':
                 cookies = {row['name']: row['value'] for row in await context.cookies([url])
                            if row['name'] in names and row['value']}
-                required = {'web_session', 'a1'} if platform == 'xiaohongshu' else {'SESSDATA'}
+                required = REQUIRED_COOKIES[platform]
                 _send({'session': validate_session({'cookies': cookies}, platform) if required <= cookies.keys() else None})
         finally:
             await browser.close()

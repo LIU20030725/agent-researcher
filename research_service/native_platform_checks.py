@@ -8,6 +8,7 @@ from .native_github_content import NativeGitHub, _token
 from .native_mediacrawler import NativeMediaCrawler, SESSION_IMPORTS
 from .native_patents import NativeGooglePatents, NativeOPS
 from .native_youtube import NativeYouTube
+from .native_x import NativeX
 from .openalex_public import OpenAlexPublic
 
 
@@ -29,6 +30,7 @@ PROBES = {
     'epo_ops': ProbeDefinition('robot gripper', 'epo-ops-3.2', 6, ('search', 'abstract', 'claims', 'description')),
     'douyin': ProbeDefinition('机器人', 'douyin-official-search-v1', 1, ('search', 'metadata')),
     'youtube': ProbeDefinition('Me at the zoo', 'yt-dlp-2026.11.23', 2, ('search', 'description'), 'tool_operations'),
+    'x': ProbeDefinition('from:nasa Artemis', 'twscrape-0.21.1', 1, ('search',), 'tool_operations'),
 }
 
 REASON = {
@@ -156,3 +158,5 @@ class PlatformProbe:
                 self.result('metadata', bool(rows))
         elif self.platform == 'youtube':
             await self.search_and_detail(NativeYouTube(runner=self.youtube_runner), 'description')
+        elif self.platform == 'x':
+            await self.attempt('search', lambda: self.single('search', lambda: NativeX().search(self.definition.query, limit=1)), authorized=True)

@@ -1,7 +1,7 @@
 {
   "ui_revision": 6,
-  "sha256": "2418daf87cd9cfc3a7d09d7266e1994826ac4877bcd14f46f7db274cbed1eaef",
-  "bytes": 2402109,
+  "sha256": "093c1b16a2a901da740d312bb4b51983afa273eb98b5d313684e2d6f403d6ca4",
+  "bytes": 2405521,
   "modules": [
     "./mcp-app/index.tsx + 295 modules",
     "../../../frontend/node_modules/react/jsx-runtime.js",

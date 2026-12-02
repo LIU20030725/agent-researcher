@@ -33,6 +33,8 @@ class ConnectionRoute:
 MANAGED = {
     'bilibili': ConnectionRoute('mediacrawler_session', 'MediaCrawler · B 站', 'RESEARCH_MEDIACRAWLER_CONFIG'),
     'xiaohongshu': ConnectionRoute('mediacrawler_session', 'MediaCrawler · 小红书', 'RESEARCH_MEDIACRAWLER_CONFIG'),
+    'zhihu': ConnectionRoute('mediacrawler_session', 'MediaCrawler · 知乎', 'RESEARCH_MEDIACRAWLER_CONFIG'),
+    'x': ConnectionRoute('twscrape_session', 'twscrape · X 会话', 'RESEARCH_X_ACCOUNTS_DB'),
     'github': ConnectionRoute('official_api', 'GitHub Discussions 官方 GraphQL', 'RESEARCH_GITHUB_TOKEN_FILE',
                              'https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens'),
     'google_patents': ConnectionRoute('public_web', 'Google Patents 公开检索'),
@@ -46,9 +48,9 @@ SETUP = {
     'web': '公开网页使用当前模型入口支持的检索方式。平台页无法独立测试模型侧搜索。',
     'bilibili': '原生研究当前使用已固定版本的 MediaCrawler 和平台专用授权会话。由后台部署配置 RESEARCH_MEDIACRAWLER_CONFIG；应用尚无官方会话接管。',
     'xiaohongshu': '由后台通过 RESEARCH_MEDIACRAWLER_CONFIG 配置固定版本的 MediaCrawler 与平台专用授权会话。应用尚无可验证的网页登录交接。可在方案中提供公开资料。',
-    'zhihu': '由后台通过 RESEARCH_MEDIACRAWLER_CONFIG 配置固定版本的 MediaCrawler 与平台专用授权会话。应用尚无可验证的网页登录交接。可在方案中提供公开资料。',
-    'x': '当前适配器需要后台明确配置 RESEARCH_X_ACCOUNTS_DB 指向已有授权账号库；应用尚无官方授权交接。可在方案中提供公开资料。',
-    'youtube': '安装项目固定的 yt-dlp 可选依赖。匿名路线可检测公开搜索和简介，视频、字幕、评论与媒体下载均未接入。',
+    'zhihu': '在调研平台登录知乎并检测账号会话，或手动导入自己的会话。',
+    'x': '在常用浏览器登录 X，再按表单说明提交当前会话。',
+    'youtube': 'YouTube 使用匿名路线。可点击「检测平台能力」测试公开搜索和简介。',
     'github': '公开仓库、Issue 和 Release 使用匿名 REST。Discussion 使用已配置的最小权限令牌，从后台文件引用读取。',
     'google_patents': '公开搜索与单篇摘要、权利要求，不需要账号。后台已有的可选代理仍由部署方维护。',
     'epo_ops': '在 EPO 官方门户注册免费账号并准备已授权的应用凭据，由后台配置文件引用指定。接口验证消耗免费请求额度。',
@@ -75,6 +77,12 @@ def _read_legacy(platform):
             return None, None
     if platform == 'github':
         return external_token(), None
+    if platform == 'x':
+        from .native_social_tools import x_database
+        try:
+            return {'accounts_db': x_database()}, None
+        except SourceError:
+            return None, None
     if platform == 'google_patents':
         try:
             return asdict(PublicPatentConfig.from_env()), None

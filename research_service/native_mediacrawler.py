@@ -16,7 +16,8 @@ from .native_social_tools import ACCOUNTING, safe_text, failure_status
 PLATFORMS={'bilibili':('bilibili','BilibiliClient'),'douyin':('douyin','DouYinClient'),'xiaohongshu':('xhs','XiaoHongShuClient'),'zhihu':('zhihu','ZhiHuClient')}
 ROOT=Path(__file__).resolve().parents[1]
 SESSION_IMPORTS = {'bilibili': ('SESSDATA', 'https://www.bilibili.com/'),
-                   'xiaohongshu': ('web_session', 'https://www.xiaohongshu.com/explore')}
+                   'xiaohongshu': ('web_session', 'https://www.xiaohongshu.com/explore'),
+                   'zhihu': ('z_c0', 'https://www.zhihu.com/signin')}
 MAX_SESSION_BYTES = 65536
 
 
@@ -53,6 +54,8 @@ def validate_session(state, platform=None):
         raise ValueError('invalid session cookie')
     if platform and not cookies.get(SESSION_IMPORTS[platform][0], '').strip():
         raise ValueError('missing session for this platform')
+    if platform == 'zhihu' and not cookies.get('d_c0', '').strip():
+        raise ValueError('missing platform device cookie')
     if platform and any(not re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name)
                         or any(ord(c) < 32 or ord(c) > 126 for c in value) for name, value in cookies.items()):
         raise ValueError('invalid HTTP cookie')
@@ -94,7 +97,7 @@ def configuration_status(platform):
 
 async def run_mediacrawler(payload):
     process=job=None
-    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','TEMP','TMP','PATH','USERPROFILE','LOCALAPPDATA','APPDATA','SYSTEMDRIVE')}
+    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','WINDIR','TEMP','TMP','PATH','USERPROFILE','LOCALAPPDATA','APPDATA','SYSTEMDRIVE','USERNAME')}
     env.update(PYTHONUTF8='1',PYTHONIOENCODING='utf-8')
     try:
         kwargs={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
@@ -211,6 +214,8 @@ async def _client_operation(payload):
             allowed = {'api.bilibili.com': ('/x/web-interface/nav',)}
         elif platform == 'xiaohongshu':
             allowed = {'edith.xiaohongshu.com': ('/api/sns/web/v1/user/selfinfo',)}
+        elif platform == 'zhihu':
+            allowed = {'www.zhihu.com': ('/api/v4/me',)}
         else:
             raise SourceError('blocked', 'This MediaCrawler route has no session probe.')
     allowed_method = 'POST' if platform == 'xiaohongshu' and not authorization else 'GET'
@@ -243,10 +248,13 @@ async def _client_operation(payload):
         if platform == 'bilibili':
             data = await client.get('/x/web-interface/nav', enable_params_sign=False)
             authenticated = data.get('isLogin') if isinstance(data, dict) else None
-        else:
+        elif platform == 'xiaohongshu':
             data = await client.get('/api/sns/web/v1/user/selfinfo', params={})
             result = data.get('result') if isinstance(data, dict) else None
             authenticated = result.get('success') if isinstance(result, dict) else None
+        else:
+            data = await client.get('/api/v4/me')
+            authenticated = isinstance(data, dict) and bool(data.get('uid') and data.get('name'))
         if type(authenticated) is not bool:
             raise SourceError('failed', 'Unexpected MediaCrawler session response.')
         return authenticated

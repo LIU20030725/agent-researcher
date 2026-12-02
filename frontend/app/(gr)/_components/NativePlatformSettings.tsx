@@ -158,14 +158,16 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
     setBusy(action);
     try {
       const result = await platformRequest<T>(platform, path, body);
-      if (current.current !== platform) return;
+      if (current.current !== platform) return false;
       reloadAfterChange();
       await receive(result);
+      return true;
     } catch (failure) {
       if (current.current === platform) {
         setError((failure as Error).message);
         if (action.startsWith('browser-')) setLoadAttempt(value => value + 1);
       }
+      return false;
     } finally {
       if (current.current === platform) setBusy('');
     }
@@ -221,10 +223,10 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
     setNotice('登录已验证并保存。');
   }
 
-  function connectBilibiliSession(value: string) {
-    if (!connection || selected !== 'bilibili') return;
-    void change<ConnectionDetail>('session-paste', 'session-import', {
-      version: connection.version, session: {cookies: {SESSDATA: value}}, verify_first: true,
+  async function connectMediaSession(cookies: Record<string, string>) {
+    if (!connection || !sessionImport) return false;
+    return change<ConnectionDetail>('session-paste', 'session-import', {
+      version: connection.version, session: {cookies}, verify_first: true,
     }, receiveVerifiedLogin);
   }
 
@@ -283,7 +285,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           initiallyOpen={platformId === selected} onSave={saveAuthorization}/> : sessionImport ?
           <PlatformSessionImport key={selected} platform={selected} label={platform.label} setup={sessionImport}
             configured={platform.configuration_state === 'ready'} disabled={actionsDisabled} busy={busy} onImport={file => void importSession(file)}
-            onSession={connectBilibiliSession} onOpen={openBrowserLogin} onFinish={finishBrowserLogin} onCancel={cancelBrowserLogin}/> :
+            error={error} notice={notice} onSession={connectMediaSession} onOpen={openBrowserLogin} onFinish={finishBrowserLogin} onCancel={cancelBrowserLogin}/> :
           <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
         {!portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}

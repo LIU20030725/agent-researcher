@@ -8,6 +8,12 @@ $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $env:RESEARCH_DB = Join-Path $projectRoot 'state/canvas-045-live.sqlite3'
 $env:RESEARCH_SERVICE_URL = 'http://127.0.0.1:8774'
 $env:RESEARCH_UI_ORIGIN = 'http://127.0.0.1:3100'
+foreach ($setting in @('RESEARCH_MEDIACRAWLER_CONFIG', 'RESEARCH_YOUTUBE_PROXY', 'RESEARCH_X_PROXY', 'RESEARCH_X_ACCOUNTS_DB')) {
+    $userValue = [Environment]::GetEnvironmentVariable($setting, 'User')
+    if ($userValue -and -not [Environment]::GetEnvironmentVariable($setting, 'Process')) {
+        [Environment]::SetEnvironmentVariable($setting, $userValue, 'Process')
+    }
+}
 
 function Test-Backend {
     try {

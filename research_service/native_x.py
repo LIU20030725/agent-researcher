@@ -2,15 +2,25 @@
 import re
 from urllib.parse import urlsplit
 from .bilibili import SourceError
+from .native_platform_config import UNBOUND, bound_configuration
 from .storage import now
 from .native_social_tools import ACCOUNTING, configured_proxy, dependency_ready, run_social_tool, safe_text, x_database
+
+
+def session_configuration():
+    config = bound_configuration('x')
+    if config is UNBOUND:
+        config = {'accounts_db': x_database()}
+    if not config:
+        raise SourceError('unconfigured', 'An X session is required.')
+    return config
 
 
 def configuration_status():
     try:
         if not dependency_ready('twscrape'):
             raise SourceError('unconfigured', 'Pinned twscrape dependency is missing.')
-        x_database()
+        session_configuration()
         configured_proxy('x')
         status = 'unverified'
     except SourceError:
@@ -30,7 +40,7 @@ class NativeX:
     async def _run(self, operation, **fields):
         if not dependency_ready('twscrape'):
             raise SourceError('unconfigured', 'Pinned local twscrape dependency is unavailable.')
-        return await self.runner({'platform': 'x', 'operation': operation, 'accounts_db': x_database(),
+        return await self.runner({'platform': 'x', 'operation': operation, **session_configuration(),
                                   'proxy': configured_proxy('x'), **fields})
 
     @staticmethod

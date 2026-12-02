@@ -12,6 +12,7 @@ OFFICIAL_PORTALS = {
     'github': 'https://github.com/login?return_to=%2Fsettings%2Ftokens',
     'epo_ops': 'https://developers.epo.org/',
     'douyin': 'https://developer.open-douyin.com/',
+    'x': 'https://x.com/i/flow/login',
 }
 
 
@@ -27,6 +28,11 @@ def _secret(value):
 
 
 def adapter_configuration(platform, fields):
+    if platform == 'x' and fields.keys() == {'auth_token', 'ct0'}:
+        cookies = {name: _secret(value) for name, value in fields.items()}
+        if any(';' in value for value in cookies.values()):
+            raise ValueError('invalid X session')
+        return {'cookies': cookies}
     if platform == 'github' and fields.keys() == {'token'}:
         return _secret(fields['token'])
     if platform == 'epo_ops' and fields.keys() == {'consumer_key', 'consumer_secret'}:

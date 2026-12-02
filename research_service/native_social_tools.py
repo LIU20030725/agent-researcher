@@ -3,7 +3,7 @@
 Pinned APIs: twscrape 0.21.1; yt-dlp 2026.11.23.
 https://github.com/vladkens/twscrape/blob/main/twscrape/api.py
 https://github.com/yt-dlp/yt-dlp#embedding-yt-dlp
-No shell, automatic login, browser cookies, telemetry, media
+No shell, automatic login, browser profile scanning, telemetry, media
 download, subtitle/comment extraction, or default proxy/config discovery.
 """
 import asyncio
@@ -287,10 +287,6 @@ async def run_x(payload):
 
     # Avoid QueueClient: its default account rotation, request retries and telemetry
     # are not part of this explicitly bounded adapter. Reuse raw API/query/parser.
-    database = payload.get('accounts_db')
-    if not isinstance(database, str) or not Path(database).is_absolute() or not Path(database).is_file():
-        raise SourceError('unconfigured', 'An explicit existing X database is required.')
-    pool = AccountsPool(database, raise_when_no_account=True, wait_timeout=0)
     query = payload.get('query', '')
     operation = payload.get('operation')
     if operation == 'search':
@@ -301,10 +297,22 @@ async def run_x(payload):
         queue = 'TweetDetail'
     else:
         raise SourceError('failed', 'Invalid X operation.')
-    account = await pool.get_for_queue(queue)  # no wait loop, login or rotation
-    if account is None:
-        status = 'rate_limited' if await pool.next_available_at(queue) else 'unconfigured'
-        raise SourceError(status, 'No authorized X account is currently available; no waiting or login.')
+    database = payload.get('accounts_db')
+    entered_session = payload.get('cookies')
+    if entered_session:
+        from types import SimpleNamespace
+        if not isinstance(entered_session, dict) or set(entered_session) != {'auth_token', 'ct0'}:
+            raise SourceError('unconfigured', 'Invalid explicitly provided X session.')
+        account = SimpleNamespace(cookies=entered_session)
+        pool = AccountsPool(':memory:')
+    else:
+        if not isinstance(database, str) or not Path(database).is_absolute() or not Path(database).is_file():
+            raise SourceError('unconfigured', 'An explicit existing X database is required.')
+        pool = AccountsPool(database, raise_when_no_account=True, wait_timeout=0)
+        account = await pool.get_for_queue(queue)
+        if account is None:
+            status = 'rate_limited' if await pool.next_available_at(queue) else 'unconfigured'
+            raise SourceError(status, 'No authorized X account is currently available; no waiting or login.')
     client = None
     requests = 0
     blocked_until = None
@@ -382,10 +390,11 @@ async def run_x(payload):
         if client:
             await client.aclose()
         try:
-            if blocked_until:
-                await asyncio.wait_for(pool.lock_until(account.username, queue, blocked_until, requests), 3)
-            else:
-                await asyncio.wait_for(pool.unlock(account.username, queue, requests), 3)
+            if not entered_session:
+                if blocked_until:
+                    await asyncio.wait_for(pool.lock_until(account.username, queue, blocked_until, requests), 3)
+                else:
+                    await asyncio.wait_for(pool.unlock(account.username, queue, requests), 3)
         except Exception:
             pass  # Do not disclose account names/database errors; existing lock expires.
 

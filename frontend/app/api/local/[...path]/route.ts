@@ -14,8 +14,8 @@ async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  if(nativePdfWrite&&req.method!=='POST')return NextResponse.json({detail:'Unsupported PDF export method'},{status:405});
  const platformConnection=/^\/api\/native\/platforms\/[a-z][a-z0-9_]{0,63}\/connection$/.test(path);
  const platformRead=(platformConnection&&req.method==='GET')||/^\/api\/native\/platforms\/[a-z][a-z0-9_]{0,63}\/(?:login|checks)\/[a-f0-9]{32}$/.test(path);
- const browserLoginWrite=req.method==='POST'&&/^\/api\/native\/platforms\/(?:bilibili|xiaohongshu)\/browser-login\/(?:open|finish|cancel)$/.test(path);
- const credentialWrite=browserLoginWrite||(req.method==='POST'&&/^\/api\/native\/platforms\/(?:(?:github|epo_ops|douyin)\/credentials|(?:bilibili|xiaohongshu)\/session-import)$/.test(path));
+ const browserLoginWrite=req.method==='POST'&&/^\/api\/native\/platforms\/(?:bilibili|xiaohongshu|zhihu)\/browser-login\/(?:open|finish|cancel)$/.test(path);
+ const credentialWrite=browserLoginWrite||(req.method==='POST'&&/^\/api\/native\/platforms\/(?:(?:github|epo_ops|douyin|x)\/credentials|(?:bilibili|xiaohongshu|zhihu)\/session-import)$/.test(path));
  const platformWrite=credentialWrite||(platformConnection&&req.method==='POST')||/^\/api\/native\/platforms\/[a-z][a-z0-9_]{0,63}\/(?:login|checks|disconnect|checks\/[a-f0-9]{32}\/cancel)$/.test(path);
  const nativeRead=platformRead||['/api/native/api-status','/api/native/platforms','/api/native/research-roles'].includes(path)||(draftCollection&&req.method==='GET')||/^\/api\/native\/(?:plans|tasks|drafts)\/[a-f0-9]{32}$/.test(path);
  const nativeWrite=platformWrite||path==='/api/native/plans'||(draftCollection&&req.method==='POST')||/^\/api\/native\/(?:plans|drafts)\/[a-f0-9]{32}\/start$/.test(path)||/^\/api\/native\/drafts\/[a-f0-9]{32}\/(?:update|role-preview|role-apply)$/.test(path)||/^\/api\/native\/tasks\/[a-f0-9]{32}\/(?:cancel|continue|pause|resume)$/.test(path);

@@ -65,6 +65,48 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             await worker
         return (await self.client.get(f'{platform}/checks/{check_id}')).json()
 
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows DPAPI')
+    async def test_x_and_zhihu_manual_sessions_restore_from_disk(self):
+        headers = {'X-Research-Local-Authorization': '1'}
+        x_cookies = {'auth_token': 'fixture-x-token', 'ct0': 'fixture-x-csrf'}
+        zhihu_cookies = {'z_c0': 'fixture-zhihu-token', 'd_c0': 'fixture-zhihu-device'}
+        runtime = {'python': 'fixture-python', 'checkout': 'fixture-checkout', 'commit': 'a' * 40}
+
+        async def verify_zhihu(payload):
+            self.assertEqual(payload['platform'], 'zhihu')
+            self.assertEqual(payload['configuration']['session_state']['cookies'], zhihu_cookies)
+            return True
+
+        async def search_x(payload):
+            self.assertEqual(payload['cookies'], x_cookies)
+            self.assertEqual(payload['limit'], 1)
+            self.assertNotIn('accounts_db', payload)
+            return [{'id': '123', 'url': 'https://x.com/nasa/status/123', 'text': 'Fixture'}]
+
+        with patch('research_service.native_mediacrawler.runtime_configuration', return_value=(runtime, None)), \
+             patch('research_service.native_mediacrawler.run_mediacrawler', side_effect=verify_zhihu), \
+             patch('research_service.native_x.run_social_tool', side_effect=search_x):
+            x = await self.client.post('x/credentials', json={'version': 0, 'fields': x_cookies}, headers=headers)
+            self.assertEqual(x.status_code, 200, x.text)
+            check = await self._run_check('x', 1)
+            self.assertEqual(check['authorization_state'], 'authorized')
+            zhihu = await self.client.post('zhihu/session-import', headers=headers, json={
+                'version': 0, 'session': {'cookies': zhihu_cookies}, 'verify_first': True})
+            self.assertEqual(zhihu.status_code, 200, zhihu.text)
+            with self.assertRaises(ValueError):
+                validate_ui_request('POST', '/api/native/platforms/x/credentials', {})
+
+            reopened = NativeResearch(Store(self.native.store.path))
+            try:
+                for platform in ('x', 'zhihu'):
+                    detail = reopened.platform_connections.detail(platform)
+                    self.assertEqual(detail['connection']['version'], 1)
+                    self.assertEqual(detail['platform']['authorization_state'], 'authorized')
+                    self.assertNotIn('fixture-', json.dumps(detail))
+                self.assertNotIn('fixture-', '\n'.join(reopened.store.db.iterdump()))
+            finally:
+                reopened.store.db.close()
+
     async def test_public_settings_and_probe_persist_without_secrets(self):
         calls = []
 
