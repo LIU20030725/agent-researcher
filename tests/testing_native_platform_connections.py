@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -175,6 +176,42 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('fixture-only-media-session', '\n'.join(self.native.store.db.iterdump()))
             self.manager.disconnect('bilibili', 1)
             self.assertIsNone(self.manager.launch(['bilibili'])[1]['bilibili'])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows DPAPI')
+    async def test_browser_login_verifies_before_replacing_session(self):
+        runtime = {'python': 'fixture-python', 'checkout': 'fixture-checkout', 'commit': 'a' * 40}
+        login = SimpleNamespace(id='a' * 32, version=0, capture_lock=asyncio.Lock(), public=lambda: {'id': 'a' * 32})
+        headers = {'X-Research-Local-Authorization': '1'}
+        path = 'xiaohongshu/browser-login/'
+        secret = 'browser-session-fixture'
+        session = {'cookies': {'web_session': secret, 'a1': 'fixture-a1'}}
+        finish = {'version': 0, 'id': login.id}
+        self.assertEqual((await self.client.post(path + 'open', json={'version': 0})).status_code, 403)
+        with self.assertRaises(ValueError):
+            validate_ui_request('POST', '/api/native/platforms/' + path + 'finish', finish)
+        with patch('research_service.native_mediacrawler.runtime_configuration', return_value=(runtime, None)), \
+             patch('research_service.native_mediacrawler.run_mediacrawler', side_effect=[False, True]) as verify, \
+             patch.object(self.manager.media_windows, 'open', return_value=login.public()) as opened, \
+             patch.object(self.manager.media_windows, 'get', return_value=login), \
+             patch.object(self.manager.media_windows, 'capture', return_value=session) as captured, \
+             patch.object(self.manager.media_windows, 'close') as closed:
+            self.assertEqual((await self.client.post(path + 'open', json={'version': 0}, headers=headers)).json(), login.public())
+            opened.assert_awaited_once_with('xiaohongshu', 0, 'fixture-python')
+            stale = await self.client.post(path + 'finish', json={**finish, 'id': 'b' * 32}, headers=headers)
+            self.assertEqual(stale.status_code, 409)
+            captured.assert_not_awaited()
+            rejected = await self.client.post(path + 'finish', json=finish, headers=headers)
+            self.assertEqual(rejected.json(), {'error': 'authorization_or_permission_denied'})
+            self.assertEqual(self.manager.detail('xiaohongshu')['connection']['version'], 0)
+            closed.assert_not_awaited()
+            accepted = await self.client.post(path + 'finish', json=finish, headers=headers)
+            self.assertEqual(accepted.status_code, 200, accepted.text)
+            self.assertEqual(accepted.json()['platform']['authorization_state'], 'authorized')
+            self.assertEqual(accepted.json()['recent_checks'][0]['budget']['operations'], ['authorize'])
+            self.assertNotIn(secret, accepted.text)
+            self.assertNotIn(secret, '\n'.join(self.native.store.db.iterdump()))
+            self.assertEqual(verify.await_count, 2)
+            closed.assert_awaited_once_with('xiaohongshu', login.id)
 
     async def test_official_guidance_and_fixed_authenticated_probe(self):
         secret = 'fixture-only-github-token'

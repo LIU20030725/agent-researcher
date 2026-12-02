@@ -30,6 +30,10 @@ class SessionImport(Revision):
     session: dict = Field(repr=False)
 
 
+class BrowserLoginAction(Revision):
+    id: str = Field(pattern=r'^[a-f0-9]{32}$')
+
+
 class CheckRequest(Revision):
     confirmed: bool
 
@@ -91,6 +95,27 @@ def platform_router(native):
             return respond(lambda: {'error': 'platform_credentials_require_local_ui'}, 403)
         return await change(request, SessionImport, lambda value: manager.import_session(
             platform, value.version, value.session), maximum=70 * 1024)
+
+    async def local_browser_action(request, model, callback):
+        if request.headers.get('x-research-local-authorization') != '1':
+            return respond(lambda: {'error': 'platform_credentials_require_local_ui'}, 403)
+        try:
+            result = await callback(await _body(request, model))
+        except ConnectionError as exc:
+            return JSONResponse({'error': exc.code}, status_code=exc.status, headers={'Cache-Control': 'no-store'})
+        return respond(lambda: result)
+
+    @router.post('/{platform}/browser-login/open')
+    async def open_browser_login(platform: PlatformId, request: Request):
+        return await local_browser_action(request, Revision, lambda value: manager.open_media_login(platform, value.version))
+
+    @router.post('/{platform}/browser-login/finish')
+    async def finish_browser_login(platform: PlatformId, request: Request):
+        return await local_browser_action(request, BrowserLoginAction, lambda value: manager.finish_media_login(platform, value.version, value.id))
+
+    @router.post('/{platform}/browser-login/cancel')
+    async def cancel_browser_login(platform: PlatformId, request: Request):
+        return await local_browser_action(request, BrowserLoginAction, lambda value: manager.cancel_media_login(platform, value.id))
 
     @router.post('/{platform}/login')
     async def begin_login(platform: PlatformId, request: Request):

@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {researchFetch} from '@/lib/research/hostApp';
 import {nativePlatformsChangedEvent, platformPlanReadiness, useNativePlatformInventory, type NativePlatform} from '@/lib/research/nativePlatforms';
 import PlatformAuthorization from './PlatformAuthorization';
-import PlatformSessionImport, {type SessionImport} from './PlatformSessionImport';
+import PlatformSessionImport, {type BrowserLogin, type SessionImport} from './PlatformSessionImport';
 
 type Login = {id: string; state: string; official_url: string; expires_at: string};
 type Check = {
@@ -55,6 +55,9 @@ const reasons: Record<string, string> = {
   platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
   invalid_media_session: '无法导入。请选择当前平台的 MediaCrawler 会话 JSON，核对格式和文件大小。',
   mediacrawler_runtime_unavailable: '本机 MediaCrawler 尚未就绪。请检查后台运行环境，然后刷新状态。',
+  media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
+  media_login_not_finished: '还未读取到登录状态。请先在独立窗口完成登录，再点「完成登录并检测」。',
+  media_login_expired: '登录窗口已关闭或超时。请重新打开登录窗口。',
   rate_limited: '平台限流', quota_exhausted: '额度用尽', access_restricted: '访问受限', network_failed: '网络请求失败',
   sample_content_missing: '本次样本没有可读内容', unrecognized_response: '响应格式或平台结构异常',
   credential_reference_unavailable: '凭据引用未就绪或已断开', check_budget_exhausted: '达到检测预算',
@@ -159,7 +162,10 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       reloadAfterChange();
       await receive(result);
     } catch (failure) {
-      if (current.current === platform) setError((failure as Error).message);
+      if (current.current === platform) {
+        setError((failure as Error).message);
+        if (action.startsWith('browser-')) setLoadAttempt(value => value + 1);
+      }
     } finally {
       if (current.current === platform) setBusy('');
     }
@@ -209,6 +215,29 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       result => verifySaved(result, '会话文件已导入'));
   }
 
+  function openBrowserLogin() {
+    if (!detail || !sessionImport) return;
+    void change<BrowserLogin>('browser-open', 'browser-login/open', {version: detail.connection.version}, browser_login => {
+      setDetail({...detail, connection: {...detail.connection, session_import: {...sessionImport, browser_login}}});
+    });
+  }
+
+  function finishBrowserLogin(id: string) {
+    if (!connection) return;
+    void change<ConnectionDetail>('browser-finish', 'browser-login/finish', {version: connection.version, id}, result => {
+      setDetail(result);
+      setCheck(null);
+      setNotice('登录已验证并保存。');
+    });
+  }
+
+  function cancelBrowserLogin(id: string) {
+    if (!detail || !sessionImport) return;
+    void change('browser-cancel', 'browser-login/cancel', {version: detail.connection.version, id}, () => {
+      setDetail({...detail, connection: {...detail.connection, session_import: {...sessionImport, browser_login: null}}});
+    });
+  }
+
   return <div className="grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]">
     <div className="min-w-0">
       <label htmlFor="native-platform-filter" className="block text-sm font-medium">筛选平台</label>
@@ -244,7 +273,8 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           freeOnly={connection.free_confirmation_required} disabled={actionsDisabled} verified={platform.authorization_state === 'authorized'}
           initiallyOpen={platformId === selected} onSave={saveAuthorization}/> : sessionImport ?
           <PlatformSessionImport key={selected} platform={selected} label={platform.label} setup={sessionImport}
-            configured={platform.configuration_state === 'ready'} disabled={actionsDisabled} onImport={file => void importSession(file)}/> :
+            configured={platform.configuration_state === 'ready'} disabled={actionsDisabled} busy={busy} onImport={file => void importSession(file)}
+            onOpen={openBrowserLogin} onFinish={finishBrowserLogin} onCancel={cancelBrowserLogin}/> :
           <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
         {!portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}

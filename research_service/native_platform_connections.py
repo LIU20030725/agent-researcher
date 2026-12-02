@@ -12,6 +12,7 @@ from .bilibili import SourceError
 from .native_douyin_official import external_configuration
 from .native_github_content import external_token
 from . import native_mediacrawler as media
+from .native_media_login import BrowserLoginError, MediaLoginWindows
 from .native_patents import OPSConfig
 from . import native_platform_credentials as credentials
 from .native_platform_checks import PROBES, PlatformProbe
@@ -126,6 +127,7 @@ class PlatformConnections:
         self.youtube_runner = youtube_runner
         self.timeout = timeout
         self.active_workers = active_workers if active_workers is not None else {}
+        self.media_windows = MediaLoginWindows()
         with store.lock:
             store.db.executescript('''
                 CREATE TABLE IF NOT EXISTS native_platform_connections (id TEXT PRIMARY KEY, data TEXT NOT NULL);
@@ -313,6 +315,8 @@ class PlatformConnections:
                 ready = False
             session_import = {'runtime_ready': ready, 'available': credentials.available(),
                               'official_url': media.SESSION_IMPORTS[platform][1]}
+            window = self.media_windows.get(platform)
+            session_import['browser_login'] = window.public() if window else None
         with self.store.lock:
             record = self._record(platform)
             login = self._latest(platform, 'login') if route and route.official_url else None
@@ -400,7 +404,7 @@ class PlatformConnections:
             raise ConnectionError('mediacrawler_runtime_unavailable', 400) from None
         return self._save_protected(platform, version, state)
 
-    def _save_protected(self, platform, version, config):
+    def _save_protected(self, platform, version, config, verified_check=None):
         with self.store.lock, self.store.db:
             self._ensure_mutable(platform, version)
             try:
@@ -410,7 +414,71 @@ class PlatformConnections:
             record = {'version': version + 1, 'enabled': True, 'updated_at': now(), 'credential_source': 'local_form'}
             self.store.db.execute('INSERT OR REPLACE INTO native_platform_credentials VALUES (?,?)', (platform, protected))
             self.store.db.execute('INSERT OR REPLACE INTO native_platform_connections VALUES (?,?)', (platform, json.dumps(record)))
+            if verified_check is not None:
+                verified_check.update(version=record['version'], reference_revision=self._revision(platform, record))
+                self._write_job(verified_check, create=True)
         return self.detail(platform)
+
+    def _media_login_runtime(self, platform, version):
+        if platform not in media.SESSION_IMPORTS or not credentials.available():
+            raise ConnectionError('platform_credentials_unsupported', 400)
+        with self.store.lock:
+            self._ensure_mutable(platform, version)
+        try:
+            runtime, _ = media.runtime_configuration(platform)
+        except SourceError:
+            raise ConnectionError('mediacrawler_runtime_unavailable', 400) from None
+        return runtime
+
+    async def open_media_login(self, platform, version):
+        runtime = self._media_login_runtime(platform, version)
+        try:
+            return await self.media_windows.open(platform, version, runtime['python'])
+        except BrowserLoginError as exc:
+            raise ConnectionError(str(exc), 503) from None
+
+    async def finish_media_login(self, platform, version, identity):
+        runtime = self._media_login_runtime(platform, version)
+        window = self.media_windows.get(platform)
+        if not window or window.id != identity or window.version != version:
+            raise ConnectionError('media_login_expired')
+        if window.capture_lock.locked():
+            raise ConnectionError('platform_check_running')
+        async with window.capture_lock:
+            try:
+                session = media.validate_session(await self.media_windows.capture(platform, window), platform)
+            except (BrowserLoginError, ValueError) as exc:
+                code = str(exc) if isinstance(exc, BrowserLoginError) else 'media_login_not_finished'
+                raise ConnectionError(code, 400) from None
+            if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
+                raise ConnectionError('platform_check_daily_limit', 429)
+            definition = PROBES[platform]
+            operations = []
+            probe = PlatformProbe(platform, operations.append)
+            started = now()
+            try:
+                with use_platform_configurations({platform: {**runtime, 'session_state': session}}):
+                    async with asyncio.timeout(23):
+                        await probe.run()
+            except TimeoutError:
+                raise ConnectionError('check_timeout', 504) from None
+            if probe.authorization != 'authorized':
+                reason = probe.results['session'].get('reason', 'media_login_not_finished')
+                raise ConnectionError(reason, 400)
+            if self.media_windows.get(platform) is not window:
+                raise ConnectionError('media_login_expired')
+            check = {'id': uuid4().hex, 'platform': platform, 'kind': 'check', 'state': 'completed',
+                     'started_at': started, 'finished_at': now(), 'sample_ref': definition.query,
+                     'adapter_version': definition.adapter_version, 'authorization_state': probe.authorization,
+                     'network_state': probe.network, 'capabilities': probe.results,
+                     'budget': {'accounting': definition.accounting, 'limit': definition.maximum,
+                                'used': len(operations), 'operations': operations}}
+            await self.media_windows.close(platform, identity)
+            return self._save_protected(platform, version, session, verified_check=check)
+
+    async def cancel_media_login(self, platform, identity):
+        await self.media_windows.close(platform, identity)
+        return {'state': 'closed'}
 
     def disconnect(self, platform, version):
         self._require_platform(platform)
@@ -535,5 +603,7 @@ class PlatformConnections:
                 self._write_job(job)
 
     async def close(self):
+        for platform in list(self.media_windows.windows):
+            await self.media_windows.close(platform)
         for platform, identity in list(self.workers):
             await self.cancel_check(platform, identity)
