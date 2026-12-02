@@ -56,7 +56,7 @@ const reasons: Record<string, string> = {
   platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
   invalid_media_session: '无法导入。请选择当前平台的 MediaCrawler 会话 JSON，核对格式和文件大小。',
   mediacrawler_runtime_unavailable: '本机 MediaCrawler 尚未就绪。请检查后台运行环境，然后刷新状态。',
-  browser_bridge_unavailable: '请打开 Chrome，并确认 OpenCLI 扩展已连接。',
+  browser_bridge_unavailable: '请打开此次选定的 Chrome 浏览器配置，并确认其中的 OpenCLI 扩展已连接。',
   browser_tab_unavailable: 'OpenCLI 已连接，但未能打开或接管抖音搜索页。此次未检测到登录状态。',
   browser_results_unavailable: '已打开抖音搜索页，但未加载可读的视频卡片。',
   media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
@@ -344,11 +344,11 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           {detail.probe ? <>
             <p className="text-xs leading-relaxed text-ink/80">样本 {detail.probe.sample}，最多 {detail.probe.max_operations} {budgetUnit(detail.probe.accounting)}。检测会访问平台，可能占用免费请求额度。</p>
             {platform.configuration_state !== 'ready' && <p className="text-xs text-ink/80">
-              {sessionImport?.runtime_ready ? '先完成上方登录，再检测搜索。' : '先按上方说明准备运行环境或授权，再进行检测。'}
+              {sessionImport?.runtime_ready ? '先完成上方登录，再检测平台能力。' : '先按上方说明准备运行环境或授权，再进行检测。'}
             </p>}
             <p className="text-xs text-ink/70">最近检测 {formatTime(platform.checked_at)}{platform.check_state === 'stale' ? '（已过期）' : ''}。检测只覆盖本次样本。</p>
             <div className="flex flex-wrap gap-2">
-              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>{sessionImport ? '检测登录与搜索' : '检测平台能力'}</button>
+              <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>检测平台能力</button>
               {checkId && <button type="button" className={control} disabled={!!busy} onClick={() => void change<Check>('cancel', `checks/${checkId}/cancel`, {}, setCheck)}>取消检测</button>}
             </div>
             {check && <p role="status" className="text-xs">{checkText[check.state]}，已用 {check.budget.used}/{check.budget.limit} {budgetUnit(check.budget.accounting)}{check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''}</p>}

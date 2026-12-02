@@ -62,28 +62,37 @@ export async function renderNativeReport(markdown: string, sources: NativeSource
   const document = new DOMParser().parseFromString(body, 'text/html');
   markReportNotes(document.body);
   document.querySelectorAll('p').forEach(element => {const match = /^NATIVE_RESEARCH_DIAGRAM_SLOT_(\d+)$/.exec(element.textContent || ''); if (match && diagrams.figures[Number(match[1])]) element.outerHTML = diagrams.figures[Number(match[1])];});
-  document.querySelectorAll('table').forEach((table, index) => {
+  let tableIndex = 0, chapter = '';
+  for (const element of document.querySelectorAll('h1,h2,h3,h4,h5,h6,table')) {
+    if (element.tagName !== 'TABLE') {chapter = element.textContent?.trim() || ''; continue;}
+    const table = element as HTMLTableElement;
     const shell = document.createElement('div');
     shell.className = 'native-table';
     const wrapper = document.createElement('div');
     wrapper.className = 'native-table-scroll';
     wrapper.tabIndex = 0;
     wrapper.setAttribute('role', 'region');
-    wrapper.setAttribute('aria-label', `报告表格 ${index + 1}，可横向滚动`);
-    const columns = Math.max(1, ...Array.from(table.rows, row => row.cells.length));
-    if (columns > 1) {
+    const label = table.caption?.textContent?.trim() || chapter;
+    wrapper.setAttribute('aria-label', `报告表格 ${++tableIndex}${label ? ' · ' + label : ''}`);
+    const columns = Array.from(table.rows).reduce((max, row) => Math.max(max, row.cells.length), 1);
+    if (columns <= 2) table.classList.add('native-table-compact');
+    if (columns >= 3) {
       const hint = document.createElement('div');
       hint.className = 'native-table-hint' + (columns <= 3 ? ' native-table-hint-short' : '');
-      hint.textContent = '横向滑动查看更多列，键盘使用 ← / →';
+      hint.id = (sectionScope ? 'native-' + sectionScope : 'native') + '-table-hint-' + tableIndex;
+      hint.textContent = '首列固定。横向滑动或按 ← / → 查看其余列。';
       shell.appendChild(hint);
+      wrapper.setAttribute('aria-describedby', hint.id);
       table.classList.add('native-table-sticky');
+    }
+    if (columns > 1) {
       table.style.minWidth = Math.min(1100, Math.max(360, columns * 160)) + 'px';
     }
     table.querySelectorAll('thead th').forEach(cell => cell.setAttribute('scope', 'col'));
     table.parentNode?.insertBefore(shell, table);
     shell.appendChild(wrapper);
     wrapper.appendChild(table);
-  });
+  }
   const headings: NativeHeading[] = [], stack: NativeHeading[] = [];
   const numbered = numberDomHeadings(document.body, reportTitle, true);
   [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(element => !element.closest('pre,code')).forEach((element, index) => {
@@ -113,8 +122,14 @@ article:lang(zh) > p:not(.native-report-note){text-indent:2em}
 .native-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .native-table-scroll:focus-visible{outline:2px solid #8b3e2e;outline-offset:2px}
 .native-table-scroll th,.native-table-scroll td{min-width:140px;max-width:360px;overflow-wrap:anywhere}
+.native-table-scroll .native-table-compact{min-width:0!important;table-layout:fixed}
+.native-table-scroll .native-table-compact :is(th,td){min-width:0}
 .native-table-sticky{border-collapse:separate;border-spacing:0}
 .native-table-sticky tr>:first-child{position:sticky;inset-inline-start:0;z-index:1;min-width:105px;max-width:145px;background:#fffaf0;box-shadow:1px 0 #cfc5b4}
+@container native-table (max-width:420px){
+  .native-table-scroll :is(th,td){padding:8px}
+  .native-table-sticky tr>:first-child{min-width:86px;max-width:110px}
+}
 @container native-table (min-width:520px){.native-table-hint-short{display:none}}
 @container native-table (min-width:1200px){.native-table-hint{display:none}}
 @media print{

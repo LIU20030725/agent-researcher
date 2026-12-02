@@ -49,6 +49,9 @@ async def verify(a, images):
     source_url = 'https://example.org/source'
     document_id = 'web:' + hashlib.sha256(source_url.encode()).hexdigest()
     discovered = candidates(BeautifulSoup('<main><figure><img src="/photo.png"><figcaption>真实来源图说明</figcaption></figure></main>', 'html.parser'), source_url, document_id)
+    template = BeautifulSoup('<main><img data-src="/hero_{width}x.jpg"><img data-src="/hero_%7Bwidth%7Dx.jpg">'
+                             '<img data-src="/kit_{width}x.jpg" srcset="/kit_800x.jpg 800w"></main>', 'html.parser')
+    assert [asset['url'] for asset in candidates(template, source_url, document_id)] == ['https://example.org/kit_800x.jpg']
     task.update(status='completed', report='UNCHANGED_REPORT', sources=[{'url': source_url, 'representative_url': source_url, 'document_id': document_id, 'platform': 'web', 'read_depth': 'page_text', 'content': 'saved evidence', 'image_candidates': discovered}])
     a.native.save(task)
     original = copy.deepcopy(a.native.get(task['task_id']))

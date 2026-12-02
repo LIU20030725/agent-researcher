@@ -4,6 +4,7 @@ export type ResearchRole = 'general' | 'rd' | 'procurement' | 'product' | 'marke
 export type ResearchRoleOption = {id: ResearchRole; label: string; focus: string[]};
 export type RolePlatform = {id: string; label: string; reason: string; action?: string};
 export type RolePlanning = {recommendations: RolePlatform[]; preparation: RolePlatform[]; gaps: string[]; stale?: boolean};
+export type ContinuationRetrieval = {mode: 'reuse_first'; source_urls: string[]; supplemental_queries: {platform: string; query: string}[]};
 export type RolePreviewRequest = {
   expected_version: number; expected_hash: string; research_role: ResearchRole;
   role_focus?: string[] | null; restore_recommendations?: boolean;
@@ -33,7 +34,7 @@ export type NativeDraft = {
   node?: {node_id: string; root_id: string; title: string; path: {node_id: string; title: string}[]; view_path: string} | null;
   context?: {kind: 'summary' | 'inherited' | 'continuation'; inputs: {node_id: string | null; node_version: number | null; task_id: string; plan_id: string; status: string; source_count: number; eligible_source_count?: number}[]} | null;
   context_hash?: string;
-  continuation?: {previous_task_id: string; previous_status: string; reused_source_count: number; unknown_requests_replayed: false; provider: 'codex' | 'api'; model: string} | null;
+  continuation?: {previous_task_id: string; previous_status: string; reused_source_count: number; unknown_requests_replayed: false; provider: 'codex' | 'api'; model: string; retrieval?: ContinuationRetrieval} | null;
   launch: null | {plan_id: string; task_id: string | null; status: string; request: {
     expected_version: number; expected_hash: string; idempotency_key: string;
     provider: 'codex' | 'api'; model: string; confirmed: true;

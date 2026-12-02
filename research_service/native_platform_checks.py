@@ -22,8 +22,14 @@ class ProbeDefinition:
     accounting: str = 'http_requests'
 
 
+MEDIA_READ_CAPABILITIES = {'bilibili': 'description', 'xiaohongshu': 'post_text', 'zhihu': 'post_text'}
+MEDIA_SEARCH_PROBE_VERSION = 'mediacrawler-client-v2-search-check'
+
+
 PROBES = {
-    **{platform: ProbeDefinition('机器人', 'mediacrawler-client-v2-search-check', 2, ('session', 'search'), 'tool_operations') for platform in SESSION_IMPORTS},
+    **{platform: ProbeDefinition('机器人', 'mediacrawler-client-v3-read-check', 3,
+                                 ('session', 'search', capability), 'tool_operations')
+       for platform, capability in MEDIA_READ_CAPABILITIES.items()},
     'github': ProbeDefinition('gpt-researcher in:name org:assafelovic; Next.js discussions', 'github-rest-2026-03-10+graphql', 4,
                               ('search', 'readme', 'discussion_search', 'discussion_text')),
     'openalex': ProbeDefinition('Attention is All You Need', 'openalex-basic-anonymous-v1', 2, ('search', 'abstract')),
@@ -120,7 +126,7 @@ class PlatformProbe:
         if discussions:
             await self.attempt('discussion_text', lambda: discussion.fetch(discussions[0]['original_id'], query), authorized=True)
 
-    async def search_and_detail(self, adapter, field, *, metered=False, authorized=False):
+    async def search_and_detail(self, adapter, field, *, metered=False, authorized=False, body_field=None):
         query = self.definition.query
         async def search():
             return await adapter.search(query, limit=1)
@@ -130,7 +136,7 @@ class PlatformProbe:
 
         async def detail():
             doc = await adapter.fetch(rows[0]['original_id'], query)
-            return doc if doc.get(field) else None
+            return doc if doc.get(body_field or field) else None
         return await self.attempt(field, detail if metered else lambda: self.single('read', detail), authorized=authorized)
 
     async def patents(self, *, ops=False):
@@ -158,8 +164,7 @@ class PlatformProbe:
             adapter = NativeMediaCrawler(self.platform)
             session = await self.attempt('session', lambda: self.single('authorize', adapter.verify_session), authorized=True)
             if session and 'search' in self.definition.capabilities:
-                # A valid session does not prove search permission or nonempty results.
-                await self.attempt('search', lambda: self.single('search', lambda: adapter.search(self.definition.query, limit=1)))
+                await self.search_and_detail(adapter, MEDIA_READ_CAPABILITIES[self.platform], body_field='content')
         elif self.platform == 'github':
             await self.github()
         elif self.platform == 'openalex':

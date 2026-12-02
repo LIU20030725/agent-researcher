@@ -4,6 +4,9 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .native_platforms import NativeSource
+from .native_report_citations import citation_reference
+
+MAX_CONTINUATION_SOURCES = 200
 
 
 class SupplementalQuery(BaseModel):
@@ -21,7 +24,7 @@ class SupplementalQuery(BaseModel):
 class ContinuationRetrieval(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
     mode: Literal['reuse_first'] = 'reuse_first'
-    source_urls: list[str] = Field(default_factory=list, max_length=200)
+    source_urls: list[str] = Field(default_factory=list, max_length=MAX_CONTINUATION_SOURCES)
     supplemental_queries: list[SupplementalQuery] = Field(default_factory=list, max_length=6)
 
     @model_validator(mode='after')
@@ -63,6 +66,7 @@ def pack_saved_evidence(sources, *, max_bytes=200_000):
         raw = content.encode('utf-8')
         flag = source.get('source_content_truncated', source.get('content_truncated'))
         inventories.append({'url': source['url'], 'title': source.get('title'),
+            'citation_reference': citation_reference(source['url']),
             'has_content': bool(content.strip()), 'read_depth': source.get('read_depth', 'unknown'),
             'source_content_truncated': flag if isinstance(flag, bool) else 'unknown',
             'saved_characters': len(content), 'saved_bytes': len(raw),
@@ -73,7 +77,8 @@ def pack_saved_evidence(sources, *, max_bytes=200_000):
     def render(inventory, bodies):
         return (prefix + 'Source inventory:\n' + json.dumps(inventory, ensure_ascii=False, separators=(',', ':'))
                 + '\nOriginal source bodies:\n' + '\n\n'.join(
-                    'SOURCE ' + item['url'] + '\n' + body for item, body in zip(inventory, bodies)))
+                    'SOURCE ' + item['url'] + '\nCitation reference: ' + item['citation_reference'] + '\n' + body
+                    for item, body in zip(inventory, bodies)))
 
     # Full-size integer fields and False reserve at least the eventual header
     # size. Smaller retained counts/True cannot increase it.

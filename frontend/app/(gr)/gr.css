@@ -302,8 +302,14 @@ body:has(.gr).app-container::after {
 .gr-prose .native-table-scroll:focus-visible { outline:2px solid #8b3e2e; outline-offset:2px; }
 .gr-prose .native-table-scroll table { table-layout:auto; margin:0; }
 .gr-prose .native-table-scroll th, .gr-prose .native-table-scroll td { min-width:140px; max-width:360px; padding:10px 12px; overflow-wrap:anywhere; }
+.gr-prose .native-table-scroll .native-table-compact { min-width:0 !important; table-layout:fixed; }
+.gr-prose .native-table-scroll .native-table-compact :is(th,td) { min-width:0; }
 .gr-prose .native-table-sticky { border-collapse:separate; border-spacing:0; }
 .gr-prose .native-table-sticky tr > :first-child { position:sticky; inset-inline-start:0; z-index:1; min-width:105px; max-width:145px; background:#fffaf0; box-shadow:1px 0 #ddd4c6; }
+@container native-table (max-width:420px) {
+  .gr-prose .native-table-scroll :is(th,td) { padding:8px; }
+  .gr-prose .native-table-sticky tr > :first-child { min-width:86px; max-width:110px; }
+}
 @container native-table (min-width:520px) { .gr-prose .native-table-hint-short { display:none; } }
 @container native-table (min-width:1200px) { .gr-prose .native-table-hint { display:none; } }
 

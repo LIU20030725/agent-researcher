@@ -132,6 +132,7 @@ async def continuation():
             old.update(status='failed', sources=[good, rejected, irrelevant], model_calls=9, source_calls=65, error='RuntimeError')
             native.save(old)
             snapshot = copy.deepcopy(native.get(old['task_id']))
+            assert projects.task_navigation(copy.deepcopy(snapshot))['continuation_sources'] == [good['url'], irrelevant['url']]
             options = {'mode': 'reuse_first', 'source_urls': [good['url']],
                        'supplemental_queries': [{'platform': 'web', 'query': '商用机器人关节电机官方价格额定扭矩'}]}
             key = uuid.uuid4().hex
@@ -147,6 +148,12 @@ async def continuation():
             assert context['inputs'][0]['sources'] == [good]
             assert 'REJECTED_PAGE_SENTINEL' not in json.dumps(context) and 'IRRELEVANT_SENTINEL' not in json.dumps(context)
             assert new['plan_hash'] == plan_hash({'plan': new['plan'], 'context_hash': plan_hash(context)})
+            try:
+                projects.bind_plan(new['draft_id'], new['version'], {'plan': {**new['plan'], 'sources': ['arxiv']}}, uuid.uuid4().hex)
+            except NativeConflict as exc:
+                assert str(exc) == 'continuation_retrieval_invalid'
+            else:
+                raise AssertionError('Changed continuation platform scope was accepted')
             for changed in (
                 {**options, 'source_urls': ['https://example.org/not-in-old-task']},
                 {**options, 'source_urls': [rejected['url']]},

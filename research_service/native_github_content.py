@@ -6,12 +6,37 @@ import inspect
 import json
 import os
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 import httpx
 from .github_public import GitHubPublic
 from .bilibili import SourceError
 from .native_platform_config import bound_configuration, UNBOUND
 from .storage import now
+
+_QUERY_QUALIFIER = re.compile(r'\b[\w-]+:(?:"[^"]*"|\S+)')
+_TOPIC_WORD = re.compile(r'[a-z][a-z0-9]{2,}|[\u3400-\u9fff]{2,}', re.I)
+_QUERY_FILLER = frozenset('about and compare comparison does for from github issue latest official open project repo research source the use using versus what where which with'.split())
+
+
+def matches_issue_topic(issue, query, repositories):
+    """Require a repository or title match before an Issue may be fetched."""
+    url = issue.get('html_url')
+    if not isinstance(url, str):
+        return False
+    try:
+        repository = '/'.join(urlsplit(url).path.strip('/').split('/')[:2]).casefold()
+    except ValueError:
+        return False
+    explicit = re.findall(r'\brepo:([a-z0-9_.-]+/[a-z0-9_.-]+)', query.casefold())
+    if explicit:
+        return repository in explicit
+    if repository in repositories:
+        return True
+    query_terms = set(_TOPIC_WORD.findall(_QUERY_QUALIFIER.sub('', query).casefold())) - _QUERY_FILLER
+    subject = repository + ' ' + str(issue.get('title') or '').casefold()
+    subject_words = set(_TOPIC_WORD.findall(subject))
+    return any(term in subject_words or (ord(term[0]) > 127 and term in subject) for term in query_terms)
 
 
 def _token():
@@ -151,6 +176,7 @@ class NativeGitHub:
             if exc.status in ('rate_limited', 'unconfigured'):
                 self.blocked['rest'] = exc.status
             raise
+        matching_repositories = {row['original_id'].casefold() for row in repositories}
         lanes = ['issues', 'releases', 'discussions', 'repositories']
         offset = self.round % len(lanes)
         self.round += 1
@@ -167,7 +193,11 @@ class NativeGitHub:
                     data = await self._request('/search/issues', query, params={'q': query + ' is:issue is:public', 'per_page': 1, 'page': 1})
                     if not isinstance(data, dict) or not isinstance(data.get('items'), list):
                         raise SourceError('failed', 'Malformed issues search.')
-                    rows = [self._row(i, 'issue', query) for i in data['items'][:1] if isinstance(i, dict) and not i.get('pull_request')]
+                    issues = [i for i in data['items'][:1] if isinstance(i, dict) and not i.get('pull_request')]
+                    rows = [self._row(i, 'issue', query) for i in issues if matches_issue_topic(i, query, matching_repositories)]
+                    if issues and not rows:
+                        self.last_component_states[lane] = 'topic_mismatch'
+                        continue
                 elif lane == 'releases' and repositories:
                     repo = repositories[0]['original_id']
                     data = await self._request('/repos/' + repo + '/releases', query, params={'per_page': 1, 'page': 1})

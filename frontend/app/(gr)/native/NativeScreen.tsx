@@ -6,9 +6,10 @@ import {liveNativeTask,canPauseNativeTask,canResumeNativeTask,acceptNativeTask} 
 import {nativeReportTitle} from '@/lib/research/nativeReportTitle';
 import {api} from '@/lib/research/local';
 import {nodeHref, taskHref, projectRequest, ResearchNodeDetail, ResearchTaskVersion} from '@/lib/research/nativeProjects';
-import type {NativeOutlineItem} from '@/lib/research/nativeDraft';
+import type {ContinuationRetrieval, NativeOutlineItem} from '@/lib/research/nativeDraft';
 import ConfirmedDomains from './ConfirmedDomains';
 import ResearchOutline from './ResearchOutline';
+import NativeContinuation from './NativeContinuation';
 import NativeReport from './NativeReport';
 import NativeReportCoverage from './NativeReportCoverage';
 import ReportConversation from './ReportConversation';
@@ -19,7 +20,7 @@ import {nativeCoverage,nativeTaskFailure,nativePlatformName} from '@/lib/researc
 
 type Plan={source_domains?:Record<string,string[]>|null;query:string;purpose:string;outline:string[];outline_tree?:NativeOutlineItem[]|null;sources:string[];report_type:string;language:string;max_results:number;region?:string;date_from?:string|null;date_to?:string|null;hard_conditions?:string[];exclusions?:string[]};
 type SavedPlan={plan_id:string;plan_hash:string;plan:Plan};
-type Task={control_seq?:number;pause_requested?:boolean;node?:{node_id:string;root_id:string;title:string};task_id:string;plan_hash:string;created_at?:string;previous_task_id?:string;status:string;plan:Plan;model:string;provider?:'codex'|'api';report:string;error?:string;model_calls:number;source_calls:number;events:(Record<string,any>&{event:string;sequence:number;time?:string})[];sources:Record<string,any>[]};
+type Task={control_seq?:number;pause_requested?:boolean;node?:{node_id:string;root_id:string;title:string};task_id:string;plan_hash:string;created_at?:string;previous_task_id?:string;status:string;plan:Plan;model:string;provider?:'codex'|'api';report:string;error?:string;model_calls:number;source_calls:number;events:(Record<string,any>&{event:string;sequence:number;time?:string})[];sources:Record<string,any>[];continuation_sources?:string[];worker_cleanup_pending?:boolean};
 const modes:Record<string,string>={research_report:'标准调研',detailed_report:'详细报告',deep:'深入研究'};
 const idPattern=/^[a-f0-9]{32}$/;
 const input='w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric';
@@ -63,7 +64,31 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  async function start(){if(!plan||lock.current||cannotStart)return;lock.current=true;setBusy(true);setError('');try{let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}setAttemptedKey(storageKey);const row=await api('/api/native/plans/'+plan.plan_id+'/start',{expected_hash:plan.plan_hash,idempotency_key:key,provider,model:selectedModel,confirmed:true});setTask(current=>acceptNativeTask(current,row));replaceResearch('/native?task_id='+row.task_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function control(action:'pause'|'resume'){if(!task||lock.current)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/tasks/'+task.task_id+'/'+action,{});setTask(current=>acceptNativeTask(current,row))}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function cancel(){if(!task||lock.current)return;lock.current=true;setBusy(true);try{const row=await api('/api/native/tasks/'+task.task_id+'/cancel',{});setTask(current=>acceptNativeTask(current,row))}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
- async function continueResearch(){if(!task||lock.current||!['failed','interrupted','cancelled'].includes(task.status))return;lock.current=true;setBusy(true);setError('');try{const storageKey='native-continue:'+task.task_id;let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}const result=await api('/api/native/tasks/'+task.task_id+'/continue',{idempotency_key:key});if(!idPattern.test(result.draft?.draft_id))throw Error('服务没有返回有效草稿。');if(result.continuation?.provider)localStorage.setItem('native-draft-provider:'+result.draft.draft_id,result.continuation.provider);navigateResearch('/native/drafts/'+result.draft.draft_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
+ async function continueResearch(retrieval: ContinuationRetrieval) {
+   if (!task || lock.current || task.worker_cleanup_pending || !['failed','interrupted','cancelled'].includes(task.status)) return;
+   lock.current = true;
+   setBusy(true);
+   setError('');
+   try {
+     const signature = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(retrieval)));
+     const fingerprint = Array.from(new Uint8Array(signature), byte => byte.toString(16).padStart(2, '0')).join('');
+     const storageKey = 'native-continue:' + task.task_id + ':' + fingerprint;
+     let key = localStorage.getItem(storageKey);
+     if (!key) {
+       key = crypto.randomUUID().replace(/-/g, '');
+       localStorage.setItem(storageKey, key);
+     }
+     const result = await api('/api/native/tasks/' + task.task_id + '/continue', {idempotency_key: key, retrieval});
+     if (!idPattern.test(result.draft?.draft_id)) throw Error('服务没有返回有效草稿。');
+     if (result.continuation?.provider) localStorage.setItem('native-draft-provider:' + result.draft.draft_id, result.continuation.provider);
+     navigateResearch('/native/drafts/' + result.draft.draft_id);
+   } catch (e) {
+     setError(message(e));
+   } finally {
+     lock.current = false;
+     setBusy(false);
+   }
+ }
  const taskNode=task?.node||(rootId&&nodeId&&idPattern.test(rootId)&&idPattern.test(nodeId)?{root_id:rootId,node_id:nodeId}:null);
  useEffect(()=>{let disposed=false;setVersions([]);if(taskNode)projectRequest<ResearchNodeDetail>('/nodes/'+taskNode.node_id).then(result=>{if(!disposed&&result.node.root_id===taskNode.root_id)setVersions(result.versions.filter((row):row is ResearchTaskVersion=>!!row.task_id).sort((a,b)=>b.version-a.version));}).catch(()=>{});return()=>{disposed=true}},[taskNode?.node_id,taskNode?.root_id,task?.status]);
  const current=task?.plan||plan?.plan;
@@ -83,7 +108,11 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
    <header className="mb-3 flex min-w-0 flex-wrap items-center gap-3 border-b border-ink/20 pb-3"><Link href={taskNode?nodeHref(taskNode):'/native/projects'} className="shrink-0 text-xs text-ink/60">← 项目画布</Link><h1 title={task.plan.query} className="min-w-0 flex-1 truncate font-display text-xl">{nativeReportTitle(task.report,task.plan.query,task.node?.title)}</h1><span role="status" className="text-xs text-ink/55">{statusNames[task.status]||'状态待确认'}</span>{taskNode&&versions.length>0&&<select aria-label="报告版本" className="max-w-40 border border-ink/20 bg-transparent px-2 py-1 text-xs" value={task.task_id} onChange={e=>navigateResearch(taskHref(e.target.value,taskNode))}>{versions.map(v=><option key={v.task_id} value={v.task_id}>版本 {v.version}{v.has_report?'':' · '+(statusNames[v.status]||'未成文')}</option>)}</select>}{canPauseNativeTask(task.status)&&<button disabled={busy} onClick={()=>void control('pause')} className="border border-ink/25 px-3 py-1.5 text-xs">暂停</button>}{canResumeNativeTask(task.status)&&<button disabled={busy} onClick={()=>void control('resume')} className="border border-ink/25 px-3 py-1.5 text-xs">继续</button>}{liveNativeTask(task.status)&&<button disabled={busy} onClick={cancel} className="border border-ink/25 px-3 py-1.5 text-xs">停止</button>}</header>
    <ErrorNotice issue={error}/>{failure&&<><ErrorNotice issue={{message:failure.message}}/>{failure.detail&&<p className="mt-2 text-xs text-ink/60">{failure.detail}</p>}</>}
    {!!incompleteChannels&&['queued','running','completed'].includes(task.status)&&<p role="status" className="mb-3 text-xs text-ink/60">{task.status==='completed'?'报告已生成，'+incompleteChannels+' 个渠道仍有资料缺口。':incompleteChannels+' 个渠道未完成，调研继续。'}详情见研究过程与来源覆盖。</p>}
-   {['failed','interrupted','cancelled'].includes(task.status)&&<button className="mb-3 text-xs text-rubric underline underline-offset-4" disabled={busy} onClick={continueResearch}>保留资料并准备继续</button>}
+   {['failed','interrupted','cancelled'].includes(task.status) && <NativeContinuation key={'continue-' + task.task_id} sources={(task.continuation_sources || []).map(url => {
+     const source = task.sources.find(item => item.url === url);
+     return {url, title: source?.title, platform: source?.platform, read_depth: source?.read_depth};
+   })}
+     platforms={task.plan.sources} busy={busy} cleanupPending={task.worker_cleanup_pending} onPrepare={continueResearch}/>}
    <NativeReport key={task.task_id} task={task} onCoverage={showCoverage} coverageOpen={coverageOpen}
      coverage={<NativeReportCoverage disclosure={coverageDisclosure} rows={coverage} inventory={platformState.inventory} sourceCount={task.sources.length} onToggle={setCoverageOpen}/>}/>
    <details className="mt-5 min-w-0 text-xs text-ink/70"><summary className="cursor-pointer font-medium text-ink">已确认方案</summary><p className="mt-3 max-w-3xl whitespace-pre-wrap leading-relaxed">{task.plan.query}</p><Constraints plan={task.plan}/><div className="mt-4"><ResearchOutline outline={task.plan.outline} tree={task.plan.outline_tree} compact/></div><p className="mt-3">{task.plan.sources.length ? task.plan.sources.map(nativePlatformName).join(' · ') : '未选择在线检索平台'} · {modes[task.plan.report_type]} · {task.model}</p><ConfirmedDomains domains={task.plan.source_domains}/></details>

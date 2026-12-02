@@ -141,8 +141,10 @@ async def _browser_command(command, args, env, *, json_result=True):
             await process.wait()
 
     diagnostic = (diagnostic + output).lower()
-    if status == 69 or (status and re.search(rb'extension (?:not connected|disconnected)|no connected (?:browser|profile)|browser bridge.*not connected', diagnostic)):
-        raise SourceError('browser_bridge_unavailable', 'Connect the OpenCLI extension in Chrome or Chromium.')
+    if status == 69 or (status and re.search(
+            rb'extension (?:not connected|disconnected)|no connected (?:browser|profile)|browser bridge.*not connected|'
+            rb'profile[-_]disconnected|browser profile [^\r\n]{1,120} (?:is not connected|disconnected)', diagnostic)):
+        raise SourceError('browser_bridge_unavailable', 'Connect the OpenCLI extension in the selected Chrome or Chromium profile.')
     if status:
         raise SourceError('browser_tab_unavailable', 'OpenCLI could not open or attach to its Douyin tab. Douyin login was not checked.')
     if not json_result:

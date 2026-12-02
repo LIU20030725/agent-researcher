@@ -1,19 +1,43 @@
 import {researchFetch, researchHostApp} from './hostApp';
 import type {NativeHeading} from './nativeReport';
+import type {CachedNativeImage} from './nativeImages';
 import {NativeSource, escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
 import {MAX_IMAGE_BYTES} from './imageProxy';
 
 export type NativeReportVisual = {
   visual_id: string; kind: 'image' | 'bar'; heading: string; position: 'after_heading' | 'section_end';
   title: string; caption: string; source_urls: string[]; content_path: string; compat_content_path?: string; width: number; height: number; sha256: string;
-  image_request_id?: string; measure?: string; unit?: string; comparability_note?: string;
+  image_request_id?: string; crop?: number[]; measure?: string; unit?: string; comparability_note?: string;
   rows?: {label: string; value: number; source_url: string; evidence_text: string; series?: string}[];
 };
 export type NativeReportVisuals = {task_id: string; plan_hash: string; report_hash: string; revision: number; items: NativeReportVisual[]};
 export type NativeVisualSnapshot = {manifest: NativeReportVisuals; dataUrls: Record<string, string>};
+type NativeVisualSpec = Pick<NativeReportVisual, 'kind' | 'heading' | 'position' | 'title' | 'caption' | 'source_urls' |
+  'image_request_id' | 'crop' | 'measure' | 'unit' | 'comparability_note' | 'rows'>;
 const hex = (value: unknown, length: number): value is string => typeof value === 'string' && new RegExp('^[a-f0-9]{' + length + '}$').test(value);
 const bounded = (value: unknown, max: number): value is string => typeof value === 'string' && value.length <= max;
 const normalized = (text: string) => text.trim().replace(/\s+/g, ' ');
+
+export function visualChapters(headings: NativeHeading[]) {
+  const counts = new Map<string, number>();
+  for (const {text} of headings) counts.set(normalized(text), (counts.get(normalized(text)) || 0) + 1);
+  return headings.filter(({text}) => !!text.trim() && text.length <= 500 && counts.get(normalized(text)) === 1);
+}
+
+export function reportSourceChapters(html: string) {
+  const document = new DOMParser().parseFromString(html, 'text/html');
+  const result = new Map<number, Set<string>>();
+  let chapter = '';
+  for (const element of document.querySelectorAll('h1[id],h2[id],h3[id],h4[id],h5[id],h6[id],a[data-native-source]')) {
+    if (!element.matches('a')) {chapter = element.id; continue;}
+    if (!chapter) continue;
+    const index = Number(element.getAttribute('data-native-source'));
+    const sections = result.get(index) || new Set<string>();
+    sections.add(chapter);
+    result.set(index, sections);
+  }
+  return result;
+}
 
 export async function reportHash(report: string) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(report));
@@ -28,11 +52,45 @@ export function validateReportVisuals(value: unknown, taskId: string, planHash: 
   for (const item of data.items) {
     if (!item || !hex(item.visual_id, 32) || seen.has(item.visual_id) || !['image', 'bar'].includes(item.kind) || !['after_heading', 'section_end'].includes(item.position) || !bounded(item.heading, 500) || headings.filter(heading => normalized(heading.text) === normalized(item.heading)).length !== 1 || !bounded(item.title, 240) || !item.title.trim() || !bounded(item.caption, 2000) || !Array.isArray(item.source_urls) || !item.source_urls.length || item.source_urls.length > 24 || item.source_urls.some(url => !publicSourceUrl(url) || lookup(url) === undefined) || item.content_path !== '/api/native/tasks/' + taskId + '/visuals/' + item.visual_id + '/content' || !hex(item.sha256, 64) || !Number.isInteger(item.width) || !Number.isInteger(item.height) || item.width < 32 || item.height < 32 || item.width * item.height > 4000000) throw Error('报告配图记录不完整或来源未保存。');
     if (item.kind === 'image' && !hex(item.image_request_id, 32)) throw Error('来源图片没有有效的本地缓存。');
+    if (item.crop !== undefined && (item.kind !== 'image' || !Array.isArray(item.crop) || item.crop.length !== 4 || !item.crop.every(Number.isSafeInteger))) throw Error('报告配图的裁剪记录不完整。');
     if (item.compat_content_path !== undefined && item.compat_content_path !== '/api/native/images/' + item.visual_id + '/content') throw Error('报告配图缓存地址与保存记录不一致。');
     if (item.kind === 'bar' && (!bounded(item.measure, 200) || !bounded(item.unit, 40) || !bounded(item.comparability_note, 2000) || !Array.isArray(item.rows) || !item.rows.length || item.rows.length > 24 || item.rows.some(row => !bounded(row.label, 200) || !Number.isFinite(row.value) || !bounded(row.evidence_text, 2000) || !item.source_urls.includes(row.source_url) || (row.series !== undefined && !bounded(row.series, 120))))) throw Error('图表数据或比较口径未保存完整。');
     seen.add(item.visual_id);
   }
   return data;
+}
+
+export async function attachReportImage(
+  taskId: string, planHash: string, report: string, sources: NativeSource[], headings: NativeHeading[],
+  image: CachedNativeImage, chapterId: string,
+): Promise<NativeReportVisuals> {
+  const chapter = visualChapters(headings).find(heading => heading.id === chapterId);
+  if (!chapter || image.task_id !== taskId || image.status !== 'cached' ||
+    !hex(image.image_request_id, 32) || sourceLookup(sources)(image.source_url) === undefined) {
+    throw Error('请选择本报告的已缓存图片和可插入的章节。');
+  }
+  const hash = await reportHash(report);
+  const manifest = await loadReportVisuals(taskId, planHash, hash, sources, headings);
+  if (manifest.items.some(item => item.image_request_id === image.image_request_id)) return manifest;
+  if (manifest.items.length >= 16) throw Error('本报告已达到 16 张配图的上限。');
+  const items: NativeVisualSpec[] = manifest.items.map(({kind, heading, position, title, caption, source_urls, image_request_id, crop, measure, unit, comparability_note, rows}) =>
+    ({kind, heading, position, title, caption, source_urls, image_request_id, crop, measure, unit, comparability_note, rows}));
+  const title = Array.from(image.sourceTitle || '来源图片').slice(0, 180).join('').trim() || '来源图片';
+  const originalCaption = Array.from(image.caption.trim()).slice(0, 1160).join('');
+  items.push({
+    kind: 'image', heading: chapter.text, position: 'after_heading', title,
+    caption: (originalCaption ? '原图说明：' + originalCaption + ' · ' : '') + '来源配图，未进行视觉核实。',
+    source_urls: [image.source_url], image_request_id: image.image_request_id,
+  });
+  const response = await researchFetch('/api/local/api/native/tasks/' + taskId + '/visuals', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, cache: 'no-store', redirect: 'error',
+    body: JSON.stringify({expected_plan_hash: planHash, expected_report_hash: hash, expected_revision: manifest.revision, idempotency_key: crypto.randomUUID().replace(/-/g, ''), confirmed: true, items}),
+  });
+  if (response.status === 409) throw Error('本报告或配图已变更，请确认当前章节后重试。');
+  if (response.status === 403) throw Error('当前预览不允许保存报告配图。');
+  if (response.status === 404) throw Error('当前服务版本暂不支持保存报告配图。');
+  if (!response.ok) throw Error('报告配图暂未保存，请检查本机服务后重试。');
+  return validateReportVisuals(await response.json(), taskId, planHash, hash, sources, headings);
 }
 
 export async function loadReportVisuals(taskId: string, planHash: string, hash: string, sources: NativeSource[], headings: NativeHeading[]): Promise<NativeReportVisuals> {

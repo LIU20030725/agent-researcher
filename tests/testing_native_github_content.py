@@ -72,6 +72,15 @@ async def main():
     adapter=NativeGitHub(httpx.MockTransport(lambda r:httpx.Response(200,json={'items':[]})))
     with patch.dict(os.environ,{'RESEARCH_GITHUB_TOKEN_FILE':''}):
         assert await adapter.search('topic')==[]
+    foreign = {**issue, 'html_url': 'https://github.com/crowdmob/chef-sinatra/issues/2',
+               'title': 'Sinatra deployment fails with cookbook arguments error'}
+    def mixed_results(request):
+        return httpx.Response(200, json={'items': [foreign] if request.url.path == '/search/issues' else []})
+    adapter = NativeGitHub(httpx.MockTransport(mixed_results))
+    adapter.token = None
+    assert await adapter.search('Compare Nav2 AMCL and SLAM Toolbox on ROS2') == []
+    assert adapter.last_component_states['issues'] == 'topic_mismatch'
+    assert await adapter.search('repo:crowdmob/chef-sinatra cookbook') != []
     print('PASS: GitHub mixed scopes, exact request accounting, explicit token isolation, bindings, stop-on-auth/rate, empty results (offline).')
 
 if __name__=='__main__': asyncio.run(main())

@@ -33,7 +33,7 @@ def candidates(soup, page_url, document_id):
                     match = re.fullmatch(r'(\d+(?:\.\d+)?)(w|x)', part[1]) if len(part) > 1 else None
                     return float(match[1]) if match else 0
                 raw = max(choices, key=resolution)[0]
-        if not isinstance(raw,str) or len(raw)>2000:
+        if not isinstance(raw,str) or len(raw)>2000 or re.search(r'(?:\{|%7b)(?:width|height)(?:\}|%7d)', raw, re.I):
             continue
         description = raw + ' ' + str(node.get('alt','')) + ' ' + ' '.join(node.get('class', []))
         if re.search(r'(?:logo|icon|avatar|tracker|spacer|wechat|qrcode|二维码|购买样品|在线客服)', description, re.I):

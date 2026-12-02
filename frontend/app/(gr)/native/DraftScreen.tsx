@@ -265,9 +265,19 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const confirmation = draft?.launch?.request || attempt;
   const showConversation = (confirmation?.provider || provider) === 'api';
   const reusable = draft?.context?.inputs.some(item => (item.eligible_source_count ?? item.source_count) > 0);
+  const continuation = draft?.continuation?.retrieval;
+  const continuationPlatforms = continuation?.supplemental_queries.map(item => item.platform);
+  const availableContinuationSources = draft?.context?.inputs
+    .filter(item => item.status !== 'user_provided')
+    .reduce((count, item) => count + (item.eligible_source_count ?? item.source_count), 0) || 0;
+  const invalidContinuation = !!continuation && (
+    availableContinuationSources < continuation.source_urls.length ||
+    continuation.supplemental_queries.some(item => !plan?.sources.includes(item.platform))
+  );
   const manualPlatforms = draft?.provided_materials?.filter(item => item.usable_body).map(item => item.platform);
-  const platformPreflight = platformLaunchReadiness(plan?.sources || [], plan?.source_domains, platformState, reusable, manualPlatforms);
-  const cannotStart = !draft?.ready || !plan?.sources.length || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || roleActive || materialsBusy || !!saveError || conflict || (!confirmation && (!connected || platformPreflight.blocked || platformPreflight.pending));
+  const platformPreflight = platformLaunchReadiness(continuationPlatforms || plan?.sources || [], plan?.source_domains, platformState,
+    continuation ? false : reusable, manualPlatforms);
+  const cannotStart = !draft?.ready || !plan?.sources.length || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || roleActive || materialsBusy || !!saveError || conflict || (!confirmation && (!connected || invalidContinuation || platformPreflight.blocked || platformPreflight.pending));
   useEffect(() => {try {localStorage.setItem('native-entry-provider', provider); window.dispatchEvent(new Event('native-entry-change'));} catch {}}, [provider]);
   useEffect(() => {
     const select = (event: Event) => {const value = (event as CustomEvent).detail; if (value !== 'codex' && value !== 'api') return; if (confirmation || launching || conversationActive) {event.preventDefault(); setError('当前方案正在处理或已确认，暂不能切换入口。'); return;} setProvider(value); try {localStorage.setItem('native-draft-provider:' + draftId, value);} catch {}};
@@ -355,6 +365,13 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
           <details className="mt-6 border-t border-ink/15 pt-4 text-xs text-ink/60"><summary className="cursor-pointer">{(confirmation?.provider || provider) === 'api' ? 'API' : 'Codex'} · {confirmation?.model || selectedModel || '模型待配置'}</summary><div className="mt-4">{confirmation ? <p>已确认模型：{confirmation.model}</p> : provider === 'codex' ? <label className="block">Codex 模型<select className={input} value={model} disabled={launching || !authenticated} onChange={e => setModel(e.target.value)}><option value="">{connectionLoaded ? '请选择模型' : '正在检查连接…'}</option>{models.map(m => <option key={m.id} value={m.id}>{m.display_name}</option>)}</select>{connectionLoaded && !authenticated && <span className="mt-2 block text-rubric">请先在本机登录 Codex 的 ChatGPT 授权。</span>}</label> : <p>{apiStatus?.credential_present ? '使用本机已配置 API，产生模型 token 费用。' : '本机 API 配置或凭据不可用。'}</p>}{locked.length > 0 && <button type="button" disabled={saving || dirty || launching || conflict || !!saveError} onClick={releaseOptions} className="mt-4 underline underline-offset-4 disabled:opacity-40">允许对话调整手动选项</button>}</div></details>
           {!!draft.context?.inputs.length && <details className="mt-4 text-xs text-ink/60"><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '采用的子报告' : '沿用的资料'}</summary><ul className="mt-3 space-y-2">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node && item.node_id ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>{item.node_version ? '报告版本 ' + item.node_version : '先前研究'}</Link> · {item.source_count} 条来源</li>)}</ul></details>}
           <div ref={importTarget}><PatentMaterials draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || conversationActive} onApplied={syncConversation} onBusy={setMaterialsBusy}/></div>
+          {continuation && <section aria-label="本次续跑范围" className="mt-5 border-l-2 border-rubric/40 pl-3 text-xs text-ink/70">
+            <h3 className="font-medium text-ink">本次续跑范围</h3>
+            <p className="mt-2">{draft.continuation?.reused_source_count || 0} 条已读资料 · {continuation.supplemental_queries.length ? '仅执行下列补搜' : '直接进入写作，新增检索为 0'}</p>
+            {continuation.supplemental_queries.length > 0 && <ul className="mt-2 space-y-1">{continuation.supplemental_queries.map(item =>
+              <li key={JSON.stringify([item.platform, item.query])}>{nativePlatformName(item.platform)} · {item.query}</li>)}</ul>}
+            {invalidContinuation && <p className="mt-2 text-rubric">当前方案与续跑范围冲突。请回到上一研究任务，重新选择续跑范围。</p>}
+          </section>}
           <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-ink/20 pt-5"><p className="min-w-0 flex-1 text-xs text-ink/55">{dirty && !saveError && !conflict ? '正在保存选项…' : conversationActive ? '正在整理方案…' : !plan.outline.length ? '待对话形成提纲' : !plan.sources.length ? '选择至少一个平台后可开始调研' : !connected && !confirmation ? '请配置模型连接' : nativeModes[plan.report_type] + '调研 · ' + plan.sources.length + ' 个平台'}</p>{draft.launch?.task_id && !dirty ? <Link className="gr-btn" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看研究</Link> : <button type="button" className="gr-btn disabled:opacity-40" disabled={cannotStart} onClick={start}>{launching ? '正在开始…' : confirmation ? '重试原确认请求' : platformPreflight.buttonLabel}</button>}{!confirmation && platformPreflight.message && <p role="status" className="basis-full text-xs leading-relaxed text-ink/70">{platformPreflight.message}</p>}</div>
         </section>
       </div>

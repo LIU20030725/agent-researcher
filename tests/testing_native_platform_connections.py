@@ -17,7 +17,8 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from offline_transport_guard import deny_external_network
 from research_service.bilibili import SourceError
-from research_service.native_douyin_browser import run_search
+from research_service.native_douyin_browser import _browser_command, run_search
+from research_service.native_platform_checks import MEDIA_SEARCH_PROBE_VERSION
 from research_service.native_platform_connections import ConnectionError
 from research_service.native_platform_config import use_platform_configurations
 from research_service.native_mediacrawler import configuration as media_configuration
@@ -216,6 +217,14 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result['authorization_state'], 'authorized')
             self.assertEqual(result['budget']['used'], 2)
             self.assertEqual(result['capabilities']['search']['state'], 'limited')
+            previous = self.manager._latest('bilibili', 'check')
+            previous['adapter_version'] = MEDIA_SEARCH_PROBE_VERSION
+            previous['capabilities'].pop('description')
+            self.manager._write_job(previous)
+            earlier = self.manager.detail('bilibili')['platform']
+            self.assertEqual(earlier['authorization_state'], 'authorized')
+            self.assertEqual(earlier['capability_states']['search']['state'], 'limited')
+            self.assertEqual(earlier['capability_states']['description']['state'], 'unverified')
             replacement = {'version': 1, 'session': session, 'verify_first': True}
             with patch('research_service.native_mediacrawler.run_mediacrawler', return_value=False):
                 denied = await self.client.post(path, json=replacement, headers=headers)
@@ -422,6 +431,21 @@ class Connections(unittest.IsolatedAsyncioTestCase):
                         await run_search('robot', 1)
                 self.assertEqual(result.exception.status, 'browser_tab_unavailable')
                 self.assertNotIn('fixture-private-detail', str(result.exception))
+
+    async def test_douyin_reports_disconnected_selected_profile_as_bridge_failure(self):
+        async def wait():
+            return 1
+
+        stdout, stderr = asyncio.StreamReader(), asyncio.StreamReader()
+        stderr.feed_data(b'COMMAND_EXEC: Browser profile "fixture-private-profile" is not connected.')
+        stdout.feed_eof()
+        stderr.feed_eof()
+        process = SimpleNamespace(stdout=stdout, stderr=stderr, returncode=1, wait=wait)
+        with patch('research_service.native_douyin_browser.asyncio.create_subprocess_exec', return_value=process):
+            with self.assertRaises(SourceError) as result:
+                await _browser_command(('fixture',), ('tab', 'new'), {})
+        self.assertEqual(result.exception.status, 'browser_bridge_unavailable')
+        self.assertNotIn('fixture-private-profile', str(result.exception))
 
     async def test_douyin_strictly_targets_the_selected_opencli_profile(self):
         (self.root / 'browser-profiles.json').write_text(json.dumps({

@@ -15,7 +15,7 @@ from . import native_mediacrawler as media
 from .native_media_login import BrowserLoginError, MediaLoginWindows
 from .native_patents import OPSConfig
 from . import native_platform_credentials as credentials
-from .native_platform_checks import PROBES, PlatformProbe, ProbeDefinition, probe_definition
+from .native_platform_checks import MEDIA_SEARCH_PROBE_VERSION, PROBES, PlatformProbe, ProbeDefinition, probe_definition
 from . import native_douyin_browser
 from .native_platform_config import use_platform_configurations
 from .patents_public import PublicPatentConfig
@@ -47,9 +47,9 @@ MANAGED = {
 
 SETUP = {
     'web': '公开网页使用当前模型入口支持的检索方式。平台页无法独立测试模型侧搜索。',
-    'bilibili': '准备 MediaCrawler 运行环境后，在设置打开独立登录窗口，完成网页登录，再分别核对会话和搜索检测。',
-    'xiaohongshu': '准备 MediaCrawler 运行环境后，在设置打开独立登录窗口，完成网页登录，再分别核对会话和搜索检测。',
-    'zhihu': '在调研平台登录知乎并检测账号会话，或手动导入自己的会话。',
+    'bilibili': '在设置打开独立登录窗口并完成网页登录，再检测会话、搜索和公开视频简介。',
+    'xiaohongshu': '在设置打开独立登录窗口并完成网页登录，再检测会话、搜索和帖子正文。',
+    'zhihu': '在调研平台登录知乎或导入自己的会话，再检测会话、搜索和帖子正文。',
     'x': '在常用浏览器登录 X，再按表单说明提交当前会话。',
     'youtube': '安装固定版 yt-dlp 后即可匿名连接。点击「检测平台能力」分别核对搜索和公开视频简介。如果已有可用的本机 HTTP 代理，可通过 RESEARCH_YOUTUBE_PROXY 指定。',
     'github': '公开仓库、README、Issue 和 Release 可匿名使用。需要搜索或读取 Discussions 时，再填写有权访问目标仓库的 GitHub 令牌。',
@@ -63,6 +63,10 @@ SETUP = {
 
 PROBE_LIFETIME = timedelta(hours=24)
 LOGIN_LIFETIME = timedelta(minutes=30)
+_PREVIOUS_MEDIA_CHECKS = {
+    'mediacrawler-session-v1': {'session'},
+    MEDIA_SEARCH_PROBE_VERSION: {'session', 'search'},
+}
 class ConnectionError(ValueError):
     def __init__(self, code, status=409):
         super().__init__(code)
@@ -278,10 +282,9 @@ class PlatformConnections:
         with self.store.lock:
             check = self._latest(platform, 'check') if probe else None
             login = self._latest(platform, 'login') if route and route.official_url else None
-            session_check = (platform in media.SESSION_IMPORTS and check
-                             and check['adapter_version'] == 'mediacrawler-session-v1'
-                             and set(check.get('capabilities', {})) == {'session'})
-            if not self._current(check, record, reference_revision) or (check['adapter_version'] != probe.adapter_version and not session_check):
+            previous_media_check = (platform in media.SESSION_IMPORTS and check
+                                    and _PREVIOUS_MEDIA_CHECKS.get(check['adapter_version']) == set(check.get('capabilities', {})))
+            if not self._current(check, record, reference_revision) or (check['adapter_version'] != probe.adapter_version and not previous_media_check):
                 check = None
             active = check and check['state'] == 'checking'
             fresh = check and check['state'] == 'completed' and self._fresh(check)

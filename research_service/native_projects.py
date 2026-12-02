@@ -8,7 +8,7 @@ from .native_context import eligible_saved_source
 from .native_drafts import DraftPlan, carry_role_metadata, normalize_draft_patch
 from .native_research import NativeConflict, plan_hash
 from .storage import now
-from .native_recovery import ContinuationRetrieval, validate_retrieval
+from .native_recovery import MAX_CONTINUATION_SOURCES, ContinuationRetrieval, validate_retrieval
 
 
 class Payload(BaseModel):
@@ -493,6 +493,10 @@ class NativeProjects:
         return {key: value for key, value in self._summary(node).items() if key in ('node_id', 'root_id', 'title', 'path', 'view_path')}
 
     def task_navigation(self, task):
+        if task['status'] in ('failed', 'interrupted', 'cancelled'):
+            task['continuation_sources'] = [
+                source['url'] for source in task['sources'] if eligible_saved_source(source, task['plan'])
+            ][:MAX_CONTINUATION_SOURCES]
         for node in self._nodes():
             if any(version['task_id'] == task['task_id'] for version in self._versions(node['node_id'])):
                 task['node'] = self.navigation(node['node_id'])
@@ -504,8 +508,16 @@ class NativeProjects:
         if not link:
             return
         if link.get('context'):
-            frozen['research_context'] = link['context']
-            frozen['context_hash'] = plan_hash(link['context'])
+            context = link['context']
+            if context.get('retrieval') is not None:
+                eligible = {source['url'] for item in context['inputs'] for source in item['sources']
+                            if eligible_saved_source(source, frozen['plan'])}
+                try:
+                    validate_retrieval(context['retrieval'], frozen['plan'], eligible)
+                except ValueError:
+                    raise NativeConflict('continuation_retrieval_invalid') from None
+            frozen['research_context'] = context
+            frozen['context_hash'] = plan_hash(context)
         if link.get('kind') in ('redo', 'summary', 'continuation') and frozen['plan']['query'] != self.native.get(link['base_task_id'])['plan']['query']:
             raise NativeConflict('A new research question belongs in a child node.')
         if link.get('kind') == 'continuation':

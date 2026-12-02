@@ -1,5 +1,6 @@
 """Report quality regressions with the real Native worker and offline fixtures."""
 from pathlib import Path
+import re
 import sys
 import unittest
 from unittest.mock import patch
@@ -8,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from offline_transport_guard import deny_external_network
+from research_service.native_report_citations import citation_reference, resolve_report_citations
 from research_service.native_report_quality import assess_report_quality
 from research_service.native_research import plan_hash
 from testing_phase1_worker import Client, Web, ctx, execute
@@ -39,6 +41,29 @@ BODY = '''
 
 
 class ReportQualityChecks(unittest.TestCase):
+    def test_saved_citation_preserves_original_url_punctuation(self):
+        original = 'https://example.org/spec_(revision)?v=1&variant=A&copy;'
+        reference = citation_reference(original)
+        report, blocker = resolve_report_citations(LEAD.replace(ALIAS, reference) + BODY, {original: {}})
+        self.assertIsNone(blocker)
+        self.assertNotIn(reference, report)
+        quality, blocker = assess_report_quality(report, OUTLINE, {original: {}})
+        self.assertIsNone(blocker)
+        self.assertEqual(quality['cited_source_urls'], [original])
+
+    def test_saved_citation_inside_code_is_rejected(self):
+        reference = citation_reference(SOURCE)
+        report = f'# Evidence\n\n`[Source]({reference})`'
+        unchanged, blocker = resolve_report_citations(report, {SOURCE: {}})
+        self.assertEqual(unchanged, report)
+        self.assertEqual(blocker, 'report_unknown_source_citations')
+
+    def test_saved_citation_and_legacy_alias_share_the_same_source(self):
+        report = f'[Saved record]({citation_reference(SOURCE)}) [Previous link]({ALIAS})'
+        resolved, blocker = resolve_report_citations(report, RETAINED)
+        self.assertIsNone(blocker)
+        self.assertEqual(resolved, f'[Saved record]({SOURCE}) [Previous link]({ALIAS})')
+
     def test_confirmation_with_table_requirement_needs_review_when_table_is_missing(self):
         plan = {**OUTLINE, 'purpose': '使用有来源的表格呈现选型比较'}
         quality, blocker = assess_report_quality(LEAD + BODY, plan, RETAINED)
@@ -178,12 +203,16 @@ class NativeWorkerReportQualityChecks(unittest.IsolatedAsyncioTestCase):
         class StandardWriter(Client):
             async def complete(self, model, prompt, search=False):
                 if not search and 'Write a research report in ' in prompt:
-                    return LEAD.replace(ALIAS, ctx['successful_urls'][0]) + '\n## 比较结果\n\n保留同工况结果。\n'
+                    reference = re.search(r'(research-source:[a-f0-9]{16})', prompt)
+                    if reference is None:
+                        raise AssertionError('writer did not receive a source citation reference')
+                    return LEAD.replace(ALIAS, reference[1]) + '\n## 比较结果\n\n保留同工况结果。\n'
                 return await super().complete(model, prompt, search)
 
         result = await self._run_worker('web_dynamic', StandardWriter)
         report_event = next(event for event in ctx['events'] if event['event'] == 'report')
         self.assertEqual(report_event['markdown'], result['report'])
+        self.assertNotIn('research-source:', result['report'])
         self.assertEqual(report_event['quality']['status'], 'checked')
         self.assertEqual(report_event['quality']['cited_source_urls'], [ctx['successful_urls'][0]])
 
@@ -222,9 +251,12 @@ class NativeWorkerReportQualityChecks(unittest.IsolatedAsyncioTestCase):
                 calls.append(search)
                 if search or 'ORIGINAL_ABSTRACT_SENTINEL' not in prompt or '**Partial answer**' not in prompt:
                     raise AssertionError('reuse-only writer did not receive original evidence and brief contract')
+                reference = re.search(r'(research-source:[a-f0-9]{16})', prompt)
+                if reference is None:
+                    raise AssertionError('the selected source lacks a citation reference')
                 return f'''# Open question
 
-- **Partial answer** The abstract supports a qualitative change [1]({SOURCE}).
+- **Partial answer** The abstract supports a qualitative change [1]({reference[1]}).
 - **Conditions or gaps** The result is limited to one experiment.
 - **Next step** Obtain the original methods to verify sample size and conditions.
 
@@ -242,8 +274,30 @@ The experiment gives a qualitative result [1]({SOURCE}).
         self.assertEqual(report_event['quality']['status'], 'partial')
         self.assertEqual(report_event['quality']['cited_source_urls'], [SOURCE])
 
+    async def test_reuse_only_rejects_reference_outside_selected_evidence(self):
+        from hashlib import sha256
+
+        unrelated = 'https://example.org/not-selected'
+        source = {'url': SOURCE, 'title': 'Selected abstract', 'platform': 'web', 'read_depth': 'abstract',
+                  'content': 'The original saved experiment documents a qualitative change.'}
+        context = {'kind': 'redo', 'retrieval': {'mode': 'reuse_first', 'source_urls': [SOURCE], 'supplemental_queries': []},
+                   'inputs': [{'node_id': 'n', 'node_version': 1, 'task_id': 'previous', 'plan_id': 'p',
+                               'report': '', 'sources': [source, {**source, 'url': unrelated}], 'status': 'completed'}]}
+        unknown = 'research-source:' + sha256(unrelated.encode()).hexdigest()[:16]
+
+        class OutOfScopeWriter(Client):
+            async def complete(self, model, prompt, search=False):
+                if search or unknown in prompt:
+                    raise AssertionError('the out-of-scope source was supplied to the writer')
+                return f'# Evidence\n\n[Available record]({SOURCE}) [Excluded record]({unknown})'
+
+        with self.assertRaisesRegex(ValueError, 'report_unknown_source_citations'):
+            await self._run_worker('web_dynamic', OutOfScopeWriter, research_context=context, context_hash=plan_hash(context))
+        self.assertFalse(any(event['event'] == 'report' for event in ctx['events']))
+
     async def test_detailed_reuses_intro_turn_after_existing_chapters(self):
         stages = []
+        chapter_source = []
 
         class DetailedWriter(Client):
             async def complete(self, model, prompt, search=False):
@@ -254,16 +308,23 @@ The experiment gives a qualitative result [1]({SOURCE}).
                     return LEAD.replace(ALIAS, ctx['successful_urls'][0])
                 if not search and 'construct a detailed report on the subtopic:' in prompt:
                     stages.append('chapter')
-                    return '## 比较结果\n\nCHAPTER_EVIDENCE_SENTINEL [原文](' + ctx['successful_urls'][0] + ')'
+                    chapter_source.extend(url for url in ctx['successful_urls'] if citation_reference(url) in prompt)
+                    if not chapter_source:
+                        raise AssertionError('detailed writer did not receive a source citation reference')
+                    return '## 比较结果\n\nCHAPTER_EVIDENCE_SENTINEL [原文](' + citation_reference(chapter_source[0]) + ')'
                 return await super().complete(model, prompt, search)
 
         result = await self._run_worker('detailed', DetailedWriter)
         self.assertEqual(stages, ['chapter', 'brief'])
         self.assertIn('CHAPTER_EVIDENCE_SENTINEL', result['report'])
+        self.assertNotIn('research-source:', result['report'])
         report_event = next(event for event in ctx['events'] if event['event'] == 'report')
         self.assertEqual(report_event['quality']['status'], 'checked')
-        self.assertEqual(report_event['quality']['cited_source_urls'], [ctx['successful_urls'][0]])
+        self.assertEqual(report_event['quality']['cited_source_urls'], list(dict.fromkeys([ctx['successful_urls'][0], chapter_source[0]])))
         self.assertTrue(any(event.get('origin') == 'gptr_detailed_subtopic' for event in ctx['events']))
+        fragment = next(event for event in ctx['events'] if event['event'] == 'research_branch_fragment')
+        self.assertNotIn('research-source:', fragment['markdown'])
+        self.assertIn(chapter_source[0], fragment['markdown'])
 
 
 if __name__ == '__main__':
