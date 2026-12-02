@@ -173,6 +173,39 @@ class PlatformSelection(unittest.TestCase):
         self.assertEqual(result['sources'][0]['reused_from'][0]['task_id'], '2' * 32)
         self.assertNotIn('github', {item['platform'] for item in result['sources'][0]['observations']})
 
+    def test_douyin_index_uses_exact_video_links_and_never_opens_a_browser(self):
+        class IndexModel(FixtureModel):
+            async def complete(self, model, prompt, search=False):
+                if search:
+                    ctx['searches'].append(prompt)
+                    return {'sources': [
+                        {'url': DOUYIN_URL + '?source=fixture', 'title': 'Video', 'snippet': ''},
+                        {'url': DOUYIN_URL, 'title': 'Video', 'snippet': 'Indexed tactile sensor demonstration'},
+                        {'url': 'https://www.douyin.com/video/invalid', 'title': 'Invalid', 'snippet': 'Off route'},
+                        {'url': DOUYIN_URL.replace('douyin.com', 'douyin.com.example.com'), 'title': 'Imposter', 'snippet': 'Off site'},
+                    ], 'provenance': 'codex_native_web_search_results'}
+                if 'Write a research report in ' in prompt:
+                    ctx['write_prompt'] = prompt
+                    return '# Overview\n\n[Indexed video excerpt](' + DOUYIN_URL + ')'
+                return await super().complete(model, prompt)
+
+        def unavailable(*args, **kwargs):
+            self.fail('Indexed video discovery must not open a browser, official client or watch page')
+
+        result = self.run_worker(['douyin_index'], client=IndexModel, web=unavailable,
+                                 douyin_browser_factory=unavailable, douyin_official_factory=unavailable)
+        self.assertTrue(ctx['searches'])
+        self.assertTrue(all('site:www.douyin.com/video' in prompt for prompt in ctx['searches']))
+        self.assertEqual([source['url'] for source in result['sources']], [DOUYIN_URL])
+        source = result['sources'][0]
+        self.assertEqual(source['platform'], 'douyin_index')
+        self.assertEqual(source['read_depth'], 'snippet')
+        self.assertEqual(source['provenance'], 'douyin_public_web_index')
+        self.assertEqual(source['extraction_backend'], 'codex_native_web_search_results')
+        self.assertFalse(source['online_verified'])
+        self.assertFalse(source['video_content_read'])
+        self.assertNotIn('Off route', ctx['write_prompt'])
+
     def test_scoped_route_does_not_relabel_general_web_cache(self):
         result = self.run_worker(['web', 'gov_cn'])
         self.assertEqual(ctx['read_urls'].count(POLICY_URL), 2)

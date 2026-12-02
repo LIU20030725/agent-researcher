@@ -26,6 +26,7 @@ class SiteDiscoveryRoute:
 # www.gov.cn is intentional: the gov.cn registry would include unrelated agencies.
 SITE_ROUTES = {
     'wechat': SiteDiscoveryRoute('wechat', '微信公众号公开文章', ('mp.weixin.qq.com',), path_prefixes=('/s',)),
+    'douyin_index': SiteDiscoveryRoute('douyin_index', '抖音（公开索引）', ('www.douyin.com',), path_prefixes=('/video',)),
     'gov_cn': SiteDiscoveryRoute('gov_cn', '中国政府网', ('www.gov.cn',)),
     'miit': SiteDiscoveryRoute('miit', '工业和信息化部', ('miit.gov.cn',)),
     'ndrc': SiteDiscoveryRoute('ndrc', '国家发展改革委', ('ndrc.gov.cn',)),
@@ -136,6 +137,9 @@ def matches_site_url(platform_id, url, allowed_domains=None):
     if platform_id == 'wechat':
         from .native_wechat import matches_article_url
         return matches_article_url(url)
+    if platform_id == 'douyin_index':
+        return (parsed.scheme.lower() == 'https' and parsed.netloc.lower() == 'www.douyin.com'
+                and re.fullmatch(r'/video/[0-9]{5,30}/?', parsed.path) is not None)
     if not route.path_prefixes:
         return True
     path = parsed.path

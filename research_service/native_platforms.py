@@ -27,6 +27,7 @@ _ENTRIES = [
     ('wipo', 'WIPO PATENTSCOPE', '专利', '专利发现与原文核对'),
     ('bilibili', 'B站', '国内社交', 'MediaCrawler 基础信息'),
     ('douyin', '抖音', '国内社交', '抖音网页版关键词搜索'),
+    ('douyin_index', '抖音（公开索引）', '国内社交', '抖音公开视频索引'),
     ('xiaohongshu', '小红书', '国内社交', 'MediaCrawler 公开正文'),
     ('zhihu', '知乎', '国内社交', 'MediaCrawler 公开正文'),
     ('wechat', '微信公众号', '国内社交', '公开文章发现与正文'),
@@ -144,6 +145,10 @@ def platform_status(identities=None, source_domains=None, *, connections=None):
         if identity in SITE_DISCOVERY_IDS:
             row.update(site_route_status(identity, source_domains.get(identity)))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'official_data_api': False}
+        if identity == 'douyin_index':
+            row.update(content_scope='搜索索引中的抖音视频原链接、标题和摘要；未核验原页或读取视频内容',
+                       capabilities={'site_discovery': True, 'native_search': False, 'full_text': False, 'search_excerpt': True},
+                       note='无需抖音登录或开发者授权。复用已选模型入口的网页检索；收录范围和更新时间由公开索引决定。')
         if identity == 'sec':
             from .native_sec import configuration_status
             sec_status = configuration_status()

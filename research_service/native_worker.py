@@ -392,6 +392,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     'Only explicit source_content_truncated=true establishes local truncation; never infer it from an excerpt. '
                     'complete_saved_abstract contains the full saved API abstract, not the paper full text. '
                     'A Douyin video_search_card contains only visible search-result text. Attribute it to the search card; never infer unseen video, comments, dates, or engagement. '
+                    'A douyin_index_excerpt is a search engine excerpt. Identify it as such, and use it only to describe the indexed result; do not imply that its video page was opened, that its claims were verified, or that it represents Douyin rankings. '
                     'Use author names only from supplied source author metadata; otherwise cite the title or paper ID, never invent author attribution.\n'
                     + report_structure_guidance +
                     'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(user_requirements, ensure_ascii=False) + '\n'
@@ -442,8 +443,8 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False) and (platform != 'sec' or sec_api)
                     if platform == 'douyin':
                         event('source_route_selected', platform=platform, access_mode=availability[platform]['access_mode'], native_search=True)
-                    if platform == 'sec':
-                        event('source_route_selected', platform='sec', access_mode='official_api' if sec_api else 'site_discovery', native_search=False)
+                    if platform in ('sec', 'douyin_index'):
+                        event('source_route_selected', platform=platform, access_mode='official_api' if sec_api else 'site_discovery', native_search=False)
                     if not request_managed and platform != 'arxiv':
                         await gate.wait()
                         event('source_started', platform=platform, query=query, operation='search', request_accounting='tool_operation_internal_http_unknown' if platform in ('x', 'youtube', *MEDIA_PLATFORMS) else 'source_operation')
@@ -451,6 +452,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                         cached_urls = set()
                         scope_rejected_count = 0
                         if (platform == 'web' or platform in SITE_DISCOVERY_IDS or platform in PAPER_DISCOVERY_IDS) and not sec_api:
+                            index_only = platform == 'douyin_index'
                             paper = platform in PAPER_DISCOVERY_IDS
                             scoped = platform in SITE_DISCOVERY_IDS or paper
                             scope_matches = matches_paper_url if paper else matches_site_url
@@ -465,16 +467,18 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                           'snippet': row.get('snippet') or row.get('description') or ''} for row in public_rows],
                                          'provenance': 'duckduckgo_html'}
                             else:
+                                result_scope = ('Return only https://www.douyin.com/video/<numeric-id> video pages. '
+                                                if index_only else 'Prefer original HTML technical pages or paper abstract pages over direct PDF links. ')
                                 found = await client.complete(model,
                                 f'Use web search to find up to {limit} relevant original public sources for this research query: {search_query}\n'
-                                'Prefer original HTML technical pages or paper abstract pages over direct PDF links. '
-                                'Return title, exact public URL and a brief search excerpt. Do not invent URLs. Use the web search tool; do not rely on memory.', search=True)
+                                + result_scope + 'Return title, exact public URL and a brief search excerpt. Do not invent URLs. Use the web search tool; do not rely on memory.', search=True)
                             rows = found.get('sources')
                             if not isinstance(rows, list) or len(rows) > 500:
                                 raise ValueError('invalid_search_result')
                             candidates = diverse_candidates(rows, limit=len(rows))
                             candidate_count = len(candidates)
                             routed = []
+                            indexed_rows = {}
                             for row in candidates:
                                 url = row['url']
                                 reason = None
@@ -486,13 +490,27 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                     scope_rejected_count += 1
                                     if scope_rejected_count <= 8:
                                         event('source_candidate_rejected', platform=platform, url=url, reason=reason)
+                                elif index_only:
+                                    url = 'https://www.douyin.com' + urlsplit(url).path.rstrip('/')
+                                    prior = indexed_rows.get(url)
+                                    if prior is None or not prior['snippet'].strip():
+                                        indexed_rows[url] = {**row, 'url': url}
                                 else:
                                     routed.append(row)
                             docs = []
-                            for row in routed[:8]:
+                            for row in (list(indexed_rows.values()) if index_only else routed)[:8]:
                                 if len(docs) >= limit:
                                     break
                                 url = row['url']
+                                if index_only:
+                                    excerpt = row['snippet'].strip()
+                                    docs.append({'platform': platform, 'url': url, 'title': row['title'], 'content': excerpt[:1500],
+                                                 'original_id': url.rsplit('/', 1)[-1], 'fetched_at': now(),
+                                                 'read_depth': 'snippet' if excerpt else 'metadata', 'content_kind': 'douyin_index_excerpt',
+                                                 'content_truncated': len(excerpt) > 1500, 'content_scope': availability[platform]['content_scope'],
+                                                 'provenance': 'douyin_public_web_index', 'extraction_backend': found['provenance'], 'access_mode': 'site_discovery',
+                                                 'online_verified': False, 'automatic_fetch': False, 'video_content_read': False})
+                                    continue
                                 page_key = (platform, url)
                                 cached_page = page_cache.get(page_key)
                                 route_mode = 'site_discovery' if scoped else 'public_web'

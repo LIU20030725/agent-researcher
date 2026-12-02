@@ -6,7 +6,7 @@ const platformNames:Record<string,string>={web:'公开网页',arxiv:'arXiv 论�
 export function registerNativePlatformLabels(rows:{id:string;label:string}[]){for(const row of rows)if(typeof row.id==='string'&&typeof row.label==='string')platformNames[row.id]=row.label;}
 export const nativePlatformName=(platform:unknown)=>typeof platform==='string'?(platformNames[platform]||platform):'来源未记录';
 const depths:Record<string,string>={data_excerpt:'数据摘录（非报告全文）',claims:'权利要求及摘要',issue_text:'Issue 正文',release_notes:'发布说明',discussion_text:'Discussion 正文',partial_text:'正文节选',post_text:'帖子正文',description:'视频简介',pdf_text_layer:'PDF 文本层',claims_and_abstract:'摘要及权利要求',full_text:'正文',webpage_text:'网页正文',page_text:'网页正文',text_excerpt:'网页正文节选',snippet:'搜索摘要',abstract:'摘要',metadata:'基础信息',search_excerpt:'搜索摘要（未读取正文）',unverified_search_excerpt:'搜索线索（未读取正文）'};
-export function nativeSourceDepth(source:NativeRecord){const depth=depths[source.read_depth]||'内容范围未记录';return depth+(source.content_truncated===true?' · 内容已截断':'')}
+export function nativeSourceDepth(source:NativeRecord){const depth=source.content_kind==='douyin_index_excerpt'?'抖音公开索引摘要 · 原页未核验':depths[source.read_depth]||'内容范围未记录';return depth+(source.content_truncated===true?' · 内容已截断':'')}
 export function nativeFailure(event:NativeRecord){
  if(event.error_code==='browser_bridge_unavailable')return 'OpenCLI 浏览器扩展未连接';
  if(event.error_code==='browser_tab_unavailable')return 'OpenCLI 未能打开或接管抖音搜索页';
