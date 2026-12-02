@@ -15,7 +15,7 @@ from .native_social_tools import ACCOUNTING, safe_text, failure_status
 
 PLATFORMS={'bilibili':('bilibili','BilibiliClient'),'douyin':('douyin','DouYinClient'),'xiaohongshu':('xhs','XiaoHongShuClient'),'zhihu':('zhihu','ZhiHuClient')}
 ROOT=Path(__file__).resolve().parents[1]
-SESSION_IMPORTS = {'bilibili': ('SESSDATA', 'https://passport.bilibili.com/login'),
+SESSION_IMPORTS = {'bilibili': ('SESSDATA', 'https://www.bilibili.com/'),
                    'xiaohongshu': ('web_session', 'https://www.xiaohongshu.com/explore')}
 MAX_SESSION_BYTES = 65536
 

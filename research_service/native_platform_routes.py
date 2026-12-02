@@ -1,6 +1,6 @@
 """Loopback-only platform settings API mounted under the service origin guard."""
 import json
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Path, Request
 from fastapi.responses import JSONResponse
@@ -28,6 +28,10 @@ class Credentials(Configuration):
 
 class SessionImport(Revision):
     session: dict = Field(repr=False)
+
+
+class OpenBrowserLogin(Revision):
+    browser: Literal['chrome', 'msedge'] | None = None
 
 
 class BrowserLoginAction(Revision):
@@ -107,7 +111,8 @@ def platform_router(native):
 
     @router.post('/{platform}/browser-login/open')
     async def open_browser_login(platform: PlatformId, request: Request):
-        return await local_browser_action(request, Revision, lambda value: manager.open_media_login(platform, value.version))
+        return await local_browser_action(
+            request, OpenBrowserLogin, lambda value: manager.open_media_login(platform, value.version, value.browser))
 
     @router.post('/{platform}/browser-login/finish')
     async def finish_browser_login(platform: PlatformId, request: Request):

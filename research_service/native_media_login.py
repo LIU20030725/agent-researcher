@@ -27,6 +27,7 @@ class LoginWindow:
     version: int
     expires_at: datetime
     process: asyncio.subprocess.Process
+    browser: str | None = None
     job: object = None
     expiration: asyncio.TimerHandle | None = None
     capture_lock: asyncio.Lock = field(default_factory=asyncio.Lock)
@@ -56,10 +57,10 @@ class MediaLoginWindows:
             pass
         raise BrowserLoginError('media_login_window_unavailable')
 
-    async def open(self, platform, version, python):
+    async def open(self, platform, version, python, browser=None):
         async with self.launch_lock:
             existing = self.get(platform)
-            if existing and existing.version == version:
+            if existing and existing.version == version and (browser is None or browser == existing.browser):
                 return existing.public()
             await self.close(platform)
             window = None
@@ -70,10 +71,10 @@ class MediaLoginWindows:
                     'APPDATA', 'SYSTEMDRIVE', 'PROGRAMFILES', 'PROGRAMFILES(X86)', 'PROGRAMW6432',
                 }}
                 process = await asyncio.create_subprocess_exec(
-                    python, '-m', 'research_service.native_media_login', platform,
+                    python, '-m', 'research_service.native_media_login', platform, *([browser] if browser else []),
                     cwd=ROOT, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.DEVNULL, limit=MAX_SESSION_BYTES + 1024, env=env, **flags)
-                window = LoginWindow(uuid4().hex, version, datetime.now(timezone.utc) + LIFETIME, process)
+                window = LoginWindow(uuid4().hex, version, datetime.now(timezone.utc) + LIFETIME, process, browser)
                 self.windows[platform] = window
                 if os.name == 'nt':
                     from .owned_job import OwnedJob
@@ -138,14 +139,16 @@ def _send(message):
     print(json.dumps(message, ensure_ascii=True), flush=True)
 
 
-async def _browser_main(platform):
+async def _browser_main(platform, channel=None):
     from playwright.async_api import async_playwright, Error
 
     url, names = COOKIE_SCOPE[platform]
     async with async_playwright() as playwright:
         try:
-            browser = await playwright.chromium.launch(channel='chrome', headless=False, timeout=8000)
+            browser = await playwright.chromium.launch(channel=channel or 'chrome', headless=False, timeout=8000)
         except Error:
+            if channel is not None:
+                raise
             browser = await playwright.chromium.launch(channel='msedge', headless=False, timeout=8000)
         try:
             context = await browser.new_context(accept_downloads=False)
@@ -167,7 +170,7 @@ async def _browser_main(platform):
 
 if __name__ == '__main__':
     try:
-        asyncio.run(_browser_main(sys.argv[1]))
+        asyncio.run(_browser_main(*sys.argv[1:]))
     except Exception:
         # Keep browser stderr and session data out of service logs.
         sys.exit(1)

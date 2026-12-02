@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {researchFetch} from '@/lib/research/hostApp';
 import {nativePlatformsChangedEvent, platformPlanReadiness, useNativePlatformInventory, type NativePlatform} from '@/lib/research/nativePlatforms';
 import PlatformAuthorization from './PlatformAuthorization';
-import PlatformSessionImport, {type BrowserLogin, type SessionImport} from './PlatformSessionImport';
+import PlatformSessionImport, {type BrowserLogin, type LoginBrowser, type SessionImport} from './PlatformSessionImport';
 
 type Login = {id: string; state: string; official_url: string; expires_at: string};
 type Check = {
@@ -215,9 +215,9 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       result => verifySaved(result, '会话文件已导入'));
   }
 
-  function openBrowserLogin() {
+  function openBrowserLogin(browser: LoginBrowser) {
     if (!detail || !sessionImport) return;
-    void change<BrowserLogin>('browser-open', 'browser-login/open', {version: detail.connection.version}, browser_login => {
+    void change<BrowserLogin>('browser-open', 'browser-login/open', {version: detail.connection.version, browser}, browser_login => {
       setDetail({...detail, connection: {...detail.connection, session_import: {...sessionImport, browser_login}}});
     });
   }

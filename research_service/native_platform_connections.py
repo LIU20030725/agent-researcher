@@ -430,10 +430,10 @@ class PlatformConnections:
             raise ConnectionError('mediacrawler_runtime_unavailable', 400) from None
         return runtime
 
-    async def open_media_login(self, platform, version):
+    async def open_media_login(self, platform, version, browser=None):
         runtime = self._media_login_runtime(platform, version)
         try:
-            return await self.media_windows.open(platform, version, runtime['python'])
+            return await self.media_windows.open(platform, version, runtime['python'], browser)
         except BrowserLoginError as exc:
             raise ConnectionError(str(exc), 503) from None
 

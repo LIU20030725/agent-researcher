@@ -196,7 +196,13 @@ class Connections(unittest.IsolatedAsyncioTestCase):
              patch.object(self.manager.media_windows, 'capture', return_value=session) as captured, \
              patch.object(self.manager.media_windows, 'close') as closed:
             self.assertEqual((await self.client.post(path + 'open', json={'version': 0}, headers=headers)).json(), login.public())
-            opened.assert_awaited_once_with('xiaohongshu', 0, 'fixture-python')
+            opened.assert_awaited_once_with('xiaohongshu', 0, 'fixture-python', None)
+            edge = await self.client.post(path + 'open', json={'version': 0, 'browser': 'msedge'}, headers=headers)
+            self.assertEqual(edge.json(), login.public())
+            opened.assert_awaited_with('xiaohongshu', 0, 'fixture-python', 'msedge')
+            invalid = await self.client.post(path + 'open', json={'version': 0, 'browser': 'unrecognized'}, headers=headers)
+            self.assertEqual(invalid.status_code, 400)
+            self.assertEqual(opened.await_count, 2)
             stale = await self.client.post(path + 'finish', json={**finish, 'id': 'b' * 32}, headers=headers)
             self.assertEqual(stale.status_code, 409)
             captured.assert_not_awaited()
