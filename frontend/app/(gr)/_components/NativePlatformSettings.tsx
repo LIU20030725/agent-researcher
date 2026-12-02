@@ -215,6 +215,19 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       result => verifySaved(result, '会话文件已导入'));
   }
 
+  function receiveVerifiedLogin(result: ConnectionDetail) {
+    setDetail(result);
+    setCheck(null);
+    setNotice('登录已验证并保存。');
+  }
+
+  function connectBilibiliSession(value: string) {
+    if (!connection || selected !== 'bilibili') return;
+    void change<ConnectionDetail>('session-paste', 'session-import', {
+      version: connection.version, session: {cookies: {SESSDATA: value}}, verify_first: true,
+    }, receiveVerifiedLogin);
+  }
+
   function openBrowserLogin(browser: LoginBrowser) {
     if (!detail || !sessionImport) return;
     void change<BrowserLogin>('browser-open', 'browser-login/open', {version: detail.connection.version, browser}, browser_login => {
@@ -224,11 +237,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
 
   function finishBrowserLogin(id: string) {
     if (!connection) return;
-    void change<ConnectionDetail>('browser-finish', 'browser-login/finish', {version: connection.version, id}, result => {
-      setDetail(result);
-      setCheck(null);
-      setNotice('登录已验证并保存。');
-    });
+    void change<ConnectionDetail>('browser-finish', 'browser-login/finish', {version: connection.version, id}, receiveVerifiedLogin);
   }
 
   function cancelBrowserLogin(id: string) {
@@ -274,7 +283,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           initiallyOpen={platformId === selected} onSave={saveAuthorization}/> : sessionImport ?
           <PlatformSessionImport key={selected} platform={selected} label={platform.label} setup={sessionImport}
             configured={platform.configuration_state === 'ready'} disabled={actionsDisabled} busy={busy} onImport={file => void importSession(file)}
-            onOpen={openBrowserLogin} onFinish={finishBrowserLogin} onCancel={cancelBrowserLogin}/> :
+            onSession={connectBilibiliSession} onOpen={openBrowserLogin} onFinish={finishBrowserLogin} onCancel={cancelBrowserLogin}/> :
           <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
         {!portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}

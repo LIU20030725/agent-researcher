@@ -169,12 +169,22 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             result = await self._run_check('bilibili', 1)
             self.assertEqual(result['authorization_state'], 'authorized')
             self.assertEqual(result['budget']['used'], 1)
+            replacement = {'version': 1, 'session': session, 'verify_first': True}
+            with patch('research_service.native_mediacrawler.run_mediacrawler', return_value=False):
+                denied = await self.client.post(path, json=replacement, headers=headers)
+            self.assertEqual(denied.json(), {'error': 'authorization_or_permission_denied'})
+            self.assertEqual(self.manager.detail('bilibili')['connection']['version'], 1)
+            result = await self.client.post(path, json=replacement, headers=headers)
+            self.assertEqual(result.status_code, 200, result.text)
+            self.assertEqual(result.json()['platform']['authorization_state'], 'authorized')
+            self.assertEqual(result.json()['recent_checks'][0]['budget']['operations'], ['authorize'])
+            self.assertNotIn('fixture-only-media-session', result.text)
             binding, configs = self.manager.launch(['bilibili'])
             self.assertEqual(binding['bilibili']['route'], 'mediacrawler_session')
             with use_platform_configurations(configs):
                 self.assertEqual(media_configuration('bilibili')['session_state']['cookies'], session['cookies'])
             self.assertNotIn('fixture-only-media-session', '\n'.join(self.native.store.db.iterdump()))
-            self.manager.disconnect('bilibili', 1)
+            self.manager.disconnect('bilibili', 2)
             self.assertIsNone(self.manager.launch(['bilibili'])[1]['bilibili'])
 
     @unittest.skipUnless(sys.platform == 'win32', 'Windows DPAPI')

@@ -389,8 +389,8 @@ class PlatformConnections:
             raise ConnectionError('invalid_platform_credentials', 400) from None
         return self._save_protected(platform, version, config)
 
-    def import_session(self, platform, version, state):
-        if platform not in media.SESSION_IMPORTS or not credentials.available():
+    async def import_session(self, platform, version, state, verify_first=False):
+        if platform not in media.SESSION_IMPORTS:
             raise ConnectionError('platform_credentials_unsupported', 400)
         try:
             state = media.validate_session(state, platform)
@@ -398,11 +398,9 @@ class PlatformConnections:
                 raise ValueError('session too large')
         except (ValueError, RecursionError):
             raise ConnectionError('invalid_media_session', 400) from None
-        try:
-            media.runtime_configuration(platform)
-        except SourceError:
-            raise ConnectionError('mediacrawler_runtime_unavailable', 400) from None
-        return self._save_protected(platform, version, state)
+        runtime = self._media_login_runtime(platform, version)
+        check = await self._verify_media_session(platform, runtime, state) if verify_first else None
+        return self._save_protected(platform, version, state, verified_check=check)
 
     def _save_protected(self, platform, version, config, verified_check=None):
         with self.store.lock, self.store.db:
@@ -450,31 +448,34 @@ class PlatformConnections:
             except (BrowserLoginError, ValueError) as exc:
                 code = str(exc) if isinstance(exc, BrowserLoginError) else 'media_login_not_finished'
                 raise ConnectionError(code, 400) from None
-            if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
-                raise ConnectionError('platform_check_daily_limit', 429)
-            definition = PROBES[platform]
-            operations = []
-            probe = PlatformProbe(platform, operations.append)
-            started = now()
-            try:
-                with use_platform_configurations({platform: {**runtime, 'session_state': session}}):
-                    async with asyncio.timeout(23):
-                        await probe.run()
-            except TimeoutError:
-                raise ConnectionError('check_timeout', 504) from None
-            if probe.authorization != 'authorized':
-                reason = probe.results['session'].get('reason', 'media_login_not_finished')
-                raise ConnectionError(reason, 400)
+            check = await self._verify_media_session(platform, runtime, session)
             if self.media_windows.get(platform) is not window:
                 raise ConnectionError('media_login_expired')
-            check = {'id': uuid4().hex, 'platform': platform, 'kind': 'check', 'state': 'completed',
-                     'started_at': started, 'finished_at': now(), 'sample_ref': definition.query,
-                     'adapter_version': definition.adapter_version, 'authorization_state': probe.authorization,
-                     'network_state': probe.network, 'capabilities': probe.results,
-                     'budget': {'accounting': definition.accounting, 'limit': definition.maximum,
-                                'used': len(operations), 'operations': operations}}
             await self.media_windows.close(platform, identity)
             return self._save_protected(platform, version, session, verified_check=check)
+
+    async def _verify_media_session(self, platform, runtime, session):
+        if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
+            raise ConnectionError('platform_check_daily_limit', 429)
+        definition = PROBES[platform]
+        operations = []
+        probe = PlatformProbe(platform, operations.append)
+        started = now()
+        try:
+            with use_platform_configurations({platform: {**runtime, 'session_state': session}}):
+                async with asyncio.timeout(23):
+                    await probe.run()
+        except TimeoutError:
+            raise ConnectionError('check_timeout', 504) from None
+        if probe.authorization != 'authorized':
+            reason = probe.results['session'].get('reason', 'media_login_not_finished')
+            raise ConnectionError(reason, 400)
+        return {'id': uuid4().hex, 'platform': platform, 'kind': 'check', 'state': 'completed',
+                'started_at': started, 'finished_at': now(), 'sample_ref': definition.query,
+                'adapter_version': definition.adapter_version, 'authorization_state': probe.authorization,
+                'network_state': probe.network, 'capabilities': probe.results,
+                'budget': {'accounting': definition.accounting, 'limit': definition.maximum,
+                           'used': len(operations), 'operations': operations}}
 
     async def cancel_media_login(self, platform, identity):
         await self.media_windows.close(platform, identity)
