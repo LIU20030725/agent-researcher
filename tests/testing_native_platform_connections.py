@@ -420,6 +420,24 @@ class Connections(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result.exception.status, 'browser_tab_unavailable')
                 self.assertNotIn('fixture-private-detail', str(result.exception))
 
+    async def test_douyin_strictly_targets_the_selected_opencli_profile(self):
+        async def wait():
+            return 0
+
+        (self.root / 'browser-profiles.json').write_text(json.dumps({
+            'defaultContextId': 'research', 'aliases': {'research': 'profile-demo'},
+        }), encoding='utf-8')
+        stdout, stderr = asyncio.StreamReader(), asyncio.StreamReader()
+        stdout.feed_data(b'[]')
+        stdout.feed_eof()
+        stderr.feed_eof()
+        process = SimpleNamespace(stdout=stdout, stderr=stderr, returncode=0, wait=wait)
+        with patch.dict(os.environ, {'OPENCLI_CONFIG_DIR': str(self.root), 'OPENCLI_PROFILE': ''}), patch(
+                'research_service.native_douyin_browser.opencli_command', return_value=('fixture',)), patch(
+                'research_service.native_douyin_browser.asyncio.create_subprocess_exec', return_value=process) as spawn:
+            self.assertEqual(await run_search('robot', 1), [])
+        self.assertEqual(spawn.call_args.args[:5], ('fixture', '--profile', 'profile-demo', 'douyin', 'search'))
+
     async def test_active_research_binding_and_disconnect(self):
         self.manager.configure('google_patents', 0, False)
         plan = self.native.create_plan(NativePlan(query='Robotics', outline=['Coverage'], sources=['google_patents']))

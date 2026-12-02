@@ -13,7 +13,7 @@ from .storage import now
 
 
 VERSION = '1.8.6'
-ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r2'
+ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r3'
 CONTENT_SCOPE = '抖音网页版首屏搜索卡片文字；未读取视频、字幕或评论'
 _VIDEO_URL = re.compile(r'https://www\.douyin\.com/video/([0-9]{5,30})')
 
@@ -44,6 +44,31 @@ def configuration_status():
             'content_scope': CONTENT_SCOPE}
 
 
+def _selected_profile():
+    """Resolve the OpenCLI default once so competing connections cannot override it."""
+    config = {}
+    try:
+        directory = os.getenv('OPENCLI_CONFIG_DIR')
+        root = Path(directory) if directory else Path.home() / '.opencli'
+        with (root / 'browser-profiles.json').open('rb') as source:
+            raw = source.read(65_537)
+        if len(raw) <= 65_536:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                config = parsed
+    except (OSError, ValueError, RuntimeError):
+        pass
+    selected = os.getenv('OPENCLI_PROFILE', '').strip() or config.get('defaultContextId')
+    if not isinstance(selected, str):
+        return None
+    aliases = config.get('aliases')
+    if isinstance(aliases, dict):
+        selected = aliases.get(selected, selected)
+    if isinstance(selected, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', selected):
+        return selected
+    return None
+
+
 async def _read_output(stream, limit):
     output = bytearray()
     while chunk := await stream.read(65536):
@@ -61,11 +86,13 @@ async def run_search(query, limit):
     }}
     # Let the bridge report a connection error before the outer process deadline.
     env.update(DO_NOT_TRACK='1', NO_COLOR='1', OPENCLI_BROWSER_CONNECT_TIMEOUT='12')
+    profile = _selected_profile()
+    routing = ('--profile', profile) if profile else ()
     kwargs = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
     process = None
     try:
         process = await asyncio.create_subprocess_exec(
-            *command, 'douyin', 'search', '--limit', str(limit), '--format', 'json',
+            *command, *routing, 'douyin', 'search', '--limit', str(limit), '--format', 'json',
             '--trace', 'off', '--keep-tab', 'false', '--', query,
             stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE, env=env, **kwargs)
