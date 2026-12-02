@@ -235,7 +235,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       {platform && connection && detail && <>
         <p className="text-sm text-ink/80">{connection.route_label}</p>
         <dl className="grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3">
-          <div><dt className="text-xs text-ink/70">本机配置</dt><dd>{configurationText[platform.configuration_state || ''] || '待确认'}</dd></div>
+          <div><dt className="text-xs text-ink/70">{sessionImport ? '运行环境' : '本机配置'}</dt><dd>{sessionImport ? (sessionImport.runtime_ready ? '已就绪' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认')}</dd></div>
           <div><dt className="text-xs text-ink/70">账号授权</dt><dd>{authorizationText[platform.authorization_state || ''] || '待确认'}</dd></div>
           <div><dt className="text-xs text-ink/70">连接检测</dt><dd>{networkText[platform.network_state || ''] || '待检测'}</dd></div>
         </dl>
@@ -244,7 +244,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           freeOnly={connection.free_confirmation_required} disabled={actionsDisabled} verified={platform.authorization_state === 'authorized'}
           initiallyOpen={platformId === selected} onSave={saveAuthorization}/> : sessionImport ?
           <PlatformSessionImport key={selected} platform={selected} label={platform.label} setup={sessionImport}
-            disabled={actionsDisabled} onImport={file => void importSession(file)}/> :
+            configured={platform.configuration_state === 'ready'} disabled={actionsDisabled} onImport={file => void importSession(file)}/> :
           <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
         {!portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
