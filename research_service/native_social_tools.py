@@ -178,6 +178,10 @@ def _video_record(info):
 
 
 def run_youtube(payload, ydl_factory=None):
+    query, limit = payload.get('query'), payload.get('limit')
+    if (payload.get('operation') != 'search' or not isinstance(query, str) or not query.strip()
+            or len(query) > 500 or type(limit) is not int or not 1 <= limit <= 5):
+        raise SourceError('failed', 'Invalid YouTube search request.')
     if ydl_factory is None:
         if not dependency_ready('yt-dlp'):
             raise SourceError('unconfigured', 'Install the pinned local yt-dlp optional dependency.')
@@ -186,30 +190,28 @@ def run_youtube(payload, ydl_factory=None):
         plugin_dirs.value = []  # child-local; no user plugin discovery or execution
         ydl_factory = yt_dlp.YoutubeDL
     options = youtube_options(payload.get('proxy'))
-    operation = payload['operation']
-    if operation == 'search':
-        query, limit = payload['query'], payload['limit']
-        if not isinstance(query, str) or not query.strip() or len(query) > 500 or type(limit) is not int or not 1 <= limit <= 5:
-            raise SourceError('failed', 'Invalid YouTube search request.')
-        options.update(extract_flat=True, playlistend=limit)
-        target = 'ytsearch' + str(limit) + ':' + query
-    elif operation == 'fetch' and re.fullmatch(r'[A-Za-z0-9_-]{11}', str(payload.get('id', ''))):
-        options['extract_flat'] = False
-        target = 'https://www.youtube.com/watch?v=' + payload['id']
-    else:
-        raise SourceError('failed', 'Invalid YouTube operation.')
+    options.update(extract_flat=True, playlistend=limit)
     with ydl_factory(options) as ydl:
-        info = ydl.extract_info(target, download=False, process=False)
-        if operation == 'search':
-            entries = info.get('entries') if isinstance(info, dict) else None
-            if entries is None:
-                raise SourceError('failed', 'YouTube search did not return a result list.')
-            import itertools
-            return [_video_record(item) for item in itertools.islice(entries, payload['limit']) if item]
-        record = _video_record(info)
-        if record['id'] != payload['id']:
-            raise SourceError('failed', 'YouTube detail identity mismatch.')
-        return record
+        info = ydl.extract_info(f'ytsearch{limit}:{query}', download=False, process=False)
+        entries = info.get('entries') if isinstance(info, dict) else None
+        if entries is None:
+            raise SourceError('failed', 'YouTube search did not return a result list.')
+        import itertools
+        return [_video_record(item) for item in itertools.islice(entries, limit) if item]
+
+
+async def read_youtube_description(payload, transport=None):
+    from .youtube_public import YouTubePublic
+    adapter = YouTubePublic(proxy_url=payload.get('proxy'), transport=transport)
+    try:
+        details = await adapter.watch_metadata(payload.get('id'))
+    except SourceError as exc:
+        status = {'auth_required': 'blocked', 'challenge_required': 'blocked', 'not_found': 'no_content',
+                  'timeout': 'network_error', 'unavailable': 'failed'}.get(exc.status, exc.status)
+        if status == exc.status:
+            raise
+        raise SourceError(status, 'YouTube watch metadata request did not complete.') from None
+    return _video_record(details)
 
 
 class _XHTTP:
@@ -406,7 +408,10 @@ def main():
         # Libraries may print URLs/account details; never relay raw stderr to the host.
         with open(os.devnull, 'w', encoding='utf-8') as sink, redirect_stdout(sink), redirect_stderr(sink):
             if payload.get('platform') == 'youtube':
-                result = run_youtube(payload)
+                if payload.get('operation') == 'fetch':
+                    result = asyncio.run(read_youtube_description(payload))
+                else:
+                    result = run_youtube(payload)
             elif payload.get('platform') == 'x':
                 result = asyncio.run(run_x(payload))
             else:

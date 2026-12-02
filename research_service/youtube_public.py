@@ -1,4 +1,4 @@
-"""Optional keyless YouTube discovery and oEmbed metadata, never video content.
+"""Optional keyless YouTube discovery, oEmbed and watch-page metadata.
 
 Each search/fetch sends <=1 fixed-origin GET. No cookies, redirects, retries,
 environment proxies, media, subtitles, yt-dlp or paid fallback. Reserve each call
@@ -21,6 +21,7 @@ VIDEO_ID = re.compile(r'[A-Za-z0-9_-]{11}')
 MAX_BYTES = 2_000_000
 SEARCH_URL = 'https://www.youtube.com/results'
 OEMBED_URL = 'https://www.youtube.com/oembed'
+WATCH_URL = 'https://www.youtube.com/watch'
 
 
 _DIAGNOSTIC_MIMES = {'text/html', 'text/plain', 'application/json', 'application/octet-stream', 'application/javascript', 'text/javascript', 'other'}
@@ -127,6 +128,45 @@ def parse_search(html, query, limit):
     return docs
 
 
+def parse_watch_metadata(html, video_id):
+    match = re.search(r'\bytInitialPlayerResponse\s*=\s*(?=\{)', html)
+    if not match:
+        raise SourceError('failed', 'YouTube watch page has no player metadata.')
+    try:
+        player, _ = json.JSONDecoder().raw_decode(html[match.end():])
+    except (ValueError, RecursionError):
+        raise SourceError('failed', 'Invalid YouTube watch metadata.') from None
+    if not isinstance(player, dict):
+        raise SourceError('failed', 'Invalid YouTube watch metadata.')
+    playability = player.get('playabilityStatus')
+    status = playability.get('status') if isinstance(playability, dict) else None
+    if status in ('LOGIN_REQUIRED', 'AGE_CHECK_REQUIRED', 'CONTENT_CHECK_REQUIRED', 'AGE_VERIFICATION_REQUIRED'):
+        raise SourceError('blocked', 'YouTube requires additional access verification.')
+    if status != 'OK':
+        raise SourceError('no_content' if status in ('ERROR', 'UNPLAYABLE') else 'failed',
+                          'YouTube watch metadata is unavailable.')
+    details = player.get('videoDetails')
+    if not isinstance(details, dict) or details.get('videoId') != video_id:
+        raise SourceError('failed', 'YouTube watch metadata does not match the requested video.')
+    description = details.get('shortDescription')
+    if not isinstance(description, str) or not description.strip():
+        raise SourceError('no_content', 'The video has no public description.')
+    thumbnail = details.get('thumbnail')
+    thumbnails = thumbnail.get('thumbnails') if isinstance(thumbnail, dict) else None
+    thumbnails = thumbnails if isinstance(thumbnails, list) else []
+    microformat = player.get('microformat')
+    renderer = microformat.get('playerMicroformatRenderer') if isinstance(microformat, dict) else None
+    date = renderer.get('uploadDate') if isinstance(renderer, dict) else None
+    duration = details.get('lengthSeconds')
+    return {
+        'id': video_id, 'title': details.get('title'), 'description': description, 'author': details.get('author'),
+        'upload_date': date[:10].replace('-', '') if isinstance(date, str) and re.match(r'^\d{4}-\d{2}-\d{2}(?:$|T)', date) else None,
+        'duration': int(duration) if isinstance(duration, str) and re.fullmatch(r'[0-9]{1,6}', duration) else None,
+        'thumbnail': next((_thumbnail(item.get('url')) for item in reversed(thumbnails)
+                           if isinstance(item, dict) and _thumbnail(item.get('url'))), None),
+    }
+
+
 class YouTubePublic:
     def __init__(self, *, proxy_url=None, transport=None):
         if proxy_url is not None:
@@ -150,7 +190,7 @@ class YouTubePublic:
         return cls(proxy_url=os.environ.get('YOUTUBE_PUBLIC_PROXY') or None)
 
     async def _request(self, endpoint, params):
-        if endpoint not in (SEARCH_URL, OEMBED_URL):
+        if endpoint not in (SEARCH_URL, OEMBED_URL, WATCH_URL):
             raise SourceError('failed', 'Unexpected YouTube endpoint.')
         self._last_diagnostics = None
         body = bytearray(); digest = hashlib.sha256(); count = 0
@@ -159,7 +199,8 @@ class YouTubePublic:
             async with asyncio.timeout(10):
                 async with httpx.AsyncClient(proxy=None if self._transport is not None else self._proxy_url, transport=self._transport,
                         trust_env=False, follow_redirects=False, timeout=8) as client:
-                    async with client.stream('GET', endpoint, params=params) as response:
+                    headers = {'Accept-Language': 'en-US,en;q=0.9'} if endpoint == WATCH_URL else None
+                    async with client.stream('GET', endpoint, params=params, headers=headers) as response:
                         status = response.status_code
                         candidate = response.headers.get('content-type', '').split(';', 1)[0].strip().lower()[:64]
                         mime = candidate if candidate in _DIAGNOSTIC_MIMES else 'other'
@@ -170,6 +211,8 @@ class YouTubePublic:
                         if status != 200:
                             code = {401:'auth_required',403:'blocked',429:'rate_limited',404:'not_found'}.get(status,'unavailable')
                             raise SourceError(code, 'YouTube metadata unavailable (HTTP %d).' % status)
+                        if endpoint == WATCH_URL and mime != 'text/html':
+                            raise SourceError('failed', 'YouTube watch page did not return HTML.')
                         async for chunk in response.aiter_bytes(chunk_size=65536):
                             count += len(chunk); digest.update(chunk)
                             if len(body)+len(chunk)>MAX_BYTES:
@@ -221,6 +264,12 @@ class YouTubePublic:
 
     async def search(self, query, limit=5):
         return (await self.search_page(query,limit))['documents']
+
+    async def watch_metadata(self, video_id):
+        if not isinstance(video_id, str) or not VIDEO_ID.fullmatch(video_id):
+            raise SourceError('failed', 'Invalid YouTube video ID.')
+        html = await self._request(WATCH_URL, {'v': video_id})
+        return parse_watch_metadata(html, video_id)
 
     async def fetch(self, video_id, query=''):
         if not isinstance(video_id,str) or not VIDEO_ID.fullmatch(video_id):

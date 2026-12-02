@@ -84,13 +84,47 @@ async def verify(database):
 
         with patch.object(yt_dlp.YoutubeDL, 'extract_info', fake_extract), patch('subprocess.Popen', side_effect=AssertionError('metadata fixture must not launch FFmpeg or JS runtime')):
             search = tools.run_youtube({'operation': 'search', 'query': 'fixture --write-subs', 'limit': 1})
-            detail = tools.run_youtube({'operation': 'fetch', 'id': video['id']})
-        assert ydl_calls == ['ytsearch1:fixture --write-subs', video['url']]
-        assert search[0]['id'] == detail['id'] == video['id']
-        assert all(marker not in json.dumps(detail) for marker in ('COOKIE_SECRET', 'subtitles', 'formats', 'comments', 'secret.invalid'))
+        assert ydl_calls == ['ytsearch1:fixture --write-subs']
+        assert search[0]['id'] == video['id']
+        assert all(marker not in json.dumps(search) for marker in ('COOKIE_SECRET', 'subtitles', 'formats', 'comments', 'secret.invalid'))
         assert tools.failure_status(Exception('HTTP Error 429: too many requests')) == 'rate_limited'
         assert tools.failure_status(Exception('Sign in to confirm')) == 'unconfigured'
         checks.append('actual yt-dlp initialization uses metadata-only options and strips formats/captions/comments/credentials')
+
+        player = {
+            'playabilityStatus': {'status': 'OK'},
+            'videoDetails': {'videoId': video['id'], 'title': video['title'], 'author': video['author'],
+                             'shortDescription': video['description'], 'lengthSeconds': '42',
+                             'thumbnail': {'thumbnails': [{'url': video['thumbnail_url']}]}},
+            'microformat': {'playerMicroformatRenderer': {'uploadDate': '2025-01-02'}},
+            'streamingData': {'formats': [{'url': 'https://secret.invalid/media'}]},
+        }
+        watch_requests = []
+
+        def watch_response(request):
+            watch_requests.append(request)
+            assert request.method == 'GET' and str(request.url) == video['url']
+            assert 'cookie' not in request.headers and 'authorization' not in request.headers
+            return httpx.Response(200, headers={'content-type': 'text/html; charset=utf-8'},
+                                  text='<script>var ytInitialPlayerResponse = ' + json.dumps(player) + ';</script>')
+
+        transport = httpx.MockTransport(watch_response)
+        fetch = {'operation': 'fetch', 'id': video['id']}
+        detail = await tools.read_youtube_description(fetch, transport)
+        assert len(watch_requests) == 1
+        assert detail['id'] == video['id'] and detail['description'] == video['description']
+        assert detail['duration_seconds'] == 42 and detail['upload_date'] == video['upload_date']
+        assert 'secret.invalid' not in json.dumps(detail)
+        player['videoDetails']['videoId'] = 'abcdefghijk'
+        await rejects(tools.read_youtube_description(fetch, transport), 'failed')
+        player['videoDetails']['videoId'] = video['id']
+        player['playabilityStatus']['status'] = 'LOGIN_REQUIRED'
+        await rejects(tools.read_youtube_description(fetch, transport), 'blocked')
+        player['playabilityStatus']['status'] = 'OK'
+        player['videoDetails']['shortDescription'] = ' '
+        await rejects(tools.read_youtube_description(fetch, transport), 'no_content')
+        assert len(watch_requests) == 4
+        checks.append('public watch description uses one exact video GET and rejects gated, mismatched or blank metadata')
 
         # Real twscrape raw API and Tweet parser, with only signing/network/account boundaries replaced.
         import twscrape

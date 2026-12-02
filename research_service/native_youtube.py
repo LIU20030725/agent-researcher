@@ -1,10 +1,12 @@
-"""yt-dlp basic video metadata only; no media, captions, comments or login."""
+"""yt-dlp search and public watch-page metadata for YouTube videos."""
 import re
 from datetime import datetime
 from urllib.parse import urlsplit
 from .bilibili import SourceError
 from .storage import now
 from .native_social_tools import ACCOUNTING, configured_proxy, dependency_ready, run_social_tool, safe_text
+
+DETAIL_VERSION = 'youtube-watch-description-v1'
 
 
 def configuration_status():
@@ -56,12 +58,13 @@ class NativeYouTube:
         result = {'platform': 'youtube', 'original_id': identity, 'document_id': 'youtube:' + identity,
                   'url': url, 'title': title or identity, 'author': safe_text(row.get('author'), 300),
                   'published_at': date, 'fetched_at': now(), 'read_depth': 'description' if read else 'metadata',
-                  'provenance': 'yt_dlp_basic_metadata_no_media_or_captions', 'content_kind': 'video_metadata',
-                  'query': query, 'request_accounting': ACCOUNTING, 'backend_version': 'yt-dlp-2026.11.23',
+                  'provenance': 'youtube_public_watch_page' if read else 'yt_dlp_basic_metadata_no_media_or_captions',
+                  'content_kind': 'video_metadata', 'query': query, 'request_accounting': ACCOUNTING,
+                  'backend_version': DETAIL_VERSION if read else 'yt-dlp-2026.11.23',
                   'thumbnail_url': thumbnail, 'duration_seconds': row.get('duration_seconds')}
         if read:
-            if not title and not description:
-                raise SourceError('no_content', 'YouTube returned no usable basic video information.')
+            if not description.strip():
+                raise SourceError('no_content', 'YouTube returned no public description.')
             content = ('视频标题：' + title + '\n视频简介：' + description).strip()
             length = row.get('description_characters') if type(row.get('description_characters')) is int else len(description)
             result.update(content=content, description=description, content_truncated=length > len(description),

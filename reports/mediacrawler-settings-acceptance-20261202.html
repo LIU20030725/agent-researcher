@@ -33,4 +33,7 @@
   <li><strong>YouTube 搜索通过，简介受限。</strong>在实际服务的虚拟环境中安装固定版本 yt-dlp，继续使用本机先前获授权的 HTTP 代理。匿名检测 <code>937ea58dd71d4d749acf35cbe5583501</code> 的搜索成功，单条简介响应未被适配器识别。</li>
   <li><strong>待用户授权。</strong>X 和知乎入口已上线，小红书增加常用浏览器会话入口。抖音开放平台、GitHub Discussions、EPO OPS 的表单指引已补齐。390 像素验证这些设置可达，X 和知乎以测试数据通过会话保存和重新打开数据库测试。</li>
 </ul>
+<h2>YouTube 公开简介复测</h2>
+<p>原详情提取器在公开样本上返回「The page needs to be reloaded」。同一代理和视频 ID 的公开观看页返回正常状态和非空简介。调整后，搜索仍走固定版本 yt-dlp，详情只读取一次匹配视频 ID 的公开页面。离线覆盖空简介、身份不符和要求登录。</p>
+<p><strong>本机搜索与简介均通过。</strong>「Me at the zoo」提取 264 字符，NASA Artemis 搜索命中的公开样本提取 863 字符。通过设置入口触发检测 <code>71cd40354453415986b90b34748c958d</code>，搜索和简介均为可用。</p>
 </html>

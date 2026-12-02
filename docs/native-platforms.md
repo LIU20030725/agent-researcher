@@ -25,7 +25,7 @@
 | GitHub Discussions | 点「登录并授权」，登录 GitHub 并创建有权读取目标仓库 Discussions 的个人访问令牌，将令牌填入表单。公开仓库、Issue、Release 可直接走匿名路线。 |
 | EPO OPS | 注册并登录 EPO 开发者门户，在 Open Patent Services 创建应用。复制 Consumer Key 和 Consumer Secret，填写表单并确认使用免费额度。 |
 | 抖音 | 登录抖音开放平台，在应用详情申请 `aweme.dy.video_search`。获批后准备应用 ID、平台分配的设备 ID、Client Token 和带时区的到期时间。填入本机表单，勾选免费额度并保存。 |
-| YouTube | 使用固定版本 yt-dlp 匿名检索。在设置点「检测平台能力」，分别查看搜索和简介。直连失败时可使用已获授权的本机 HTTP 代理，通过 `RESEARCH_YOUTUBE_PROXY` 明确配置。 |
+| YouTube | 使用固定版本 yt-dlp 匿名搜索，并从同一视频的公开页面读取简介。在设置点「检测平台能力」，分别查看搜索和简介的结果。直连失败时可使用已获授权的本机 HTTP 代理，通过 `RESEARCH_YOUTUBE_PROXY` 明确配置。 |
 | Google Patents | 公开检索可在平台设置启用。 |
 
 ## 重开与续期
@@ -41,7 +41,7 @@
 - Google Patents：显式 `PATENTS_PUBLIC_ENABLED=1`；可选 `PATENTS_PUBLIC_PROXY` 仅使用用户已有代理。读取摘要及实际页面权利要求，不代表法律状态。
 - EPO OPS：`RESEARCH_EPO_OPS_CONFIG` 指向用户自行管理的绝对 JSON 文件，字段示例：`{"enabled":false,"free_only":true,"free_account_confirmed":false,"consumer_key":"","consumer_secret":""}`。只有用户明确启用并确认免费账号才请求；不刷新令牌、不购买额度。
 - X：也可通过 `RESEARCH_X_ACCOUNTS_DB` 明确指定已有可用授权账号的 twscrape SQLite。设置表单保存的会话优先使用，按账号范围访问。
-- YouTube：固定 yt-dlp 仅搜索与读取视频基础信息/简介。不会下载媒体、字幕、评论或读取 cookie。`RESEARCH_X_PROXY` / `RESEARCH_YOUTUBE_PROXY` 可选，仅已有无凭据 loopback HTTP 代理。
+- YouTube：固定 yt-dlp 负责搜索。简介用一次匿名 GET 读取已命中的公开视频页面，核对页面中的视频 ID 和非空简介。需要额外验证、视频受限或简介为空时，设置页会显示相应限制。`RESEARCH_X_PROXY` / `RESEARCH_YOUTUBE_PROXY` 可选，仅支持已有的无凭据本机 HTTP 代理。
 - GitHub：仓库、README、Issue 正文和本次仓库发现的首项 Release 使用匿名 REST。Discussion 单独要求 `RESEARCH_GITHUB_TOKEN_FILE` 指向用户准备的绝对纯文本 token 文件，只发给官方 GraphQL；未配置不阻断其他分项。没有自动凭据扫描或评论抓取。
 - 指定政策、企业、统计、采购、行业站点是 `site_discovery`：通用搜索发现后验证域与实际读取 URL，不是站内原生检索或官方数据 API。固定域不能被覆盖。动态 company_ir / industry_associations / product_docs / other_government / local_statistics 在草稿 plan 中显式填写 `source_domains`，例如 `{"company_ir":["example.org"]}`，且该来源必须已选择。该字段进入固定方案、版本 CAS 及手动保护。高校机构库 university_ir 同样要求明确学术机构域；中科院机构库 cas_ir 默认 ir.cas.cn，可显式限定其他允许的机构域。域名格式检查不代表已核实机构所有权。国内/出版商网页发现只接收显式学术摘要/正文标记，不把普通 description 或页面导航当论文。
 
