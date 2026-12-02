@@ -58,6 +58,7 @@ const reasons: Record<string, string> = {
   mediacrawler_runtime_unavailable: '本机 MediaCrawler 尚未就绪。请检查后台运行环境，然后刷新状态。',
   browser_bridge_unavailable: '请打开 Chrome，并确认 OpenCLI 扩展已连接。',
   browser_tab_unavailable: 'OpenCLI 已连接，但未能打开或接管抖音搜索页。此次未检测到登录状态。',
+  browser_results_unavailable: '已打开抖音搜索页，但未加载可读的视频卡片。',
   media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
   media_login_not_finished: '还未读取到登录状态。请先在独立窗口完成登录，再点「完成登录并检测」。',
   media_login_expired: '登录窗口已关闭或超时。请重新打开登录窗口。',

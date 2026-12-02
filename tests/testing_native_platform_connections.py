@@ -197,6 +197,8 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('fixture-only-media-session', wrong_site.text)
 
         async def probe(payload):
+            if payload['operation'] == 'search':
+                return []
             self.assertEqual(payload['operation'], 'authorize')
             self.assertEqual(payload['configuration']['session_state']['cookies'], session['cookies'])
             return True
@@ -212,7 +214,8 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await self.client.post(path, json=body, headers=headers)).status_code, 409)
             result = await self._run_check('bilibili', 1)
             self.assertEqual(result['authorization_state'], 'authorized')
-            self.assertEqual(result['budget']['used'], 1)
+            self.assertEqual(result['budget']['used'], 2)
+            self.assertEqual(result['capabilities']['search']['state'], 'limited')
             replacement = {'version': 1, 'session': session, 'verify_first': True}
             with patch('research_service.native_mediacrawler.run_mediacrawler', return_value=False):
                 denied = await self.client.post(path, json=replacement, headers=headers)
@@ -421,22 +424,47 @@ class Connections(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn('fixture-private-detail', str(result.exception))
 
     async def test_douyin_strictly_targets_the_selected_opencli_profile(self):
-        async def wait():
-            return 0
-
         (self.root / 'browser-profiles.json').write_text(json.dumps({
             'defaultContextId': 'research', 'aliases': {'research': 'profile-demo'},
         }), encoding='utf-8')
-        stdout, stderr = asyncio.StreamReader(), asyncio.StreamReader()
-        stdout.feed_data(b'[]')
-        stdout.feed_eof()
-        stderr.feed_eof()
-        process = SimpleNamespace(stdout=stdout, stderr=stderr, returncode=0, wait=wait)
         with patch.dict(os.environ, {'OPENCLI_CONFIG_DIR': str(self.root), 'OPENCLI_PROFILE': ''}), patch(
                 'research_service.native_douyin_browser.opencli_command', return_value=('fixture',)), patch(
-                'research_service.native_douyin_browser.asyncio.create_subprocess_exec', return_value=process) as spawn:
-            self.assertEqual(await run_search('robot', 1), [])
-        self.assertEqual(spawn.call_args.args[:5], ('fixture', '--profile', 'profile-demo', 'douyin', 'search'))
+                'research_service.native_douyin_browser._browser_command', side_effect=[
+                    {'page': 'owned-tab'}, {'page': 'owned-tab'},
+                    {'state': 'rendered', 'cards': [{'url': 'https://www.douyin.com/video/12345', 'desc': 'Robots'}]},
+                    None,
+                ]) as invoke:
+            self.assertEqual(await run_search('a/b', 1), [{'url': 'https://www.douyin.com/video/12345', 'desc': 'Robots'}])
+        calls = [call.args[1] for call in invoke.await_args_list]
+        session = calls[0][:4]
+        self.assertEqual(session[:3], ('--profile', 'profile-demo', 'browser'))
+        self.assertTrue(all(call[:4] == session for call in calls))
+        self.assertEqual(calls[0][4:], ('tab', 'new'))
+        self.assertEqual(calls[1][4:], ('open', 'https://www.douyin.com/search/a%2Fb?type=video', '--tab', 'owned-tab'))
+        self.assertEqual((calls[2][4], *calls[2][-2:]), ('eval', '--tab', 'owned-tab'))
+        self.assertEqual(calls[3][4:], ('close',))
+        self.assertFalse(invoke.await_args_list[3].kwargs['json_result'])
+
+    async def test_douyin_differentiates_unloaded_cards_from_no_matches(self):
+        for state in ('empty', 'unrendered', 'login', 'blocked'):
+            result = [{'page': 'owned-tab'}, {'page': 'owned-tab'}, {'state': state}, None]
+            attempts = 2 if state == 'unrendered' else 1
+            with self.subTest(state=state), patch(
+                    'research_service.native_douyin_browser.opencli_command', return_value=('fixture',)), patch(
+                    'research_service.native_douyin_browser._browser_command', side_effect=result * attempts) as invoke:
+                if state == 'empty':
+                    self.assertEqual(await run_search('robot', 1), [])
+                else:
+                    with self.assertRaises(SourceError) as error:
+                        await run_search('robot', 1)
+                    self.assertEqual(error.exception.status, {
+                        'unrendered': 'browser_results_unavailable', 'login': 'login_required', 'blocked': 'blocked',
+                    }[state])
+                self.assertEqual(invoke.await_args.args[1][-1], 'close')
+                commands = [call.args[1] for call in invoke.await_args_list]
+                self.assertEqual(len(commands), 4 * attempts)
+                if attempts == 2:
+                    self.assertNotEqual(commands[0][-3], commands[4][-3])
 
     async def test_active_research_binding_and_disconnect(self):
         self.manager.configure('google_patents', 0, False)

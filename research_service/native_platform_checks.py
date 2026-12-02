@@ -52,6 +52,7 @@ REASON = {
     'runtime_unavailable': 'mediacrawler_runtime_unavailable',
     'browser_bridge_unavailable': 'browser_bridge_unavailable',
     'browser_tab_unavailable': 'browser_tab_unavailable',
+    'browser_results_unavailable': 'browser_results_unavailable',
 }
 
 

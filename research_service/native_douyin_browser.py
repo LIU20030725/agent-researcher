@@ -6,6 +6,8 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.parse import quote
+from uuid import uuid4
 
 from .bilibili import SourceError
 from .native_social_tools import ACCOUNTING, safe_text
@@ -13,9 +15,49 @@ from .storage import now
 
 
 VERSION = '1.8.6'
-ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r3'
+ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r4'
 CONTENT_SCOPE = '抖音网页版首屏搜索卡片文字；未读取视频、字幕或评论'
 _VIDEO_URL = re.compile(r'https://www\.douyin\.com/video/([0-9]{5,30})')
+_RESULTS = r"""async (keyword, limit) => {
+    const matchesSearch = () => {
+        if (location.origin !== 'https://www.douyin.com' || !location.pathname.startsWith('/search/')) return false;
+        try {
+            return decodeURIComponent(location.pathname.slice(8)) === keyword &&
+                new URLSearchParams(location.search).get('type') === 'video';
+        } catch {
+            return false;
+        }
+    };
+    const deadline = Date.now() + 8500;
+    do {
+        if (!matchesSearch()) return {state: 'redirected'};
+        const cards = [];
+        const seen = new Set();
+        for (const link of document.querySelectorAll('[data-e2e="scroll-list"] li a[href*="/video/"]')) {
+            if (!link.getClientRects().length || getComputedStyle(link).visibility !== 'visible') continue;
+            const url = new URL(link.href);
+            if (url.origin !== 'https://www.douyin.com' || !/^\/video\/\d{5,30}\/?$/.test(url.pathname)) continue;
+            const canonical = url.origin + url.pathname.replace(/\/$/, '');
+            if (seen.has(canonical)) continue;
+            const lines = link.closest('li').innerText.split(/\n/).map(line => line.trim()).filter(Boolean);
+            const author = lines.find(line => line.startsWith('@'));
+            const desc = lines.filter(line => !line.startsWith('@') &&
+                !/^(?:\d{1,2}(?::\d{2}){1,2}|[\d.,]+[万亿]?|\d+\s*(?:秒|分钟|小时|天|周|个月|月|年)前|刚刚|昨天|前天|\d{4}[-/.年]\d{1,2}(?:[-/.月]\d{1,2}日?)?)$/.test(line))
+                .sort((left, right) => right.length - left.length)[0];
+            if (!desc) continue;
+            seen.add(canonical);
+            cards.push({url: canonical, desc: desc.slice(0, 1501), author: author?.slice(1, 301) ?? ''});
+            if (cards.length === limit) break;
+        }
+        if (cards.length) return {state: 'rendered', cards};
+        const text = (document.body?.innerText ?? '').slice(0, 6000);
+        if (/请完成.*验证|拖动滑块|安全验证|访问过于频繁/.test(text)) return {state: 'blocked'};
+        if (/登录后(?:查看更多|查看搜索结果|继续搜索)|请先登录/.test(text)) return {state: 'login'};
+        if (/暂无相关搜索结果|没有找到相关结果|搜索结果为空|暂无搜索结果/.test(text)) return {state: 'empty'};
+        await new Promise(resolve => setTimeout(resolve, 250));
+    } while (Date.now() < deadline);
+    return {state: 'unrendered'};
+}"""
 
 
 def opencli_command():
@@ -76,33 +118,18 @@ async def _read_output(stream, limit):
     return bytes(output)
 
 
-async def run_search(query, limit):
-    command = opencli_command()
-    if command is None:
-        raise SourceError('unconfigured', 'The supported local OpenCLI release is unavailable.')
-    env = {key: value for key, value in os.environ.items() if key.upper() in {
-        'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'PATH', 'HOME', 'USERPROFILE',
-        'APPDATA', 'LOCALAPPDATA', 'SYSTEMDRIVE', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
-    }}
-    # Let the bridge report a connection error before the outer process deadline.
-    env.update(DO_NOT_TRACK='1', NO_COLOR='1', OPENCLI_BROWSER_CONNECT_TIMEOUT='12')
-    profile = _selected_profile()
-    routing = ('--profile', profile) if profile else ()
+async def _browser_command(command, args, env, *, json_result=True):
     kwargs = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
     process = None
     try:
         process = await asyncio.create_subprocess_exec(
-            *command, *routing, 'douyin', 'search', '--limit', str(limit), '--format', 'json',
-            '--trace', 'off', '--keep-tab', 'false', '--', query,
+            *command, *args,
             stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE, env=env, **kwargs)
-        async with asyncio.timeout(38):
-            output, diagnostic, status = await asyncio.gather(
-                _read_output(process.stdout, 256_001), _read_output(process.stderr, 16_384), process.wait())
-            if len(output) > 256_000:
-                raise SourceError('failed', 'OpenCLI response exceeded its size limit.')
-    except TimeoutError:
-        raise SourceError('network_error', 'OpenCLI browser search timed out.') from None
+        output, diagnostic, status = await asyncio.gather(
+            _read_output(process.stdout, 32_769), _read_output(process.stderr, 16_384), process.wait())
+        if len(output) > 32_768:
+            raise SourceError('failed', 'OpenCLI response exceeded its size limit.')
     except OSError:
         raise SourceError('browser_bridge_unavailable', 'OpenCLI could not start the local browser search.') from None
     finally:
@@ -113,22 +140,80 @@ async def run_search(query, limit):
                 pass
             await process.wait()
 
-    if status == 66:
-        return []
-    if status == 69:
+    diagnostic = (diagnostic + output).lower()
+    if status == 69 or (status and re.search(rb'extension (?:not connected|disconnected)|no connected (?:browser|profile)|browser bridge.*not connected', diagnostic)):
         raise SourceError('browser_bridge_unavailable', 'Connect the OpenCLI extension in Chrome or Chromium.')
-    if status == 77:
-        raise SourceError('login_required', 'Sign in to Douyin in the connected browser.')
-    if status == 75:
-        raise SourceError('network_error', 'OpenCLI browser search timed out.')
-    if status != 0:
-        if re.search(rb'navigation rejected|attach failed', diagnostic.lower()):
-            raise SourceError('browser_tab_unavailable', 'OpenCLI could not open or attach to its Douyin tab. Douyin login was not checked.')
-        raise SourceError('failed', 'OpenCLI did not return Douyin video search results.')
+    if status:
+        raise SourceError('browser_tab_unavailable', 'OpenCLI could not open or attach to its Douyin tab. Douyin login was not checked.')
+    if not json_result:
+        return None
     try:
         return json.loads(output)
     except ValueError:
         raise SourceError('failed', 'OpenCLI returned invalid JSON.') from None
+
+
+async def _search_in_tab(command, routing, env, query, limit):
+    # Use a new owned tab and one explicit navigation to avoid the adapter's
+    # duplicate pre-navigation. The session name isolates simultaneous searches.
+    session = (*routing, 'browser', f'agent-research-douyin-{uuid4().hex}')
+
+    async def call(*args, json_result=True):
+        return await _browser_command(command, (*session, *args), env, json_result=json_result)
+
+    try:
+        created = await call('tab', 'new')
+        tab = created.get('page') if isinstance(created, dict) else None
+        if not isinstance(tab, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', tab):
+            raise SourceError('browser_tab_unavailable', 'OpenCLI did not create a usable Douyin tab.')
+        url = 'https://www.douyin.com/search/' + quote(query, safe='') + '?type=video'
+        opened = await call('open', url, '--tab', tab)
+        if not isinstance(opened, dict) or opened.get('page') != tab:
+            raise SourceError('browser_tab_unavailable', 'OpenCLI did not open the owned Douyin tab.')
+        expression = f'({_RESULTS})({json.dumps(query)}, {limit})'
+        result = await call('eval', expression, '--tab', tab)
+    finally:
+        try:
+            async with asyncio.timeout(5):
+                await call('close', json_result=False)
+        except (TimeoutError, SourceError):
+            pass
+
+    state = result.get('state') if isinstance(result, dict) else None
+    if state == 'rendered':
+        return result.get('cards')
+    if state == 'empty':
+        return []
+    if state == 'login':
+        raise SourceError('login_required', 'Sign in to Douyin in the connected browser.')
+    if state in ('blocked', 'redirected'):
+        raise SourceError('blocked', 'Douyin restricted access or redirected the search page.')
+    if state == 'unrendered':
+        raise SourceError('browser_results_unavailable', 'The Douyin search page did not render any video cards.')
+    raise SourceError('failed', 'OpenCLI returned an unexpected Douyin search response.')
+
+
+async def run_search(query, limit):
+    command = opencli_command()
+    if command is None:
+        raise SourceError('unconfigured', 'The supported local OpenCLI release is unavailable.')
+    env = {key: value for key, value in os.environ.items() if key.upper() in {
+        'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'PATH', 'HOME', 'USERPROFILE',
+        'APPDATA', 'LOCALAPPDATA', 'SYSTEMDRIVE', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
+    }}
+    env.update(CI='1', DO_NOT_TRACK='1', NO_COLOR='1', OPENCLI_BROWSER_CONNECT_TIMEOUT='12')
+    profile = _selected_profile()
+    routing = ('--profile', profile) if profile else ()
+    try:
+        async with asyncio.timeout(38):
+            try:
+                return await _search_in_tab(command, routing, env, query, limit)
+            except SourceError as exc:
+                if exc.status not in ('browser_tab_unavailable', 'browser_results_unavailable'):
+                    raise
+            return await _search_in_tab(command, routing, env, query, limit)
+    except TimeoutError:
+        raise SourceError('network_error', 'OpenCLI browser search timed out.') from None
 
 
 class NativeDouyinBrowser:
