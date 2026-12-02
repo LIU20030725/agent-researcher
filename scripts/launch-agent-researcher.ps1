@@ -2,6 +2,7 @@
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $pythonPath = Join-Path $projectRoot 'work/plugin-interaction-0213/venv/Scripts/python.exe'
 $uiScript = Join-Path $PSScriptRoot 'start-next-ui.ps1'
+$uiBuild = '.next'
 $logRoot = Join-Path $projectRoot 'state'
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $env:RESEARCH_DB = Join-Path $projectRoot 'state/canvas-045-live.sqlite3'
@@ -17,7 +18,7 @@ function Test-Backend {
 }
 function Test-Frontend {
     try {
-        $buildDir = Join-Path $projectRoot 'frontend/.next-canvas071'
+        $buildDir = Join-Path $projectRoot ('frontend/' + $uiBuild)
         $buildId = (Get-Content -LiteralPath (Join-Path $buildDir 'BUILD_ID') -Raw).Trim()
         $manifest = 'static/' + $buildId + '/_buildManifest.js'
         $expected = Get-Content -LiteralPath (Join-Path $buildDir $manifest) -Raw
@@ -50,7 +51,7 @@ try {
     if (-not (Test-Frontend)) {
         Assert-PortFree 3100
         Write-Host 'Starting Agent Researcher interface...'
-        $uiProcess = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-File',('"' + $uiScript + '"'),'-Backend','http://127.0.0.1:8774') -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput "$logRoot/launcher-$stamp-ui.out.log" -RedirectStandardError "$logRoot/launcher-$stamp-ui.err.log" -PassThru
+        $uiProcess = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile','-File',('"' + $uiScript + '"'),'-BuildDir',$uiBuild,'-Backend','http://127.0.0.1:8774') -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput "$logRoot/launcher-$stamp-ui.out.log" -RedirectStandardError "$logRoot/launcher-$stamp-ui.err.log" -PassThru
         $deadline = (Get-Date).AddSeconds(60)
         while (-not (Test-Frontend)) {
             if ($uiProcess.HasExited -or (Get-Date) -gt $deadline) { throw "Interface did not start. See $logRoot/launcher-$stamp-ui.err.log and .out.log" }

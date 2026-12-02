@@ -1,6 +1,10 @@
-# 切换已有前端构建
+# 启动本地前端
 
-在项目根目录手动执行下列命令，会使用已有 Canvas 045 构建并连接隔离后端 8774：
+双击 `启动 Agent Researcher.cmd` 打开项目库。此入口使用 `frontend/.next` 和本机后端 `http://127.0.0.1:8774`。按最新源码更新前端时，在项目根目录运行 `npm --prefix frontend run build`。可用 `pwsh -File scripts/start-next-ui.ps1 -BuildDir .next -Backend http://127.0.0.1:8774 -CheckOnly` 核对运行版本。
+
+从项目库打开右上角「设置」，选择「调研平台」。窄屏在设置顶部横向标签中选择。平台详情显示配置、授权、连接检测和功能范围，支持的路线提供保存配置、官方授权步骤或检测入口。
+
+在项目根目录手动执行下列命令，会使用保留的 Canvas 071 构建并连接后端 8774：
 
 ```powershell
 pwsh -File scripts/start-next-ui.ps1 -CanvasBuild -Backend http://127.0.0.1:8774
@@ -14,4 +18,4 @@ pwsh -File scripts/start-next-ui.ps1 -CanvasBuild -Backend http://127.0.0.1:8774
 pwsh -File scripts/start-next-ui.ps1 -CanvasBuild -Backend http://127.0.0.1:8774 -CheckOnly
 ```
 
-`-VerifiedBuild` 仍选择 `.next-verify`，无构建参数仍选择 `.next`；二者默认后端仍为 8765。也可用 `-BuildDir .next-canvas045` 显式选择受支持目录，Canvas 默认后端 8774。三个构建选择参数互斥，`-Backend` 可显式覆盖本机 HTTP 地址。`-CheckOnly` 不改环境变量，端口占用仍返回 1。
+`-VerifiedBuild` 选择 `.next-verify`，默认后端为 8765。直接运行前端脚本时，无构建参数与 `-CanvasBuild` 都选择 `.next-canvas071`。也可用 `-BuildDir` 显式选择受支持目录。三个构建选择参数互斥，`-Backend` 可显式指定本机 HTTP 地址。`-CheckOnly` 只读取运行状态。

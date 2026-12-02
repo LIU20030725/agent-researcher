@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调研平台设置入口验证</title>
+<style>
+  body{max-width:72ch;margin:2rem auto;padding:0 1rem;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+  h1,h2{line-height:1.25}h2{font-size:1.25rem;margin-top:1.7rem}
+  code{overflow-wrap:anywhere}
+</style>
+<h1>调研平台设置入口验证</h1>
+<p>2026-12-02 · 入口故障 · 已修复</p>
+<h2>用户遇到的问题</h2>
+<p>项目库的设置应显示「调研平台」，打开后能选平台并读到具体配置说明。旧入口仍加载 <code>.next-canvas071</code>，常用前端的连接详情请求返回 HTTP 404。</p>
+<h2>修复与访问</h2>
+<p>已构建当前源码并切换本机前后端。启动入口现在读取 <code>frontend/.next</code>。切换前检查了运行中的任务，备份通过 SQLite 完整性检查。后端重启后核对了数据库实例和已有模型配置。</p>
+<p>打开项目库，点右上角「设置」，再选「调研平台」。390 px 窄屏在设置顶部的标签栏选择。 <a href="http://127.0.0.1:3100/native/projects">打开本机项目库</a></p>
+<h2>验证证据</h2>
+<ul>
+  <li>前端实际运行构建 ID 为 <code>qu3SNvcvinOWl8zWfgfRD</code>，启动脚本只读检查与运行清单相符。</li>
+  <li>1280 px 和 390 px Chrome 均显示 52 个平台，可打开 GitHub 和小红书详情。GitHub 显示检测入口，小红书显示 MediaCrawler 配置说明。页面无脚本错误及横向溢出。</li>
+  <li>按已安装插件的配置启动 MCP，读取的应用资源匹配构建哈希，并包含调研平台设置。平台目录返回 52 项，GitHub 详情返回 HTTP 200。</li>
+</ul>
+<h2>配置范围</h2>
+<p>本次验证读取平台信息和配置入口。实际登录、账号权限和采集能力以用户完成官方授权及检测后的结果为准。 <a href="../docs/native-platforms.md">平台配置文档</a></p>
+</html>
