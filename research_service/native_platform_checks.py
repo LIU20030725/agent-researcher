@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 from .bilibili import SourceError
 from .github_public import GitHubPublic
+from .native_douyin_browser import ADAPTER_VERSION as DOUYIN_BROWSER_VERSION, NativeDouyinBrowser
 from .native_douyin_official import NativeDouyinOfficial
 from .native_github_content import NativeGitHub, _token
 from .native_mediacrawler import NativeMediaCrawler, SESSION_IMPORTS
@@ -33,19 +34,30 @@ PROBES = {
     'x': ProbeDefinition('from:nasa Artemis', 'twscrape-0.21.1', 1, ('search',), 'tool_operations'),
 }
 
+
+DOUYIN_BROWSER_PROBE = ProbeDefinition('机器人', DOUYIN_BROWSER_VERSION, 1,
+                                       ('search', 'metadata', 'search_excerpt'), 'tool_operations')
+
+
+def probe_definition(row):
+    if row['id'] == 'douyin' and row.get('access_mode') == 'browser_search':
+        return DOUYIN_BROWSER_PROBE
+    return PROBES.get(row['id'])
+
 REASON = {
     'unconfigured': 'authorization_or_permission_denied', 'expired': 'token_expired', 'rate_limited': 'rate_limited',
     'quota_exhausted': 'quota_exhausted', 'blocked': 'access_restricted', 'login_required': 'authorization_or_permission_denied',
     'network_error': 'network_failed', 'no_content': 'sample_content_missing', 'not_found': 'sample_content_missing',
     'failed': 'unrecognized_response', 'too_large': 'response_too_large', 'budget_exhausted': 'check_budget_exhausted',
     'runtime_unavailable': 'mediacrawler_runtime_unavailable',
+    'browser_bridge_unavailable': 'browser_bridge_unavailable',
 }
 
 
 class PlatformProbe:
-    def __init__(self, platform, reserve, transport=None, youtube_runner=None):
+    def __init__(self, platform, reserve, transport=None, youtube_runner=None, definition=None):
         self.platform = platform
-        self.definition = PROBES[platform]
+        self.definition = definition or PROBES[platform]
         self.reserve = reserve
         self.transport = transport
         self.youtube_runner = youtube_runner
@@ -68,7 +80,7 @@ class PlatformProbe:
         except SourceError as exc:
             reason = REASON.get(exc.status, 'unrecognized_response')
             self.results[key] = {'state': 'limited', 'reason': reason}
-            if reason not in ('network_failed', 'check_budget_exhausted', 'mediacrawler_runtime_unavailable'):
+            if reason not in ('network_failed', 'check_budget_exhausted', 'mediacrawler_runtime_unavailable', 'browser_bridge_unavailable'):
                 self.network = 'responded'
             elif reason == 'network_failed' and self.network != 'responded':
                 self.network = 'failed'
@@ -152,10 +164,17 @@ class PlatformProbe:
         elif self.platform in ('google_patents', 'epo_ops'):
             await self.patents(ops=self.platform == 'epo_ops')
         elif self.platform == 'douyin':
-            adapter = NativeDouyinOfficial(self.transport, request_event=self.request_event)
-            rows = await self.attempt('search', lambda: adapter.search(self.definition.query, limit=1), authorized=True)
+            browser = self.definition == DOUYIN_BROWSER_PROBE
+            adapter = NativeDouyinBrowser() if browser else NativeDouyinOfficial(self.transport, request_event=self.request_event)
+            async def search():
+                return await adapter.search(self.definition.query, limit=1)
+            rows = await self.attempt('search', (lambda: self.single('search', search)) if browser else search, authorized=True)
             if rows is not None:
                 self.result('metadata', bool(rows))
+                if browser:
+                    self.result('search_excerpt', any(row.get('content') for row in rows))
+                    if not rows:
+                        self.authorization = 'unverified'
         elif self.platform == 'youtube':
             await self.search_and_detail(NativeYouTube(runner=self.youtube_runner), 'description')
         elif self.platform == 'x':

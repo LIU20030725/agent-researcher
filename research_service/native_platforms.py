@@ -26,7 +26,7 @@ _ENTRIES = [
     ('google_patents', 'Google Patents', '专利', '公开专利搜索与原文'),
     ('wipo', 'WIPO PATENTSCOPE', '专利', '专利发现与原文核对'),
     ('bilibili', 'B站', '国内社交', 'MediaCrawler 基础信息'),
-    ('douyin', '抖音', '国内社交', 'MediaCrawler 基础信息'),
+    ('douyin', '抖音', '国内社交', '抖音网页版关键词搜索'),
     ('xiaohongshu', '小红书', '国内社交', 'MediaCrawler 公开正文'),
     ('zhihu', '知乎', '国内社交', 'MediaCrawler 公开正文'),
     ('wechat', '微信公众号', '国内社交', '公开文章发现与正文'),
@@ -115,12 +115,12 @@ def platform_status(identities=None, source_domains=None, *, connections=None):
                        components=config['components'], note='公开 REST 可匿名使用。Discussion 需要在调研平台完成授权，或由后台提供访问令牌。Release 随本次仓库搜索读取。')
         elif identity == 'openalex':
             row.update(content_scope='题录和可用摘要，不代表全文', capabilities={'search': True, 'abstract': True, 'full_text': False, 'cursor_paging': False}, note='仅匿名 basic Works API 首屏；不读取 API key，不涉及预付余额，免费范围耗尽即停止。')
-        elif identity in ('bilibili', 'douyin', 'xiaohongshu', 'zhihu'):
+        elif identity in ('bilibili', 'xiaohongshu', 'zhihu'):
             from .native_mediacrawler import configuration_status
             config = configuration_status(identity)
             row.update(state='ready_unverified' if config['status'] == 'unverified' else config['status'],
                        capabilities=config['capabilities'], request_accounting=config['request_accounting'], reason=config.get('reason'),
-                       content_scope='视频基础信息与简介，未看视频/字幕' if identity in ('bilibili', 'douyin') else '已返回的帖子正文，仅代表作者陈述',
+                       content_scope='视频基础信息与简介，未看视频/字幕' if identity == 'bilibili' else '已返回的帖子正文，仅代表作者陈述',
                        note='需用户显式配置 MediaCrawler checkout、解释器和授权会话文件；运行依赖/签名及真实登录未验证，不启浏览器、不抓评论/媒体。')
         elif identity in ('x', 'youtube'):
             from .native_x import configuration_status as x_status
@@ -157,14 +157,19 @@ def platform_status(identities=None, source_domains=None, *, connections=None):
             row.update(paper_route_status(identity, source_domains.get(identity)))
             row['capabilities'] = {'site_discovery': True, 'native_search': False, 'explicit_abstract': True, 'full_text': False}
         if identity == 'douyin':
+            from .native_douyin_browser import ACCOUNTING, configuration_status as browser_status
             from .native_douyin_official import configuration_status
             official = configuration_status()
-            row['components'] = {'mediacrawler': row['state'], 'official_api': official['status']}
+            browser = browser_status()
+            row['components'] = {'browser_search': browser['status'], 'official_api': official['status']}
             if official['status'] == 'unverified':
                 row.update(state='ready_unverified', route='抖音开放平台视频垂搜', capabilities=official['capabilities'], content_scope=official['content_scope'],
                            access_mode='official_api', native_search=True, request_accounting='per_http_request', reason=None, note=official['note'])
             else:
-                row['note'] += ' 官方视频垂搜是独立显式应用授权路线；未配置不切换，且仅基础信息不能冒充已读正文。'
+                row.update(state='ready_unverified' if browser['status'] == 'unverified' else 'unconfigured',
+                           access_mode='browser_search', native_search=True, capabilities=browser['capabilities'],
+                           content_scope=browser['content_scope'], request_accounting=ACCOUNTING,
+                           note='通过本机 OpenCLI 浏览器扩展在抖音网页版自动搜索；使用普通抖音登录。')
         if identity in ('espacenet', 'wipo'):
             from .native_patent_routes import patent_route_status
             row.update(patent_route_status(identity))

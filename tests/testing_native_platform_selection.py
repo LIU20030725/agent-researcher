@@ -19,6 +19,7 @@ from research_service.storage import Store
 
 WEB_URL = 'https://example.org/specification'
 BILI_URL = 'https://www.bilibili.com/video/BV1Synthetic'
+DOUYIN_URL = 'https://www.douyin.com/video/7123456789012345678'
 POLICY_URL = 'https://www.gov.cn/policy/synthetic'
 PLAN = {'query': 'Tactile sensor fixture investigation', 'outline': ['Overview']}
 
@@ -89,7 +90,7 @@ class PlatformSelection(unittest.TestCase):
                    arxiv=[], unhandled=[], events=[])
         self.attempts = []
 
-    def run_worker(self, sources, *, context=None, client=FixtureModel, web=Web):
+    def run_worker(self, sources, *, context=None, client=FixtureModel, web=Web, **factories):
         def record(name, **fields):
             ctx['events'].append({'event': name, **fields})
 
@@ -97,7 +98,7 @@ class PlatformSelection(unittest.TestCase):
                 'asyncio.create_subprocess_exec', side_effect=AssertionError('external process prohibited')):
             try:
                 return asyncio.run(execute({'plan': {**PLAN, 'sources': sources}, 'model': 'fixture', **(context or {})},
-                                           record, client_factory=client, web_factory=web))
+                                           record, client_factory=client, web_factory=web, **factories))
             finally:
                 self.assertEqual(self.attempts, [])
 
@@ -120,6 +121,41 @@ class PlatformSelection(unittest.TestCase):
         self.assertEqual(sum(item['adopted_count'] for item in outcomes), 1)
         excluded = {item['url'] for item in ctx['events'] if item['event'] == 'source_candidate_rejected'}
         self.assertEqual(excluded, {BILI_URL, POLICY_URL})
+
+    def test_selected_douyin_automatically_searches_and_saves_search_card_excerpt(self):
+        from research_service.native_douyin_browser import NativeDouyinBrowser
+
+        async def runner(query, limit):
+            self.assertTrue(query)
+            return [
+                {'url': DOUYIN_URL, 'desc': 'An author demonstrates a tactile sensor fixture.', 'author': 'Fixture author'},
+                {'url': 'https://www.douyin.com.evil.example/video/7123456789012345678', 'desc': 'Invalid host'},
+            ][:limit]
+
+        class DouyinModel(FixtureModel):
+            async def complete(self, model, prompt, search=False):
+                if 'Write a research report in ' in prompt:
+                    ctx['write_prompt'] = prompt
+                    return '# Overview\n\n[Search card excerpt](' + DOUYIN_URL + ')'
+                return await super().complete(model, prompt, search)
+
+        def browser():
+            return NativeDouyinBrowser(runner=runner)
+
+        with patch('research_service.native_douyin_browser.opencli_command', return_value=('fixture',)), patch(
+                'research_service.native_douyin_official.configuration_status', return_value={'status': 'unconfigured'}):
+            self.run_worker(['web'], douyin_browser_factory=lambda: self.fail('Unselected Douyin opened the browser'))
+            result = self.run_worker(['douyin'], client=DouyinModel, douyin_browser_factory=browser)
+
+        self.assertEqual([source['url'] for source in result['sources']], [DOUYIN_URL])
+        source = result['sources'][0]
+        self.assertEqual(source['read_depth'], 'snippet')
+        self.assertEqual(source['access_mode'], 'browser_search')
+        self.assertFalse(source['video_content_read'])
+        self.assertNotIn('Invalid host', ctx['write_prompt'])
+        starts = [event for event in ctx['events'] if event['event'] == 'source_started' and event['platform'] == 'douyin']
+        self.assertTrue(starts)
+        self.assertTrue(all(event['operation'] == 'search' for event in starts))
 
     def test_out_of_scope_saved_body_cannot_shadow_in_scope_body(self):
         first = [

@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react';
 import {registerNativePlatformLabels} from './nativePresentation';
 export type NativePlatform = {
   id: string; label: string; category: string; route: string; state: string;
+  access_mode?: string;
   explicit_domains_required?: boolean; domain_example?: string;
   configuration_state?: string; authorization_state?: string; manual_import_implemented?: boolean;
   capability_states?: Record<string, {state: string; reason?: string}>; checked_at?: string | null;
@@ -22,6 +23,12 @@ export function platformPlanReadiness(platform: NativePlatform | undefined, doma
   if (platform.authorization_state === 'waiting_user') return '等待用户完成授权';
   if (platform.configuration_state === 'disabled') return '已断开';
   if (platform.check_state === 'checking') return '正在检测，执行状态待确认';
+  if (platform.id === 'douyin' && platform.access_mode === 'browser_search') {
+    if (platform.state === 'unconfigured') return '网页自动搜索需要本机 OpenCLI';
+    if (platform.state === 'login_required') return '请在已连接的浏览器登录抖音';
+    if (platform.capability_states?.search?.reason === 'browser_bridge_unavailable') return '请连接 OpenCLI 浏览器扩展';
+    return platform.verified ? '网页自动搜索样本已通过' : '网页自动搜索待检测';
+  }
   if (platform.verified) {
     const limited = Object.values(platform.capability_states || {}).some(capability => capability.state === 'limited');
     return limited ? '已检测，部分样本受限' : '部分能力已通过样本检测';

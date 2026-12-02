@@ -15,7 +15,8 @@ from . import native_mediacrawler as media
 from .native_media_login import BrowserLoginError, MediaLoginWindows
 from .native_patents import OPSConfig
 from . import native_platform_credentials as credentials
-from .native_platform_checks import PROBES, PlatformProbe
+from .native_platform_checks import PROBES, PlatformProbe, probe_definition
+from . import native_douyin_browser
 from .native_platform_config import use_platform_configurations
 from .patents_public import PublicPatentConfig
 from .storage import now
@@ -212,6 +213,8 @@ class PlatformConnections:
                 route = MANAGED[platform].kind
                 if platform == 'github':
                     route = 'anonymous_rest_and_official_graphql' if config else 'anonymous_rest'
+                elif platform == 'douyin' and not config and native_douyin_browser.opencli_command():
+                    route = 'browser_search'
                 bindings[platform] = {'version': record['version'], 'route': route}
                 configurations[platform] = config
         return bindings, configurations
@@ -262,23 +265,24 @@ class PlatformConnections:
     def decorate(self, row, runtime=None):
         platform = row['id']
         route = MANAGED.get(platform)
-        probe = PROBES.get(platform)
+        probe = probe_definition(row)
+        browser = platform == 'douyin' and row.get('access_mode') == 'browser_search' and row['state'] != 'unconfigured'
         record, config, reason, reference_revision = runtime or ({'version': 0, 'enabled': None, 'updated_at': None}, None, None, None)
         authorization = row['authorization_state']
-        if route and route.reference:
+        if route and route.reference and not browser:
             authorization = 'unverified' if config else 'missing'
-        if reason == 'token_expired':
+        if reason == 'token_expired' and not browser:
             authorization = 'expired'
-        if record['enabled'] is False and platform != 'github':
+        if record['enabled'] is False and platform != 'github' and not browser:
             row.update(state='unconfigured', configuration_state='disabled')
         with self.store.lock:
             check = self._latest(platform, 'check') if probe else None
             login = self._latest(platform, 'login') if route and route.official_url else None
-            if not self._current(check, record, reference_revision):
+            if not self._current(check, record, reference_revision) or check['adapter_version'] != probe.adapter_version:
                 check = None
             active = check and check['state'] == 'checking'
             fresh = check and check['state'] == 'completed' and self._fresh(check)
-            if login and login['version'] == record['version'] and \
+            if not browser and login and login['version'] == record['version'] and \
                self._login_status(login)['state'] == 'waiting_user' and authorization in ('missing', 'unverified'):
                 authorization = 'waiting_user'
         if fresh and row['state'] == 'ready_unverified':
@@ -313,7 +317,7 @@ class PlatformConnections:
         self._require_platform(platform)
         row = platform_status([platform], connections=self)['platforms'][0]
         route = MANAGED.get(platform)
-        probe = PROBES.get(platform)
+        probe = probe_definition(row)
         session_import = None
         if platform in media.SESSION_IMPORTS:
             try:
@@ -333,7 +337,7 @@ class PlatformConnections:
         return {
             'platform': row,
             'connection': {**record, 'configurable': route is not None, 'route': route.kind if route else row.get('access_mode', 'managed_elsewhere'),
-                           'route_label': route.title if route else row['route'], 'reference_name': route.reference if route else None,
+                           'route_label': row['route'] if platform == 'douyin' or not route else route.title, 'reference_name': route.reference if route else None,
                            'free_confirmation_required': route.free_confirmation if route else False,
                            'login_available': bool(route and route.official_url),
                            'credential_form_available': platform in credentials.OFFICIAL_PORTALS and credentials.available(),
@@ -503,7 +507,8 @@ class PlatformConnections:
             result['state'] = 'expired'
         else:
             check = self._latest(job['platform'], 'check')
-            if check and check['version'] == job['version'] and check['started_at'] >= job['started_at'] and self._fresh(check) and \
+            if check and (job['platform'] != 'douyin' or check['adapter_version'] == PROBES['douyin'].adapter_version) and \
+               check['version'] == job['version'] and check['started_at'] >= job['started_at'] and self._fresh(check) and \
                check['authorization_state'] == 'authorized' and self._current(check, job, self._revision(job['platform'], self._record(job['platform']))):
                 result['state'] = 'verified'
         return result
@@ -533,8 +538,7 @@ class PlatformConnections:
     def start_check(self, platform, version):
         from .native_platforms import platform_status
         self._require_platform(platform)
-        definition = PROBES.get(platform)
-        if not definition:
+        if platform not in PROBES:
             raise ConnectionError('platform_check_unsupported', 400)
         with self.store.lock:
             record = self._ensure_mutable(platform, version)
@@ -542,6 +546,7 @@ class PlatformConnections:
             configurations = {platform: config} if platform in MANAGED else {}
             with use_platform_configurations(configurations):
                 row = platform_status([platform])['platforms'][0]
+            definition = probe_definition(row)
             if row['state'] != 'ready_unverified':
                 raise ConnectionError('platform_local_configuration_incomplete', 400)
             if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
@@ -554,12 +559,12 @@ class PlatformConnections:
                    'authorization_state': 'unverified', 'network_state': 'unverified', 'capabilities': {}}
             self._write_job(job, create=True)
             key = (platform, job['id'])
-            task = asyncio.create_task(self._run_check(job, configurations))
+            task = asyncio.create_task(self._run_check(job, configurations, definition))
             self.workers[key] = task
             task.add_done_callback(lambda _: self.workers.pop(key, None))
             return self._public(job)
 
-    async def _run_check(self, job, configurations):
+    async def _run_check(self, job, configurations, definition):
         def reserve(operation):
             if job['budget']['used'] >= job['budget']['limit']:
                 raise SourceError('budget_exhausted', 'Platform check budget exceeded.')
@@ -567,7 +572,7 @@ class PlatformConnections:
             job['budget']['operations'].append(operation)
             self._write_job(job)
 
-        probe = PlatformProbe(job['platform'], reserve, transport=self.transport, youtube_runner=self.youtube_runner)
+        probe = PlatformProbe(job['platform'], reserve, transport=self.transport, youtube_runner=self.youtube_runner, definition=definition)
         state, reason = 'completed', None
         try:
             with use_platform_configurations(configurations):

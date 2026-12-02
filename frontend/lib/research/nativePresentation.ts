@@ -8,6 +8,7 @@ export const nativePlatformName=(platform:unknown)=>typeof platform==='string'?(
 const depths:Record<string,string>={data_excerpt:'数据摘录（非报告全文）',claims:'权利要求及摘要',issue_text:'Issue 正文',release_notes:'发布说明',discussion_text:'Discussion 正文',partial_text:'正文节选',post_text:'帖子正文',description:'视频简介',pdf_text_layer:'PDF 文本层',claims_and_abstract:'摘要及权利要求',full_text:'正文',webpage_text:'网页正文',page_text:'网页正文',text_excerpt:'网页正文节选',snippet:'搜索摘要',abstract:'摘要',metadata:'基础信息',search_excerpt:'搜索摘要（未读取正文）',unverified_search_excerpt:'搜索线索（未读取正文）'};
 export function nativeSourceDepth(source:NativeRecord){const depth=depths[source.read_depth]||'内容范围未记录';return depth+(source.content_truncated===true?' · 内容已截断':'')}
 export function nativeFailure(event:NativeRecord){
+ if(event.error_code==='browser_bridge_unavailable')return 'OpenCLI 浏览器扩展未连接';
  const codes:Record<string,string>={not_implemented:'尚未接入原生研究',login_required:'需要登录',access_denied:'访问受限或需要验证',blocked:'访问受限',rate_limited:'平台限流',quota_exhausted:'该渠道免费额度已用尽',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',no_content:'未取得可读取内容',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效'};
  const code=typeof event.error_code==='string'?event.error_code:event.error;
  if(event.authorization_state==='rejected') return '平台拒绝授权';

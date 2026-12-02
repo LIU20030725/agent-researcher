@@ -16,6 +16,7 @@ import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from offline_transport_guard import deny_external_network
+from research_service.bilibili import SourceError
 from research_service.native_platform_connections import ConnectionError
 from research_service.native_platform_config import use_platform_configurations
 from research_service.native_mediacrawler import configuration as media_configuration
@@ -362,7 +363,11 @@ class Connections(unittest.IsolatedAsyncioTestCase):
                     'client_token_file': str(token), 'device_id': '123456789', 'free_quota_confirmed': True, 'no_automatic_billing': True}
         douyin.write_text(json.dumps({**document, 'expires_at': (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()}))
         self.manager.configure('douyin', 0, True)
-        self.assertEqual(self.manager.detail('douyin')['platform']['authorization_state'], 'expired')
+        with patch('research_service.native_douyin_browser.opencli_command', return_value=None):
+            self.assertEqual(self.manager.detail('douyin')['platform']['authorization_state'], 'expired')
+        with patch('research_service.native_douyin_browser.opencli_command', return_value=('fixture',)):
+            self.assertEqual(self.manager.detail('douyin')['platform']['access_mode'], 'browser_search')
+            self.assertEqual(self.manager.detail('douyin')['platform']['authorization_state'], 'unverified')
         douyin.write_text(json.dumps({**document, 'expires_at': (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()}))
         self.manager.transport = httpx.MockTransport(lambda service_request: httpx.Response(200, json={
             'err_no': 0, 'data': {'data': {'video_list': [{'item_id': '123456789', 'title': 'Fixture title'}]}},
@@ -374,6 +379,27 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(scope['original_images']['state'], 'unsupported')
         self.assertEqual(scope['subtitles']['state'], 'unsupported')
         self.assertEqual(scope['full_text']['state'], 'unsupported')
+
+    async def test_browser_douyin_probe_works_without_developer_configuration(self):
+        async def disconnected(query, limit):
+            raise SourceError('browser_bridge_unavailable', 'Fixture browser is disconnected.')
+
+        async def search(query, limit):
+            self.assertEqual(limit, 1)
+            return [{'url': 'https://www.douyin.com/video/7123456789012345678', 'content': 'Search card text'}]
+
+        with patch('research_service.native_douyin_browser.opencli_command', return_value=('fixture',)), patch(
+                'research_service.native_platform_checks.NativeDouyinBrowser', side_effect=[
+                    SimpleNamespace(search=disconnected), SimpleNamespace(search=search)]):
+            self.assertEqual(self.manager.launch(['douyin'])[0]['douyin']['route'], 'browser_search')
+            blocked = await self._run_check('douyin', 0)
+            self.assertEqual(blocked['capabilities']['search']['reason'], 'browser_bridge_unavailable')
+            self.assertFalse(self.manager.detail('douyin')['platform']['verified'])
+            verified = await self._run_check('douyin', 0)
+            self.assertEqual(verified['budget']['accounting'], 'tool_operations')
+            self.assertEqual(verified['budget']['used'], 1)
+            self.assertEqual(verified['capabilities']['search_excerpt']['state'], 'available')
+            self.assertTrue(self.manager.detail('douyin')['platform']['verified'])
 
     async def test_active_research_binding_and_disconnect(self):
         self.manager.configure('google_patents', 0, False)

@@ -24,7 +24,7 @@
 | --- | --- |
 | GitHub Discussions | 点「登录并授权」，登录 GitHub 并创建有权读取目标仓库 Discussions 的个人访问令牌，将令牌填入表单。公开仓库、Issue、Release 可直接走匿名路线。 |
 | EPO OPS | 注册并登录 EPO 开发者门户，在 Open Patent Services 创建应用。复制 Consumer Key 和 Consumer Secret，填写表单并确认使用免费额度。 |
-| 抖音 | 登录抖音开放平台，在应用详情申请 `aweme.dy.video_search`。获批后准备应用 ID、平台分配的设备 ID、Client Token 和带时区的到期时间。填入本机表单，勾选免费额度并保存。 |
+| 抖音 | 网页自动搜索使用本机 OpenCLI 1.8.6 和已连接的 Chrome 扩展。在 Chrome 登录普通抖音账号，回到设置点击「检测平台能力」。已有开放平台授权也可继续使用官方接口。 |
 | YouTube | 使用固定版本 yt-dlp 匿名搜索，并从同一视频的公开页面读取简介。在设置点「检测平台能力」，分别查看搜索和简介的结果。直连失败时可使用已获授权的本机 HTTP 代理，通过 `RESEARCH_YOUTUBE_PROXY` 明确配置。 |
 | Google Patents | 公开检索可在平台设置启用。 |
 
@@ -76,7 +76,15 @@ B 站、小红书和知乎可通过独立窗口登录。选择本机安装的 Ed
 日期范围对每份新读及复用来源的明确发布日期执行筛选；明确范围外排除，未知日期保留并标记 unknown，月/年精度按区间相交处理。统计期间不冒充发布日期。地域作为研究约束保留，未实施关键词硬过滤，来源显示 not_evaluated，不声称已自动核实地域。
 
 
-## 抖音：官方视频垂搜与网页签名分开
+## 抖音自动搜索
+
+1. 需要本机 Node.js，可用 `npm install -g @jackwener/opencli@1.8.6` 安装 OpenCLI。下载并解压[该版本附带的浏览器扩展](https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip)。在 `chrome://extensions` 打开「开发者模式」，点「加载已解压的扩展程序」，选择解压后的目录并保持 Chrome 运行。
+2. 在同一个 Chrome 配置中打开 [抖音](https://www.douyin.com/) 并完成普通账号登录，再到 Agent Researcher「设置 → 调研平台 → 抖音」点击「检测平台能力」。若显示扩展未连接，打开 Chrome 扩展检查 OpenCLI 是否启用，然后重试检测。登录状态由 Chrome 保留，失效时在同一浏览器重新登录。
+3. 在调研方案勾选抖音并开始。Agent 发起关键词搜索，读取首屏最多 5 条公开视频搜索卡片。卡片文字作为搜索摘要保留，报告可追溯到原视频链接。仅使用已选平台，遇到登录限制时按实际结果记录。
+
+已有可用的官方应用授权时，优先使用官方视频垂搜。网页搜索使用正常浏览器登录和页面展示的卡片，搜索调用按本机工具操作计数，具体浏览器 HTTP 数量未知。
+
+### 抖音开放平台视频垂搜
 
 2026-11-25 核对[抖音视频搜索官方文档](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/douyin-search-capability/aweme-dy-video-search)：官方只读 `GET https://open.douyin.com/dy_open_api/v1/search/video/` 使用 `aweme.dy.video_search`（抖音视频垂搜对外）应用权限和 `client_token`，不是旧 `video.list` 的授权账号视频列表，也不是网页 `a_bogus` 签名。应先在[能力管理](https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/common-solution)核实应用获批范围及免费配额。文档存在不代表当前账号已授权或免费额度充足。
 

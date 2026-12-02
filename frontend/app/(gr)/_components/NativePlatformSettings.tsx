@@ -33,6 +33,7 @@ const capabilityText: Record<string, string> = {unverified: '待验证', checkin
 const checkText: Record<string, string> = {checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断'};
 const labels: Record<string, string> = {
   session: '账号会话',
+  search_excerpt: '搜索卡片文字',
   search: '搜索', read: '正文读取', full_text: '全文', abstract: '摘要', claims: '权利要求', description: '简介或说明书',
   metadata: '基础信息', video_metadata: '视频基础信息', readme: 'README 正文', issues: 'Issue 正文', releases: 'Release 说明',
   repositories: '仓库', discussions: 'Discussion', discussion_search: 'Discussion 搜索', discussion_text: 'Discussion 正文',
@@ -55,6 +56,7 @@ const reasons: Record<string, string> = {
   platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
   invalid_media_session: '无法导入。请选择当前平台的 MediaCrawler 会话 JSON，核对格式和文件大小。',
   mediacrawler_runtime_unavailable: '本机 MediaCrawler 尚未就绪。请检查后台运行环境，然后刷新状态。',
+  browser_bridge_unavailable: '请打开 Chrome，并确认 OpenCLI 扩展已连接。',
   media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
   media_login_not_finished: '还未读取到登录状态。请先在独立窗口完成登录，再点「完成登录并检测」。',
   media_login_expired: '登录窗口已关闭或超时。请重新打开登录窗口。',
@@ -280,7 +282,27 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           <div><dt className="text-xs text-ink/70">连接检测</dt><dd>{networkText[platform.network_state || ''] || '待检测'}</dd></div>
         </dl>
         <p className="text-sm leading-relaxed">{platform.content_scope}</p>
-        {portal ? <PlatformAuthorization key={selected} platform={selected} portal={portal}
+        {selected === 'douyin' && platform.access_mode === 'browser_search' && <div className="space-y-2 rounded-sm border border-ink/15 p-3 text-sm">
+          <p className="font-semibold">使用抖音网页版自动搜索</p>
+          <p>打开装有 OpenCLI 扩展的 Chrome，在抖音登录一次，再点击下方「检测平台能力」。之后在调研方案勾选抖音，Agent 会自动搜索。</p>
+          <div className="flex flex-wrap gap-3">
+            <a className="underline" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer">打开抖音</a>
+          </div>
+          <details>
+            <summary className="cursor-pointer">首次连接 Chrome</summary>
+            <ol className="mt-2 list-decimal space-y-1 pl-5">
+              {platform.state === 'unconfigured' && <li>本机安装 Node.js 后，运行 <code>npm install -g @jackwener/opencli@1.8.6</code>。</li>}
+              <li>下载并解压 <a className="underline" href="https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip" target="_blank" rel="noopener noreferrer">OpenCLI 浏览器扩展</a>。</li>
+              <li>在 Chrome 打开 <code>chrome://extensions</code>，启用「开发者模式」，点击「加载已解压的扩展程序」，选择解压后的目录。</li>
+              <li>在同一个 Chrome 登录抖音，保持浏览器运行，再回这里检测。</li>
+            </ol>
+          </details>
+        </div>}
+        {portal && selected === 'douyin' && platform.access_mode === 'browser_search' ? <details>
+          <summary className="cursor-pointer text-sm">已有开放平台授权</summary>
+          <PlatformAuthorization key={selected} platform={selected} portal={portal} freeOnly={connection.free_confirmation_required}
+            disabled={actionsDisabled} verified={false} initiallyOpen={false} onSave={saveAuthorization}/>
+        </details> : portal ? <PlatformAuthorization key={selected} platform={selected} portal={portal}
           freeOnly={connection.free_confirmation_required} disabled={actionsDisabled} verified={platform.authorization_state === 'authorized'}
           initiallyOpen={platformId === selected} onSave={saveAuthorization}/> : sessionImport ?
           <PlatformSessionImport key={selected} platform={selected} label={platform.label} setup={sessionImport}
@@ -296,7 +318,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
               version: connection.version, free_only_confirmed: freeOnly,
             }, result => {setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。');})}>保存连接配置</button>}
             {!portal && connection.login_available && connection.enabled === true && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<Login>('login', 'login', {version: connection.version}, login => setDetail({...detail, login}))}>查看官方授权步骤</button>}
-            {connection.enabled !== false && (!sessionImport || connection.enabled === true || platform.configuration_state === 'ready') && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<ConnectionDetail>('disconnect', 'disconnect', {version: connection.version}, result => {setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。');})}>断开本项目连接</button>}
+            {connection.enabled !== false && !(selected === 'douyin' && platform.access_mode === 'browser_search') && (!sessionImport || connection.enabled === true || platform.configuration_state === 'ready') && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<ConnectionDetail>('disconnect', 'disconnect', {version: connection.version}, result => {setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。');})}>{selected === 'douyin' ? '断开开放平台授权' : '断开本项目连接'}</button>}
           </div>
           {!portal && detail.login?.state === 'waiting_user' && <div className="text-sm leading-relaxed">
             <p>请在官方页面完成登录或准备授权，再按上方说明配置后台引用。返回后点击检测。</p>

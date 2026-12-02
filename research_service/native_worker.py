@@ -25,6 +25,7 @@ from .native_site_routes import SITE_DISCOVERY_IDS, build_site_queries, matches_
 from .native_paper_routes import PAPER_DISCOVERY_IDS, build_paper_queries, matches_paper_url
 from .native_mediacrawler import NativeMediaCrawler, PLATFORMS as MEDIA_PLATFORMS
 from .native_douyin_official import NativeDouyinOfficial
+from .native_douyin_browser import NativeDouyinBrowser
 from .native_sec import NativeSEC
 from .native_crossref import NativeCrossref
 from .native_source_scope import evaluate_source_scope, saved_platform_allows, web_platform_allows, web_query_allows
@@ -158,7 +159,7 @@ def diverse_candidates(rows, limit=8):
     return selected
 
 
-async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, douyin_official_factory=NativeDouyinOfficial, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None, branches=None):
+async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, arxiv_factory=Arxiv, github_factory=NativeGitHub, openalex_factory=OpenAlexPublic, google_patents_factory=NativeGooglePatents, ops_factory=NativeOPS, x_factory=NativeX, youtube_factory=NativeYouTube, mediacrawler_factory=NativeMediaCrawler, douyin_official_factory=NativeDouyinOfficial, douyin_browser_factory=NativeDouyinBrowser, sec_factory=NativeSEC, crossref_factory=NativeCrossref, gate=None, branches=None):
     from .native_dispatch import gate_methods
     original_web_factory, original_arxiv_factory = web_factory, arxiv_factory
     def web_factory():
@@ -245,16 +246,17 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
             platform_adapters[identity] = factory()
         except (ValueError, TypeError, SourceError):
             availability[identity]['state'] = 'unconfigured'
-    for identity in set(plan['sources']).intersection(MEDIA_PLATFORMS):
+    for identity in set(plan['sources']).intersection(MEDIA_PLATFORMS) - {'douyin'}:
         try:
             platform_adapters[identity] = mediacrawler_factory(identity)
         except (ValueError, TypeError, SourceError):
             availability[identity]['state'] = 'unconfigured'
-    if 'douyin' in plan['sources']:
+    if 'douyin' in availability and availability['douyin']['state'] == 'ready_unverified':
         try:
-            platform_adapters['douyin'] = douyin_official_factory()
+            factory = douyin_official_factory if availability['douyin']['access_mode'] == 'official_api' else douyin_browser_factory
+            platform_adapters['douyin'] = factory()
         except (ValueError, TypeError, SourceError):
-            pass  # No implicit cookie route or paid fallback.
+            availability['douyin']['state'] = 'unconfigured'
     if 'sec' in plan['sources']:
         try:
             platform_adapters['sec'] = sec_factory()
@@ -389,6 +391,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                     'Context selection and original-source truncation are separate: selected_excerpts may omit facts present in the saved source. '
                     'Only explicit source_content_truncated=true establishes local truncation; never infer it from an excerpt. '
                     'complete_saved_abstract contains the full saved API abstract, not the paper full text. '
+                    'A Douyin video_search_card contains only visible search-result text. Attribute it to the search card; never infer unseen video, comments, dates, or engagement. '
                     'Use author names only from supplied source author metadata; otherwise cite the title or paper ID, never invent author attribution.\n'
                     + report_structure_guidance +
                     'User-confirmed research requirements (constraints, not a literal search query): ' + json.dumps(user_requirements, ensure_ascii=False) + '\n'
@@ -437,6 +440,8 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                         continue
                     sec_api = platform == 'sec' and platform in platform_adapters and bool(platform_adapters[platform].companies_for(query))
                     request_managed = getattr(platform_adapters.get(platform), 'manages_request_events', False) and (platform != 'sec' or sec_api)
+                    if platform == 'douyin':
+                        event('source_route_selected', platform=platform, access_mode=availability[platform]['access_mode'], native_search=True)
                     if platform == 'sec':
                         event('source_route_selected', platform='sec', access_mode='official_api' if sec_api else 'site_discovery', native_search=False)
                     if not request_managed and platform != 'arxiv':
@@ -557,6 +562,9 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                                 event('source_component_status', platform=platform, component=component, state=state, verified=False)
                             docs = []
                             for candidate in candidates:
+                                if getattr(adapter, 'search_only', False):
+                                    docs.append(candidate)
+                                    continue
                                 identity = candidate['original_id']
                                 cached = adapter_cache.get((platform, identity))
                                 if cached is not None:
@@ -663,7 +671,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                               candidate_count=candidate_count, adopted_count=len(adopted), reused_count=len(reused),
                               scope_rejected_count=scope_rejected_count)
                     except Exception as exc:
-                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked', 'login_required'):
+                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked', 'login_required', 'browser_bridge_unavailable'):
                             blocked_platforms[platform] = exc.status
                             event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                         if isinstance(exc, NativeSourceUnavailable):

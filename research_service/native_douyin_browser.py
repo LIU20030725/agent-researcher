@@ -1,0 +1,135 @@
+"""Read the first page of Douyin video search cards with a local OpenCLI bridge."""
+import asyncio
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+from .bilibili import SourceError
+from .native_social_tools import ACCOUNTING, safe_text
+from .storage import now
+
+
+VERSION = '1.8.6'
+ADAPTER_VERSION = f'opencli-douyin-{VERSION}'
+CONTENT_SCOPE = '抖音网页版首屏搜索卡片文字；未读取视频、字幕或评论'
+_VIDEO_URL = re.compile(r'https://www\.douyin\.com/video/([0-9]{5,30})')
+
+
+def opencli_command():
+    """Find the supported npm release without running a shell or installing software."""
+    node = shutil.which('node')
+    shim = shutil.which('opencli.cmd' if os.name == 'nt' else 'opencli')
+    if not node or not shim:
+        return None
+    path = Path(shim)
+    try:
+        root = (path.parent / 'node_modules/@jackwener/opencli' if os.name == 'nt'
+                else path.resolve().parents[2])
+        main = root / 'dist/src/main.js'
+        manifest = json.loads((root / 'package.json').read_text(encoding='utf-8'))
+        if manifest.get('name') == '@jackwener/opencli' and manifest.get('version') == VERSION and main.is_file():
+            return node, str(main)
+    except (OSError, ValueError, AttributeError, IndexError, RuntimeError):
+        pass
+    return None
+
+
+def configuration_status():
+    return {'status': 'unverified' if opencli_command() else 'unconfigured',
+            'capabilities': {'search': True, 'metadata': True, 'search_excerpt': True,
+                             'full_text': False, 'subtitles': False, 'comments': False},
+            'content_scope': CONTENT_SCOPE}
+
+
+async def run_search(query, limit):
+    command = opencli_command()
+    if command is None:
+        raise SourceError('unconfigured', 'The supported local OpenCLI release is unavailable.')
+    env = {key: value for key, value in os.environ.items() if key.upper() in {
+        'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'PATH', 'HOME', 'USERPROFILE',
+        'APPDATA', 'LOCALAPPDATA', 'SYSTEMDRIVE', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
+    }}
+    # Let the bridge report a connection error before the outer process deadline.
+    env.update(DO_NOT_TRACK='1', NO_COLOR='1', OPENCLI_BROWSER_CONNECT_TIMEOUT='12')
+    kwargs = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
+    process = None
+    try:
+        process = await asyncio.create_subprocess_exec(
+            *command, 'douyin', 'search', '--limit', str(limit), '--format', 'json',
+            '--trace', 'off', '--keep-tab', 'false', '--', query,
+            stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.DEVNULL, env=env, **kwargs)
+        async with asyncio.timeout(38):
+            try:
+                await process.stdout.readexactly(256_001)
+            except asyncio.IncompleteReadError as exc:
+                output = exc.partial
+            else:
+                raise SourceError('failed', 'OpenCLI response exceeded its size limit.')
+            status = await process.wait()
+    except TimeoutError:
+        raise SourceError('network_error', 'OpenCLI browser search timed out.') from None
+    except OSError:
+        raise SourceError('browser_bridge_unavailable', 'OpenCLI could not start the local browser search.') from None
+    finally:
+        if process is not None and process.returncode is None:
+            try:
+                process.kill()
+            except ProcessLookupError:
+                pass
+            await process.wait()
+
+    if status == 66:
+        return []
+    if status == 69:
+        raise SourceError('browser_bridge_unavailable', 'Connect the OpenCLI extension in Chrome or Chromium.')
+    if status == 77:
+        raise SourceError('login_required', 'Sign in to Douyin in the connected browser.')
+    if status == 75:
+        raise SourceError('network_error', 'OpenCLI browser search timed out.')
+    if status != 0:
+        raise SourceError('failed', 'OpenCLI did not return Douyin video search results.')
+    try:
+        return json.loads(output)
+    except ValueError:
+        raise SourceError('failed', 'OpenCLI returned invalid JSON.') from None
+
+
+class NativeDouyinBrowser:
+    search_only = True
+    configuration_status = staticmethod(configuration_status)
+
+    def __init__(self, runner=run_search):
+        self.runner = runner
+
+    async def search(self, query, limit=3):
+        if (not isinstance(query, str) or not query.strip() or len(query) > 300
+                or any(ord(char) < 32 or ord(char) == 127 for char in query)
+                or type(limit) is not int or not 1 <= limit <= 5):
+            raise SourceError('invalid_query', 'Douyin requires a keyword and at most five results.')
+        rows = await self.runner(query.strip(), limit)
+        if not isinstance(rows, list) or len(rows) > limit:
+            raise SourceError('failed', 'OpenCLI returned an unexpected result list.')
+        results = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            url = safe_text(row.get('url'), 250)
+            match = _VIDEO_URL.fullmatch(url)
+            if not match or url in results:
+                continue
+            identity = match[1]
+            excerpt = safe_text(row.get('desc'), 1500).strip()
+            results[url] = {'platform': 'douyin', 'original_id': identity, 'url': url,
+                            'title': excerpt[:180] or '抖音视频 ' + identity,
+                            'author': safe_text(row.get('author'), 300).strip(), 'fetched_at': now(),
+                            'content': excerpt, 'content_scope': CONTENT_SCOPE,
+                            'read_depth': 'snippet' if excerpt else 'metadata', 'content_kind': 'video_search_card',
+                            'content_truncated': len(safe_text(row.get('desc'), 1501)) > 1500,
+                            'access_mode': 'browser_search', 'provenance': 'douyin_web_search_card_opencli',
+                            'request_accounting': ACCOUNTING, 'video_content_read': False,
+                            'transcript_read': False, 'comments_read': False}
+        return list(results.values())
