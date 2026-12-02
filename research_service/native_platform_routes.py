@@ -22,6 +22,10 @@ class Configuration(Revision):
     free_only_confirmed: bool = False
 
 
+class Credentials(Configuration):
+    fields: dict[str, str] = Field(min_length=1, max_length=4, repr=False)
+
+
 class CheckRequest(Revision):
     confirmed: bool
 
@@ -69,6 +73,13 @@ def platform_router(native):
     @router.post('/{platform}/connection')
     async def save_connection(platform: PlatformId, request: Request):
         return await change(request, Configuration, lambda value: manager.configure(platform, value.version, value.free_only_confirmed))
+
+    @router.post('/{platform}/credentials')
+    async def save_credentials(platform: PlatformId, request: Request):
+        if request.headers.get('x-research-local-authorization') != '1':
+            return respond(lambda: {'error': 'platform_credentials_require_local_ui'}, 403)
+        return await change(request, Credentials, lambda value: manager.save_credentials(
+            platform, value.version, value.fields, value.free_only_confirmed))
 
     @router.post('/{platform}/login')
     async def begin_login(platform: PlatformId, request: Request):

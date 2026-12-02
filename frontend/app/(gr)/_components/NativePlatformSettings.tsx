@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {researchFetch} from '@/lib/research/hostApp';
 import {nativePlatformsChangedEvent, platformPlanReadiness, useNativePlatformInventory, type NativePlatform} from '@/lib/research/nativePlatforms';
+import PlatformAuthorization from './PlatformAuthorization';
 
 type Login = {id: string; state: string; official_url: string; expires_at: string};
 type Check = {
@@ -16,6 +17,7 @@ type ConnectionDetail = {
     version: number; enabled: boolean | null; updated_at: string | null; configurable: boolean;
     route_label: string; reference_name: string | null; free_confirmation_required: boolean;
     login_available: boolean; setup: string;
+    authorization_portal?: string | null; credential_form_available?: boolean;
   };
   login: Login | null;
   probe: {sample: string; accounting: string; max_operations: number; adapter_version: string} | null;
@@ -23,7 +25,7 @@ type ConnectionDetail = {
 };
 
 const configurationText: Record<string, string> = {ready: '配置可用', unconfigured: '未配置', disabled: '已断开', not_implemented: '尚未接入'};
-const authorizationText: Record<string, string> = {not_required: '无需账号', missing: '待提供授权配置', waiting_user: '等待用户操作', unverified: '已配置，待验证', authorized: '已通过授权检测', denied: '授权或权限受限', expired: '令牌已过期'};
+const authorizationText: Record<string, string> = {not_required: '无需账号', missing: '待授权', waiting_user: '等待用户操作', unverified: '已保存，待验证', authorized: '授权验证通过', denied: '授权或权限受限', expired: '令牌已过期'};
 const networkText: Record<string, string> = {unverified: '待检测', responded: '平台已响应', failed: '连接失败'};
 const capabilityText: Record<string, string> = {unverified: '待验证', checking: '检测中', available: '样本通过', limited: '本次样本受限', unsupported: '未支持'};
 const checkText: Record<string, string> = {checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断'};
@@ -43,7 +45,11 @@ const reasons: Record<string, string> = {
   platform_reconnect_first: '请先恢复连接配置。', platform_check_confirmation_required: '请先确认检测可能消耗平台请求额度。',
   platform_local_configuration_incomplete: '本机配置尚不可用，请按照配置说明检查后刷新。',
   platform_free_quota_confirmation_required: '请确认只使用免费额度。', platform_check_daily_limit: '今天的本机检测次数已用完。',
-  authorization_or_permission_denied: '授权无效或权限不足', token_expired: '令牌已过期，请更新后台引用',
+  authorization_or_permission_denied: '授权无效或权限不足', token_expired: '令牌已过期，请更新授权信息',
+  invalid_platform_credentials: '授权信息格式无效。请核对官网发放的字段和有效期。',
+  platform_credential_storage_failed: 'Windows 无法加密保存授权信息，请确认本机用户配置可用。',
+  platform_credentials_unreadable: '当前 Windows 账户无法读取已保存的授权信息，请重新授权。',
+  platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
   rate_limited: '平台限流', quota_exhausted: '额度用尽', access_restricted: '访问受限', network_failed: '网络请求失败',
   sample_content_missing: '本次样本没有可读内容', unrecognized_response: '响应格式或平台结构异常',
   credential_reference_unavailable: '凭据引用未就绪或已断开', check_budget_exhausted: '达到检测预算',
@@ -137,7 +143,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
     window.dispatchEvent(new Event(nativePlatformsChangedEvent));
   }
 
-  async function change<T>(action: string, path: string, body: object, receive: (result: T) => void) {
+  async function change<T>(action: string, path: string, body: object, receive: (result: T) => void | Promise<void>) {
     const platform = selected;
     setError('');
     setNotice('');
@@ -145,8 +151,8 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
     try {
       const result = await platformRequest<T>(platform, path, body);
       if (current.current !== platform) return;
-      receive(result);
       reloadAfterChange();
+      await receive(result);
     } catch (failure) {
       if (current.current === platform) setError((failure as Error).message);
     } finally {
@@ -160,6 +166,24 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
   const connection = detail?.connection;
   const platform = detail?.platform;
   const actionsDisabled = !!busy || !!checkId;
+  const portal = connection?.credential_form_available ? connection.authorization_portal : null;
+
+  function saveAuthorization(fields: Record<string, string>, freeOnlyConfirmed: boolean) {
+    if (!connection) return;
+    void change<ConnectionDetail>('authorize', 'credentials', {
+      version: connection.version, fields, free_only_confirmed: freeOnlyConfirmed,
+    }, async result => {
+      setDetail(result);
+      setCheck(null);
+      setNotice('授权信息已保存，正在验证。');
+      try {
+        const started = await platformRequest<Check>(selected, 'checks', {version: result.connection.version, confirmed: true});
+        if (current.current === selected) setCheck(started);
+      } finally {
+        if (current.current === selected) setNotice('授权信息已保存。');
+      }
+    });
+  }
 
   return <div className="grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]">
     <div className="min-w-0">
@@ -192,25 +216,28 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           <div><dt className="text-xs text-ink/70">连接检测</dt><dd>{networkText[platform.network_state || ''] || '待检测'}</dd></div>
         </dl>
         <p className="text-sm leading-relaxed">{platform.content_scope}</p>
-        <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>
+        {portal ? <PlatformAuthorization key={selected} platform={selected} portal={portal}
+          freeOnly={connection.free_confirmation_required} disabled={actionsDisabled} verified={platform.authorization_state === 'authorized'}
+          initiallyOpen={platformId === selected} onSave={saveAuthorization}/> :
+          <p className="text-sm leading-relaxed text-ink/75">{connection.setup}</p>}
         {platform.configuration_reason && reasons[platform.configuration_reason] && <p className="text-sm">{reasons[platform.configuration_reason]}</p>}
-        {connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
+        {!portal && connection.reference_name && <p className="break-words text-xs text-ink/75">后台配置引用 <code>{connection.reference_name}</code></p>}
         {connection.configurable && <div className="space-y-2 rounded-sm border border-ink/15 p-3">
-          {connection.free_confirmation_required && connection.enabled !== true && <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={freeOnly} onChange={event => setFreeOnly(event.target.checked)} />我已确认该项目使用免费配额，且不会自动计费。</label>}
+          {!portal && connection.free_confirmation_required && connection.enabled !== true && <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={freeOnly} onChange={event => setFreeOnly(event.target.checked)} />我已确认该项目使用免费配额，且不会自动计费。</label>}
           <div className="flex flex-wrap gap-2">
-            {connection.enabled !== true && <button type="button" className={control} disabled={actionsDisabled || (connection.free_confirmation_required && !freeOnly)} onClick={() => void change<ConnectionDetail>('save', 'connection', {
+            {!portal && connection.enabled !== true && <button type="button" className={control} disabled={actionsDisabled || (connection.free_confirmation_required && !freeOnly)} onClick={() => void change<ConnectionDetail>('save', 'connection', {
               version: connection.version, free_only_confirmed: freeOnly,
             }, result => {setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。');})}>保存连接配置</button>}
-            {connection.login_available && connection.enabled === true && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<Login>('login', 'login', {version: connection.version}, login => setDetail({...detail, login}))}>查看官方授权步骤</button>}
+            {!portal && connection.login_available && connection.enabled === true && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<Login>('login', 'login', {version: connection.version}, login => setDetail({...detail, login}))}>查看官方授权步骤</button>}
             {connection.enabled !== false && <button type="button" className={control} disabled={actionsDisabled} onClick={() => void change<ConnectionDetail>('disconnect', 'disconnect', {version: connection.version}, result => {setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。');})}>断开本项目连接</button>}
           </div>
-          {detail.login?.state === 'waiting_user' && <div className="text-sm leading-relaxed">
+          {!portal && detail.login?.state === 'waiting_user' && <div className="text-sm leading-relaxed">
             <p>请在官方页面完成登录或准备授权，再按上方说明配置后台引用。返回后点击检测。</p>
             <a target="_blank" rel="noreferrer noopener" href={detail.login.official_url} className="font-medium underline underline-offset-4">在新窗口打开官方页面</a>
             <p className="text-xs text-ink/70">等待至 {formatTime(detail.login.expires_at)}</p>
           </div>}
-          {detail.login?.state === 'verified' && <p className="text-sm">本次授权检测已通过。</p>}
-          {detail.login?.state === 'expired' && <p className="text-sm">本次授权引导已超时，请重新打开步骤。</p>}
+          {!portal && detail.login?.state === 'verified' && <p className="text-sm">本次授权检测已通过。</p>}
+          {!portal && detail.login?.state === 'expired' && <p className="text-sm">本次授权引导已超时，请重新打开步骤。</p>}
         </div>}
 
         <div className="space-y-2 rounded-sm border border-ink/15 p-3">

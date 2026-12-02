@@ -22,6 +22,7 @@ from research_service.native_platforms import platform_status
 from research_service.native_patents import NativeGooglePatents
 from research_service.native_github_content import configuration_status as github_status
 from research_service.native_research import NativePlan, NativeResearch, NativeStart
+from research_service.native_ui_api import validate_ui_request
 from research_service.storage import Store
 from testing_native_patents import HTML, SEARCH, XML
 
@@ -94,6 +95,46 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         hidden = await self.client.get(f'x/checks/{check["id"]}')
         self.assertEqual(hidden.status_code, 404)
         self.assertEqual((await self.client.post('google_patents/connection', json={'version': 0})).status_code, 409)
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Windows DPAPI')
+    async def test_local_authorization_form_and_probe(self):
+        token = 'github_pat_fixture_only_redaction'
+        path = 'github/credentials'
+        body = {'version': 0, 'fields': {'token': token}}
+        with self.assertRaises(ValueError):
+            validate_ui_request('POST', '/api/native/platforms/' + path, body)
+        refused = await self.client.post(path, json=body)
+        self.assertEqual(refused.status_code, 403)
+        headers = {'X-Research-Local-Authorization': '1'}
+        invalid = await self.client.post(path, json={'version': 0, 'fields': {'extra': token}}, headers=headers)
+        self.assertEqual(invalid.status_code, 400)
+        self.assertNotIn(token, invalid.text)
+        saved = await self.client.post(path, json=body, headers=headers)
+        self.assertEqual(saved.status_code, 200, saved.text)
+        self.assertNotIn(token, saved.text)
+        self.assertEqual(saved.json()['platform']['authorization_state'], 'unverified')
+        blob, = self.native.store.db.execute('SELECT protected FROM native_platform_credentials').fetchone()
+        self.assertNotIn(token.encode(), blob)
+        self.assertEqual((await self.client.post(path, json=body, headers=headers)).status_code, 409)
+        reloaded = NativeResearch(self.native.store).platform_connections
+        self.assertEqual(reloaded.launch(['github'])[1]['github'], token)
+
+        def reply(request):
+            if request.url.path == '/search/repositories':
+                self.assertNotIn('authorization', request.headers)
+                return httpx.Response(200, json={'items': []})
+            self.assertEqual(request.url.path, '/graphql')
+            self.assertEqual(request.headers['authorization'], 'Bearer ' + token)
+            return httpx.Response(200, json={'data': {'search': {'nodes': []}}})
+
+        self.manager.transport = httpx.MockTransport(reply)
+        check = await self._run_check('github', 1)
+        self.assertEqual(check['authorization_state'], 'authorized')
+        self.assertEqual(self.manager.detail('github')['platform']['authorization_state'], 'authorized')
+        self.assertNotIn(token, json.dumps(check))
+        self.manager.disconnect('github', 1)
+        self.assertIsNone(self.native.store.db.execute('SELECT protected FROM native_platform_credentials').fetchone())
+        self.assertIsNone(self.manager.launch(['github'])[1]['github'])
 
     async def test_official_guidance_and_fixed_authenticated_probe(self):
         secret = 'fixture-only-github-token'

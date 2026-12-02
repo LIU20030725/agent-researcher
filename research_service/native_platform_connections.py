@@ -12,6 +12,7 @@ from .bilibili import SourceError
 from .native_douyin_official import external_configuration
 from .native_github_content import external_token
 from .native_patents import OPSConfig
+from . import native_platform_credentials as credentials
 from .native_platform_checks import PROBES, PlatformProbe
 from .native_platform_config import use_platform_configurations
 from .patents_public import PublicPatentConfig
@@ -119,6 +120,7 @@ class PlatformConnections:
         with store.lock:
             store.db.executescript('''
                 CREATE TABLE IF NOT EXISTS native_platform_connections (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS native_platform_credentials (id TEXT PRIMARY KEY, protected BLOB NOT NULL);
                 CREATE TABLE IF NOT EXISTS native_platform_jobs (
                     id TEXT PRIMARY KEY, platform TEXT NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL
                 );
@@ -135,11 +137,30 @@ class PlatformConnections:
             if platform == 'google_patents':
                 return {'enabled': False, 'proxy': None}, None
             return ({} if platform == 'epo_ops' else None), None
+        if record.get('credential_source') == 'local_form':
+            row = self.store.db.execute('SELECT protected FROM native_platform_credentials WHERE id=?', (platform,)).fetchone()
+            try:
+                if not row:
+                    raise ValueError('missing credential')
+                config = json.loads(credentials.unprotect(platform, row[0]))
+                if platform == 'douyin' and datetime.fromisoformat(config['expires_at']) <= datetime.now(timezone.utc):
+                    return None, 'token_expired'
+                return config, None
+            except (OSError, ValueError, KeyError, TypeError):
+                return ({} if platform == 'epo_ops' else None), 'platform_credentials_unreadable'
         config, reason = _read_legacy(platform)
         if platform == 'google_patents':
             if enabled is not None and not reason:
                 config = {**config, 'enabled': enabled}
         return config, reason
+
+    @staticmethod
+    def _revision(platform, record):
+        if record['enabled'] is False:
+            return None
+        if record.get('credential_source') == 'local_form':
+            return f"local:{record['version']}"
+        return _reference_revision(platform)
 
     def runtimes(self, platforms):
         """Resolve referenced secrets in memory only; SQLite stores selection/version only."""
@@ -148,7 +169,7 @@ class PlatformConnections:
             for platform in set(platforms) & MANAGED.keys():
                 record = self._record(platform)
                 config, reason = self._effective(platform, record)
-                revision = _reference_revision(platform) if record['enabled'] is not False else None
+                revision = self._revision(platform, record)
                 result[platform] = (record, config, reason, revision)
             return result
 
@@ -277,6 +298,8 @@ class PlatformConnections:
                            'route_label': route.title if route else row['route'], 'reference_name': route.reference if route else None,
                            'free_confirmation_required': route.free_confirmation if route else False,
                            'login_available': bool(route and route.official_url),
+                           'credential_form_available': platform in credentials.OFFICIAL_PORTALS and credentials.available(),
+                           'authorization_portal': credentials.OFFICIAL_PORTALS.get(platform),
                            'setup': SETUP.get(platform, '按照该渠道的读取范围使用；连接状态仅反映本地配置。')},
             'login': self._login_status(login) if login else None,
             'probe': {'sample': probe.query, 'accounting': probe.accounting, 'max_operations': probe.maximum,
@@ -307,12 +330,13 @@ class PlatformConnections:
         return record
 
     def _save(self, platform, version, enabled, *, protect_work=False):
-        with self.store.lock:
+        with self.store.lock, self.store.db:
             record = self._ensure_mutable(platform, version, protect_work=protect_work)
             if record['enabled'] is not enabled:
                 record = {'version': version + 1, 'enabled': enabled, 'updated_at': now()}
                 self.store.db.execute('INSERT OR REPLACE INTO native_platform_connections VALUES (?,?)', (platform, json.dumps(record)))
-                self.store.db.commit()
+            if enabled is False:
+                self.store.db.execute('DELETE FROM native_platform_credentials WHERE id=?', (platform,))
         return self.detail(platform)
 
     def configure(self, platform, version, free_only):
@@ -323,6 +347,26 @@ class PlatformConnections:
         if route.free_confirmation and not free_only:
             raise ConnectionError('platform_free_quota_confirmation_required', 400)
         return self._save(platform, version, True)
+
+    def save_credentials(self, platform, version, fields, free_only):
+        if platform not in credentials.OFFICIAL_PORTALS or not credentials.available():
+            raise ConnectionError('platform_credentials_unsupported', 400)
+        if MANAGED[platform].free_confirmation and not free_only:
+            raise ConnectionError('platform_free_quota_confirmation_required', 400)
+        try:
+            config = credentials.adapter_configuration(platform, fields)
+        except ValueError:
+            raise ConnectionError('invalid_platform_credentials', 400) from None
+        with self.store.lock, self.store.db:
+            self._ensure_mutable(platform, version)
+            try:
+                protected = credentials.protect(platform, json.dumps(config).encode('utf-8'))
+            except OSError:
+                raise ConnectionError('platform_credential_storage_failed', 503) from None
+            record = {'version': version + 1, 'enabled': True, 'updated_at': now(), 'credential_source': 'local_form'}
+            self.store.db.execute('INSERT OR REPLACE INTO native_platform_credentials VALUES (?,?)', (platform, protected))
+            self.store.db.execute('INSERT OR REPLACE INTO native_platform_connections VALUES (?,?)', (platform, json.dumps(record)))
+        return self.detail(platform)
 
     def disconnect(self, platform, version):
         self._require_platform(platform)
@@ -339,7 +383,7 @@ class PlatformConnections:
         else:
             check = self._latest(job['platform'], 'check')
             if check and check['version'] == job['version'] and check['started_at'] >= job['started_at'] and self._fresh(check) and \
-               check['authorization_state'] == 'authorized' and self._current(check, job, _reference_revision(job['platform'])):
+               check['authorization_state'] == 'authorized' and self._current(check, job, self._revision(job['platform'], self._record(job['platform']))):
                 result['state'] = 'verified'
         return result
 
@@ -382,7 +426,7 @@ class PlatformConnections:
             if not self.store.reserve_quota('platform-check:' + platform, now()[:10], 20):
                 raise ConnectionError('platform_check_daily_limit', 429)
             job = {'id': uuid4().hex, 'platform': platform, 'kind': 'check', 'version': version,
-                   'reference_revision': _reference_revision(platform) if record['enabled'] is not False else None,
+                   'reference_revision': self._revision(platform, record),
                    'state': 'checking', 'started_at': now(),
                    'finished_at': None, 'sample_ref': definition.query, 'adapter_version': definition.adapter_version,
                    'budget': {'accounting': definition.accounting, 'limit': definition.maximum, 'used': 0, 'operations': []},

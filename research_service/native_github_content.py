@@ -133,7 +133,7 @@ class NativeGitHub:
 
     async def search_discussions(self, query):
         if not self.token:
-            raise SourceError('unconfigured', 'Discussion requires the explicitly configured token file.')
+            raise SourceError('unconfigured', 'Discussion requires an explicitly configured access token.')
         data = await self._request('/graphql', query, token=self.token, payload={'query': 'query($q:String!){search(query:$q,type:DISCUSSION,first:1){nodes{... on Discussion{id title url createdAt author{login} repository{nameWithOwner isPrivate}}}}}', 'variables': {'q': query + ' is:public'}})
         if not isinstance(data, dict) or not isinstance(data.get('search'), dict) or not isinstance(data['search'].get('nodes'), list):
             raise SourceError('failed', 'Malformed discussion search.')

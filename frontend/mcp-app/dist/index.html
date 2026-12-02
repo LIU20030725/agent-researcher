@@ -6853,6 +6853,216 @@ function ResearchDialog({ open, title, onClose, children, footer }) {
     return (0,jsx_runtime.jsx)("dialog", { ref: dialog, "aria-labelledby": titleId, onCancel: event => { event.preventDefault(); close.current(); }, onClose: () => close.current(), className: 'm-auto max-h-[86dvh] w-[650px] max-w-[calc(100vw-30px)] rounded border border-ink/20 bg-paper text-ink shadow-xl backdrop:bg-black/30 ' + (footer ? 'overflow-hidden p-0' : 'overflow-y-auto p-6 sm:p-8'), children: footer ? (0,jsx_runtime.jsxs)("div", { className: "flex max-h-[calc(86dvh-2px)] min-h-0 flex-col", children: [header, (0,jsx_runtime.jsx)("div", { ref: body, className: "min-h-0 overflow-y-auto overscroll-contain px-5 py-4 sm:px-8", children: children }), (0,jsx_runtime.jsx)("footer", { className: "flex shrink-0 items-center justify-end gap-3 border-t border-ink/15 px-5 py-3 sm:px-8", children: footer })] }) : (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [header, children] }) });
 }
 
+;// CONCATENATED MODULE: ./lib/research/mcp.ts
+/** MCP server configs as the backend's `mcp_configs` takes them: a JSON list, typed by the user. */
+const mcp_MCP_PRESETS = [
+    {
+        id: 'github',
+        label: 'GitHub',
+        hint: 'Repositories, issues and code',
+        server: { name: 'github', command: 'npx', args: ['-y', '@modelcontextprotocol/server-github'], env: { GITHUB_PERSONAL_ACCESS_TOKEN: 'your_github_token_here' } },
+    },
+    {
+        id: 'tavily',
+        label: 'Tavily search',
+        hint: 'Web search through Tavily',
+        server: { name: 'tavily', command: 'npx', args: ['-y', 'tavily-mcp@0.1.2'], env: { TAVILY_API_KEY: 'your_tavily_api_key_here' } },
+    },
+    {
+        id: 'filesystem',
+        label: 'Local files',
+        hint: 'A folder on the backend machine',
+        server: { name: 'filesystem', command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem', '/path/to/allowed/directory'], env: {} },
+    },
+];
+const isEmpty = (text) => !text.trim() || text.trim() === '[]';
+function mcp_checkMcp(text) {
+    if (isEmpty(text))
+        return { state: 'empty', servers: [], message: 'No servers yet. Add a preset or paste a JSON list.' };
+    let parsed;
+    try {
+        parsed = JSON.parse(text);
+    }
+    catch (e) {
+        return { state: 'invalid', servers: [], message: `Not valid JSON. ${e.message}` };
+    }
+    if (!Array.isArray(parsed))
+        return { state: 'invalid', servers: [], message: 'The config must be a list of servers, in [ ].' };
+    const problems = parsed.flatMap((server, i) => [
+        ...(server?.name ? [] : [`server ${i + 1} has no name`]),
+        ...(server?.command || server?.connection_url ? [] : [`server ${i + 1} needs a command or a connection_url`]),
+    ]);
+    if (problems.length)
+        return { state: 'invalid', servers: [], message: `${problems.join(', ')}.`.replace(/^./, (c) => c.toUpperCase()) };
+    const servers = parsed;
+    return { state: 'ready', servers, message: `${servers.length} server${servers.length === 1 ? '' : 's'} ready.` };
+}
+const mcp_mcpServers = (text) => mcp_checkMcp(text).servers;
+const PLACEHOLDER = /^your_.+_here$|^\.\.\.$|^\/path\/to\//;
+/** Values the presets ship with that still need the user's own keys or paths. */
+function mcp_mcpPlaceholders(servers) {
+    return servers.flatMap((s) => [
+        ...Object.entries(s.env ?? {})
+            .filter(([, v]) => typeof v === 'string' && PLACEHOLDER.test(v))
+            .map(([k]) => `${s.name}: ${k}`),
+        ...(s.args ?? []).filter((a) => typeof a === 'string' && PLACEHOLDER.test(a)).map((a) => `${s.name}: ${a}`),
+    ]);
+}
+const format = (servers) => (servers.length ? JSON.stringify(servers, null, 2) : '');
+/** Adds the preset's server, or removes the server with its name. Returns null when the text is not a valid list. */
+function mcp_togglePreset(text, preset) {
+    const check = mcp_checkMcp(text);
+    if (check.state === 'invalid')
+        return null;
+    const has = check.servers.some((s) => s.name === preset.server.name);
+    return format(has ? check.servers.filter((s) => s.name !== preset.server.name) : [...check.servers, preset.server]);
+}
+const mcp_formatMcp = (text) => {
+    const check = mcp_checkMcp(text);
+    return check.state === 'invalid' ? text : format(check.servers);
+};
+
+;// CONCATENATED MODULE: ./lib/research/brief.ts
+
+const DEFAULT_BRIEF = {
+    enhanced: { sources: ['web'], max_source_calls: 0, max_results: 2, generate_report: false, bilibili_backend: 'raw', web_backend: 'public', youtube_backend: 'official', patents_backend: 'serpapi' },
+    report_type: 'research_report',
+    report_source: 'web',
+    tone: 'Objective',
+    domains: [],
+    mcp_enabled: false,
+    mcp_strategy: 'fast',
+    mcp_configs: '',
+};
+const REPORT_TYPE_VALUES = ['research_report', 'detailed_report', 'deep', 'resource_report'];
+const SOURCE_VALUES = ['web', 'local', 'hybrid'];
+/** The tones in `gpt_researcher/utils/enum.py`. */
+const TONE_VALUES = [
+    'Objective',
+    'Formal',
+    'Analytical',
+    'Persuasive',
+    'Informative',
+    'Explanatory',
+    'Descriptive',
+    'Critical',
+    'Comparative',
+    'Speculative',
+    'Reflective',
+    'Narrative',
+    'Humorous',
+    'Optimistic',
+    'Pessimistic',
+];
+const MCP_STRATEGY_VALUES = ['fast', 'deep'];
+const REPORT_LABELS = {
+    research_report: '摘要',
+    detailed_report: '详细报告',
+    deep: '深入研究',
+    resource_report: '资料报告',
+};
+const reportLabel = (reportType) => (reportType && REPORT_LABELS[reportType]) || '摘要';
+const oneOf = (value, allowed, fallback) => (typeof value === 'string' && allowed.includes(value) ? value : fallback);
+/** A brief read back from storage, with anything unknown or malformed replaced by the default. */
+function parseBrief(raw) {
+    const r = (raw && typeof raw === 'object' ? raw : {});
+    return {
+        enhanced: r.enhanced && typeof r.enhanced === 'object' ? r.enhanced : DEFAULT_BRIEF.enhanced,
+        report_type: oneOf(r.report_type, REPORT_TYPE_VALUES, DEFAULT_BRIEF.report_type),
+        report_source: oneOf(r.report_source, SOURCE_VALUES, DEFAULT_BRIEF.report_source),
+        tone: oneOf(r.tone, TONE_VALUES, DEFAULT_BRIEF.tone),
+        domains: Array.isArray(r.domains) ? r.domains.filter((d) => typeof d === 'string' && d.length > 0) : [],
+        mcp_enabled: r.mcp_enabled === true,
+        mcp_strategy: oneOf(r.mcp_strategy, MCP_STRATEGY_VALUES, DEFAULT_BRIEF.mcp_strategy),
+        mcp_configs: typeof r.mcp_configs === 'string' ? r.mcp_configs : '',
+    };
+}
+/** The JSON the backend's `start` command reads, see `extract_command_data` in `backend/server/server_utils.py`. */
+const startPayload = (task, brief) => ({
+    task,
+    report_type: brief.report_type,
+    report_source: brief.report_source,
+    tone: brief.tone,
+    query_domains: brief.domains,
+    source_urls: [],
+    document_urls: [],
+    mcp_enabled: brief.mcp_enabled,
+    mcp_strategy: brief.mcp_strategy,
+    mcp_configs: brief.mcp_enabled ? mcpServers(brief.mcp_configs) : [],
+});
+
+;// CONCATENATED MODULE: ./app/(gr)/_components/preferences.ts
+'use client';
+
+
+const BRIEF_KEY = 'codex-research-next-brief-v1';
+let brief = DEFAULT_BRIEF;
+let loaded = false;
+let tab = null;
+let settingsPlatformId;
+const preferences_listeners = new Set();
+const emit = () => preferences_listeners.forEach((l) => l());
+const preferences_subscribe = (listener) => {
+    preferences_listeners.add(listener);
+    return () => preferences_listeners.delete(listener);
+};
+/** The mocks never read or write the settings saved in this browser. */
+const persists = () => !window.location.pathname.startsWith('/mocks');
+function load() {
+    if (loaded)
+        return;
+    loaded = true;
+    if (!persists())
+        return;
+    try {
+        const saved = localStorage.getItem(BRIEF_KEY);
+        if (saved)
+            brief = parseBrief(JSON.parse(saved));
+    }
+    catch {
+        // A corrupt entry falls back to the defaults and is overwritten on the next change.
+    }
+}
+function setBrief(next) {
+    load();
+    const old = next.enhanced?.sources || ['web'];
+    const sources = next.report_source === 'local' ? ['local'] : next.report_source === 'hybrid' ? [...new Set([...old, 'local'])] : old.filter((s) => s !== 'local');
+    next = { ...next, mcp_enabled: false, enhanced: { ...next.enhanced, sources: sources.length ? sources : ['web'] } };
+    brief = next;
+    if (persists()) {
+        try {
+            localStorage.setItem(BRIEF_KEY, JSON.stringify(next));
+        }
+        catch {
+            // Private mode or a full quota: the brief still applies for this visit.
+        }
+    }
+    emit();
+}
+/** The brief for the next research, shared by the home screen and Settings. */
+function useBrief() {
+    const value = (0,react.useSyncExternalStore)(preferences_subscribe, () => {
+        load();
+        return brief;
+    }, () => DEFAULT_BRIEF);
+    return [value, setBrief];
+}
+function preferences_openSettings(next = 'research') {
+    tab = next;
+    emit();
+}
+function openPlatformSettings(platformId) {
+    settingsPlatformId = platformId;
+    preferences_openSettings('platforms');
+}
+const useSettingsPlatform = () => (0,react.useSyncExternalStore)(preferences_subscribe, () => settingsPlatformId, () => undefined);
+function closeSettings() {
+    tab = null;
+    settingsPlatformId = undefined;
+    emit();
+}
+const useSettingsTab = () => (0,react.useSyncExternalStore)(preferences_subscribe, () => tab, () => null);
+
 ;// CONCATENATED MODULE: ./app/(gr)/native/ProjectLibrary.tsx
 'use client';
 
@@ -6863,8 +7073,9 @@ function ResearchDialog({ open, title, onClose, children, footer }) {
 
 
 
+
 const input = 'w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric';
-function ProjectLibrary({ initialCreating = false }) {
+function ProjectLibrary({ initialCreating = false, authorizationPlatform }) {
     const [data, setData] = (0,react.useState)({ categories: [], nodes: [] });
     const [mode, setMode] = (0,react.useState)('all'), [category, setCategory] = (0,react.useState)(''), [query, setQuery] = (0,react.useState)('');
     const [loading, setLoading] = (0,react.useState)(true), [busy, setBusy] = (0,react.useState)(false), [error, setError] = (0,react.useState)(''), [refresh, setRefresh] = (0,react.useState)(0);
@@ -6877,6 +7088,8 @@ function ProjectLibrary({ initialCreating = false }) {
     const lock = (0,react.useRef)(false);
     (0,react.useEffect)(() => { if (initialCreating)
         setCreating(true); }, [initialCreating]);
+    (0,react.useEffect)(() => { if (authorizationPlatform)
+        openPlatformSettings(authorizationPlatform); }, [authorizationPlatform]);
     (0,react.useEffect)(() => { const open = () => setCreating(true); window.addEventListener('native-create-research', open); return () => window.removeEventListener('native-create-research', open); }, []);
     (0,react.useEffect)(() => {
         let disposed = false;
@@ -33170,216 +33383,6 @@ function ResearchRelay() {
     return null;
 }
 
-;// CONCATENATED MODULE: ./lib/research/mcp.ts
-/** MCP server configs as the backend's `mcp_configs` takes them: a JSON list, typed by the user. */
-const mcp_MCP_PRESETS = [
-    {
-        id: 'github',
-        label: 'GitHub',
-        hint: 'Repositories, issues and code',
-        server: { name: 'github', command: 'npx', args: ['-y', '@modelcontextprotocol/server-github'], env: { GITHUB_PERSONAL_ACCESS_TOKEN: 'your_github_token_here' } },
-    },
-    {
-        id: 'tavily',
-        label: 'Tavily search',
-        hint: 'Web search through Tavily',
-        server: { name: 'tavily', command: 'npx', args: ['-y', 'tavily-mcp@0.1.2'], env: { TAVILY_API_KEY: 'your_tavily_api_key_here' } },
-    },
-    {
-        id: 'filesystem',
-        label: 'Local files',
-        hint: 'A folder on the backend machine',
-        server: { name: 'filesystem', command: 'npx', args: ['-y', '@modelcontextprotocol/server-filesystem', '/path/to/allowed/directory'], env: {} },
-    },
-];
-const isEmpty = (text) => !text.trim() || text.trim() === '[]';
-function mcp_checkMcp(text) {
-    if (isEmpty(text))
-        return { state: 'empty', servers: [], message: 'No servers yet. Add a preset or paste a JSON list.' };
-    let parsed;
-    try {
-        parsed = JSON.parse(text);
-    }
-    catch (e) {
-        return { state: 'invalid', servers: [], message: `Not valid JSON. ${e.message}` };
-    }
-    if (!Array.isArray(parsed))
-        return { state: 'invalid', servers: [], message: 'The config must be a list of servers, in [ ].' };
-    const problems = parsed.flatMap((server, i) => [
-        ...(server?.name ? [] : [`server ${i + 1} has no name`]),
-        ...(server?.command || server?.connection_url ? [] : [`server ${i + 1} needs a command or a connection_url`]),
-    ]);
-    if (problems.length)
-        return { state: 'invalid', servers: [], message: `${problems.join(', ')}.`.replace(/^./, (c) => c.toUpperCase()) };
-    const servers = parsed;
-    return { state: 'ready', servers, message: `${servers.length} server${servers.length === 1 ? '' : 's'} ready.` };
-}
-const mcp_mcpServers = (text) => mcp_checkMcp(text).servers;
-const PLACEHOLDER = /^your_.+_here$|^\.\.\.$|^\/path\/to\//;
-/** Values the presets ship with that still need the user's own keys or paths. */
-function mcp_mcpPlaceholders(servers) {
-    return servers.flatMap((s) => [
-        ...Object.entries(s.env ?? {})
-            .filter(([, v]) => typeof v === 'string' && PLACEHOLDER.test(v))
-            .map(([k]) => `${s.name}: ${k}`),
-        ...(s.args ?? []).filter((a) => typeof a === 'string' && PLACEHOLDER.test(a)).map((a) => `${s.name}: ${a}`),
-    ]);
-}
-const format = (servers) => (servers.length ? JSON.stringify(servers, null, 2) : '');
-/** Adds the preset's server, or removes the server with its name. Returns null when the text is not a valid list. */
-function mcp_togglePreset(text, preset) {
-    const check = mcp_checkMcp(text);
-    if (check.state === 'invalid')
-        return null;
-    const has = check.servers.some((s) => s.name === preset.server.name);
-    return format(has ? check.servers.filter((s) => s.name !== preset.server.name) : [...check.servers, preset.server]);
-}
-const mcp_formatMcp = (text) => {
-    const check = mcp_checkMcp(text);
-    return check.state === 'invalid' ? text : format(check.servers);
-};
-
-;// CONCATENATED MODULE: ./lib/research/brief.ts
-
-const DEFAULT_BRIEF = {
-    enhanced: { sources: ['web'], max_source_calls: 0, max_results: 2, generate_report: false, bilibili_backend: 'raw', web_backend: 'public', youtube_backend: 'official', patents_backend: 'serpapi' },
-    report_type: 'research_report',
-    report_source: 'web',
-    tone: 'Objective',
-    domains: [],
-    mcp_enabled: false,
-    mcp_strategy: 'fast',
-    mcp_configs: '',
-};
-const REPORT_TYPE_VALUES = ['research_report', 'detailed_report', 'deep', 'resource_report'];
-const SOURCE_VALUES = ['web', 'local', 'hybrid'];
-/** The tones in `gpt_researcher/utils/enum.py`. */
-const TONE_VALUES = [
-    'Objective',
-    'Formal',
-    'Analytical',
-    'Persuasive',
-    'Informative',
-    'Explanatory',
-    'Descriptive',
-    'Critical',
-    'Comparative',
-    'Speculative',
-    'Reflective',
-    'Narrative',
-    'Humorous',
-    'Optimistic',
-    'Pessimistic',
-];
-const MCP_STRATEGY_VALUES = ['fast', 'deep'];
-const REPORT_LABELS = {
-    research_report: '摘要',
-    detailed_report: '详细报告',
-    deep: '深入研究',
-    resource_report: '资料报告',
-};
-const reportLabel = (reportType) => (reportType && REPORT_LABELS[reportType]) || '摘要';
-const oneOf = (value, allowed, fallback) => (typeof value === 'string' && allowed.includes(value) ? value : fallback);
-/** A brief read back from storage, with anything unknown or malformed replaced by the default. */
-function parseBrief(raw) {
-    const r = (raw && typeof raw === 'object' ? raw : {});
-    return {
-        enhanced: r.enhanced && typeof r.enhanced === 'object' ? r.enhanced : DEFAULT_BRIEF.enhanced,
-        report_type: oneOf(r.report_type, REPORT_TYPE_VALUES, DEFAULT_BRIEF.report_type),
-        report_source: oneOf(r.report_source, SOURCE_VALUES, DEFAULT_BRIEF.report_source),
-        tone: oneOf(r.tone, TONE_VALUES, DEFAULT_BRIEF.tone),
-        domains: Array.isArray(r.domains) ? r.domains.filter((d) => typeof d === 'string' && d.length > 0) : [],
-        mcp_enabled: r.mcp_enabled === true,
-        mcp_strategy: oneOf(r.mcp_strategy, MCP_STRATEGY_VALUES, DEFAULT_BRIEF.mcp_strategy),
-        mcp_configs: typeof r.mcp_configs === 'string' ? r.mcp_configs : '',
-    };
-}
-/** The JSON the backend's `start` command reads, see `extract_command_data` in `backend/server/server_utils.py`. */
-const startPayload = (task, brief) => ({
-    task,
-    report_type: brief.report_type,
-    report_source: brief.report_source,
-    tone: brief.tone,
-    query_domains: brief.domains,
-    source_urls: [],
-    document_urls: [],
-    mcp_enabled: brief.mcp_enabled,
-    mcp_strategy: brief.mcp_strategy,
-    mcp_configs: brief.mcp_enabled ? mcpServers(brief.mcp_configs) : [],
-});
-
-;// CONCATENATED MODULE: ./app/(gr)/_components/preferences.ts
-'use client';
-
-
-const BRIEF_KEY = 'codex-research-next-brief-v1';
-let brief = DEFAULT_BRIEF;
-let loaded = false;
-let tab = null;
-let settingsPlatformId;
-const preferences_listeners = new Set();
-const emit = () => preferences_listeners.forEach((l) => l());
-const preferences_subscribe = (listener) => {
-    preferences_listeners.add(listener);
-    return () => preferences_listeners.delete(listener);
-};
-/** The mocks never read or write the settings saved in this browser. */
-const persists = () => !window.location.pathname.startsWith('/mocks');
-function load() {
-    if (loaded)
-        return;
-    loaded = true;
-    if (!persists())
-        return;
-    try {
-        const saved = localStorage.getItem(BRIEF_KEY);
-        if (saved)
-            brief = parseBrief(JSON.parse(saved));
-    }
-    catch {
-        // A corrupt entry falls back to the defaults and is overwritten on the next change.
-    }
-}
-function setBrief(next) {
-    load();
-    const old = next.enhanced?.sources || ['web'];
-    const sources = next.report_source === 'local' ? ['local'] : next.report_source === 'hybrid' ? [...new Set([...old, 'local'])] : old.filter((s) => s !== 'local');
-    next = { ...next, mcp_enabled: false, enhanced: { ...next.enhanced, sources: sources.length ? sources : ['web'] } };
-    brief = next;
-    if (persists()) {
-        try {
-            localStorage.setItem(BRIEF_KEY, JSON.stringify(next));
-        }
-        catch {
-            // Private mode or a full quota: the brief still applies for this visit.
-        }
-    }
-    emit();
-}
-/** The brief for the next research, shared by the home screen and Settings. */
-function useBrief() {
-    const value = (0,react.useSyncExternalStore)(preferences_subscribe, () => {
-        load();
-        return brief;
-    }, () => DEFAULT_BRIEF);
-    return [value, setBrief];
-}
-function preferences_openSettings(next = 'research') {
-    tab = next;
-    emit();
-}
-function openPlatformSettings(platformId) {
-    settingsPlatformId = platformId;
-    preferences_openSettings('platforms');
-}
-const useSettingsPlatform = () => (0,react.useSyncExternalStore)(preferences_subscribe, () => settingsPlatformId, () => undefined);
-function closeSettings() {
-    tab = null;
-    settingsPlatformId = undefined;
-    emit();
-}
-const useSettingsTab = () => (0,react.useSyncExternalStore)(preferences_subscribe, () => tab, () => null);
-
 ;// CONCATENATED MODULE: ./app/(gr)/native/DraftScreen.tsx
 'use client';
 
@@ -43372,14 +43375,61 @@ function NativeModelSettings() {
     return (0,jsx_runtime.jsxs)("section", { children: [(0,jsx_runtime.jsxs)("div", { className: "flex items-center justify-between gap-4", children: [(0,jsx_runtime.jsx)("h3", { className: "font-display text-xl", children: "\u6A21\u578B\u8FDE\u63A5" }), (0,jsx_runtime.jsx)("button", { type: "button", disabled: checking, className: "gr-btn-line disabled:opacity-40", onClick: () => setRefresh(value => value + 1), children: checking ? '正在检查…' : '刷新状态' })] }), (0,jsx_runtime.jsx)("p", { className: "mt-4 text-sm text-ink/60", children: "\u5728\u7814\u7A76\u65B9\u6848\u4E2D\u9009\u62E9\u6A21\u578B\u5E76\u786E\u8BA4\u5F00\u59CB\u3002" }), errors.map(error => (0,jsx_runtime.jsx)("p", { role: "alert", className: "mt-3 text-sm text-rubric", children: error }, error)), (0,jsx_runtime.jsxs)("div", { className: "mt-5 space-y-5", "aria-live": "polite", children: [(0,jsx_runtime.jsxs)("section", { children: [(0,jsx_runtime.jsx)("h4", { className: "text-sm font-medium", children: "Codex" }), (0,jsx_runtime.jsx)("p", { className: "mt-2 text-sm text-ink/65", children: checking ? '正在读取授权状态…' : !codex ? '状态未读取' : codex.authenticated === true && codex.auth_mode === 'chatgpt' ? '已连接本机 ChatGPT 授权' : '尚未连接 ChatGPT 授权' }), !checking && codex && !(codex.authenticated === true && codex.auth_mode === 'chatgpt') && (0,jsx_runtime.jsxs)("p", { className: "mt-2 text-xs text-ink/55", children: ["\u5728\u672C\u673A\u8FD0\u884C ", (0,jsx_runtime.jsx)("code", { children: "codex login" }), "\uFF0C\u9009\u62E9 ChatGPT \u767B\u5F55\u540E\u5237\u65B0\u72B6\u6001\u3002"] })] }), (0,jsx_runtime.jsxs)("section", { children: [(0,jsx_runtime.jsx)("h4", { className: "text-sm font-medium", children: "\u6A21\u578B API" }), (0,jsx_runtime.jsx)("p", { className: "mt-2 text-sm text-ink/65", children: checking ? '正在读取本机配置…' : !modelApi ? '状态未读取' : modelApi.model && modelApi.credential_present ? '已配置：' + modelApi.model : '尚未配置可用的模型和凭据' }), !checking && modelApi?.model && modelApi.credential_present && (0,jsx_runtime.jsx)("p", { className: "mt-2 text-xs text-ink/55", children: "\u5C1A\u672A\u9A8C\u8BC1\u8FDE\u901A\uFF1B\u4F7F\u7528\u65F6\u4EA7\u751F\u6A21\u578B token \u8D39\u7528\u3002" }), (0,jsx_runtime.jsxs)("details", { className: "mt-3 text-xs text-ink/55", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer", children: "API \u914D\u7F6E\u4F4D\u7F6E" }), (0,jsx_runtime.jsxs)("p", { className: "mt-3 break-words leading-relaxed", children: ["\u540E\u7AEF\u8BFB\u53D6 ", (0,jsx_runtime.jsx)("code", { children: "RESEARCH_MODEL_CONFIG" }), " \u6307\u5B9A\u7684 JSON\uFF1B\u672A\u6307\u5B9A\u65F6\u8BFB\u53D6\u9879\u76EE\u5185 ", (0,jsx_runtime.jsx)("code", { children: "work/model-config.local.json" }), "\u3002"] }), (0,jsx_runtime.jsx)("p", { className: "mt-2 leading-relaxed", children: "\u914D\u7F6E\u5305\u542B base_url\u3001model\u3001max_output_tokens \u548C api_key_env\u3002\u51ED\u636E\u5728\u540E\u7AEF\u672C\u673A\u914D\u7F6E\uFF0C\u672C\u9875\u4E0D\u6536\u96C6\u6216\u663E\u793A\u5BC6\u94A5\u3002" })] })] })] })] });
 }
 
+;// CONCATENATED MODULE: ./app/(gr)/_components/PlatformAuthorization.tsx
+'use client';
+
+
+const PlatformAuthorization_forms = {
+    github: {
+        instructions: '登录 GitHub 后进入个人访问令牌页面，创建可读取目标仓库 Discussions 的令牌。回到这里粘贴令牌。',
+        fields: [{ id: 'token', label: '个人访问令牌（PAT）', masked: true }],
+    },
+    epo_ops: {
+        instructions: '登录 EPO 开发者门户，注册免费 OPS 应用，再复制应用的 Consumer Key 和 Consumer Secret。',
+        fields: [{ id: 'consumer_key', label: 'Consumer Key', masked: true }, { id: 'consumer_secret', label: 'Consumer Secret', masked: true }],
+    },
+    douyin: {
+        instructions: '登录抖音开放平台，确认应用获准使用视频垂搜权限 aweme.dy.video_search。填写已获批应用的 client token、设备标识和令牌到期时间。',
+        fields: [
+            { id: 'app_id', label: '应用 ID' },
+            { id: 'token', label: 'Client Token', masked: true },
+            { id: 'device_id', label: '平台分配的设备 ID' },
+            { id: 'expires_at', label: 'Token 到期时间（含时区）', placeholder: '2026-12-03T12:00:00+08:00' },
+        ],
+    },
+};
+function PlatformAuthorization({ platform, portal, freeOnly, disabled, verified, initiallyOpen, onSave }) {
+    const form = PlatformAuthorization_forms[platform];
+    if (!form)
+        return null;
+    const title = verified ? '更新授权' : '登录并授权';
+    const link = 'font-medium text-rubric underline underline-offset-4';
+    if (hostApp_researchHostApp()) {
+        return (0,jsx_runtime.jsxs)("a", { className: link, href: `http://127.0.0.1:3100/native/projects?authorize=${platform}`, target: "_blank", rel: "noreferrer noopener", children: ["\u5728\u672C\u673A\u6D4F\u89C8\u5668", title] });
+    }
+    function submit(event) {
+        event.preventDefault();
+        if (disabled)
+            return;
+        const element = event.currentTarget;
+        const values = new FormData(element);
+        const fields = Object.fromEntries(form.fields.map(field => [field.id, String(values.get(field.id) || '')]));
+        const confirmed = values.has('free_only');
+        element.reset();
+        onSave(fields, confirmed);
+    }
+    return (0,jsx_runtime.jsxs)("details", { open: initiallyOpen || undefined, className: "rounded-sm border border-ink/20", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer px-3 py-2.5 font-medium text-rubric", children: title }), (0,jsx_runtime.jsxs)("div", { className: "space-y-3 border-t border-ink/15 px-3 py-3 text-sm", children: [(0,jsx_runtime.jsx)("p", { children: form.instructions }), (0,jsx_runtime.jsx)("a", { className: link, href: portal, target: "_blank", rel: "noreferrer noopener", children: "\u6253\u5F00\u5B98\u65B9\u767B\u5F55\u6216\u6388\u6743\u9875\u9762 \u2197" }), (0,jsx_runtime.jsx)("form", { "aria-label": "\u5E73\u53F0\u6388\u6743", autoComplete: "off", action: "#", method: "post", onSubmit: submit, children: (0,jsx_runtime.jsxs)("fieldset", { disabled: disabled, className: "space-y-3", children: [form.fields.map(field => (0,jsx_runtime.jsxs)("label", { className: "block", children: [field.label, (0,jsx_runtime.jsx)("input", { name: field.id, type: field.masked ? 'password' : 'text', autoComplete: field.masked ? 'new-password' : 'off', maxLength: 1024, required: true, placeholder: field.placeholder, className: "mt-1 block w-full rounded-sm border border-ink/25 bg-paper-hi px-2.5 py-2" })] }, field.id)), freeOnly && (0,jsx_runtime.jsxs)("label", { className: "flex items-start gap-2", children: [(0,jsx_runtime.jsx)("input", { type: "checkbox", name: "free_only", required: true, className: "mt-1" }), "\u5DF2\u786E\u8BA4\u5E94\u7528\u4F7F\u7528\u514D\u8D39\u989D\u5EA6\uFF0C\u4E14\u4E0D\u4F1A\u81EA\u52A8\u8BA1\u8D39\u3002"] }), (0,jsx_runtime.jsx)("p", { className: "text-xs text-ink/70", children: "\u51ED\u636E\u7531 Windows \u4E3A\u5F53\u524D\u8D26\u53F7\u52A0\u5BC6\u4FDD\u5B58\u3002\u9A8C\u8BC1\u4F1A\u8BBF\u95EE\u5E73\u53F0\u7684\u5B98\u65B9\u63A5\u53E3\u3002" }), (0,jsx_runtime.jsx)("button", { type: "submit", className: "gr-btn disabled:opacity-50", children: "\u4FDD\u5B58\u5E76\u9A8C\u8BC1\u6388\u6743" })] }) })] })] });
+}
+
 ;// CONCATENATED MODULE: ./app/(gr)/_components/NativePlatformSettings.tsx
 'use client';
 
 
 
 
+
 const configurationText = { ready: '配置可用', unconfigured: '未配置', disabled: '已断开', not_implemented: '尚未接入' };
-const authorizationText = { not_required: '无需账号', missing: '待提供授权配置', waiting_user: '等待用户操作', unverified: '已配置，待验证', authorized: '已通过授权检测', denied: '授权或权限受限', expired: '令牌已过期' };
+const authorizationText = { not_required: '无需账号', missing: '待授权', waiting_user: '等待用户操作', unverified: '已保存，待验证', authorized: '授权验证通过', denied: '授权或权限受限', expired: '令牌已过期' };
 const networkText = { unverified: '待检测', responded: '平台已响应', failed: '连接失败' };
 const capabilityText = { unverified: '待验证', checking: '检测中', available: '样本通过', limited: '本次样本受限', unsupported: '未支持' };
 const checkText = { checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断' };
@@ -43399,7 +43449,11 @@ const reasons = {
     platform_reconnect_first: '请先恢复连接配置。', platform_check_confirmation_required: '请先确认检测可能消耗平台请求额度。',
     platform_local_configuration_incomplete: '本机配置尚不可用，请按照配置说明检查后刷新。',
     platform_free_quota_confirmation_required: '请确认只使用免费额度。', platform_check_daily_limit: '今天的本机检测次数已用完。',
-    authorization_or_permission_denied: '授权无效或权限不足', token_expired: '令牌已过期，请更新后台引用',
+    authorization_or_permission_denied: '授权无效或权限不足', token_expired: '令牌已过期，请更新授权信息',
+    invalid_platform_credentials: '授权信息格式无效。请核对官网发放的字段和有效期。',
+    platform_credential_storage_failed: 'Windows 无法加密保存授权信息，请确认本机用户配置可用。',
+    platform_credentials_unreadable: '当前 Windows 账户无法读取已保存的授权信息，请重新授权。',
+    platform_credentials_require_local_ui: '请在本机网页输入授权信息。',
     rate_limited: '平台限流', quota_exhausted: '额度用尽', access_restricted: '访问受限', network_failed: '网络请求失败',
     sample_content_missing: '本次样本没有可读内容', unrecognized_response: '响应格式或平台结构异常',
     credential_reference_unavailable: '凭据引用未就绪或已断开', check_budget_exhausted: '达到检测预算',
@@ -43504,8 +43558,8 @@ function NativePlatformSettings({ platformId }) {
             const result = await platformRequest(platform, path, body);
             if (current.current !== platform)
                 return;
-            receive(result);
             reloadAfterChange();
+            await receive(result);
         }
         catch (failure) {
             if (current.current === platform)
@@ -43521,9 +43575,31 @@ function NativePlatformSettings({ platformId }) {
     const connection = detail?.connection;
     const platform = detail?.platform;
     const actionsDisabled = !!busy || !!checkId;
-    return (0,jsx_runtime.jsxs)("div", { className: "grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]", children: [(0,jsx_runtime.jsxs)("div", { className: "min-w-0", children: [(0,jsx_runtime.jsx)("label", { htmlFor: "native-platform-filter", className: "block text-sm font-medium", children: "\u7B5B\u9009\u5E73\u53F0" }), (0,jsx_runtime.jsx)("input", { id: "native-platform-filter", type: "search", value: filter, onChange: event => setFilter(event.target.value), className: "mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm", placeholder: "\u5E73\u53F0\u6216\u7C7B\u522B" }), inventoryError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-sm", children: inventoryError }), !inventory && inventoryLoading && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u5217\u8868\u2026" }), inventory && !ordered.length && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u6CA1\u6709\u5339\u914D\u7684\u5E73\u53F0\u3002" }), (0,jsx_runtime.jsx)("ul", { "aria-label": "\u8C03\u7814\u5E73\u53F0", className: "max-h-[21rem] space-y-1 overflow-auto pr-1 lg:max-h-[33rem]", children: ordered.map(row => (0,jsx_runtime.jsx)("li", { children: (0,jsx_runtime.jsxs)("button", { type: "button", "aria-current": selected === row.id ? 'true' : undefined, onClick: () => choose(row.id), className: `w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`, children: [(0,jsx_runtime.jsx)("span", { className: "block text-sm font-medium", children: row.label }), (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: platformPlanReadiness(row) })] }) }, row.id)) })] }), (0,jsx_runtime.jsxs)("div", { className: "min-w-0 space-y-4", children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [(0,jsx_runtime.jsx)("h3", { className: "text-lg font-semibold", children: platform?.label || '平台连接' }), (0,jsx_runtime.jsx)("button", { type: "button", className: control, onClick: () => { setError(''); refresh(); setLoadAttempt(value => value + 1); }, children: "\u5237\u65B0\u72B6\u6001" })] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: notice }), !platform && !error && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u8BE6\u60C5\u2026" }), platform && connection && detail && (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/80", children: connection.route_label }), (0,jsx_runtime.jsxs)("dl", { className: "grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u672C\u673A\u914D\u7F6E" }), (0,jsx_runtime.jsx)("dd", { children: configurationText[platform.configuration_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8D26\u53F7\u6388\u6743" }), (0,jsx_runtime.jsx)("dd", { children: authorizationText[platform.authorization_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8FDE\u63A5\u68C0\u6D4B" }), (0,jsx_runtime.jsx)("dd", { children: networkText[platform.network_state || ''] || '待检测' })] })] }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed", children: platform.content_scope }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed text-ink/75", children: connection.setup }), platform.configuration_reason && reasons[platform.configuration_reason] && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: reasons[platform.configuration_reason] }), connection.reference_name && (0,jsx_runtime.jsxs)("p", { className: "break-words text-xs text-ink/75", children: ["\u540E\u53F0\u914D\u7F6E\u5F15\u7528 ", (0,jsx_runtime.jsx)("code", { children: connection.reference_name })] }), connection.configurable && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [connection.free_confirmation_required && connection.enabled !== true && (0,jsx_runtime.jsxs)("label", { className: "flex items-start gap-2 text-sm", children: [(0,jsx_runtime.jsx)("input", { className: "mt-1", type: "checkbox", checked: freeOnly, onChange: event => setFreeOnly(event.target.checked) }), "\u6211\u5DF2\u786E\u8BA4\u8BE5\u9879\u76EE\u4F7F\u7528\u514D\u8D39\u914D\u989D\uFF0C\u4E14\u4E0D\u4F1A\u81EA\u52A8\u8BA1\u8D39\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [connection.enabled !== true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || (connection.free_confirmation_required && !freeOnly), onClick: () => void change('save', 'connection', {
+    const portal = connection?.credential_form_available ? connection.authorization_portal : null;
+    function saveAuthorization(fields, freeOnlyConfirmed) {
+        if (!connection)
+            return;
+        void change('authorize', 'credentials', {
+            version: connection.version, fields, free_only_confirmed: freeOnlyConfirmed,
+        }, async (result) => {
+            setDetail(result);
+            setCheck(null);
+            setNotice('授权信息已保存，正在验证。');
+            try {
+                const started = await platformRequest(selected, 'checks', { version: result.connection.version, confirmed: true });
+                if (current.current === selected)
+                    setCheck(started);
+            }
+            finally {
+                if (current.current === selected)
+                    setNotice('授权信息已保存。');
+            }
+        });
+    }
+    return (0,jsx_runtime.jsxs)("div", { className: "grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]", children: [(0,jsx_runtime.jsxs)("div", { className: "min-w-0", children: [(0,jsx_runtime.jsx)("label", { htmlFor: "native-platform-filter", className: "block text-sm font-medium", children: "\u7B5B\u9009\u5E73\u53F0" }), (0,jsx_runtime.jsx)("input", { id: "native-platform-filter", type: "search", value: filter, onChange: event => setFilter(event.target.value), className: "mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm", placeholder: "\u5E73\u53F0\u6216\u7C7B\u522B" }), inventoryError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-sm", children: inventoryError }), !inventory && inventoryLoading && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u5217\u8868\u2026" }), inventory && !ordered.length && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u6CA1\u6709\u5339\u914D\u7684\u5E73\u53F0\u3002" }), (0,jsx_runtime.jsx)("ul", { "aria-label": "\u8C03\u7814\u5E73\u53F0", className: "max-h-[21rem] space-y-1 overflow-auto pr-1 lg:max-h-[33rem]", children: ordered.map(row => (0,jsx_runtime.jsx)("li", { children: (0,jsx_runtime.jsxs)("button", { type: "button", "aria-current": selected === row.id ? 'true' : undefined, onClick: () => choose(row.id), className: `w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`, children: [(0,jsx_runtime.jsx)("span", { className: "block text-sm font-medium", children: row.label }), (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: platformPlanReadiness(row) })] }) }, row.id)) })] }), (0,jsx_runtime.jsxs)("div", { className: "min-w-0 space-y-4", children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [(0,jsx_runtime.jsx)("h3", { className: "text-lg font-semibold", children: platform?.label || '平台连接' }), (0,jsx_runtime.jsx)("button", { type: "button", className: control, onClick: () => { setError(''); refresh(); setLoadAttempt(value => value + 1); }, children: "\u5237\u65B0\u72B6\u6001" })] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: notice }), !platform && !error && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u8BE6\u60C5\u2026" }), platform && connection && detail && (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/80", children: connection.route_label }), (0,jsx_runtime.jsxs)("dl", { className: "grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u672C\u673A\u914D\u7F6E" }), (0,jsx_runtime.jsx)("dd", { children: configurationText[platform.configuration_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8D26\u53F7\u6388\u6743" }), (0,jsx_runtime.jsx)("dd", { children: authorizationText[platform.authorization_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8FDE\u63A5\u68C0\u6D4B" }), (0,jsx_runtime.jsx)("dd", { children: networkText[platform.network_state || ''] || '待检测' })] })] }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed", children: platform.content_scope }), portal ? (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: platform.authorization_state === 'authorized', initiallyOpen: platformId === selected, onSave: saveAuthorization }, selected) :
+                                (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed text-ink/75", children: connection.setup }), platform.configuration_reason && reasons[platform.configuration_reason] && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: reasons[platform.configuration_reason] }), !portal && connection.reference_name && (0,jsx_runtime.jsxs)("p", { className: "break-words text-xs text-ink/75", children: ["\u540E\u53F0\u914D\u7F6E\u5F15\u7528 ", (0,jsx_runtime.jsx)("code", { children: connection.reference_name })] }), connection.configurable && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [!portal && connection.free_confirmation_required && connection.enabled !== true && (0,jsx_runtime.jsxs)("label", { className: "flex items-start gap-2 text-sm", children: [(0,jsx_runtime.jsx)("input", { className: "mt-1", type: "checkbox", checked: freeOnly, onChange: event => setFreeOnly(event.target.checked) }), "\u6211\u5DF2\u786E\u8BA4\u8BE5\u9879\u76EE\u4F7F\u7528\u514D\u8D39\u914D\u989D\uFF0C\u4E14\u4E0D\u4F1A\u81EA\u52A8\u8BA1\u8D39\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [!portal && connection.enabled !== true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || (connection.free_confirmation_required && !freeOnly), onClick: () => void change('save', 'connection', {
                                                     version: connection.version, free_only_confirmed: freeOnly,
-                                                }, result => { setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。'); }), children: "\u4FDD\u5B58\u8FDE\u63A5\u914D\u7F6E" }), connection.login_available && connection.enabled === true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('login', 'login', { version: connection.version }, login => setDetail({ ...detail, login })), children: "\u67E5\u770B\u5B98\u65B9\u6388\u6743\u6B65\u9AA4" }), connection.enabled !== false && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('disconnect', 'disconnect', { version: connection.version }, result => { setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。'); }), children: "\u65AD\u5F00\u672C\u9879\u76EE\u8FDE\u63A5" })] }), detail.login?.state === 'waiting_user' && (0,jsx_runtime.jsxs)("div", { className: "text-sm leading-relaxed", children: [(0,jsx_runtime.jsx)("p", { children: "\u8BF7\u5728\u5B98\u65B9\u9875\u9762\u5B8C\u6210\u767B\u5F55\u6216\u51C6\u5907\u6388\u6743\uFF0C\u518D\u6309\u4E0A\u65B9\u8BF4\u660E\u914D\u7F6E\u540E\u53F0\u5F15\u7528\u3002\u8FD4\u56DE\u540E\u70B9\u51FB\u68C0\u6D4B\u3002" }), (0,jsx_runtime.jsx)("a", { target: "_blank", rel: "noreferrer noopener", href: detail.login.official_url, className: "font-medium underline underline-offset-4", children: "\u5728\u65B0\u7A97\u53E3\u6253\u5F00\u5B98\u65B9\u9875\u9762" }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u7B49\u5F85\u81F3 ", formatTime(detail.login.expires_at)] })] }), detail.login?.state === 'verified' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u68C0\u6D4B\u5DF2\u901A\u8FC7\u3002" }), detail.login?.state === 'expired' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u5F15\u5BFC\u5DF2\u8D85\u65F6\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u6B65\u9AA4\u3002" })] }), (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [(0,jsx_runtime.jsx)("h4", { className: "text-sm font-semibold", children: "\u80FD\u529B\u68C0\u6D4B" }), detail.probe ? (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("p", { className: "text-xs leading-relaxed text-ink/80", children: ["\u6837\u672C ", detail.probe.sample, "\uFF0C\u6700\u591A ", detail.probe.max_operations, " ", budgetUnit(detail.probe.accounting), "\u3002\u68C0\u6D4B\u4F1A\u8BBF\u95EE\u5E73\u53F0\uFF0C\u53EF\u80FD\u5360\u7528\u514D\u8D39\u8BF7\u6C42\u989D\u5EA6\u3002"] }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u6700\u8FD1\u68C0\u6D4B ", formatTime(platform.checked_at), platform.check_state === 'stale' ? '（已过期）' : '', "\u3002\u68C0\u6D4B\u53EA\u8986\u76D6\u672C\u6B21\u6837\u672C\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || platform.configuration_state !== 'ready', onClick: () => void change('check', 'checks', { version: connection.version, confirmed: true }, setCheck), children: "\u68C0\u6D4B\u5E73\u53F0\u80FD\u529B" }), checkId && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: !!busy, onClick: () => void change('cancel', `checks/${checkId}/cancel`, {}, setCheck), children: "\u53D6\u6D88\u68C0\u6D4B" })] }), check && (0,jsx_runtime.jsxs)("p", { role: "status", className: "text-xs", children: [checkText[check.state], "\uFF0C\u5DF2\u7528 ", check.budget.used, "/", check.budget.limit, " ", budgetUnit(check.budget.accounting), check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''] })] }) : (0,jsx_runtime.jsx)("p", { className: "text-xs text-ink/75", children: "\u6B64\u8DEF\u7EBF\u5C1A\u65E0\u72EC\u7ACB\u6837\u672C\u68C0\u6D4B\u3002\u4E0B\u65B9\u5217\u51FA\u63A5\u5165\u8303\u56F4\u3002" }), (0,jsx_runtime.jsx)("ul", { className: "grid gap-1 text-sm sm:grid-cols-2", children: Object.entries(platform.capability_states || {}).map(([key, item]) => (0,jsx_runtime.jsxs)("li", { className: "rounded-sm bg-ink/5 px-2 py-1", children: [NativePlatformSettings_labels[key] || key, " \u00B7 ", capabilityText[item.state] || '待验证', item.reason && reasons[item.reason] && (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: reasons[item.reason] })] }, key)) }), !!detail.recent_checks.length && (0,jsx_runtime.jsxs)("details", { className: "text-xs text-ink/75", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer py-1", children: "\u6700\u8FD1\u68C0\u6D4B\u8BB0\u5F55" }), (0,jsx_runtime.jsx)("ul", { className: "space-y-1 pl-3", children: detail.recent_checks.map(result => (0,jsx_runtime.jsxs)("li", { children: [formatTime(result.finished_at || result.started_at), " \u00B7 ", checkText[result.state], " \u00B7 ", result.budget.used, "/", result.budget.limit, " ", budgetUnit(result.budget.accounting), " \u00B7 ", result.adapter_version] }, result.id)) })] })] })] })] })] });
+                                                }, result => { setDetail(result); setCheck(null); setNotice('平台配置已保存，等待检测。'); }), children: "\u4FDD\u5B58\u8FDE\u63A5\u914D\u7F6E" }), !portal && connection.login_available && connection.enabled === true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('login', 'login', { version: connection.version }, login => setDetail({ ...detail, login })), children: "\u67E5\u770B\u5B98\u65B9\u6388\u6743\u6B65\u9AA4" }), connection.enabled !== false && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled, onClick: () => void change('disconnect', 'disconnect', { version: connection.version }, result => { setDetail(result); setCheck(null); setNotice('已断开该路线的后续调研访问。'); }), children: "\u65AD\u5F00\u672C\u9879\u76EE\u8FDE\u63A5" })] }), !portal && detail.login?.state === 'waiting_user' && (0,jsx_runtime.jsxs)("div", { className: "text-sm leading-relaxed", children: [(0,jsx_runtime.jsx)("p", { children: "\u8BF7\u5728\u5B98\u65B9\u9875\u9762\u5B8C\u6210\u767B\u5F55\u6216\u51C6\u5907\u6388\u6743\uFF0C\u518D\u6309\u4E0A\u65B9\u8BF4\u660E\u914D\u7F6E\u540E\u53F0\u5F15\u7528\u3002\u8FD4\u56DE\u540E\u70B9\u51FB\u68C0\u6D4B\u3002" }), (0,jsx_runtime.jsx)("a", { target: "_blank", rel: "noreferrer noopener", href: detail.login.official_url, className: "font-medium underline underline-offset-4", children: "\u5728\u65B0\u7A97\u53E3\u6253\u5F00\u5B98\u65B9\u9875\u9762" }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u7B49\u5F85\u81F3 ", formatTime(detail.login.expires_at)] })] }), !portal && detail.login?.state === 'verified' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u68C0\u6D4B\u5DF2\u901A\u8FC7\u3002" }), !portal && detail.login?.state === 'expired' && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u672C\u6B21\u6388\u6743\u5F15\u5BFC\u5DF2\u8D85\u65F6\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u6B65\u9AA4\u3002" })] }), (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [(0,jsx_runtime.jsx)("h4", { className: "text-sm font-semibold", children: "\u80FD\u529B\u68C0\u6D4B" }), detail.probe ? (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("p", { className: "text-xs leading-relaxed text-ink/80", children: ["\u6837\u672C ", detail.probe.sample, "\uFF0C\u6700\u591A ", detail.probe.max_operations, " ", budgetUnit(detail.probe.accounting), "\u3002\u68C0\u6D4B\u4F1A\u8BBF\u95EE\u5E73\u53F0\uFF0C\u53EF\u80FD\u5360\u7528\u514D\u8D39\u8BF7\u6C42\u989D\u5EA6\u3002"] }), (0,jsx_runtime.jsxs)("p", { className: "text-xs text-ink/70", children: ["\u6700\u8FD1\u68C0\u6D4B ", formatTime(platform.checked_at), platform.check_state === 'stale' ? '（已过期）' : '', "\u3002\u68C0\u6D4B\u53EA\u8986\u76D6\u672C\u6B21\u6837\u672C\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || platform.configuration_state !== 'ready', onClick: () => void change('check', 'checks', { version: connection.version, confirmed: true }, setCheck), children: "\u68C0\u6D4B\u5E73\u53F0\u80FD\u529B" }), checkId && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: !!busy, onClick: () => void change('cancel', `checks/${checkId}/cancel`, {}, setCheck), children: "\u53D6\u6D88\u68C0\u6D4B" })] }), check && (0,jsx_runtime.jsxs)("p", { role: "status", className: "text-xs", children: [checkText[check.state], "\uFF0C\u5DF2\u7528 ", check.budget.used, "/", check.budget.limit, " ", budgetUnit(check.budget.accounting), check.reason && reasons[check.reason] ? `，${reasons[check.reason]}` : ''] })] }) : (0,jsx_runtime.jsx)("p", { className: "text-xs text-ink/75", children: "\u6B64\u8DEF\u7EBF\u5C1A\u65E0\u72EC\u7ACB\u6837\u672C\u68C0\u6D4B\u3002\u4E0B\u65B9\u5217\u51FA\u63A5\u5165\u8303\u56F4\u3002" }), (0,jsx_runtime.jsx)("ul", { className: "grid gap-1 text-sm sm:grid-cols-2", children: Object.entries(platform.capability_states || {}).map(([key, item]) => (0,jsx_runtime.jsxs)("li", { className: "rounded-sm bg-ink/5 px-2 py-1", children: [NativePlatformSettings_labels[key] || key, " \u00B7 ", capabilityText[item.state] || '待验证', item.reason && reasons[item.reason] && (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: reasons[item.reason] })] }, key)) }), !!detail.recent_checks.length && (0,jsx_runtime.jsxs)("details", { className: "text-xs text-ink/75", children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer py-1", children: "\u6700\u8FD1\u68C0\u6D4B\u8BB0\u5F55" }), (0,jsx_runtime.jsx)("ul", { className: "space-y-1 pl-3", children: detail.recent_checks.map(result => (0,jsx_runtime.jsxs)("li", { children: [formatTime(result.finished_at || result.started_at), " \u00B7 ", checkText[result.state], " \u00B7 ", result.budget.used, "/", result.budget.limit, " ", budgetUnit(result.budget.accounting), " \u00B7 ", result.adapter_version] }, result.id)) })] })] })] })] })] });
 }
 
 ;// CONCATENATED MODULE: ./app/(gr)/_components/popover.ts

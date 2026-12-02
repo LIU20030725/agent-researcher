@@ -6,8 +6,9 @@ import {NativeDraft, draftRequest} from '@/lib/research/nativeDraft';
 import {ResearchLibrary, ResearchNode, draftHref, nodeHref, projectRequest} from '@/lib/research/nativeProjects';
 import {nodeProgressLabel} from '@/lib/research/nativeProjectNavigation';
 import ResearchDialog from './ResearchDialog';
+import {openPlatformSettings} from '../_components/preferences';
 const input = 'w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric';
-export default function ProjectLibrary({initialCreating = false}: {initialCreating?: boolean}) {
+export default function ProjectLibrary({initialCreating = false, authorizationPlatform}: {initialCreating?: boolean; authorizationPlatform?: string}) {
   const [data, setData] = useState<ResearchLibrary>({categories: [], nodes: []});
   const [mode, setMode] = useState<'all' | 'favorites' | 'recent'>('all'), [category, setCategory] = useState(''), [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true), [busy, setBusy] = useState(false), [error, setError] = useState(''), [refresh, setRefresh] = useState(0);
@@ -19,6 +20,7 @@ export default function ProjectLibrary({initialCreating = false}: {initialCreati
   const [drafts, setDrafts] = useState<NativeDraft[]>([]);
   const lock = useRef(false);
   useEffect(() => {if (initialCreating) setCreating(true);}, [initialCreating]);
+  useEffect(() => {if (authorizationPlatform) openPlatformSettings(authorizationPlatform);}, [authorizationPlatform]);
   useEffect(() => {const open=()=>setCreating(true);window.addEventListener('native-create-research',open);return()=>window.removeEventListener('native-create-research',open)}, []);
   useEffect(() => {
     let disposed = false; setLoading(true);

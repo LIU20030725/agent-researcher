@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调研平台授权流程</title>
+<style>
+  body{max-width:72ch;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+  h1,h2{line-height:1.25}h2{font-size:1.3rem;margin-top:1.6rem}
+</style>
+<h1>调研平台授权流程</h1>
+<p>原设置只提供授权说明，用户需要自行准备后台引用。现在 GitHub Discussions、EPO OPS 和抖音开放平台有官方登录入口、凭据表单和授权验证反馈。</p>
+<h2>操作步骤</h2>
+<ol>
+  <li>在项目库打开「设置 → 调研平台」，选择对应平台，再展开「登录并授权」。</li>
+  <li>打开官方页面完成登录。GitHub 需要个人访问令牌，EPO OPS 需要免费应用的 Consumer Key 和 Consumer Secret，抖音需要已获视频垂搜权限的应用配置。</li>
+  <li>回到本机网页填写凭据，点「保存并验证授权」。等待「授权验证通过」，并查看搜索和正文等能力的检测结果。</li>
+</ol>
+<p><a href="http://127.0.0.1:3100/native/projects?authorize=github">打开本机 GitHub 授权页</a> · <a href="../docs/native-platforms.md">平台配置说明</a></p>
+<h2>验证</h2>
+<ul>
+  <li>十组维护回归通过。Windows 加密存储通过测试，验证了持久化、版本冲突、断开清除及接口响应脱敏。</li>
+  <li>390 px 浏览器操作覆盖三个官方入口和表单。模拟 GitHub 请求验证了拒绝、授权通过、刷新保留和断开流程。</li>
+  <li>常用 3100 前端和 8774 后端已更新。保留原数据库实例及模型配置，并在更新前核对活动任务和备份完整性。已安装插件重新打开后可通过本机网页填写。</li>
+</ul>
+<h2>实际账号要求</h2>
+<p>三个官方路线仍需要用户本人完成登录和获取权限。B 站、小红书、知乎、X 沿用各自的专用接入配置，详情显示所需接入条件。Google Patents 的公开路线可直接配置并检测。</p>
+</html>
