@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B站和小红书的 MediaCrawler 接入准备</title>
+<style>
+  body{max-width:72ch;margin:2rem auto;padding:0 1rem;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+  h1,h2{line-height:1.25}h2{font-size:1.25rem}code{overflow-wrap:anywhere}
+</style>
+<h1>B站和小红书的 MediaCrawler 接入准备</h1>
+<p>本机运行环境已就绪，两站待提供专用授权会话。原先「缺少授权配置」同时包含运行环境与会话两类前置条件。</p>
+<h2>已安装和配置</h2>
+<ul>
+  <li>从 MediaCrawler 官方仓库取得提交 <code>6b1f1693af27026be53044c6f091859c158e7c7b</code>，按锁文件安装隔离环境。B 站和小红书客户端均实际导入，搜索方法签名与本项目适配器匹配。</li>
+  <li>当前 Windows 用户的 <code>RESEARCH_MEDIACRAWLER_CONFIG</code> 指向本地配置。两站分别预留 <code>bilibili-session.json</code> 与 <code>xiaohongshu-session.json</code>，目录为 <code>%LOCALAPPDATA%\AgentResearcher\MediaCrawler\sessions</code>。</li>
+  <li>启动本机后端读取该配置，核对原数据库实例和模型配置。实时界面显示两站会话仍缺失。</li>
+</ul>
+<h2>验证与实际授权边界</h2>
+<p>隔离验证通过现有 MediaCrawler 适配器测试，分别给出模拟的本地会话文件时，两站通过配置预检。当前插件读取明确提供的专用会话 JSON，MediaCrawler 自己的扫码流程使用其浏览器会话。实际账号授权和样本检索仍需真实会话后验证。 <a href="../docs/native-platforms.md#mediacrawler-四平台">平台配置文档</a></p>
+</html>
