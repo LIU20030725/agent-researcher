@@ -301,10 +301,14 @@ class NativeDrafts:
             outline = new_nodes + preserved
 
         attached = {item['platform'] for item in draft.get('provided_materials', [])}
-        selected = [] if preferences['explicit_empty'] else [
-            item['id'] for item in recommendations if item['id'] not in preferences['removed']
-        ]
-        selected = list(dict.fromkeys([*selected, *preferences['added'], *(sorted(attached))]))
+        sources_locked = 'sources' in draft['manual_fields'] and not request.restore_recommendations
+        if sources_locked:
+            selected = current['sources'].copy()
+        else:
+            selected = [] if preferences['explicit_empty'] else [
+                item['id'] for item in recommendations if item['id'] not in preferences['removed']
+            ]
+            selected = list(dict.fromkeys([*selected, *preferences['added'], *sorted(attached)]))
         scoped = {identity: domains for identity, domains in (current.get('source_domains') or {}).items() if identity in selected}
         result = DraftPlan.model_validate({
             **current, 'research_role': role if role != 'general' or current.get('research_role') else None,
@@ -327,7 +331,8 @@ class NativeDrafts:
             'platforms': {'before': sources_before, 'after': selected, 'added': [item for item in selected if item not in sources_before],
                           'removed': [item for item in sources_before if item not in selected]},
             'recommendations': recommendations, 'preparation': preparation, 'gaps': gaps,
-            'explicit_empty': preferences['explicit_empty'], 'already_confirmed': bool(draft.get('launch')),
+            'explicit_empty': preferences['explicit_empty'], 'sources_locked': sources_locked,
+            'already_confirmed': bool(draft.get('launch')),
         }
         preview['preview_hash'] = plan_hash({'draft_id': draft['draft_id'], 'preview': preview, 'plan': result.model_dump(),
                                              'preferences': preferences, 'planning': planning})

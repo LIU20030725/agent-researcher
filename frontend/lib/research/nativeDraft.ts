@@ -11,7 +11,7 @@ export type RolePreviewRequest = {
 };
 type RoleDifference<T> = {before: T[]; after: T[]; added: string[]; removed: string[]};
 export type RolePreview = RolePreviewRequest & RolePlanning & {
-  preview_hash: string; already_confirmed: boolean; explicit_empty: boolean;
+  preview_hash: string; already_confirmed: boolean; explicit_empty: boolean; sources_locked?: boolean;
   outline: RoleDifference<NativeOutlineItem>; platforms: RoleDifference<string>;
 };
 export type NativeDraftPlan = {

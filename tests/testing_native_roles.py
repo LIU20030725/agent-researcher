@@ -111,10 +111,18 @@ async def verify(a):
         assert preview['role_focus'] == switch_body['role_focus']
         cleared_focus = await request(path + '/role-preview', proposal(row, 'rd', []))
         assert not cleared_focus['role_focus']
-        assert 'arxiv' in preview['platforms']['after'] and 'web' not in preview['platforms']['after']
+        assert preview['sources_locked'] and preview['platforms']['after'] == ['arxiv']
         assert 'web' in row['role_source_preferences']['removed']
         row = await request(path + '/role-apply', {**role_body, 'preview_hash': preview['preview_hash']})
         assert row['plan']['role_focus'] == switch_body['role_focus']
+        row = await request(path + '/update', {'expected_version': row['version'], 'actor': 'user',
+                                               'patch': {'sources': ['github', 'openalex']}})
+        role_body = proposal(row, 'rd')
+        preview = await request(path + '/role-preview', role_body)
+        assert preview['sources_locked'] and preview['platforms']['after'] == ['github', 'openalex']
+        assert preview['platforms']['added'] == []
+        row = await request(path + '/role-apply', {**role_body, 'preview_hash': preview['preview_hash']})
+        assert row['plan']['sources'] == ['github', 'openalex']
         row = await request(path + '/update', {'expected_version': row['version'], 'actor': 'user', 'patch': {'sources': []}})
         role_body = proposal(row, 'product')
         preview = await request(path + '/role-preview', role_body)

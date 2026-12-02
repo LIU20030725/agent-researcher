@@ -182,6 +182,7 @@ export default function RoleOptions({draft, disabled, onActive, onReload, onAppl
           <section className="space-y-2 border-t border-ink/15 pt-3" aria-label="平台差异">
             <Difference heading="平台差异" added={preview.platforms.added.map(nativePlatformName)} removed={preview.platforms.removed.map(nativePlatformName)}/>
             {preview.explicit_empty ? <p className="text-xs text-ink/65">你已明确清空平台。</p> :
+              preview.sources_locked ? <p className="text-xs text-ink/65">本次保留你手动选择的平台。下方建议可在平台面板中按需添加。</p> :
               !preview.recommendations.length && <p className="text-xs text-ink/65">当前条件暂无推荐平台。</p>}
             {!!preview.recommendations.length && <ul className="space-y-1 text-xs text-ink/75">{preview.recommendations.map(item =>
               <li key={item.id}><strong>{item.label}</strong> · {item.reason}。{preview.platforms.after.includes(item.id) ? '已纳入本次初选。' : '本次未纳入。'}</li>)}</ul>}
