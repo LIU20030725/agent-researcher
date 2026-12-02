@@ -13,7 +13,7 @@ from .storage import now
 
 
 VERSION = '1.8.6'
-ADAPTER_VERSION = f'opencli-douyin-{VERSION}'
+ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r2'
 CONTENT_SCOPE = '抖音网页版首屏搜索卡片文字；未读取视频、字幕或评论'
 _VIDEO_URL = re.compile(r'https://www\.douyin\.com/video/([0-9]{5,30})')
 
@@ -44,6 +44,13 @@ def configuration_status():
             'content_scope': CONTENT_SCOPE}
 
 
+async def _read_output(stream, limit):
+    output = bytearray()
+    while chunk := await stream.read(65536):
+        output.extend(chunk[:max(0, limit - len(output))])
+    return bytes(output)
+
+
 async def run_search(query, limit):
     command = opencli_command()
     if command is None:
@@ -61,15 +68,12 @@ async def run_search(query, limit):
             *command, 'douyin', 'search', '--limit', str(limit), '--format', 'json',
             '--trace', 'off', '--keep-tab', 'false', '--', query,
             stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.DEVNULL, env=env, **kwargs)
+            stderr=asyncio.subprocess.PIPE, env=env, **kwargs)
         async with asyncio.timeout(38):
-            try:
-                await process.stdout.readexactly(256_001)
-            except asyncio.IncompleteReadError as exc:
-                output = exc.partial
-            else:
+            output, diagnostic, status = await asyncio.gather(
+                _read_output(process.stdout, 256_001), _read_output(process.stderr, 16_384), process.wait())
+            if len(output) > 256_000:
                 raise SourceError('failed', 'OpenCLI response exceeded its size limit.')
-            status = await process.wait()
     except TimeoutError:
         raise SourceError('network_error', 'OpenCLI browser search timed out.') from None
     except OSError:
@@ -91,6 +95,8 @@ async def run_search(query, limit):
     if status == 75:
         raise SourceError('network_error', 'OpenCLI browser search timed out.')
     if status != 0:
+        if re.search(rb'navigation rejected|attach failed', diagnostic.lower()):
+            raise SourceError('browser_tab_unavailable', 'OpenCLI could not open or attach to its Douyin tab. Douyin login was not checked.')
         raise SourceError('failed', 'OpenCLI did not return Douyin video search results.')
     try:
         return json.loads(output)

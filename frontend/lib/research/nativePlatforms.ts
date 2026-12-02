@@ -27,6 +27,7 @@ export function platformPlanReadiness(platform: NativePlatform | undefined, doma
     if (platform.state === 'unconfigured') return '网页自动搜索需要本机 OpenCLI';
     if (platform.state === 'login_required') return '请在已连接的浏览器登录抖音';
     if (platform.capability_states?.search?.reason === 'browser_bridge_unavailable') return '请连接 OpenCLI 浏览器扩展';
+    if (platform.capability_states?.search?.reason === 'browser_tab_unavailable') return '浏览器搜索页无法接管';
     return platform.verified ? '网页自动搜索样本已通过' : '网页自动搜索待检测';
   }
   if (platform.verified) {

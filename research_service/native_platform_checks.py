@@ -51,6 +51,7 @@ REASON = {
     'failed': 'unrecognized_response', 'too_large': 'response_too_large', 'budget_exhausted': 'check_budget_exhausted',
     'runtime_unavailable': 'mediacrawler_runtime_unavailable',
     'browser_bridge_unavailable': 'browser_bridge_unavailable',
+    'browser_tab_unavailable': 'browser_tab_unavailable',
 }
 
 
@@ -80,7 +81,7 @@ class PlatformProbe:
         except SourceError as exc:
             reason = REASON.get(exc.status, 'unrecognized_response')
             self.results[key] = {'state': 'limited', 'reason': reason}
-            if reason not in ('network_failed', 'check_budget_exhausted', 'mediacrawler_runtime_unavailable', 'browser_bridge_unavailable'):
+            if reason not in ('network_failed', 'check_budget_exhausted', 'mediacrawler_runtime_unavailable', 'browser_bridge_unavailable', 'browser_tab_unavailable'):
                 self.network = 'responded'
             elif reason == 'network_failed' and self.network != 'responded':
                 self.network = 'failed'

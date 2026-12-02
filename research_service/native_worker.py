@@ -671,7 +671,7 @@ async def _execute(request, event, client_factory=NativeCodex, web_factory=Web, 
                               candidate_count=candidate_count, adopted_count=len(adopted), reused_count=len(reused),
                               scope_rejected_count=scope_rejected_count)
                     except Exception as exc:
-                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked', 'login_required', 'browser_bridge_unavailable'):
+                        if isinstance(exc, SourceError) and exc.status in ('rate_limited', 'unconfigured', 'quota_exhausted', 'blocked', 'login_required', 'browser_bridge_unavailable', 'browser_tab_unavailable'):
                             blocked_platforms[platform] = exc.status
                             event('platform_status', platform=platform, state=exc.status, implemented=True, verified=False)
                         if isinstance(exc, NativeSourceUnavailable):

@@ -17,6 +17,7 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from offline_transport_guard import deny_external_network
 from research_service.bilibili import SourceError
+from research_service.native_douyin_browser import run_search
 from research_service.native_platform_connections import ConnectionError
 from research_service.native_platform_config import use_platform_configurations
 from research_service.native_mediacrawler import configuration as media_configuration
@@ -400,6 +401,24 @@ class Connections(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(verified['budget']['used'], 1)
             self.assertEqual(verified['capabilities']['search_excerpt']['state'], 'available')
             self.assertTrue(self.manager.detail('douyin')['platform']['verified'])
+
+    async def test_douyin_reports_browser_navigation_and_attach_failures(self):
+        async def wait():
+            return 1
+
+        for message in (b'Navigation rejected.', b'attach failed: Cannot access a chrome-extension:// URL'):
+            with self.subTest(message=message):
+                stdout, stderr = asyncio.StreamReader(), asyncio.StreamReader()
+                stderr.feed_data(b'COMMAND_EXEC: ' + message + b' fixture-private-detail')
+                stdout.feed_eof()
+                stderr.feed_eof()
+                process = SimpleNamespace(stdout=stdout, stderr=stderr, returncode=1, wait=wait)
+                with patch('research_service.native_douyin_browser.opencli_command', return_value=('fixture',)), patch(
+                        'research_service.native_douyin_browser.asyncio.create_subprocess_exec', return_value=process):
+                    with self.assertRaises(SourceError) as result:
+                        await run_search('robot', 1)
+                self.assertEqual(result.exception.status, 'browser_tab_unavailable')
+                self.assertNotIn('fixture-private-detail', str(result.exception))
 
     async def test_active_research_binding_and_disconnect(self):
         self.manager.configure('google_patents', 0, False)

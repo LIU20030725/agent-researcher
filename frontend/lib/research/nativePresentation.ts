@@ -9,6 +9,7 @@ const depths:Record<string,string>={data_excerpt:'数据摘录（非报告全文
 export function nativeSourceDepth(source:NativeRecord){const depth=depths[source.read_depth]||'内容范围未记录';return depth+(source.content_truncated===true?' · 内容已截断':'')}
 export function nativeFailure(event:NativeRecord){
  if(event.error_code==='browser_bridge_unavailable')return 'OpenCLI 浏览器扩展未连接';
+ if(event.error_code==='browser_tab_unavailable')return 'OpenCLI 未能打开或接管抖音搜索页';
  const codes:Record<string,string>={not_implemented:'尚未接入原生研究',login_required:'需要登录',access_denied:'访问受限或需要验证',blocked:'访问受限',rate_limited:'平台限流',quota_exhausted:'该渠道免费额度已用尽',network_error:'网络连接失败',timeout:'请求超时',unconfigured:'接入尚未配置',no_content:'未取得可读取内容',unsupported_content:'暂不支持此内容格式',content_too_large:'内容超过读取范围',blocked_url:'链接不可读取',redirect_required:'页面跳转未完成',codex_quota_exhausted:'Codex 额度不足',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效'};
  const code=typeof event.error_code==='string'?event.error_code:event.error;
  if(event.authorization_state==='rejected') return '平台拒绝授权';
