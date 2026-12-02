@@ -27,7 +27,7 @@ type ConnectionDetail = {
 };
 
 const configurationText: Record<string, string> = {ready: '配置可用', unconfigured: '未配置', disabled: '已断开', not_implemented: '尚未接入'};
-const authorizationText: Record<string, string> = {not_required: '无需账号', missing: '待授权', waiting_user: '等待用户操作', unverified: '已保存，待验证', authorized: '授权验证通过', denied: '授权或权限受限', expired: '令牌已过期'};
+const authorizationText: Record<string, string> = {not_required: '无需账号', missing: '待授权', waiting_user: '等待用户操作', unverified: '待验证', authorized: '授权验证通过', denied: '授权或权限受限', expired: '令牌已过期'};
 const networkText: Record<string, string> = {unverified: '待检测', responded: '平台已响应', failed: '连接失败'};
 const capabilityText: Record<string, string> = {unverified: '待验证', checking: '检测中', available: '样本通过', limited: '本次样本受限', unsupported: '未支持'};
 const checkText: Record<string, string> = {checking: '检测中', completed: '样本检测已完成', failed: '检测中断', cancelled: '已取消', interrupted: '服务重启后中断'};
@@ -263,7 +263,7 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       {inventoryError && <p role="alert" className="text-sm">{inventoryError}</p>}
       {!inventory && inventoryLoading && <p role="status" className="text-sm">正在读取平台列表…</p>}
       {inventory && !ordered.length && <p className="text-sm">没有匹配的平台。</p>}
-      <ul aria-label="调研平台" className="max-h-[21rem] space-y-1 overflow-auto pr-1 lg:max-h-[33rem]">
+      <ul aria-label="调研平台" className="max-h-44 space-y-1 overflow-auto pr-1 sm:max-h-[21rem] lg:max-h-[33rem]">
         {ordered.map(row => <li key={row.id}><button type="button" aria-current={selected === row.id ? 'true' : undefined} onClick={() => choose(row.id)} className={`w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`}>
           <span className="block text-sm font-medium">{row.label}</span>
           <span className="block text-xs text-ink/70">{platformPlanReadiness(row)}</span>
@@ -282,8 +282,8 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
       {platform && connection && detail && <>
         <p className="text-sm text-ink/80">{connection.route_label}</p>
         <dl className="grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3">
-          <div><dt className="text-xs text-ink/70">{sessionImport ? '运行环境' : '本机配置'}</dt><dd>{sessionImport ? (sessionImport.runtime_ready ? '已就绪' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认')}</dd></div>
-          <div><dt className="text-xs text-ink/70">账号授权</dt><dd>{authorizationText[platform.authorization_state || ''] || '待确认'}</dd></div>
+          <div><dt className="text-xs text-ink/70">{sessionImport ? 'MediaCrawler 环境' : '本机配置'}</dt><dd>{sessionImport ? (sessionImport.runtime_ready ? '可打开登录窗口' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认')}</dd></div>
+          <div><dt className="text-xs text-ink/70">{selected === 'github' ? 'Discussions 授权' : '账号授权'}</dt><dd>{authorizationText[platform.authorization_state || ''] || '待确认'}</dd></div>
           <div><dt className="text-xs text-ink/70">连接检测</dt><dd>{networkText[platform.network_state || ''] || '待检测'}</dd></div>
         </dl>
         <p className="text-sm leading-relaxed">{platform.content_scope}</p>
@@ -343,6 +343,9 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           <h4 className="text-sm font-semibold">能力检测</h4>
           {detail.probe ? <>
             <p className="text-xs leading-relaxed text-ink/80">样本 {detail.probe.sample}，最多 {detail.probe.max_operations} {budgetUnit(detail.probe.accounting)}。检测会访问平台，可能占用免费请求额度。</p>
+            {platform.configuration_state !== 'ready' && <p className="text-xs text-ink/80">
+              {sessionImport?.runtime_ready ? '先完成上方登录，再检测搜索。' : '先按上方说明准备运行环境或授权，再进行检测。'}
+            </p>}
             <p className="text-xs text-ink/70">最近检测 {formatTime(platform.checked_at)}{platform.check_state === 'stale' ? '（已过期）' : ''}。检测只覆盖本次样本。</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" className={control} disabled={actionsDisabled || platform.configuration_state !== 'ready'} onClick={() => void change<Check>('check', 'checks', {version: connection.version, confirmed: true}, setCheck)}>{sessionImport ? '检测登录与搜索' : '检测平台能力'}</button>
