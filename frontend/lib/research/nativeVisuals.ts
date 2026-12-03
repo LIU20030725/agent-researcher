@@ -3,14 +3,16 @@ import type {NativeHeading} from './nativeReport';
 import type {CachedNativeImage} from './nativeImages';
 import {NativeSource, escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
 import {MAX_IMAGE_BYTES} from './imageProxy';
+import {extendedVisuals} from './nativeVisualLimits';
+export {nativePdfByteLimit} from './nativeVisualLimits';
 
 export type NativeReportVisual = {
-  visual_id: string; kind: 'image' | 'bar'; heading: string; position: 'after_heading' | 'section_end';
+  visual_id: string; kind: 'image' | 'bar' | 'comparison'; heading: string; position: 'after_heading' | 'after_intro' | 'section_end';
   title: string; caption: string; source_urls: string[]; content_path: string; compat_content_path?: string; width: number; height: number; sha256: string;
   image_request_id?: string; crop?: number[]; measure?: string; unit?: string; comparability_note?: string;
   rows?: {label: string; value: number; source_url: string; evidence_text: string; series?: string}[];
 };
-export type NativeReportVisuals = {task_id: string; plan_hash: string; report_hash: string; revision: number; items: NativeReportVisual[]};
+export type NativeReportVisuals = {task_id: string; plan_hash: string; report_hash: string; report_type?: string; revision: number; items: NativeReportVisual[]};
 export type NativeVisualSnapshot = {manifest: NativeReportVisuals; dataUrls: Record<string, string>};
 type NativeVisualSpec = Pick<NativeReportVisual, 'kind' | 'heading' | 'position' | 'title' | 'caption' | 'source_urls' |
   'image_request_id' | 'crop' | 'measure' | 'unit' | 'comparability_note' | 'rows'>;
@@ -47,10 +49,10 @@ export async function reportHash(report: string) {
 /** Validate bindings before displaying a local asset. No report-supplied URL becomes an image src. */
 export function validateReportVisuals(value: unknown, taskId: string, planHash: string, hash: string, sources: NativeSource[], headings: NativeHeading[]): NativeReportVisuals {
   const data = value as NativeReportVisuals;
-  if (!hex(taskId, 32) || !data || data.task_id !== taskId || data.plan_hash !== planHash || data.report_hash !== hash || !Number.isSafeInteger(data.revision) || data.revision < 0 || !Array.isArray(data.items) || data.items.length > 16) throw Error('报告配图版本不一致，请刷新后重试。');
+  if (!hex(taskId, 32) || !data || data.task_id !== taskId || data.plan_hash !== planHash || data.report_hash !== hash || !Number.isSafeInteger(data.revision) || data.revision < 0 || !Array.isArray(data.items) || (!extendedVisuals(data.report_type) && data.items.length > 16)) throw Error('报告配图版本不一致，请刷新后重试。');
   const seen = new Set<string>(), lookup = sourceLookup(sources);
   for (const item of data.items) {
-    if (!item || !hex(item.visual_id, 32) || seen.has(item.visual_id) || !['image', 'bar'].includes(item.kind) || !['after_heading', 'section_end'].includes(item.position) || !bounded(item.heading, 500) || headings.filter(heading => normalized(heading.text) === normalized(item.heading)).length !== 1 || !bounded(item.title, 240) || !item.title.trim() || !bounded(item.caption, 2000) || !Array.isArray(item.source_urls) || !item.source_urls.length || item.source_urls.length > 24 || item.source_urls.some(url => !publicSourceUrl(url) || lookup(url) === undefined) || item.content_path !== '/api/native/tasks/' + taskId + '/visuals/' + item.visual_id + '/content' || !hex(item.sha256, 64) || !Number.isInteger(item.width) || !Number.isInteger(item.height) || item.width < 32 || item.height < 32 || item.width * item.height > 4000000) throw Error('报告配图记录不完整或来源未保存。');
+    if (!item || !hex(item.visual_id, 32) || seen.has(item.visual_id) || !['image', 'bar', 'comparison'].includes(item.kind) || !['after_heading', 'after_intro', 'section_end'].includes(item.position) || !bounded(item.heading, 500) || headings.filter(heading => normalized(heading.text) === normalized(item.heading)).length !== 1 || !bounded(item.title, 240) || !item.title.trim() || !bounded(item.caption, 2000) || !Array.isArray(item.source_urls) || !item.source_urls.length || item.source_urls.length > 24 || item.source_urls.some(url => !publicSourceUrl(url) || lookup(url) === undefined) || item.content_path !== '/api/native/tasks/' + taskId + '/visuals/' + item.visual_id + '/content' || !hex(item.sha256, 64) || !Number.isInteger(item.width) || !Number.isInteger(item.height) || item.width < 32 || item.height < 32 || item.width * item.height > 4000000) throw Error('报告配图记录不完整或来源未保存。');
     if (item.kind === 'image' && !hex(item.image_request_id, 32)) throw Error('来源图片没有有效的本地缓存。');
     if (item.crop !== undefined && (item.kind !== 'image' || !Array.isArray(item.crop) || item.crop.length !== 4 || !item.crop.every(Number.isSafeInteger))) throw Error('报告配图的裁剪记录不完整。');
     if (item.compat_content_path !== undefined && item.compat_content_path !== '/api/native/images/' + item.visual_id + '/content') throw Error('报告配图缓存地址与保存记录不一致。');
@@ -72,14 +74,14 @@ export async function attachReportImage(
   const hash = await reportHash(report);
   const manifest = await loadReportVisuals(taskId, planHash, hash, sources, headings);
   if (manifest.items.some(item => item.image_request_id === image.image_request_id)) return manifest;
-  if (manifest.items.length >= 16) throw Error('本报告已达到 16 张配图的上限。');
+  if (!extendedVisuals(manifest.report_type) && manifest.items.length >= 16) throw Error('本报告已达到 16 张配图的上限。');
   const items: NativeVisualSpec[] = manifest.items.map(({kind, heading, position, title, caption, source_urls, image_request_id, crop, measure, unit, comparability_note, rows}) =>
     ({kind, heading, position, title, caption, source_urls, image_request_id, crop, measure, unit, comparability_note, rows}));
   const title = Array.from(image.sourceTitle || '来源图片').slice(0, 180).join('').trim() || '来源图片';
   const originalCaption = Array.from(image.caption.trim()).slice(0, 1160).join('');
   items.push({
-    kind: 'image', heading: chapter.text, position: 'after_heading', title,
-    caption: (originalCaption ? '原图说明：' + originalCaption + ' · ' : '') + '来源配图，未进行视觉核实。',
+    kind: 'image', heading: chapter.text, position: 'after_intro', title,
+    caption: originalCaption,
     source_urls: [image.source_url], image_request_id: image.image_request_id,
   });
   const response = await researchFetch('/api/local/api/native/tasks/' + taskId + '/visuals', {
@@ -108,6 +110,7 @@ export async function loadReportVisuals(taskId: string, planHash: string, hash: 
 
 export async function embedReportVisuals(manifest: NativeReportVisuals): Promise<Record<string, string>> {
   let total = 0;
+  const byteLimit = extendedVisuals(manifest.report_type) ? 64_000_000 : 16 * 1024 * 1024;
   const result: Record<string, string> = {};
   for (const item of manifest.items) {
     const path = researchHostApp() ? item.compat_content_path : item.content_path;
@@ -115,7 +118,7 @@ export async function embedReportVisuals(manifest: NativeReportVisuals): Promise
     const response = await researchFetch('/api/local' + path, {cache: 'no-store', redirect: 'error'});
     if (!response.ok || response.headers.get('content-type')?.split(';')[0].trim() !== 'image/png') throw Error('报告配图缓存暂不可读取，未生成缺图的导出文件。');
     const blob = await response.blob(); total += blob.size;
-    if (!blob.size || blob.size > MAX_IMAGE_BYTES || total > 16 * 1024 * 1024) throw Error('报告配图超过导出大小范围。');
+    if (!blob.size || blob.size > MAX_IMAGE_BYTES || total > byteLimit) throw Error('报告配图超过导出大小范围。');
     const bytes = new Uint8Array(await blob.arrayBuffer());
     if (![137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => bytes[index] === byte)) throw Error('报告配图内容无效。');
     const digest = await crypto.subtle.digest('SHA-256', bytes);
@@ -125,25 +128,38 @@ export async function embedReportVisuals(manifest: NativeReportVisuals): Promise
   return result;
 }
 
-export function insertReportVisuals(html: string, manifest: NativeReportVisuals, dataUrls: Record<string, string>, sources: NativeSource[], interactive = false): string {
+export function insertReportVisuals(html: string, manifest: NativeReportVisuals, dataUrls: Record<string, string>, sources: NativeSource[], interactive = false, language?: string): string {
   if (!manifest.items.length) return html;
   const document = new DOMParser().parseFromString(html, 'text/html');
   document.querySelectorAll('[data-report-visual]').forEach(element => element.remove());
   const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')], after = new Map<Element, Element>(), lookup = sourceLookup(sources);
-  manifest.items.forEach((item, index) => {
+  manifest.items.forEach(item => {
     const matches = headings.filter(heading => normalized(heading.getAttribute('data-native-heading-raw') || heading.textContent || '') === normalized(item.heading));
     if (matches.length !== 1 || !/^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(dataUrls[item.visual_id] || '')) throw Error('配图位置或本地图片不可用。');
     const heading = matches[0], image = '<img src="' + dataUrls[item.visual_id] + '" alt="' + escapeHtml(item.title) + '" width="' + item.width + '" height="' + item.height + '"' + (interactive ? ' loading="lazy"' : '') + '>';
     const links = item.source_urls.map(url => {const sourceIndex = lookup(url)!; return '<a class="native-citation" data-native-source="' + sourceIndex + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(sources[sourceIndex].title || '来源 ' + (sourceIndex + 1)) + '</a>';}).join('；');
     const figure = document.createElement('figure');
     figure.className = 'native-report-visual'; figure.setAttribute('data-report-visual', item.visual_id);
-    figure.innerHTML = (interactive ? '<button type="button" data-native-visual="' + item.visual_id + '" aria-label="放大' + escapeHtml(item.title) + '">' + image + '</button>' : image) + '<figcaption><span>图 ' + (index + 1) + ' · ' + escapeHtml(item.title) + '</span>' + (item.caption ? '<span class="visual-caption">' + escapeHtml(item.caption) + '</span>' : '') + (item.kind === 'bar' && item.comparability_note ? '<span class="visual-caption">' + escapeHtml(item.comparability_note) + '</span>' : '') + '<span class="visual-source">来源：' + links + '</span></figcaption>';
-    if (item.position === 'after_heading') {
-      const anchor = after.get(heading) || heading; anchor.after(figure); after.set(heading, figure);
-    } else {
+    const provenance = item.kind === 'image'
+      ? '<span class="visual-caption">' + (language === 'english' ? 'Image from the cited source. Any screenshots reflect the version shown there.' : '原文配图。截图所示版本以原文为准。') + '</span>'
+      : '';
+    figure.innerHTML = (interactive ? '<button type="button" data-native-visual="' + item.visual_id + '" aria-label="放大' + escapeHtml(item.title) + '">' + image + '</button>' : image) + '<figcaption><span>' + escapeHtml(item.title) + '</span>' + (item.caption ? '<span class="visual-caption">' + escapeHtml(item.caption) + '</span>' : '') + (item.kind === 'bar' && item.comparability_note ? '<span class="visual-caption">' + escapeHtml(item.comparability_note) + '</span>' : '') + provenance + '<span class="visual-source">来源：' + links + '</span></figcaption>';
+    if (item.position === 'section_end') {
       const level = Number(heading.tagName.slice(1)), boundary = headings.slice(headings.indexOf(heading) + 1).find(next => Number(next.tagName.slice(1)) <= level);
       if (boundary) boundary.before(figure); else document.body.appendChild(figure);
+    } else {
+      let anchor = heading;
+      if (item.position === 'after_intro') {
+        let intro = heading.nextElementSibling;
+        while (intro?.matches('[data-report-visual]')) intro = intro.nextElementSibling;
+        if (intro?.matches('p:not(.native-report-note),ul,ol')) anchor = intro;
+      }
+      (after.get(anchor) || anchor).after(figure);
+      after.set(anchor, figure);
     }
+  });
+  document.querySelectorAll('[data-report-visual] figcaption > span:first-child').forEach((caption, index) => {
+    caption.prepend('图 ' + (index + 1) + ' · ');
   });
   return document.body.innerHTML;
 }

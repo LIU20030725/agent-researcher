@@ -2,7 +2,7 @@ import {markdownToHtml} from '@/helpers/markdownHelper';
 import {nativePlatformName, nativeSourceDepth} from './nativePresentation';
 import {NativeSource, escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
 import {prepareControlledDiagrams} from './nativeDiagram';
-import {numberDomHeadings, NUMBERED_REPORT_CSS} from './nativeHeadingNumbering';
+import {numberDomHeadings, NUMBERED_REPORT_CSS, splitHeadingPrefix} from './nativeHeadingNumbering';
 import {markReportNotes, REPORT_NOTE_CSS} from './nativeReportNotes';
 import {nativeReportTitle} from './nativeReportTitle';
 export {escapeHtml, publicSourceUrl, sourceLookup} from './nativeEvidence';
@@ -35,28 +35,8 @@ export function nativeReportFilename(report: string, query: string, nodeTitle: s
   return `${short}-${date}.${extension}`;
 }
 
-function exportRequirementCoverage(quality: NativeReportQuality | undefined, headings: NativeHeading[], sources: NativeSource[]) {
-  if (!quality) return '';
-  const review = quality.status === 'needs_revision' ? '<p>报告需要复核。</p>' : quality.status === 'partial' ? '<p>报告当前给出暂定判断。</p>' : '';
-  if (!quality.requirement_coverage?.length) return review;
-  const findSource = sourceLookup(sources);
-  const rows = quality.requirement_coverage.map(row => {
-    const locations = row.locations.map(location => {
-      const heading = requirementHeading(location, headings);
-      const section = heading ? `<a href="#${escapeHtml(heading.id)}">${escapeHtml(heading.displayText || heading.text)}</a>` : escapeHtml(location.heading || '正文摘录');
-      const evidence = location.source_urls.map(url => {
-        const index = findSource(url);
-        return index === undefined ? '' : `<a href="#source-${index + 1}">${escapeHtml(sources[index].title || '资料来源')}</a>`;
-      }).filter(Boolean).join(' · ');
-      return `<p>${section}<br>${escapeHtml(location.excerpt)}${evidence ? '<br>' + evidence : ''}</p>`;
-    }).join('');
-    return `<li><strong>${row.kind === 'question' ? '主要问题 · ' : ''}${escapeHtml(row.text)}</strong><br>${escapeHtml(REQUIREMENT_STATUS[row.status])} ${escapeHtml(REQUIREMENT_REASONS[row.reason])}${locations}</li>`;
-  }).join('');
-  return `<section class="report-requirements"><h2>研究要求覆盖</h2>${review}<p class="muted">${REQUIREMENT_COVERAGE_NOTE}</p><ol>${rows}</ol></section>`;
-}
-
-export async function renderNativeReport(markdown: string, sources: NativeSource[], sectionScope = '', reportTitle = '') {
-  const diagrams = prepareControlledDiagrams(markdown, sources);
+export async function renderNativeReport(markdown: string, sources: NativeSource[], sectionScope = '', reportTitle = '', reportType?: string) {
+  const diagrams = prepareControlledDiagrams(markdown, sources, reportType === 'detailed_report' || reportType === 'deep');
   const rendered = await markdownToHtml(diagrams.markdown);
   const body = rendered.trim() || '<pre>' + escapeHtml(markdown) + '</pre>';
   const document = new DOMParser().parseFromString(body, 'text/html');
@@ -139,13 +119,27 @@ article:lang(zh) > p:not(.native-report-note){text-indent:2em}
   .native-table-scroll th,.native-table-scroll td,.native-table-sticky tr>:first-child{position:static;min-width:0;max-width:none;overflow-wrap:anywhere;box-shadow:none;background:white}
 }`;
 
-export function standaloneNativeReport(title: string, body: string, headings: NativeHeading[], sources: NativeSource[], metadata: {model: string; status: string; quality?: NativeReportQuality; language?: string}) {
+export function standaloneNativeReport(title: string, body: string, headings: NativeHeading[], sources: NativeSource[], metadata: {language?: string}) {
+  let reportTitle = '<h1>' + escapeHtml(title) + '</h1>';
+  let reportBody = body;
+  let reportTitleId: string | undefined;
+  const first = headings[0];
+  if (first?.level === 1 && splitHeadingPrefix(first.text).cleanText === splitHeadingPrefix(title).cleanText) {
+    const document = new DOMParser().parseFromString(body, 'text/html');
+    const heading = document.getElementById(first.id);
+    if (heading?.tagName === 'H1') {
+      reportTitle = heading.outerHTML;
+      reportTitleId = first.id;
+      heading.remove();
+      reportBody = document.body.innerHTML;
+    }
+  }
   const sourceRows = sources.map((source, index) => {
     const url = publicSourceUrl(source.representative_url || source.url);
     return `<li id="source-${index + 1}"><p>${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title || url)}</a>` : escapeHtml(source.title || '来源链接不可用')}</p><p class="muted">${escapeHtml(nativePlatformName(source.platform))} · ${escapeHtml(nativeSourceDepth(source))}</p>${source.content ? `<details><summary>已保存内容摘录</summary><p class="excerpt">${escapeHtml(String(source.content).slice(0, 1800))}${String(source.content).length > 1800 ? '…' : ''}</p></details>` : '<p class="muted">未保存可展示的内容摘录。</p>'}</li>`;
   }).join('');
-  const toc = headings.map(heading => `<li class="level-${heading.logicalDepth ?? heading.level}" style="margin-left:${Math.max(0, (heading.logicalDepth ?? heading.level) - 1) * 12}px"><a href="#${heading.id}">${escapeHtml(heading.displayText || heading.text)}</a></li>`).join('');
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escapeHtml(title)}</title><style>body{margin:0;background:#eee7d8;color:#2c251f;font:16px/1.8 Georgia,'Noto Serif SC',serif}main{max-width:960px;margin:32px auto;padding:32px 44px;background:#fffdf7;overflow-wrap:anywhere}a{color:#8b3e2e;overflow-wrap:anywhere}.native-citation,.sources li>p:first-child a{font-size:.875em;color:#6f665d;text-decoration-color:#b1a89b}.native-citation:hover,.native-citation:focus-visible{color:#41392f;text-decoration-color:#6f665d}.native-report-visual{margin:1.5em 0;break-inside:avoid}.native-report-visual img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}.native-report-visual figcaption{font-size:.875em;line-height:1.65;color:#6f665d;margin-top:.65em}.native-report-visual figcaption span{display:block}figcaption .native-citation{font-size:inherit}h1,h2,h3,h4,h5,h6{line-height:1.4;break-after:avoid}h1{font-size:2em}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #cfc5b4;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4efe4;padding:14px}blockquote{border-left:3px solid #b59b7e;padding-left:18px;margin-left:0}.muted{font:12px/1.6 system-ui,sans-serif;color:#6f665d}.excerpt{white-space:pre-wrap;font-size:13px}.toc{list-style:none;padding:0;font:14px/1.8 system-ui,sans-serif}.sources li{padding:12px 0;border-bottom:1px solid #ddd4c6}img,svg{max-width:100%}@media(max-width:600px){main{margin:0;padding:22px}}@media print{body,main{background:white}main{margin:0;max-width:none;padding:0}nav{display:none}a{color:inherit}details{display:block}details>*{display:block}table{display:table;overflow:visible}tr{break-inside:avoid}p,li{orphans:3;widows:3}@page{margin:18mm}}${EXPORTED_TABLE_CSS}${NUMBERED_REPORT_CSS}${REPORT_NOTE_CSS}</style></head><body><main><header><h1>${escapeHtml(title)}</h1><p class="muted">${escapeHtml(metadata.status)} · ${escapeHtml(metadata.model)} · 根据本任务已保存报告与来源导出</p></header><nav aria-label="目录"><ol class="toc">${toc}</ol></nav>${exportRequirementCoverage(metadata.quality, headings, sources)}<article lang="${metadata.language === 'english' ? 'en' : 'zh-CN'}">${body}</article><section class="sources"><h2>资料来源与读取范围</h2><ol>${sourceRows}</ol></section></main></body></html>`;
+  const toc = headings.filter(heading => heading.id !== reportTitleId).map(heading => `<li class="level-${heading.logicalDepth ?? heading.level}" style="margin-left:${Math.max(0, (heading.logicalDepth ?? heading.level) - 1) * 12}px"><a href="#${heading.id}">${escapeHtml(heading.displayText || heading.text)}</a></li>`).join('');
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>${escapeHtml(title)}</title><style>body{margin:0;background:#eee7d8;color:#2c251f;font:16px/1.8 Georgia,'Noto Serif SC',serif}main{max-width:960px;margin:32px auto;padding:32px 44px;background:#fffdf7;overflow-wrap:anywhere}a{color:#8b3e2e;overflow-wrap:anywhere}.native-citation,.sources li>p:first-child a{font-size:.875em;color:#6f665d;text-decoration-color:#b1a89b}.native-citation:hover,.native-citation:focus-visible{color:#41392f;text-decoration-color:#6f665d}.native-report-visual{margin:1.5em 0;break-inside:avoid}.native-report-visual img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}.native-report-visual figcaption{font-size:.875em;line-height:1.65;color:#6f665d;margin-top:.65em}.native-report-visual figcaption span{display:block}figcaption .native-citation{font-size:inherit}h1,h2,h3,h4,h5,h6{line-height:1.4;break-after:avoid}h1{font-size:2em}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font-size:.9em}th,td{border:1px solid #cfc5b4;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4efe4;padding:14px}blockquote{border-left:3px solid #b59b7e;padding-left:18px;margin-left:0}.muted{font:12px/1.6 system-ui,sans-serif;color:#6f665d}.excerpt{white-space:pre-wrap;font-size:13px}.toc{list-style:none;padding:0;font:14px/1.8 system-ui,sans-serif}.sources li{padding:12px 0;border-bottom:1px solid #ddd4c6}img,svg{max-width:100%}@media(max-width:600px){main{margin:0;padding:22px}}@media print{body,main{background:white}main{margin:0;max-width:none;padding:0}nav{display:none}a{color:inherit}details{display:block}details>*{display:block}table{display:table;overflow:visible}tr{break-inside:avoid}p,li{orphans:3;widows:3}@page{margin:18mm}}${EXPORTED_TABLE_CSS}${NUMBERED_REPORT_CSS}${REPORT_NOTE_CSS}</style></head><body><main><header>${reportTitle}</header><nav aria-label="目录"><ol class="toc">${toc}</ol></nav><article lang="${metadata.language === 'english' ? 'en' : 'zh-CN'}">${reportBody}</article><section class="sources"><h2>资料来源与读取范围</h2><ol>${sourceRows}</ol></section></main></body></html>`;
 }
 export function printNativeHtml(html: string, onError: () => void) {
   const frame = document.createElement('iframe');

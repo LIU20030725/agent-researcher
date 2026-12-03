@@ -11,7 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 from .bilibili import SourceError
 from .native_research import NativeConflict
-from .source_images import raster, cache_dir
+from .source_images import raster, cache_dir, is_image_chrome, social_image_candidate
 from .storage import now
 from .web import Web, validate_url, MAX_BYTES
 
@@ -22,6 +22,21 @@ def image_wire_url(value):
     path = quote(checked.path, safe="/%:@!$&'()*+,;=-._~")
     query = quote(checked.query, safe="/?%:@!$&'()*+,;=-._~")
     return validate_url(urlunsplit((checked.scheme, checked.netloc, path, query, '')))
+
+
+def automatic_image_url(value):
+    """Resolve known GitHub raw links without spending a request on a redirect."""
+    parsed = urlsplit(value)
+    if parsed.netloc == 'github.com':
+        match = re.fullmatch(r'/([\w.-]+)/([\w.-]+)/raw/(?:refs/(?:heads|tags)/)?(.+)', parsed.path)
+        if not match:
+            return value
+        owner, repo, asset = match.groups()
+        parsed = parsed._replace(netloc='raw.githubusercontent.com', path=f'/{owner}/{repo}/{asset}')
+    if parsed.netloc != 'raw.githubusercontent.com':
+        return value
+    path = '/' + '/'.join(part for part in parsed.path.split('/') if part and part != '.')
+    return urlunsplit(parsed._replace(scheme='https', path=path, query='' if parsed.query == 'raw=true' else parsed.query))
 
 
 class FetchNativeImage(BaseModel):
@@ -50,16 +65,32 @@ class NativeImages:
     def candidates(task):
         found = {}
         for source in task['sources']:
-            if (source.get('platform') != 'web' and source.get('extraction_backend') != 'web') or not source.get('content'):
+            if not source.get('content'):
                 continue
             allowed = {source['url'], source.get('representative_url'), *source.get('aliases', [])}
+            platform = source.get('platform')
+            if platform == 'bilibili':
+                cover = social_image_candidate(platform, source.get('representative_url') or source['url'],
+                                               source.get('original_id'), source.get('thumbnail_url'), 'video_cover')
+                if cover:
+                    found[cover['asset_id']] = cover
             for candidate in source.get('image_candidates') or []:
-                if not isinstance(candidate, dict) or candidate.get('source_url') not in allowed or candidate.get('document_id') != source.get('document_id'):
+                if not isinstance(candidate, dict) or candidate.get('source_url') not in allowed:
+                    continue
+                if platform == 'xiaohongshu' and candidate.get('kind') in ('post_image', 'video_cover'):
+                    verified = social_image_candidate(platform, candidate['source_url'], source.get('original_id'),
+                                                      candidate.get('url'), candidate['kind'])
+                    if verified and candidate.get('asset_id') == verified['asset_id']:
+                        found[verified['asset_id']] = verified
+                    continue
+                if (platform != 'web' and source.get('extraction_backend') != 'web') or candidate.get('document_id') != source.get('document_id'):
                     continue
                 try:
                     source_url = validate_url(candidate['source_url'])
                     url = validate_url(candidate['url'])
                 except (KeyError, SourceError):
+                    continue
+                if is_image_chrome(url, str(candidate.get('caption') or '')):
                     continue
                 document_id = 'web:' + hashlib.sha256(source_url.encode()).hexdigest()
                 identity = hashlib.sha256((document_id + '\n' + url).encode()).hexdigest()
@@ -147,6 +178,12 @@ class NativeImages:
         return saved
 
     def start(self, task_id, asset_id, request: FetchNativeImage):
+        return self._start(task_id, asset_id, request)
+
+    def start_automatic(self, task_id, asset_id, request: FetchNativeImage):
+        return self._start(task_id, asset_id, request, automatic=True)
+
+    def _start(self, task_id, asset_id, request: FetchNativeImage, *, automatic=False):
         signature = {'task_id': task_id, 'asset_id': asset_id, **request.model_dump()}
         with self.store.lock, self.store.db:
             existing = self.store.db.execute('SELECT data FROM native_image_requests WHERE request_key=?', (request.idempotency_key,)).fetchone()
@@ -175,6 +212,10 @@ class NativeImages:
                       'source_url': candidate['source_url'], 'status': 'queued', 'created_at': now(), 'updated_at': now(),
                       'visual_analysis': False, 'content_path': None, 'error': None, 'request_attempts': 0,
                       'request_accounting': 'one_explicit_GET_attempt_no_redirect_no_retry', 'outcome_unknown': False}
+            if automatic:
+                record['origin'] = 'report_automatic'
+                record['request_accounting'] = 'one_automatic_GET_attempt_no_redirect_no_retry'
+                record['fetch_url'] = automatic_image_url(candidate['url'])
             self.store.db.execute('INSERT INTO native_image_requests VALUES (?,?,?,?,?)',
                                   (record['image_request_id'], request.idempotency_key, task_id, asset_id, json.dumps(record, ensure_ascii=False)))
         self.workers[record['image_request_id']] = asyncio.create_task(self.run(record['image_request_id']))
@@ -188,7 +229,7 @@ class NativeImages:
                 record = self.get(identity)
                 if record['status'] != 'queued':
                     return
-                url = image_wire_url(record['candidate']['url'])
+                url = image_wire_url(record.get('fetch_url') or record['candidate']['url'])
                 record.update(status='running', request_attempts=1)
                 self.save(record)
                 client = (self.web_factory or Web)()

@@ -12,12 +12,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from .native_research import NativeConflict
+from .native_visual_limits import LEGACY_ITEM_LIMIT, MAX_IMAGE, extended_visuals, visual_bundle_bytes
 from .storage import now
 from .source_images import raster
-
-
-MAX_IMAGE = 2_000_000
-MAX_BUNDLE = 16_000_000
 
 
 class ChartRow(BaseModel):
@@ -31,9 +28,9 @@ class ChartRow(BaseModel):
 
 class VisualItem(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
-    kind: Literal['image', 'bar']
+    kind: Literal['image', 'bar', 'comparison']
     heading: str = Field(min_length=1, max_length=500)
-    position: Literal['after_heading', 'section_end'] = 'section_end'
+    position: Literal['after_heading', 'after_intro', 'section_end'] = 'section_end'
     title: str = Field(min_length=1, max_length=180)
     caption: str = Field(default='', max_length=1200)
     source_urls: list[str] = Field(min_length=1, max_length=12)
@@ -52,7 +49,7 @@ class SaveReportVisuals(BaseModel):
     expected_revision: int = Field(ge=0)
     idempotency_key: str = Field(pattern=r'^[a-f0-9]{32}$')
     confirmed: Literal[True]
-    items: list[VisualItem] = Field(max_length=16)
+    items: list[VisualItem]
 
 
 def report_digest(report):
@@ -89,7 +86,12 @@ def _unit_family(unit):
 
 def _evidence_units(item, row):
     family = _unit_family(item['unit'])
+    if family == '%':
+        percentages = re.findall(r'(?<![\d.])([-+]?\d+(?:\.\d+)?)\s*[%％]', row['evidence_text'])
+        if Decimal(str(row['value'])) not in {Decimal(value) for value in percentages}:
+            return False
     patterns = {'usd': r'USD|US\$|\$', 'cny': r'CNY|RMB|人民币|元|[￥¥]',
+                '%': r'[%％]',
                 'torque': r'N[\s.·⋅*]*m\b|牛[顿]?米', 'g': r'(?<![A-Za-z])g(?![A-Za-z])|克',
                 'kg': r'(?<![A-Za-z])kg(?![A-Za-z])|千克', 'speed': r'rpm|r/min|转/分'}
     if not re.search(patterns.get(family, re.escape(item['unit'])), row['evidence_text'], re.I):
@@ -111,6 +113,8 @@ def chart_png(item):
     """Render finite, literal-evidence data with the installed local renderer."""
     import pymupdf
     rows = item['rows']
+    if item['unit'] == '%' and all(not row.get('series') and row['value'] <= 100 and len(row['label']) <= 24 for row in rows):
+        return _percentage_chart_png(item, pymupdf)
     groups = list(dict.fromkeys(row['label'] for row in rows))
     series = list(dict.fromkeys(row.get('series') or '' for row in rows))
     width, height = 920, 150 + len(groups) * max(48, 25 * len(series))
@@ -146,6 +150,33 @@ def chart_png(item):
         doc.close()
 
 
+def _percentage_chart_png(item, pymupdf):
+    rows = item['rows']
+    width, height = 590, 120 + 62 * len(rows)
+    left, right = 26, width - 26
+    doc = pymupdf.open()
+    page = doc.new_page(width=width, height=height)
+    try:
+        page.draw_rect(page.rect, color=None, fill=(.98, .96, .91))
+        page.insert_textbox((left, 23, right, 72), item['title'], fontname='china-s', fontsize=25)
+        y = 77
+        for row in rows:
+            value = f"{row['value']:.8g}%"
+            page.insert_text((left, y+20), row['label'], fontname='china-s', fontsize=16)
+            page.insert_text((right-pymupdf.get_text_length(value, fontsize=18), y+20), value, fontsize=18)
+            track = (left, y+29, right, y+43)
+            page.draw_rect(track, color=None, fill=(.88, .86, .81))
+            if row['value']:
+                end = left + (right - left) * row['value'] / 100
+                page.draw_rect((left, y+29, end, y+43), color=None, fill=(.25, .49, .48))
+            y += 62
+        page.insert_text((left, y+12), '0%', fontsize=16)
+        page.insert_text((right-pymupdf.get_text_length('100%', fontsize=16), y+12), '100%', fontsize=16)
+        return page.get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5), alpha=False).tobytes('png')
+    finally:
+        doc.close()
+
+
 class NativeReportVisuals:
     def __init__(self, native, images):
         self.native, self.store, self.images = native, native.store, images
@@ -158,16 +189,23 @@ class NativeReportVisuals:
 
     def get(self, task_id):
         task = self.native.get(task_id)
+        report_type = task['plan'].get('report_type', 'research_report')
         with self.store.lock:
             row = self.store.db.execute('SELECT data FROM native_report_visuals WHERE task_id=? ORDER BY revision DESC LIMIT 1', (task_id,)).fetchone()
         if not row:
-            return {'task_id': task_id, 'plan_hash': task['plan_hash'], 'report_hash': report_digest(task.get('report', '')), 'revision': 0, 'items': []}
+            return {'task_id': task_id, 'plan_hash': task['plan_hash'], 'report_hash': report_digest(task.get('report', '')), 'report_type': report_type, 'revision': 0, 'items': []}
         saved = json.loads(row[0])
         if saved['plan_hash'] != task['plan_hash'] or saved['report_hash'] != report_digest(task.get('report', '')):
             raise NativeConflict('Visual supplement belongs to a different report snapshot.')
-        return saved
+        return {**saved, 'report_type': report_type}
 
     def save(self, task_id, request: SaveReportVisuals):
+        return self._save(task_id, request)
+
+    def save_automatic(self, task_id, request: SaveReportVisuals):
+        return self._save(task_id, request, finalizing=True)
+
+    def _save(self, task_id, request: SaveReportVisuals, *, finalizing=False):
         signature = {'task_id': task_id, **request.model_dump()}
         with self.store.lock, self.store.db:
             previous = self.store.db.execute('SELECT data FROM native_report_visuals WHERE request_key=?', (request.idempotency_key,)).fetchone()
@@ -177,7 +215,12 @@ class NativeReportVisuals:
                     raise NativeConflict('Visual request key belongs to another request.')
                 return prior
             task = self.native.get(task_id)
-            if task['status'] != 'completed' or not task.get('report'):
+            report_type = task['plan'].get('report_type', 'research_report')
+            if not extended_visuals(report_type) and len(request.items) > LEGACY_ITEM_LIMIT:
+                raise NativeConflict('This report type supports at most 16 visual items.')
+            byte_limit = visual_bundle_bytes(report_type)
+            is_finalizing = finalizing and task.get('visual_completion_pending') and task['status'] in ('running', 'pausing', 'paused')
+            if (task['status'] != 'completed' and not is_finalizing) or not task.get('report'):
                 raise NativeConflict('A completed saved report is required.')
             if task['plan_hash'] != request.expected_plan_hash or report_digest(task['report']) != request.expected_report_hash:
                 raise NativeConflict('Report changed; reload before attaching visuals.')
@@ -213,6 +256,21 @@ class NativeReportVisuals:
                             data = output.getvalue()
                     item['original_image_sha256'] = image.get('sha256')
                     item['original_image_url'] = image['candidate']['url']
+                elif entry.kind == 'comparison':
+                    from itertools import chain
+                    from .native_visual_comparison import comparison_png, comparison_specs, price_evidence_specs
+                    if entry.image_request_id or entry.crop or entry.rows or entry.measure or entry.unit or entry.comparability_note:
+                        raise NativeConflict('Invalid saved comparison specification.')
+                    comparison = next((spec for spec in chain(price_evidence_specs(task), comparison_specs(task))
+                                       if spec['heading'] == entry.heading and spec['source_urls'] == entry.source_urls and spec['column'] == entry.title), None)
+                    if not comparison:
+                        raise NativeConflict('Comparison needs a cited table in the saved report section.')
+                    data = comparison_png(comparison)
+                    if 'evidence_cards' in comparison:
+                        item['data_basis'] = 'literal_quotes_from_distinct_cited_sources'
+                        item['evidence_cards'] = comparison['evidence_cards']
+                    else:
+                        item['data_basis'] = 'saved_report_table_with_bound_sources'
                 else:
                     if entry.image_request_id or entry.crop or not entry.rows or not entry.measure or not entry.unit or not entry.comparability_note:
                         raise NativeConflict('Charts need one measure, unit and explicit comparability conditions.')
@@ -227,7 +285,7 @@ class NativeReportVisuals:
                     data = chart_png(item)
                     item['data_basis'] = 'literal_saved_evidence_client_selected_not_independent_verification'
                 clean, width, height = raster(data, 'image/png')
-                if len(clean) > MAX_IMAGE or total + len(clean) > MAX_BUNDLE:
+                if len(clean) > MAX_IMAGE or total + len(clean) > byte_limit:
                     raise NativeConflict('Visual content exceeds the local image budget.')
                 total += len(clean)
                 digest = hashlib.sha256(clean).hexdigest()
@@ -241,7 +299,7 @@ class NativeReportVisuals:
                             compat_content_path=f'/api/native/images/{visual_id}/content')
                 items.append(item)
             result = {'task_id': task_id, 'plan_hash': task['plan_hash'], 'report_hash': report_digest(task['report']),
-                      'revision': current['revision'] + 1, 'created_at': now(), 'request': signature, 'items': items}
+                      'report_type': report_type, 'revision': current['revision'] + 1, 'created_at': now(), 'request': signature, 'items': items}
             self.store.db.execute('INSERT INTO native_report_visuals VALUES (?,?,?,?)', (task_id, result['revision'], request.idempotency_key, json.dumps(result, ensure_ascii=False)))
             return result
 

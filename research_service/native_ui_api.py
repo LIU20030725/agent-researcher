@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
+from .native_visual_limits import EXTENDED_MAX_PDF
 
 MAX_PATH_BYTES = 8192
 MAX_BODY_BYTES = 8 * 1024 * 1024
@@ -80,12 +81,13 @@ def validate_ui_request(method, path, body):
     return parsed.path, payload
 
 
-def _response(response):
-    data = response.read(MAX_RESPONSE_BYTES + 1)
-    if len(data) > MAX_RESPONSE_BYTES:
-        raise ValueError('UI response is too large.')
+def _response(response, *, pdf_export=False):
     content_type = response.headers.get('Content-Type', 'application/octet-stream')
     media_type = content_type.partition(';')[0].strip().lower()
+    byte_limit = EXTENDED_MAX_PDF if pdf_export and response.code == 200 and media_type == 'application/pdf' else MAX_RESPONSE_BYTES
+    data = response.read(byte_limit + 1)
+    if len(data) > byte_limit:
+        raise ValueError('UI response is too large.')
     result = {'status': response.code, 'content_type': content_type}
     if media_type == 'application/json' or media_type.endswith('+json'):
         result['body'] = json.loads(data.decode('utf-8'))
@@ -103,13 +105,14 @@ def ui_request(method, path, body=None):
     from .mcp_server import service_base
 
     route, payload = validate_ui_request(method, path, body)
-    timeout = 35 if route.endswith(('/pdf', '/images/discover')) else 15
+    pdf_export = method == 'POST' and route.endswith('/pdf')
+    timeout = 95 if pdf_export else 35 if route.endswith('/images/discover') else 15
     request = Request(service_base() + path, data=payload, method=method, headers={
         'Content-Type': 'application/json', 'Accept': 'application/json, image/png, application/pdf',
     })
     try:
         with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=timeout) as response:
-            return _response(response)
+            return _response(response, pdf_export=pdf_export)
     except HTTPError as response:
         with response:
             return _response(response)

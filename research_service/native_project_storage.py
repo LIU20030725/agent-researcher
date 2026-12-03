@@ -9,6 +9,7 @@ import tempfile
 import uuid
 
 from .native_pdf_export import _url
+from .native_visual_limits import extended_visuals, visual_bundle_bytes
 
 class StorageError(ValueError):
     pass
@@ -47,18 +48,25 @@ def validate_directory(value):
     return str(p)
 
 
-def render_html(report, title, sources, pictures, visuals=()):
+def render_html(report, title, sources, pictures, visuals=(), *, report_type='research_report'):
     import markdown
     from bs4 import BeautifulSoup
     from .native_pdf_diagram import parse_diagram, diagram_png
     from .native_report_numbering import number_soup_headings, NUMBERED_REPORT_CSS
     from .native_report_notes import mark_report_notes, REPORT_NOTE_CSS
     diagrams = []
+    visual_bytes = sum(len(item['data']) for item in (visuals or ()))
+    extended = extended_visuals(report_type)
     def diagram(match):
+        nonlocal visual_bytes
         parsed = parse_diagram(match.group(1), sources)
-        if parsed is None or len(diagrams) >= 12:
-            return match.group(0)
-        diagrams.append((diagram_png(parsed), parsed['title']))
+        if parsed is None or (not extended and len(diagrams) >= 12):
+            return '\n\n'
+        data = diagram_png(parsed)
+        visual_bytes += len(data)
+        if extended and visual_bytes > visual_bundle_bytes(report_type):
+            raise StorageError('storage_visuals_too_large')
+        diagrams.append((data, parsed['title'], parsed['source_urls']))
         return '\n\nREPORTDIAGRAM'+str(len(diagrams)-1)+'END\n\n'
     report = re.sub(r'^```research-diagram[ \t]*\r?\n([\s\S]*?)^```[ \t]*$', diagram, report, flags=re.M)
     soup = BeautifulSoup(markdown.markdown(report, extensions=['tables', 'fenced_code']), 'html.parser')
@@ -92,12 +100,16 @@ def render_html(report, title, sources, pictures, visuals=()):
     for entry in number_soup_headings(soup, title):
         if entry.get('id') and not entry['is_appendix']:
             nav.append('<a class="level-'+str(entry['logical_depth'])+'" href="#'+entry['id']+'">'+html.escape(entry['display_text'])+'</a>')
-    def figure(data, caption):
-        return '<figure><img src="data:image/png;base64,'+base64.b64encode(data).decode('ascii')+'"><figcaption>'+html.escape(caption)+'</figcaption></figure>'
-    for index, (data, caption) in enumerate(diagrams):
+    def figure(data, caption, urls=()):
+        links = ' '.join(f'<a class="native-citation" href="{html.escape(url, quote=True)}">来源{index}</a>'
+                         for index, url in enumerate(urls, 1))
+        label = html.escape(caption, quote=True)
+        return ('<figure><img alt="'+label+'" src="data:image/png;base64,'+base64.b64encode(data).decode('ascii')+
+                '"><figcaption>'+label+(' · '+links if links else '')+'</figcaption></figure>')
+    for index, (data, caption, urls) in enumerate(diagrams):
         marker = soup.find('p', string='REPORTDIAGRAM'+str(index)+'END')
         if marker:
-            marker.replace_with(BeautifulSoup(figure(data, caption), 'html.parser'))
+            marker.replace_with(BeautifulSoup(figure(data, caption, urls), 'html.parser'))
     if visuals:
         from .native_visual_render import insert_visuals, data_image
         insert_visuals(soup, visuals, data_image)
@@ -115,7 +127,7 @@ def snapshot(native, node, task, destination):
     if len(report.encode('utf-8')) > 2_000_000:
         raise StorageError('storage_report_too_large')
     plan_keys = ('query','purpose','region','date_from','date_to','hard_conditions','exclusions','outline','outline_tree',
-                 'sources','report_type','language','research_role','role_focus')
+                 'sources','report_type','include_visuals','language','research_role','role_focus')
     plan = {key: task['plan'][key] for key in plan_keys if key in task['plan']}
     source_keys = ('title','platform','content','read_depth','published_at','retrieved_at')
     sources = []
@@ -131,7 +143,7 @@ def snapshot(native, node, task, destination):
         rows = native.store.db.execute('SELECT data FROM native_image_requests WHERE task_id=?', (task['task_id'],)).fetchall()
         for row in rows:
             item = json.loads(row[0])
-            if item.get('status') != 'cached' or len(pictures) >= 12:
+            if item.get('status') != 'cached' or item.get('origin') == 'report_automatic' or len(pictures) >= 12:
                 continue
             try:
                 data = images.content(item['image_request_id'])
@@ -147,7 +159,7 @@ def snapshot(native, node, task, destination):
         from .native_report_numbering import number_markdown
         export_markdown = markdown_with_visuals(report, visuals, lambda item: 'visual-' + item['visual_id'] + '.png') if visuals else report
         export_markdown = number_markdown(export_markdown, node['title'])
-        files = {'report.md': export_markdown, 'report.html': render_html(report, node['title'], sources, pictures, visuals=visuals),
+        files = {'report.md': export_markdown, 'report.html': render_html(report, node['title'], sources, pictures, visuals=visuals, report_type=plan.get('report_type')),
                  'plan.json': json.dumps(plan, ensure_ascii=False, indent=2),
                  'sources.json': json.dumps(sources, ensure_ascii=False, indent=2),
                  'visuals.json': json.dumps([{key: value for key, value in item.items() if key != 'data'} for item in visuals], ensure_ascii=False, indent=2)}

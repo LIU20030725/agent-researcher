@@ -155,6 +155,37 @@ async def verify(a):
         await a.native.cancel(old_task['task_id'])
         await get('/api/native/drafts/' + 'f' * 32, 404)
         checks.append('legacy native plan/start remains compatible')
+
+        for mode, key in (('brief', 'd'), ('deep', 'e')):
+            mode_draft = await post('/api/native/drafts', {'plan': plan}, 201)
+            mode_path = '/api/native/drafts/' + mode_draft['draft_id']
+            selected = await post(mode_path + '/update', {
+                'actor': 'user', 'expected_version': mode_draft['version'], 'patch': {'report_type': mode},
+            })
+            mode_task = await post(mode_path + '/start', {
+                **launch, 'expected_version': selected['version'], 'expected_hash': selected['plan_hash'],
+                'idempotency_key': key * 32,
+            })
+            assert mode_task['plan']['report_type'] == mode
+            assert (await get('/api/native/plans/' + mode_task['plan_id']))['plan_hash'] == selected['plan_hash']
+            await a.native.cancel(mode_task['task_id'])
+        checks.append('brief and deep user selections persist through draft confirmation')
+
+        mixed = await post('/api/native/drafts', {'plan': {**plan, 'report_type': 'deep'}}, 201)
+        mixed_path = '/api/native/drafts/' + mixed['draft_id']
+        model_pool = ['fixture-luna', 'fixture-terra']
+        mixed_request = {**launch, 'expected_version': mixed['version'], 'expected_hash': mixed['plan_hash'],
+                         'idempotency_key': 'f' * 32, 'leaf_models': model_pool}
+        await post(mixed_path + '/start', {**mixed_request, 'provider': 'api'}, 422)
+        await post(mixed_path + '/start', {**mixed_request, 'leaf_models': [model_pool[0]] * 2}, 422)
+        assert (await get(mixed_path))['launch'] is None
+        mixed_task = await post(mixed_path + '/start', mixed_request)
+        assert mixed_task['model'] == launch['model'] and mixed_task['leaf_models'] == model_pool
+        assert (await get(mixed_path))['launch']['request']['leaf_models'] == model_pool
+        assert (await post(mixed_path + '/start', mixed_request))['task_id'] == mixed_task['task_id']
+        await post(mixed_path + '/start', {**mixed_request, 'leaf_models': model_pool[:1]}, 409)
+        await a.native.cancel(mixed_task['task_id'])
+        checks.append('confirmed Codex leaf pool survives persistence and idempotent replay')
     return checks
 
 

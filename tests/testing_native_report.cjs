@@ -37,7 +37,7 @@ function load(file) {
   assert.equal(sourceLookup(sources)('https://example.org/alias-unrelated'), undefined);
   assert.equal(publicSourceUrl('https://user:password@example.org/'), null);
   assert.equal(publicSourceUrl('data:text/html,<script>bad</script>'), null);
-  const output = standaloneNativeReport('</title><script>evil</script>', rendered.html, rendered.headings, sources, {model: '<img src=x>', status: '<iframe>'});
+  const output = standaloneNativeReport('</title><script>evil</script>', rendered.html, rendered.headings, sources, {});
   const exported = new dom.window.DOMParser().parseFromString(output, 'text/html');
   assert.equal(exported.querySelectorAll('script,img,iframe,object,embed,base,form').length, 0);
   assert.equal(exported.querySelectorAll('[onerror],[onclick],[onload]').length, 0);
@@ -46,18 +46,19 @@ function load(file) {
   assert.equal(exported.querySelectorAll('article h1,article h2,article h3,article h4').length, 5);
   assert(exported.querySelector('.sources').textContent.includes('original evidence'));
   const table = await renderNativeReport('# 设备选型\n\n## 成本\n\n| 方案 | 一次投入 | 长期成本 | 依据 |\n| --- | --- | --- | --- |\n| 边缘 | 100 | 200 | [测量](https://example.org/alias) |', sources, '', '设备选型');
-  const quality = {status: 'needs_revision', requirement_coverage: [{kind:'requirement', text:'成本 <script>alert(1)</script>', status:'partial',
-    reason:'incomplete_or_uncited', locations:[{heading_index:1,heading:'成本',excerpt:'<img src=x> 200',source_urls:['https://example.org/alias','javascript:alert(1)']}]}]};
-  const withTable = new DOMParser().parseFromString(standaloneNativeReport('设备选型', table.html, table.headings, sources, {model:'fixture',status:'已完成',quality}), 'text/html');
+  const withTable = new DOMParser().parseFromString(standaloneNativeReport('设备选型', table.html, table.headings, sources, {language:'chinese'}), 'text/html');
   assert.match(withTable.querySelector('.native-table-hint').textContent, /横向滑动/);
   assert.equal(withTable.querySelector('.native-table-scroll').tabIndex, 0);
   assert.equal(withTable.querySelectorAll('thead th[scope="col"]').length, 4);
-  assert.equal(withTable.querySelector('.report-requirements a[href="#native-section-1"]').textContent, '一、成本');
-  assert.equal(withTable.querySelectorAll('.report-requirements a[href="#source-1"]').length, 1);
-  assert.equal(withTable.querySelectorAll('.report-requirements script,.report-requirements img,.report-requirements [href^="javascript:"]').length, 0);
+  assert.equal(withTable.querySelectorAll('h1').length, 1);
+  assert.equal(withTable.querySelector('header h1').id, 'native-section-0');
+  assert.equal(withTable.querySelector('header h1').textContent, '设备选型');
+  assert.equal(withTable.querySelector('nav a[href="#native-section-0"]'), null);
+  assert.equal(withTable.querySelector('nav a[href="#native-section-1"]').textContent, '一、成本');
+  assert.equal(withTable.querySelector('.report-requirements,header .muted'), null);
   assert.equal(nativeReportFilename('# 设备:选型 / 验证建议', '详尽的完整问题', '完整的项目名', '2026-12-01T06:00:00Z', 'html'), '设备 选型 验证建议-2026-12-01.html');
   assert.equal(nativeReportFilename('', '长'.repeat(100), undefined, '2026-12-01', 'pdf'), '长'.repeat(32) + '-2026-12-01.pdf');
-  const {renderControlledDiagram, prepareControlledDiagrams} = load('lib/research/nativeDiagram.ts');
+  const {diagramLayout, renderControlledDiagram, prepareControlledDiagrams} = load('lib/research/nativeDiagram.ts');
   const graph = {kind: 'flow', title: '根据资料整理', nodes: [{id: 'a', label: '<script>alert(1)</script>'}, {id: 'b', label: '结果'}], edges: [{from: 'a', to: 'b', label: '</svg><img src=x onerror=alert(1)>'}], source_urls: ['https://example.org/alias']};
   for (const kind of ['flow', 'mindmap', 'architecture']) {
     const graphHtml = renderControlledDiagram(JSON.stringify({...graph, kind}), sources);
@@ -73,11 +74,33 @@ function load(file) {
     assert.equal(renderControlledDiagram(JSON.stringify(invalid), sources), null);
   }
   const diagramMarkdown = '```research-diagram\n' + JSON.stringify(graph) + '\n```';
+  const ids = ['mapping', 'image', 'amcl', 'graph', 'continue', 'localize', 'other', 'result'];
+  const edges = [['mapping','image'],['image','amcl'],['mapping','graph'],['graph','continue'],['graph','localize'],['other','result']];
+  for (const cycle of [[], [['localize','mapping'],['amcl','amcl']]]) {
+    const {width, height, positions, routes} = diagramLayout({...graph, nodes: ids.map(id => ({id, label: id})), edges: [...edges, ...cycle].map(([from, to]) => ({from, to}))});
+    assert(width <= 620);
+    assert.equal(routes.length, edges.length + cycle.length);
+    if (!cycle.length) assert.deepEqual(['amcl', 'continue', 'localize'].map(node => positions.get(node).y), [324, 324, 324]);
+    for (const route of routes) {
+      assert(route.every(({x, y}) => x >= 0 && y >= 0 && x <= width && y <= height));
+      for (let index = 1; index < route.length; index++) {
+        const [{x: x1, y: y1}, {x: x2, y: y2}] = route.slice(index - 1, index + 1);
+        for (const {x, y} of positions.values()) {
+          assert(!(Math.max(x1,x2) > x-78 && Math.min(x1,x2) < x+78 && Math.max(y1,y2) > y-33 && Math.min(y1,y2) < y+33));
+        }
+      }
+    }
+  }
   assert.equal(prepareControlledDiagrams(diagramMarkdown, sources).figures.length, 1);
   const diagramReport = await renderNativeReport(diagramMarkdown, sources);
   const diagramDoc = new dom.window.DOMParser().parseFromString(diagramReport.html, 'text/html');
   assert.equal(diagramDoc.querySelectorAll('svg').length, 1);
   assert.equal(diagramDoc.querySelectorAll('script,img,foreignObject').length, 0);
+  const manyDiagrams = Array(14).fill(diagramMarkdown).join('\n\n');
+  for (const [type,count] of [['research_report',12],['detailed_report',14],['deep',14]]) {
+    const rendered = await renderNativeReport(manyDiagrams, sources, '', '', type);
+    assert.equal(new DOMParser().parseFromString(rendered.html, 'text/html').querySelectorAll('article svg, figure.native-diagram svg').length, count);
+  }
   const {cachedNativeImages, embedCachedImages} = load('lib/research/nativeImages.ts');
   const taskId = 'a'.repeat(32), requestId = 'b'.repeat(32);
   const imageSource = {...sources[0], document_id: 'web:fixture', platform: 'web', content: 'Original read evidence'};

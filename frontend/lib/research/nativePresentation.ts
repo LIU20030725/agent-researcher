@@ -21,10 +21,13 @@ export function nativeModelFailure(code:unknown):{message:string;detail?:string}
  if(code==='codex_not_installed')return {message:'未找到本机 Codex CLI'};
  if(code==='chatgpt_login_required')return {message:'需要先连接已登录 ChatGPT 的 Codex'};
  if(code==='native_config_unverified'||code==='native_tools_unverified')return {message:'Codex 研究配置或工具隔离校验未通过'};
+ if(code==='native_model_inventory_unavailable')return {message:'无法读取当前 Codex 模型列表，子题取证未派发'};
+ if(code==='native_model_unavailable')return {message:'本次确认的模型不可用，研究已停止'};
+ if(code==='native_model_routing_invalid')return {message:'主模型返回的子题分配无效，取证未派发'};
  if(code==='report_missing_core_answer')return {message:'报告缺少对核心问题的回答，未保存为完整报告'};
  const messages:Record<string,string>={research_no_usable_sources:'未获得可用资料，请查看来源记录',selected_platforms_unavailable:'所选平台均未接入或不可用',api_output_limit:'模型输出达到上限',api_empty_response:'模型未返回可用内容',empty_model_response:'模型未返回可用内容',api_request_failed:'模型接口请求失败',api_credential_echo:'模型返回了敏感内容，已停止处理',api_unknown_finish_reason:'模型返回了未知结束状态',api_content_filtered:'模型输出被接口过滤',api_unexpected_tool_call:'模型返回了不支持的工具调用',native_search_results_unavailable:'未取得可核验的原生搜索结果',native_search_not_observed:'未观察到原生搜索执行记录',native_invalid_search_output:'搜索返回格式无效',native_transport_stopped:'模型连接已停止',native_turn_failed:'Codex 模型执行失败',codex_quota_exhausted:'Codex 额度不足，研究已停止',native_tools_not_isolated:'模型工具隔离检查未通过，研究已停止',native_unexpected_tool_activity:'检测到未授权工具活动，研究已停止',native_input_too_large:'研究输入超过模型处理范围',native_worker_failed:'研究进程执行失败',native_worker_incomplete:'研究进程结束，但未生成完整报告',native_worker_cleanup_failed:'研究进程未能正常结束',outline_guidance_missing:'研究提纲规范文件不可用'};
  if(typeof code==='string'&&messages[code])return {message:messages[code]};
- const extra:Record<string,string>={native_transport_error:'Codex 连接异常，研究已停止',native_turn_timeout:'Codex 模型响应超时',empty_report:'模型未生成报告正文',report_missing_source_citations:'报告缺少已保存来源的引用，未作为完整报告保存',report_unknown_source_citations:'报告包含未核验的引用，未作为完整报告保存',research_context_hash_mismatch:'已保存资料校验未通过，研究已停止',api_configuration_changed:'模型配置已变化，请核对后继续',continuation_no_usable_sources:'没有可复用的有效资料，需要补充来源',continuation_retrieval_invalid:'继续调研的检索配置无效'};
+ const extra:Record<string,string>={report_prose_length_below_minimum:'正文或末级子题未达到本档要求，可查看已保存的研究片段并补充取证',native_transport_error:'Codex 连接异常，研究已停止',native_turn_timeout:'Codex 模型响应超时',empty_report:'模型未生成报告正文',report_missing_source_citations:'报告缺少已保存来源的引用，未作为完整报告保存',report_unknown_source_citations:'报告包含未核验的引用，未作为完整报告保存',research_context_hash_mismatch:'已保存资料校验未通过，研究已停止',api_configuration_changed:'模型配置已变化，请核对后继续',continuation_no_usable_sources:'没有可复用的有效资料，需要补充来源',continuation_retrieval_invalid:'继续调研的检索配置无效'};
  if(typeof code==='string'&&extra[code])return {message:extra[code]};
  if(typeof code==='string'&&/^api_http_\d{3}$/.test(code))return {message:'模型接口请求失败',detail:'HTTP 状态码：'+code.slice(-3)};
  return {message:'模型执行未完成'};

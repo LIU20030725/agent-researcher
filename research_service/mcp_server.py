@@ -11,9 +11,12 @@ from typing import Literal
 from .host_discovery import HostDiscovery
 from .clarification import CreateDraft, UpdateDraft, StartDraft
 from .native_platforms import NativeSource
+from .native_depth import ReportType
 from .native_images import FetchNativeImage, DiscoverNativeImages
 from .native_report_visuals import SaveReportVisuals
 from .native_drafts import CreateNativeDraft, AgentUpdateNativeDraft, StartNativeDraft
+from .native_research import OutlineNode
+from .native_model_routing import LeafModels
 from .native_roles import RolePreviewRequest
 from .native_projects import CategoryInput, NodeInput, NodeUpdate, RedoInput, ImportInput, SummaryInput, ContinueInput, PromoteDraftInput, ProjectStorageInput
 from .native_preview import preview_links
@@ -77,7 +80,7 @@ def save_native_visuals(task_id: str, visuals: SaveReportVisuals):
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
 def fetch_native_image(task_id: str, asset_id: str, fetch: FetchNativeImage):
-    """After explicit user selection, attempt one bounded public image GET and safe local raster decode. No remote hotlink, model call, redirect or automatic retry."""
+    """With user authorization covering the selected saved-source image, attempt one bounded public image GET and local raster decode. No model call, redirect or automatic retry."""
     if not re.fullmatch(r'[a-f0-9]{64}', asset_id):
         raise ValueError('Invalid saved asset identity.')
     return request('/api/native/tasks/' + native_id(task_id) + '/images/' + asset_id + '/fetch', fetch.model_dump())
@@ -234,15 +237,21 @@ def start_native_draft(draft_id: str, start: StartNativeDraft):
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
-def prepare_native_research(query: str, outline: list[str], sources: list[NativeSource], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = [], report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'):
+def prepare_native_research(query: str, outline: list[str], sources: list[NativeSource], purpose: str = '', language: Literal['chinese', 'english'] = 'chinese', max_results: int = 3, region: str = '', date_from: str | None = None, date_to: str | None = None, hard_conditions: list[str] = [], exclusions: list[str] = [], report_type: ReportType = 'research_report', max_parallel_agents: int | None = None, outline_tree: list[OutlineNode] | None = None):
     """Save the outline formed in this conversation for user confirmation; does not dispatch models or searches."""
-    return request('/api/native/plans', dict(query=query, outline=outline, sources=sources, purpose=purpose, language=language, max_results=max_results, region=region, date_from=date_from, date_to=date_to, hard_conditions=hard_conditions, exclusions=exclusions, report_type=report_type))
+    return request('/api/native/plans', dict(query=query, outline=outline, sources=sources, purpose=purpose, language=language, max_results=max_results, region=region, date_from=date_from, date_to=date_to, hard_conditions=hard_conditions, exclusions=exclusions, report_type=report_type, max_parallel_agents=max_parallel_agents, outline_tree=[node.model_dump() for node in outline_tree] if outline_tree else None))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=True))
-def start_native_research(plan_id: str, expected_hash: str, model: str, idempotency_key: str, confirmed: bool, provider: Literal['codex', 'api'] = 'codex'):
-    """Start only the user-confirmed saved plan with native GPT Researcher and existing ChatGPT authorization."""
-    return request('/api/native/plans/' + native_id(plan_id) + '/start', dict(expected_hash=expected_hash, model=model, idempotency_key=idempotency_key, confirmed=confirmed, provider=provider))
+def start_native_research(plan_id: str, expected_hash: str, model: str, idempotency_key: str, confirmed: bool, provider: Literal['codex', 'api'] = 'codex', leaf_models: LeafModels | None = None):
+    """Start a user-confirmed plan. model writes the report. Set leaf_models only with a user-approved pool of discovered Codex IDs for detailed/deep research. Omitting it uses one model throughout."""
+    return request('/api/native/plans/' + native_id(plan_id) + '/start', dict(expected_hash=expected_hash, model=model, idempotency_key=idempotency_key, confirmed=confirmed, provider=provider, leaf_models=leaf_models))
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
+def list_native_codex_models():
+    """Discover exact model IDs on the research plugin's active Codex connection."""
+    return request('/api/codex/status', timeout=25)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
@@ -362,7 +371,7 @@ def resume_native_research(task_id: str):
 # Keep advertised schemas and runtime validation aligned at all mutation boundaries.
 for _name in ('create_research', 'revise_research', 'resume_research', 'pause_native_research', 'resume_native_research',
               'create_clarification_draft', 'update_clarification_draft', 'start_confirmed_research',
-              'create_native_draft', 'update_native_draft', 'start_native_draft',
+              'create_native_draft', 'update_native_draft', 'start_native_draft', 'start_native_research',
               'fetch_native_image', 'continue_native_research', 'save_native_category', 'create_native_node', 'update_native_node', 'redo_native_node', 'import_native_task', 'prepare_native_summary'):
     _tool = mcp._tool_manager.get_tool(_name)
     _args = _tool.fn_metadata.arg_model

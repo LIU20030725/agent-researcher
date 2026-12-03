@@ -1,13 +1,17 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$pythonPath = Join-Path $projectRoot 'work/plugin-interaction-0213/venv/Scripts/python.exe'
+$pythonPath = Join-Path $projectRoot 'work/parallel-v025-mixed-r02-venv/Scripts/python.exe'
 $uiScript = Join-Path $PSScriptRoot 'start-next-ui.ps1'
-$uiBuild = '.next'
+$uiBuild = '.next-parallel-025-mixed-r02'
 $logRoot = Join-Path $projectRoot 'state'
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $env:RESEARCH_DB = Join-Path $projectRoot 'state/canvas-045-live.sqlite3'
 $env:RESEARCH_SERVICE_URL = 'http://127.0.0.1:8774'
 $env:RESEARCH_UI_ORIGIN = 'http://127.0.0.1:3100'
+if (-not $env:RESEARCH_X_PROXY -and -not [Environment]::GetEnvironmentVariable('RESEARCH_X_PROXY', 'User')) {
+    # Existing local proxy verified for X on 2026-12-02; explicit overrides win.
+    $env:RESEARCH_X_PROXY = 'http://127.0.0.1:4780'
+}
 foreach ($setting in @('RESEARCH_MEDIACRAWLER_CONFIG', 'RESEARCH_YOUTUBE_PROXY', 'RESEARCH_X_PROXY', 'RESEARCH_X_ACCOUNTS_DB')) {
     $userValue = [Environment]::GetEnvironmentVariable($setting, 'User')
     if ($userValue -and -not [Environment]::GetEnvironmentVariable($setting, 'Process')) {

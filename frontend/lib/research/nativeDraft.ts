@@ -11,6 +11,8 @@ export type NativeDraftPlan = {
   source_domains?: Record<string, string[]> | null;
   outline_tree?: NativeOutlineItem[] | null;
   report_type: string; language: string; max_results: number;
+  max_parallel_agents?: number | null;
+  include_visuals?: boolean;
   region: string; date_from: string | null; date_to: string | null;
   hard_conditions: string[]; exclusions: string[];
 };
@@ -28,11 +30,12 @@ export type NativeDraft = {
   continuation?: {previous_task_id: string; previous_status: string; reused_source_count: number; unknown_requests_replayed: false; provider: 'codex' | 'api'; model: string; retrieval?: ContinuationRetrieval} | null;
   launch: null | {plan_id: string; task_id: string | null; status: string; request: {
     expected_version: number; expected_hash: string; idempotency_key: string;
-    provider: 'codex' | 'api'; model: string; confirmed: true;
+    provider: 'codex' | 'api'; model: string; confirmed: true; leaf_models?: string[];
   }};
 };
-export type DraftOptions = Pick<NativeDraftPlan, 'research_role' | 'sources' | 'source_domains' | 'report_type' | 'region' | 'date_from' | 'date_to'>;
-export const nativeModes: Record<string, string> = {research_report: '标准', detailed_report: '详细', deep: '深入'};
+export type DraftOptions = Pick<NativeDraftPlan, 'research_role' | 'sources' | 'source_domains' | 'report_type' | 'region' | 'date_from' | 'date_to' | 'include_visuals' | 'max_parallel_agents'>;
+export const nativeModes: Record<string, string> = {brief: '简报', research_report: '标准调研', detailed_report: '详细报告', deep: '深度研究'};
+export function nativeAgentLimit(reportType: string) { return reportType === 'deep' ? 8 : reportType === 'detailed_report' ? 5 : 0; }
 export const nativeIdPattern = /^[a-f0-9]{32}$/;
 export class DraftRequestError extends Error {
   constructor(public status: number, message: string) {super(message);}

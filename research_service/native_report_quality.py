@@ -1,5 +1,6 @@
 """Local checks for new Native Markdown reports and their visible opening brief."""
 from decimal import Decimal
+from pathlib import Path
 import re
 import unicodedata
 
@@ -23,20 +24,55 @@ QUANTITATIVE_VALUE = re.compile(r'(?:达到|超过|低于|高于|不少于|不�
 EVIDENCE_GAP = re.compile(r'资料不足|证据不足|暂无|尚无|待核|待定|待验证|待补|未(?:记录|披露|取得|给出)|'
                           r'无法(?:确认|判断|比较|估计)|\b(?:unknown|unavailable|insufficient|not (?:reported|disclosed)|tbd)\b', re.I)
 TABLE_REQUEST = re.compile(r'用.{0,16}表格|提供.{0,16}表格|表格呈现|\b(?:use|include|provide)\b.{0,32}\btable\b', re.I)
+EDITORIAL_REFERENCES = Path(__file__).resolve().parents[1] / 'skills/research/references'
+EVIDENCE_SCOPE_INSTRUCTIONS = (
+    'For exact numerical claims, cite the supplied original next to the claim and identify its supporting passage, '
+    'abstract, table, figure or code line. Preserve the metric, units, statistic, sample and scenario when they affect '
+    'interpretation. Attribute results from an abstract to its authors. Omit an exact value when the supplied evidence '
+    'supports only a qualitative claim. Cite versioned defaults, interfaces and behaviors to the corresponding version, '
+    'release tag, commit or documented environment. Keep branches, mirrors, releases and benchmark scenarios distinct. '
+    'Do not assign an unreported version to a result or turn a relative name into an absolute one without evidence.\n'
+)
+_TEXT_ONLY = re.compile(r'(?:不要|无需|不用|禁止|不需要|不加)(?:任何)?(?:插图|图片|配图|图表)|'
+                        r'(?:不含|不附)(?:插图|图片|配图|图表)|(?:纯|仅)\s*(?:文字|文本)|'
+                        r'\b(?:text.only|no (?:images|figures|visuals|illustrations))\b', re.I)
 
 
-def presentation_instructions():
+def visuals_requested(plan):
+    constraints = [plan.get('query', ''), plan.get('purpose', ''),
+                   *(plan.get('hard_conditions') or []), *(plan.get('exclusions') or [])]
+    return plan.get('include_visuals') is not False and not _TEXT_ONLY.search('\n'.join(constraints))
+
+
+def editorial_instructions(language):
+    if language != 'chinese':
+        return ''
+    report_rules = (EDITORIAL_REFERENCES / 'report-writing-zh.md').read_text(encoding='utf-8').strip()
+    upstream = (EDITORIAL_REFERENCES / 'humanizer-zh/SKILL.md').read_text(encoding='utf-8')
+    # Use the licensed skill body through its editorial workflow and output rules.
+    # Front matter refers to host tools, and the teaching examples are outside the evidence set.
+    skill_body = upstream.partition('\n# Humanizer-zh\n')[2]
+    upstream_rules, examples_marker, _ = skill_body.partition('\n## 模式的使用方式\n')
+    if not report_rules or not upstream_rules.strip() or not examples_marker:
+        raise ValueError('editorial_guidance_missing')
+    return ('Humanizer-zh 编辑方法适用于本次报告的正文。若通用方法与研究报告的交付规则有差异，'
+            '以其后的中文研究报告编校规范及已确认的交付要求为准。\n'
+            + upstream_rules.strip() + '\n\n' + report_rules + '\n')
+
+
+def presentation_instructions(*, include_diagrams=True):
     return (
         'Use distinct prose paragraphs separated by a blank Markdown line, one main idea per paragraph. '
         'Put substantive side-by-side comparisons in a Markdown table inside the matching confirmed chapter. '
         'Use short column headings and cite original evidence beside the relevant rows. For missing values '
         'identify the exact evidence gap. Do not invent numbers or substitute a table of links for a decision table. '
-        'Use a source-linked research-diagram only when the available evidence supports the relationships. '
-        'Do not invent or hotlink Markdown images. Verified source images are attached separately.\n'
+        + ('Use a source-linked research-diagram only when the available evidence supports the relationships. '
+           'Do not invent or hotlink Markdown images. Verified source images are attached separately.\n'
+           if include_diagrams else 'Use text and requested tables. Omit images and research-diagram blocks.\n')
     )
 
 
-def brief_instructions(language):
+def brief_instructions(language, *, include_diagrams=True):
     answer, partial, conditions, next_step = BRIEF_LABELS[language]
     return (
         f'Start with one Markdown H1 title and immediately follow it with three short Markdown bullets, '
@@ -49,7 +85,7 @@ def brief_instructions(language):
         'decision or verification and what its result would resolve. In the confirmed chapters, directly address '
         'each named comparison option and explicit deliverable. Cite the supporting original in the relevant '
         'paragraph or table row. State evidence gaps at the specific requirement they affect. Do not use placeholders.\n'
-        + presentation_instructions()
+        + presentation_instructions(include_diagrams=include_diagrams)
     )
 
 
@@ -271,6 +307,8 @@ def assess_report_quality(report, plan, sources):
     canonical = {parser.normalizeLink(alias): url for url, source in sources.items() for alias in source.get('aliases', [])}
     canonical.update({parser.normalizeLink(url): url for url in sources})
     expected = _outline_paths(plan)
+    from .native_report_length import ProseLength
+    length = ProseLength(plan, expected)
     expected_titles = {path[-1] for path in expected}
     headings, active_path, paragraphs = [], [], {}
     appendix, body_citations, warnings = None, [], set()
@@ -328,6 +366,8 @@ def assess_report_quality(report, plan, sources):
         content = _text(token, omit_links=True)
         if not quote_depth:
             if previous in ('th_open', 'td_open'):
+                if previous == 'td_open':
+                    length.add(tuple(title for _, title in active_path), content)
                 row_cells.append(content)
                 row_citations.extend(citations)
             else:
@@ -335,6 +375,7 @@ def assess_report_quality(report, plan, sources):
                     if token.content.startswith(f'**{label}**'):
                         content = content.removeprefix(label).lstrip('：: ')
                         break
+                length.add(tuple(title for _, title in active_path), content)
                 record_passage(content, citations)
         body_citations.extend(citations)
         if len(citations) > 4:
@@ -377,6 +418,12 @@ def assess_report_quality(report, plan, sources):
     quality = {'status': 'needs_revision' if issues else 'partial' if rows[0] == labels[1] else 'checked',
                'issues': issues, 'warnings': sorted(warnings),
                'cited_source_urls': list(dict.fromkeys(body_citations))}
+    length_result = length.result()
+    if length_result:
+        quality['prose_length'] = length_result
+        if not length_result['met']:
+            issues.append('report_prose_length_below_minimum')
+            quality['status'] = 'needs_revision'
     if coverage:
         quality['requirement_coverage'] = coverage
     return quality, blocker

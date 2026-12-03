@@ -59,7 +59,14 @@
     ".next-canvas064/types/**/*.ts",
     ".next-canvas065/types/**/*.ts",
     ".next-canvas066/types/**/*.ts",
-    ".next-canvas067/types/**/*.ts"
+    ".next-canvas067/types/**/*.ts",
+    ".next-canvas071/types/**/*.ts",
+    ".next-illustrated-023/types/**/*.ts",
+    ".next-depth-024/types/**/*.ts",
+    ".next-depth-024-final/types/**/*.ts",
+    ".next-depth-024-release/types/**/*.ts",
+    ".next-parallel-025/types/**/*.ts",
+    ".next-parallel-025-mixed-r02/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

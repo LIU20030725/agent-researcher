@@ -1,7 +1,45 @@
-"""Execution identities for one report; never inferred from headings or text equality."""
+"""Execution identities for one report; never inferred from text equality."""
+import asyncio
 from contextlib import contextmanager
 from contextvars import ContextVar
+import json
 from uuid import uuid4
+
+from .native_report_length import ProseLength
+
+
+def outline_leaves(plan):
+    def visit(nodes, parent=()):
+        for node in nodes:
+            path = (*parent, node['title'])
+            if node.get('children'):
+                yield from visit(node['children'], path)
+            elif not ProseLength.supplement(path):
+                yield path
+
+    return list(visit(plan.get('outline_tree') or [{'title': title} for title in plan['outline']]))
+
+
+def followup_queries(text, leaf_evidence, used_terms):
+    try:
+        rows = json.loads(text).get('followups')
+    except (AttributeError, ValueError, TypeError):
+        return None
+    if not isinstance(rows, list) or len(rows) > len(leaf_evidence):
+        return None
+    selected = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            return None
+        position, query, original = row.get('leaf'), row.get('query'), row.get('evidence_url')
+        if (type(position) is not int or position not in leaf_evidence or position in selected
+                or not isinstance(query, str) or not query.strip() or len(query) > 240 or '\n' in query
+                or ' '.join(query.casefold().split()) in used_terms
+                or (original is None and leaf_evidence[position])
+                or (original is not None and (not isinstance(original, str) or original not in leaf_evidence[position]))):
+            return None
+        selected[position] = query.strip()
+    return selected
 
 
 class ReportBranches:
@@ -38,6 +76,38 @@ class ReportBranches:
     def progress(self, phase):
         if self.current.get():
             self.event('research_branch_progress', branch_id=self.current.get(), phase=phase)
+
+    async def run_leaves(self, leaves, parallelism, collect, *, phase='searching'):
+        slots = asyncio.Queue()
+        for slot in range(parallelism):
+            slots.put_nowait(slot)
+
+        async def run(slot_branch, leaf):
+            with self.scope(slot_branch):
+                try:
+                    slot = await slots.get()
+                    try:
+                        self.progress(phase)
+                        result = await collect(leaf, slot)
+                    finally:
+                        slots.put_nowait(slot)
+                    self.progress('completed' if result else 'no_evidence')
+                    return result
+                except asyncio.CancelledError:
+                    self.progress('cancelled')
+                    raise
+                except Exception:
+                    self.progress('failed')
+                    raise
+
+        tasks = [asyncio.create_task(run(branch_id, leaf)) for branch_id, leaf in leaves]
+        try:
+            return await asyncio.gather(*tasks)
+        except BaseException:
+            for task in tasks:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            raise
 
     def detailed_type(self, base, on_fragment=None):
         branches = self

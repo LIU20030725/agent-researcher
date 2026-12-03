@@ -56,14 +56,22 @@ class ResumeTests(unittest.IsolatedAsyncioTestCase):
         calls=[json.loads(x) for x in self.audit.read_text().splitlines()];self.assertEqual(len(calls),1);self.assertTrue(calls[0]['assessment'])
         exported=await self.client.get('/api/research/'+t['task_id']+'/export?format=markdown');self.assertEqual(exported.content,self.oldreport.encode())
         observations['real_service_resume']={'revision':got['revision_id'],'calls_reserved':got['calls_reserved'],'model_budget':got['model_run']['reserved_budget'],'assessment_run':got['assessment_run'],'dispatches':calls}
-    async def test_client_forged_report_ignored_stored_success_used(self):
+    async def test_extra_request_fields_rejected_and_valid_resume_uses_stored_success(self):
         t=self.seed(checkpoint=False,success=True)
-        got=await self.real_resume(t,dict(mode='assessment',model_call_limit=1,report='FORGED',prior_task={'report':'FORGED','model_run':{'status':'success'}},status='success'))
+        body=dict(mode='assessment',model_call_limit=1,report='FORGED',prior_task={'report':'FORGED','model_run':{'status':'success'}},status='success')
+        response=await self.client.post('/api/research/'+t['task_id']+'/resume',json=body)
+        self.assertEqual(response.status_code,422)
+        self.assertEqual({row['loc'][-1] for row in response.json()['detail'] if row['type']=='extra_forbidden'},
+                         {'report','prior_task','status'})
+        self.assertEqual(self.store.get(t['task_id']),t)
+        got=await self.real_resume(t)
         self.assertEqual(got['report'],self.oldreport)
-        observations['unknown_request_fields']='HTTP 200: extra report/prior_task/status ignored, persisted successful report used'
+        observations['unknown_request_fields']='HTTP 422 for report/prior_task/status; a valid request uses the persisted report'
     async def test_untrusted_report_no_checkpoint_rejected_atomically(self):
         t=self.seed(checkpoint=False)
         r=await self.client.post('/api/research/'+t['task_id']+'/resume',json=dict(mode='assessment',model_call_limit=1,report='FORGED',prior_task={'report':'FORGED','model_run':{'status':'success'}}))
+        self.assertEqual(r.status_code,422);self.assertEqual(self.store.get(t['task_id']),t)
+        r=await self.client.post('/api/research/'+t['task_id']+'/resume',json=dict(mode='assessment',model_call_limit=1))
         self.assertEqual(r.status_code,409);self.assertEqual(self.store.get(t['task_id']),t)
     async def test_invalid_checkpoint_unknown_report_rejected(self):
         t=self.seed();self.oldpath.with_suffix('.report.json').write_text('{bad')

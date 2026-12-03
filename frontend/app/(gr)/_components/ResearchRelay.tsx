@@ -1,5 +1,6 @@
 'use client';
-import {researchHostApp, useResearchHostApp} from '@/lib/research/hostApp';
+import {researchHostApp} from '@/lib/research/hostApp';
+import {useResearchHostApp} from '@/lib/research/useResearchHostApp';
 import {useEffect, useSyncExternalStore} from 'react';
 import {initializeRelay, refreshRelay, relayServerSnapshot, relaySnapshot, subscribeRelay} from '@/lib/research/relay';
 

@@ -152,6 +152,17 @@ async function run() {
     await assert.rejects(h.bridge.sendDraft(reference), /待核对/);
     assert.equal(h.sent.filter(x => x.message.method === 'ui/message').length, 1);
   });
+  await test('PDF download decodes more than 32 MiB in the host bridge', async () => {
+    const pdf = Buffer.alloc(33 * 1024 * 1024, 42);
+    pdf.write('%PDF-');
+    const h = host({apiResponse: {status: 200, content_type: 'application/pdf', encoding: 'base64', body: pdf.toString('base64')}});
+    await h.bridge.connect();
+    const result = await h.bridge.request('/api/local/api/native/tasks/' + reference.draft_id + '/pdf', {
+      method: 'POST', body: JSON.stringify({expected_report_hash: reference.expected_hash})
+    });
+    assert.equal(result.headers.get('Content-Type'), 'application/pdf');
+    assert.ok(Buffer.from(await result.arrayBuffer()).equals(pdf));
+  });
   await test('tools transport preserves API body and status without raw fetch', async () => {
     const h = host({apiResponse: {status: 409, content_type: 'application/json', body: {detail: 'draft_changed'}}});
     await h.bridge.connect();

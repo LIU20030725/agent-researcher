@@ -15,6 +15,21 @@ def profile(frame,event,arg):
         if frame.f_code.co_name in ('conduct_research','write_report','generate_report','plan_research','_search_relevant_source_urls','run','deep_research','_research_subtopic'):
             traced.add((str(Path(frame.f_code.co_filename).relative_to(ROOT)),frame.f_code.co_name))
 
+def long_fixture_report(headings,url):
+    heading_count=len(headings)
+    evidence = '\n'.join((
+        '# Evidence',
+        f'- **判断** 已有记录可支持额定条件下的对比。[原文]({url})',
+        '- **适用条件或缺口** 现有材料仅覆盖额定条件。',
+        '- **下一步** 按目标工况重复实验。',
+    ))
+    for section,title in enumerate(headings):
+        sentences = ''.join(
+            f'记录{section * 200 + index}列出了额定负载下的测量条件、测试方法、比较结果及其适用范围。'
+            for index in range(max(30, 180 // heading_count)))
+        evidence += f'\n\n## {title}\n\n{sentences} [原文]({url})'
+    return evidence
+
 class Client:
     def __init__(self,event):self.event=event;self.failed=False
     async def __aenter__(self):return self
@@ -36,18 +51,9 @@ class Client:
             return {'sources':[{'url':url,'title':'Fixture tactile evidence','snippet':'Tactile fixture metadata only'}]}
         if prompt.startswith('Convert this research question'):
             return 'all:tactile AND all:sensor'
-        if ctx['mode'] in ('detailed','deep'):
-            normalized=prompt.replace('\\"','"')
-            if '"questions": ["<question 1>"' in normalized:return json.dumps({'questions':['tactile fixture question']})
-            if '"researchGoal": "<research goal>"' in normalized:return json.dumps([{'query':'deep tactile fixture alpha','researchGoal':'Compare materials'}])
-            if '"learnings": [{"insight"' in normalized:return json.dumps({'learnings':[{'insight':'Tactile fixture finding','sourceUrl':ctx['successful_urls'][0]}],'followUpQuestions':[]})
-            if 'Construct a list of subtopics' in prompt:return json.dumps({'subtopics':[{'task':'Fixture material comparison'}]})
-            if 'report introduction' in prompt:return '# Tactile report\nFixture introduction.'
-            if 'Write the conclusion:' in prompt:return '## Conclusion\nFixture conclusion.'
-            if 'draft section title' in prompt.lower():return '### Fixture materials'
-            if 'construct a detailed report on the subtopic:' in prompt:
-                ctx['write_prompt']=prompt
-                return '## Fixture materials\n[Source]('+ctx['successful_urls'][0]+')'
+        if prompt.startswith('Plan deep evidence follow-ups'):
+            return json.dumps({'followups': [{'leaf': 1, 'query': 'deep tactile fixture calibrated load',
+                                              'evidence_url': ctx['successful_urls'][0]}]})
         if '"server"' in prompt or '\\"server\\"' in prompt or 'agent_role_prompt' in prompt:
             return json.dumps({'server':'Research Agent','agent_role_prompt':'Research tactile sensors from supplied evidence.'})
         if 'search queries' in prompt.lower() or 'search_queries' in prompt.lower():
@@ -55,6 +61,8 @@ class Client:
         if 'Write a research report in ' in prompt:
             ctx['write_prompt']=prompt
             url='https://arxiv.org/abs/2601.00001' if ctx['mode'] in ('cross_channel','upgrade_content','no_downgrade') else ctx['successful_urls'][0]
+            if ctx['mode'] in ('detailed','deep'):
+                return long_fixture_report(['Overview','Comparison'],url)
             text='# Overview\nFixture tactile evidence. [Source]('+url+')\n\n## Comparison\nFixture comparison.'
             if ctx['mode']=='unknown_citation':text+='\n[Invented](https://invented.example/not-read)'
             if ctx['mode']=='missing_citation':text='# Overview\nFixture without citations.'
@@ -97,7 +105,7 @@ async def case(mode):
     if api:mode=mode[4:]
     ctx.clear();ctx.update(mode=mode,prompts=[],searches=[],read_urls=[],successful_urls=[],arxiv=[],unhandled=[],events=[])
     plan={'query':'Tactile sensor fixture investigation','purpose':'Compare tactile sensors','outline':['Overview','Comparison'],'sources':['web','arxiv'] if mode in ('cross_channel','upgrade_content','no_downgrade') else ['arxiv'] if mode=='arxiv_only' else ['web'], 'region':'China', 'date_from':'2025-01-01','date_to':'2026-01-01','hard_conditions':['open hardware'], 'exclusions':['medical']}
-    if mode in ('detailed','deep'):plan['report_type']='detailed_report' if mode=='detailed' else 'deep'
+    if mode in ('brief','detailed','deep'):plan['report_type']='detailed_report' if mode=='detailed' else mode
     def event(name,**fields):ctx['events'].append({'event':name,**fields})
     try:
         request={'plan':plan,'model':'fixture-model'}
@@ -126,15 +134,30 @@ async def case(mode):
         raise
     assert mode!='unknown_citation','unknown source accepted'
     names=[e['event'] for e in ctx['events']]
-    if mode=='detailed':
-        assert not ctx['unhandled'],ctx['unhandled']
-        assert names.index('gptr_detailed_started')<names.index('gptr_detailed_completed')<names.index('report')
-        assert any('detailed_report.py' in p and n=='run' for p,n in traced)
-        assert any('detailed_report.py' in p and n=='_research_subtopic' for p,n in traced)
-        assert result['sources'] and result['report'] and len(ctx['read_urls'])>=2
-        return
-    if mode=='deep':assert any('deep_research.py' in p and n=='deep_research' for p,n in traced)
-    assert names.index('gptr_conduct_started')<names.index('gptr_conduct_completed')<names.index('gptr_write_started')<names.index('report')
+    if mode in ('detailed', 'deep'):
+        expected_queries = 1 if mode == 'detailed' else 2
+        leaf_ids = {e['branch_id'] for e in ctx['events'] if e.get('origin') == 'native_outline_leaf'}
+        assert len(leaf_ids) == 2
+        leaf_start = next(e for e in ctx['events'] if e['event'] == 'leaf_research_started')
+        assert leaf_start['planned_queries_per_leaf'] == expected_queries
+        assert names.index('leaf_research_completed') < names.index('gptr_write_started') < names.index('report')
+        assert names.count('gptr_write_started') == 1
+        assert 'Evidence for leaf 1 Overview' in ctx['write_prompt'] and 'Evidence for leaf 2 Comparison' in ctx['write_prompt']
+        assert next(e for e in ctx['events'] if e['event']=='report')['quality']['prose_length']['met']
+        if mode=='deep':
+            assert names.index('leaf_research_completed') < names.index('leaf_followup_completed') < names.index('gptr_write_started')
+            assert any('deep tactile fixture calibrated load' in query for query in ctx['searches'])
+            assert 'compare material alternatives' in ctx['write_prompt']
+        else:
+            assert 'leaf_followup_planned' not in names
+    if mode=='brief':
+        planned=[event['query'] for event in ctx['events'] if event['event']=='gptr_query_planned']
+        assert planned==['tactile sensor fixture alpha'],planned
+        assert len(ctx['searches'])==2 and all('fixture beta' not in query for query in ctx['searches'])
+        assert 'Write a decision-ready briefing' in ctx['write_prompt']
+        assert any('highest-value unanswered part' in prompt for prompt in ctx['prompts'] if 'Write 1 search queries' in prompt)
+    start_event, end_event = ('gptr_detailed_started','gptr_detailed_completed') if mode=='detailed' else ('gptr_conduct_started','gptr_conduct_completed')
+    assert names.index(start_event)<names.index(end_event)<names.index('gptr_write_started')<names.index('report')
     assert result['sources'] and result['report']
     assert not ctx['unhandled'],ctx['unhandled']
     assert any('alpha' in p for p in ctx['searches']) if mode!='arxiv_only' else not ctx['searches']
@@ -150,6 +173,8 @@ async def case(mode):
         assert len(source['aliases'])==2 and len(source['observations'])==2
         assert 'SUBSTANTIVE_BODY' in ctx['write_prompt'] and 'ABSTRACT_NAVIGATION' not in ctx['write_prompt']
     assert 'not model memory' in ctx['write_prompt'] and 'Label any inference explicitly' in ctx['write_prompt']
+    assert 'identify its supporting passage' in ctx['write_prompt']
+    assert 'Keep branches, mirrors, releases and benchmark scenarios distinct' in ctx['write_prompt']
     if mode=='truncated_context':
         assert all(s['content_truncated'] is True and s['extracted_characters']==30001 and s['retained_characters']==30000 for s in result['sources'])
         assert 'Text truncated: True' in ctx['write_prompt'] and 'not proof of complete paper reading' in ctx['write_prompt']
@@ -180,7 +205,7 @@ async def case(mode):
         assert all('"hard_conditions"' not in p for p in translations)
 
 async def main():
-    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context','upgrade_content','no_downgrade','detailed','deep','api_web_dynamic','api_detailed','api_deep'):
+    for mode in ('web_dynamic','arxiv_only','read_fail','unknown_citation','missing_citation','large_context','diverse_retry','cross_channel','truncated_context','upgrade_content','no_downgrade','brief','detailed','deep','api_web_dynamic','api_brief','api_detailed','api_deep'):
         try:
             await asyncio.wait_for(case(mode),20)
             checks.append({'name':mode,'status':'pass','model_calls':len(ctx['prompts']),'searches':len(ctx['searches']),'reads':len(ctx['read_urls'])})

@@ -181,7 +181,7 @@ async function assertKeyboardTable(page) {
     await gallery.getByRole('button',{name:'查看章节'}).click();
     const inline = page.locator('article h2 + figure[data-report-visual]');
     assert(await inline.isVisible());
-    assert(await inline.getByText(/原始设备结构图.*未进行视觉核实/).isVisible());
+    assert(await inline.getByText(/原始设备结构图/).isVisible());
 
     await page.getByText('导出报告', {exact: true}).click();
     const [download] = await Promise.all([

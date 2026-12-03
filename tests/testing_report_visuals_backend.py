@@ -32,6 +32,9 @@ async def verify():
     wix = BeautifulSoup('<article><img src="https://example.com/small.jpg" srcset="https://example.com/v1/fill/w_80,h_80/a.jpg 1x, https://example.com/v1/fill/w_800,h_800/a.jpg 2x"></article>', 'html.parser')
     chosen = candidates(wix, 'https://example.com/source', 'web:'+hashlib.sha256(b'https://example.com/source').hexdigest())
     assert chosen[0]['url'] == 'https://example.com/v1/fill/w_800,h_800/a.jpg'
+    rendered_source = BeautifulSoup('<article><img src="/device.png" alt="Generic"><figure><img data-actualsrc="/device.png"><figcaption>Device assembly</figcaption></figure></article>', 'html.parser')
+    chosen = candidates(rendered_source, 'https://example.com/source', 'web:document')
+    assert [(item['url'], item['caption']) for item in chosen] == [('https://example.com/device.png', 'Device assembly')]
 
     transparent = io.BytesIO()
     Image.new('RGBA', (80, 80), (200, 20, 10, 0)).save(transparent, format='PNG')
@@ -80,7 +83,7 @@ async def verify():
             assert native.images.get(saved['image_request_id'])['status'] == 'cached'
             data = {'expected_plan_hash': 'a'*64, 'expected_report_hash': report_digest(report), 'expected_revision': 0,
                     'idempotency_key': uuid.uuid4().hex, 'confirmed': True, 'items': [
-                        {'kind': 'image', 'heading': 'Overview', 'position': 'after_heading', 'title': 'Structure',
+                        {'kind': 'image', 'heading': 'Overview', 'position': 'after_intro', 'title': 'Structure',
                          'caption': '<script>not markup</script> ![external](https://evil.example/x.png)',
                          'source_urls': [page], 'image_request_id': saved['image_request_id'], 'crop': [10, 10, 100, 80]},
                         {'kind': 'bar', 'heading': 'Comparison', 'position': 'section_end', 'title': 'Price comparison',
@@ -99,17 +102,24 @@ async def verify():
             html = render_html(report, 'Report', task['sources'], [], visuals=bundle)
             soup = BeautifulSoup(html, 'html.parser')
             assert len(soup.select('figure[data-report-visual]')) == 2
+            assert soup.select('figure')[0].find_previous_sibling().get_text() == 'Body source.'
             assert soup.select('figure')[0].find_previous('h1')['data-native-heading-raw'] == 'Overview'
             assert soup.select('figure')[1].find_previous('h1')['data-native-heading-raw'] == 'Comparison'
             assert not soup.select('script') and '.native-citation' in html and soup.select('a.native-citation')
             assert all(img['src'].startswith('data:image/png;base64,') for img in soup.select('img'))
             pdf = render_native_pdf(report, 'Report', task['sources'], visuals=bundle)
             assert pdf.startswith(b'%PDF-')
+            import pymupdf
+            with pymupdf.open(stream=pdf, filetype='pdf') as document:
+                assert sum(len(page.get_image_info()) for page in document) == 2
+                pdf_text = ''.join(page.get_text() for page in document)
+            assert pdf_text.index('Body source.') < pdf_text.index('Structure') < pdf_text.index('Comparison')
             target = Path(temp) / 'exports'
             target.mkdir()
             folder = Path(snapshot(native, {'node_id': 'b'*32, 'title': 'Report'}, task, str(target)))
             exported = (folder/'report.md').read_text(encoding='utf-8')
             assert exported.count('![Structure]') == 1 and exported.count('![Price comparison]') == 1
+            assert exported.index('Body [source]') < exported.index('![Structure]') < exported.index('Comparison text.')
             assert len(list(folder.glob('visual-*.png'))) == 2
             assert len(json.loads((folder/'visuals.json').read_text(encoding='utf-8'))) == 2
             first_id = manifest['items'][0]['visual_id']

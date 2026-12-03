@@ -1,7 +1,7 @@
 import sys,json,unittest,copy
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from research_service.native_pdf_diagram import parse_diagram,diagram_png
+from research_service.native_pdf_diagram import NODE_HEIGHT,NODE_WIDTH,diagram_layout,parse_diagram,diagram_png
 from research_service.native_pdf_export import render_native_pdf
 import pymupdf
 S=[{'url':'https://example.org/source','title':'已存出处','aliases':['https://example.org/alias']}]
@@ -18,4 +18,22 @@ class Diagram(unittest.TestCase):
    d=copy.deepcopy(D);mutate(d);self.assertIsNone(parse_diagram(json.dumps(d),S))
  def test_labels_are_text(self):
   d=copy.deepcopy(D);d['nodes'][0]['label']='<script>alert(1)</script>';self.assertTrue(diagram_png(parse_diagram(json.dumps(d),S)).startswith(b'\x89PNG'))
+ def test_branching_generations_and_cycle_routes(self):
+  ids=['mapping','image','amcl','graph','continue','localize','other','result']
+  pairs=[('mapping','image'),('image','amcl'),('mapping','graph'),('graph','continue'),('graph','localize'),('other','result')]
+  for cycles in ([],[('localize','mapping'),('amcl','amcl')]):
+   d={**D,'nodes':[{'id':node,'label':node} for node in ids], 'edges':[{'from':start,'to':end} for start,end in pairs+cycles]}
+   width,height,positions,routes=diagram_layout(d)
+   self.assertLessEqual(width,620)
+   self.assertEqual(len(routes),len(pairs+cycles))
+   if not cycles:
+    self.assertEqual({positions[node][1] for node in ('amcl','continue','localize')},{324})
+    self.assertLess(positions['graph'][1],positions['continue'][1])
+   for route in routes:
+    self.assertTrue(all(0<=x<=width and 0<=y<=height for x,y in route))
+    for (x1,y1),(x2,y2) in zip(route,route[1:]):
+     for x,y in positions.values():
+      intersects=(max(x1,x2)>x-NODE_WIDTH/2 and min(x1,x2)<x+NODE_WIDTH/2
+                  and max(y1,y2)>y-NODE_HEIGHT/2 and min(y1,y2)<y+NODE_HEIGHT/2)
+      self.assertFalse(intersects, (cycles,route,(x,y)))
 if __name__=='__main__':unittest.main()

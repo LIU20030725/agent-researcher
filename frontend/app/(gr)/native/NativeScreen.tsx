@@ -7,8 +7,11 @@ import {nativeReportTitle} from '@/lib/research/nativeReportTitle';
 import {api} from '@/lib/research/local';
 import {nodeHref, taskHref, projectRequest, ResearchNodeDetail, ResearchTaskVersion} from '@/lib/research/nativeProjects';
 import type {ContinuationRetrieval, NativeOutlineItem} from '@/lib/research/nativeDraft';
+import {nativeModes as modes} from '@/lib/research/nativeDraft';
 import ConfirmedDomains from './ConfirmedDomains';
 import ResearchOutline from './ResearchOutline';
+import ParallelAgents from './ParallelAgents';
+import LeafModelPool from './LeafModelPool';
 import NativeContinuation from './NativeContinuation';
 import NativeReport from './NativeReport';
 import NativeReportCoverage from './NativeReportCoverage';
@@ -18,10 +21,9 @@ import {platformLaunchReadiness, useNativePlatformInventory} from '@/lib/researc
 import {ErrorNotice} from '../_components/SystemNotice';
 import {nativeCoverage,nativeTaskFailure,nativePlatformName} from '@/lib/research/nativePresentation';
 
-type Plan={source_domains?:Record<string,string[]>|null;query:string;purpose:string;outline:string[];outline_tree?:NativeOutlineItem[]|null;sources:string[];report_type:string;language:string;max_results:number;region?:string;date_from?:string|null;date_to?:string|null;hard_conditions?:string[];exclusions?:string[]};
+type Plan={source_domains?:Record<string,string[]>|null;query:string;purpose:string;outline:string[];outline_tree?:NativeOutlineItem[]|null;sources:string[];report_type:string;language:string;max_results:number;max_parallel_agents?:number|null;region?:string;date_from?:string|null;date_to?:string|null;hard_conditions?:string[];exclusions?:string[]};
 type SavedPlan={plan_id:string;plan_hash:string;plan:Plan};
 type Task={control_seq?:number;pause_requested?:boolean;node?:{node_id:string;root_id:string;title:string};task_id:string;plan_hash:string;created_at?:string;previous_task_id?:string;status:string;plan:Plan;model:string;provider?:'codex'|'api';report:string;error?:string;model_calls:number;source_calls:number;events:(Record<string,any>&{event:string;sequence:number;time?:string})[];sources:Record<string,any>[];continuation_sources?:string[];worker_cleanup_pending?:boolean};
-const modes:Record<string,string>={research_report:'标准调研',detailed_report:'详细报告',deep:'深入研究'};
 const idPattern=/^[a-f0-9]{32}$/;
 const input='w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric';
 const statusNames:Record<string,string>={queued:'等待开始',running:'正在研究',pausing:'正在暂停',paused:'已暂停',completed:'已完成',failed:'研究未完成',cancelled:'已停止',interrupted:'执行中断'};
@@ -35,6 +37,8 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  const [provider,setProvider]=useState<'codex'|'api'>('codex'),[apiStatus,setApiStatus]=useState<Record<string,any>|null>(null),[reportType,setReportType]=useState('research_report');
  const [authenticated,setAuthenticated]=useState(false),[connectionLoaded,setConnectionLoaded]=useState(false);
  const [sources,setSources]=useState<string[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
+ const [parallelism,setParallelism]=useState<number|null>(null);
+ const [leafModels,setLeafModels]=useState<string[]>([]);
  const [domains,setDomains]=useState<Record<string,string[]>>({});
  const [attemptedKey,setAttemptedKey]=useState('');
  const [openId,setOpenId]=useState('');
@@ -44,7 +48,7 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  const [coverageOpen, setCoverageOpen] = useState(false);
  const lock=useRef(false);
  useEffect(()=>{let disposed=false;setLoading(true);setError('');setPlan(null);setTask(null);
-   const load=async()=>{try{if(taskId){if(!idPattern.test(taskId))throw Error('任务编号无效。');const row=await api('/api/native/tasks/'+taskId);if(!disposed)setTask(current=>acceptNativeTask(current,row))}else if(planId){if(!idPattern.test(planId))throw Error('方案编号无效。');const row=await api('/api/native/plans/'+planId);if(!disposed){setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});setReportType(row.plan.report_type)}}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)setLoading(false)}};
+   const load=async()=>{try{if(taskId){if(!idPattern.test(taskId))throw Error('任务编号无效。');const row=await api('/api/native/tasks/'+taskId);if(!disposed)setTask(current=>acceptNativeTask(current,row))}else if(planId){if(!idPattern.test(planId))throw Error('方案编号无效。');const row=await api('/api/native/plans/'+planId);if(!disposed){setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});setReportType(row.plan.report_type);setParallelism(row.plan.max_parallel_agents ?? null)}}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)setLoading(false)}};
    void load();return()=>{disposed=true};
  },[planId,taskId]);
  useEffect(()=>{let disposed=false;api('/api/native/api-status').then(s=>{if(!disposed)setApiStatus(typeof s.model==='string'&&s.model.trim()?s:{credential_present:false})}).catch(()=>{if(!disposed)setApiStatus({credential_present:false})});return()=>{disposed=true}},[]);
@@ -52,16 +56,19 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
  useEffect(()=>{if(!task||!liveNativeTask(task.status))return;let disposed=false;let timer:ReturnType<typeof setTimeout>;const poll=async()=>{try{const row=await api('/api/native/tasks/'+task.task_id);if(!disposed){setTask(current=>acceptNativeTask(current,row));setError('')}}catch(e){if(!disposed)setError(message(e))}finally{if(!disposed)timer=setTimeout(poll,2000)}};timer=setTimeout(poll,1200);return()=>{disposed=true;clearTimeout(timer)}},[task?.task_id,task?.status]);
  const selectedDomains = Object.fromEntries(Object.entries(domains).filter(([id]) => sources.includes(id)));
  const domainsChanged = sources.some(id => JSON.stringify(selectedDomains[id] || []) !== JSON.stringify(plan?.plan.source_domains?.[id] || []));
- const changed=!!plan&&(JSON.stringify([...sources].sort())!==JSON.stringify([...plan.plan.sources].sort())||reportType!==plan.plan.report_type||domainsChanged);
+ const changed=!!plan&&(JSON.stringify([...sources].sort())!==JSON.stringify([...plan.plan.sources].sort())||reportType!==plan.plan.report_type||parallelism!==(plan.plan.max_parallel_agents ?? null)||domainsChanged);
  const selectedModel=provider==='api'?(apiStatus?.model||''):model;
  const ready=provider==='api'?apiStatus?.credential_present===true&&!!selectedModel:authenticated&&!!selectedModel;
- const storageKey=plan&&selectedModel?'native-launch:'+plan.plan_id+':'+plan.plan_hash+':'+provider+':'+selectedModel:'';
+ const showLeafPool=provider==='codex' && (reportType==='detailed_report'||reportType==='deep');
+ const activeLeafModels=showLeafPool ? leafModels : [];
+ const storageKey=plan&&selectedModel?'native-launch:'+plan.plan_id+':'+plan.plan_hash+':'+provider+':'+selectedModel
+   +(activeLeafModels.length ? ':'+JSON.stringify(activeLeafModels) : ''):'';
  useEffect(()=>{try{setAttemptedKey(storageKey&&localStorage.getItem(storageKey)?storageKey:'')}catch{setAttemptedKey('')}},[storageKey]);
  const retry = !!storageKey && storageKey === attemptedKey;
  const platformPreflight = platformLaunchReadiness(sources, selectedDomains, platformState);
  const cannotStart = busy || changed || !ready || !sources.length || (!retry && (platformPreflight.blocked || platformPreflight.pending));
- async function saveSources(){if(!plan||lock.current)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/plans',{...plan.plan,sources,source_domains:selectedDomains,report_type:reportType});setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});replaceResearch('/native?plan_id='+row.plan_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
- async function start(){if(!plan||lock.current||cannotStart)return;lock.current=true;setBusy(true);setError('');try{let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}setAttemptedKey(storageKey);const row=await api('/api/native/plans/'+plan.plan_id+'/start',{expected_hash:plan.plan_hash,idempotency_key:key,provider,model:selectedModel,confirmed:true});setTask(current=>acceptNativeTask(current,row));replaceResearch('/native?task_id='+row.task_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
+ async function saveSources(){if(!plan||lock.current)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/plans',{...plan.plan,sources,source_domains:selectedDomains,report_type:reportType,max_parallel_agents:parallelism});setPlan(row);setSources(row.plan.sources);setDomains(row.plan.source_domains || {});replaceResearch('/native?plan_id='+row.plan_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
+ async function start(){if(!plan||lock.current||cannotStart)return;lock.current=true;setBusy(true);setError('');try{let key=localStorage.getItem(storageKey);if(!key){key=crypto.randomUUID().replace(/-/g,'');localStorage.setItem(storageKey,key)}setAttemptedKey(storageKey);const row=await api('/api/native/plans/'+plan.plan_id+'/start',{expected_hash:plan.plan_hash,idempotency_key:key,provider,model:selectedModel,confirmed:true,...(activeLeafModels.length?{leaf_models:activeLeafModels}:{})});setTask(current=>acceptNativeTask(current,row));replaceResearch('/native?task_id='+row.task_id)}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function control(action:'pause'|'resume'){if(!task||lock.current)return;lock.current=true;setBusy(true);setError('');try{const row=await api('/api/native/tasks/'+task.task_id+'/'+action,{});setTask(current=>acceptNativeTask(current,row))}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function cancel(){if(!task||lock.current)return;lock.current=true;setBusy(true);try{const row=await api('/api/native/tasks/'+task.task_id+'/cancel',{});setTask(current=>acceptNativeTask(current,row))}catch(e){setError(message(e))}finally{lock.current=false;setBusy(false)}}
  async function continueResearch(retrieval: ContinuationRetrieval) {
@@ -131,10 +138,12 @@ export default function NativeScreen({planId,taskId,rootId,nodeId}:{planId?:stri
        <summary className="cursor-pointer">范围与模型</summary>
        <div className="mt-5 space-y-5">
          <PlatformPicker state={platformState} value={sources} disabled={busy} onChange={setSources} domains={domains} onDomainsChange={setDomains}/>
-         <label className="block">深度<select className={input} value={reportType} onChange={e=>setReportType(e.target.value)}>{Object.entries(modes).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+         <label className="block">深度<select className={input} value={reportType} onChange={e=>{const value=e.target.value;setReportType(value);if(value==='detailed_report'&&(parallelism||0)>5)setParallelism(5)}}>{Object.entries(modes).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
+         <ParallelAgents reportType={reportType} value={parallelism} disabled={busy} onChange={setParallelism}/>
          {changed && <button onClick={saveSources} disabled={busy} className="gr-btn">保存选项</button>}
          <label className="block">模型来源<select className={input} value={provider} onChange={e=>setProvider(e.target.value as 'codex'|'api')}><option value="codex">Codex</option><option value="api">已配置 API</option></select></label>
          {provider==='codex'?<select aria-label="Codex 模型" className={input} value={model} disabled={!authenticated} onChange={e=>setModel(e.target.value)}>{models.map(m=><option key={m.id} value={m.id}>{m.display_name}</option>)}</select>:<p>{apiStatus?.model||'API 未配置'}</p>}
+         {showLeafPool && authenticated && <LeafModelPool models={models} value={leafModels} disabled={busy} onChange={setLeafModels}/>}
        </div>
      </details>
      {!sources.length && <p className="mb-3 text-xs text-ink/70">选择至少一个平台后可开始调研</p>}

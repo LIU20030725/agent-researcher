@@ -369,7 +369,7 @@ class NativeDrafts:
             with self.store.lock, self.store.db:
                 self.get(draft_id)
                 saved = self.store.db.execute('SELECT data FROM native_draft_launches WHERE id=? AND version=?', (draft_id, request.expected_version)).fetchone()
-                signature = request.model_dump()
+                signature = request.model_dump(exclude={'leaf_models'} if not request.leaf_models else set())
                 if saved:
                     binding = json.loads(saved[0])
                     if binding['request'] != signature:
@@ -387,10 +387,11 @@ class NativeDrafts:
                         candidate_plan.pop('sources', None)
                     plan = NativePlan.model_validate(candidate_plan)
                     data = plan.model_dump()
+                    context = self.context_for(draft_id, draft['version'])
+                    request.check_leaf_plan(data, context)
                     frozen = dict(plan_id=uuid.uuid4().hex, plan=data, plan_hash=plan_hash(data), created_at=now(), draft_id=draft_id, draft_version=draft['version'])
                     if self.projects:
                         self.projects.bind_plan(draft_id, draft['version'], frozen, request.idempotency_key)
-                    context = self.context_for(draft_id, draft['version'])
                     if context:
                         frozen['research_context'] = context
                         frozen['context_hash'] = plan_hash(context)

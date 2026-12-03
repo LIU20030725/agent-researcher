@@ -3,7 +3,8 @@ import asyncio,json,os,sys,tempfile
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from research_service.native_mediacrawler import NativeMediaCrawler,configuration_status,_client_operation
+from research_service.native_mediacrawler import NativeMediaCrawler,configuration_status,_client_operation,note_asset_variants
+from research_service.native_images import NativeImages
 from research_service.bilibili import SourceError
 from offline_transport_guard import deny_external_network
 async def verify():
@@ -17,6 +18,9 @@ async def verify():
   calls=[]
   async def runner(payload):
    calls.append(payload['operation']);row={'id':identity,'title':'Fixture','content':'Saved description or authored post.','thumbnail_url':'https://example.org/cover.png'}
+   if platform == 'xiaohongshu':
+    row['note_images'] = note_asset_variants({'image_list': [{'url_default': 'https://evil.example/wrong.jpg',
+      'info_list': [{'url': '//sns-webpic-qc.xhscdn.com/post.jpg'}]}, {'url': 'https://sns-webpic-qc.xhscdn.com/jiucuo.png'}]})
    return [row] if payload['operation']=='search' else row
   adapter=NativeMediaCrawler(platform,runner)
   with patch('research_service.native_mediacrawler.configuration',return_value={'commit':'a'*40}):
@@ -24,6 +28,10 @@ async def verify():
    assert doc['thumbnail_url']=='https://example.org/cover.png'
    assert doc['video_content_read'] is False and doc['comments_read'] is False
    assert doc['read_depth']==('description' if platform in ('bilibili','douyin') else 'post_text')
+   if platform == 'xiaohongshu':
+    assert rows[0]['image_candidates'] == []
+    assert [(asset['url'], asset['kind'], asset['visual_analysis']) for asset in NativeImages.candidates({'sources': [doc]})] == [
+      ('https://sns-webpic-qc.xhscdn.com/post.jpg', 'post_image', False)]
    try: await adapter.fetch(identity,'different')
    except SourceError as exc: assert exc.status=='blocked'
    else: raise AssertionError('query binding missing')

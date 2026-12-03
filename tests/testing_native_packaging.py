@@ -16,6 +16,9 @@ class Packaging(unittest.TestCase):
   for name in ('native_drafts.py','native_worker.py','native_projects.py'):
    self.assertEqual(files[prefix+'source/research_service/'+name],(ROOT/'research_service'/name).read_bytes())
   self.assertEqual(files[prefix+'skills/research/SKILL.md'],(ROOT/'skills/research/SKILL.md').read_bytes())
+  for resource in ('SKILL.md', 'LICENSE.md'):
+   path='skills/research/references/humanizer-zh/'+resource
+   self.assertEqual(files[prefix+path],(ROOT/path).read_bytes())
   record=json.loads(files['local-install-record.json'])
   self.assertEqual(record['kind'],'local-checkout-reference-not-standalone')
   for name,digest in record['files'].items():self.assertEqual(hashlib.sha256(files[name]).hexdigest(),digest)
@@ -28,7 +31,13 @@ class Packaging(unittest.TestCase):
    (root/'research_service/mcp_server.py').write_text('# synthetic')
    for name in ('credentials.json','accounts.db','secret.env','events.log'):(root/'research_service'/name).write_text('synthetic secret')
    (root/'skills/research/SKILL.md').write_text('skill')
-   self.assertEqual(set(source_snapshot(root)),{'source/research_service/mcp_server.py','skills/research/SKILL.md'})
+   required_assets=('frontend/mcp-app/dist/index.html','scripts/prepare-media-runtime.ps1')
+   for name in required_assets:
+    path=root/name
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text('fixture')
+   self.assertEqual(set(source_snapshot(root)),{'source/research_service/mcp_server.py','skills/research/SKILL.md',
+      'source/frontend/mcp-app/dist/index.html','setup/prepare-media-runtime.ps1'})
  def test_immutable_output(self):
   with tempfile.TemporaryDirectory() as d:
    output=Path(d)/'bundle';check={'checkout':str(ROOT),'python':'explicit-python'}

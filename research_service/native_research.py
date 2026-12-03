@@ -17,6 +17,9 @@ from .storage import now
 from .native_errors import PUBLIC_CODES, terminal_failure
 from .native_platforms import NativeSource, PLATFORM_IDS
 from .native_roles import Focus, ResearchRole
+from .native_depth import ReportType
+from .native_model_routing import LeafModels
+from .native_report_branches import outline_leaves
 
 
 class OutlineNode(BaseModel):
@@ -60,9 +63,11 @@ class NativePlan(BaseModel):
     outline_tree: list[OutlineNode] | None = Field(default=None, min_length=1, max_length=20)
     sources: list[NativeSource] = Field(max_length=len(PLATFORM_IDS))
     source_domains: dict[str, list[str]] | None = None
-    report_type: Literal['research_report', 'detailed_report', 'deep'] = 'research_report'
+    report_type: ReportType = 'research_report'
+    include_visuals: bool | None = None
     language: Literal['chinese', 'english'] = 'chinese'
     max_results: int = Field(default=3, ge=1, le=5)
+    max_parallel_agents: int | None = Field(default=None, ge=1, le=8)
 
     @model_validator(mode='before')
     @classmethod
@@ -75,13 +80,15 @@ class NativePlan(BaseModel):
     @model_serializer(mode='wrap')
     def omit_optional_defaults(self, handler):
         data = handler(self)
-        for field in ('outline_tree', 'source_domains', 'research_role', 'role_focus'):
+        for field in ('outline_tree', 'source_domains', 'research_role', 'role_focus', 'include_visuals', 'max_parallel_agents'):
             if data.get(field) is None:
                 data.pop(field, None)
         return data
 
     @model_validator(mode='after')
     def check(self):
+        if self.report_type == 'detailed_report' and (self.max_parallel_agents or 0) > 5:
+            raise ValueError('Detailed reports support at most five parallel evidence agents.')
         if not self.query.strip() or any(not x.strip() or len(x) > 500 for x in self.outline):
             raise ValueError('A query and nonempty outline are required.')
         if self.outline_tree:
@@ -117,6 +124,18 @@ class NativeStart(BaseModel):
     model: str = Field(min_length=1, max_length=150)
     provider: Literal['codex', 'api'] = 'codex'
     confirmed: Literal[True]
+    leaf_models: LeafModels | None = None
+
+    @model_validator(mode='after')
+    def codex_leaf_pool(self):
+        if self.leaf_models and (self.provider != 'codex' or len(set(self.leaf_models)) != len(self.leaf_models)):
+            raise ValueError('A leaf model pool requires distinct Codex model IDs.')
+        return self
+
+    def check_leaf_plan(self, plan, context):
+        if self.leaf_models and (plan['report_type'] not in ('detailed_report', 'deep')
+                                 or not outline_leaves(plan) or (context or {}).get('retrieval')):
+            raise NativeConflict('A leaf model pool requires fresh detailed or deep evidence collection.')
 
 
 def plan_hash(plan):
@@ -194,6 +213,8 @@ class NativeResearch:
             raise NativeConflict('This node version has a fixed launch key.')
         if request.expected_hash != plan['plan_hash']:
             raise NativeConflict('Plan changed; confirm the saved version.')
+        routing = {'leaf_models': request.leaf_models} if request.leaf_models else {}
+        request.check_leaf_plan(plan['plan'], plan.get('research_context'))
         config_snapshot = None
         if request.provider == 'api':
             from .native_api import api_configuration
@@ -202,7 +223,7 @@ class NativeResearch:
                 raise NativeConflict('Selected model differs from the configured API model.')
             config_snapshot = {key: config[key] for key in ('base_url', 'model', 'max_output_tokens')}
         fingerprint = plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model,
-                                 'provider': request.provider, 'api_config': config_snapshot,
+                                 'provider': request.provider, 'api_config': config_snapshot, **routing,
                                  **({'context_hash': plan['context_hash']} if plan.get('context_hash') else {})})
         with self.store.lock:
             row = self.store.db.execute('SELECT data FROM native_tasks WHERE launch_key=?', (request.idempotency_key,)).fetchone()
@@ -210,7 +231,7 @@ class NativeResearch:
                 self.projects._read('native_nodes', plan['node_id'])
             if row:
                 prior = json.loads(row[0])
-                legacy_match = ('provider' not in prior and request.provider == 'codex'
+                legacy_match = (not routing and 'provider' not in prior and request.provider == 'codex'
                     and prior.get('plan_id') == plan_id and prior.get('plan_hash') == request.expected_hash
                     and prior.get('model') == request.model and prior.get('engine') == 'gpt_researcher_native_codex'
                     and prior['launch_fingerprint'] == plan_hash({'plan_id': plan_id, 'hash': request.expected_hash, 'model': request.model}))
@@ -223,7 +244,7 @@ class NativeResearch:
                 'api_config': config_snapshot, 'engine': 'gpt_researcher_native_' + request.provider,
                 'billing': 'existing_codex_chatgpt_authorization' if request.provider == 'codex' else 'configured_model_api_tokens', 'launch_fingerprint': fingerprint,
                 'status': 'queued', 'created_at': now(), 'updated_at': now(), 'events': [], 'sources': [],
-                'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None}
+                'report': '', 'error': None, 'model_calls': 0, 'source_calls': 0, 'usage': None, 'estimated_cost': None, **routing}
             if source_bindings:
                 task['source_bindings'] = source_bindings
             for key in ('node_id', 'node_version', 'research_context', 'context_hash', 'previous_task_id'):
@@ -248,6 +269,8 @@ class NativeResearch:
             task['status'] = 'pausing' if task.get('pause_requested') else 'running'
             self.save(task)
             worker_request = {'plan': task['plan'], 'model': task['model'], 'provider': task.get('provider', 'codex')}
+            if task.get('leaf_models'):
+                worker_request['leaf_models'] = task['leaf_models']
             platform_configurations = self._platform_configurations.pop(task_id, None)
             if platform_configurations:
                 worker_request['platform_configurations'] = platform_configurations
@@ -281,7 +304,7 @@ class NativeResearch:
                 event = payload.pop('event')
                 if event == 'report':
                     current = self.get(task_id)
-                    if current['status'] in ('completed', 'failed', 'cancelled', 'interrupted'):
+                    if completed or current['status'] in ('completed', 'failed', 'cancelled', 'interrupted'):
                         self.event(task_id, 'worker_event_ignored', worker_event='report', reason='terminal_report')
                         continue
                     if not isinstance(payload.get('markdown'), str) or not payload['markdown'].strip():
@@ -304,11 +327,16 @@ class NativeResearch:
                     current['usage'] = {'accounting': 'raw_per_turn_events_not_invoice',
                         'events': [e['usage'] for e in current['events'] if e['event'] == 'model_usage']}
                 if event == 'report':
+                    from .native_report_quality import visuals_requested
                     current['report'] = payload['markdown']
-                    current['status'] = 'completed'
+                    if getattr(self, 'visuals', None) and visuals_requested(current['plan']):
+                        current['visual_completion_pending'] = True
+                    else:
+                        current['status'] = 'completed'
                     completed = True
                 if event == 'failed' and current['status'] != 'cancelled':
                     current['status'] = 'failed'
+                    current.pop('visual_completion_pending', None)
                     code = payload.get('error_code', payload.get('error'))
                     code = code if isinstance(code, str) and code in PUBLIC_CODES else 'native_worker_failed'
                     current.update(error=code, error_code=code, fatal=True)
@@ -319,7 +347,22 @@ class NativeResearch:
                 current['status'] = 'failed'
                 current['error'] = current['error'] or 'native_worker_incomplete'
                 current.update(error_code=current['error'], fatal=True)
+                current.pop('visual_completion_pending', None)
                 self.save(current)
+            elif current['status'] in ('running', 'pausing', 'paused') and current.get('visual_completion_pending'):
+                from .native_auto_visuals import collect_report_visuals
+                try:
+                    visual_result = await collect_report_visuals(self.visuals, current)
+                except Exception:
+                    visual_result = {'outcome': 'failed'}
+                current = self.get(task_id)
+                if current['status'] in ('running', 'pausing', 'paused'):
+                    current = self.event(task_id, 'visual_completion', **visual_result)
+                    current['status'] = 'completed'
+                    current.pop('visual_completion_pending', None)
+                    self.save(current)
+            elif current['status'] == 'completed' and getattr(self, 'visuals', None):
+                current = self.event(task_id, 'visual_completion', outcome='opted_out')
             if current['status'] == 'completed' and getattr(self, 'projects', None):
                 try:
                     self.projects.export_completed(task_id)
@@ -337,6 +380,7 @@ class NativeResearch:
             if current['status'] not in ('completed', 'failed', 'cancelled', 'interrupted'):
                 current = self.event(task_id, 'cancelled')
                 current['status'] = 'cancelled'
+                current.pop('visual_completion_pending', None)
                 self.save(current)
         except Exception as exc:
             if self.get(task_id)['status'] != 'cancelled':
@@ -443,6 +487,7 @@ class NativeResearch:
             if current['status'] in ('queued', 'running', 'pausing', 'paused'):
                 current = self.event(task_id, 'cancelled')
                 current['status'] = 'cancelled'
+                current.pop('visual_completion_pending', None)
                 self.save(current)
             control = self.controls.get(task_id)
             if control is not None:
@@ -462,6 +507,7 @@ class NativeResearch:
             if current['status'] in ('queued', 'running', 'pausing', 'paused'):
                 current = self.event(task_id, 'cancelled')
                 current['status'] = 'cancelled'
+                current.pop('visual_completion_pending', None)
                 self.save(current)
             self.workers.pop(task_id, None)
         return self.get(task_id)
@@ -473,5 +519,6 @@ class NativeResearch:
             task = json.loads(row[0])
             if task['status'] in ('queued', 'running', 'pausing', 'paused'):
                 task['status'] = 'interrupted'
+                task.pop('visual_completion_pending', None)
                 task['error'] = 'service_restarted_no_automatic_replay'
                 self.save(task)

@@ -7,21 +7,60 @@ import os
 import uuid
 import re
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlsplit, urlunsplit
 from .web import Web, validate_url, MAX_BYTES
 from .bilibili import SourceError
 from .storage import now
 
 
+IMAGE_CHROME = re.compile(
+    r'(?:^|[^a-z])(?:logo|icons?|favicon|avatar|tracker|spacer|wechat|qrcode|placeholder|jiucuo)(?:[^a-z]|$)'
+    r'|二维码|购买样品|在线客服|网站纠错|网站标识|政府网站找错|纠错图标', re.I)
+
+
+def is_image_chrome(url, description=''):
+    return IMAGE_CHROME.search(unquote(urlsplit(url).path) + ' ' + description) is not None
+
+
+def image_candidate(document_id, source_url, url, kind, caption=''):
+    return {'asset_id': hashlib.sha256((document_id + '\n' + url).encode()).hexdigest(),
+            'document_id': document_id, 'source_url': source_url, 'url': url, 'kind': kind,
+            'caption': str(caption)[:300], 'status': 'discovered', 'visual_analysis': False}
+
+
+def social_image_candidate(platform, source_url, identity, raw, kind):
+    routes = {'bilibili': ('www.bilibili.com', '/video/', r'BV[A-Za-z0-9]{10}', 'hdslb.com'),
+              'xiaohongshu': ('www.xiaohongshu.com', '/explore/', r'[0-9a-f]{24}', 'xhscdn.com')}
+    if platform not in routes or not isinstance(raw, str) or not isinstance(identity, str):
+        return None
+    host, prefix, identity_pattern, cdn = routes[platform]
+    if not re.fullmatch(identity_pattern, identity):
+        return None
+    try:
+        source_url = validate_url(source_url)
+        source = urlsplit(source_url)
+        url = validate_url('https:' + raw if raw.startswith('//') else raw)
+        media = urlsplit(url)
+    except SourceError:
+        return None
+    if (source.hostname != host or source.path.rstrip('/') != prefix + identity or
+            not media.hostname.endswith('.' + cdn) or is_image_chrome(url)):
+        return None
+    if media.scheme == 'http':
+        url = urlunsplit(('https', media.hostname, media.path, media.query, ''))
+    return image_candidate(f'{platform}:{identity}', source_url, url, kind)
+
+
 def candidates(soup, page_url, document_id):
-    result, seen = [], set()
     preferred = soup.select('figure img, main img, article img, [class*="content"] img, [class*="detail"] img')
-    nodes = preferred + soup.select('img, meta[property="og:image"]')
-    scored = []
-    for order, node in enumerate(nodes[:200]):
+    nodes = {id(node): node for node in preferred + soup.select('img, meta[property="og:image"]')}
+    scored = {}
+    for order, node in enumerate(nodes.values()):
+        if order >= 200:
+            break
         if node.find_parent(['nav', 'header', 'footer', 'button']):
             continue
-        raw = node.get('content') if node.name == 'meta' else (node.get('data-original') or node.get('data-lazy-src') or node.get('data-src') or node.get('src'))
+        raw = node.get('content') if node.name == 'meta' else (node.get('data-original') or node.get('data-lazy-src') or node.get('data-actualsrc') or node.get('data-src') or node.get('src'))
         srcset = node.get('data-srcset') or node.get('srcset')
         if isinstance(srcset, str):
             # Wix/CDN transformation URLs contain commas. Descriptors, rather
@@ -35,28 +74,29 @@ def candidates(soup, page_url, document_id):
                 raw = max(choices, key=resolution)[0]
         if not isinstance(raw,str) or len(raw)>2000 or re.search(r'(?:\{|%7b)(?:width|height)(?:\}|%7d)', raw, re.I):
             continue
-        description = raw + ' ' + str(node.get('alt','')) + ' ' + ' '.join(node.get('class', []))
-        if re.search(r'(?:logo|icon|avatar|tracker|spacer|wechat|qrcode|二维码|购买样品|在线客服)', description, re.I):
-            continue
+        labels = [str(node.get(attr) or '') for attr in ('alt', 'title', 'aria-label', 'id')]
+        for container in (node, *list(node.parents)[:3]):
+            labels.extend(container.get('class') or [])
+            labels.append(str(container.get('id') or ''))
         if any(str(node.get(dim,'')).isdigit() and int(node[dim])<80 for dim in ('width','height')):
             continue
         try:
             url = validate_url(urljoin(page_url,raw))
         except SourceError:
             continue
-        if url in seen:
+        if is_image_chrome(url, ' '.join(labels)):
             continue
-        seen.add(url)
         figure = node.find_parent('figure')
-        caption = figure.find('figcaption').get_text(' ',strip=True) if figure and figure.find('figcaption') else node.get('alt','')
-        candidate = {'asset_id':hashlib.sha256((document_id+'\n'+url).encode()).hexdigest(),
-            'document_id':document_id,'source_url':page_url,'url':url,'kind':'page_figure',
-            'caption':str(caption)[:300],'status':'discovered','visual_analysis':False}
-        score = (8 if figure else 0) + (4 if node.find_parent(['main', 'article']) else 0) + (2 if str(caption).strip() else 0)
+        figure_caption = figure.find('figcaption') if figure else None
+        caption = figure_caption.get_text(' ', strip=True) if figure_caption else node.get('alt') or node.get('title', '')
+        candidate = image_candidate(document_id, page_url, url, 'page_figure', caption)
+        score = (8 if figure else 0) + (4 if node.find_parent(['main', 'article']) else 0) + (2 if str(caption).strip() else 0) + (2 if figure_caption else 0)
         if re.search(r'(?:blur|thumb|thumbnail|w_\d{1,2},|h_\d{1,2},)', raw, re.I):
             score -= 4
-        scored.append((-score, order, candidate))
-    return [item[2] for item in sorted(scored, key=lambda item: item[:2])[:12]]
+        entry = (-score, order, candidate)
+        if url not in scored or entry[:2] < scored[url][:2]:
+            scored[url] = entry
+    return [item[2] for item in sorted(scored.values(), key=lambda item: item[:2])[:12]]
 
 
 def raster(body, content_type):

@@ -9,6 +9,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from .bilibili import SourceError
+from .source_images import social_image_candidate
 from .native_platform_config import UNBOUND, bound_configuration
 from .storage import now
 from .native_social_tools import ACCOUNTING, safe_text, failure_status
@@ -170,9 +171,39 @@ class NativeMediaCrawler:
         thumbnail=None
         if isinstance(row.get('thumbnail_url'),str):
             from .web import validate_url
-            try:thumbnail=validate_url(row['thumbnail_url'])
+            raw=row['thumbnail_url']
+            try:thumbnail=validate_url('https:'+raw if raw.startswith('//') else raw)
             except SourceError:pass
-        return dict(platform=platform,original_id=identity,url=url,title=title,author=safe_text(row.get('author'),500),published_at=row.get('published_at'),fetched_at=now(),query=query,content=content if read else '',description=content,read_depth=('description' if video else 'post_text') if read else 'metadata',content_kind='video_metadata' if video else 'social_post',content_truncated=bool(row.get('truncated')),video_content_read=False,transcript_read=False,comments_read=False,thumbnail_url=thumbnail,request_accounting=ACCOUNTING,provenance='mediacrawler_explicit_local_client',backend_version='mediacrawler-client-v1')
+        images = {}
+        if read and platform == 'xiaohongshu' and isinstance(row.get('note_images'), list):
+            kind = 'video_cover' if row.get('video_note') is True else 'post_image'
+            for variants in row['note_images'][:12]:
+                if not isinstance(variants, list):
+                    continue
+                for raw in variants[:8]:
+                    candidate = social_image_candidate(platform, url, identity, raw, kind)
+                    if candidate:
+                        images[candidate['asset_id']] = candidate
+                        break
+        return dict(platform=platform,original_id=identity,url=url,title=title,author=safe_text(row.get('author'),500),published_at=row.get('published_at'),fetched_at=now(),query=query,content=content if read else '',description=content,read_depth=('description' if video else 'post_text') if read else 'metadata',content_kind='video_metadata' if video else 'social_post',content_truncated=bool(row.get('truncated')),video_content_read=False,transcript_read=False,comments_read=False,thumbnail_url=thumbnail,image_candidates=list(images.values()),request_accounting=ACCOUNTING,provenance='mediacrawler_explicit_local_client',backend_version='mediacrawler-client-v1')
+
+def note_asset_variants(note):
+    images = note.get('image_list') or note.get('imageList') or []
+    if note.get('type') == 'video':
+        images = [note['cover']] if isinstance(note.get('cover'), dict) else images[:1] if isinstance(images, list) else []
+    if not isinstance(images, list):
+        return []
+    variants = []
+    for image in images[:12]:
+        if not isinstance(image, dict):
+            continue
+        urls = [image.get('url_default'), image.get('url'), image.get('url_pre')]
+        info = image.get('info_list') or image.get('infoList')
+        if isinstance(info, list):
+            urls.extend(entry.get('url') for entry in info[:5] if isinstance(entry, dict))
+        variants.append([url for url in urls if isinstance(url, str) and len(url) <= 4096])
+    return variants
+
 
 async def _client_operation(payload):
     """Load only explicit checkout; replace retrying request methods, not parsers/signers."""
@@ -293,7 +324,11 @@ async def _client_operation(payload):
             urls = ((value.get('video') or {}).get('cover') or {}).get('url_list') or []
             thumbnail = urls[0] if urls and isinstance(urls[0],str) else None
         result={'thumbnail_url':thumbnail,'id':str(identity or ''),'title':plain(title,1000),'content':plain(content),'author':plain(author,500),'published_at':published,'truncated':isinstance(content,str) and len(content)>30000}
-        if platform=='xiaohongshu': result['xsec_token']=token or value.get('xsec_token','')
+        if platform=='xiaohongshu':
+            result['xsec_token']=token or value.get('xsec_token','')
+            if payload['operation'] == 'read':
+                result['video_note'] = value.get('type') == 'video'
+                result['note_images'] = note_asset_variants(value)
         if platform=='zhihu': result['question_id']=str(value.get('question_id') or (re.search(r'/question/(\d+)/',url).group(1) if re.search(r'/question/(\d+)/',url) else ''))
         return result
     if payload['operation']=='search':

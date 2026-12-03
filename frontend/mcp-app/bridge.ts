@@ -103,12 +103,16 @@ export class ResearchAppBridge implements ResearchHostApp {
     }
     const path = url.pathname.slice('/api/local'.length) + url.search;
     const argumentsForTool = method === 'GET' ? {path} : {method, path, ...(body === undefined ? {} : {body})};
-    const reply = await this.rpc('tools/call', {name: method === 'GET' ? 'research_ui_read' : 'research_ui_request', arguments: argumentsForTool}, url.pathname.endsWith('/pdf') ? 40000 : 20000);
+    const reply = await this.rpc('tools/call', {name: method === 'GET' ? 'research_ui_read' : 'research_ui_request', arguments: argumentsForTool}, url.pathname.endsWith('/pdf') ? 100000 : 20000);
     const result = toolValue(reply.value);
     if (!Number.isInteger(result.status) || typeof result.content_type !== 'string') throw new Error('研究服务响应不完整。');
     let payload: BodyInit | null;
-    if (result.encoding === 'base64') payload = Uint8Array.from(atob(result.body), char => char.charCodeAt(0));
-    else payload = result.content_type.includes('application/json') ? JSON.stringify(result.body) : String(result.body ?? '');
+    if (result.encoding === 'base64') {
+      const decoded = atob(result.body);
+      const bytes = new Uint8Array(decoded.length);
+      for (let index = 0; index < decoded.length; index++) bytes[index] = decoded.charCodeAt(index);
+      payload = bytes;
+    } else payload = result.content_type.includes('application/json') ? JSON.stringify(result.body) : String(result.body ?? '');
     return new Response(payload, {status: result.status, headers: {'Content-Type': result.content_type}});
   }
   private current(reference: SavedDraftReference) {

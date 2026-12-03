@@ -41,7 +41,8 @@ async def verify(a, images):
 
     a.native.run = held
     from research_service.native_research import NativePlan, NativeStart
-    from research_service.source_images import candidates, cache_dir
+    from research_service.source_images import candidates, cache_dir, image_candidate
+    from research_service.native_images import NativeImages
     plan = a.native.create_plan(NativePlan(query='图片离线测试', outline=['图片出处'], sources=['web']))
     task = await a.native.start(plan['plan_id'], NativeStart(expected_hash=plan['plan_hash'], idempotency_key=uuid.uuid4().hex, model='fixture', confirmed=True))
     await a.native.cancel(task['task_id'])
@@ -52,6 +53,18 @@ async def verify(a, images):
     template = BeautifulSoup('<main><img data-src="/hero_{width}x.jpg"><img data-src="/hero_%7Bwidth%7Dx.jpg">'
                              '<img data-src="/kit_{width}x.jpg" srcset="/kit_800x.jpg 800w"></main>', 'html.parser')
     assert [asset['url'] for asset in candidates(template, source_url, document_id)] == ['https://example.org/kit_800x.jpg']
+    chrome = BeautifulSoup('<main><img src="/jiucuo.png"><div class="site-logo"><img src="/unlabelled.png"></div>'
+                           '<figure><img src="/silicone.png" alt="silicone pad"></figure></main>', 'html.parser')
+    assert [asset['url'] for asset in candidates(chrome, source_url, document_id)] == ['https://example.org/silicone.png']
+    stale = image_candidate(document_id, source_url, 'https://example.org/jiucuo.png', 'page_figure')
+    bili = {'platform': 'bilibili', 'original_id': 'BV1234567890', 'content': 'saved description',
+            'url': 'https://www.bilibili.com/video/BV1234567890', 'thumbnail_url': 'http://i0.hdslb.com/bfs/archive/cover.jpg'}
+    saved_sources = [{'url': source_url, 'document_id': document_id, 'platform': 'web', 'content': 'saved page', 'image_candidates': [stale]},
+                     bili, {**bili, 'thumbnail_url': 'https://i0.hdslb.com.example.org/untrusted.jpg'},
+                     {**bili, 'url': 'https://www.bilibili.com/video/BV0987654321'}]
+    observed = NativeImages.candidates({'sources': saved_sources})
+    assert [(asset['url'], asset['kind'], asset['visual_analysis']) for asset in observed] == [
+        ('https://i0.hdslb.com/bfs/archive/cover.jpg', 'video_cover', False)]
     task.update(status='completed', report='UNCHANGED_REPORT', sources=[{'url': source_url, 'representative_url': source_url, 'document_id': document_id, 'platform': 'web', 'read_depth': 'page_text', 'content': 'saved evidence', 'image_candidates': discovered}])
     a.native.save(task)
     original = copy.deepcopy(a.native.get(task['task_id']))

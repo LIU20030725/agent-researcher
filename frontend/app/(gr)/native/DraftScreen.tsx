@@ -1,17 +1,20 @@
 'use client';
-import {researchHostApp, useResearchHostApp, navigateResearch} from '@/lib/research/hostApp';
+import {researchHostApp, navigateResearch} from '@/lib/research/hostApp';
+import {useResearchHostApp} from '@/lib/research/useResearchHostApp';
 import Link from 'next/link';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {api} from '@/lib/research/local';
 import {DraftOptions, DraftRequestError, NativeDraft, draftRequest, nativeIdPattern, nativeModes} from '@/lib/research/nativeDraft';
 import {nodeHref, taskHref} from '@/lib/research/nativeProjects';
 import ResearchOutline from './ResearchOutline';
+import ParallelAgents from './ParallelAgents';
 import DraftConversation from './DraftConversation';
 import PatentMaterials from './PatentMaterials';
 import PlatformPicker from './PlatformPicker';
 import ResearchDialog from './ResearchDialog';
 import ScopeOptions from './ScopeOptions';
 import RoleOptions, {RolePreparation} from './RoleOptions';
+import LeafModelPool from './LeafModelPool';
 import {nativePlatformName} from '@/lib/research/nativePresentation';
 import {platformLaunchReadiness, platformPlanReadiness, useNativePlatformInventory} from '@/lib/research/nativePlatforms';
 import {useResearchRelay} from '../_components/ResearchRelay';
@@ -19,7 +22,7 @@ import {relayAttempt, relayResultLabel, retryRelayDraft, sendRelayDraft} from '@
 import {openPlatformSettings, useSettingsTab} from '../_components/preferences';
 
 const input = 'mt-2 w-full border border-ink/25 bg-paper-hi px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50';
-const optionFields = ['sources', 'source_domains', 'report_type', 'region', 'date_from', 'date_to'];
+const optionFields = ['sources', 'source_domains', 'report_type', 'region', 'date_from', 'date_to', 'include_visuals', 'max_parallel_agents'];
 const fieldNames: Record<string, string> = {query: '研究问题', outline: '研究提纲', sources: '资料来源'};
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const errorText = (e: unknown) => e instanceof Error ? e.message : '请求未完成，请重试。';
@@ -32,6 +35,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const [conflict, setConflict] = useState(false), [edit, setEdit] = useState(0);
   const [provider, setProvider] = useState<'codex' | 'api'>('codex'), [model, setModel] = useState('');
   const [models, setModels] = useState<{id: string; display_name: string}[]>([]);
+  const [leafModels, setLeafModels] = useState<string[]>([]);
   const [authenticated, setAuthenticated] = useState(false), [connectionLoaded, setConnectionLoaded] = useState(false);
   const [apiStatus, setApiStatus] = useState<{model?: string; credential_present?: boolean} | null>(null);
   const [attempt, setAttempt] = useState<NonNullable<NativeDraft['launch']>['request'] | null>(null);
@@ -226,7 +230,8 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
           if (original.expected_version !== row.version || original.expected_hash !== row.plan_hash || !nativeIdPattern.test(original.idempotency_key) || !['codex', 'api'].includes(original.provider) || typeof original.model !== 'string' || original.confirmed !== true) throw Error('本机确认记录无效，请重新载入最新方案。');
           request = original;
         } else {
-          request = {expected_version: row.version, expected_hash: row.plan_hash, idempotency_key: crypto.randomUUID().replace(/-/g, ''), provider, model: selectedModel, confirmed: true};
+          request = {expected_version: row.version, expected_hash: row.plan_hash, idempotency_key: crypto.randomUUID().replace(/-/g, ''), provider, model: selectedModel, confirmed: true,
+            ...(canChooseLeafModels && leafModels.length ? {leaf_models: leafModels} : {})};
           localStorage.setItem(storageKey, JSON.stringify(request));
         }
       }
@@ -242,6 +247,8 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   }
 
   const plan = draft ? {...draft.plan, ...pending} : null;
+  const canChooseLeafModels = provider === 'codex' && !draft?.continuation?.retrieval
+    && (plan?.report_type === 'detailed_report' || plan?.report_type === 'deep');
   const dirty = Object.keys(pending).length > 0;
   useEffect(() => {onNavigationLock?.(dirty || saving || launching); return () => onNavigationLock?.(false);}, [dirty,saving,launching,onNavigationLock]);
   const locked = draft?.manual_fields.filter(f => optionFields.includes(f)) || [];
@@ -331,7 +338,9 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
                 {showConversation ? '可在对话中按所选角色复核当前提纲。' : '可发送给 Codex，按所选角色复核当前提纲。'}
               </p>}
             </div>
-            <div className="flex flex-wrap items-center gap-3"><span className="w-10 text-xs text-ink/55">深度</span><div className="flex flex-wrap gap-2">{Object.entries(nativeModes).map(([value,label]) => <button key={value} type="button" disabled={launching} aria-pressed={plan.report_type === value} onClick={() => change('report_type', value)} className={'rounded-sm border px-3 py-1.5 text-xs disabled:opacity-40 ' + (plan.report_type === value ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20')}>{label}</button>)}</div></div>
+            <div className="flex flex-wrap items-center gap-3"><span className="w-10 text-xs text-ink/55">深度</span><div className="flex flex-wrap gap-2">{Object.entries(nativeModes).map(([value,label]) => <button key={value} type="button" disabled={launching} aria-pressed={plan.report_type === value} onClick={() => changeOptions({report_type: value, ...(value === 'detailed_report' && (plan.max_parallel_agents || 0) > 5 ? {max_parallel_agents: 5} : {})})} className={'rounded-sm border px-3 py-1.5 text-xs disabled:opacity-40 ' + (plan.report_type === value ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20')}>{label}</button>)}</div></div>
+            <ParallelAgents reportType={plan.report_type} value={plan.max_parallel_agents} disabled={launching} onChange={value => change('max_parallel_agents', value)}/>
+            <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={plan.include_visuals !== false} disabled={launching} onChange={event => change('include_visuals', event.target.checked)}/>自动添加来源配图或对比图</label>
             <div className="flex flex-wrap items-start gap-3">
               <span className="w-10 pt-2 text-xs text-ink/65">平台</span>
               <div className="min-w-0 flex-1 pt-1 text-xs leading-relaxed text-ink/75">
@@ -351,7 +360,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
             </div>
             <ScopeOptions value={plan} disabled={launching} onChange={changeOptions}/>
           </div>
-          <details className="mt-6 border-t border-ink/15 pt-4 text-xs text-ink/60"><summary className="cursor-pointer">{(confirmation?.provider || provider) === 'api' ? 'API' : 'Codex'} · {confirmation?.model || selectedModel || '模型待配置'}</summary><div className="mt-4">{confirmation ? <p>已确认模型：{confirmation.model}</p> : provider === 'codex' ? <label className="block">Codex 模型<select className={input} value={model} disabled={launching || !authenticated} onChange={e => setModel(e.target.value)}><option value="">{connectionLoaded ? '请选择模型' : '正在检查连接…'}</option>{models.map(m => <option key={m.id} value={m.id}>{m.display_name}</option>)}</select>{connectionLoaded && !authenticated && <span className="mt-2 block text-rubric">请先在本机登录 Codex 的 ChatGPT 授权。</span>}</label> : <p>{apiStatus?.credential_present ? '使用本机已配置 API，产生模型 token 费用。' : '本机 API 配置或凭据不可用。'}</p>}{locked.length > 0 && <button type="button" disabled={saving || dirty || launching || conflict || !!saveError} onClick={releaseOptions} className="mt-4 underline underline-offset-4 disabled:opacity-40">允许对话调整手动选项</button>}</div></details>
+          <details className="mt-6 border-t border-ink/15 pt-4 text-xs text-ink/60"><summary className="cursor-pointer">{(confirmation?.provider || provider) === 'api' ? 'API' : 'Codex'} · {confirmation?.model || selectedModel || '模型待配置'}</summary><div className="mt-4">{confirmation ? <><p>主笔模型：{confirmation.model}</p>{!!confirmation.leaf_models?.length && <p>子题模型池：{confirmation.leaf_models.join('、')}</p>}</> : provider === 'codex' ? <label className="block">主笔模型<select className={input} value={model} disabled={launching || !authenticated} onChange={e => setModel(e.target.value)}><option value="">{connectionLoaded ? '请选择模型' : '正在检查连接…'}</option>{models.map(m => <option key={m.id} value={m.id}>{m.display_name}</option>)}</select>{connectionLoaded && !authenticated && <span className="mt-2 block text-rubric">请先在本机登录 Codex 的 ChatGPT 授权。</span>}</label> : <p>{apiStatus?.credential_present ? '使用本机已配置 API，产生模型 token 费用。' : '本机 API 配置或凭据不可用。'}</p>}{!confirmation && canChooseLeafModels && authenticated && <LeafModelPool models={models} value={leafModels} disabled={launching} onChange={setLeafModels}/>} {locked.length > 0 && <button type="button" disabled={saving || dirty || launching || conflict || !!saveError} onClick={releaseOptions} className="mt-4 underline underline-offset-4 disabled:opacity-40">允许对话调整手动选项</button>}</div></details>
           {!!draft.context?.inputs.length && <details className="mt-4 text-xs text-ink/60"><summary className="cursor-pointer">{draft.context.kind === 'summary' ? '采用的子报告' : '沿用的资料'}</summary><ul className="mt-3 space-y-2">{draft.context.inputs.map(item => <li key={item.task_id}><Link className="underline underline-offset-4" href={draft.node && item.node_id ? taskHref(item.task_id, {root_id: draft.node.root_id, node_id: item.node_id}) : '/native?task_id=' + item.task_id}>{item.node_version ? '报告版本 ' + item.node_version : '先前研究'}</Link> · {item.source_count} 条来源</li>)}</ul></details>}
           <div ref={importTarget}><PatentMaterials draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || conversationActive} onApplied={syncConversation} onBusy={setMaterialsBusy}/></div>
           {continuation && <section aria-label="本次续跑范围" className="mt-5 border-l-2 border-rubric/40 pl-3 text-xs text-ink/70">
@@ -361,7 +370,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
               <li key={JSON.stringify([item.platform, item.query])}>{nativePlatformName(item.platform)} · {item.query}</li>)}</ul>}
             {invalidContinuation && <p className="mt-2 text-rubric">当前方案与续跑范围冲突。请回到上一研究任务，重新选择续跑范围。</p>}
           </section>}
-          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-ink/20 pt-5"><p className="min-w-0 flex-1 text-xs text-ink/55">{dirty && !saveError && !conflict ? '正在保存选项…' : conversationActive ? '正在整理方案…' : !plan.outline.length ? '待对话形成提纲' : !plan.sources.length ? '选择至少一个平台后可开始调研' : !connected && !confirmation ? '请配置模型连接' : nativeModes[plan.report_type] + '调研 · ' + plan.sources.length + ' 个平台'}</p>{draft.launch?.task_id && !dirty ? <Link className="gr-btn" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看研究</Link> : <button type="button" className="gr-btn disabled:opacity-40" disabled={cannotStart} onClick={start}>{launching ? '正在开始…' : confirmation ? '重试原确认请求' : platformPreflight.buttonLabel}</button>}{!confirmation && platformPreflight.message && <p role="status" className="basis-full text-xs leading-relaxed text-ink/70">{platformPreflight.message}</p>}</div>
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-ink/20 pt-5"><p className="min-w-0 flex-1 text-xs text-ink/55">{dirty && !saveError && !conflict ? '正在保存选项…' : conversationActive ? '正在整理方案…' : !plan.outline.length ? '待对话形成提纲' : !plan.sources.length ? '选择至少一个平台后可开始调研' : !connected && !confirmation ? '请配置模型连接' : nativeModes[plan.report_type] + ' · ' + plan.sources.length + ' 个平台'}</p>{draft.launch?.task_id && !dirty ? <Link className="gr-btn" href={draft.node ? taskHref(draft.launch.task_id, draft.node) : '/native?task_id=' + draft.launch.task_id}>查看研究</Link> : <button type="button" className="gr-btn disabled:opacity-40" disabled={cannotStart} onClick={start}>{launching ? '正在开始…' : confirmation ? '重试原确认请求' : platformPreflight.buttonLabel}</button>}{!confirmation && platformPreflight.message && <p role="status" className="basis-full text-xs leading-relaxed text-ink/70">{platformPreflight.message}</p>}</div>
         </section>
       </div>
       <ResearchDialog open={platformsOpen} title="选择平台" onClose={() => setPlatformsOpen(false)}

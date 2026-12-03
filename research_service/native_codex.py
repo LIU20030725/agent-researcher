@@ -113,6 +113,11 @@ class NativeCodex(AppServer):
             'cwd': self.directory.name, 'ephemeral': True, 'approvalPolicy': 'never', 'sandbox': 'read-only',
             'config': isolated, 'environments': [], 'selectedCapabilityRoots': [], 'dynamicTools': [],
             'allowProviderModelFallback': False})
+        actual_model = thread.get('model')
+        if getattr(self, 'enforce_model_selection', False) and actual_model != model:
+            self.event('leaf_model_routing_rejected', model=model, actual_model=actual_model,
+                       reason_code='native_model_unavailable')
+            raise CodexError('native_model_unavailable')
         thread_id = thread['thread']['id']
         tools = await self.rpc('mcpServerStatus/list', {'threadId': thread_id, 'limit': 100})
         if tools.get('nextCursor') or not isinstance(tools.get('data'), list) or any(x.get('tools') for x in tools['data']):
@@ -123,7 +128,8 @@ class NativeCodex(AppServer):
             if search else {'type': 'object', 'additionalProperties': False, 'required': ['text'], 'properties': {'text': {'type': 'string'}}})
         if getattr(self, 'dispatch_gate', None):
             await self.dispatch_gate.wait()
-        self.event('model_started', purpose='web_search' if search else 'gptr_completion', model=model)
+        self.event('model_started', purpose='web_search' if search else 'gptr_completion', model=model,
+                   **({'actual_model': actual_model} if getattr(self, 'enforce_model_selection', False) else {}))
         started = await self.rpc('turn/start', {'threadId': thread_id, 'environments': [], 'outputSchema': schema,
             'input': [{'type': 'text', 'text': prompt, 'text_elements': []}]})
         turn_id = started['turn']['id']

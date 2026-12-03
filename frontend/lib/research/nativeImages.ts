@@ -2,7 +2,7 @@ import {researchFetch} from '@/lib/research/hostApp';
 import {NativeSource, publicSourceUrl} from './nativeEvidence';
 import {MAX_IMAGE_BYTES} from './imageProxy';
 export type NativeImageCandidate = {asset_id: string; document_id: string; source_url: string; url: string; caption: string; status: string; visual_analysis: false};
-export type NativeImageRequest = {image_request_id: string; task_id: string; asset_id: string; status: string; source_url: string; caption: string; visual_analysis: false; content_path: string | null; candidate: NativeImageCandidate; sha256?: string; mime_type?: string; width?: number; height?: number; bytes?: number; error?: string | null; outcome_unknown?: boolean};
+export type NativeImageRequest = {image_request_id: string; task_id: string; asset_id: string; status: string; source_url: string; caption: string; visual_analysis: false; content_path: string | null; candidate: NativeImageCandidate; sha256?: string; mime_type?: string; width?: number; height?: number; bytes?: number; error?: string | null; outcome_unknown?: boolean; origin?: 'report_automatic'};
 export type NativeImageInventory = {candidates: NativeImageCandidate[]; requests: NativeImageRequest[]};
 export type CachedNativeImage = NativeImageRequest & {localUrl: string; sourceTitle: string};
 const id = (value: unknown, length: number) => typeof value === 'string' && new RegExp('^[a-f0-9]{' + length + '}$').test(value);

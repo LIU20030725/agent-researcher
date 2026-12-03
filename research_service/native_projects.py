@@ -366,7 +366,9 @@ class NativeProjects:
                 if request.category_id:
                     raise NativeConflict('Child nodes inherit the root category.')
                 base = self._base(parent['node_id'], request.base_task_id)
-                plan = {key: base['plan'].get(key) for key in ('report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains')}
+                plan = {key: base['plan'].get(key) for key in ('report_type', 'sources', 'date_from', 'date_to', 'region', 'language', 'source_domains', 'max_parallel_agents')}
+                if 'include_visuals' in base['plan']:
+                    plan['include_visuals'] = base['plan']['include_visuals']
                 manual = self._manual(base, set(plan))
                 self._protect_inherited(base, request.plan, manual)
                 metadata = {'kind': 'child', 'context': {'kind': 'inherited', 'inputs': [self._snapshot(parent['node_id'], base, include_report=False)]}}
@@ -640,7 +642,7 @@ class NativeProjects:
             if 'query' in request.patch and request.patch['query'] != base['plan']['query']:
                 raise NativeConflict('A summary is a new version of the same research question.')
             manual = self._manual(base, {'report_type', 'sources', 'date_from', 'date_to', 'region', 'language',
-                                         'source_domains', 'hard_conditions', 'exclusions', 'research_role', 'role_focus'})
+                                         'source_domains', 'hard_conditions', 'exclusions', 'research_role', 'role_focus', 'include_visuals', 'max_parallel_agents'})
             self._protect_inherited(base, request.patch, manual)
             draft = self._new_draft(node_id, {**base['plan'], **request.patch}, metadata, manual, based_on=self._draft_for_task(base))
             return {'node': self._summary(node), 'draft': draft, 'summary': metadata}

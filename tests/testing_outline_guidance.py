@@ -73,6 +73,8 @@ async def writers(rules):
         for mode in modes:
             await asyncio.wait_for(case(mode), 30)
             prompt = ctx['write_prompt']
+            assert '不要默认附草稿、模式命中清单或自评分' in prompt, mode
+            assert '中文研究报告编校规范' in prompt, mode
             assert rules in prompt, mode
             assert 'the saved user-confirmed outline takes precedence' in prompt, mode
             assert 'Do not change its titles, hierarchy or order' in prompt, mode

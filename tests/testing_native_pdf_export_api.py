@@ -35,8 +35,9 @@ async def verify(a):
     record={'image_request_id':image_id,'task_id':task_id,'asset_id':asset,'candidate':candidate,'status':'cached','sha256':digest,'created_at':'fixture'}
     with a.store.db:a.store.db.execute('INSERT INTO native_image_requests VALUES (?,?,?,?,?)',(image_id,uuid.uuid4().hex,task_id,asset,json.dumps(record)))
     seen=[]
-    async def renderer(report,title,sources,images=()):
-        seen.append({'report':report,'title':title,'sources':sources,'images':images});return b'%PDF-fixture'
+    async def renderer(report,title,sources,images=(),*,visuals=(),language='chinese',report_type='research_report'):
+        seen.append({'report':report,'title':title,'sources':sources,'images':images,
+                     'visuals':visuals,'language':language,'report_type':report_type});return b'%PDF-fixture'
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a.app),base_url='http://testserver') as client:
         endpoint='/api/native/tasks/'+task_id+'/pdf';body={'expected_report_hash':report_hash(report)}
         with patch.object(runner,'render_saved_pdf',renderer):
@@ -46,6 +47,8 @@ async def verify(a):
             assert result.headers['cache-control']=='no-store' and task_id in result.headers['content-disposition']
             assert seen[-1]['report']==report and seen[-1]['images'][0]['source_url']==alias
             assert seen[-1]['images'][0]['data']==data
+            assert not seen[-1]['visuals'] and seen[-1]['language']=='chinese'
+            assert seen[-1]['report_type']=='research_report'
             assert (await client.post(endpoint,json={**body,'report':'attacker replacement'})).status_code==422
             assert (await client.post(endpoint,json={'expected_report_hash':'0'*64})).status_code==409
             assert len(seen)==1

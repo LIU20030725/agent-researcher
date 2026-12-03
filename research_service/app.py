@@ -608,6 +608,8 @@ async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
     from .native_pdf_runner import render_saved_pdf
     task = native.get(task_id)
     report = task.get('report', '')
+    if task.get('visual_completion_pending'):
+        raise HTTPException(409, 'Report visuals are still being prepared.')
     if not report.strip():
         raise HTTPException(409, 'A saved report is required.')
     if report_hash(report) != body.expected_report_hash:
@@ -621,7 +623,7 @@ async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
         current_candidate = current_candidates.get(record.get('asset_id'))
         if not current_candidate or any(candidate.get(key) != current_candidate.get(key) for key in ('asset_id', 'url', 'source_url', 'document_id')):
             continue
-        if record.get('status') != 'cached' or candidate.get('source_url') not in known_urls or record.get('asset_id') in seen:
+        if record.get('status') != 'cached' or record.get('origin') == 'report_automatic' or candidate.get('source_url') not in known_urls or record.get('asset_id') in seen:
             continue
         try:
             data = native_images.content(record['image_request_id'])
@@ -639,7 +641,7 @@ async def native_task_pdf(task_id: TaskId, body: NativePDFRequest):
         if visuals:
             images = []  # An explicit visual edition selects its figures; do not append a second cache gallery.
         data = await render_saved_pdf(report, task['plan']['query'], task['sources'], images, visuals=visuals,
-                                      language=task['plan'].get('language', 'chinese'))
+                                      language=task['plan'].get('language', 'chinese'), report_type=task['plan'].get('report_type', 'research_report'))
     except PDFExportError as exc:
         raise HTTPException(422, str(exc)) from None
     return Response(data, media_type='application/pdf', headers={'Content-Disposition': f'attachment; filename="research-{task_id}.pdf"',

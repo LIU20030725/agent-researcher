@@ -115,6 +115,16 @@ class UiApiTests(unittest.TestCase):
         self.assertTrue(any(isinstance(h, api.NoRedirect) for h in handlers))
         self.assertTrue(any(isinstance(h, api.ProxyHandler) and h.proxies == {} for h in handlers))
 
+    def test_saved_pdf_export_uses_extended_transport_limit(self):
+        module = types.ModuleType('research_service.mcp_server')
+        module.service_base = lambda: 'http://127.0.0.1:8774'
+        payload = b'%PDF-' + b'0' * (32 * 1024 * 1024)
+        opener = types.SimpleNamespace(open=lambda request, timeout: Response(payload, content_type='application/pdf'))
+        with patch.dict(sys.modules, {'research_service.mcp_server': module}), \
+                patch.object(api, 'build_opener', return_value=opener):
+            result = api.ui_request('POST', f'/api/native/tasks/{NODE}/pdf', {})
+            self.assertEqual(len(result['body']), 4 * ((len(payload) + 2) // 3))
+
     def test_unavailable_returns_error_without_retry(self):
         module = types.ModuleType('research_service.mcp_server')
         module.service_base = lambda: 'http://127.0.0.1:8774'

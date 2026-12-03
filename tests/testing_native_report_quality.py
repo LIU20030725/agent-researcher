@@ -12,7 +12,7 @@ from offline_transport_guard import deny_external_network
 from research_service.native_report_citations import citation_reference, resolve_report_citations
 from research_service.native_report_quality import assess_report_quality
 from research_service.native_research import plan_hash
-from testing_phase1_worker import Client, Web, ctx, execute
+from testing_phase1_worker import Client, Web, ctx, execute, long_fixture_report
 
 
 SOURCE = 'https://example.org/spec'
@@ -295,36 +295,45 @@ The experiment gives a qualitative result [1]({SOURCE}).
             await self._run_worker('web_dynamic', OutOfScopeWriter, research_context=context, context_hash=plan_hash(context))
         self.assertFalse(any(event['event'] == 'report' for event in ctx['events']))
 
-    async def test_detailed_reuses_intro_turn_after_existing_chapters(self):
-        stages = []
-        chapter_source = []
+    async def test_detailed_writes_one_report_after_leaf_evidence_collection(self):
+        writes = []
 
         class DetailedWriter(Client):
             async def complete(self, model, prompt, search=False):
-                if not search and 'Prepare a detailed report introduction' in prompt:
-                    stages.append('brief')
-                    if 'CHAPTER_EVIDENCE_SENTINEL' not in prompt or '**适用条件或缺口**' not in prompt:
-                        raise AssertionError('detailed introduction did not get completed chapter context and brief contract')
-                    return LEAD.replace(ALIAS, ctx['successful_urls'][0])
-                if not search and 'construct a detailed report on the subtopic:' in prompt:
-                    stages.append('chapter')
-                    chapter_source.extend(url for url in ctx['successful_urls'] if citation_reference(url) in prompt)
-                    if not chapter_source:
-                        raise AssertionError('detailed writer did not receive a source citation reference')
-                    return '## 比较结果\n\nCHAPTER_EVIDENCE_SENTINEL [原文](' + citation_reference(chapter_source[0]) + ')'
+                if not search and 'Write a research report in ' in prompt:
+                    writes.append(prompt)
+                    source = citation_reference(ctx['successful_urls'][0])
+                    assert source in prompt and '**适用条件或缺口**' in prompt and 'Evidence for leaf 1' in prompt
+                    body = long_fixture_report(['比较结果'], source).split('\n## 比较结果', 1)[1]
+                    return LEAD.replace(ALIAS, source) + '\n## 比较结果' + body
                 return await super().complete(model, prompt, search)
 
         result = await self._run_worker('detailed', DetailedWriter)
-        self.assertEqual(stages, ['chapter', 'brief'])
-        self.assertIn('CHAPTER_EVIDENCE_SENTINEL', result['report'])
+        self.assertEqual(len(writes), 1)
         self.assertNotIn('research-source:', result['report'])
         report_event = next(event for event in ctx['events'] if event['event'] == 'report')
         self.assertEqual(report_event['quality']['status'], 'checked')
-        self.assertEqual(report_event['quality']['cited_source_urls'], list(dict.fromkeys([ctx['successful_urls'][0], chapter_source[0]])))
-        self.assertTrue(any(event.get('origin') == 'gptr_detailed_subtopic' for event in ctx['events']))
+        self.assertTrue(report_event['quality']['prose_length']['met'])
+        self.assertTrue(any(event.get('origin') == 'native_outline_leaf' for event in ctx['events']))
+        self.assertFalse(any(event['event'] == 'research_branch_fragment' for event in ctx['events']))
+
+    async def test_short_detailed_report_keeps_a_cited_fragment_after_one_revision(self):
+        attempts = []
+
+        class ShortWriter(Client):
+            async def complete(self, model, prompt, search=False):
+                if not search and ('Write a research report in ' in prompt or 'Revise the draft' in prompt):
+                    attempts.append(prompt)
+                    return LEAD.replace(ALIAS, citation_reference(ctx['successful_urls'][0])) + '\n## 比较结果\n\n资料仅覆盖额定工况。'
+                return await super().complete(model, prompt, search)
+
+        with self.assertRaisesRegex(ValueError, 'report_prose_length_below_minimum'):
+            await self._run_worker('detailed', ShortWriter)
+        self.assertEqual(len(attempts), 2)
+        self.assertFalse(any(event['event'] == 'report' for event in ctx['events']))
         fragment = next(event for event in ctx['events'] if event['event'] == 'research_branch_fragment')
-        self.assertNotIn('research-source:', fragment['markdown'])
-        self.assertIn(chapter_source[0], fragment['markdown'])
+        self.assertFalse(fragment['final_report'])
+        self.assertIn(ctx['successful_urls'][0], fragment['markdown'])
 
 
 if __name__ == '__main__':

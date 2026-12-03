@@ -25,8 +25,9 @@ function CachedImage({src, ...props}: React.ImgHTMLAttributes<HTMLImageElement>)
 }
 export type ImagePanelTarget = {sourceIndex?: number};
 
-export default function NativeSourceImages({taskId, planHash, sources, onImages, inlineImageIds = [], hideGallery = false, target, chapters = [], sourceChapters, onAttach, onChapter}: {
+export default function NativeSourceImages({taskId, planHash, sources, onImages, onCandidateSources, inlineImageIds = [], hideGallery = false, target, chapters = [], sourceChapters, onAttach, onChapter}: {
   taskId: string; planHash: string; sources: NativeSource[]; onImages: (images: CachedNativeImage[]) => void;
+  onCandidateSources: (sourceIndices: Set<number>) => void;
   inlineImageIds?: string[]; hideGallery?: boolean; target?: ImagePanelTarget;
   chapters?: NativeHeading[]; sourceChapters?: Map<number, Set<string>>;
   onAttach?: (image: CachedNativeImage, chapterId: string) => Promise<NativeHeading>;
@@ -42,7 +43,7 @@ export default function NativeSourceImages({taskId, planHash, sources, onImages,
   function closeImage() {setLightbox(null); opener.current?.focus();}
   const candidates = useMemo(() => boundImageCandidates(sources, inventory), [sources, inventory]);
   const cached = useMemo(() => cachedNativeImages(taskId, sources, inventory), [taskId, sources, inventory]);
-  const displayCached = hideGallery ? [] : cached.filter(image => !inlineImageIds.includes(image.image_request_id));
+  const displayCached = hideGallery ? [] : cached.filter(image => image.origin !== 'report_automatic' && !inlineImageIds.includes(image.image_request_id));
   const findSource = useMemo(() => sourceLookup(sources), [sources]);
   const shownCandidates = filteredSource === undefined ? candidates : candidates.filter(candidate => findSource(candidate.source_url) === filteredSource);
   useEffect(() => {
@@ -52,6 +53,13 @@ export default function NativeSourceImages({taskId, planHash, sources, onImages,
     summary.current?.focus();
   }, [target]);
   useEffect(() => {callback.current(cached);}, [cached]);
+  useEffect(() => {
+    const indices = candidates.flatMap(candidate => {
+      const index = findSource(candidate.source_url);
+      return index === undefined ? [] : [index];
+    });
+    onCandidateSources(new Set(indices));
+  }, [candidates, findSource, onCandidateSources]);
   useEffect(() => {
     let disposed = false, reading = false;
     async function load() {if (reading) return; reading = true; try {const result = await nativeImageRequest<NativeImageInventory>('/tasks/' + taskId + '/images'); if (!disposed) {setInventory(result); setInventoryError('');}} catch (e) {if (!disposed) setInventoryError(e instanceof Error ? e.message : '图片记录暂不可读取。');} finally {reading = false;}}
@@ -82,11 +90,12 @@ export default function NativeSourceImages({taskId, planHash, sources, onImages,
     } catch (e) {setError(e instanceof Error ? e.message : '报告配图暂未保存。');}
     finally {lock.current = false; setBusy(false);}
   }
+  if (!candidates.length && !inventoryError) return null;
   return <section aria-label="来源图片" className="mt-8 border-t border-ink/20 pt-5">
-    {!!displayCached.length && <><h3 className="font-display text-xl">来源图片</h3><div className="mt-5 grid gap-6 sm:grid-cols-2">{displayCached.map((image, index) => <figure key={image.image_request_id}><button type="button" className="block w-full border border-ink/15 bg-paper-hi p-2" onClick={event => {opener.current = event.currentTarget; setLightbox(image);}} aria-label={'放大来源图片 ' + (index + 1)}><CachedImage src={image.localUrl} alt={image.caption || '已缓存的来源图片'} loading="lazy" onError={() => setError('图片缓存暂不可读取，请刷新记录。')} className="max-h-72 w-full object-contain"/></button><figcaption className="mt-3 text-xs leading-relaxed text-ink/60">图 {index + 1} · {image.caption || '来源未提供说明'}<br/><a href={image.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{image.sourceTitle}</a><span className="mt-1 block text-[10px] text-ink/45">来源配图 · 未进行视觉核实</span></figcaption></figure>)}</div></>}
+    {!!displayCached.length && <><h3 className="font-display text-xl">来源图片</h3><div className="mt-5 grid gap-6 sm:grid-cols-2">{displayCached.map((image, index) => <figure key={image.image_request_id}><button type="button" className="block w-full border border-ink/15 bg-paper-hi p-2" onClick={event => {opener.current = event.currentTarget; setLightbox(image);}} aria-label={'放大来源图片 ' + (index + 1)}><CachedImage src={image.localUrl} alt={image.caption || '已缓存的来源图片'} loading="lazy" onError={() => setError('图片缓存暂不可读取，请刷新记录。')} className="max-h-72 w-full object-contain"/></button><figcaption className="mt-3 text-xs leading-relaxed text-ink/60">图 {index + 1} · {image.caption}<br/><a href={image.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{image.sourceTitle}</a></figcaption></figure>)}</div></>}
     <details ref={details} className="mt-4 text-sm">
-      <summary ref={summary} className="cursor-pointer">来源配图 · {cached.length} 张已缓存 / {candidates.length} 条候选</summary>
-      <p className="mt-3 text-xs text-ink/65">候选来自已读取网页。点击读取并缓存会向该图片地址发起一次请求。</p>
+      <summary ref={summary} className="cursor-pointer">来源配图{candidates.length ? ` · ${cached.length} 张已缓存 / ${candidates.length} 条候选` : ''}</summary>
+      {!!candidates.length && <p className="mt-3 text-xs text-ink/65">候选来自已读取网页。点击读取并缓存会向该图片地址发起一次请求。</p>}
       {filteredSource !== undefined && <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
         <span className="min-w-0 break-words">{sources[filteredSource]?.title || sources[filteredSource]?.url}</span>
         <button type="button" className="min-h-9 text-rubric underline underline-offset-4" onClick={() => setFilteredSource(undefined)}>显示全部来源</button>
@@ -96,7 +105,6 @@ export default function NativeSourceImages({taskId, planHash, sources, onImages,
         <p role="status">已插入报告章节「{attachedChapter.displayText || attachedChapter.text}」。</p>
         <button type="button" className="min-h-9 text-rubric underline underline-offset-4" onClick={() => onChapter?.(attachedChapter.id)}>查看章节</button>
       </div>}
-      {!shownCandidates.length && <p role="status" className="mt-4 text-xs text-ink/65">{filteredSource === undefined ? '此任务没有保存可读取的图片候选。' : '这个来源没有保存可读取的图片候选。'}</p>}
       <ul className="mt-4 space-y-4">{shownCandidates.map(candidate => {
         const latest = inventory.requests.findLast(record => record.asset_id === candidate.asset_id);
         const image = cached.find(item => item.asset_id === candidate.asset_id);

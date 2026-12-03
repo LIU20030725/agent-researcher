@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
 import ProjectLibrary from '../app/(gr)/native/ProjectLibrary';
 import ProjectScreen from '../app/(gr)/native/ProjectScreen';
@@ -9,7 +9,6 @@ import {TopBar} from '../app/(gr)/_components/ui';
 import {SettingsDialog} from '../app/(gr)/_components/Settings';
 import {ResearchAppBridge} from './bridge';
 import {useRoute} from './router';
-import {useResearchHostApp} from '../lib/research/hostApp';
 
 const host = new ResearchAppBridge();
 window.agentResearcherHostApp = host;
@@ -32,7 +31,7 @@ function Screen() {
   return <main className="mx-auto max-w-3xl p-8"><p role="alert">此研究页面不存在。</p><button className="gr-btn mt-5" onClick={() => host.navigate('/native/projects')}>返回项目库</button></main>;
 }
 function App() {
-  const connection = useResearchHostApp();
+  const connection = useSyncExternalStore(host.subscribe, host.snapshot);
   const [error, setError] = useState('');
   useEffect(() => {
     const external = (event: MouseEvent) => {
