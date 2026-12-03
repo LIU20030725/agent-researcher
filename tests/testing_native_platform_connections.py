@@ -40,7 +40,8 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.root = Path(temp.name)
         self.env = patch.dict(os.environ, {key: '' for key in (
             'RESEARCH_GITHUB_TOKEN_FILE', 'RESEARCH_DOUYIN_OFFICIAL_CONFIG', 'RESEARCH_EPO_OPS_CONFIG',
-            'RESEARCH_MEDIACRAWLER_CONFIG', 'RESEARCH_X_ACCOUNTS_DB', 'PATENTS_PUBLIC_ENABLED', 'PATENTS_PUBLIC_PROXY',
+            'RESEARCH_MEDIACRAWLER_CONFIG', 'RESEARCH_X_ACCOUNTS_DB', 'RESEARCH_X_PROXY',
+            'PATENTS_PUBLIC_ENABLED', 'PATENTS_PUBLIC_PROXY',
         )} | {'RESEARCH_DB': str(self.root / 'native.sqlite')})
         self.env.start()
         self.addCleanup(self.env.stop)
@@ -89,6 +90,7 @@ class Connections(unittest.IsolatedAsyncioTestCase):
 
         with patch('research_service.native_mediacrawler.runtime_configuration', return_value=(runtime, None)), \
              patch('research_service.native_mediacrawler.run_mediacrawler', side_effect=verify_zhihu), \
+             patch('research_service.native_x.dependency_ready', return_value=True), \
              patch('research_service.native_x.run_social_tool', side_effect=search_x):
             x = await self.client.post('x/credentials', json={'version': 0, 'fields': x_cookies}, headers=headers)
             self.assertEqual(x.status_code, 200, x.text)

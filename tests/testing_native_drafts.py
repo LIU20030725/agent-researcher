@@ -193,8 +193,8 @@ def main():
     attempts = []
     with tempfile.TemporaryDirectory(prefix='native-drafts-offline-') as temporary, patch.dict(os.environ, {'RESEARCH_DB': str(Path(temporary) / 'isolated.sqlite')}), deny_external_network(attempts), patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process prohibited')):
         from research_service import app as a
-        assert Path(a.store.path).parent == Path(temporary)
         try:
+            assert Path(a.store.path).resolve() == (Path(temporary) / 'isolated.sqlite').resolve()
             checks = asyncio.run(verify(a))
             assert not attempts
             print(json.dumps({'scope': 'actual ASGI/SQLite; execution held; not browser/model acceptance', 'passed': checks, 'network_attempts': attempts}, ensure_ascii=False, indent=2))

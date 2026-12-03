@@ -190,8 +190,8 @@ if __name__ == '__main__':
             'RESEARCH_DB': str(Path(work) / 'isolated.sqlite'), 'PATENTS_PUBLIC_ENABLED': '0'
     }), deny_external_network(attempts), patch('asyncio.create_subprocess_exec', side_effect=AssertionError('process prohibited')):
         from research_service import app as a
-        assert Path(a.store.path).parent == Path(work)
         try:
+            assert Path(a.store.path).resolve() == (Path(work) / 'isolated.sqlite').resolve()
             asyncio.run(verify(a))
             assert not attempts
             print(json.dumps({'scope': 'ASGI/SQLite and MCP tool bridge; one held launch', 'network_attempts': attempts}))
