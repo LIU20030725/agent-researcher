@@ -43740,8 +43740,102 @@ function PlatformSessionImport({ platform, label, setup, configured, disabled, b
                         (0,jsx_runtime.jsx)("form", { "aria-label": "\u5BFC\u5165\u5E73\u53F0\u4F1A\u8BDD", method: "post", action: "#", onSubmit: submit, children: (0,jsx_runtime.jsxs)("fieldset", { disabled: disabled, className: "space-y-3", children: [(0,jsx_runtime.jsxs)("label", { className: "block text-xs font-medium", children: ["\u4F1A\u8BDD\u6587\u4EF6\uFF08JSON\uFF0C\u6700\u591A 64 KB\uFF09", (0,jsx_runtime.jsx)("input", { type: "file", name: "session", accept: ".json,application/json", required: true, className: "mt-1 block w-full min-w-0 text-sm" })] }), (0,jsx_runtime.jsx)("button", { type: "submit", className: "gr-btn disabled:opacity-50", children: "\u5BFC\u5165\u5E76\u68C0\u6D4B" })] }) })] })] });
 }
 
+;// CONCATENATED MODULE: ./app/(gr)/_components/DouyinBrowserConnection.tsx
+'use client';
+
+
+
+const endpoint = '/api/local/api/native/platforms/douyin/browser-connection';
+const DouyinBrowserConnection_button = 'rounded-sm border border-ink/20 px-3 py-2 hover:bg-ink/5 disabled:opacity-50';
+const DouyinBrowserConnection_extension = 'https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip';
+const DouyinBrowserConnection_errors = {
+    unconfigured: '请先安装 Node.js 和下方指定版本的 OpenCLI。',
+    douyin_browser_unavailable: '找不到 Chrome，或浏览器未能启动。请安装 Chrome 后再试。',
+    douyin_daemon_version: '运行中的 OpenCLI 服务版本不兼容。请将服务切换到 1.8.6 后再试。',
+    douyin_binding_unavailable: '保存绑定失败，请检查本地配置目录的写入权限。',
+    douyin_pairing_unavailable: '没有确认到专用窗口。请保持专用窗口打开，并确认其中的 OpenCLI 扩展已启用。',
+    browser_bridge_unavailable: '专用窗口的 OpenCLI 扩展未连接。请启用扩展后再试。',
+    browser_tab_unavailable: '未能打开抖音搜索页，请重试检测。',
+    login_required: '请在专用窗口扫码登录，再点「检测搜索并绑定」。',
+    blocked: '抖音限制了本次访问。请在专用窗口按抖音页面上的提示操作。',
+    browser_results_unavailable: '抖音搜索页面暂未返回可读的视频卡片，请稍后重试检测。',
+    network_error: '本次站内搜索超时，请检查专用窗口能否打开抖音。',
+};
+async function DouyinBrowserConnection_request(action = '', body, signal) {
+    const response = await researchFetch(endpoint + action, {
+        cache: 'no-store', signal, ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+    });
+    const result = await response.json();
+    if (!response.ok)
+        throw new Error(DouyinBrowserConnection_errors[result.error] || '操作未完成，请检查本机服务后重试。');
+    return result;
+}
+function warmDouyinBrowser() {
+    return DouyinBrowserConnection_request('/warmup', {}).catch(() => undefined);
+}
+function DouyinBrowserConnection({ disabled, onVerified }) {
+    const hosted = !!hostApp_researchHostApp();
+    const [status, setStatus] = (0,react.useState)();
+    const [auto, setAuto] = (0,react.useState)(true);
+    const [busy, setBusy] = (0,react.useState)('');
+    const [notice, setNotice] = (0,react.useState)('');
+    const [error, setError] = (0,react.useState)('');
+    (0,react.useEffect)(() => {
+        const controller = new AbortController();
+        function refresh() {
+            DouyinBrowserConnection_request('', undefined, controller.signal).then(result => {
+                if (controller.signal.aborted)
+                    return;
+                setStatus(result);
+                if (result.verified_at)
+                    setAuto(result.auto_start);
+            }).catch((failure) => { if (!controller.signal.aborted)
+                setError(failure.message); });
+        }
+        refresh();
+        window.addEventListener('focus', refresh);
+        return () => { controller.abort(); window.removeEventListener('focus', refresh); };
+    }, []);
+    async function run(action, autoStart = auto) {
+        setBusy(action);
+        setError('');
+        setNotice('');
+        try {
+            if (action === '/open') {
+                await DouyinBrowserConnection_request(action, {});
+                setNotice('已打开专用窗口。请在抖音完成扫码，再回这里检测。');
+                return;
+            }
+            const result = await DouyinBrowserConnection_request(action, { auto_start: autoStart });
+            setStatus(result);
+            setAuto(result.auto_start);
+            setNotice(action === '/pair' ? '绑定成功，已从抖音站内取得视频卡片。' : '已保存自动连接设置。');
+            if (action === '/pair')
+                onVerified();
+            else if (autoStart)
+                void warmDouyinBrowser();
+        }
+        catch (failure) {
+            setError(failure.message);
+        }
+        finally {
+            setBusy('');
+        }
+    }
+    const verified = !!status?.verified_at;
+    const blocked = disabled || !!busy;
+    const dependenciesReady = status?.browser_available && status.opencli_available;
+    return (0,jsx_runtime.jsxs)("section", { className: "space-y-2 rounded-sm border border-ink/15 p-3 text-sm", "aria-label": "\u6296\u97F3\u7AD9\u5185\u6D4F\u89C8\u5668\u8FDE\u63A5", children: [(0,jsx_runtime.jsx)("h4", { className: "font-semibold", children: "\u6296\u97F3\u7AD9\u5185\u6D4F\u89C8\u5668\u8FDE\u63A5" }), (0,jsx_runtime.jsx)("p", { children: "\u7528\u4E13\u7528 Chrome \u7A97\u53E3\u626B\u7801\u4E00\u6B21\u3002\u4E4B\u540E\u8C03\u7814\u9009\u4E2D\u6296\u97F3\u65F6\uFF0CAgent \u4F1A\u6062\u590D\u8FD9\u4E2A\u7A97\u53E3\u7684\u8FDE\u63A5\u5E76\u641C\u7D22\u3002" }), status && (0,jsx_runtime.jsxs)("p", { className: "text-ink/75", children: ["\u6269\u5C55 ", status.state === 'connected' ? '已连接' : status.state === 'unpaired' ? '待绑定' : status.state === 'disconnected' ? '待重连' : '连接异常', ' · ', "\u7AD9\u5185\u641C\u7D22", verified ? `上次通过 ${new Date(status.verified_at).toLocaleString('zh-CN')}` : '待验证'] }), hosted ? (0,jsx_runtime.jsx)("a", { className: "inline-block underline", href: "http://127.0.0.1:3100/native/projects?authorize=douyin", target: "_blank", rel: "noopener noreferrer", children: "\u5728\u672C\u673A\u7F51\u9875\u7ED1\u5B9A\u6216\u91CD\u65B0\u767B\u5F55" }) : (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [(0,jsx_runtime.jsx)("button", { type: "button", className: DouyinBrowserConnection_button, disabled: blocked || !dependenciesReady, onClick: () => void run('/open'), children: verified ? '打开专用窗口／重新登录' : '打开专用窗口登录' }), (0,jsx_runtime.jsx)("button", { type: "button", className: DouyinBrowserConnection_button, disabled: blocked || !dependenciesReady, onClick: () => void run('/pair'), children: busy === '/pair' ? '正在检测站内搜索…' : verified ? '重新检测搜索' : '检测搜索并绑定' })] }), (0,jsx_runtime.jsxs)("label", { className: "flex items-center gap-2", children: [(0,jsx_runtime.jsx)("input", { type: "checkbox", checked: auto, disabled: blocked, onChange: event => {
+                                    if (verified)
+                                        void run('/preference', event.target.checked);
+                                    else
+                                        setAuto(event.target.checked);
+                                } }), "\u6253\u5F00 Agent Researcher \u65F6\u81EA\u52A8\u8FDE\u63A5\u6296\u97F3"] })] }), notice && (0,jsx_runtime.jsx)("p", { role: "status", children: notice }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-rubric", children: error }), (0,jsx_runtime.jsxs)("details", { open: status && !dependenciesReady ? true : undefined, children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer", children: "\u9996\u6B21\u5B89\u88C5\u548C\u8FDE\u63A5\u5931\u8D25\u65F6" }), (0,jsx_runtime.jsxs)("ol", { className: "mt-2 list-decimal space-y-1 pl-5", children: [(0,jsx_runtime.jsxs)("li", { children: ["\u5B89\u88C5 Chrome \u548C Node.js\u3002\u5728\u7EC8\u7AEF\u8FD0\u884C ", (0,jsx_runtime.jsx)("code", { children: "npm install -g @jackwener/opencli@1.8.6" }), "\uFF0C\u88C5\u597D\u540E\u5237\u65B0\u6B64\u9875\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u7528\u4E0A\u9762\u7684\u6309\u94AE\u6253\u5F00\u4E13\u7528\u7A97\u53E3\u3002\u82E5\u6269\u5C55\u5C1A\u672A\u5B89\u88C5\uFF0C\u4E0B\u8F7D\u5E76\u89E3\u538B ", (0,jsx_runtime.jsx)("a", { className: "underline", href: DouyinBrowserConnection_extension, target: "_blank", rel: "noopener noreferrer", children: "OpenCLI \u6269\u5C55 1.0.22" }), "\uFF0C\u5728\u4E13\u7528\u7A97\u53E3\u7684 ", (0,jsx_runtime.jsx)("code", { children: "chrome://extensions" }), " \u5F00\u542F\u300C\u5F00\u53D1\u8005\u6A21\u5F0F\u300D\uFF0C\u70B9\u51FB\u300C\u52A0\u8F7D\u5DF2\u89E3\u538B\u7684\u6269\u5C55\u7A0B\u5E8F\u300D\u3002"] }), (0,jsx_runtime.jsx)("li", { children: "\u5728\u8BE5\u7A97\u53E3\u5B8C\u6210\u6296\u97F3\u626B\u7801\uFF0C\u56DE\u6B64\u9875\u70B9\u300C\u68C0\u6D4B\u641C\u7D22\u5E76\u7ED1\u5B9A\u300D\u3002\u767B\u5F55\u5230\u671F\u65F6\uFF0C\u5728\u540C\u4E00\u7A97\u53E3\u91CD\u65B0\u626B\u7801\u3002" })] })] })] });
+}
+
 ;// CONCATENATED MODULE: ./app/(gr)/_components/NativePlatformSettings.tsx
 'use client';
+
 
 
 
@@ -43781,6 +43875,8 @@ const reasons = {
     browser_bridge_unavailable: '请打开此次选定的 Chrome 浏览器配置，并确认其中的 OpenCLI 扩展已连接。',
     browser_tab_unavailable: 'OpenCLI 已连接，但未能打开或接管抖音搜索页。此次未检测到登录状态。',
     browser_results_unavailable: '已打开抖音搜索页，但未加载可读的视频卡片。',
+    douyin_browser_unavailable: '未能启动抖音专用浏览器。',
+    douyin_daemon_version: '运行中的 OpenCLI 版本不兼容，请检查本机安装。',
     media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
     media_login_not_finished: '还未读取到登录状态。请先在独立窗口完成登录，再点「完成登录并检测」。',
     media_login_expired: '登录窗口已关闭或超时。请重新打开登录窗口。',
@@ -43989,7 +44085,8 @@ function NativePlatformSettings({ platformId }) {
             setDetail({ ...detail, connection: { ...detail.connection, session_import: { ...sessionImport, browser_login: null } } });
         });
     }
-    return (0,jsx_runtime.jsxs)("div", { className: "grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]", children: [(0,jsx_runtime.jsxs)("div", { className: "min-w-0", children: [(0,jsx_runtime.jsx)("label", { htmlFor: "native-platform-filter", className: "block text-sm font-medium", children: "\u7B5B\u9009\u5E73\u53F0" }), (0,jsx_runtime.jsx)("input", { id: "native-platform-filter", type: "search", value: filter, onChange: event => setFilter(event.target.value), className: "mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm", placeholder: "\u5E73\u53F0\u6216\u7C7B\u522B" }), inventoryError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-sm", children: inventoryError }), !inventory && inventoryLoading && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u5217\u8868\u2026" }), inventory && !ordered.length && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u6CA1\u6709\u5339\u914D\u7684\u5E73\u53F0\u3002" }), (0,jsx_runtime.jsx)("ul", { "aria-label": "\u8C03\u7814\u5E73\u53F0", className: "max-h-44 space-y-1 overflow-auto pr-1 sm:max-h-[21rem] lg:max-h-[33rem]", children: ordered.map(row => (0,jsx_runtime.jsx)("li", { children: (0,jsx_runtime.jsxs)("button", { type: "button", "aria-current": selected === row.id ? 'true' : undefined, onClick: () => choose(row.id), className: `w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`, children: [(0,jsx_runtime.jsx)("span", { className: "block text-sm font-medium", children: row.label }), (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: platformPlanReadiness(row) })] }) }, row.id)) })] }), (0,jsx_runtime.jsxs)("div", { className: "min-w-0 space-y-4", children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [(0,jsx_runtime.jsx)("h3", { className: "text-lg font-semibold", children: platform?.label || '平台连接' }), (0,jsx_runtime.jsx)("button", { type: "button", className: control, onClick: () => { setError(''); refresh(); setLoadAttempt(value => value + 1); }, children: "\u5237\u65B0\u72B6\u6001" })] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: notice }), !platform && !error && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u8BE6\u60C5\u2026" }), platform && connection && detail && (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/80", children: connection.route_label }), (0,jsx_runtime.jsxs)("dl", { className: "grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: sessionImport ? 'MediaCrawler 环境' : '本机配置' }), (0,jsx_runtime.jsx)("dd", { children: sessionImport ? (sessionImport.runtime_ready ? '可打开登录窗口' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认') })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: selected === 'github' ? 'Discussions 授权' : '账号授权' }), (0,jsx_runtime.jsx)("dd", { children: authorizationText[platform.authorization_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8FDE\u63A5\u68C0\u6D4B" }), (0,jsx_runtime.jsx)("dd", { children: networkText[platform.network_state || ''] || '待检测' })] })] }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed", children: platform.content_scope }), selected === 'douyin' && platform.access_mode === 'browser_search' && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3 text-sm", children: [(0,jsx_runtime.jsx)("p", { className: "font-semibold", children: "\u4F7F\u7528\u6296\u97F3\u7F51\u9875\u7248\u81EA\u52A8\u641C\u7D22" }), (0,jsx_runtime.jsx)("p", { children: "\u6253\u5F00\u88C5\u6709 OpenCLI \u6269\u5C55\u7684 Chrome\uFF0C\u5728\u6296\u97F3\u767B\u5F55\u4E00\u6B21\uFF0C\u518D\u70B9\u51FB\u4E0B\u65B9\u300C\u68C0\u6D4B\u5E73\u53F0\u80FD\u529B\u300D\u3002\u4E4B\u540E\u5728\u8C03\u7814\u65B9\u6848\u52FE\u9009\u6296\u97F3\uFF0CAgent \u4F1A\u81EA\u52A8\u641C\u7D22\u3002" }), (0,jsx_runtime.jsx)("div", { className: "flex flex-wrap gap-3", children: (0,jsx_runtime.jsx)("a", { className: "underline", href: "https://www.douyin.com/", target: "_blank", rel: "noopener noreferrer", children: "\u6253\u5F00\u6296\u97F3" }) }), (0,jsx_runtime.jsxs)("details", { children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer", children: "\u9996\u6B21\u8FDE\u63A5 Chrome" }), (0,jsx_runtime.jsxs)("ol", { className: "mt-2 list-decimal space-y-1 pl-5", children: [platform.state === 'unconfigured' && (0,jsx_runtime.jsxs)("li", { children: ["\u672C\u673A\u5B89\u88C5 Node.js \u540E\uFF0C\u8FD0\u884C ", (0,jsx_runtime.jsx)("code", { children: "npm install -g @jackwener/opencli@1.8.6" }), "\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u4E0B\u8F7D\u5E76\u89E3\u538B ", (0,jsx_runtime.jsx)("a", { className: "underline", href: "https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip", target: "_blank", rel: "noopener noreferrer", children: "OpenCLI \u6D4F\u89C8\u5668\u6269\u5C55" }), "\u3002"] }), (0,jsx_runtime.jsxs)("li", { children: ["\u5728 Chrome \u6253\u5F00 ", (0,jsx_runtime.jsx)("code", { children: "chrome://extensions" }), "\uFF0C\u542F\u7528\u300C\u5F00\u53D1\u8005\u6A21\u5F0F\u300D\uFF0C\u70B9\u51FB\u300C\u52A0\u8F7D\u5DF2\u89E3\u538B\u7684\u6269\u5C55\u7A0B\u5E8F\u300D\uFF0C\u9009\u62E9\u89E3\u538B\u540E\u7684\u76EE\u5F55\u3002"] }), (0,jsx_runtime.jsx)("li", { children: "\u5728\u540C\u4E00\u4E2A Chrome \u767B\u5F55\u6296\u97F3\uFF0C\u4FDD\u6301\u6D4F\u89C8\u5668\u8FD0\u884C\uFF0C\u518D\u56DE\u8FD9\u91CC\u68C0\u6D4B\u3002" }), (0,jsx_runtime.jsxs)("li", { children: ["\u5982\u679C\u8FDE\u63A5\u4E86\u591A\u4E2A\u6D4F\u89C8\u5668\uFF0C\u8FD0\u884C ", (0,jsx_runtime.jsx)("code", { children: "opencli profile list" }), "\uFF0C\u7528 ", (0,jsx_runtime.jsx)("code", { children: "opencli profile use <\u914D\u7F6E ID>" }), " \u9009\u62E9\u5DF2\u767B\u5F55\u6296\u97F3\u7684 Chrome\u3002"] })] })] })] }), portal && selected === 'douyin' && platform.access_mode === 'browser_search' ? (0,jsx_runtime.jsxs)("details", { children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer text-sm", children: "\u5DF2\u6709\u5F00\u653E\u5E73\u53F0\u6388\u6743" }), (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: false, initiallyOpen: false, onSave: saveAuthorization }, selected)] }) : portal ? (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: platform.authorization_state === 'authorized', initiallyOpen: platformId === selected, onSave: saveAuthorization }, selected) : sessionImport ?
+    return (0,jsx_runtime.jsxs)("div", { className: "grid gap-6 lg:grid-cols-[minmax(12rem,1fr)_minmax(0,2.25fr)]", children: [(0,jsx_runtime.jsxs)("div", { className: "min-w-0", children: [(0,jsx_runtime.jsx)("label", { htmlFor: "native-platform-filter", className: "block text-sm font-medium", children: "\u7B5B\u9009\u5E73\u53F0" }), (0,jsx_runtime.jsx)("input", { id: "native-platform-filter", type: "search", value: filter, onChange: event => setFilter(event.target.value), className: "mb-3 mt-2 w-full rounded-sm border border-ink/20 bg-paper-hi px-3 py-2 text-sm", placeholder: "\u5E73\u53F0\u6216\u7C7B\u522B" }), inventoryError && (0,jsx_runtime.jsx)("p", { role: "alert", className: "text-sm", children: inventoryError }), !inventory && inventoryLoading && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u5217\u8868\u2026" }), inventory && !ordered.length && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: "\u6CA1\u6709\u5339\u914D\u7684\u5E73\u53F0\u3002" }), (0,jsx_runtime.jsx)("ul", { "aria-label": "\u8C03\u7814\u5E73\u53F0", className: "max-h-44 space-y-1 overflow-auto pr-1 sm:max-h-[21rem] lg:max-h-[33rem]", children: ordered.map(row => (0,jsx_runtime.jsx)("li", { children: (0,jsx_runtime.jsxs)("button", { type: "button", "aria-current": selected === row.id ? 'true' : undefined, onClick: () => choose(row.id), className: `w-full rounded-sm border px-3 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rubric ${selected === row.id ? 'border-ink/30 bg-ink/5' : 'border-transparent hover:bg-ink/5'}`, children: [(0,jsx_runtime.jsx)("span", { className: "block text-sm font-medium", children: row.label }), (0,jsx_runtime.jsx)("span", { className: "block text-xs text-ink/70", children: platformPlanReadiness(row) })] }) }, row.id)) })] }), (0,jsx_runtime.jsxs)("div", { className: "min-w-0 space-y-4", children: [(0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center justify-between gap-2", children: [(0,jsx_runtime.jsx)("h3", { className: "text-lg font-semibold", children: platform?.label || '平台连接' }), (0,jsx_runtime.jsx)("button", { type: "button", className: control, onClick: () => { setError(''); refresh(); setLoadAttempt(value => value + 1); }, children: "\u5237\u65B0\u72B6\u6001" })] }), error && (0,jsx_runtime.jsx)("p", { role: "alert", className: "rounded-sm border border-rubric/30 px-3 py-2 text-sm text-ink", children: error }), notice && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: notice }), !platform && !error && (0,jsx_runtime.jsx)("p", { role: "status", className: "text-sm", children: "\u6B63\u5728\u8BFB\u53D6\u5E73\u53F0\u8BE6\u60C5\u2026" }), platform && connection && detail && (0,jsx_runtime.jsxs)(jsx_runtime.Fragment, { children: [(0,jsx_runtime.jsx)("p", { className: "text-sm text-ink/80", children: connection.route_label }), (0,jsx_runtime.jsxs)("dl", { className: "grid grid-cols-2 gap-3 rounded-sm border border-ink/15 p-3 text-sm sm:grid-cols-3", children: [(0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: sessionImport ? 'MediaCrawler 环境' : '本机配置' }), (0,jsx_runtime.jsx)("dd", { children: sessionImport ? (sessionImport.runtime_ready ? '可打开登录窗口' : '未就绪') : (configurationText[platform.configuration_state || ''] || '待确认') })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: selected === 'github' ? 'Discussions 授权' : '账号授权' }), (0,jsx_runtime.jsx)("dd", { children: authorizationText[platform.authorization_state || ''] || '待确认' })] }), (0,jsx_runtime.jsxs)("div", { children: [(0,jsx_runtime.jsx)("dt", { className: "text-xs text-ink/70", children: "\u8FDE\u63A5\u68C0\u6D4B" }), (0,jsx_runtime.jsx)("dd", { children: networkText[platform.network_state || ''] || '待检测' })] })] }), (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed", children: platform.content_scope }), selected === 'douyin' && platform.access_mode === 'browser_search' &&
+                                (0,jsx_runtime.jsx)(DouyinBrowserConnection, { disabled: actionsDisabled, onVerified: reloadAfterChange }), portal && selected === 'douyin' && platform.access_mode === 'browser_search' ? (0,jsx_runtime.jsxs)("details", { children: [(0,jsx_runtime.jsx)("summary", { className: "cursor-pointer text-sm", children: "\u5DF2\u6709\u5F00\u653E\u5E73\u53F0\u6388\u6743" }), (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: false, initiallyOpen: false, onSave: saveAuthorization }, selected)] }) : portal ? (0,jsx_runtime.jsx)(PlatformAuthorization, { platform: selected, portal: portal, freeOnly: connection.free_confirmation_required, disabled: actionsDisabled, verified: platform.authorization_state === 'authorized', initiallyOpen: platformId === selected, onSave: saveAuthorization }, selected) : sessionImport ?
                                 (0,jsx_runtime.jsx)(PlatformSessionImport, { platform: selected, label: platform.label, setup: sessionImport, configured: platform.configuration_state === 'ready', disabled: actionsDisabled, busy: busy, onImport: file => void importSession(file), error: error, notice: notice, onSession: connectMediaSession, onOpen: openBrowserLogin, onFinish: finishBrowserLogin, onCancel: cancelBrowserLogin }, selected) :
                                 (0,jsx_runtime.jsx)("p", { className: "text-sm leading-relaxed text-ink/75", children: connection.setup }), platform.configuration_reason && reasons[platform.configuration_reason] && (0,jsx_runtime.jsx)("p", { className: "text-sm", children: reasons[platform.configuration_reason] }), !portal && (!sessionImport || !sessionImport.runtime_ready) && connection.reference_name && (0,jsx_runtime.jsxs)("p", { className: "break-words text-xs text-ink/75", children: ["\u540E\u53F0\u914D\u7F6E\u5F15\u7528 ", (0,jsx_runtime.jsx)("code", { children: connection.reference_name })] }), platform.access_mode === 'site_discovery' && !platform.manual_import_implemented && (0,jsx_runtime.jsxs)("p", { className: "text-sm leading-relaxed text-ink/75", children: [platform.explicit_domains_required ? '在调研方案填写该机构的官网域名，并勾选此来源。' : '在调研方案勾选此来源，Agent 会按限定站点查找公开页面。', "\u641C\u7D22\u4E0E\u6B63\u6587\u8BFB\u53D6\u53D6\u51B3\u4E8E\u5F53\u524D\u6A21\u578B\u5165\u53E3\u548C\u7AD9\u70B9\u54CD\u5E94\u3002"] }), connection.configurable && (0,jsx_runtime.jsxs)("div", { className: "space-y-2 rounded-sm border border-ink/15 p-3", children: [!portal && connection.free_confirmation_required && connection.enabled !== true && (0,jsx_runtime.jsxs)("label", { className: "flex items-start gap-2 text-sm", children: [(0,jsx_runtime.jsx)("input", { className: "mt-1", type: "checkbox", checked: freeOnly, onChange: event => setFreeOnly(event.target.checked) }), "\u6211\u5DF2\u786E\u8BA4\u8BE5\u9879\u76EE\u4F7F\u7528\u514D\u8D39\u914D\u989D\uFF0C\u4E14\u4E0D\u4F1A\u81EA\u52A8\u8BA1\u8D39\u3002"] }), (0,jsx_runtime.jsxs)("div", { className: "flex flex-wrap gap-2", children: [!portal && !sessionImport && connection.enabled !== true && (0,jsx_runtime.jsx)("button", { type: "button", className: control, disabled: actionsDisabled || (connection.free_confirmation_required && !freeOnly), onClick: () => void change('save', 'connection', {
                                                     version: connection.version, free_only_confirmed: freeOnly,
@@ -44401,6 +44498,7 @@ function SettingsDialog() {
 
 
 
+
 const clock = (seconds) => {
     const s = Math.max(0, Math.floor(seconds));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -44418,6 +44516,8 @@ function TopBar() {
     const current = usePathname();
     const links = useLinks();
     const native = current.startsWith('/native') || current === '/';
+    (0,react.useEffect)(() => { if (native)
+        void warmDouyinBrowser(); }, [native]);
     const [entry, setEntry] = (0,react.useState)('codex');
     (0,react.useEffect)(() => { const sync = () => { try {
         setEntry(localStorage.getItem('native-entry-provider') === 'api' ? 'api' : 'codex');

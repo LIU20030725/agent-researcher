@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抖音站内搜索自动恢复验收</title>
+<style>
+  body { margin: 0; background: #f4f1eb; color: #211e1a; font: 16px/1.75 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 32px auto; padding: 32px; background: #fffefa; }
+  h1, h2 { line-height: 1.35; } h2 { margin-top: 1.6em; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d6d0c5; }
+  thead { background: #f3f0e9; } a { color: #07586a; }
+  @media (max-width: 540px) { main { margin: 0; padding: 20px; } th, td { padding: 5px; } }
+</style>
+<main>
+  <h1>抖音站内搜索自动恢复验收</h1>
+  <p>2026 年 12 月 3 日 · Windows · Chrome for Testing · OpenCLI 1.8.6</p>
+  <p><strong>实际通过 5/5 次冷启动和 10/10 次站内搜索。</strong> 专用浏览器关闭后，连接自动恢复，两个关键词每轮各返回 2 张含文字和原链接的视频卡片。</p>
+  <h2>冷启动与实际搜索</h2>
+  <table>
+    <thead><tr><th scope="col">轮次</th><th scope="col">扩展恢复用时</th><th scope="col">机器人</th><th scope="col">工业机械臂</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>3.45 秒</td><td>2 张</td><td>2 张</td></tr>
+      <tr><td>2</td><td>2.86 秒</td><td>2 张</td><td>2 张</td></tr>
+      <tr><td>3</td><td>2.77 秒</td><td>2 张</td><td>2 张</td></tr>
+      <tr><td>4</td><td>2.75 秒</td><td>2 张</td><td>2 张</td></tr>
+      <tr><td>5</td><td>2.83 秒</td><td>2 张</td><td>2 张</td></tr>
+    </tbody>
+  </table>
+  <p>前置条件为专用浏览器已扫码且站内样本验证通过。每轮关闭该专用窗口，确认所绑定扩展断开，再调用与应用启动共用的恢复逻辑。恢复后通过产品的抖音适配器搜索两个关键词，校验视频原链、卡片文字和站内来源标记。<a href="https://www.douyin.com/video/7714286281795011023">机器人样本</a> · <a href="https://www.douyin.com/video/7712006800622530276">工业机械臂样本</a></p>
+  <h2>断线和授权边界</h2>
+  <p>原故障会在其他 Chrome 配置在线时出现。回归测试确认并发恢复只打开一次专用浏览器。专用扩展缺失或重连超时，搜索失败且保留错误原因。搜索页要求登录时，设置提供用同一窗口重新扫码的入口。登录失效与平台限制用离线受控响应验证，真实账号的会话有效期未测试。</p>
+  <p>隔离应用的「检测平台能力」接口另做一次实际检测。搜索和卡片文字均返回样本通过，消耗 1 次工具操作。平台连接回归共 18 项通过，项目维护的 10 组离线检查全部通过。独立网页版及 Codex 内嵌包构建完成。</p>
+  <p>实时验收范围为抖音视频搜索卡片、文字和原链接。其余平台、多日账号稳定性及视频正文读取不在本次验收范围内。</p>
+</main>
+</html>

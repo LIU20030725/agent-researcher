@@ -17,6 +17,7 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from offline_transport_guard import deny_external_network
 from research_service.bilibili import SourceError
+from research_service import native_douyin_connection as douyin_connection
 from research_service.native_douyin_browser import _browser_command, run_search
 from research_service.native_platform_checks import MEDIA_SEARCH_PROBE_VERSION
 from research_service.native_platform_connections import ConnectionError
@@ -28,7 +29,7 @@ from research_service.native_patents import NativeGooglePatents
 from research_service.native_github_content import configuration_status as github_status
 from research_service.native_research import NativePlan, NativeResearch, NativeStart
 from research_service.native_ui_api import validate_ui_request
-from research_service.storage import Store
+from research_service.storage import Store, now
 from testing_native_patents import HTML, SEARCH, XML
 
 
@@ -40,7 +41,7 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.env = patch.dict(os.environ, {key: '' for key in (
             'RESEARCH_GITHUB_TOKEN_FILE', 'RESEARCH_DOUYIN_OFFICIAL_CONFIG', 'RESEARCH_EPO_OPS_CONFIG',
             'RESEARCH_MEDIACRAWLER_CONFIG', 'RESEARCH_X_ACCOUNTS_DB', 'PATENTS_PUBLIC_ENABLED', 'PATENTS_PUBLIC_PROXY',
-        )})
+        )} | {'RESEARCH_DB': str(self.root / 'native.sqlite')})
         self.env.start()
         self.addCleanup(self.env.stop)
         self.attempts = []
@@ -569,6 +570,75 @@ class Connections(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(video['budget']['used'], 2)
         self.assertEqual(calls, ['search', 'fetch'])
         self.assertEqual(video['capabilities']['description']['state'], 'available')
+
+
+    async def test_douyin_pairing_requires_matching_window_and_real_search(self):
+        launched = []
+
+        async def probe(profile, marker):
+            self.assertEqual(launched[-1], marker)
+            return profile == 'dedicated'
+
+        with patch.object(douyin_connection, '_require_browser', return_value=self.root), \
+                patch.object(douyin_connection, 'daemon_profiles', return_value=('personal', 'dedicated')), \
+                patch.object(douyin_connection, '_open_browser', side_effect=lambda _, url: launched.append(url)), \
+                patch.object(douyin_connection, '_matches_marker', side_effect=probe), \
+                patch('research_service.native_douyin_browser.run_search', return_value=[]) as search:
+            rejected = await self.client.post('douyin/browser-connection/pair', json={'auto_start': True})
+            self.assertEqual(rejected.status_code, 403)
+            headers = {'X-Research-Local-Authorization': '1'}
+            missing = await self.client.post('douyin/browser-connection/pair', json={'auto_start': True}, headers=headers)
+            self.assertEqual(missing.json()['error'], 'browser_results_unavailable')
+            self.assertIsNone(douyin_connection.read_binding())
+            search.return_value = [{'url': 'https://www.douyin.com/video/12345', 'desc': 'Fixture'}]
+            paired = await self.client.post('douyin/browser-connection/pair', json={'auto_start': True}, headers=headers)
+            self.assertEqual(paired.status_code, 200)
+            self.assertEqual(paired.json()['state'], 'connected')
+            self.assertNotIn('context_id', paired.json())
+            self.assertEqual(douyin_connection.read_binding()['context_id'], 'dedicated')
+            search.assert_awaited_with('机器人', 1, paired_profile='dedicated')
+            with patch('research_service.native_douyin_browser.opencli_command', return_value=('node', 'opencli')), \
+                    patch.object(douyin_connection, 'warmup') as warmup:
+                self.assertTrue(self.manager.detail('douyin')['platform']['verified'])
+                self.assertTrue((await self.client.post('douyin/browser-connection/warmup', json={})).json()['scheduled'])
+                await self.native.douyin_warmup
+                warmup.assert_awaited_once()
+            disabled = await self.client.post('douyin/browser-connection/preference', json={'auto_start': False}, headers=headers)
+            self.assertFalse(disabled.json()['auto_start'])
+            self.assertFalse((await self.client.post('douyin/browser-connection/warmup', json={})).json()['scheduled'])
+
+    async def test_douyin_cold_recovery_shares_launch_and_pins_research_profile(self):
+        launched = []
+
+        async def profiles():
+            return ('personal', 'dedicated') if launched else ('personal',)
+
+        with patch.object(douyin_connection, '_require_browser', return_value=self.root), \
+                patch.object(douyin_connection, 'daemon_profiles', side_effect=profiles), \
+                patch.object(douyin_connection, '_open_browser', side_effect=lambda _, url: launched.append(url)), \
+                patch('research_service.native_douyin_browser.opencli_command', return_value=('node', 'opencli')), \
+                patch('research_service.native_douyin_browser._search_in_tab', return_value=[]) as search:
+            binding = {'context_id': 'dedicated', 'auto_start': True, 'verified_at': now()}
+            douyin_connection.save_binding(binding)
+            await asyncio.gather(douyin_connection.warmup(), run_search('机器人', 1), run_search('设备', 1))
+            self.assertEqual(launched, ['about:blank'])
+            self.assertEqual([call.args[1] for call in search.await_args_list], [('--profile', 'dedicated')] * 2)
+
+    async def test_douyin_disconnected_profile_never_searches_personal_profile(self):
+        douyin_connection.save_binding({'context_id': 'dedicated', 'auto_start': False, 'verified_at': now()})
+        with patch.object(douyin_connection, '_START_TIMEOUT', 0.05), \
+                patch.object(douyin_connection, '_require_browser', return_value=self.root), \
+                patch.object(douyin_connection, 'daemon_profiles', return_value=('personal',)), \
+                patch.object(douyin_connection, '_open_browser') as launch, \
+                patch('research_service.native_douyin_browser.opencli_command', return_value=('node', 'opencli')), \
+                patch('research_service.native_douyin_browser._search_in_tab') as search:
+            await douyin_connection.warmup()
+            launch.assert_not_called()
+            with self.assertRaises(SourceError) as error:
+                await run_search('机器人', 1)
+            self.assertEqual(error.exception.status, 'browser_bridge_unavailable')
+            launch.assert_called_once()
+            search.assert_not_called()
 
 
 if __name__ == '__main__':

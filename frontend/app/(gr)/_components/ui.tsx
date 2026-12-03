@@ -9,6 +9,7 @@ import { useLinks } from './mode';
 import { SettingsButton } from './Settings';
 import {ResearchRelayBadge} from './ResearchRelay';
 import { openSettings } from './preferences';
+import {warmDouyinBrowser} from './DouyinBrowserConnection';
 
 export const clock = (seconds: number) => {
   const s = Math.max(0, Math.floor(seconds));
@@ -55,6 +56,7 @@ export function TopBar() {
   const current = usePathname();
   const links = useLinks();
   const native = current.startsWith('/native') || current === '/';
+  useEffect(() => {if (native) void warmDouyinBrowser();}, [native]);
   const [entry,setEntry]=useState<'codex'|'api'>('codex');
   useEffect(()=>{const sync=()=>{try{setEntry(localStorage.getItem('native-entry-provider')==='api'?'api':'codex');}catch{}};sync();window.addEventListener('native-entry-change',sync);return()=>window.removeEventListener('native-entry-change',sync)},[]);
   function chooseEntry(value:'codex'|'api'){const event=new CustomEvent('native-entry-select',{detail:value,cancelable:true});if(!window.dispatchEvent(event))return;setEntry(value);try{localStorage.setItem('native-entry-provider',value);}catch{}window.dispatchEvent(new Event('native-entry-change'));}

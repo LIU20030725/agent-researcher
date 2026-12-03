@@ -134,12 +134,25 @@ class NativeResearch:
         self.workers = {}
         self.controls = {}
         self._platform_configurations = {}
+        self.douyin_warmup = None
         self.spawn = spawn or asyncio.create_subprocess_exec
         with store.lock:
             store.db.execute('CREATE TABLE IF NOT EXISTS native_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL)')
             store.db.execute('CREATE TABLE IF NOT EXISTS native_tasks (id TEXT PRIMARY KEY, launch_key TEXT UNIQUE NOT NULL, data TEXT NOT NULL)')
             store.db.commit()
         self.platform_connections = PlatformConnections(store, active_workers=self.workers)
+
+    def schedule_douyin_warmup(self):
+        from .native_douyin_connection import read_binding, warmup
+
+        binding = read_binding()
+        if not binding or not binding['auto_start']:
+            return {'scheduled': False}
+        if self.platform_connections.detail('douyin')['platform'].get('access_mode') != 'browser_search':
+            return {'scheduled': False}
+        if self.douyin_warmup is None or self.douyin_warmup.done():
+            self.douyin_warmup = asyncio.create_task(warmup())
+        return {'scheduled': True}
 
     def create_plan(self, plan: NativePlan):
         data = plan.model_dump()

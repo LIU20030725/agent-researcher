@@ -15,7 +15,7 @@ from .storage import now
 
 
 VERSION = '1.8.6'
-ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r4'
+ADAPTER_VERSION = f'opencli-douyin-{VERSION}-r5'
 CONTENT_SCOPE = '抖音网页版首屏搜索卡片文字；未读取视频、字幕或评论'
 _VIDEO_URL = re.compile(r'https://www\.douyin\.com/video/([0-9]{5,30})')
 _RESULTS = r"""async (keyword, limit) => {
@@ -195,23 +195,35 @@ async def _search_in_tab(command, routing, env, query, limit):
     raise SourceError('failed', 'OpenCLI returned an unexpected Douyin search response.')
 
 
-async def run_search(query, limit):
-    command = opencli_command()
-    if command is None:
-        raise SourceError('unconfigured', 'The supported local OpenCLI release is unavailable.')
+def browser_environment():
     env = {key: value for key, value in os.environ.items() if key.upper() in {
         'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'PATH', 'HOME', 'USERPROFILE',
         'APPDATA', 'LOCALAPPDATA', 'SYSTEMDRIVE', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
     }}
     env.update(CI='1', DO_NOT_TRACK='1', NO_COLOR='1', OPENCLI_BROWSER_CONNECT_TIMEOUT='12')
-    profile = _selected_profile()
+    return env
+
+
+async def run_search(query, limit, *, paired_profile=None):
+    from .native_douyin_connection import read_binding, restore_binding
+
+    command = opencli_command()
+    if command is None:
+        raise SourceError('unconfigured', 'The supported local OpenCLI release is unavailable.')
+    env = browser_environment()
+    binding = read_binding() if paired_profile is None else None
+    profile = paired_profile or (binding['context_id'] if binding else _selected_profile())
     routing = ('--profile', profile) if profile else ()
     try:
         async with asyncio.timeout(38):
+            if binding:
+                await restore_binding(binding)
             try:
                 return await _search_in_tab(command, routing, env, query, limit)
             except SourceError as exc:
-                if exc.status not in ('browser_tab_unavailable', 'browser_results_unavailable'):
+                if exc.status == 'browser_bridge_unavailable' and binding:
+                    await restore_binding(binding)
+                elif exc.status not in ('browser_tab_unavailable', 'browser_results_unavailable'):
                     raise
             return await _search_in_tab(command, routing, env, query, limit)
     except TimeoutError:

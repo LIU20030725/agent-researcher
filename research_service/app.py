@@ -1,3 +1,4 @@
+import asyncio
 import os
 import hashlib
 from contextlib import asynccontextmanager
@@ -63,9 +64,13 @@ async def lifespan(app):
         native_chat.recover()
         native_report_chat.recover()
         native_images.recover()
+        native.schedule_douyin_warmup()
         try:
             yield
         finally:
+            if native.douyin_warmup is not None:
+                native.douyin_warmup.cancel()
+                await asyncio.gather(native.douyin_warmup, return_exceptions=True)
             await native.platform_connections.close()
             for turn_id in list(native_report_chat.workers):
                 await native_report_chat.cancel(turn_id)

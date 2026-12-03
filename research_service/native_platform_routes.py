@@ -6,6 +6,8 @@ from fastapi import APIRouter, Path, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from . import native_douyin_connection as douyin_browser
+from .bilibili import SourceError
 from .native_platform_connections import ConnectionError
 
 
@@ -47,6 +49,10 @@ class CancelRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
 
+class DouyinBrowserPreference(CancelRequest):
+    auto_start: bool = Field(strict=True)
+
+
 async def _body(request, model, maximum=2048):
     if request.headers.get('content-type', '').partition(';')[0].strip().lower() != 'application/json':
         raise ConnectionError('invalid_platform_request', 400)
@@ -82,6 +88,49 @@ def platform_router(native):
     @router.get('/{platform}/connection')
     async def get_connection(platform: PlatformId):
         return respond(lambda: manager.detail(platform))
+
+    @router.get('/douyin/browser-connection')
+    async def get_douyin_browser():
+        result = await douyin_browser.connection_status()
+        return respond(lambda: result)
+
+    async def douyin_action(request, model, action):
+        async def execute(value):
+            try:
+                return await action(value)
+            except SourceError as exc:
+                raise ConnectionError(exc.status) from None
+            except TimeoutError:
+                raise ConnectionError('douyin_pairing_unavailable') from None
+            except OSError:
+                raise ConnectionError('douyin_browser_unavailable') from None
+        return await local_credential_action(request, model, execute)
+
+    @router.post('/douyin/browser-connection/open')
+    async def open_douyin_browser(request: Request):
+        async def open_window(_):
+            await douyin_browser.open_login()
+            return {'opened': True}
+        return await douyin_action(request, CancelRequest, open_window)
+
+    @router.post('/douyin/browser-connection/pair')
+    async def pair_douyin_browser(request: Request):
+        async def pair(value):
+            await douyin_browser.pair(value.auto_start)
+            return await douyin_browser.connection_status()
+        return await douyin_action(request, DouyinBrowserPreference, pair)
+
+    @router.post('/douyin/browser-connection/preference')
+    async def save_douyin_browser(request: Request):
+        async def save(value):
+            douyin_browser.set_auto_start(value.auto_start)
+            return await douyin_browser.connection_status()
+        return await douyin_action(request, DouyinBrowserPreference, save)
+
+    @router.post('/douyin/browser-connection/warmup', status_code=202)
+    async def warm_douyin_browser(request: Request):
+        # The startup signal may also come from the local Codex MCP App.
+        return await change(request, CancelRequest, lambda _: native.schedule_douyin_warmup(), 202)
 
     @router.post('/{platform}/connection')
     async def save_connection(platform: PlatformId, request: Request):

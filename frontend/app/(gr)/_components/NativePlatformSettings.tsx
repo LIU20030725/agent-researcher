@@ -5,6 +5,7 @@ import {researchFetch} from '@/lib/research/hostApp';
 import {nativePlatformsChangedEvent, platformPlanReadiness, useNativePlatformInventory, type NativePlatform} from '@/lib/research/nativePlatforms';
 import PlatformAuthorization from './PlatformAuthorization';
 import PlatformSessionImport, {type BrowserLogin, type LoginBrowser, type SessionImport} from './PlatformSessionImport';
+import DouyinBrowserConnection from './DouyinBrowserConnection';
 
 type Login = {id: string; state: string; official_url: string; expires_at: string};
 type Check = {
@@ -59,6 +60,8 @@ const reasons: Record<string, string> = {
   browser_bridge_unavailable: '请打开此次选定的 Chrome 浏览器配置，并确认其中的 OpenCLI 扩展已连接。',
   browser_tab_unavailable: 'OpenCLI 已连接，但未能打开或接管抖音搜索页。此次未检测到登录状态。',
   browser_results_unavailable: '已打开抖音搜索页，但未加载可读的视频卡片。',
+  douyin_browser_unavailable: '未能启动抖音专用浏览器。',
+  douyin_daemon_version: '运行中的 OpenCLI 版本不兼容，请检查本机安装。',
   media_login_window_unavailable: '登录窗口未就绪或已关闭。请重新打开登录窗口，并在检测完成前保留它。',
   media_login_not_finished: '还未读取到登录状态。请先在独立窗口完成登录，再点「完成登录并检测」。',
   media_login_expired: '登录窗口已关闭或超时。请重新打开登录窗口。',
@@ -287,23 +290,8 @@ export default function NativePlatformSettings({platformId}: {platformId?: strin
           <div><dt className="text-xs text-ink/70">连接检测</dt><dd>{networkText[platform.network_state || ''] || '待检测'}</dd></div>
         </dl>
         <p className="text-sm leading-relaxed">{platform.content_scope}</p>
-        {selected === 'douyin' && platform.access_mode === 'browser_search' && <div className="space-y-2 rounded-sm border border-ink/15 p-3 text-sm">
-          <p className="font-semibold">使用抖音网页版自动搜索</p>
-          <p>打开装有 OpenCLI 扩展的 Chrome，在抖音登录一次，再点击下方「检测平台能力」。之后在调研方案勾选抖音，Agent 会自动搜索。</p>
-          <div className="flex flex-wrap gap-3">
-            <a className="underline" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer">打开抖音</a>
-          </div>
-          <details>
-            <summary className="cursor-pointer">首次连接 Chrome</summary>
-            <ol className="mt-2 list-decimal space-y-1 pl-5">
-              {platform.state === 'unconfigured' && <li>本机安装 Node.js 后，运行 <code>npm install -g @jackwener/opencli@1.8.6</code>。</li>}
-              <li>下载并解压 <a className="underline" href="https://github.com/jackwener/OpenCLI/releases/download/v1.8.6/opencli-extension-v1.0.22.zip" target="_blank" rel="noopener noreferrer">OpenCLI 浏览器扩展</a>。</li>
-              <li>在 Chrome 打开 <code>chrome://extensions</code>，启用「开发者模式」，点击「加载已解压的扩展程序」，选择解压后的目录。</li>
-              <li>在同一个 Chrome 登录抖音，保持浏览器运行，再回这里检测。</li>
-              <li>如果连接了多个浏览器，运行 <code>opencli profile list</code>，用 <code>opencli profile use &lt;配置 ID&gt;</code> 选择已登录抖音的 Chrome。</li>
-            </ol>
-          </details>
-        </div>}
+        {selected === 'douyin' && platform.access_mode === 'browser_search' &&
+          <DouyinBrowserConnection disabled={actionsDisabled} onVerified={reloadAfterChange}/>}
         {portal && selected === 'douyin' && platform.access_mode === 'browser_search' ? <details>
           <summary className="cursor-pointer text-sm">已有开放平台授权</summary>
           <PlatformAuthorization key={selected} platform={selected} portal={portal} freeOnly={connection.free_confirmation_required}

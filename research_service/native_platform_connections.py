@@ -17,6 +17,7 @@ from .native_patents import OPSConfig
 from . import native_platform_credentials as credentials
 from .native_platform_checks import MEDIA_SEARCH_PROBE_VERSION, PROBES, PlatformProbe, ProbeDefinition, probe_definition
 from . import native_douyin_browser
+from .native_douyin_connection import read_binding as douyin_browser_binding
 from .native_platform_config import use_platform_configurations
 from .patents_public import PublicPatentConfig
 from .storage import now
@@ -296,6 +297,14 @@ class PlatformConnections:
             if authorization == 'denied' and platform != 'github':
                 row['state'] = 'login_required'
         availability = self._capabilities(row, probe, check if fresh or active else None)
+        binding = douyin_browser_binding() if browser and not active else None
+        if (binding and self._fresh({'finished_at': binding['verified_at']})
+                and (not check or binding['verified_at'] > (check['finished_at'] or check['started_at']))):
+            row.update(state='ready_unverified', authorization_state='authorized',
+                       capability_states={**availability, **{name: {'state': 'available'} for name in probe.capabilities}},
+                       configuration_reason=None, checked_at=binding['verified_at'], check_state='completed',
+                       network_state='responded', verified=True)
+            return row
         row.update(authorization_state=authorization, capability_states=availability,
                    configuration_reason=reason,
                    checked_at=check.get('finished_at') if check else None,
