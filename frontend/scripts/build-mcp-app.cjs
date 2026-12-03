@@ -48,7 +48,8 @@ async function build() {
   const fontCss = fonts.map(name => {const filename = require.resolve(name); return inlineCss(fs.readFileSync(filename, 'utf8'), path.dirname(filename));}).join('\n');
   const css = baseCss.css + '\n' + fontCss + '\n' + read('app/(gr)/gr.css').replaceAll('url(/img/gptr-mark.png)', 'url("data:image/png;base64,' + fs.readFileSync(path.join(frontend, 'public/img/gptr-mark.png')).toString('base64') + '")');
   const script = fs.readFileSync(path.join(output, 'app.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
-  const html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Researcher</title><style>' + css.replace(/<\/style/gi, '<\\/style') + '</style></head><body><div id="root"></div><script>' + script + '</script></body></html>';
+  const html = ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Researcher</title><style>' + css.replace(/<\/style/gi, '<\\/style') + '</style></head><body><div id="root"></div><script>' + script + '</script></body></html>')
+    .replace(/\r\n/g, '\n');
   fs.writeFileSync(path.join(output, 'index.html'), html);
   fs.writeFileSync(path.join(output, 'build.json'), JSON.stringify({ui_revision: 6, sha256: crypto.createHash('sha256').update(html).digest('hex'), bytes: Buffer.byteLength(html), modules: result.modules.map(module => module.name).filter(Boolean)}, null, 2));
   console.log('MCP App built: ' + path.relative(frontend, path.join(output, 'index.html')) + ' (' + Buffer.byteLength(html) + ' bytes)');

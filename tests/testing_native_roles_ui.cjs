@@ -17,6 +17,7 @@ async function verify() {
       const request = route.request();
       const url = new URL(request.url());
       if (url.origin !== origin) {external.push(url.origin); return route.abort();}
+      if (url.pathname.endsWith('/browser-connection/warmup')) return route.fulfill({status: 202, json: {}});
       if (request.method() === 'POST') {
         writes.push(url.pathname);
         if (/\/(start|turns|probe|search)$/.test(url.pathname)) return route.abort();
@@ -44,32 +45,27 @@ async function verify() {
     const path = '/api/local/api/native/drafts/' + draft.draft_id;
     const read = async () => (await page.request.get(origin + path)).json();
     const role = page.getByRole('combobox', {name: '角色', exact: true});
-    const dialog = page.getByRole('dialog', {name: '角色修订预览'});
     await role.waitFor();
     assert.equal(await role.inputValue(), 'general');
     assert((await role.boundingBox()).y < (await page.getByText('深度', {exact: true}).boundingBox()).y);
 
+    const saved = post('/update');
     await role.selectOption('rd');
-    await dialog.getByRole('heading', {name: '提纲差异'}).waitFor();
-    await dialog.getByText('技术路线与可比工况', {exact: true}).waitFor();
-    await dialog.getByRole('button', {name: '取消'}).click();
-    assert.equal(await role.inputValue(), 'general');
-    assert.equal((await read()).version, draft.version);
-
-    await role.selectOption('procurement');
-    await dialog.getByText('替换适配、迁移与验收', {exact: true}).waitFor();
-    await dialog.getByRole('checkbox', {name: '样机验收与二供'}).check();
-    const proposeFocus = post('/role-preview');
-    await dialog.getByRole('button', {name: '更新预览'}).click();
-    await proposeFocus;
-    const accepted = post('/role-apply');
-    await dialog.getByRole('button', {name: '接受修订'}).click();
-    const revision = await (await accepted).json();
-    await dialog.waitFor({state: 'hidden'});
+    const revision = await (await saved).json();
     assert.equal(revision.version, draft.version + 1);
-    assert.equal(revision.plan.research_role, 'procurement');
-    assert.deepEqual(revision.plan.role_focus, ['样机验收与二供']);
-    assert(revision.plan.sources.length);
+    assert.equal(revision.plan.research_role, 'rd');
+    assert.deepEqual(revision.plan.outline, []);
+    assert.deepEqual(revision.plan.sources, draft.plan.sources);
+    assert.equal(await page.getByRole('dialog', {name: '角色修订预览'}).count(), 0);
+    assert.equal(await page.getByRole('button', {name: '本次关注'}).count(), 0);
+    await page.getByRole('button', {name: '拟定提纲'}).waitFor();
+    const initialOutline = ['候选方案清单', '人工要求的价格对照'];
+    const savedOutline = await page.request.post(origin + path + '/update', {headers: {origin}, data: {
+      expected_version: revision.version, expected_hash: revision.plan_hash,
+      actor: 'agent', patch: {outline: initialOutline}
+    }});
+    assert(savedOutline.ok(), await savedOutline.text());
+    await page.getByText('人工要求的价格对照', {exact: true}).waitFor();
     await page.getByRole('button', {name: '选择平台'}).click();
     const picker = page.getByRole('dialog', {name: '选择平台'});
     const clear = post('/update');
@@ -78,28 +74,25 @@ async function verify() {
     assert((await (await clear).json()).role_source_preferences.explicit_empty);
 
     await page.setViewportSize({width: 390, height: 760});
+    const patentSaved = post('/update');
     await role.selectOption('patent');
-    await dialog.getByText('你已明确清空平台。').waitFor();
-    assert.equal(await dialog.getByRole('textbox', {name: /其他关注/}).inputValue(), '样机验收与二供');
-    await dialog.getByText('平台准备与资料缺口', {exact: true}).click();
-    await dialog.getByText('WIPO PATENTSCOPE', {exact: true}).waitFor();
-    const rect = await dialog.getByRole('button', {name: '接受修订'}).boundingBox();
-    assert(rect && rect.y >= 0 && rect.y + rect.height <= 760);
-    const patentSaved = post('/role-apply');
-    await dialog.getByRole('button', {name: '接受修订'}).click();
     const patent = await (await patentSaved).json();
     assert.deepEqual(patent.plan.sources, []);
     assert.equal(patent.plan.research_role, 'patent');
-    assert.deepEqual(patent.plan.role_focus, ['样机验收与二供']);
+    assert.deepEqual(patent.plan.outline, initialOutline);
+    assert(patent.role_review_pending);
     assert.equal(patent.launch, null);
     await page.reload();
     await page.getByText('已清空平台', {exact: true}).waitFor();
     assert.equal(await role.inputValue(), 'patent');
+    await page.getByRole('button', {name: '按当前角色整理提纲'}).waitFor();
+    assert.equal((await read()).role_review_pending, true);
+    assert(!writes.some(path => /\/(role-preview|role-apply)$/.test(path)));
     assert(!writes.some(path => /\/(start|turns|probe|search)$/.test(path)));
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({desktop: 'started at new research, role cancel and focus acceptance',
-      narrow: '390px pinned acceptance, patent preparation, empty persistence', writes, external, errors}));
+    console.log(JSON.stringify({desktop: 'new research and direct role save',
+      narrow: '390px role switch, persistent outline and explicit empty platforms', writes, external, errors}));
   } finally {await browser.close();}
 }
 

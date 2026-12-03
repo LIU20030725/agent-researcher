@@ -171,7 +171,9 @@ class HandoffRelay:
                     continue
                 draft_id, version, expected_hash = item['reference']
                 item.update(status='dispatching', ack_deadline=self.clock()+self.ACK_TTL)
-                message = ('请在当前会话继续完善这份研究方案。先读取最新持久化草稿，保留用户手选的平台、深度、时间和地域；版本变更时重新核对，不启动调研。\n'
+                message = ('请在当前会话继续完善这份研究方案。先读取最新持久化草稿，按题目和所选角色拟定或调整提纲。'
+                    '角色影响重点，研究范围以用户要求为准。保留用户已确认的条目和手选的平台、深度、时间、地域。'
+                    '信息够用就给出提纲，只有关键歧义才提问。版本变更时重新核对，不启动调研。\n'
                     +'草稿：'+draft_id+'\n版本：'+str(version)+'\n方案 hash：'+expected_hash+'\n研究问题：'+str(saved['plan']['query']))
                 return dict(connected=True, request=dict(request_id=item['request_id'], draft_id=draft_id,
                     version=version, hash=expected_hash, message=message))

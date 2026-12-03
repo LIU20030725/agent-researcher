@@ -15,7 +15,7 @@ Before generating or revising an outline, read [研究提纲与报告结构规�
 
 ### Research roles and initial platforms
 
-Read [调研角色与首轮平台](references/research-roles.md) when forming or revising a plan. Use the user's decision and explicit requirements before role defaults. Read the current saved draft first. Use `get_native_research_roles` and `preview_native_draft_role(draft_id,preview={expected_version,expected_hash,research_role,role_focus?})` to offer a proposed role or focus change using the same rules as the Web plan. Open or keep the current plan preview for the user to accept the difference. Respect manual platform additions, removals and an explicitly empty selection. Saving or accepting the role proposal leaves research dispatch to the distinct exact-version confirmation.
+Read [调研角色与首轮平台](references/research-roles.md) when forming or revising a plan. Apply the role saved in the plan as a preference for emphasis, depth, order and evidence. The actual question and user requirements govern scope and coverage. Start from the saved outline and preserve user-confirmed parts. Keep refinement in the current conversation and use `update_native_draft` with the saved version/hash to sync the reviewed outline. Set `user_requested_role` only when the user explicitly selects a role in the conversation. Respect manual platform additions, removals and explicitly empty selections. The plan page remains the only confirmation to start research.
 
 ### Illustrated report completion
 

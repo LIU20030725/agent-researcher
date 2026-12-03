@@ -48,10 +48,11 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
   }, [draft.draft_id, refresh, storageKey]);
   useEffect(() => {activeCallback.current(loading || busy || !!pending || turns.some(turnActive));}, [loading, busy, pending, turns]);
   useEffect(() => () => {activeCallback.current(false);}, []);
-  async function send(original?: NativeTurnRequest) {
-    if (lock.current || disabled || (!original && (!apiReady || !message.trim())) || turns.some(turnActive)) return;
+  async function send(original?: NativeTurnRequest, suggested?: string) {
+    const text = suggested ?? message.trim();
+    if (lock.current || disabled || (!original && (!apiReady || !text)) || turns.some(turnActive)) return;
     lock.current = true; setBusy(true); setError('');
-    const request = original || {expected_version: draft.version, expected_hash: draft.plan_hash, idempotency_key: crypto.randomUUID().replace(/-/g, ''), message: message.trim()};
+    const request = original || {expected_version: draft.version, expected_hash: draft.plan_hash, idempotency_key: crypto.randomUUID().replace(/-/g, ''), message: text};
     try {
       localStorage.setItem(storageKey, JSON.stringify(request)); localPending.current = request; setPending(request);
       const turn = await conversationRequest<NativeTurn>('/drafts/' + draft.draft_id + '/turns', request);
@@ -92,6 +93,14 @@ export default function DraftConversation({draft, disabled, apiReady, onApplied,
       </article>)}
     </div>
     <div className="border-t border-ink/15 p-5">{syncError && <p role="alert" className="mb-3 text-xs text-rubric">{syncError}</p>}{error && <p role="alert" className="mb-3 text-xs text-rubric">{error}</p>}{pending && <div className="mb-4 text-xs text-ink/65"><p>上次发送的结果尚未确认。重新发送会沿用同一请求。</p><details className="mt-2"><summary className="cursor-pointer">查看待确认原消息</summary><p className="mt-2 whitespace-pre-wrap break-words">{pending.message}</p></details><button type="button" disabled={busy || disabled || active} onClick={() => void send(pending)} className="mt-2 underline underline-offset-4 disabled:opacity-40">重试原消息</button></div>}
+      {!!draft.plan.query.trim() && (!draft.plan.outline.length || draft.role_review_pending) && !draft.launch && !pending && !message.trim() &&
+        <button type="button" className="mb-3 text-xs text-rubric underline underline-offset-4 disabled:opacity-40"
+          disabled={busy || disabled || active || !apiReady}
+          onClick={() => void send(undefined, draft.role_review_pending
+            ? '请按当前角色复核提纲，保留我已确认的条目、范围和手选选项。'
+            : '请按当前题目和角色拟一版提纲。只有会影响方向的歧义才先问我。')}>
+          {draft.role_review_pending ? '按当前角色整理提纲' : '拟定提纲'}
+        </button>}
       <form onSubmit={event => {event.preventDefault(); void send();}}><label className="sr-only" htmlFor="native-conversation-message">研究要求或调整</label><textarea id="native-conversation-message" className="min-h-28 w-full resize-y border border-ink/25 bg-paper px-3 py-2 text-sm outline-none focus:border-rubric disabled:opacity-50" maxLength={8000} value={message} onChange={event => setMessage(event.target.value)} disabled={busy || active || !!pending} placeholder="想重点了解什么？"/><div className="mt-3 flex items-center justify-between gap-3"><p className="text-[11px] text-ink/50">{disabled ? '请先保存并核对当前方案' : !apiReady ? '需要可用的本机 API 配置' : active ? '正在整理，稍后可继续' : '手动选项优先保留'}</p><button type="submit" className="gr-btn disabled:opacity-40" disabled={busy || disabled || active || !!pending || !apiReady || !message.trim()}>{busy ? '正在提交…' : '发送'}</button></div></form>
     </div>
   </section>;

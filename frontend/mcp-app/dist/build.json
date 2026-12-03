@@ -1,19 +1,19 @@
 {
   "ui_revision": 6,
-  "sha256": "aaca6e4ac6c0ae5588e2574016f41e89d0c91c146fcf8246edf272d7415543d6",
-  "bytes": 2440952,
+  "sha256": "8e4cf32ccd2f74bc8054e8c648e1c200c7077147ca99e04495f3d9e91aee784a",
+  "bytes": 2437010,
   "modules": [
     "./mcp-app/index.tsx + 297 modules",
-    "../../../frontend/node_modules/react/jsx-runtime.js",
-    "../../../frontend/node_modules/react/index.js",
-    "../../../frontend/node_modules/react-dom/client.js",
-    "../../../frontend/node_modules/react/cjs/react-jsx-runtime.production.min.js",
-    "../../../frontend/node_modules/react/cjs/react.production.min.js",
-    "../../../frontend/node_modules/react-dom/index.js",
-    "../../../frontend/node_modules/react-dom/cjs/react-dom.production.min.js",
-    "../../../frontend/node_modules/scheduler/index.js",
-    "../../../frontend/node_modules/scheduler/cjs/scheduler.production.min.js",
-    "../../../frontend/node_modules/extend/index.js",
-    "../../../frontend/node_modules/dompurify/dist/purify.cjs.js"
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react/jsx-runtime.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react/index.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react-dom/client.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react/cjs/react-jsx-runtime.production.min.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react/cjs/react.production.min.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react-dom/index.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/react-dom/cjs/react-dom.production.min.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/scheduler/index.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/scheduler/cjs/scheduler.production.min.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/extend/index.js",
+    "../../../codex/skill插件安装/research-codex/frontend/node_modules/dompurify/dist/purify.cjs.js"
   ]
 }

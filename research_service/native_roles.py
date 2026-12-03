@@ -35,36 +35,20 @@ class RoleApplyRequest(RolePreviewRequest):
     preview_hash: str = Field(pattern=r'^[a-f0-9]{64}$')
 
 
-# Role topics describe deliverable sections. Decision topics are shared across
-# roles, so an explicit procurement or growth decision can lead any outline.
-TOPICS = {
-    'rd': ('技术路线与可比工况', ('构型、关键规格与可比条件', '接口、控制与系统集成', '样机验证协议、量产风险与供应可得性'), ('技术路线', '样机验证', '工况', '负载', '精度', 'feasibility', 'engineering')),
-    'replacement': ('替换适配、迁移与验收', ('候选方案的路线、成熟度与持续支持', '接口、兼容性、迁移及退出成本', '样机验收、交付及二供'), ('替换', '迁移', '二供', '准入', '替代', '兼容', '替换选型', 'replacement', 'migration', 'compatibility', 'qualification')),
-    'quote': ('同配置报价与总成本', ('配置、数量、币种、报价日期与账期', '集成、备件、运维及退出成本', '交付条件、授权资质与质量保证'), ('比价', '询价', '报价', '价格', '采购价', '总成本', 'quote', 'pricing', 'price', 'tco')),
-    'tender': ('招采与成交参照', ('公告适用范围、评标及准入条件', '成交配置、数量、价格与交付差异'), ('招标', '投标', '政府采购', '成交公告', 'tender', 'public procurement')),
-    'product': ('用户场景与产品取舍', ('目标用户、任务与竞品体验', '技术边界、价格带与交付取舍', '路线图、最小可用版本及验证指标'), ('产品取舍', '产品路线', '用户场景', '竞品', 'mvp', 'roadmap', 'product tradeoff')),
-    'market': ('市场机会与定位', ('行业、地区与客户细分', '竞争态势、价格带与切入顺序'), ('市场规模', '市场定位', '市场机会', '细分市场', 'market size', 'positioning', 'segmentation')),
-    'sales': ('销售渠道与转化', ('获客、询盘、报价与成交', '客户分层、客单价与销售周期'), ('销售', '成交', '询盘', '转化', 'sales', 'conversion', 'deals')),
-    'growth': ('增长、激活与留存', ('来源渠道、激活与复购', '增长漏斗、口径与验证数据'), ('增长', '激活', '留存', '复购', 'retention', 'activation', 'growth')),
-    'social': ('社媒触达与获客归因', ('内容、触达、互动及点击', '从线索到成交的归因与数据缺口'), ('社媒', '传播', '内容获客', '公众号', 'social media', 'reach', 'attribution')),
-    'satisfaction': ('满意度与服务改进', ('问卷样本、投诉类型与影响人群', '处理时长、改进措施及复核指标'), ('满意', '投诉', '工单', '售后', 'satisfaction', 'complaints', 'support tickets')),
-    'patent': ('专利特征、权利要求与法域风险', ('非专利文献、代表同族和优先权', '技术特征与权利要求对照', '目标法域官方法律状态及待专业复核'), ('专利', '法域', '自由实施', '权利要求', '侵权', 'patent', 'claims', 'freedom to operate', 'fto')),
-    'decision': ('决策问题与可比方案', ('对象、使用条件与决策标准', '当前证据、限制及待核查事项'), ()),
-}
-
-ENGLISH_TOPICS = {
-    'rd': ('Technical approaches and comparable conditions', ('Architectures, specifications and test conditions', 'Interfaces, controls and system integration', 'Prototype validation, manufacturing risks and availability')),
-    'replacement': ('Replacement compatibility, migration and acceptance', ('Supplier maturity and sustained support', 'Interfaces, compatibility, migration and exit costs', 'Prototype acceptance, delivery and second sources')),
-    'quote': ('Comparable quotations and total cost', ('Configuration, volume, currency, quotation date and payment terms', 'Integration, spares, operations and exit costs', 'Delivery terms, credentials and quality guarantees')),
-    'tender': ('Public tenders and award benchmarks', ('Notice scope, evaluation and qualification', 'Award configuration, volume, price and delivery comparisons')),
-    'product': ('User scenarios and product trade-offs', ('Target users, tasks and competing products', 'Technical limits, price bands and delivery trade-offs', 'Roadmap, minimum viable product and validation metrics')),
-    'market': ('Market opportunities and positioning', ('Industry, regional and customer segments', 'Competitive landscape, price bands and entry sequence')),
-    'sales': ('Sales channels and conversion', ('Acquisition, inquiries, quotations and deals', 'Customer segments, order value and sales cycle')),
-    'growth': ('Growth, activation and retention', ('Acquisition channels, activation and repeat purchases', 'Funnel definitions and validation data')),
-    'social': ('Social reach and acquisition attribution', ('Content, reach, engagement and clicks', 'Lead-to-sale attribution and data gaps')),
-    'satisfaction': ('Customer satisfaction and service improvement', ('Survey samples, complaints and affected users', 'Resolution time, improvements and verification metrics')),
-    'patent': ('Patent features, claims and jurisdictional risks', ('Non-patent literature, representative families and priority', 'Technical feature-to-claim comparison', 'Official legal status in target jurisdictions and expert review')),
-    'decision': ('Decision and comparable options', ('Scope, operating conditions and decision criteria', 'Evidence, limitations and open questions')),
+# Classify topics for the legacy platform recommendation endpoint.
+TOPIC_KEYWORDS = {
+    'rd': ('技术路线', '样机验证', '工况', '负载', '精度', 'feasibility', 'engineering'),
+    'replacement': ('替换', '迁移', '二供', '准入', '替代', '兼容', '替换选型', 'replacement', 'migration', 'compatibility', 'qualification'),
+    'quote': ('比价', '询价', '报价', '价格', '采购价', '总成本', 'quote', 'pricing', 'price', 'tco'),
+    'tender': ('招标', '投标', '政府采购', '成交公告', 'tender', 'public procurement'),
+    'product': ('产品取舍', '产品路线', '用户场景', '竞品', 'mvp', 'roadmap', 'product tradeoff'),
+    'market': ('市场规模', '市场定位', '市场机会', '细分市场', 'market size', 'positioning', 'segmentation'),
+    'sales': ('销售', '成交', '询盘', '转化', 'sales', 'conversion', 'deals'),
+    'growth': ('增长', '激活', '留存', '复购', 'retention', 'activation', 'growth'),
+    'social': ('社媒', '传播', '内容获客', '公众号', 'social media', 'reach', 'attribution'),
+    'satisfaction': ('满意', '投诉', '工单', '售后', 'satisfaction', 'complaints', 'support tickets'),
+    'patent': ('专利', '法域', '自由实施', '权利要求', '侵权', 'patent', 'claims', 'freedom to operate', 'fto'),
+    'decision': (),
 }
 
 ROLES = {
@@ -96,7 +80,7 @@ def _match(value, keyword):
 def _topics(text):
     text = text.casefold()
     positions = {}
-    for key, (_, _, keywords) in TOPICS.items():
+    for key, keywords in TOPIC_KEYWORDS.items():
         matched = [text.find(word) for word in keywords if _match(text, word)]
         if matched:
             positions[key] = min(matched)
@@ -119,35 +103,6 @@ def decision_topics(plan, role, focus):
         primary = chosen_focus[0]
     constraints = _topics(' '.join(plan['hard_conditions']))
     return list(dict.fromkeys([primary, *chosen_focus, default, *stated, *query, *constraints]))
-
-
-def _node(title, children=()):
-    return {'title': title, 'children': [{'title': child, 'children': []} for child in children]}
-
-
-def suggested_outline(plan, role, topics, focus):
-    if not plan['query'].strip():
-        return []
-    english = plan['language'] == 'english'
-    proposals = []
-    for index, key in enumerate(topics):
-        title, children = ENGLISH_TOPICS[key] if english else TOPICS[key][:2]
-        proposals.append(_node(title, children if index < 4 else ()))
-    custom = [item for item in focus if item not in ROLES[role][1]]
-    if custom:
-        proposals.append(_node('Additional priorities' if english else '本次其他关注', custom))
-    stated = ' '.join([plan['query'], plan['purpose'], *plan['hard_conditions']]).casefold()
-    explicit_metrics = tuple(en if english else zh for zh, en, variants in (
-        ('技术指标、口径与实际工况', 'Technical metrics, definitions and operating conditions',
-         ('技术', '规格', '精度', '负载', 'technical', 'performance')),
-        ('价格、日期、币种与配置', 'Prices, dates, currencies and configurations',
-         ('价格', '报价', '成本', 'price', 'cost', 'pricing')),
-    ) if any(_match(stated, item) for item in variants))
-    if explicit_metrics:
-        proposals.append(_node('Explicit cross-cutting requirements' if english else '明确要求的共用事实', explicit_metrics))
-    proposals.append(_node('Evidence gaps and next steps', ('Source coverage and evidence gaps', 'Open questions, actions and decision criteria'))
-                     if english else _node('证据缺口与下一步', ('各来源的可核范围与资料缺口', '待验证问题、行动与判断条件')))
-    return proposals
 
 
 def _regional_channel(region, choices):

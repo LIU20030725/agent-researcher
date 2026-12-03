@@ -3,7 +3,7 @@ import {researchHostApp, useResearchHostApp, navigateResearch} from '@/lib/resea
 import Link from 'next/link';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {api} from '@/lib/research/local';
-import {DraftOptions, DraftRequestError, NativeDraft, RolePreview, draftRequest, nativeIdPattern, nativeModes} from '@/lib/research/nativeDraft';
+import {DraftOptions, DraftRequestError, NativeDraft, draftRequest, nativeIdPattern, nativeModes} from '@/lib/research/nativeDraft';
 import {nodeHref, taskHref} from '@/lib/research/nativeProjects';
 import ResearchOutline from './ResearchOutline';
 import DraftConversation from './DraftConversation';
@@ -78,7 +78,6 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
     }
   }, [platformsOpen]);
   const [conversationActive, setConversationActive] = useState(false);
-  const [roleActive, setRoleActive] = useState(false);
   const relay = useResearchRelay();
   const hostApp = useResearchHostApp();
   const mcpApp = researchHostApp();
@@ -210,27 +209,11 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
       if (alive.current && current.current === before && !busy.current && !launchLock.current && !paused.current && !Object.keys(edits.current).length) {adopt(row); setSyncError('');}
     }).catch(() => {if (alive.current) setSyncError('暂时无法同步最新方案，已显示的内容仍保留。');});
   }, [draftId, adopt]);
-  async function reloadRole() {
-    const row = await draftRequest<NativeDraft>('/' + draftId);
-    if (alive.current) adopt(row);
-    return row;
-  }
-  async function applyRole(preview: RolePreview) {
-    if (busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) throw Error('请等当前方案保存后再接受修订。');
-    busy.current = true; setSaving(true);
-    try {
-      const row = await draftRequest<NativeDraft>('/' + draftId + '/role-apply', {
-        expected_version: preview.expected_version, expected_hash: preview.expected_hash, research_role: preview.research_role,
-        role_focus: preview.role_focus, restore_recommendations: preview.restore_recommendations, preview_hash: preview.preview_hash,
-      });
-      if (alive.current) {adopt(row); setSyncError('');}
-    } finally {busy.current = false; if (alive.current) setSaving(false);}
-  }
   const selectedModel = provider === 'api' ? apiStatus?.model || '' : model;
   const connected = provider === 'api' ? apiStatus?.credential_present === true && !!selectedModel : authenticated && !!selectedModel;
   async function start() {
     const row = current.current;
-    if (!row || !row.ready || !row.plan.sources.length || row.launch?.task_id || conversationActive || roleActive || materialsBusy || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
+    if (!row || !row.ready || !row.plan.sources.length || row.launch?.task_id || conversationActive || materialsBusy || (!row.launch?.request && !attempt && !connected) || busy.current || launchLock.current || paused.current || Object.keys(edits.current).length) return;
     if (!confirmation && (platformPreflight.blocked || platformPreflight.pending)) return;
     launchLock.current = true; setLaunching(true); setError('');
     try {
@@ -260,7 +243,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
 
   const plan = draft ? {...draft.plan, ...pending} : null;
   const dirty = Object.keys(pending).length > 0;
-  useEffect(() => {onNavigationLock?.(dirty || saving || launching || roleActive); return () => onNavigationLock?.(false);}, [dirty,saving,launching,roleActive,onNavigationLock]);
+  useEffect(() => {onNavigationLock?.(dirty || saving || launching); return () => onNavigationLock?.(false);}, [dirty,saving,launching,onNavigationLock]);
   const locked = draft?.manual_fields.filter(f => optionFields.includes(f)) || [];
   const confirmation = draft?.launch?.request || attempt;
   const showConversation = (confirmation?.provider || provider) === 'api';
@@ -277,7 +260,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   const manualPlatforms = draft?.provided_materials?.filter(item => item.usable_body).map(item => item.platform);
   const platformPreflight = platformLaunchReadiness(continuationPlatforms || plan?.sources || [], plan?.source_domains, platformState,
     continuation ? false : reusable, manualPlatforms);
-  const cannotStart = !draft?.ready || !plan?.sources.length || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || roleActive || materialsBusy || !!saveError || conflict || (!confirmation && (!connected || invalidContinuation || platformPreflight.blocked || platformPreflight.pending));
+  const cannotStart = !draft?.ready || !plan?.sources.length || !!draft?.launch?.task_id || dirty || saving || launching || conversationActive || materialsBusy || !!saveError || conflict || (!confirmation && (!connected || invalidContinuation || platformPreflight.blocked || platformPreflight.pending));
   useEffect(() => {try {localStorage.setItem('native-entry-provider', provider); window.dispatchEvent(new Event('native-entry-change'));} catch {}}, [provider]);
   useEffect(() => {
     const select = (event: Event) => {const value = (event as CustomEvent).detail; if (value !== 'codex' && value !== 'api') return; if (confirmation || launching || conversationActive) {event.preventDefault(); setError('当前方案正在处理或已确认，暂不能切换入口。'); return;} setProvider(value); try {localStorage.setItem('native-draft-provider:' + draftId, value);} catch {}};
@@ -288,7 +271,7 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
   useEffect(()=>{if(!hostShell||!draft)return;const notify=()=>window.parent.postMessage({type:'agent-researcher:plan-state',active:true,draftId:draft.draft_id,version:draft.version,hash:draft.plan_hash,dirty,saving:saving||launching||conversationActive||materialsBusy,conflict:conflict||!!saveError},'*');notify();const timer=setInterval(notify,5000);return()=>clearInterval(timer);},[hostShell,draft?.draft_id,draft?.version,draft?.plan_hash,dirty,saving,launching,conversationActive,materialsBusy,conflict,saveError]);
   useEffect(()=>{if(!hostShell)return;const unavailable=()=>window.parent.postMessage({type:'agent-researcher:plan-state',draftId,active:false},'*');window.addEventListener('pagehide',unavailable);return()=>{window.removeEventListener('pagehide',unavailable);unavailable();};},[hostShell,draftId]);
   const Container = embedded ? 'div' : 'main';
-  const hostRequest = draft ? `请用 Agent Researcher 继续完善研究方案。草稿 ID：${draft.draft_id}。问题：${draft.plan.query}。先读取最新草稿，与我确认研究方向和层级提纲，再同步到方案预览。沿用现有角色、本次关注、平台、深度、时间与地域。由我在方案中确认开始调研。` : '';
+  const hostRequest = draft ? `请用 Agent Researcher 继续完善研究方案。草稿 ID：${draft.draft_id}。问题：${draft.plan.query}。先读最新草稿，按题目和角色拟定或调整提纲。保留我已确认的条目、范围和手选平台，只有关键歧义才提问。提纲同步到方案页，由我确认开始调研。` : '';
   async function copyRequest() {try {await navigator.clipboard.writeText(hostRequest); setCopied(true); setCopyFailed(false);} catch {setCopyFailed(true);}}
   useEffect(() => {
     if (!mcpApp || !draft) return;
@@ -334,14 +317,20 @@ export default function DraftScreen({draftId,embedded=false,onNavigationLock}: {
     {loading ? <p role="status" className="py-12">正在读取研究草稿…</p> : plan && draft ? <>
       {!showConversation && !hostShell && <div className="mb-5 flex flex-wrap items-center gap-3 border-l-2 border-rubric/60 py-2 pl-4"><p role="status" className="flex-1 text-sm text-ink/65">{mcpApp?(hostApp.connected?'已连接当前 Codex 会话':hostApp.notice):relay.phase==='connected'?'已连接当前 Codex 会话':relay.notice||'尚未连接当前会话，请从 Codex 的连接卡打开主页。'}</p>{!mcpApp&&relay.phase!=='connected'&&<button type="button" onClick={copyRequest} className="text-xs text-rubric underline underline-offset-4">{copied ? '已复制，尚未发送' : '复制请求（备用）'}</button>}{copyFailed && <label className="block w-full text-xs text-ink/60">复制以下内容到当前 Codex 对话<textarea readOnly className="mt-2 min-h-20 w-full border border-ink/20 bg-paper-hi p-2 text-xs" value={hostRequest} onFocus={e => e.currentTarget.select()}/></label>}</div>}
       <div className={showConversation ? 'grid min-w-0 items-start gap-7 md:grid-cols-[minmax(250px,.8fr)_minmax(0,1.2fr)]' : 'mx-auto max-w-[900px]'}>
-        {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || materialsBusy || roleActive} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
+        {showConversation && <DraftConversation draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || materialsBusy} apiReady={apiStatus?.credential_present === true} onApplied={syncConversation} onActive={setConversationActive}/>}
         <section aria-label="研究方案预览" className="min-w-0 border border-ink/20 bg-paper-hi p-5 sm:p-7">
           <p className="mb-3 text-[10px] tracking-[.15em] text-ink/45">研究方案</p><div className="flex flex-wrap items-start justify-between gap-3"><h2 className="min-w-0 flex-1 basis-60 break-words font-display text-2xl leading-relaxed">{plan.query || '研究问题待补充'}</h2>{!showConversation && <button type="button" onClick={requestHandoff} disabled={dirty||saving||launching||conversationActive||materialsBusy||conflict||!!saveError||handoffBusy||(mcpApp?!hostApp.connected:!hostShell&&(relay.phase!=='connected'||!!relaySent&&!relayRetry))} className="shrink-0 border border-rubric/40 px-3 py-2 text-xs text-rubric disabled:opacity-40">{!hostShell&&relaySent?.status==='received'?'已发送':handoffBusy?'正在发送…':relayRetry?'重试发送':'发送给 Codex'}</button>}</div>{(handoffNotice||(!hostShell&&relaySent)) && <p role="status" className="mt-2 text-xs text-ink/55">{handoffNotice||(!hostShell&&relaySent?relayResultLabel(relaySent):'')}</p>}{plan.purpose && <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink/65">{plan.purpose}</p>}
           <div className="my-6" aria-live="polite" key={draft.version}><h3 className="mb-4 font-display text-lg">研究提纲</h3>{plan.outline.length || plan.outline_tree?.length ? <ResearchOutline outline={plan.outline} tree={plan.outline_tree} compact/> : <p className="border border-dashed border-ink/20 px-5 py-10 text-center text-sm text-ink/55">对话确认后，研究提纲同步到这里。</p>}</div>
           {(!!plan.hard_conditions.length || !!plan.exclusions.length) && <details className="mb-6 text-xs text-ink/65"><summary className="cursor-pointer">研究要求与边界</summary>{!!plan.hard_conditions.length && <ul className="mt-3 list-disc space-y-2 pl-4">{plan.hard_conditions.map((s,i) => <li key={i}>{s}</li>)}</ul>}{!!plan.exclusions.length && <p className="mt-3 leading-relaxed">不包含：{plan.exclusions.join('；')}</p>}</details>}
           <div className="space-y-5 border-t border-ink/20 pt-5">
-            <RoleOptions draft={draft} disabled={dirty || saving || launching || conflict || !!saveError || materialsBusy || conversationActive}
-              onActive={setRoleActive} onReload={reloadRole} onApply={applyRole}/>
+            <div>
+              <RoleOptions role={plan.research_role || 'general'}
+                disabled={saving || launching || !!confirmation || conflict || !!saveError || materialsBusy || conversationActive || handoffBusy}
+                onChange={role => {setHandoffNotice(''); change('research_role', role);}}/>
+              {draft.role_review_pending && !confirmation && <p role="status" className="mt-2 text-xs text-ink/65">
+                {showConversation ? '可在对话中按所选角色复核当前提纲。' : '可发送给 Codex，按所选角色复核当前提纲。'}
+              </p>}
+            </div>
             <div className="flex flex-wrap items-center gap-3"><span className="w-10 text-xs text-ink/55">深度</span><div className="flex flex-wrap gap-2">{Object.entries(nativeModes).map(([value,label]) => <button key={value} type="button" disabled={launching} aria-pressed={plan.report_type === value} onClick={() => change('report_type', value)} className={'rounded-sm border px-3 py-1.5 text-xs disabled:opacity-40 ' + (plan.report_type === value ? 'border-rubric/50 bg-paper-deep' : 'border-ink/20')}>{label}</button>)}</div></div>
             <div className="flex flex-wrap items-start gap-3">
               <span className="w-10 pt-2 text-xs text-ink/65">平台</span>

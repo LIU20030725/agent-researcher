@@ -103,13 +103,13 @@ def get_native_platforms():
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def get_native_research_roles():
-    """Read available planning roles and focus options without changing a plan or querying sources."""
+    """Read available planning roles without changing the saved draft or querying sources."""
     return request('/api/native/research-roles')
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def preview_native_draft_role(draft_id: str, preview: RolePreviewRequest):
-    """Show a proposed role change for the current saved draft. Use the plan UI to accept it."""
+    """Read a legacy role preview. Use update_native_draft for explicit conversational role changes and dynamic outlines."""
     return request('/api/native/drafts/' + native_id(draft_id) + '/role-preview', preview.model_dump(exclude_unset=True))
 
 
@@ -223,7 +223,7 @@ def get_native_draft(draft_id: str, version: StrictInt | None = None):
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def update_native_draft(draft_id: str, update: AgentUpdateNativeDraft):
-    """CAS-edit a draft as the agent. Manual choices remain protected; the user can change or release them in the preview."""
+    """CAS-edit the existing outline. Send the saved version and hash. Use user_requested_role only for an explicit user request to switch roles; preserve the scope and manual choices."""
     return request('/api/native/drafts/' + native_id(draft_id) + '/update', {**update.model_dump(), 'actor': 'agent'})
 
 

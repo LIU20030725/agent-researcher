@@ -57,11 +57,9 @@ async def verify(a):
             preview = await request(path + '/role-preview', body)
             candidates[role] = preview
             titles = [item['title'] for item in preview['outline']['after']]
-            assert '明确要求的共用事实' in titles and '候选方案清单' in titles
-            assert 1 <= len(preview['platforms']['after']) <= 3
+            assert titles == ['候选方案清单'] and not preview['outline']['added']
+            assert preview['platforms']['after'] == []
             assert preview['recommendations'] and not preview['already_confirmed']
-        first = {role: preview['outline']['after'][0]['title'] for role, preview in candidates.items()}
-        assert len(set(first.values())) == 5, first
         patent_preparation = {item['id'] for item in candidates['patent']['preparation']}
         assert {'google_patents', 'epo_ops', 'espacenet', 'wipo', 'cnipa'} <= patent_preparation
         assert patent_preparation.isdisjoint(candidates['patent']['platforms']['after'])
@@ -70,8 +68,23 @@ async def verify(a):
                                                                'language': 'english'}}, 201)
         english_path = '/api/native/drafts/' + english['draft_id']
         english_preview = await request(english_path + '/role-preview', proposal(english, 'product'))
-        assert english_preview['outline']['after'][0]['title'] == 'User scenarios and product trade-offs'
-        assert any(node['title'] == 'Explicit cross-cutting requirements' for node in english_preview['outline']['after'])
+        assert english_preview['outline']['after'] == []
+        selected = await request(english_path + '/update', {'expected_version': english['version'],
+            'expected_hash': english['plan_hash'], 'actor': 'user', 'patch': {'research_role': 'rd'}})
+        assert selected['plan']['outline'] == selected['plan']['sources'] == []
+        assert not selected.get('role_review_pending') and not selected['ready']
+
+        from research_service.native_drafts import _role_basis
+        saved_legacy = dict(row)
+        saved_legacy['role_planning'] = {'basis_hash': _role_basis(row['plan']), 'generated_outline': [
+            plan_hash({'title': '候选方案清单', 'children': []})],
+            'recommendations': [], 'preparation': [], 'gaps': []}
+        with a.store.lock, a.store.db:
+            a.store.db.execute('UPDATE native_draft_versions SET data=? WHERE id=? AND version=1',
+                               (json.dumps(saved_legacy, ensure_ascii=False), row['draft_id']))
+        historical = await request(path)
+        assert historical['role_review_pending'] and historical['plan_hash'] == row['plan_hash']
+        assert historical['plan']['outline'] == ['候选方案清单']
 
         native_tool = mcp_server.mcp._tool_manager.get_tool('preview_native_draft_role')
         assert native_tool.annotations.readOnlyHint is True
@@ -87,14 +100,19 @@ async def verify(a):
                                                  'actor': 'user', 'patch': {'purpose': '比较同配置报价、交付和总成本'}})
         await request(path + '/role-apply', {**proposal(row, 'rd'), 'preview_hash': stale_offer['preview_hash']}, 409)
         await request(path + '/update', {'expected_version': edited['version'], 'actor': 'user', 'patch': {'research_role': 'rd'}}, 409)
-        for role in ('rd', 'procurement'):
-            preview = await request(path + '/role-preview', proposal(edited, role))
-            assert preview['outline']['after'][0]['title'] == '同配置报价与总成本'
-        before_switch = await request(path + '/update', {'expected_version': edited['version'], 'actor': 'user', 'patch': {'purpose': '现有供应商替换和接口迁移'}})
+        update = {'expected_version': edited['version'], 'expected_hash': edited['plan_hash'],
+                  'actor': 'user', 'patch': {'research_role': 'rd'}}
+        role_selected = await request(path + '/update', update)
+        assert role_selected['plan'] == {**edited['plan'], 'research_role': 'rd'}
+        assert role_selected['role_review_pending'] and 'sources' in role_selected['missing_fields']
+        await request(path + '/update', update, 409)
+        await request(path + '/update', {**update, 'expected_version': role_selected['version'],
+            'expected_hash': role_selected['plan_hash'], 'actor': 'agent', 'patch': {'research_role': 'market'}}, 409)
+        before_switch = await request(path + '/update', {'expected_version': role_selected['version'], 'actor': 'user', 'patch': {'purpose': '现有供应商替换和接口迁移'}})
         switch_body = proposal(before_switch, 'procurement', ['样机验收与二供', '售后响应'])
         switch = await request(path + '/role-preview', switch_body)
-        assert switch['outline']['after'][0]['title'] == '替换适配、迁移与验收'
-        assert '本次其他关注' in switch['outline']['added']
+        assert switch['outline']['before'] == switch['outline']['after']
+        assert switch['platforms']['before'] == switch['platforms']['after']
         row = await request(path + '/role-apply', {**switch_body, 'preview_hash': switch['preview_hash']})
         assert row['plan']['research_role'] == 'procurement' and row['plan']['role_focus'] == switch_body['role_focus']
         assert {key: row['plan'][key] for key in ('region', 'date_from', 'report_type', 'hard_conditions')} == {
@@ -112,7 +130,6 @@ async def verify(a):
         cleared_focus = await request(path + '/role-preview', proposal(row, 'rd', []))
         assert not cleared_focus['role_focus']
         assert preview['sources_locked'] and preview['platforms']['after'] == ['arxiv']
-        assert 'web' in row['role_source_preferences']['removed']
         row = await request(path + '/role-apply', {**role_body, 'preview_hash': preview['preview_hash']})
         assert row['plan']['role_focus'] == switch_body['role_focus']
         row = await request(path + '/update', {'expected_version': row['version'], 'actor': 'user',
@@ -135,6 +152,9 @@ async def verify(a):
         assert preview['outline']['before'] == preview['outline']['after']
         assert (await request(path))['plan']['sources'] == []
         row = await request(path + '/role-apply', {**restore, 'preview_hash': preview['preview_hash']})
+        row = await request(path + '/update', {'expected_version': row['version'], 'expected_hash': row['plan_hash'],
+            'actor': 'agent', 'patch': {'outline': ['候选方案清单', '技术适配与供应风险']}})
+        assert not row.get('role_review_pending') and '技术适配与供应风险' in row['plan']['outline']
 
         # A launch is separately authorized. Its plan and associated task are
         # untouched by a later role revision for the same project draft.
@@ -159,8 +179,9 @@ async def verify(a):
                                                  'patch': {'purpose': '社媒传播获客，再查询盘到成交', 'region': '欧盟'}})
         assert moved['role_planning']['stale'] and moved['plan']['sources'] == revised['plan']['sources']
         market = await request(path + '/role-preview', proposal(moved, 'market'))
-        assert market['outline']['after'][0]['title'] == '社媒触达与获客归因'
-        assert 'wechat' in market['platforms']['after'] and any('CRM' in gap for gap in market['gaps'])
+        assert market['outline']['before'] == market['outline']['after']
+        assert market['platforms']['before'] == market['platforms']['after']
+        assert any(item['id'] == 'wechat' for item in market['recommendations']) and any('CRM' in gap for gap in market['gaps'])
 
 
 if __name__ == '__main__':

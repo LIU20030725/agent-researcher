@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色与研究提纲验收</title>
+<main>
+  <h1>角色与研究提纲验收</h1>
+  <p>2026-12-03 · 隔离数据库与本机浏览器</p>
+  <table>
+    <thead><tr><th scope="col">场景</th><th scope="col">预期</th><th scope="col">结果</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">新建研究后切换角色</th><td>下拉直接保存，等待对话拟定提纲</td><td>桌面浏览器验证通过。未出现旧弹窗，提纲与平台保留原值</td></tr>
+      <tr><th scope="row">已有提纲与显式空平台</th><td>切换角色后继续显示已有提纲，平台保留为空</td><td>390 像素视口验证通过。刷新后角色和草稿仍在，允许继续对话</td></tr>
+      <tr><th scope="row">对话内明确更换角色</th><td>同一版本化草稿同步角色和新提纲，保留来源与明确要求</td><td>实际 ASGI 与 SQLite 加模型替身验证通过</td></tr>
+      <tr><th scope="row">旧稿和已确认任务</th><td>旧草稿保留原提纲和指纹，旧规则生成的内容可复核。历史任务保留已冻结的方案</td><td>隔离服务回归验证通过</td></tr>
+    </tbody>
+  </table>
+  <p>复现入口为 <code>tests/testing_native_roles_ui.cjs</code>、<code>tests/testing_native_roles.py</code> 和 <code>tests/testing_native_chat.py</code>。前端使用本机独立端口，服务使用临时 SQLite 文件。</p>
+  <p>未发现阻断上述场景的问题。此次验收未调用真实模型或外部调研平台，也未在已打开的 Codex 会话中重新加载插件。</p>
+</main>
+</html>

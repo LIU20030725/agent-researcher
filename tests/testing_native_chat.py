@@ -110,6 +110,23 @@ async def verify(a, chat_module):
             await post('/drafts/' + other_draft['draft_id'] + '/turns', body, 409)
             checks.append('durable one-call turn, model proposal applied through draft CAS, request idempotency')
 
+            role_draft = await post('/drafts', {'plan': {'query': '调研 X 上的 AI 游戏',
+                'research_role': 'market', 'outline': ['公开讨论的代表性案例'], 'sources': ['x'],
+                'hard_conditions': ['保留独立开发者案例']}, 'manual_fields': ['research_role', 'sources']}, 201)
+            role_path = '/drafts/' + role_draft['draft_id']
+            role_proposal, _ = await turn(role_draft, json.dumps({
+                'reply': '保留案例，并补充复现线索。', 'questions': [], 'user_requested_role': 'rd',
+                'patch': {'outline': ['公开讨论的代表性案例', '玩法实现与复现线索']}
+            }), '改用研发视角，但仍只看 X。')
+            assert (await settle(role_proposal))['status'] == 'completed'
+            role_saved = await get(role_path)
+            assert role_saved['plan']['research_role'] == 'rd'
+            assert role_saved['plan']['sources'] == ['x'] and role_saved['plan']['hard_conditions'] == ['保留独立开发者案例']
+            assert role_saved['plan']['outline'] == ['公开讨论的代表性案例', '玩法实现与复现线索']
+            assert not role_saved.get('role_review_pending') and role_saved['launch'] is None
+            assert 'cross-role material' in calls[-1]
+            checks.append('explicit conversational role selection updates the saved outline without dropping source or scope')
+
             for response in ('not json', json.dumps({'reply': 'malicious', 'questions': [], 'patch': {'confirmed': True}}), json.dumps({'reply': 'malicious', 'questions': [], 'patch': {'actor': 'user', 'region': '全球'}})):
                 before = await get(path)
                 bad, _ = await turn(before, response)

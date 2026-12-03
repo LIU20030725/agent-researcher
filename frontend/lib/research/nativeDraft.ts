@@ -1,19 +1,9 @@
 import {researchFetch} from '@/lib/research/hostApp';
 export type NativeOutlineItem = {title: string; children: NativeOutlineItem[]};
 export type ResearchRole = 'general' | 'rd' | 'procurement' | 'product' | 'market' | 'patent';
-export type ResearchRoleOption = {id: ResearchRole; label: string; focus: string[]};
 export type RolePlatform = {id: string; label: string; reason: string; action?: string};
 export type RolePlanning = {recommendations: RolePlatform[]; preparation: RolePlatform[]; gaps: string[]; stale?: boolean};
 export type ContinuationRetrieval = {mode: 'reuse_first'; source_urls: string[]; supplemental_queries: {platform: string; query: string}[]};
-export type RolePreviewRequest = {
-  expected_version: number; expected_hash: string; research_role: ResearchRole;
-  role_focus?: string[] | null; restore_recommendations?: boolean;
-};
-type RoleDifference<T> = {before: T[]; after: T[]; added: string[]; removed: string[]};
-export type RolePreview = RolePreviewRequest & RolePlanning & {
-  preview_hash: string; already_confirmed: boolean; explicit_empty: boolean; sources_locked?: boolean;
-  outline: RoleDifference<NativeOutlineItem>; platforms: RoleDifference<string>;
-};
 export type NativeDraftPlan = {
   query: string; purpose: string; outline: string[]; sources: string[];
   research_role?: ResearchRole;
@@ -28,6 +18,7 @@ export type NativeDraft = {
   draft_id: string; version: number; plan: NativeDraftPlan; plan_hash: string;
   manual_fields: string[]; ready: boolean; missing_fields: string[];
   role_planning?: RolePlanning;
+  role_review_pending?: boolean;
   role_source_preferences?: {added: string[]; removed: string[]; explicit_empty: boolean};
   created_at: string; updated_at: string; view_path: string;
   provided_materials?: {import_id:string;platform:string;title:string;publication_number:string;source_url:string;read_depth:string;usable_body:boolean;html_sha256:string;extracted_sha256:string;created_at:string;online_verified:false}[];
@@ -40,7 +31,7 @@ export type NativeDraft = {
     provider: 'codex' | 'api'; model: string; confirmed: true;
   }};
 };
-export type DraftOptions = Pick<NativeDraftPlan, 'sources' | 'source_domains' | 'report_type' | 'region' | 'date_from' | 'date_to'>;
+export type DraftOptions = Pick<NativeDraftPlan, 'research_role' | 'sources' | 'source_domains' | 'report_type' | 'region' | 'date_from' | 'date_to'>;
 export const nativeModes: Record<string, string> = {research_report: '标准', detailed_report: '详细', deep: '深入'};
 export const nativeIdPattern = /^[a-f0-9]{32}$/;
 export class DraftRequestError extends Error {
