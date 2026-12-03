@@ -66,7 +66,9 @@
     ".next-depth-024-final/types/**/*.ts",
     ".next-depth-024-release/types/**/*.ts",
     ".next-parallel-025/types/**/*.ts",
-    ".next-parallel-025-mixed-r02/types/**/*.ts"
+    ".next-parallel-025-mixed-r02/types/**/*.ts",
+    ".next-task-progress/types/**/*.ts",
+    ".next-progress-fallback/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

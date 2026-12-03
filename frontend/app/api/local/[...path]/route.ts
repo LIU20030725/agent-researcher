@@ -1,10 +1,35 @@
 import {NextRequest, NextResponse} from 'next/server';
+import {isAbsolute} from 'node:path';
 import {isLocalSameOrigin} from '@/lib/research/origin';
 import {cachedImageResponse} from '@/lib/research/imageProxy';
 import {MAX_NATIVE_PDF_BYTES} from '@/lib/research/nativeVisualLimits';
+import {nativeTaskProgress, type SavedNativeTaskProgress} from '@/lib/research/nativeTaskProgress';
 export const dynamic='force-dynamic';
 async function proxy(req:NextRequest,{params}:{params:{path:string[]}}){
  const path='/'+params.path.join('/');
+ const progress=/^\/api\/native\/tasks\/([a-f0-9]{32})\/saved-progress$/.exec(path);
+ if(progress){
+  if(req.method!=='GET')return NextResponse.json({detail:'Unsupported progress method'},{status:405});
+  if(!isLocalSameOrigin(req.headers,req.method))return NextResponse.json({detail:'Same origin required'},{status:403});
+  const database=process.env.RESEARCH_UI_PROGRESS_DB;
+  if(!database)return NextResponse.json({detail:'Saved progress unavailable'},{status:404});
+  if(!isAbsolute(database))return NextResponse.json({detail:'Saved progress unavailable'},{status:503});
+  try{
+   const {DatabaseSync}=process.getBuiltinModule('node:sqlite') as typeof import('node:sqlite');
+   const db=new DatabaseSync(database,{readOnly:true});
+   try{
+    const row=db.prepare('SELECT data FROM native_tasks WHERE id=?').get(progress[1]);
+    if(!row)return NextResponse.json({detail:'Task not found'},{status:404});
+    const task=JSON.parse(String(row.data));
+    const updatedAt = typeof task.updated_at === 'string' ? Date.parse(task.updated_at) : NaN;
+    const summary: SavedNativeTaskProgress = {
+     ...nativeTaskProgress(task.status, Array.isArray(task.events) ? task.events : []),
+     updated_at: Number.isFinite(updatedAt) ? new Date(updatedAt).toISOString() : null,
+    };
+    return NextResponse.json(summary,{headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+   }finally{db.close()}
+  }catch{return NextResponse.json({detail:'Saved progress unavailable'},{status:503})}
+ }
  const codexResearch=path==='/api/codex/research';
  const draftCollection=path==='/api/native/drafts';
  const relayWrite=/^\/api\/native\/relay\/(?:exchange|status|enqueue|result)$/.test(path);

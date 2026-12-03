@@ -7,7 +7,7 @@ if ($CheckOnly) {
     exit 0
 }
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) { throw '此入口仅支持 Windows 当前用户加密存储。' }
-Write-Host '仅配置 https://token.x2robot.com:13033 的模型 API Key。不会调用模型，不会展示密钥。'
+Write-Host '为本机配置的模型供应商保存 API Key。密钥以隐藏方式输入。'
 $secureKey = Read-Host '请粘贴网关 API Key（输入隐藏，不是 Codex 登录密码）' -AsSecureString
 try {
     if ($secureKey.Length -eq 0) { throw '未输入密钥，未保存。' }

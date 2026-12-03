@@ -302,14 +302,15 @@ class NativeResearch:
                     break
                 payload = json.loads(line)
                 event = payload.pop('event')
+                current = self.get(task_id)
                 if event == 'report':
-                    current = self.get(task_id)
                     if completed or current['status'] in ('completed', 'failed', 'cancelled', 'interrupted'):
                         self.event(task_id, 'worker_event_ignored', worker_event='report', reason='terminal_report')
+                        await asyncio.sleep(0)
                         continue
                     if not isinstance(payload.get('markdown'), str) or not payload['markdown'].strip():
                         raise ValueError('invalid_worker_report')
-                current = self.event(task_id, event, **payload)
+                current['events'].append({'sequence': len(current['events']) + 1, 'time': now(), 'event': event, **payload})
                 if event in ('paused', 'dispatch_resumed', 'pause_inflight_updated') and current['status'] in ('queued', 'running', 'pausing', 'paused') and payload.get('control_seq') == current.get('control_seq', 0):
                     current['inflight_operations'] = payload.get('inflight_operations', {})
                     if event == 'paused' and current.get('pause_requested'):
@@ -341,6 +342,8 @@ class NativeResearch:
                     code = code if isinstance(code, str) and code in PUBLIC_CODES else 'native_worker_failed'
                     current.update(error=code, error_code=code, fatal=True)
                 self.save(current)
+                # Buffered worker output can keep readline ready for many consecutive events.
+                await asyncio.sleep(0)
             code = await process.wait()
             current = self.get(task_id)
             if current['status'] != 'cancelled' and (code != 0 or not completed):

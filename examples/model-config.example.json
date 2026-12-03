@@ -1,5 +1,5 @@
 {
-  "base_url": "https://token.x2robot.com:13033/v1",
+  "base_url": "https://api.example.com/v1",
   "model": "REPLACE_WITH_VERIFIED_MODEL_ID",
   "api_key_env": "RESEARCH_GATEWAY_API_KEY",
   "max_model_calls": 3,

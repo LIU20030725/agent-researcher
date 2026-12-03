@@ -5,23 +5,49 @@ LOCKS=('requirements.lock.txt','requirements.gptr.lock.txt','requirements.build.
 UV_VERSION='0.11.21'
 PIN='ddd4db36208d9c8e49f3b2436efda97baecb5433'
 PATCHED_PIN='add18cdd5e3efbd8da61b0ceaa306918ed6726b5'
+PATCHED_TREE='36f902c23e0e4b89bfa5109f01e89190397a5811'
+UPSTREAM_REPOSITORY='https://github.com/assafelovic/gpt-researcher.git'
+PATCH_PATH='patches/gpt-researcher-native-provider-retry.patch'
+PATCH_SHA256='06dd89759829ee9d2ae4d3a6cfee1cac47d48dbe32f9ea05416dc8b10832da5d'
 
-def validate_upstream(root):
- root=Path(root).resolve(); upstream=root/'upstream'
- lock=json.loads((root/'upstream.lock.json').read_text(encoding='utf-8-sig'))
- if lock.get('commit')!=PIN or lock.get('base_commit')!=PIN or lock.get('patched_commit')!=PATCHED_PIN:raise ValueError('Wrong upstream lock pins')
- def git(*args):return subprocess.check_output(['git','-C',str(upstream),*args])
- if Path(git('rev-parse','--show-toplevel').decode().strip()).resolve()!=upstream:raise ValueError('Upstream must be its own Git root')
- if git('rev-parse','HEAD').decode().strip()!=PATCHED_PIN:raise ValueError('Wrong upstream HEAD')
- if git('status','--porcelain','--untracked-files=no').strip():raise ValueError('Modified tracked upstream')
- subprocess.run(['git','-C',str(upstream),'merge-base','--is-ancestor',PIN,PATCHED_PIN],check=True,capture_output=True)
- patch=lock.get('patch',{}); name=patch.get('path')
- if name!='patches/gpt-researcher-native-provider-retry.patch':raise ValueError('Unexpected upstream patch path')
- path=root/name
- if not path.is_file() or not path.resolve().is_relative_to(root):raise ValueError('Missing/redirected upstream patch')
- actual=git('diff','--binary','--no-ext-diff',PIN,PATCHED_PIN)
- if path.read_bytes()!=actual or hashlib.sha256(actual).hexdigest()!=patch.get('sha256'):raise ValueError('Upstream patch digest/content mismatch')
- return {'base_commit':PIN,'patched_commit':PATCHED_PIN,'patch':patch}
+def upstream_patch(root):
+    lock=json.loads((root/'upstream.lock.json').read_text(encoding='utf-8-sig'))
+    expected={
+        'repository':UPSTREAM_REPOSITORY,
+        'checkout':'upstream',
+        'commit':PIN,
+        'base_commit':PIN,
+        'patched_commit':PATCHED_PIN,
+        'patched_tree':PATCHED_TREE,
+        'patch':{'path':PATCH_PATH,'sha256':PATCH_SHA256},
+    }
+    if any(lock.get(key)!=value for key,value in expected.items()):
+        raise ValueError('Wrong upstream lock pins')
+    path=root/PATCH_PATH
+    if not path.is_file() or not path.resolve().is_relative_to(root):
+        raise ValueError('Missing/redirected upstream patch')
+    patch=path.read_bytes()
+    if hashlib.sha256(patch).hexdigest()!=PATCH_SHA256:
+        raise ValueError('Upstream patch digest mismatch')
+    return patch
+
+def validate_upstream(root, *, checkout=None):
+    root=Path(root).resolve()
+    upstream=checkout or root/'upstream'
+    upstream_patch(root)
+    def git(*args):
+        return subprocess.check_output(['git','--no-replace-objects','-C',str(upstream),*args],encoding='utf-8').strip()
+    if upstream.resolve()!=upstream or Path(git('rev-parse','--show-toplevel')).resolve()!=upstream:
+        raise ValueError('Upstream must be its own Git root')
+    if git('status','--porcelain','--untracked-files=no'):
+        raise ValueError('Modified tracked upstream')
+    head=git('rev-parse','HEAD')
+    # Read the actual commit object so shallow history and grafts cannot affect the check.
+    headers=git('cat-file','commit',head).split('\n\n',1)[0].splitlines()
+    parents=[line for line in headers if line.startswith('parent ')]
+    if parents!=['parent '+PIN] or headers[0]!='tree '+PATCHED_TREE:
+        raise ValueError('Upstream HEAD must directly apply the locked patch to the public base')
+    return {'base_commit':PIN,'patched_commit':head,'patch':{'path':PATCH_PATH,'sha256':PATCH_SHA256}}
 
 def validate_source_checkout(root):
  root=Path(root).resolve()

@@ -5,9 +5,10 @@
   "ui_preview": "frontend/index.html",
   "other_upstream_ui": "frontend/nextjs",
   "license": "upstream/LICENSE",
-  "modifications": "Reviewed provider completion retry limit; exact patch and patched commit verified.",
+  "modifications": "Reviewed provider completion retry limit; exact patch bytes and resulting Git tree are verified. patched_commit identifies the historical local commit.",
   "base_commit": "ddd4db36208d9c8e49f3b2436efda97baecb5433",
   "patched_commit": "add18cdd5e3efbd8da61b0ceaa306918ed6726b5",
+  "patched_tree": "36f902c23e0e4b89bfa5109f01e89190397a5811",
   "patch": {
     "path": "patches/gpt-researcher-native-provider-retry.patch",
     "sha256": "06dd89759829ee9d2ae4d3a6cfee1cac47d48dbe32f9ea05416dc8b10832da5d"

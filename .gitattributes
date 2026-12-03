@@ -1,1 +1,2 @@
 frontend/mcp-app/dist/index.html text eol=lf
+patches/gpt-researcher-native-provider-retry.patch -text

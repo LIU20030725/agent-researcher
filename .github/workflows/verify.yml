@@ -23,17 +23,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Prepare the locked upstream source
-        shell: pwsh
-        run: |
-          $lock = Get-Content -LiteralPath 'upstream.lock.json' -Raw | ConvertFrom-Json
-          $patch = (Resolve-Path -LiteralPath $lock.patch.path).Path
-          if ((Get-FileHash -LiteralPath $patch -Algorithm SHA256).Hash -ne $lock.patch.sha256) { throw 'Upstream patch checksum mismatch' }
-          git clone --filter=blob:none --no-checkout $lock.repository $lock.checkout
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          git -C $lock.checkout checkout --detach $lock.base_commit
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          git -C $lock.checkout apply $patch
-          exit $LASTEXITCODE
+        run: python scripts/prepare_upstream.py
       - name: Install locked dependencies
         shell: pwsh
         run: |
@@ -45,6 +35,15 @@ jobs:
         run: python scripts/verify.py --output verification.json
       - name: Type-check the reader
         run: npm run typecheck --prefix frontend
+      - name: Verify saved research progress
+        env:
+          RESEARCH_UI_DIST_DIR: .next-progress-fallback
+        shell: pwsh
+        run: |
+          npm run build --prefix frontend
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node tests/testing_native_task_progress.cjs
+          exit $LASTEXITCODE
       - name: Save regression results
         if: always()
         uses: actions/upload-artifact@v4

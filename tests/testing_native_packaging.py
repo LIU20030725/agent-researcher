@@ -1,15 +1,18 @@
 """Offline package source and pinned-patch contract checks; never installs."""
-import hashlib,json,sys,tempfile,unittest
+import hashlib,json,subprocess,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from package_plugin import source_snapshot
 from install_local import content_for,prepare,InstallError
-from dependency_provenance import validate_upstream,PATCHED_PIN
+from dependency_provenance import validate_upstream,PIN
 
 class Packaging(unittest.TestCase):
  def test_actual_reviewed_patch(self):
-  self.assertEqual(validate_upstream(ROOT)['patched_commit'],PATCHED_PIN)
+  provenance=validate_upstream(ROOT)
+  self.assertEqual(provenance['base_commit'],PIN)
+  head=subprocess.check_output(['git','-C',str(ROOT/'upstream'),'rev-parse','HEAD'],text=True).strip()
+  self.assertEqual(provenance['patched_commit'],head)
  def test_current_source_and_skill(self):
   files=content_for({'checkout':str(ROOT),'python':'explicit-python','readiness':'review-only'})
   prefix='plugins/codex-research-local/'

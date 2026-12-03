@@ -15,7 +15,7 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 
-from dependency_provenance import pins, source_files, verify_versions, sha, validate_upstream, PATCHED_PIN
+from dependency_provenance import pins, source_files, verify_versions, sha, validate_upstream
 
 PIN = 'ddd4db36208d9c8e49f3b2436efda97baecb5433'
 PROBE = r'''
@@ -101,14 +101,15 @@ def validate_checkout(checkout, python=None):
     receipt_path=python.parent.parent/'research-build-record.json'
     if not receipt_path.is_file(): raise InstallError('Missing verified rebuild receipt; explicitly run scripts/rebuild_local.py into a new venv. Installer downloads nothing.')
     receipt=json.loads(receipt_path.read_text(encoding='utf-8-sig'))
-    if receipt.get('schema_version')!=1 or receipt.get('upstream_commit')!=PATCHED_PIN or Path(receipt.get('checkout','')).resolve()!=checkout or Path(receipt.get('venv','')).resolve()!=python.parent.parent:
+    upstream_commit=upstream_provenance['patched_commit']
+    if receipt.get('schema_version')!=1 or receipt.get('upstream_commit')!=upstream_commit or Path(receipt.get('checkout','')).resolve()!=checkout or Path(receipt.get('venv','')).resolve()!=python.parent.parent:
         raise InstallError('Build receipt identity mismatch.')
     if receipt.get('source_files')!=source_files(checkout):raise InstallError('Source/lock/build files changed since verified rebuild; rebuild explicitly.')
     snapshot=json.loads(run([str(python),'-I',str(checkout/'scripts/dependency_provenance.py')],cwd=checkout,timeout=600))
     try: verify_versions(snapshot,requirements)
     except ValueError as exc: raise InstallError(str(exc)) from None
     if snapshot!=receipt.get('environment'):raise InstallError('Installed dependency files changed since verified rebuild.')
-    return {'build_record':receipt,'build_record_sha256':sha(receipt_path),'checkout':str(checkout),'python':str(python),'upstream_commit':PATCHED_PIN,'upstream_provenance':upstream_provenance,'python_version':info['python'],'dependencies_checked':len(requirements)}
+    return {'build_record':receipt,'build_record_sha256':sha(receipt_path),'checkout':str(checkout),'python':str(python),'upstream_commit':upstream_commit,'upstream_provenance':upstream_provenance,'python_version':info['python'],'dependencies_checked':len(requirements)}
 
 
 def service_binding(service_url=None, db=None):
