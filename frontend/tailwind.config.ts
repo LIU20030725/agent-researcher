@@ -50,10 +50,10 @@ const config: Config = {
         code: ['var(--font-code)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        paper: { DEFAULT: '#EEE7D8', deep: '#E6DDCA', hi: '#F6F1E7' },
-        ink: { DEFAULT: '#1A1612', 2: '#39332B', 3: '#5F574B' },
-        rubric: '#B8381C',
-        rule: { DEFAULT: 'rgba(29, 25, 21, 0.26)', soft: 'rgba(29, 25, 21, 0.14)' },
+        paper: { DEFAULT: '#F4F2F8', deep: '#EAE2F7', hi: '#FDFCFF' },
+        ink: { DEFAULT: '#23202B', 2: '#433C4D', 3: '#61586D' },
+        rubric: '#62428F',
+        rule: { DEFAULT: 'rgba(58, 43, 78, 0.26)', soft: 'rgba(58, 43, 78, 0.14)' },
         'primary': {
           '50': '#f0fdfa',
           '100': '#ccfbf1',

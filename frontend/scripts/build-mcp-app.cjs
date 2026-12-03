@@ -46,7 +46,11 @@ async function build() {
   const baseCss = await postcss([tailwind(config)]).process(read('app/globals.css'), {from: undefined});
   const fonts = ['@fontsource/gelasio/400.css', '@fontsource/gelasio/500.css', '@fontsource/gelasio/600.css', '@fontsource-variable/instrument-sans/index.css', '@fontsource-variable/jetbrains-mono/index.css'];
   const fontCss = fonts.map(name => {const filename = require.resolve(name); return inlineCss(fs.readFileSync(filename, 'utf8'), path.dirname(filename));}).join('\n');
-  const css = baseCss.css + '\n' + fontCss + '\n' + read('app/(gr)/gr.css').replaceAll('url(/img/gptr-mark.png)', 'url("data:image/png;base64,' + fs.readFileSync(path.join(frontend, 'public/img/gptr-mark.png')).toString('base64') + '")');
+  const appCss = read('app/(gr)/gr.css').replace(/url\(['"]?\/(img\/gptr-mark\.png|agent-researcher\.png)['"]?\)/g, (_, asset) => {
+    const data = fs.readFileSync(path.join(frontend, 'public', asset)).toString('base64');
+    return `url("data:image/png;base64,${data}")`;
+  });
+  const css = baseCss.css + '\n' + fontCss + '\n' + appCss;
   const script = fs.readFileSync(path.join(output, 'app.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
   const html = ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Researcher</title><style>' + css.replace(/<\/style/gi, '<\\/style') + '</style></head><body><div id="root"></div><script>' + script + '</script></body></html>')
     .replace(/\r\n/g, '\n');

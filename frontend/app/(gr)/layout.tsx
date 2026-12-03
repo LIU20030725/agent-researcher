@@ -14,13 +14,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#EEE7D8',
+  themeColor: '#F4F2F8',
 };
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`gr gr-local-fonts min-h-screen w-full bg-paper font-body text-ink`}>
-      <div className="gr-grain" aria-hidden="true" />
       <ResearchRelay />
       <TopBar />
       {children}
